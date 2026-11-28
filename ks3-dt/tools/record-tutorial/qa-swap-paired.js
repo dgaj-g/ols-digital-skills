@@ -801,6 +801,19 @@ async function runAndConverse(page, tag, replies) {
       fail('S13', '[' + tag + '] the report on screen is neither pupil\'s known text: ' +
         JSON.stringify(shown.text.slice(0, 140)));
     else pass('S13', '[' + tag + '] is shown her PARTNER\'s report, as the heading promises');
+
+    /* ---- S17: THE REPORT READS AS TWO LABELLED LINES (V99, 28 Nov live walk) ----
+       The builder was shown the wire format itself: "worked: ... | change: ...". */
+    const want = (tag === testerTag) ? REPORT_BUILDER : REPORT_TESTER;
+    const lines = await P.evaluate(() => Array.from(document.querySelectorAll('.chunk-host .swap-myreport .swap-report-text'))
+      .map(e => e.textContent.replace(/\s+/g, ' ').trim()));
+    if (lines.length < 2 || lines.some(l => / \| /.test(l)))
+      fail('S17', '[' + tag + '] the report is not two lines, or still shows the " | " join: ' + JSON.stringify(lines));
+    else if (lines[0].indexOf(want.worked) === -1 || lines[1].indexOf(want.fix) === -1)
+      fail('S17', '[' + tag + '] the two lines do not hold what worked, then what to change: ' + JSON.stringify(lines));
+    else if (/^(worked|change):/i.test(lines[0]) || /^(worked|change):/i.test(lines[1]))
+      fail('S17', '[' + tag + '] a raw tag is still on screen: ' + JSON.stringify(lines));
+    else pass('S17', '[' + tag + '] the report reads as two labelled lines: ' + JSON.stringify(lines.map(l => l.slice(0, 40))));
   }
 
   /* ---- S8(b): the seal, on BOTH screens -------------------------------- */

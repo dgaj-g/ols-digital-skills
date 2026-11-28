@@ -50,7 +50,7 @@
    "config": {
     "src": "assets/video/j3/j3-l3-a.mp4",
     "intro": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
-    "fallback": "If the film will not play, carry on — everything it shows is on the cards that come next, in writing. Tell whoever is in the room that the film would not play.",
+    "fallback": "If the film will not play, carry on. The next cards say it all in writing.",
     "chapters": [
      {
       "t": 0,
@@ -69,7 +69,7 @@
       "label": "Adding one on the end"
      }
     ],
-    "help": "Press play, or click one of the four buttons underneath the film to jump to that part. Everything the film shows is written again on the cards that follow, so you do not need to come back to it. Nothing here is marked.",
+    "help": "Click play, or click a button under the film to jump to that part. The cards after the film say it all again in writing. Nothing here is marked.",
     "job": "Watch the first film about lists.",
     "showMe": [
      "Click play, or click a button under the film.",
@@ -102,7 +102,7 @@
      {
       "id": "r1",
       "ask": "What will this print, exactly?",
-      "lead": "This prints a whole list in one go. Look closely at what Python puts around it.",
+      "lead": "This prints the whole list. Look at what Python puts around it.",
       "code": [
        "playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"]",
        "print(playlist)"
@@ -113,22 +113,22 @@
        "Opening Night\nCurtain Up\nLast Bus Home",
        "playlist"
       ],
-      "teach": "Printing the whole list prints it the way Python writes a list down: square brackets round the outside, commas between, and speech marks round every title. A list is one thing with one name, and that is how Python shows all of it at once."
+      "teach": "Python prints a list with square brackets round it. Commas go between the titles. Speech marks go round each title."
      },
      {
       "id": "r2",
       "ask": "What will this print, exactly?",
-      "lead": "This one reads one title out of the list and prints it. Count carefully, then type exactly what you think appears.",
+      "lead": "This prints one title from the list. Count carefully.",
       "code": [
        "playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"]",
        "print(playlist[1])"
       ],
-      "teach": "Counting starts at 0, so playlist[0] is Opening Night and playlist[1] is Curtain Up. The number in the square brackets is a POSITION, never a count — this is the single thing people get wrong most often, all year."
+      "teach": "Counting starts at 0. So playlist[0] is Opening Night, and playlist[1] is Curtain Up. The number is a POSITION, not a count."
      },
      {
       "id": "r3",
       "ask": "What will this print, exactly?",
-      "lead": "Read both lines before you choose. The second one asks Python a question about the list.",
+      "lead": "Read both lines. The second asks Python about the list.",
       "code": [
        "playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"]",
        "print(len(playlist))"
@@ -139,7 +139,7 @@
        "['Opening Night', 'Curtain Up', 'Last Bus Home']",
        "len"
       ],
-      "teach": "len( ) counts how many things are in the list, so it says 3. The last position is 2, because counting starts at 0. The number of things and the last position are always one apart."
+      "teach": "len( ) counts the things in the list, so it says 3. The last position is 2, because counting starts at 0."
      },
      {
       "id": "r4",
@@ -156,13 +156,13 @@
        "2",
        "Last Bus Home"
       ],
-      "teach": ".append( ) adds a new thing on the END and leaves everything already there alone, so the list grows from 2 to 3. That is the difference between adding and replacing: playlist = [\"Last Bus Home\"] would have thrown the other two away and left one."
+      "teach": ".append( ) adds a new thing on the END. The list grows from 2 to 3. Writing playlist = [\"Last Bus Home\"] would replace all of it."
      },
      {
       "id": "r5",
       "guess": true,
       "ask": "Have a guess. What will this print?",
-      "lead": "Nobody has shown you this yet. Look at it, decide what you think happens, and lock it in.",
+      "lead": "Look at it, decide what happens, then lock it in.",
       "code": [
        "playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"]",
        "for song in playlist:",
@@ -174,13 +174,13 @@
        "song song song",
        "Opening Night"
       ],
-      "teach": "This is a LOOP. It takes the list one thing at a time, puts each one into a box (a variable) called song, and runs the line underneath once for each of them. That line is pushed in by four spaces, and those four spaces are what put it inside the loop. Three titles in the list means three trips round the loop, and three printed lines. You build one of these yourself later in the hour."
+      "teach": "This is a LOOP. Each title goes in turn into a box (a variable) called song. The line pushed in by four spaces runs once for each title."
      },
      {
       "id": "r6",
       "guess": true,
       "ask": "Have a guess. What will this print?",
-      "lead": "Nobody has shown you this either, and this one catches nearly everybody.",
+      "lead": "This one is tricky. Read the second line slowly.",
       "code": [
        "playlist = [\"Opening Night\", \"Curtain Up\"]",
        "answer = playlist.sort()",
@@ -192,31 +192,31 @@
        "['Curtain Up', 'Opening Night']",
        "Opening Night"
       ],
-      "teach": "This one has a trap in it. .sort( ) really did put the list in order — the list itself is now ['Curtain Up', 'Opening Night']. But .sort( ) hands nothing back, so the box called answer gets None, Python's word for nothing. The box called answer never holds the playlist. To see a sorted list, put playlist.sort() on a line of its own, then print(playlist). The second film shows this again, now that you have watched it happen."
+      "teach": ".sort( ) does sort the list, but it gives no answer back. So the box called answer gets None. None is Python’s word for nothing. To fix it, put playlist.sort() on its own line. Then write print(playlist)."
      }
     ],
     "guessTag": "GUESS ROUND",
-    "guessSay": "Nobody has taught you this yet. Have a guess — you get no points either way, and you will see the real answer straight afterwards.",
+    "guessSay": "Nobody has taught you this yet. Have a guess. It scores nothing, and you see the answer straight after.",
     "lockLabel": "Lock in my prediction",
     "lockedNote": "Pick one, then lock it in. Nothing is shown until you do.",
     "emptySay": "Pick one of the answers first, then lock it in.",
-    "typedLabel": "Type exactly what you think Python will print. Type the words only — leave the speech marks out.",
+    "typedLabel": "Type what Python will print. Leave out the speech marks.",
     "waitSay": "Your prediction is locked. Waiting for {signs}…",
     "soloWaitSay": "Your prediction is locked. Running the code…",
     "runningSay": "Running the code for real…",
     "realTitle": "What it really printed",
     "meWho": "You",
     "noCommitSay": "(no prediction in time)",
-    "timeoutSay": "Your opponent did not lock one in, so the code has run anyway. Nothing is lost.",
+    "timeoutSay": "You ran out of time before you clicked Lock in my prediction. The code ran anyway. You have not lost anything.",
     "nextLabel": "Next round",
     "lastLabel": "See how you did",
     "revealArrivedSay": "The code has run.",
     "sealingSay": "Closing the Match…",
     "sealKicker": "MATCH OVER",
-    "sealTitle": "The Match is over. You have played all six rounds.",
-    "scoreSay": "You got {right} of the {of} rounds right. None of it is worth points: that number is yours, and it is not posted anywhere.",
+    "sealTitle": "You played all six rounds.",
+    "scoreSay": "You got {right} of {of} right. Only you see that number.",
     "revealSay": "You were playing against **{names}**.",
-    "sealSay": "The last two rounds were on things nobody had shown you. You have now watched both of them happen for real.",
+    "sealSay": "Rounds 5 and 6 were not scored. They used things you have not been taught yet.",
     "doneLabel": "Continue",
     "limitMs": 4000,
     "words": {
@@ -224,32 +224,32 @@
      "openingHead": "Looking for somebody to play against…",
      "openingSay": "Checking who else in your class is ready to play right now…",
      "waitHead": "Waiting for somebody to play against.",
-     "waitSay": "You are in the queue. Somebody else in your class has to reach this screen too. As soon as one of them does, the two of you are put together and this screen changes on its own. Nothing is wrong: stay on this screen.",
+     "waitSay": "Somebody else in your class has to reach this screen too. Stay here. This screen changes on its own.",
      "trioHoldHead": "You are one of the last three.",
-     "trioHoldSay": "There is an odd number of you left, so the last three of you play together in one group. Waiting for the third person to arrive…",
-     "waitLongSay": "Still waiting? You do not have to keep waiting. Press “Play the computer” below and the Match starts on this screen. You play all six rounds on your own, and keep the badge.",
+     "trioHoldSay": "An odd number of pupils are left, so the last three play together. You are waiting for the third pupil.",
+     "waitLongSay": "Still waiting? Click Play the computer to start now. You still get the badge.",
      "waitOwnLabel": "Play the computer",
      "ownKicker": "PLAYING THE COMPUTER",
      "ownTitle": "You stopped waiting, so you are playing against the computer.",
-     "ownLine": "The six rounds are exactly the same and the code still really runs. The only difference is that there is no second prediction beside yours. You still get the badge for playing all six.",
+     "ownLine": "You play the same six rounds against the computer. The code runs for real. You still get the badge for The Prediction Match.",
      "ownButton": "Start the Match",
      "leaveLabel": "Leave the Match and carry on with the lesson",
-     "leaveSay": "If your teacher calls time while you are waiting, you can leave here and finish the lesson. Anything you have already earned stays yours. The only thing you lose is the Match.",
+     "leaveSay": "You have left the pair game. Carry on with the lesson. You keep everything you have earned.",
      "pairKicker": "MATCHED",
      "pairTitle": "You have somebody to play against.",
-     "pairLead": "Your opponent for the Match is {sign}. They are at another computer in this room, and they see exactly the same code as you at exactly the same moment.",
-     "mineLine": "On their screen, you are {sign}.",
-     "secretPair": "You are not told who they really are until the Match ends. So keep real names out of anything you type here, including your own — your teacher can read every message that goes between the two of you.",
-     "pairClose": "There are six rounds. You each pick what you think the code will print, you both lock it in, and then it really runs.",
+     "pairLead": "Your partner is {sign}. They are at another computer in this room.",
+     "mineLine": "They see you as {sign}.",
+     "secretPair": "Your partner sees anything you type. Never type a real name, not even your own.",
+     "pairClose": "Pick what the code prints and lock it in. Then it runs.",
      "trioKicker": "A THREE",
      "trioTitle": "You are playing as a three.",
-     "trioLead": "There is an odd number of you here, so the last three play together. Your group is {signs}.",
-     "secretTrio": "You are not told who they really are until the Match ends. So keep real names out of anything you type here, including your own — your teacher can read every message that goes between you.",
-     "trioClose": "There are six rounds. All three of you lock in a prediction, and all three predictions are shown side by side when the code runs.",
+     "trioLead": "There is an odd number of pupils here, so three of you play together. The other two are {signs}.",
+     "secretTrio": "The other two see anything you type. Never type a real name, not even your own.",
+     "trioClose": "Pick what the code prints and lock it in. Then it runs.",
      "matchButton": "Start the Match",
      "soloKicker": "PLAYING THE COMPUTER",
      "soloTitle": "Everybody else has already played, so you play against the computer.",
-     "soloLine": "The rounds are exactly the same and the code still really runs. The only difference is that there is no second prediction beside yours.",
+     "soloLine": "You play the same six rounds against the computer. The code runs for real. You still get the badge for The Prediction Match.",
      "soloButton": "Play the computer",
      "monitorBanner": "YOUR TEACHER CAN READ EVERY MESSAGE THAT GOES BETWEEN YOU.",
      "chatPlaceholder": "Message your opponent…",
@@ -288,17 +288,19 @@
      "leaveLine": "Leaving early? Off you go. I shall still be here.",
      "exitMs": 1800
     },
-    "help": "There are six rounds. Each shows a few lines of Python. Pick what you think it prints, then lock it in. The code then runs, and the real answer appears beside yours. Your opponent sees only your call sign, like Director 3. Rounds 5 and 6 are on things nobody has taught you. The screen warns you first, and they count for nothing. Your teacher can read any message between you. Never type a real name. Leaving before the last round means the Match does not count.",
+    "help": "1. Click what you think the code prints. One round asks you to type your answer instead.\n2. Click Lock in my prediction.\n3. The code runs. The real answer shows beside yours.\n\nRounds 5 and 6 test things you have not been taught yet. They are not scored.\nThe other pupils in your Match see anything you type. Never type a real name, not even your own.",
     "leaveTitle": "Leave the Match now?",
-    "leaveAsk": "You have played {done} of the {all} rounds. If you leave now the Match does not count and there is no badge for it. You can still finish the rest of the lesson.",
+    "leaveAsk": "You have played {done} of {all} rounds. If you leave now, you get no badge for the Match. You can still do the rest of the lesson. Do you want to leave?",
     "leaveYes": "Leave the Match",
-    "lockedSay": "Your answer is locked in, so the answer buttons are switched off. They come back on once the code has run and every prediction is shown.",
+    "lockedSay": "Your prediction is locked in. Wait for the code to run.",
     "job": "Predict what six short programs will print, before they run.",
     "showMe": [
      "Click Start the Match.",
      "Click what you think Python will print.",
      "Click Lock in my prediction, then Next round."
-    ]
+    ],
+    "lockedNoteTyped": "Type your answer, then click Lock in my prediction. You see the real answer after that.",
+    "emptySayTyped": "Type your answer first, then lock it in."
    }
   },
   {
@@ -308,8 +310,8 @@
    "minutes": 4,
    "config": {
     "src": "assets/video/j3/j3-l3-b.mp4",
-    "intro": "The second film, with no sound. It explains rounds 5 and 6.",
-    "fallback": "If the film will not play, carry on — everything it shows is on the cards that come next, in writing. Tell whoever is in the room that the film would not play.",
+    "intro": "This is the second film. It has no sound. Its last part explains round 6.",
+    "fallback": "If the film will not play, carry on. The next cards say it all in writing.",
     "chapters": [
      {
       "t": 0,
@@ -324,7 +326,7 @@
       "label": "Putting the titles in order, and the trap that catches people"
      }
     ],
-    "help": "Press play, or click one of the three buttons underneath the film to jump to that part. Everything the film shows is written again on the cards that follow. Nothing here is marked.",
+    "help": "Click play, or click a button under the film to jump to that part. The cards after the film say it all again in writing. Nothing here is marked.",
     "job": "Watch the second film about lists.",
     "showMe": [
      "Click play, or click a button under the film.",
@@ -348,13 +350,13 @@
     "matchedLabel": "IT WORKS",
     "notYetLabel": "NOT YET",
     "progLabel": "The program",
-    "matchedSay": "Those four steps are the whole shape of a playlist engine: make the list, add one, take one out, then print the first three.",
-    "notYetSay": "Not yet. Nothing on this card was typed by you, so this is not your mistake. Look at the console under the program. If Python stopped, Python’s own message is there, and under it there is one line in plain English telling you which line to look at. Read the console and the four lines above it side by side, and find the first line that is not the same. Then press RUN once more.",
+    "matchedSay": "Well done. The program made the list, added a title and took a title out. Then it printed a heading and three titles.",
+    "notYetSay": "Not yet. You typed nothing here, so this is not your mistake. Read the console, then press RUN again.",
     "shapeLabel": "Show me the shape",
     "shapeKicker": "The shape",
     "shapeTitle": "Make it, add one, take one out, print it",
     "shapeClose": "Back to the program",
-    "shapeLead": "These are the same six lines with the titles taken out. Every playlist engine in this lesson follows this pattern. Anything in pointy brackets is a name or a word you write yourself.",
+    "shapeLead": "This is the shape of the program. It is the same six lines, with the song titles taken out. Every playlist engine here follows this shape. Words in pointy brackets are the parts that change.",
     "consoleLabels": {
      "title": "The console",
      "idle": "Nothing has run yet. Press RUN when you are ready.",
@@ -362,22 +364,22 @@
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load just now. Tell whoever is in the room, and press RUN again in a moment."
+     "offline": "Python did not load. Wait a moment, then press RUN again."
     },
     "errorWords": {
-     "name": "Python does not know a box (a variable) with that name. Check the spelling on this line matches the name you gave the list further up.",
-     "type": "Python has been asked to put two different kinds of thing together, and it will not. If you joined a number onto words with a +, put str( ) around the number first — that is what lets the + join it on. If you sorted a list with both numbers and words in it, Python cannot say which of them comes first.",
-     "badinput": "Python could not read that line at all. Check the speech marks come in pairs, the brackets come in pairs, and the line starts where the lines around it start.",
+     "name": "Python does not know a box (a variable) with that name. Check that it matches the list name further up.",
+     "type": "Python cannot mix a number and words here. To join a number to words, put str( ) around the number. A list that holds both numbers and words cannot be sorted.",
+     "badinput": "Python could not read one of your lines. Check that every speech mark and every bracket has a partner. Check that the line starts where the lines beside it start.",
      "eof": "Something was opened on that line and never closed. Look for a bracket or a speech mark with no partner.",
-     "unindent": "The lines inside the loop are not all lined up with each other. Every line inside a loop starts four spaces in, and they all start at the same place.",
-     "index": "That line asks for a position in the list that is not there. Counting starts at 0, so the last position is one less than the number of things in the list.",
-     "attr": "Python does not know that word after the dot. Check the spelling of the word straight after the dot — append, remove and sort are the ones you have.",
-     "timelimit": "That program was still going after a few seconds, so it was stopped. Something in it is repeating and never finishing.",
-     "other": "Python stopped at the line named above. Read that line again, slowly, and check every bracket and every speech mark.",
-     "value": "Python could not use the thing in the brackets. If this was a remove line, the title has to match one that is really in the list, capital letters and all."
+     "unindent": "The lines inside the loop are not lined up. Each one starts four spaces in.",
+     "index": "Your program asked for a position that is not in the list. Counting starts at 0, not 1. So the last position is one less than the number of titles.",
+     "attr": "Python does not know the word after the dot. Check its spelling. The words you can use after the dot are append, remove and sort.",
+     "timelimit": "Your program ran too long, so it was stopped. Something in it repeats and never ends.",
+     "other": "Python stopped at the line named above. Check every bracket and speech mark on it.",
+     "value": "Python could not use what is inside the brackets. The title in remove( ) must match a title in the list exactly. Check the capital letters."
     },
     "chat": false,
-    "help": "Read the six lines, press RUN, and compare what the console printed with the four lines above it that say what it should print. Nothing on this card is typed by you. The button “Show me the shape” gives you the same six lines with the titles taken out.",
+    "help": "1. Read the six lines.\n2. Click RUN this program.\n3. Check the console shows four lines: a heading and three titles.\n\nYou type nothing here. To see the lines without titles, click Show me the shape.",
     "targetLead": "This is what it should print:",
     "builds": [
      {
@@ -420,16 +422,16 @@
        "for <one> in <list name>[0:3]:",
        "    print( <one> )"
       ],
-      "shapeNote": "The last two lines are a LOOP. It takes the first three titles one at a time and prints each one on its own line.",
+      "shapeNote": "The last two lines are a LOOP. A loop runs a line once for each item in the list. This loop prints each title that is left, one on each line.",
       "check": {
        "kind": "target"
       },
-      "matchedSay": "Your console matches the four lines it should print. Curtain Up is gone because remove took it out, and The Long Way Round is there because append put it on the end.",
-      "notYetSay": "Not yet. Read the console and the four lines above it side by side, and find the first line that is not the same."
+      "matchedSay": "Your console matches. remove took Curtain Up out. append put The Long Way Round on the end.",
+      "notYetSay": "Not yet. Compare the console with the four lines above it. Find the first line that differs."
      }
     ],
-    "waitingSay": "Your program has stopped and is waiting for you to type an answer. Look just below the RUN button for the box called The conversation. Type your answer in the reply space there and press Send. RUN switches back on as soon as your program has finished.",
-    "runDiedSay": "The program stopped before it got to the end, so nothing could be checked. Nothing on this card was typed by you, so this is not your mistake. Read the console under the program to see what Python said, then press RUN once more.",
+    "waitingSay": "Your program is waiting for an answer. Type it in The conversation, just below RUN. Then press Send.",
+    "runDiedSay": "The program stopped early, so nothing was checked. It is not your mistake. Read the console, then press RUN again.",
     "notCheckedLabel": "could not be checked",
     "job": "Run a finished playlist program and watch what it prints.",
     "showMe": [
@@ -448,7 +450,7 @@
     "intro": "Put the lines in this order:",
     "item": {
      "id": "j3t2-rack",
-     "prompt": "Put these four lines in the order that makes the playlist engine work.",
+     "prompt": "Put the lines in order. First make the list. Then add a title. Then take a title out. Then print the list.",
      "blocks": [
       "playlist.remove(\"Curtain Up\")",
       "playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"]",
@@ -456,8 +458,8 @@
       "playlist.append(\"The Long Way Round\")"
      ]
     },
-    "doneText": "Correct. The list has to be made before anything can change it, and a print line shows the list exactly as it is at that moment.",
-    "help": "Click a line on the left to move it into Your program. You can drag it across instead. A line you have moved stays where you put it. To send one back, press the \"Put this line back\" button beside it, or drag it back. Press Check my program when you are sure of the order. You only get one go. Afterwards you will see the order that works, whether you got it right or not.",
+    "doneText": "This is the order that works. Make the list first, then change it, then print it.",
+    "help": "1. Click a line in The lines. It moves into Your program.\n2. Drag lines up or down to change the order.\n3. Click Check my program when you are sure.\n\nTo undo a line, click Put this line back beside it. You get one go. Then you see the order that works.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
     "trayLabel": "The lines",
@@ -475,7 +477,10 @@
      "Click Ready.",
      "Click each line in the order the card says.",
      "Click Check my program when you are sure."
-    ]
+    ],
+    "goalLine": "Put the {n} lines in the order that works:",
+    "howLine": "Click a line to move it into Your program. Drag a line to change the order.",
+    "lockedNote": "Move every line into Your program. Then you can click this button."
    }
   },
   {
@@ -496,24 +501,24 @@
     "beginLabel": "Open the program",
     "runLabel": "RUN my program",
     "continueLabel": "Continue",
-    "howLine": "Move the lines you need into **Your program**, put them in the right order, then type into every gap.",
+    "howLine": "Move the lines you need into **Your program**. Put them in order, then fill every gap.",
     "trayLabel": "The lines",
     "progLabel": "Your program",
     "trayEmpty": "Every line has been moved across.",
     "progEmpty": "Nothing here yet — click or drag a line across from The lines.",
-    "lockedNote": "RUN switches on as soon as there is at least one line in Your program.",
+    "lockedNote": "You can click RUN my program once there is a line in Your program.",
     "blankEmptySay": "One of the gaps is still empty. Type something into it, then press RUN again.",
     "matchedLabel": "IT WORKS",
     "notYetLabel": "NOT YET",
     "matchedSay": "The console says three. You started with three titles, added one and took one out.",
-    "notYetSay": "Not yet. Read the console under your program. Then look again at the line above your program, the one that shows the number your program should print.",
+    "notYetSay": "Not yet. Read the console. Then check that your program prints how many titles are left.",
     "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
     "targetLead": "This is what it should print:",
     "shapeLabel": "Show me the shape",
     "shapeKicker": "The shape",
     "shapeTitle": "Make it, add one, take one out, count them",
     "shapeClose": "Back to my program",
-    "shapeLead": "This is the same shape as Build 1, with the titles left out and a count on the end. Anything in pointy brackets is a name or a word you write yourself.",
+    "shapeLead": "This shape starts like Build 1. Its last line prints how many titles are in the list. Words in pointy brackets are yours to choose.",
     "firstTryXp": 6,
     "firstTryXpCap": 6,
     "consoleLabels": {
@@ -523,21 +528,21 @@
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load just now. Tell whoever is in the room, and press RUN again in a moment."
+     "offline": "Python did not load. Wait a moment, then press RUN again."
     },
     "errorWords": {
-     "name": "Python does not know a box (a variable) with that name. Check the spelling on this line matches the name you gave the list further up.",
-     "type": "Python has been asked to put two different kinds of thing together, and it will not. If you joined a number onto words with a +, put str( ) around the number first. If you sorted a list with both numbers and words in it, Python cannot say which of them comes first.",
-     "badinput": "Python could not read that line at all. Check the speech marks come in pairs, the brackets come in pairs, and the line starts where the lines around it start.",
+     "name": "Python does not know a box (a variable) with that name. Check that it matches the list name further up.",
+     "type": "Python cannot mix a number and words here. To join a number to words, put str( ) around the number. A list that holds both numbers and words cannot be sorted.",
+     "badinput": "Python could not read one of your lines. Check that every speech mark and every bracket has a partner. Check that the line starts where the lines beside it start.",
      "eof": "Something was opened on that line and never closed. Look for a bracket or a speech mark with no partner.",
-     "unindent": "The lines inside the loop are not all lined up with each other. Every line inside a loop starts four spaces in, and they all start at the same place.",
-     "index": "You asked for a position in the list that is not there. Counting starts at 0, so the last position is one less than the number of things in the list.",
-     "attr": "Python does not know that word after the dot. Check the spelling of the word straight after the dot — append, remove and sort are the ones you have.",
-     "timelimit": "That program was still going after a few seconds, so it was stopped. Something in it is repeating and never finishing.",
-     "other": "Python stopped at the line named above. Read that line again, slowly, and check every bracket and every speech mark.",
-     "value": "Python could not use the thing in the brackets. If this was a remove line, the title has to match one that is really in the list, capital letters and all."
+     "unindent": "The lines inside the loop are not lined up. Each one starts four spaces in.",
+     "index": "Your program asked for a position that is not in the list. Counting starts at 0, not 1. So the last position is one less than the number of titles.",
+     "attr": "Python does not know the word after the dot. Check its spelling. The words you can use after the dot are append, remove and sort.",
+     "timelimit": "Your program ran too long, so it was stopped. Something in it repeats and never ends.",
+     "other": "Python stopped at the line named above. Check every bracket and speech mark on it.",
+     "value": "Python could not use what is inside the brackets. The title in remove( ) must match a title in the list exactly. Check the capital letters."
     },
-    "help": "1. Click or drag the lines you need from the left into Your program.\n2. Leave the wrong lines where they are. Not every line belongs. Two of the lines are wrong on purpose. They show mistakes people really make.\n3. Type into every gap in the lines you have moved.\n4. Press RUN to see what your program does. You can press it as often as you like, so run it, change what you need to, and run it again.\n\nA line you have moved stays where you put it.\nTo send a line back to the left, press the \"Put this line back\" button beside that line. Anything you typed into the line goes back with it. Your typing is not lost. It is still there if you use that line again.",
+    "help": "1. Move the four lines you need into Your program.\n2. Leave the two wrong lines where they are.\n3. Type into every gap.\n4. Click RUN my program. Run it as often as you like.\n\nOne wrong line uses a word that lists do not have. The other asks for a position that is not in the list. To undo a line, click Put this line back beside it. The line goes back to The lines. What you typed in its gaps goes with it.",
     "builds": [
      {
       "id": "a3",
@@ -547,10 +552,10 @@
         "playlist.append(",
         "playlist.remove("
        ],
-       "usesSay": "Your program printed the right number, but not the way this card asks. The job is to use all four working lines — the append line and the remove line must both be in your program."
+       "usesSay": "The number is right, but use all four working lines. The append and remove lines must both be there."
       },
       "goalLine": "Make the console print how many titles are in the list at the end.",
-      "brief": "Four of these six lines make the working program, and your job is to use all four. Read the other two and leave them where they are. One of them uses a word that lists do not have. The other asks for position 3, and a list of three has no position 3. The append line adds a brand-new title, and you make that title up yourself.",
+      "brief": "Use four of the six lines. Two are wrong: leave them out. Make up the title on the append line.",
       "lines": [
        {
         "t": "playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"]"
@@ -610,14 +615,14 @@
        "<list name>.remove( one of them )",
        "print( len( <list name> ) )"
       ],
-      "matchedSay": "The answer is three. The list started with three, gained one and lost one — and len( ) counted what was left.",
-      "notYetSay": "Not yet. Read the message in the console. If it says Python does not know that word, look at the word you typed straight after the dot on the line that takes a title out."
+      "matchedSay": "Your program printed 3. The list started with three titles. It gained one and lost one. The len( ) line counted the titles that were left.",
+      "notYetSay": "Not yet. Read the console. If Python does not know a word, check what you typed after the dot."
      }
     ],
-    "waitingSay": "Your program has stopped and is waiting for you to type an answer. Look just below the RUN button for the box called The conversation. Type your answer in the reply space there and press Send. RUN switches back on as soon as your program has finished.",
+    "waitingSay": "Your program is waiting for an answer. Type it in The conversation, just below RUN. Then press Send.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
-    "runDiedSay": "Your program stopped before it could be checked. Read the console under your program to see what Python said. Nothing has been marked wrong: the checking never ran at all.",
+    "runDiedSay": "Your program stopped before it could be checked. Read the console to see why. Nothing was marked wrong.",
     "notCheckedLabel": "could not be checked",
     "job": "Fill three gaps so the program prints how many titles.",
     "showMe": [
@@ -645,20 +650,20 @@
     "runLabel": "RUN my engine",
     "continueLabel": "Continue",
     "checklistLabel": "The five jobs your engine has to do",
-    "starterSay": "Not sure where to start? Press the button below. It writes the whole shape into the box where you type your program, and leaves every song title blank for you to fill in.",
+    "starterSay": "Not sure where to start? Click the button below. It writes the shape, with the song titles left blank.",
     "starterLabel": "Write the shape for me",
-    "starterDoneSay": "The shape is in the box where you type your program. Type a real song title between every empty pair of speech marks. The title on your remove line has to be one you have already typed further up, spelled exactly the same, capital letters and all.",
-    "emptySay": "Your program is empty, so there is nothing to run. Type your first line, or press the button that says “Write the shape for me”.",
+    "starterDoneSay": "The shape is now in your program box. Type a song title between every empty pair of speech marks. The title on your remove line must match one of your songs exactly.",
+    "emptySay": "Your program is empty. Type your first line, or click Write the shape for me.",
     "notYetLabel": "NOT YET",
     "pendingLabel": "not checked yet",
-    "matchedSay": "All five jobs say done. You have written a real program: it holds your own song titles, adds one, takes one out, puts them in order and prints the first three.",
-    "notYetSay": "Your engine is not doing all five jobs yet. Look at the five jobs at the top of this card. The jobs that say done are the ones your program already does. If Python stopped, the console says why.",
+    "matchedSay": "All five jobs are done. You wrote a real program with your own songs.",
+    "notYetSay": "Not all five jobs are done yet. Check the jobs at the top. If Python stopped, the console says why.",
     "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
     "shapeLabel": "Show me the shape",
     "shapeKicker": "The shape",
     "shapeTitle": "A playlist engine",
     "shapeClose": "Back to my engine",
-    "shapeLead": "This is the shape, with every title left out. Your songs go where it says five titles. Anything in pointy brackets is a name or a word you write yourself.",
+    "shapeLead": "This is the shape of your program. Every song title is left out. Your five songs go in the list. Words in pointy brackets are yours to choose.",
     "featureXp": 2,
     "featureXpCap": 10,
     "editor": {
@@ -674,22 +679,22 @@
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load just now. Tell whoever is in the room, and press RUN again in a moment."
+     "offline": "Python did not load. Wait a moment, then press RUN again."
     },
     "errorWords": {
-     "name": "Python does not know a box (a variable) with that name. Check the spelling against the name you gave the list — and if the missing name is random, check your first line says import random.",
-     "type": "Python has been asked to put two different kinds of thing together, and it will not. If you joined a number onto words with a +, put str( ) around the number first. If you sorted a list with both numbers and words in it, Python cannot say which of them comes first.",
-     "badinput": "Python could not read that line at all. Check the speech marks come in pairs, the brackets come in pairs, and the line starts where the lines around it start.",
+     "name": "Python does not know a box (a variable) with that name. Check that it matches the name of your list. If you used the word random, line 1 must say import random.",
+     "type": "Python cannot mix a number and words here. To join a number to words, put str( ) around the number. A list that holds both numbers and words cannot be sorted.",
+     "badinput": "Python could not read that line. Check that speech marks and brackets come in pairs. Check that the line starts where the lines beside it start.",
      "eof": "Something was opened on that line and never closed. Look for a bracket or a speech mark with no partner.",
-     "unindent": "The lines inside the loop are not all lined up with each other. Every line inside a loop starts four spaces in, and they all start at the same place.",
-     "index": "You asked for a position in the list that is not there. Counting starts at 0, so the last position is one less than the number of things in the list.",
-     "attr": "Python does not know that word after the dot. Check the spelling of the word straight after the dot: after your list’s name it is append, remove or sort, and after random it is choice.",
-     "timelimit": "That program was still going after a few seconds, so it was stopped. Something in it is repeating and never finishing.",
-     "other": "Python stopped at the line named above. Read that line again, slowly, and check every bracket and every speech mark.",
-     "value": "Python could not use the thing in the brackets. If this was a remove line, the title has to match one that is really in the list, capital letters and all."
+     "unindent": "The lines inside the loop are not lined up. Each one starts four spaces in.",
+     "index": "That position is not in the list. Counting starts at 0, not 1. The last position is one less than the number of items in the list.",
+     "attr": "Python does not know the word after the dot. After your list, use append, remove or sort. After random, use choice.",
+     "timelimit": "Your program ran too long, so it was stopped. Something in it repeats and never ends.",
+     "other": "Python stopped at the line named above. Check every bracket and speech mark on it.",
+     "value": "Python could not use what is inside the brackets. The title in remove( ) must match a title in the list exactly. Check the capital letters."
     },
     "limitMs": 5000,
-    "help": "This card has two parts. Press Start writing to open the second part. The five jobs are along the top. You type your program in the black space. Each job says done when your program does it. Line 1 must say import random. Then random.choice(playlist) picks one title at random. Write the shape for me types the pattern for you. Show me the shape shows it with the titles taken out. If Python stops, read the console.",
+    "help": "1. Click Start writing.\n2. Type your program in the box headed Your program.\n3. Line 1 must say import random.\n4. Click RUN my engine. Each job says done when it works.\n\nStill stuck? Click Write the shape for me. It types the shape into your program. Or click Show me the shape. It shows the shape without any titles.",
     "builds": [
      {
       "id": "engine",
@@ -718,26 +723,26 @@
         "probe": "grew",
         "mark": "\\.append\\(",
         "label": "It ADDS a song, so the list grows.",
-        "nudge": "Your list is not growing. Look for the line with append on it, and check the title you are adding is inside speech marks."
+        "nudge": "Your list is not growing. Check your append line, and put the new title in speech marks."
        },
        {
         "id": "remove",
         "probe": "shrank",
         "mark": "\\.remove\\(",
         "label": "It TAKES ONE song OUT.",
-        "nudge": "Nothing is being taken out. remove needs a title spelled exactly as it appears in your list — including the capital letters."
+        "nudge": "Your program is not taking out a song. Check your remove line. The title must match your list exactly, with the same capital letters."
        },
        {
         "id": "shuffle",
         "probe": "varies",
         "label": "It prints a song picked AT RANDOM.",
-        "nudge": "Nothing in your program picks a song at random yet. Check that random.choice is on the line that prints Tonight, and that the very first line of your program says import random."
+        "nudge": "Your program does not pick a song at random yet. Line 1 must say import random. Use random.choice( ) on the line that prints Tonight."
        },
        {
         "id": "sort",
         "probe": "ordered",
         "label": "It sorts the list A to Z.",
-        "nudge": "Your list is not in order at the end. Look at where your sort line is: anything that changes the list AFTER it can put it out of order again."
+        "nudge": "Your list is not in order at the end. Put your sort line after every change to the list."
        },
        {
         "id": "top3",
@@ -745,7 +750,7 @@
         "head": "now playing",
         "lines": 3,
         "label": "It prints Now Playing, then exactly THREE songs.",
-        "nudge": "Look at the two lines that print the top three: the heading has to say Now Playing, and the loop has to take the first three only."
+        "nudge": "Check the two lines that print the top three. The heading must say Now Playing. The loop takes the first three only."
        }
       ],
       "shape": [
@@ -759,15 +764,15 @@
        "for <one> in <list name>[0:3]:",
        "    print( <one> )"
       ],
-      "shapeNote": "The order matters: anything that changes the list after the sort line can put it out of order again.",
-      "matchedSay": "All five jobs say done. Your engine has printed a Now Playing card: the heading, and the three titles under it. If you played against somebody in the Match, you can send your card to them.",
-      "notYetSay": "Your engine is not doing all five jobs yet. Look at the five jobs at the top of this card. The jobs that say done are the ones your program already does. If Python stopped, the console says why.",
+      "shapeNote": "The order of your lines matters. Put playlist.sort() after every line that adds or removes a song. Then the songs stay in order.",
+      "matchedSay": "All five jobs are done. Your engine printed a Now Playing card.",
+      "notYetSay": "Not all five jobs are done yet. Check the jobs at the top. If Python stopped, the console says why.",
       "sendCard": {
        "head": "now playing",
        "lines": 3,
        "title": "Your Now Playing card",
-       "lead": "This is the card your engine printed. Send it to whoever you played against in the Match — their screen is still linked to yours.",
-       "noPartnerSay": "There is nobody to send this to. The card is yours either way, and it came out of a program you wrote.",
+       "lead": "This is your card. Send it to the partner you had in The Prediction Match.",
+       "noPartnerSay": "You have no partner today, so there is nobody to send this to. The card is still yours. Your program made it.",
        "sendLabel": "Send my card",
        "sendingLabel": "Sending…",
        "sentLabel": "Sent",
@@ -779,11 +784,11 @@
       "planLabel": "Five jobs"
      }
     ],
-    "waitingSay": "Your program has stopped and is waiting for you to type an answer. Look just below the RUN button for the box called The conversation. Type your answer in the reply space there and press Send. RUN switches back on as soon as your program has finished.",
+    "waitingSay": "Your program is waiting for an answer. Type it in The conversation, just below RUN. Then press Send.",
     "matchedAllLabel": "EVERY JOB DONE",
     "doneLabel": "done",
     "startLabel": "Start writing",
-    "runDiedSay": "Your engine stopped before it could be checked. Read the console under your program to see what Python said. None of the five jobs at the top has been marked wrong — they were never checked at all.",
+    "runDiedSay": "Your engine stopped before it could be checked. Read the console to see why. None of the five jobs was marked wrong.",
     "notCheckedLabel": "could not be checked",
     "job": "Write your own playlist program with five songs you choose.",
     "showMe": [
@@ -808,12 +813,12 @@
     "backLabel": "Back to the extra jobs",
     "doneTick": "job done",
     "runLabel": "RUN this program",
-    "howLine": "Move the lines you need into **Your program**, fill in every gap, then press RUN.",
+    "howLine": "Click a line to move it into **Your program**. Type into every gap, then click RUN this program.",
     "trayLabel": "The lines",
     "progLabel": "Your program",
     "trayEmpty": "Every line has been moved across.",
     "progEmpty": "Nothing here yet — click or drag a line across from The lines.",
-    "lockedNote": "RUN switches on as soon as there is at least one line in Your program.",
+    "lockedNote": "RUN switches on once there is a line in Your program.",
     "blankEmptySay": "One of the gaps is still empty. Type something into it, then press RUN again.",
     "matchedLabel": "IT WORKS",
     "notYetLabel": "NOT YET",
@@ -828,22 +833,22 @@
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load just now. Tell whoever is in the room, and press RUN again in a moment."
+     "offline": "Python did not load. Wait a moment, then press RUN again."
     },
     "errorWords": {
-     "name": "Python does not know a box (a variable) with that name. Check the spelling on this line matches the name you gave the list further up.",
-     "type": "Python has been asked to put two different kinds of thing together, and it will not. If you joined a number onto words with a +, put str( ) around the number first. If you sorted a list with both numbers and words in it, Python cannot say which of them comes first.",
-     "badinput": "Python could not read that line at all. Check the speech marks come in pairs, the brackets come in pairs, and the line starts where the lines around it start.",
+     "name": "Python does not know a box (a variable) with that name. Check that it matches the list name further up.",
+     "type": "Python cannot mix a number and words here. To join a number to words, put str( ) around the number. A list that holds both numbers and words cannot be sorted.",
+     "badinput": "Python could not read that line. Check that speech marks and brackets come in pairs. Check that the line starts where the lines beside it start.",
      "eof": "Something was opened on that line and never closed. Look for a bracket or a speech mark with no partner.",
-     "unindent": "The lines inside the loop are not all lined up with each other. Every line inside a loop starts four spaces in, and they all start at the same place.",
-     "index": "You asked for a position in the list that is not there. Counting starts at 0, so the last position is one less than the number of things in the list.",
-     "attr": "Python does not know that word after the dot. Check the spelling of the word straight after the dot — append, remove and sort are the ones you have.",
-     "timelimit": "That program was still going after a few seconds, so it was stopped. Something in it is repeating and never finishing.",
-     "other": "Python stopped at the line named above. Read that line again, slowly, and check every bracket and every speech mark.",
-     "value": "Python could not use the thing in the brackets. If this was a remove line, the title has to match one that is really in the list, capital letters and all.",
-     "syntax": "Python could not read one of your lines. Look at the line named above. Check that every bracket you opened is also closed, that every speech mark has a partner, and that any line under a colon starts four spaces in."
+     "unindent": "The lines inside the loop are not lined up. Each one starts four spaces in.",
+     "index": "That position is not in the list. Counting starts at 0, not 1. The last position is one less than the number of items in the list.",
+     "attr": "Python does not know the word after the dot. Check its spelling. The words you can use after the dot are append, remove, sort and reverse.",
+     "timelimit": "Your program ran too long, so it was stopped. Something in it repeats and never ends.",
+     "other": "Python stopped at the line named above. Check every bracket and speech mark on it.",
+     "value": "Python could not use what is inside the brackets. The title in remove( ) must match a title in the list exactly. Check the capital letters.",
+     "syntax": "Python could not read the line named above. Check brackets and speech marks come in pairs. A line under a colon starts four spaces in."
     },
-    "help": "There are three optional jobs. None of them is worth points and nothing here is saved. Pick one from the list, or press the button at the bottom that says “Leave the extra jobs and carry on with the lesson”. If you leave a job half done it starts again from the beginning next time.",
+    "help": "1. Click a job in the list.\n2. Build it, then click RUN this program.\n\nThe extra jobs do not score points, and nothing is saved. A job left half done starts again next time.",
     "builds": [
      {
       "id": "j3x3-filter",
@@ -853,7 +858,7 @@
       "title": "Job 1 — print only the titles marked Live",
       "whiff": "A taste of next year: the program decides which ones to print.",
       "goalLine": "Print only the titles that have the word Live in them.",
-      "brief": "A loop can look at each title and decide whether to print it. The word if is how a program chooses. You meet it properly next year — this is one small taste of it.",
+      "brief": "Build the program from the lines. The word if lets the loop choose which titles to print. You meet if properly next year.",
       "lines": [
        {
         "t": "playlist = [\"Opening Night\", \"Curtain Up (Live)\", \"Last Bus Home\", \"The Long Way Round (Live)\"]"
@@ -880,12 +885,18 @@
      {
       "id": "j3x3-reverse",
       "check": {
-       "kind": "target"
+       "kind": "target",
+       "outSays": [
+        {
+         "out": "None",
+         "say": "Your program printed None. None is Python's word for nothing. The reverse( ) line changes the list but gives nothing back to print. Print the list itself instead."
+        }
+       ]
       },
       "title": "Job 2 — the list in reverse",
       "whiff": "One line puts the whole list back to front.",
       "goalLine": "Print the list with the titles in the opposite order.",
-      "brief": "Lists have a job called reverse, and it works exactly like sort: it changes the list itself and gives you nothing back.",
+      "brief": "Build a program that turns the list back to front. Lists have a job called reverse. Like sort, it changes the list but gives nothing back to print.",
       "lines": [
        {
         "t": "playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"]"
@@ -903,7 +914,7 @@
       "target": [
        "['Last Bus Home', 'Curtain Up', 'Opening Night']"
       ],
-      "matchedSay": "The list is reversed. The extra line, the one you did not use, would have printed None — for exactly the same reason sort does."
+      "matchedSay": "The list is reversed. You left out print(playlist.reverse()). That line would print None, just like sort."
      },
      {
       "id": "j3x3-mixed",
@@ -912,8 +923,8 @@
       },
       "title": "Job 3 — what else can go in a list?",
       "whiff": "This one is an experiment: a list will hold anything you put in it.",
-      "goalLine": "Put a number and some words in the same list, and print each one on its own line.",
-      "brief": "A list will hold anything, and it will hold different kinds of thing at the same time. Build it and see what comes out.",
+      "goalLine": "Put a number and some words in one list. Print each on its own line.",
+      "brief": "A list can hold different kinds of thing at once. Build a program that puts a number and words in one list.",
       "lines": [
        {
         "t": "things = [\"Opening Night\", 3, \"Last Bus Home\"]"
@@ -933,16 +944,16 @@
        "3",
        "Last Bus Home"
       ],
-      "matchedSay": "Three lines printed, and one of them is a number. A list will hold anything — but ask for a position that is not there and the program stops."
+      "matchedSay": "Three lines printed, and one of them is a number. A list can hold a number and words together. If you ask for a position that is not in the list, Python stops."
      }
     ],
-    "waitingSay": "Your program has stopped and is waiting for you to type an answer. Look just below the RUN button for the box called The conversation. Type your answer in the reply space there and press Send. RUN switches back on as soon as your program has finished.",
+    "waitingSay": "Your program is waiting for an answer. Type it in The conversation, just below RUN. Then press Send.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
-    "runDiedSay": "Your program stopped before it could be checked. Read the console under your program to see what Python said. Nothing has been marked wrong: the checking never ran at all.",
+    "runDiedSay": "Your program stopped before it could be checked. Read the console to see why. Nothing was marked wrong.",
     "notCheckedLabel": "could not be checked",
     "allDoneLabel": "You have finished all three jobs — carry on with the lesson",
-    "allDoneSay": "**All three jobs are done.** Nothing here was marked and nothing was saved, so there is nothing left to do on this screen.",
+    "allDoneSay": "**All three jobs are done.** Nothing here was marked or saved, so you can carry on.",
     "job": "Try an extra job if you have time. You do not have to.",
     "showMe": [
      "Click a job in the list to open it.",
@@ -973,7 +984,7 @@
       ]
      }
     ],
-    "help": "There is one marked question about append. You are told whether you were right, and why, at the very end of the lesson — after the How did it go? screen.",
+    "help": "There is one marked question, about .append( ). You see the right answer at the end of the lesson. The answer shows after the part called How did it go?",
     "job": "Answer one marked question on your own.",
     "showMe": [
      "Click Ready.",
@@ -991,15 +1002,15 @@
     "intro": "Last one: three lines. Click or drag each line across. You get one go.",
     "item": {
      "id": "j3x3-p",
-     "prompt": "Put these three lines in the order that makes the loop work.",
+     "prompt": "The program prints each title on its own line.",
      "blocks": [
       "for song in playlist:",
       "    print(song)",
       "playlist = [\"Opening Night\", \"Curtain Up\"]"
      ]
     },
-    "doneText": "Correct. The four spaces in front of the last line are what put it inside the loop.",
-    "help": "Click a line in The lines to move it into Your program, or drag it across. Press Check my program when you are sure. You get one go, and the working order is shown to you afterwards whether you were right or not.",
+    "doneText": "The four spaces in front of print put that line inside the loop.",
+    "help": "1. Click a line in The lines. It moves into Your program.\n2. Drag lines up or down to change the order.\n3. Click Check my program when you are sure.\n\nTo undo a line, click Put this line back beside it. You get one go. Then you see the order that works.",
     "pre": true,
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
@@ -1011,7 +1022,10 @@
      "Click Ready.",
      "Click each line in the order the loop needs.",
      "Click Check my program when you are sure."
-    ]
+    ],
+    "goalLine": "Put the {n} lines in the order that works:",
+    "howLine": "Click a line to move it into Your program. Drag a line to change the order.",
+    "lockedNote": "Move every line into Your program. Then you can click this button."
    }
   },
   {
@@ -1020,8 +1034,8 @@
    "title": "How did it go?",
    "minutes": 2,
    "config": {
-    "alreadyFiled": "You have already sent this to your teacher. You can read back through it as often as you like, and nothing you click now will change what you sent.",
-    "offlineSay": "The connection has dropped, so your answers are saved on this computer and will be sent as soon as the connection is back. You have finished the lesson.",
+    "alreadyFiled": "You have already sent this to your teacher. You can read it back, but clicks now change nothing.",
+    "offlineSay": "The connection has dropped. Your answers are saved here and will send when it is back. You have finished the lesson.",
     "statements": [
      "I can make a list and get items by position.",
      "I can add, remove and sort items in a list.",
@@ -1040,5 +1054,5 @@
    }
   }
  ],
- "keysEnc": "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"
+ "keysEnc": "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"
 }
