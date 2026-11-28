@@ -181,6 +181,9 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 10
   animation: spin 0.7s linear infinite; margin: 10px auto;
 }
 .guard-text { color: var(--muted-d); font-weight: 600; font-size: 1.04rem; letter-spacing: 0.02em; }
+/* V100: the lost / slow first-load line and its Try again button */
+.guard-more { color: var(--text-d); margin: 12px 0 0; line-height: 1.45; }
+.guard-retry { margin-top: 16px; }
 .join-title { font-size: 1.6rem; }
 .join-lead { color: var(--muted-d); }
 .join-fallback { color: #FFB3A6; font-weight: 600; }

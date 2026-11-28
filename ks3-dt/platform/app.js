@@ -519,19 +519,104 @@
     return { cur: cur, next: next };
   };
 
+  /* ---- V100 (28 Nov 2026, his live-walk rule: a forced lost or slow call on
+     every first load must show Loading and a Try again card) ----
+     The 28 Nov forced-call walk of V99 found two faults on the pupil's first load.
+     LOST: a pupil who came in on her CLASS link landed on the bare-link screen
+     ("ask your teacher for your class link") with "Refresh to try again" and no
+     button. SLOW: "Getting your details" stayed up for over a minute with no way
+     out. The same overlay covers opening a lesson and going back to the hub, and
+     a slow call there had no way out either.
+     Now every wait on the overlay is one numbered ATTEMPT (guardWait). A reply
+     that belongs to an older attempt is dropped (guardLive), so pressing Try
+     again while a slow reply is still on its way can never paint twice. A step
+     still waiting after GUARD_SLOW_MS shows Try again under the spinner; a lost
+     call on the first load shows the Try again card (bootLost). Only a class
+     link the server does not know still goes to the join screen: Try again
+     cannot fix that one. */
+  var GUARD_SLOW_MS = 20000;
+  var guardTry = 0, guardSlowT = null, bootLostCount = 0, bootHaveId = false;
+  function guardBits() {
+    var g = $('#guard');
+    return { g: g, sp: g && g.querySelector('.guard-spinner'), more: $('#guard-more'), btn: $('#guard-retry') };
+  }
+  function guardArmSlow(my) {
+    clearTimeout(guardSlowT);
+    guardSlowT = setTimeout(function () {
+      var b = guardBits();
+      if (my !== guardTry || !b.g || b.g.hidden || !b.more || !b.btn) return;
+      b.more.textContent = 'This is taking a while. Click Try again.';
+      b.more.hidden = false;
+      b.btn.hidden = false;
+    }, GUARD_SLOW_MS);
+  }
+  /* start a new attempt: the overlay shows `html` and its spinner; `retry` is what Try again runs */
+  function guardWait(html, retry) {
+    var my = ++guardTry, b = guardBits();
+    guardSays(html);
+    if (b.sp) b.sp.hidden = false;
+    if (b.more) b.more.hidden = true;
+    if (b.btn) { b.btn.hidden = true; b.btn.onclick = function () { b.btn.hidden = true; retry(); }; }
+    if (b.g) b.g.hidden = false;
+    guardArmSlow(my);
+    return my;
+  }
+  function guardLive(my) { return my === guardTry; }
+  /* a later step of the same attempt: the slow clock starts again */
+  function guardStep(my) { if (guardLive(my)) guardArmSlow(my); }
+  function guardDone() {
+    guardTry++;                       // nothing still on its way may paint after this
+    clearTimeout(guardSlowT);
+    var b = guardBits();
+    if (b.more) b.more.hidden = true;
+    if (b.btn) b.btn.hidden = true;
+    if (b.sp) b.sp.hidden = false;
+    if (b.g) b.g.hidden = true;
+    guardSays('Getting your details&hellip;');
+  }
+  function bootLost() {
+    clearTimeout(guardSlowT);
+    bootLostCount++;
+    var b = guardBits();
+    $('#join').hidden = true;
+    $('#nameform').hidden = true;
+    guardSays('The page did not load.');
+    if (b.sp) b.sp.hidden = true;
+    if (b.more) {
+      b.more.textContent = 'Your work is safe. Click Try again.' +
+        (bootLostCount >= 2 ? ' If it still does not load, tell your teacher.' : '');
+      b.more.hidden = false;
+    }
+    if (b.btn) b.btn.hidden = false;
+    if (b.g) b.g.hidden = false;
+  }
+  /* Try again on the first load picks up where it stopped: once she is known
+     (and has a name) only the join and the mission board run again, so a name
+     she typed is never asked for twice. */
+  function bootRetry() {
+    if (bootHaveId && App.state.name) joinAndLoad(); else bootWhoami();
+  }
+
   App.boot = function () {
     initStars();
     App.state.classCode = App.classCode();
     wireChrome();
     if (!App.state.classCode) { showJoinLanding(); return; }
+    bootWhoami();
+  };
+
+  function bootWhoami() {
+    var my = guardWait('Getting your details&hellip;', bootRetry);
     App.call('whoami').then(function (r) {
-      if (!r || !r.ok) { showJoinLanding('Sign-in details did not load. Refresh to try again.'); return; }
+      if (!guardLive(my)) return;
+      if (!r || !r.ok) { bootLost(); return; }
       App.state.email = String(r.email || '');
-      App.state.name = String(r.name || '');
-      if (!App.state.name) { showNameForm(); return; }
+      App.state.name = String(r.name || App.state.name || '');
+      bootHaveId = true;
+      if (!App.state.name) { guardDone(); showNameForm(); return; }
       joinAndLoad();
     });
-  };
+  }
 
   function showJoinLanding(msg) {
     $('#guard').hidden = true;
@@ -547,25 +632,31 @@
       App.state.name = v;
       $('#name-go').disabled = true;
       $('#nameform').hidden = true;
-      $('#guard').hidden = false;
       joinAndLoad();
     };
   }
 
   function joinAndLoad() {
+    var my = guardWait('Getting your details&hellip;', bootRetry);
     try { localStorage.setItem('ks3dt-class', App.state.classCode); } catch (e) {}
     App.call('join', { name: App.state.name }).then(function (r) {
+      if (!guardLive(my)) return;
       if (!r || !r.ok) {
-        showJoinLanding(r && r.error === 'unknown-class'
-          ? 'That class link is not active. Check with your teacher.'
-          : 'Could not join just now. Refresh to try again.');
+        if (r && r.error === 'unknown-class') {
+          guardDone();
+          showJoinLanding('That class link is not active. Check with your teacher.');
+          return;
+        }
+        bootLost();
         return;
       }
       if (r.name) App.state.name = String(r.name);
       App.flushOutbox(); // identity is known: this pupil's queue only (AUDIT FIX)
+      guardStep(my);
       return App.refreshState().then(function (ok) {
-        if (!ok) { showJoinLanding('The mission board did not load. Refresh to try again.'); return; }
-        $('#guard').hidden = true;
+        if (!guardLive(my)) return;
+        if (!ok) { bootLost(); return; }
+        guardDone();
         maybeIntro(function () { showHub(); });
       });
     });
@@ -1596,12 +1687,13 @@
     /* Rule 42, no silent waits. The full-screen guard already covers the wait to
        open a lesson, but it was still saying "Getting your details" - the sign-in
        message - so the screen was telling her the wrong thing for five seconds.
-       Restored afterwards, because sign-in shares this overlay. */
-    guardSays('Opening your lesson&hellip;');
-    $('#guard').hidden = false;
+       Restored afterwards, because sign-in shares this overlay. V100: one
+       numbered attempt, so a slow fetch offers Try again and a late reply from
+       an earlier attempt can never open the lesson a second time. */
+    var my = guardWait('Opening your lesson&hellip;', function () { App.openLesson(lessonId, opts); });
     App.fetchContent(le.file).then(function (lesson) {
-      $('#guard').hidden = true;
-      guardSays('Getting your details&hellip;');
+      if (!guardLive(my)) return;
+      guardDone();
       App.state.lesson = lesson;
       App.state.lessonEntry = le;
       /* rule 97: pull this lesson's answer key in the background so every tap
@@ -1653,8 +1745,8 @@
         renderRail(); mountChunk();
       });
     }).catch(function () {
-      $('#guard').hidden = true;
-      guardSays('Getting your details&hellip;');
+      if (!guardLive(my)) return;
+      guardDone();
       App.toast('Could not load the lesson — check your connection and try again.');
     });
   };
@@ -1951,8 +2043,19 @@
     document.body.appendChild(ov);
     App.armButton(ov.querySelector('button'), function () {   // DFM 104
       ov.remove();
-      $('#guard').hidden = false;
-      App.refreshState().then(function () { $('#guard').hidden = true; showHub(); });
+      guardToHub();
+    });
+  }
+
+  /* Back to the hub after a lesson: the hub is shown whatever the reply (a lost
+     call keeps the board she already had), but a slow one now offers Try again
+     and only the newest attempt paints (V100). */
+  function guardToHub() {
+    var my = guardWait('Getting your details&hellip;', guardToHub);
+    App.refreshState().then(function () {
+      if (!guardLive(my)) return;
+      guardDone();
+      showHub();
     });
   }
 
@@ -1978,8 +2081,7 @@
         App.call('saveEvent', { lessonNum: String(App.state.lessonEntry.num), minDelta: Math.round(App.state.pendingMin) });
         App.state.pendingMin = 0;
       }
-      $('#guard').hidden = false;
-      App.refreshState().then(function () { $('#guard').hidden = true; showHub(); });
+      guardToHub();
     });
   };
 

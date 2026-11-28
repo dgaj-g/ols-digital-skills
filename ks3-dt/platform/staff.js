@@ -74,15 +74,30 @@
   }
   function clientTmin() { return Math.floor((Date.now() - EPOCH_MS) / 60000); }
 
+  /* V100 (28 Nov 2026, his live-walk rule: a forced lost or slow call on each
+     staff tab must show Loading and a Try again card, and a late reply must never
+     paint into a new view). Before this a lost call left one grey line and no
+     button, a slow one left the spinner up for ever, and a reply that came back
+     after the teacher had moved to another tab painted the OLD tab over the new
+     one. Every tab render (and the gate) starts a new view; adminCall drops any
+     reply that belongs to an earlier view; a pane still loading after
+     PANE_SLOW_MS gains Try again; a load that fails shows Try again (loadFailHtml). */
+  var viewSeq = 0, paneSlowT = null, PANE_SLOW_MS = 15000;
+  function loadFailHtml(msg) {
+    return errorHtml(msg) + '<button type="button" class="primary-btn" data-action="retry-tab">Try again</button>';
+  }
+
   /* ---------------- server call wrapper (passcode + a global expiry guard) ---------------- */
   function adminCall(sub, extra) {
     var payload = Object.assign({ passcode: pass, sub: sub }, extra || {});
+    var mine = viewSeq;
     return App.call('admin', payload).then(function (r) {
       if (r && r.error === 'bad-passcode' && pass) {
         lockPanel('The staff passcode has changed -- enter it again.');
         renderGate(lockMsg);
         lockMsg = '';
       }
+      if (mine !== viewSeq) return new Promise(function () {});   // a newer view owns the pane
       return r;
     });
   }
@@ -207,6 +222,8 @@
 
   /* ================= passcode gate ================= */
   function renderGate(msg) {
+    viewSeq++;                        // nothing still on its way may paint over the gate
+    clearTimeout(paneSlowT);
     var body = sb();
     body.innerHTML =
       '<p class="staff-lead">Enter the staff passcode to open the teacher tools.</p>' +
@@ -226,7 +243,17 @@
     if (!val) { input.focus(); return; }
     btn.disabled = true;
     busyStatus(msg, 'Checking');
+    /* V100: a slow check hands the button back after PANE_SLOW_MS, and only the
+       newest press may open the panel */
+    var mine = ++viewSeq;
+    var slowT = setTimeout(function () {
+      if (mine !== viewSeq || !document.body.contains(btn)) return;
+      btn.disabled = false;
+      plainStatus(msg, 'Still checking. Click Unlock to try again.');
+    }, PANE_SLOW_MS);
     App.call('admin', { passcode: val, sub: 'check' }).then(function (r) {
+      clearTimeout(slowT);
+      if (mine !== viewSeq) return;
       btn.disabled = false;
       if (r && r.ok) { pass = val; if (r.contentVersion && App.setContentVersion) App.setContentVersion(r.contentVersion); manifestCache = {}; startIdleWatch(); renderPanel(); return; }
       plainStatus(msg, (r && r.error === 'bad-passcode') ? 'That passcode was not recognised.' : 'Could not check the passcode -- please try again.');
@@ -247,6 +274,7 @@
   }
 
   function renderActiveTab() {
+    viewSeq++;                        // a new view: replies for the old one are dropped
     if (curTab === 'classes') { renderClasses(); return; }
     if (curTab === 'lessons') { renderLessons(); return; }
     if (curTab === 'live') { renderLive(); return; }
@@ -261,7 +289,18 @@
     var p = q('#staff-pane');
     if (!p) return null;
     p.innerHTML = '<div class="staff-tabpane is-active">' + html + '</div>';
-    return p.firstChild;
+    var node = p.firstChild;
+    clearTimeout(paneSlowT);
+    /* V100: a pane that is still only a spinner after PANE_SLOW_MS gains Try again */
+    if (/^<div class="panel-loading">/.test(html)) {
+      paneSlowT = setTimeout(function () {
+        var now = q('#staff-pane');
+        if (!now || now.firstChild !== node || node.querySelector('[data-action="retry-tab"]')) return;
+        node.insertAdjacentHTML('beforeend', '<p class="staff-status">This is taking a while. Click Try again.</p>' +
+          '<button type="button" class="primary-btn" data-action="retry-tab">Try again</button>');
+      }, PANE_SLOW_MS);
+    }
+    return node;
   }
 
   function requireClass(fn) {
@@ -405,7 +444,7 @@
   function renderClasses() {
     setPane(busyHtml('Loading classes'));
     adminCall('classes').then(function (r) {
-      if (!r || !r.ok) { setPane(errorHtml('Could not load the classes list.')); return; }
+      if (!r || !r.ok) { setPane(loadFailHtml('Could not load the classes list.')); return; }
       classesData = r;
       renderClassesFromCache();
     });
@@ -580,11 +619,11 @@
     requireClass(function () {
       setPane(busyHtml('Loading the lock grid'));
       adminCall('locks', { className: cls }).then(function (r) {
-        if (!r || !r.ok) { setPane(errorHtml('Could not load the lock grid for this class.')); return; }
+        if (!r || !r.ok) { setPane(loadFailHtml('Could not load the lock grid for this class.')); return; }
         locksData = r.locks;
         year = r.year || year;
         loadManifestForActiveClass().then(function (man) {
-          if (!man) { setPane(errorHtml('Could not load the lesson list.')); return; }
+          if (!man) { setPane(loadFailHtml('Could not load the lesson list.')); return; }
           renderLockGrid(man);
         });
       });
@@ -1096,11 +1135,11 @@
       var token = ++dashSeq;
       adminCall('dashboard', { className: cls }).then(function (r) {
         if (token !== dashSeq) return;
-        if (!r || !r.ok) { setPane(errorHtml('Could not load the dashboard for this class.')); return; }
+        if (!r || !r.ok) { setPane(loadFailHtml('Could not load the dashboard for this class.')); return; }
         dashData = r; year = r.year || year;
         loadManifestForActiveClass().then(function (man) {
           if (token !== dashSeq) return;
-          if (!man) { setPane(errorHtml('Could not load the lesson list.')); return; }
+          if (!man) { setPane(loadFailHtml('Could not load the lesson list.')); return; }
           liveByNum = {};
           (man.lessons || []).forEach(function (le) { liveByNum[String(le.num)] = le; });
           computeExitRightness(man, r.rows || []).then(function (rightMap) {
@@ -2578,11 +2617,11 @@
       var token = ++dashSeq;
       adminCall('dashboard', { className: cls }).then(function (r) {
         if (token !== dashSeq) return;
-        if (!r || !r.ok) { setPane(errorHtml('Could not load absence flags for this class.')); return; }
+        if (!r || !r.ok) { setPane(loadFailHtml('Could not load absence flags for this class.')); return; }
         dashData = r; year = r.year || year;
         loadManifestForActiveClass().then(function (man) {
           if (token !== dashSeq) return;
-          if (!man) { setPane(errorHtml('Could not load the lesson list.')); return; }
+          if (!man) { setPane(loadFailHtml('Could not load the lesson list.')); return; }
           renderAbsenceList(man);
         });
       });
@@ -2639,7 +2678,7 @@
       var token = ++dashSeq;
       adminCall('dashboard', { className: cls }).then(function (r) {
         if (token !== dashSeq) return;
-        if (!r || !r.ok) { setPane(errorHtml('Could not load teams for this class.')); return; }
+        if (!r || !r.ok) { setPane(loadFailHtml('Could not load teams for this class.')); return; }
         dashData = r; year = r.year || year;
         renderTeamsBoard();
       });
@@ -2794,7 +2833,7 @@
     requireClass(function () {
       setPane(busyHtml('Loading options'));
       adminCall('dashboard', { className: cls }).then(function (r) {
-        if (!r || !r.ok) { setPane(errorHtml('Could not load options for this class.')); return; }
+        if (!r || !r.ok) { setPane(loadFailHtml('Could not load options for this class.')); return; }
         dashData = r; year = r.year || year;
         renderOptionsForm(r.cfg);
       });
@@ -2876,10 +2915,10 @@
     requireClass(function () {
       setPane(busyHtml('Loading Cover Mode'));
       adminCall('dashboard', { className: cls }).then(function (r) {
-        if (!r || !r.ok) { setPane(errorHtml('Could not load Cover Mode for this class.')); return; }
+        if (!r || !r.ok) { setPane(loadFailHtml('Could not load Cover Mode for this class.')); return; }
         dashData = r; year = r.year || year;
         loadManifestForActiveClass().then(function (man) {
-          if (!man) { setPane(errorHtml('Could not load the lesson list.')); return; }
+          if (!man) { setPane(loadFailHtml('Could not load the lesson list.')); return; }
           renderCoverPane(man);
         });
       });
@@ -3458,6 +3497,7 @@
     switch (btn.getAttribute('data-action')) {
       case 'gate-go': gateGo(btn); break;
       case 'switch-tab': curTab = btn.getAttribute('data-tab'); renderPanel(); break;
+      case 'retry-tab': renderActiveTab(); break;
       case 'copy-link': App.copyText(App.classLink(btn.getAttribute('data-class'))); break;
       case 'show-qr': showQr(btn.getAttribute('data-class')); break;
       case 'select-class': cls = btn.getAttribute('data-class'); year = btn.getAttribute('data-year') || year; liveLessonNum = ''; renderClassesFromCache(); break;
