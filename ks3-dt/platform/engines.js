@@ -303,6 +303,15 @@
       if (PairKit._chT) { clearTimeout(PairKit._chT); PairKit._chT = null; }
       if (PairKit._qT) { clearTimeout(PairKit._qT); PairKit._qT = null; }
       PairKit._handler = null; PairKit._onPoll = null; PairKit._dock = null; PairKit._onEnd = null;
+      PairKit.clearPops();
+    },
+
+    /* A PAIRING CARD NEVER OUTLIVES ITS PART (28 Nov 2026 live walk). The NO PARTNER
+       card is on the page, not the card host, so a pupil who left the lesson while it
+       was up found it floating over Lesson 1. Every way out of a part (stop, a new
+       chunk, the hub) takes the partner / three / solo cards down with it. */
+    clearPops: function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.pair-pop'), function (p) { p.remove(); });
     },
 
     /* ---- THE FIRST-MEETING WORDINGS ARE THE LESSON'S, NOT THE ENGINE'S -----
