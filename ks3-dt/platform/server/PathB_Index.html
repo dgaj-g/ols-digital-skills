@@ -189,6 +189,9 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 10
   animation: spin 0.7s linear infinite; margin: 10px auto;
 }
 .guard-text { color: var(--muted-d); font-weight: 600; font-size: 1.04rem; letter-spacing: 0.02em; }
+/* V100: the lost / slow first-load line and its Try again button */
+.guard-more { color: var(--text-d); margin: 12px 0 0; line-height: 1.45; }
+.guard-retry { margin-top: 16px; }
 .join-title { font-size: 1.6rem; }
 .join-lead { color: var(--muted-d); }
 .join-fallback { color: #FFB3A6; font-weight: 600; }
@@ -4814,6 +4817,8 @@ window.OLS_ASSET_BASE = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/plat
     <img class="guard-crest" src="https://dgaj-g.github.io/ols-digital-skills/assets/crest.png" alt="Our Lady's Grammar School">
     <div class="guard-spinner"></div>
     <p class="guard-text">Getting your details&hellip;</p>
+    <p class="guard-more" id="guard-more" hidden></p>
+    <button id="guard-retry" class="primary-btn guard-retry" type="button" hidden>Try again</button>
   </div>
 </div>
 
@@ -5566,19 +5571,104 @@ window.OLS_TRANSPORT = {
     return { cur: cur, next: next };
   };
 
+  /* ---- V100 (28 Nov 2026, his live-walk rule: a forced lost or slow call on
+     every first load must show Loading and a Try again card) ----
+     The 28 Nov forced-call walk of V99 found two faults on the pupil's first load.
+     LOST: a pupil who came in on her CLASS link landed on the bare-link screen
+     ("ask your teacher for your class link") with "Refresh to try again" and no
+     button. SLOW: "Getting your details" stayed up for over a minute with no way
+     out. The same overlay covers opening a lesson and going back to the hub, and
+     a slow call there had no way out either.
+     Now every wait on the overlay is one numbered ATTEMPT (guardWait). A reply
+     that belongs to an older attempt is dropped (guardLive), so pressing Try
+     again while a slow reply is still on its way can never paint twice. A step
+     still waiting after GUARD_SLOW_MS shows Try again under the spinner; a lost
+     call on the first load shows the Try again card (bootLost). Only a class
+     link the server does not know still goes to the join screen: Try again
+     cannot fix that one. */
+  var GUARD_SLOW_MS = 20000;
+  var guardTry = 0, guardSlowT = null, bootLostCount = 0, bootHaveId = false;
+  function guardBits() {
+    var g = $('#guard');
+    return { g: g, sp: g && g.querySelector('.guard-spinner'), more: $('#guard-more'), btn: $('#guard-retry') };
+  }
+  function guardArmSlow(my) {
+    clearTimeout(guardSlowT);
+    guardSlowT = setTimeout(function () {
+      var b = guardBits();
+      if (my !== guardTry || !b.g || b.g.hidden || !b.more || !b.btn) return;
+      b.more.textContent = 'This is taking a while. Click Try again.';
+      b.more.hidden = false;
+      b.btn.hidden = false;
+    }, GUARD_SLOW_MS);
+  }
+  /* start a new attempt: the overlay shows `html` and its spinner; `retry` is what Try again runs */
+  function guardWait(html, retry) {
+    var my = ++guardTry, b = guardBits();
+    guardSays(html);
+    if (b.sp) b.sp.hidden = false;
+    if (b.more) b.more.hidden = true;
+    if (b.btn) { b.btn.hidden = true; b.btn.onclick = function () { b.btn.hidden = true; retry(); }; }
+    if (b.g) b.g.hidden = false;
+    guardArmSlow(my);
+    return my;
+  }
+  function guardLive(my) { return my === guardTry; }
+  /* a later step of the same attempt: the slow clock starts again */
+  function guardStep(my) { if (guardLive(my)) guardArmSlow(my); }
+  function guardDone() {
+    guardTry++;                       // nothing still on its way may paint after this
+    clearTimeout(guardSlowT);
+    var b = guardBits();
+    if (b.more) b.more.hidden = true;
+    if (b.btn) b.btn.hidden = true;
+    if (b.sp) b.sp.hidden = false;
+    if (b.g) b.g.hidden = true;
+    guardSays('Getting your details&hellip;');
+  }
+  function bootLost() {
+    clearTimeout(guardSlowT);
+    bootLostCount++;
+    var b = guardBits();
+    $('#join').hidden = true;
+    $('#nameform').hidden = true;
+    guardSays('The page did not load.');
+    if (b.sp) b.sp.hidden = true;
+    if (b.more) {
+      b.more.textContent = 'Your work is safe. Click Try again.' +
+        (bootLostCount >= 2 ? ' If it still does not load, tell your teacher.' : '');
+      b.more.hidden = false;
+    }
+    if (b.btn) b.btn.hidden = false;
+    if (b.g) b.g.hidden = false;
+  }
+  /* Try again on the first load picks up where it stopped: once she is known
+     (and has a name) only the join and the mission board run again, so a name
+     she typed is never asked for twice. */
+  function bootRetry() {
+    if (bootHaveId && App.state.name) joinAndLoad(); else bootWhoami();
+  }
+
   App.boot = function () {
     initStars();
     App.state.classCode = App.classCode();
     wireChrome();
     if (!App.state.classCode) { showJoinLanding(); return; }
+    bootWhoami();
+  };
+
+  function bootWhoami() {
+    var my = guardWait('Getting your details&hellip;', bootRetry);
     App.call('whoami').then(function (r) {
-      if (!r || !r.ok) { showJoinLanding('Sign-in details did not load. Refresh to try again.'); return; }
+      if (!guardLive(my)) return;
+      if (!r || !r.ok) { bootLost(); return; }
       App.state.email = String(r.email || '');
-      App.state.name = String(r.name || '');
-      if (!App.state.name) { showNameForm(); return; }
+      App.state.name = String(r.name || App.state.name || '');
+      bootHaveId = true;
+      if (!App.state.name) { guardDone(); showNameForm(); return; }
       joinAndLoad();
     });
-  };
+  }
 
   function showJoinLanding(msg) {
     $('#guard').hidden = true;
@@ -5594,25 +5684,31 @@ window.OLS_TRANSPORT = {
       App.state.name = v;
       $('#name-go').disabled = true;
       $('#nameform').hidden = true;
-      $('#guard').hidden = false;
       joinAndLoad();
     };
   }
 
   function joinAndLoad() {
+    var my = guardWait('Getting your details&hellip;', bootRetry);
     try { localStorage.setItem('ks3dt-class', App.state.classCode); } catch (e) {}
     App.call('join', { name: App.state.name }).then(function (r) {
+      if (!guardLive(my)) return;
       if (!r || !r.ok) {
-        showJoinLanding(r && r.error === 'unknown-class'
-          ? 'That class link is not active. Check with your teacher.'
-          : 'Could not join just now. Refresh to try again.');
+        if (r && r.error === 'unknown-class') {
+          guardDone();
+          showJoinLanding('That class link is not active. Check with your teacher.');
+          return;
+        }
+        bootLost();
         return;
       }
       if (r.name) App.state.name = String(r.name);
       App.flushOutbox(); // identity is known: this pupil's queue only (AUDIT FIX)
+      guardStep(my);
       return App.refreshState().then(function (ok) {
-        if (!ok) { showJoinLanding('The mission board did not load. Refresh to try again.'); return; }
-        $('#guard').hidden = true;
+        if (!guardLive(my)) return;
+        if (!ok) { bootLost(); return; }
+        guardDone();
         maybeIntro(function () { showHub(); });
       });
     });
@@ -6643,12 +6739,13 @@ window.OLS_TRANSPORT = {
     /* Rule 42, no silent waits. The full-screen guard already covers the wait to
        open a lesson, but it was still saying "Getting your details" - the sign-in
        message - so the screen was telling her the wrong thing for five seconds.
-       Restored afterwards, because sign-in shares this overlay. */
-    guardSays('Opening your lesson&hellip;');
-    $('#guard').hidden = false;
+       Restored afterwards, because sign-in shares this overlay. V100: one
+       numbered attempt, so a slow fetch offers Try again and a late reply from
+       an earlier attempt can never open the lesson a second time. */
+    var my = guardWait('Opening your lesson&hellip;', function () { App.openLesson(lessonId, opts); });
     App.fetchContent(le.file).then(function (lesson) {
-      $('#guard').hidden = true;
-      guardSays('Getting your details&hellip;');
+      if (!guardLive(my)) return;
+      guardDone();
       App.state.lesson = lesson;
       App.state.lessonEntry = le;
       /* rule 97: pull this lesson's answer key in the background so every tap
@@ -6700,8 +6797,8 @@ window.OLS_TRANSPORT = {
         renderRail(); mountChunk();
       });
     }).catch(function () {
-      $('#guard').hidden = true;
-      guardSays('Getting your details&hellip;');
+      if (!guardLive(my)) return;
+      guardDone();
       App.toast('Could not load the lesson \u2014 check your connection and try again.');
     });
   };
@@ -6998,8 +7095,19 @@ window.OLS_TRANSPORT = {
     document.body.appendChild(ov);
     App.armButton(ov.querySelector('button'), function () {   // DFM 104
       ov.remove();
-      $('#guard').hidden = false;
-      App.refreshState().then(function () { $('#guard').hidden = true; showHub(); });
+      guardToHub();
+    });
+  }
+
+  /* Back to the hub after a lesson: the hub is shown whatever the reply (a lost
+     call keeps the board she already had), but a slow one now offers Try again
+     and only the newest attempt paints (V100). */
+  function guardToHub() {
+    var my = guardWait('Getting your details&hellip;', guardToHub);
+    App.refreshState().then(function () {
+      if (!guardLive(my)) return;
+      guardDone();
+      showHub();
     });
   }
 
@@ -7025,8 +7133,7 @@ window.OLS_TRANSPORT = {
         App.call('saveEvent', { lessonNum: String(App.state.lessonEntry.num), minDelta: Math.round(App.state.pendingMin) });
         App.state.pendingMin = 0;
       }
-      $('#guard').hidden = false;
-      App.refreshState().then(function () { $('#guard').hidden = true; showHub(); });
+      guardToHub();
     });
   };
 
@@ -19575,15 +19682,30 @@ window.OLS_TRANSPORT = {
   }
   function clientTmin() { return Math.floor((Date.now() - EPOCH_MS) / 60000); }
 
+  /* V100 (28 Nov 2026, his live-walk rule: a forced lost or slow call on each
+     staff tab must show Loading and a Try again card, and a late reply must never
+     paint into a new view). Before this a lost call left one grey line and no
+     button, a slow one left the spinner up for ever, and a reply that came back
+     after the teacher had moved to another tab painted the OLD tab over the new
+     one. Every tab render (and the gate) starts a new view; adminCall drops any
+     reply that belongs to an earlier view; a pane still loading after
+     PANE_SLOW_MS gains Try again; a load that fails shows Try again (loadFailHtml). */
+  var viewSeq = 0, paneSlowT = null, PANE_SLOW_MS = 15000;
+  function loadFailHtml(msg) {
+    return errorHtml(msg) + '<button type="button" class="primary-btn" data-action="retry-tab">Try again</button>';
+  }
+
   /* ---------------- server call wrapper (passcode + a global expiry guard) ---------------- */
   function adminCall(sub, extra) {
     var payload = Object.assign({ passcode: pass, sub: sub }, extra || {});
+    var mine = viewSeq;
     return App.call('admin', payload).then(function (r) {
       if (r && r.error === 'bad-passcode' && pass) {
         lockPanel('The staff passcode has changed -- enter it again.');
         renderGate(lockMsg);
         lockMsg = '';
       }
+      if (mine !== viewSeq) return new Promise(function () {});   // a newer view owns the pane
       return r;
     });
   }
@@ -19708,6 +19830,8 @@ window.OLS_TRANSPORT = {
 
   /* ================= passcode gate ================= */
   function renderGate(msg) {
+    viewSeq++;                        // nothing still on its way may paint over the gate
+    clearTimeout(paneSlowT);
     var body = sb();
     body.innerHTML =
       '<p class="staff-lead">Enter the staff passcode to open the teacher tools.</p>' +
@@ -19727,7 +19851,17 @@ window.OLS_TRANSPORT = {
     if (!val) { input.focus(); return; }
     btn.disabled = true;
     busyStatus(msg, 'Checking');
+    /* V100: a slow check hands the button back after PANE_SLOW_MS, and only the
+       newest press may open the panel */
+    var mine = ++viewSeq;
+    var slowT = setTimeout(function () {
+      if (mine !== viewSeq || !document.body.contains(btn)) return;
+      btn.disabled = false;
+      plainStatus(msg, 'Still checking. Click Unlock to try again.');
+    }, PANE_SLOW_MS);
     App.call('admin', { passcode: val, sub: 'check' }).then(function (r) {
+      clearTimeout(slowT);
+      if (mine !== viewSeq) return;
       btn.disabled = false;
       if (r && r.ok) { pass = val; if (r.contentVersion && App.setContentVersion) App.setContentVersion(r.contentVersion); manifestCache = {}; startIdleWatch(); renderPanel(); return; }
       plainStatus(msg, (r && r.error === 'bad-passcode') ? 'That passcode was not recognised.' : 'Could not check the passcode -- please try again.');
@@ -19748,6 +19882,7 @@ window.OLS_TRANSPORT = {
   }
 
   function renderActiveTab() {
+    viewSeq++;                        // a new view: replies for the old one are dropped
     if (curTab === 'classes') { renderClasses(); return; }
     if (curTab === 'lessons') { renderLessons(); return; }
     if (curTab === 'live') { renderLive(); return; }
@@ -19762,7 +19897,18 @@ window.OLS_TRANSPORT = {
     var p = q('#staff-pane');
     if (!p) return null;
     p.innerHTML = '<div class="staff-tabpane is-active">' + html + '</div>';
-    return p.firstChild;
+    var node = p.firstChild;
+    clearTimeout(paneSlowT);
+    /* V100: a pane that is still only a spinner after PANE_SLOW_MS gains Try again */
+    if (/^<div class="panel-loading">/.test(html)) {
+      paneSlowT = setTimeout(function () {
+        var now = q('#staff-pane');
+        if (!now || now.firstChild !== node || node.querySelector('[data-action="retry-tab"]')) return;
+        node.insertAdjacentHTML('beforeend', '<p class="staff-status">This is taking a while. Click Try again.</p>' +
+          '<button type="button" class="primary-btn" data-action="retry-tab">Try again</button>');
+      }, PANE_SLOW_MS);
+    }
+    return node;
   }
 
   function requireClass(fn) {
@@ -19906,7 +20052,7 @@ window.OLS_TRANSPORT = {
   function renderClasses() {
     setPane(busyHtml('Loading classes'));
     adminCall('classes').then(function (r) {
-      if (!r || !r.ok) { setPane(errorHtml('Could not load the classes list.')); return; }
+      if (!r || !r.ok) { setPane(loadFailHtml('Could not load the classes list.')); return; }
       classesData = r;
       renderClassesFromCache();
     });
@@ -20081,11 +20227,11 @@ window.OLS_TRANSPORT = {
     requireClass(function () {
       setPane(busyHtml('Loading the lock grid'));
       adminCall('locks', { className: cls }).then(function (r) {
-        if (!r || !r.ok) { setPane(errorHtml('Could not load the lock grid for this class.')); return; }
+        if (!r || !r.ok) { setPane(loadFailHtml('Could not load the lock grid for this class.')); return; }
         locksData = r.locks;
         year = r.year || year;
         loadManifestForActiveClass().then(function (man) {
-          if (!man) { setPane(errorHtml('Could not load the lesson list.')); return; }
+          if (!man) { setPane(loadFailHtml('Could not load the lesson list.')); return; }
           renderLockGrid(man);
         });
       });
@@ -20597,11 +20743,11 @@ window.OLS_TRANSPORT = {
       var token = ++dashSeq;
       adminCall('dashboard', { className: cls }).then(function (r) {
         if (token !== dashSeq) return;
-        if (!r || !r.ok) { setPane(errorHtml('Could not load the dashboard for this class.')); return; }
+        if (!r || !r.ok) { setPane(loadFailHtml('Could not load the dashboard for this class.')); return; }
         dashData = r; year = r.year || year;
         loadManifestForActiveClass().then(function (man) {
           if (token !== dashSeq) return;
-          if (!man) { setPane(errorHtml('Could not load the lesson list.')); return; }
+          if (!man) { setPane(loadFailHtml('Could not load the lesson list.')); return; }
           liveByNum = {};
           (man.lessons || []).forEach(function (le) { liveByNum[String(le.num)] = le; });
           computeExitRightness(man, r.rows || []).then(function (rightMap) {
@@ -22079,11 +22225,11 @@ window.OLS_TRANSPORT = {
       var token = ++dashSeq;
       adminCall('dashboard', { className: cls }).then(function (r) {
         if (token !== dashSeq) return;
-        if (!r || !r.ok) { setPane(errorHtml('Could not load absence flags for this class.')); return; }
+        if (!r || !r.ok) { setPane(loadFailHtml('Could not load absence flags for this class.')); return; }
         dashData = r; year = r.year || year;
         loadManifestForActiveClass().then(function (man) {
           if (token !== dashSeq) return;
-          if (!man) { setPane(errorHtml('Could not load the lesson list.')); return; }
+          if (!man) { setPane(loadFailHtml('Could not load the lesson list.')); return; }
           renderAbsenceList(man);
         });
       });
@@ -22140,7 +22286,7 @@ window.OLS_TRANSPORT = {
       var token = ++dashSeq;
       adminCall('dashboard', { className: cls }).then(function (r) {
         if (token !== dashSeq) return;
-        if (!r || !r.ok) { setPane(errorHtml('Could not load teams for this class.')); return; }
+        if (!r || !r.ok) { setPane(loadFailHtml('Could not load teams for this class.')); return; }
         dashData = r; year = r.year || year;
         renderTeamsBoard();
       });
@@ -22295,7 +22441,7 @@ window.OLS_TRANSPORT = {
     requireClass(function () {
       setPane(busyHtml('Loading options'));
       adminCall('dashboard', { className: cls }).then(function (r) {
-        if (!r || !r.ok) { setPane(errorHtml('Could not load options for this class.')); return; }
+        if (!r || !r.ok) { setPane(loadFailHtml('Could not load options for this class.')); return; }
         dashData = r; year = r.year || year;
         renderOptionsForm(r.cfg);
       });
@@ -22377,10 +22523,10 @@ window.OLS_TRANSPORT = {
     requireClass(function () {
       setPane(busyHtml('Loading Cover Mode'));
       adminCall('dashboard', { className: cls }).then(function (r) {
-        if (!r || !r.ok) { setPane(errorHtml('Could not load Cover Mode for this class.')); return; }
+        if (!r || !r.ok) { setPane(loadFailHtml('Could not load Cover Mode for this class.')); return; }
         dashData = r; year = r.year || year;
         loadManifestForActiveClass().then(function (man) {
-          if (!man) { setPane(errorHtml('Could not load the lesson list.')); return; }
+          if (!man) { setPane(loadFailHtml('Could not load the lesson list.')); return; }
           renderCoverPane(man);
         });
       });
@@ -22959,6 +23105,7 @@ window.OLS_TRANSPORT = {
     switch (btn.getAttribute('data-action')) {
       case 'gate-go': gateGo(btn); break;
       case 'switch-tab': curTab = btn.getAttribute('data-tab'); renderPanel(); break;
+      case 'retry-tab': renderActiveTab(); break;
       case 'copy-link': App.copyText(App.classLink(btn.getAttribute('data-class'))); break;
       case 'show-qr': showQr(btn.getAttribute('data-class')); break;
       case 'select-class': cls = btn.getAttribute('data-class'); year = btn.getAttribute('data-year') || year; liveLessonNum = ''; renderClassesFromCache(); break;
