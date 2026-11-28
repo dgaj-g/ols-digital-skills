@@ -34,7 +34,7 @@
   }
   if (!EMB || H.pair) start(EMB ? H.pair : null);
   var $ = function (id) { return document.getElementById(id); };
-  var el = { app: $('app'), pills: $('pills'), coins: $('coins'), latebtn: $('latebtn'), pausebtn: $('pausebtn'), banner: $('banner'), stepstrip: $('stepstrip'), job: $('job'),
+  var el = { app: $('app'), codemore: $('codemore'), codeup: $('codeup'), pills: $('pills'), coins: $('coins'), latebtn: $('latebtn'), pausebtn: $('pausebtn'), banner: $('banner'), stepstrip: $('stepstrip'), job: $('job'),
     headcode: $('headcode'), gutter: $('gutter'), view: $('view'), ed: $('ed'), run: $('run'), means: $('means'), headcon: $('headcon'), con: $('con'),
     bay: $('bay'), help: $('help'), look: $('look'), late: $('late'), rocks: $('rocks'), crew: $('crew'), helpbtn: $('helpbtn'), sigbtn: $('sigbtn'), sig: $('sig'), helpsign: $('helpsign'), cards: $('cards'), partner: $('partner'),
     page: $('page'), card: $('card'), tour: $('tour'), ring: $('ring'), tcard: $('tcard'), curtain: $('curtain'), linkbar: $('linkbar'), toast: $('toast') };
@@ -120,7 +120,12 @@
     if (f.step === 'point') {
       var k = kind === 'red' ? 'red' : kind === 'silent' ? 'silent' : 'none';
       var mineP = f.picks[SEAT], theirs = others().map(function (s) { return f.picks[s]; }).filter(function (v) { return v != null; })[0];
+      // an IndentationError's red ends "after function definition on line 8", so its last line number is the def line, not the fault
+      var er0 = f.lastRun && (f.lastRun.error || (f.lastRun.run && f.lastRun.run.error));
+      if (k === 'red' && er0 && er0.type === 'IndentationError') k = 'red.indent';
       if (f.wrongAgreed && mineP == null) return str(k === 'red' ? 'job.point.wrong' : 'job.point.wrong.' + k);
+      // two different picks: both screens name both lines, so nobody waits on the other (fault 45)
+      if (!solo && mineP != null && theirs != null && mineP !== theirs) return str('job.point.differ', { a: mineP, b: theirs });
       if (!solo && mineP != null) return str('job.point.mine', { n: mineP });
       if (!solo && theirs != null) return str('job.point.theirs', { n: theirs });
       return str(solo ? 'job.point.' + k + '.solo' : 'job.point.' + k);
@@ -161,6 +166,7 @@
     var redLine = f && f.step !== 'run' && f.kind === 'red' ? f.right : null;
     for (var i = 1; i <= ls.length; i++) gh += '<div class="' + (i === redLine && (f.step === 'point' || f.step === 'fix') ? 'b' : '') + '">' + i + '</div>';
     setHtml(el.gutter, gh);
+    var wasTop = codeBox().scrollTop;
     el.ed.classList.toggle('hide', !ed); el.view.classList.toggle('hide', ed);
     if (ed) {
       if (document.activeElement !== el.ed && el.ed.value !== src) el.ed.value = src;
@@ -187,13 +193,51 @@
       else if (f.kind === 'none') means = str('means.none');
     }
     el.means.textContent = means;
-    syncGutter();
+    if (codeBox().scrollTop !== wasTop) codeBox().scrollTop = wasTop;   // the box that swapped in keeps her place
+    syncGutter(); codeCue();
   }
   /* the line numbers sit in their own column, so they follow whichever code box is showing as it scrolls */
   function codeBox() { return el.ed.classList.contains('hide') ? el.view : el.ed; }
   function syncGutter() { el.gutter.scrollTop = codeBox().scrollTop; }
-  el.view.addEventListener('scroll', syncGutter);
-  el.ed.addEventListener('scroll', syncGutter);
+  el.view.addEventListener('scroll', function () { syncGutter(); codeCue(); });
+  el.ed.addEventListener('scroll', function () { syncGutter(); codeCue(); });
+  /* a code box taller than the frame says so: "More code below" (fault 43); a click on it scrolls on */
+  function codeCue() {
+    var b = codeBox(), below = b.scrollHeight - b.clientHeight - b.scrollTop > 4, above = b.scrollTop > 4;
+    el.codemore.textContent = below ? str('code.more.down') : ''; el.codemore.classList.toggle('show', below);
+    el.codeup.textContent = above ? str('code.more.up') : ''; el.codeup.classList.toggle('show', above);
+  }
+  el.codemore.addEventListener('click', function () { var b = codeBox(); b.scrollTop += Math.max(42, b.clientHeight - 42); });
+  el.codeup.addEventListener('click', function () { var b = codeBox(); b.scrollTop -= Math.max(42, b.clientHeight - 42); });
+  /* the line a step, a Help card or "Show where" is about moves into the middle of the box if it is out of sight (faults 48, 49) */
+  function showLine(n) {
+    var b = codeBox(); if (!n || b.scrollHeight <= b.clientHeight + 2) return;
+    var y, lh = 21;
+    if (b === el.view) { var r = el.view.querySelector('.ln[data-n="' + n + '"]'); if (!r) return; y = r.getBoundingClientRect().top - b.getBoundingClientRect().top - b.clientTop + b.scrollTop; }
+    else { var cs = getComputedStyle(b); lh = parseFloat(cs.lineHeight) || 21; y = (parseFloat(cs.paddingTop) || 0) + (n - 1) * lh; }
+    if (y >= b.scrollTop && y + lh <= b.scrollTop + b.clientHeight) return;   // already in sight: never jump
+    b.scrollTop = Math.max(0, y - b.clientHeight / 2 + lh / 2); syncGutter(); codeCue();
+  }
+  function whereLine(f) {
+    var ls = f.src.split('\n'), n;
+    if (f.kind === 'red') return f.right;
+    if (f.kind === 'silent') { n = ls.length; while (n > 1 && !ls[n - 1].trim()) n--; return n; }
+    var d = ls.findIndex(function (l) { return /^def bearing/.test(l); });
+    n = ls.findIndex(function (l, i) { return i > d && /print\(/.test(l); });
+    return n >= 0 ? n + 1 : null;
+  }
+  function keepLine(f) {
+    if (!f) { L.lineKey = ''; return; }
+    var help = el.help.classList.contains('show') ? ((el.help.querySelector('b.top') || el.help).textContent || '') : '';
+    var inc = E.sigState(st, SEAT).inc, where = inc && inc.s !== 'stuck' ? inc : null;
+    var key = [f.no, f.step, help, where ? where.id : ''].join('|');
+    if (key === L.lineKey) return; L.lineKey = key;
+    var m = help.match(/line (\d+)/i), n = null;
+    if (where) n = whereLine(f);
+    else if (m) n = +m[1];
+    else if (f.step === 'fix' || (f.step === 'point' && f.kind === 'red')) n = f.right;   // a silent or none Point gives nothing away
+    showLine(n);
+  }
   el.gutter.addEventListener('wheel', function (e) { var b = codeBox(); if (b.scrollHeight > b.clientHeight) { e.preventDefault(); b.scrollTop += e.deltaY; } }, { passive: false });
   el.ed.addEventListener('input', function () {
     pendingText = el.ed.value; clearTimeout(textTimer); textTimer = setTimeout(flushText, 150);
@@ -204,6 +248,10 @@
   }
   el.ed.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); var a = el.ed.selectionStart, z = el.ed.selectionEnd, v = el.ed.value, ins = '\n' + enterIndent(v.slice(v.lastIndexOf('\n', a - 1) + 1, a)); el.ed.value = v.slice(0, a) + ins + v.slice(z); el.ed.selectionStart = el.ed.selectionEnd = a + ins.length; el.ed.dispatchEvent(new Event('input')); return; }
+    if (e.key === 'Backspace' && !e.isComposing && el.ed.selectionStart === el.ed.selectionEnd) {   // in the indent, one press takes one level (fault 46)
+      var a2 = el.ed.selectionStart, v2 = el.ed.value, before = v2.slice(v2.lastIndexOf('\n', a2 - 1) + 1, a2);
+      if (before.length >= 2 && /^ +$/.test(before)) { e.preventDefault(); var cut = before.length % 4 || 4; el.ed.value = v2.slice(0, a2 - cut) + v2.slice(a2); el.ed.selectionStart = el.ed.selectionEnd = a2 - cut; el.ed.dispatchEvent(new Event('input')); return; }
+    }
     if (e.key === 'Tab') { e.preventDefault(); var s = el.ed.selectionStart, t = el.ed.selectionEnd; el.ed.value = el.ed.value.slice(0, s) + '    ' + el.ed.value.slice(t); el.ed.selectionStart = el.ed.selectionEnd = s + 4; el.ed.dispatchEvent(new Event('input')); }
   });
   el.run.addEventListener('click', function () { if (!el.run.disabled) send('run', {}); });
@@ -316,7 +364,8 @@
   }
   el.curtain.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.getAttribute('data-act') === 'carry') send('carry', {}); else { L.tour = { i: 0, again: true }; send('carry', {}); } });
   function renderLink() {
-    if (MODE === 'solo') { el.linkbar.classList.remove('show'); return; }
+    // solo, or the story is home (her partner has gone on to the questions): no partner bar (fault 54)
+    if (MODE === 'solo' || (st && st.phase === 'home')) { el.linkbar.className = ''; document.body.classList.remove('linkon'); return; }
     var seen = others().some(function (s) { return live.quiet(s, 1e12) !== null; });
     if (!seen && L.pairOpenedAt != null && Date.now() - L.pairOpenedAt > T.LINK / K) L.linkLost = true;
     if (seen && L.linkLost) { L.linkLost = false; toast(str('link.back')); }
@@ -329,9 +378,11 @@
   }
 
   /* ---------- the tour ---------- */
-  var TOUR = [{ t: 'code', k: MODE === 'solo' ? 'tour.1.solo' : 'tour.1' }, { t: 'conwrap', k: 'tour.2' }, { t: 'baywrap', k: 'tour.3' }, { t: 'steps', k: 'tour.4a', k2: 'tour.4b' }, { t: 'helpgo', k: MODE === 'solo' ? 'tour.5.solo' : 'tour.5', k2: MODE === 'solo' ? null : 'tour.5b' }];
+  // built each time from the mode now: the platform's pair arrives by message after load (fault 42)
+  function tourSteps() { var so = MODE === 'solo'; return [{ t: 'code', k: so ? 'tour.1.solo' : 'tour.1' }, { t: 'conwrap', k: 'tour.2' }, { t: 'baywrap', k: 'tour.3' }, { t: 'steps', k: 'tour.4a', k2: 'tour.4b' }, { t: 'helpgo', k: so ? 'tour.5.solo' : 'tour.5', k2: so ? null : 'tour.5b' }]; }
   function renderTour(on) {
     if (!on) { el.tour.classList.remove('show'); return; }
+    var TOUR = tourSteps();
     var i = Math.min(L.tour.i, TOUR.length - 1), step = TOUR[i];
     if (innerWidth < 980 && L.tour.seen !== i) { L.tour.seen = i; $(step.t).scrollIntoView({ block: 'center' }); }   // one column: bring the target into view
     var tg = $(step.t).getBoundingClientRect(), W = innerWidth, H = innerHeight;
@@ -436,6 +487,14 @@
     h += '</div><div class="row"><button class="btn" data-act="five">' + str('home.btn') + '</button><button class="ghost" data-act="extras">' + str('home.extras') + '</button></div>';
     setPage('home', h);
   }
+  function extraCon(last) {
+    if (!last) return '';
+    var h = conHtml(last.console, '');
+    (last.effects || []).forEach(function (e) { h += (h ? '\n' : '') + esc(str('extras.fx.' + e.fx, { v: e.v })); });
+    if (last.red) h += (h ? '\n' : '') + '<span class="r">' + esc(last.red) + '</span>';
+    else if (!last.fixed) h += (h ? '\n' : '') + '<span class="nf">' + esc(str('extras.notyet')) + '</span>';
+    return h;
+  }
   function pageExtras() {
     var X = st.extras[SEAT], h = '<h1>' + str('extras.line') + '</h1>';
     if (!L.extra.id) {
@@ -446,8 +505,8 @@
     }
     var x = PR.EXTRAS.filter(function (q) { return q.id === L.extra.id; })[0], last = X.last && X.last.id === x.id ? X.last : null;
     h += '<p class="line"><b>' + str('extras.' + x.id) + '</b></p><textarea class="xed" id="xed" spellcheck="false">' + esc(L.extra.src) + '</textarea><div class="row"><button class="btn" data-act="xrun">' + str('run') + '</button><button class="ghost" data-act="xback">' + str('extras.back') + '</button></div>';
-    h += '<div class="con">' + (last ? conHtml(last.console, last.red) : '') + '</div><div class="verdict">' + (last && last.fixed ? str('extras.fixed') : '') + '</div>';
-    if (L.pageKey !== 'x' + x.id) { setPage('x' + x.id, h); } else { var c = el.page.querySelector('.con'), v = el.page.querySelector('.verdict'); c.innerHTML = last ? conHtml(last.console, last.red) : ''; v.textContent = last && last.fixed ? str('extras.fixed') : ''; }
+    h += '<div class="con">' + extraCon(last) + '</div><div class="verdict">' + (last && last.fixed ? str('extras.fixed') : '') + '</div>';
+    if (L.pageKey !== 'x' + x.id) { setPage('x' + x.id, h); } else { var c = el.page.querySelector('.con'), v = el.page.querySelector('.verdict'); c.innerHTML = extraCon(last); v.textContent = last && last.fixed ? str('extras.fixed') : ''; }
   }
   el.page.addEventListener('click', function (e) {
     var b = e.target.closest('button'), ln = e.target.closest('.prog.ask .ln');
@@ -541,7 +600,7 @@
     // the hour layout (tour or chapter)
     el.page.classList.remove('show'); el.app.classList.remove('hide'); L.pageKey = '';
     renderStrip(); renderSteps(stage === 'tour' ? null : f); el.job.textContent = stage === 'tour' ? '' : jobLine(f);
-    renderCard(f); renderCode(stage === 'tour' ? null : f); renderBaySide(stage === 'tour' ? null : f);
+    renderCard(f); renderCode(stage === 'tour' ? null : f); renderBaySide(stage === 'tour' ? null : f); keepLine(stage === 'tour' ? null : f);
     renderTour(stage === 'tour' || L.tour.again);
     if (stage === 'tour') { el.run.disabled = true; el.run.textContent = str('run'); el.helpbtn.classList.remove('hide', 'urgent'); el.helpbtn.classList.add('demo'); el.helpsign.textContent = str(isSolo() ? 'help.sign.solo' : 'help.sign'); setHtml(el.cards, cardsHtml(false, null)); el.crew.textContent = ''; }
     watchRocks();

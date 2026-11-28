@@ -8,6 +8,8 @@
 
   var Engines = global.Engines = {};
   var esc = function (s) { return App.esc(s); };
+  /* the job line follows the screen inside a part (V99) */
+  var sayJob = function (job, steps) { if (App.showMe && App.showMe.say) App.showMe.say(job, steps); };
   /* Resolve repo-relative asset paths through App.asset so engine-rendered media
      works under the hosted (googleusercontent) origin too. Absolute URLs pass through. */
   var asset = function (p) { return /^https?:/i.test(String(p)) ? p : App.asset(p); };
@@ -299,6 +301,7 @@
     },
 
     stop: function () {
+      PairKit._stopGen = (PairKit._stopGen || 0) + 1;
       if (PairKit._pollT) { clearTimeout(PairKit._pollT); PairKit._pollT = null; }
       if (PairKit._chT) { clearTimeout(PairKit._chT); PairKit._chT = null; }
       if (PairKit._qT) { clearTimeout(PairKit._qT); PairKit._qT = null; }
@@ -1052,7 +1055,9 @@
          not as a chain of fragments buried in prose. Both fields are optional
          and no other engine passes them, so every other lesson's intro card
          renders byte-identically (locked in qa-l4-visual). */
-      (opts.steps && opts.steps.length
+      /* one step is a sentence, not a list: a lone "1." reads as if more are missing (V99, live walks J2 L3 + J3 L3) */
+      (opts.steps && opts.steps.length === 1 ? '<p class="intro-lead">' + fmtBold(opts.steps[0]) + '</p>' : '') +
+      (opts.steps && opts.steps.length > 1
         /* stepsClass is OPT-IN and defaults to the class Lesson 4 already uses,
            so the locked case board renders byte-identically (DFM 176). The J2
            inspection asks for its own, because on a centred card the shared one
@@ -3140,7 +3145,7 @@
 
       function gate() {
         if (!autoPair) { mode = (ctx.catchup || ctx.review) ? 'solo' : 'social'; begin(); return; }
-        PairKit.ensure(ctx, host, function (m) { mode = m; begin(); });
+        PairKit.ensure(ctx, host, function (m) { mode = m; begin(); }, cfg.words || null);
       }
 
       function begin() {
@@ -3411,6 +3416,9 @@
             '<ul class="vault-why">' + why + '</ul>' +
             '<button class="primary-btn" type="button">One more thing&hellip;</button></div>');
           host.appendChild(d);
+          var dj = cfg.debriefJobs || {};
+          var dsw = dj.whySteps || [];
+          sayJob(dj.why || 'Read why each file goes in its folder.', [dsw[0] || 'Read the line beside each file.', dsw[1] || 'Click One more thing.']);
           d.querySelector('button').onclick = function () {
             host.innerHTML = '';
             // the debrief must narrate what ACTUALLY happened this run:
@@ -3422,10 +3430,14 @@
               cfg.debrief.sync;
             var s1 = el('<div class="card sync-card"><span class="sync-badge">SYNCHRONOUS</span><p>' + esc(syncText) + '</p><button class="primary-btn" type="button">And the flip side&hellip;</button></div>');
             host.appendChild(s1);
+            var dss = dj.syncSteps || [];
+            sayJob(dj.sync || 'Read what SYNCHRONOUS means.', [dss[0] || 'Read the card.', dss[1] || 'Click And the flip side.']);
             s1.querySelector('button').onclick = function () {
               host.innerHTML = '';
               var s2 = el('<div class="card sync-card async"><span class="sync-badge">ASYNCHRONOUS</span><p>' + esc(cfg.debrief.async) + '</p><button class="primary-btn" type="button">Claim the badge</button></div>');
               host.appendChild(s2);
+              var dsa = dj.asyncSteps || [];
+              sayJob(dj.async || 'Read what ASYNCHRONOUS means, then claim the badge.', [dsa[0] || 'Read the card.', dsa[1] || 'Click Claim the badge.']);
               s2.querySelector('button').onclick = function () {
                 var badge = Object.assign({}, ctx.chunk.badge, { xp: xp });
                 ctx.awardBadge(badge, 'vault=' + firstTryRight + '/' + cfg.files.length).then(function () { ctx.next(); });
@@ -4138,6 +4150,8 @@
               '<button class="ghost-btn se-finish" type="button">' + esc(cfg.finishLabel || 'Finish') + '</button></div>'
               : '<button class="primary-btn" type="button">Finish the lesson</button>') + '</div>');
           host.appendChild(done);
+          var dsd = cfg.doneSteps || [];
+          sayJob(cfg.doneJob || 'Read your results, then click the button at the bottom.', [dsd[0] || 'Read each answer and why.', dsd[1] || 'Click the button at the bottom.']);
           if (cfg.flightLabel) {
             App.armButton(done.querySelector('.se-flight'), function () { ctx.next(); });
             App.armButton(done.querySelector('.se-finish'), function () { App.finishLesson(); });
@@ -6093,6 +6107,20 @@
         });
       }
 
+      /* A KNOWN TRAP GETS ITS OWN WORDS (V99, fault 36), on every pyrun card
+         that marks a run: the typed editor AND the click-the-lines tray (the
+         extras' Job 2 is a tray card). Opt-in per build through
+         b.check.outSays; a build without it says what it said before. */
+      function pyOutSay(b, res) {
+        var list = (b && b.check && b.check.outSays) || [];
+        if (!list.length || !res) return '';
+        var lines = PyRun.tidy(res.out || '').split('\n').map(function (l) { return l.trim(); });
+        for (var i = 0; i < list.length; i++) {
+          if (list[i] && lines.indexOf(String(list[i].out).trim()) !== -1) return String(list[i].say || '');
+        }
+        return '';
+      }
+
       function startEditor() {
         host.innerHTML = '';
         var b = builds[at];
@@ -6336,13 +6364,19 @@
           runBtn.disabled = false;
         }
 
+        /* A KNOWN TRAP GETS ITS OWN WORDS (V99, fault 36). Opt-in per build:
+           b.check.outSays = [{ out: 'None', say: '...' }]. When a printed line
+           is exactly one of those, the nudge names the trap instead of the
+           general "Not yet". Builds without it behave as before (DFM 176). */
+        function outSay(res) { return pyOutSay(b, res); }
+
         function settle(res, ok, results, usesMissing) {
           verdict.hidden = false;
           verdict.className = 'pyrun-verdict ' + (ok ? 'is-matched' : 'is-notyet');
           var n = (results || []).filter(function (r) { return r.ok; }).length;
           var say = ok ? (b.matchedSay || cfg.matchedSay || PY_SAY.matchedSay)
                        : (usesMissing ? ((b.check && b.check.usesSay) || b.notYetSay || cfg.notYetSay || PY_SAY.notYetSay)
-                                      : (b.notYetSay || cfg.notYetSay || PY_SAY.notYetSay));
+                                      : (outSay(res) || b.notYetSay || cfg.notYetSay || PY_SAY.notYetSay));
           verdict.innerHTML = '<p class="pyrun-vtag">' +
             esc(ok ? (cfg.matchedLabel || 'MATCHED') : (cfg.notYetLabel || 'NOT YET')) + '</p>' +
             (feats.length ? '<p class="pyf-count">' + esc(String(n) + ' / ' + String(feats.length)) + '</p>' : '') +
@@ -6426,13 +6460,19 @@
           var btn = box.querySelector('.pye-send-card');
           var pollT = null;
           App.armButton(btn, function () {
+            /* THE ASKING STOPS WHEN SHE MOVES ON (28 Nov 2026 walk): the card box
+               leaving the page, or the pair being stopped, ends the poll. */
+            var gen = PairKit._stopGen || 0;
+            var gone = function () { return !box.isConnected || !PairKit.st || gen !== (PairKit._stopGen || 0); };
             btn.disabled = true;
             btn.textContent = sc.sendingLabel || sc.sendLabel || '';
             PairKit.blob(ctx, 'put', 'card', text).then(function () {
               btn.textContent = sc.sentLabel || '';
               theirs.innerHTML = '<p class="pye-waiting">' + esc(sc.waitSay || '') + '</p>';
               (function tick() {
+                if (gone()) return;
                 PairKit.blob(ctx, 'get', 'card', PairKit.nextRound()).then(function (r) {
+                  if (gone()) return;
                   if (r && r.ok && Number(r.has) && String(r.v).trim()) {
                     theirs.innerHTML = '<h3>' + esc(sc.theirsTitle || '') + '</h3>' +
                       '<pre class="pye-card is-theirs">' + esc(String(r.v)) + '</pre>';
@@ -7841,7 +7881,7 @@
               '<p class="pyrun-vsay">' + esc(ok ? (b.matchedSay || cfg.matchedSay || PY_SAY.matchedSay)
                 : (usesMissing ? ((b.check && b.check.usesSay) || b.notYetSay || cfg.notYetSay || PY_SAY.notYetSay)
                  : repliesMissing ? ((b.check && b.check.repliesSay) || cfg.repliesSay || PY_SAY.repliesSay)
-                                  : (b.notYetSay || cfg.notYetSay || PY_SAY.notYetSay))) + '</p>' +
+                                  : (pyOutSay(b, res) || b.notYetSay || cfg.notYetSay || PY_SAY.notYetSay))) + '</p>' +
               ((ok || usesMissing || repliesMissing) ? '' : PyRun.diffHtml(res, b, (ctx.lesson || {}).pyDiffSay, !!chatB));
             PyRun.verdictInView(verdict);
             if (ok) {
@@ -8384,6 +8424,18 @@
         builderSeat(Number(r.tester), true);
       }
       function reportArrived() { return !!partnerReport; }
+      /* THE REPORT READS AS TWO LABELLED LINES (28 Nov 2026 paired walk). It travels
+         as one line, "worked: ... | change: ...", and was shown exactly so: tags,
+         bar and all. The builder now reads what worked and what to change, each on
+         its own line. Anything that is not in that shape is shown as it came. */
+      function reportHtml(raw) {
+        var t = String(raw || '').replace(String(cfg.reportTag || 'REPORT'), '').trim();
+        var wt = (cfg.workedTag || 'worked') + ': ', ft = ' | ' + (cfg.fixTag || 'fix') + ': ';
+        var i = t.indexOf(ft);
+        if (t.indexOf(wt) !== 0 || i === -1) return '<p class="swap-report-text">' + esc(t) + '</p>';
+        return '<p class="swap-report-text swap-report-line"><b>' + esc(cfg.workedHead || '') + '</b> ' + esc(t.slice(wt.length, i)) + '</p>' +
+          '<p class="swap-report-text swap-report-line"><b>' + esc(cfg.fixHead || '') + '</b> ' + esc(t.slice(i + ft.length)) + '</p>';
+      }
 
       function showMyReport(card, cb) {
         /* belt as well as braces: even if some future caller forgets the latch
@@ -8393,7 +8445,7 @@
         var box = el('<div class="swap-myreport" data-arrive-live></div>');
         card.appendChild(box);
         box.innerHTML = '<h3>' + esc(cfg.gotReportTitle || '') + '</h3>' +
-          '<p class="swap-report-text">' + esc(String(partnerReport).replace(String(cfg.reportTag || 'REPORT'), '').trim()) + '</p>' +
+          reportHtml(partnerReport) +
           '<button class="primary-btn swap-go" type="button">' + esc(cfg.afterReportLabel || '') + '</button>';
         PairKit.arrive(box, { announce: cfg.reportArrivedSay || '' });
         App.armButton(box.querySelector('.swap-go'), function () { cb(); });
@@ -8415,8 +8467,8 @@
             '<h2>' + esc(cfg.sealTitle || '') + '</h2>' +
             (who.length ? '<p class="swap-reveal">' + fmtBold(String(cfg.revealSay || '').replace('{names}', who.join(' and '))) + '</p>' : '') +
             (partnerReport
-              ? '<div class="swap-myreport"><h3>' + esc(cfg.gotReportTitle || '') + '</h3><p class="swap-report-text">' +
-                esc(String(partnerReport).replace(String(cfg.reportTag || 'REPORT'), '').trim()) + '</p></div>'
+              ? '<div class="swap-myreport"><h3>' + esc(cfg.gotReportTitle || '') + '</h3>' +
+                reportHtml(partnerReport) + '</div>'
               : '<p class="swap-noreport">' + fmtBold(cfg.noReportSay || '') + '</p>') +
             '<p class="swap-seal-say">' + fmtBold(cfg.sealSay || '') + '</p>' +
             '<button class="primary-btn swap-done" type="button">' + esc(cfg.doneLabel || '') + '</button>' +
@@ -9115,7 +9167,9 @@
         var who = Number(e[1]);
         if (who === Number(PairKit.st.mi)) return;
         if (!theirs[idx]) theirs[idx] = {};
-        theirs[idx][who] = m[2];
+        /* line breaks travel as U+2028: the server turns every control character
+           into a space, which made a three-line pick arrive as a different option */
+        theirs[idx][who] = m[2].replace(/\u2028/g, '\n');
         if (idx === at) maybeReveal();
       }
 
@@ -9139,6 +9193,10 @@
       var revealNow = null;
       function maybeReveal() {
         if (revealShown) return;
+        /* SHE SEES NOTHING UNTIL SHE HAS LOCKED IN (28 Nov 2026 paired walk). Her
+           partner's pick landing used to open the reveal on HER screen before she
+           had chosen: "YOU undefined", and the answer in front of her. */
+        if (mine[at] == null) return;
         if (!othersIn(at)) return;
         if (!revealNow) return;
         revealShown = true;
@@ -9154,6 +9212,9 @@
         var r = rounds[at];
         host.innerHTML = '';
         var guess = !!r.guess;
+        /* a typed round has no buttons to pick, so its notes say "type" (V99, J3 L3 live walk fault 28) */
+        var typed = !(r.options || []).length;
+        var tw = function (k) { return (typed && cfg[k + 'Typed'] != null) ? cfg[k + 'Typed'] : (cfg[k] || ''); };
         var strip = rounds.map(function (_, i) {
           return '<span class="duel-pip' + (i < at ? ' done' : (i === at ? ' now' : '')) +
             (rounds[i].guess ? ' is-guess' : '') + '">' + (i + 1) + '</span>';
@@ -9176,7 +9237,7 @@
           '<pre class="duel-code">' + esc((r.code || []).join('\n')) + '</pre>' +
           opts +
           '<button class="primary-btn duel-lock" type="button">' + esc(cfg.lockLabel || '') + '</button>' +
-          '<p class="duel-locked-note">' + esc(cfg.lockedNote || '') + '</p>' +
+          '<p class="duel-locked-note">' + esc(tw('lockedNote')) + '</p>' +
           '<div class="duel-wait" hidden data-arrive-live></div>' +
           '<div class="duel-reveal" hidden data-arrive-live></div>' +
           finishRow() + '</div>');
@@ -9197,7 +9258,7 @@
             /* the empty refusal explains itself and points at itself (DFM 205) */
             var note = c.querySelector('.duel-locked-note');
             note.classList.add('is-wants');
-            note.textContent = cfg.emptySay || '';
+            note.textContent = tw('emptySay');
             var t = c.querySelector('.duel-say');
             if (t) t.focus();
             return;
@@ -9213,7 +9274,7 @@
           var optBox = c.querySelector('.duel-options') || c.querySelector('.duel-typed');
           if (optBox && !optBox.querySelector('.duel-optnote')) {
             var on = el('<p class="duel-optnote" role="status"></p>');
-            on.textContent = cfg.lockedSay || '';
+            on.textContent = tw('lockedSay');
             optBox.insertBefore(on, optBox.firstChild);
           }
           c.querySelectorAll('.duel-option').forEach(function (o) { o.disabled = true; });
@@ -9223,7 +9284,7 @@
           wait.hidden = false;
           wait.innerHTML = '<p class="duel-wait-say">' + esc(waitSay()) + '</p>';
           if (mode === 'paired' && PairKit.st) {
-            PairKit.send(ctx, 'msg', 'C' + at + '|' + String(v).slice(0, 120));
+            PairKit.send(ctx, 'msg', 'C' + at + '|' + String(v).slice(0, 120).replace(/\r?\n/g, '\u2028'));
             /* REVEAL ON TIMEOUT, SAID HONESTLY (spec §C4). A partner who has
                wandered off must never freeze the room: after the held wait the
                reveal happens anyway and the screen says why. */
@@ -9296,7 +9357,7 @@
         return '<div class="duel-pred' + (isMine ? ' is-mine' : '') +
           (ok == null ? '' : (ok ? ' is-right' : ' is-wrong')) + '">' +
           '<span class="duel-pred-who">' + esc(who) + '</span>' +
-          '<span class="duel-pred-text">' + esc(String(text)) + '</span></div>';
+          '<span class="duel-pred-text">' + esc(text == null ? (cfg.noCommitSay || '') : String(text)) + '</span></div>';
       }
 
       /* Right BEFORE the reveal, and it is compared the way a person would:

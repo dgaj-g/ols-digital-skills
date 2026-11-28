@@ -65,7 +65,9 @@
     var got = String(text).split('\n').filter(function (l) { return l.trim() && l.trim()[0] !== '#'; }).map(J.norm);
     var run; try { run = Py.run(String(text), { file: 'extra.py' }); } catch (e) { run = { out: [], red: '', error: null }; }
     var same = want.length === got.length && want.every(function (l, i) { return l === got[i]; });
-    return { fixed: same && !run.error, red: run.red || '', console: run.out || [], error: run.error };
+    // what light(), horn() and radio() did, as words for her console (fault 52)
+    var fx = (run.effects || []).map(function (e) { var v = e.v; return { fx: e.fx, v: !v ? '' : v.t === 'NoneType' ? 'None' : v.v != null ? String(v.v) : '' }; });
+    return { fixed: same && !run.error, red: run.red || '', console: run.out || [], effects: fx, error: run.error };
   }
 
   /* ---------- the fold ---------- */
@@ -174,7 +176,7 @@
     if (k === 'extra') {   // solo, per seat: {id, src}
       var X = st.extras[seat], x = PR.EXTRAS.filter(function (q) { return q.id === d.id; })[0]; if (!x) return;
       var jr = judgeExtra(x, d.src); if (jr.fixed && !X.done[d.id]) { X.done[d.id] = true; X.coins++; }
-      X.last = { id: d.id, red: jr.red, console: jr.console, fixed: jr.fixed }; return;
+      X.last = { id: d.id, red: jr.red, console: jr.console, effects: jr.effects, fixed: jr.fixed }; return;
     }
     if (!st.ch || !st.ch.fault) return;
     var f = st.ch.fault, isFx = isFixer(st, seat), isRd = isReader(st, seat), awake = f.step === 'fix' && t >= wakeAt(f);

@@ -935,7 +935,17 @@
       global.addEventListener('scroll', function () { if (lastFirst) placeTag(lastFirst, (document.getElementById('sm-tag') || {}).textContent || '', lastEls); }, { passive: true });
       global.setInterval(tick, 400);
     }
-    return { mount: mount, hide: hide, wire: wire, isOpen: function () { return open; }, close: function () { setOpen(false); },
+    /* a part with more than one screen names the job of the screen she is on (V99: the Vault's debrief cards kept
+       "Drag each file…", the last card kept the self-check's line) */
+    function say(job, steps) {
+      var wrap = document.getElementById('job-wrap');
+      if (!cur || !wrap || wrap.hidden || !job) return;
+      setOpen(false);
+      document.getElementById('job-text').textContent = String(job);
+      if (steps && steps.length) document.getElementById('showme-steps').innerHTML = steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+      last = Date.now();
+    }
+    return { mount: mount, hide: hide, wire: wire, say: say, isOpen: function () { return open; }, close: function () { setOpen(false); },
       setIdle: function (ms) { idleMs = Math.max(200, Number(ms) || 20000); last = Date.now(); } };
   })();
   App.showMe = ShowMe;
