@@ -1157,6 +1157,7 @@
     $('#topbar').hidden = false;
     $('#help-beacon').hidden = false;
     ShowMe.hide();
+    if (global.PairKit) global.PairKit.stop(); // no pair card or poll follows her to the hub (28 Nov walk)
     $('#hub').hidden = false;
     renderHub();
     maybeClearancePop();
@@ -1759,6 +1760,7 @@
        is swept before the next card opens, so nothing ever crosses a card
        (Orla's photo, 7 Oct 2026 — DragKit in engines.js) */
     if (global.DragKit) global.DragKit.sweep();
+    if (global.PairKit && global.PairKit.clearPops) global.PairKit.clearPops(); // a pair card belongs to its part
     host.innerHTML = '';
     /* DFM 175, his 9 Aug instruction: "The layout of the cards should also be
        upgraded to be more aesthetically pleasing in this lesson - be inventive in

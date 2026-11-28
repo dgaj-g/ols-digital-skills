@@ -6204,6 +6204,7 @@ window.OLS_TRANSPORT = {
     $('#topbar').hidden = false;
     $('#help-beacon').hidden = false;
     ShowMe.hide();
+    if (global.PairKit) global.PairKit.stop(); // no pair card or poll follows her to the hub (28 Nov walk)
     $('#hub').hidden = false;
     renderHub();
     maybeClearancePop();
@@ -6806,6 +6807,7 @@ window.OLS_TRANSPORT = {
        is swept before the next card opens, so nothing ever crosses a card
        (Orla's photo, 7 Oct 2026 \u2014 DragKit in engines.js) */
     if (global.DragKit) global.DragKit.sweep();
+    if (global.PairKit && global.PairKit.clearPops) global.PairKit.clearPops(); // a pair card belongs to its part
     host.innerHTML = '';
     /* DFM 175, his 9 Aug instruction: "The layout of the cards should also be
        upgraded to be more aesthetically pleasing in this lesson - be inventive in
@@ -7347,6 +7349,15 @@ window.OLS_TRANSPORT = {
       if (PairKit._chT) { clearTimeout(PairKit._chT); PairKit._chT = null; }
       if (PairKit._qT) { clearTimeout(PairKit._qT); PairKit._qT = null; }
       PairKit._handler = null; PairKit._onPoll = null; PairKit._dock = null; PairKit._onEnd = null;
+      PairKit.clearPops();
+    },
+
+    /* A PAIRING CARD NEVER OUTLIVES ITS PART (28 Nov 2026 live walk). The NO PARTNER
+       card is on the page, not the card host, so a pupil who left the lesson while it
+       was up found it floating over Lesson 1. Every way out of a part (stop, a new
+       chunk, the hub) takes the partner / three / solo cards down with it. */
+    clearPops: function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.pair-pop'), function (p) { p.remove(); });
     },
 
     /* ---- THE FIRST-MEETING WORDINGS ARE THE LESSON'S, NOT THE ENGINE'S -----
