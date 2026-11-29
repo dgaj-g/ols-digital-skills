@@ -103,7 +103,7 @@
       if (m.type === 'seal') {
         p = S.parts[m.part]; if (!p || p.status === 'sealed') return;
         if (p.by === seat && S.my.out === m.part) { S.my.out = null; S.stats.lost++; notice('lost', m.seat); }
-        pr.state = 'seal'; markSealed(m.part, m.seat, m.told); if (S.stage === 'done') pr.state = 'done'; return;
+        pr.state = 'seal'; markSealed(m.part, m.seat, m.told); pr.sealN = sealedCount(); /* V101 (p): the line names HIS find only until the total moves on */ if (S.stage === 'done') pr.state = 'done'; return;
       }
     }
     /* her partner's PC went quiet (live.js quietFor): any part she had out goes back in, so the patient can
@@ -135,7 +135,7 @@
     }
     function presence() {
       var U = L.ui2.presence, n = sealedCount();
-      return others.map(function (s) { var pr = S.presence[s], st = pr.here ? (S.stage === 'done' ? 'done' : pr.state) : 'away'; var tpl = U[st] || U.look; return { seat: s, state: st, text: fmt(tpl, { p: L.callsigns[s], n: n }) }; });
+      return others.map(function (s) { var pr = S.presence[s], st = pr.here ? (S.stage === 'done' ? 'done' : pr.state) : (pr.gone ? 'gone' : 'away'); /* V101: 'yet' only for someone who never came */ if (st === 'seal' && pr.sealN !== n) st = 'look'; var tpl = U[st] || U.look; return { seat: s, state: st, text: fmt(tpl, { p: L.callsigns[s], n: n }) }; });
     }
     function cards() { return shuffle(PARTS, rnd).map(function (k) { return { key: k, job: fmt(L.jobs[k].card) }; }); }
     return { S: S, setRound: setRound, hello: hello, begin: begin, tap: tap, card: card, again: again, receive: receive, gone: gone, tick: tick, prompt: prompt, presence: presence, free: free, cards: cards, fmt: fmt, sealedCount: sealedCount, PARTS: PARTS, PULLABLE: PULLABLE, L: L };

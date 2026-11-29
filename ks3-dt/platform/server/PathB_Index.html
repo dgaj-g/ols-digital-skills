@@ -1156,6 +1156,9 @@ body.sm-on .help-beacon { display: none; }
   background: #fff; border: 1px solid var(--line-l); border-radius: var(--r-sm);
   padding: 12px 15px; margin-bottom: 9px; flex-wrap: wrap;
 }
+/* V101 (29 Nov live walk): the row's words take the spare width and wrap inside it, so the buttons
+   always sit at the right, on every row, unless the panel itself is too narrow */
+.staff-row > span:first-child { flex: 1 1 260px; min-width: 0; }
 .staff-row-name { font-family: var(--font-display); font-weight: 700; color: var(--ols-blue); }
 .staff-row-meta { color: var(--muted); font-size: 0.8rem; }
 .staff-actions { display: flex; gap: 7px; flex-wrap: wrap; }
@@ -4798,12 +4801,15 @@ body:has(.rescue-frame) .help-beacon { bottom: auto; top: 80px; }
 body:has(.see-frame) .help-beacon { display: none; }
 /* J3 Lesson 6: the Night Desk has its own green Stuck? Show me on every screen, so the platform one is not shown */
 body:has(.nightdesk-frame) .help-beacon { display: none; }
+/* J1 Lesson 6: the operation, the contest and each extra job have their own green Stuck? Show me (the door does not) */
+body:has(.own-help-frame) .help-beacon { display: none; }
 
 </style>
 </head>
 <body>
 <script>window.OLS_BOOT = { classCode: "<?= classCode ?>", baseUrl: "<?= baseUrl ?>" };
 window.OLS_CONTENT_BASE = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/content/";
+window.OLS_BOOT_WORDS = {"slow":"This is taking a while. Click Try again.","lost":"The page did not load.","safe":"Your work is safe. Click Try again.","tell":"If it still does not load, tell your teacher."};
 window.OLS_ASSET_BASE = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/";</script>
 
 
@@ -5587,6 +5593,10 @@ window.OLS_TRANSPORT = {
      link the server does not know still goes to the join screen: Try again
      cannot fix that one. */
   var GUARD_SLOW_MS = 20000;
+  /* The card's four lines are content-owned (content/themes.json bootWords),
+     copied into the page by build-pathb.js because this card shows before any
+     content can be fetched. The words below are only the local dev fallback. */
+  function bootWords() { return window.OLS_BOOT_WORDS || {}; }
   var guardTry = 0, guardSlowT = null, bootLostCount = 0, bootHaveId = false;
   function guardBits() {
     var g = $('#guard');
@@ -5597,7 +5607,7 @@ window.OLS_TRANSPORT = {
     guardSlowT = setTimeout(function () {
       var b = guardBits();
       if (my !== guardTry || !b.g || b.g.hidden || !b.more || !b.btn) return;
-      b.more.textContent = 'This is taking a while. Click Try again.';
+      b.more.textContent = bootWords().slow || 'This is taking a while. Click Try again.';
       b.more.hidden = false;
       b.btn.hidden = false;
     }, GUARD_SLOW_MS);
@@ -5632,11 +5642,11 @@ window.OLS_TRANSPORT = {
     var b = guardBits();
     $('#join').hidden = true;
     $('#nameform').hidden = true;
-    guardSays('The page did not load.');
+    guardSays(bootWords().lost || 'The page did not load.');
     if (b.sp) b.sp.hidden = true;
     if (b.more) {
-      b.more.textContent = 'Your work is safe. Click Try again.' +
-        (bootLostCount >= 2 ? ' If it still does not load, tell your teacher.' : '');
+      b.more.textContent = (bootWords().safe || 'Your work is safe. Click Try again.') +
+        (bootLostCount >= 2 ? ' ' + (bootWords().tell || 'If it still does not load, tell your teacher.') : '');
       b.more.hidden = false;
     }
     if (b.btn) b.btn.hidden = false;
@@ -7233,6 +7243,16 @@ window.OLS_TRANSPORT = {
       } catch (e) { /* plain text */ }
     }
     return ex;
+  }
+
+  /* A full-screen lesson frame sits just under the lesson bar. V101 (29 Nov live walk): a pupil who scrolled down a
+     list (the J1 L6 extra jobs at school size) and opened a job had the bar measured while it was scrolled off the
+     top, so the frame went to the very top: the lesson bar vanished and the frame's own Back and Finish buttons hid
+     under the site's top bar. The page goes back to the top first, then the bar is measured. */
+  function rescueTop(wrap) {
+    if ((global.scrollY || global.pageYOffset || 0) > 0) { try { global.scrollTo(0, 0); } catch (e) {} }
+    var bar = document.querySelector('#player .player-top');
+    wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
   }
 
   function finishChunk(ctx, detail, bonus, earned) {
@@ -11002,8 +11022,7 @@ window.OLS_TRANSPORT = {
       /* the story sits under the lesson's top bar (its title, help and way out stay in view) and fills the rest */
       function fit() {
         if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-        var bar = document.querySelector('#player .player-top');
-        wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+        rescueTop(wrap);
       }
       fit(); window.addEventListener('resize', fit);
       var frame = wrap.querySelector('iframe');
@@ -19252,13 +19271,15 @@ window.OLS_TRANSPORT = {
           H.extras = { back: cfg.backLabel || '', finish: cfg.finishLabel || '', title: jb ? jb.title || '' : '' };
         }
         host.innerHTML = '';
+        /* V101 (29 Nov live walk): the operation, the contest and every extra job draw their own job line and green
+           Stuck? Show me, so the platform's corner button (which only tells) is hidden there, as on J3 L6 and L7.
+           The door has no help of its own, so it keeps the corner button. */
         var wrap = el('<div class="rescue-wrap"><p class="rescue-loading">' + esc(cfg.loading || '') + '</p>' +
-          '<iframe class="rescue-frame" title="' + esc(chunk.title || 'The operation') + '"></iframe></div>');
+          '<iframe class="rescue-frame' + (stage === 'door' ? '' : ' own-help-frame') + '" title="' + esc(chunk.title || 'The operation') + '"></iframe></div>');
         host.appendChild(wrap);
         function fit() {
           if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-          var bar = document.querySelector('#player .player-top');
-          wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+          rescueTop(wrap);
         }
         fit(); window.addEventListener('resize', fit);
         var frame = wrap.querySelector('iframe');
@@ -19339,8 +19360,7 @@ window.OLS_TRANSPORT = {
       host.appendChild(wrap);
       function fit() {
         if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-        var bar = document.querySelector('#player .player-top');
-        wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+        rescueTop(wrap);
       }
       fit(); window.addEventListener('resize', fit);
       var frame = wrap.querySelector('iframe');
@@ -19408,8 +19428,7 @@ window.OLS_TRANSPORT = {
       host.appendChild(wrap);
       function fit() {
         if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-        var bar = document.querySelector('#player .player-top');
-        wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+        rescueTop(wrap);
       }
       fit(); window.addEventListener('resize', fit);
       var frame = wrap.querySelector('iframe');
@@ -19456,8 +19475,7 @@ window.OLS_TRANSPORT = {
       host.appendChild(wrap);
       function fit() {
         if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-        var bar = document.querySelector('#player .player-top');
-        wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+        rescueTop(wrap);
       }
       fit(); window.addEventListener('resize', fit);
       var frame = wrap.querySelector('iframe');
@@ -19510,8 +19528,7 @@ window.OLS_TRANSPORT = {
       host.appendChild(wrap);
       function fit() {
         if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-        var bar = document.querySelector('#player .player-top');
-        wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+        rescueTop(wrap);
       }
       fit(); window.addEventListener('resize', fit);
       var frame = wrap.querySelector('iframe');
@@ -19572,8 +19589,7 @@ window.OLS_TRANSPORT = {
       host.appendChild(wrap);
       function fit() {
         if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-        var bar = document.querySelector('#player .player-top');
-        wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+        rescueTop(wrap);
       }
       fit(); window.addEventListener('resize', fit);
       var frame = wrap.querySelector('iframe');

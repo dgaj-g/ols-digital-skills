@@ -13,6 +13,7 @@
  *   --scenario trio      three pupils open together: one room of three, three seats
  *   --scenario leave     paired; Cara presses Leave the contest at question 6 (V97): Bernadette answers for her on
  *                        Anya's screen with the reason "left", Cara goes to the extra jobs and comes back there after a reload
+ *   --scenario back      both PCs go quiet 35 s (a locked screen) then wake; neither moves; both must show the other here again (V101)
  *   --scenario all       every one of the above (default)
  *
  *   node ks3-dt/tools/record-tutorial/qa-l6-paired.js [--base http://localhost:8131] [--scenario all] [--width 1366]
@@ -518,6 +519,36 @@ async function scenMidop(browser) {
   await ctx.close();
 }
 
+/* V101 (29 Nov live walk, fault o): both PCs go quiet for 35 s (a locked screen), then wake. NEITHER pupil moves.
+   Each must show the other as here again. Control: V100 ui2.js leaves both "not here" until somebody moves. */
+async function scenBack(browser) {
+  const { ctx, pages: [A, B], errs } = await start(browser, ['anya', 'cara']);
+  const [fa, fb] = await Promise.all([frameReady(A, 30000), frameReady(B, 30000)]);
+  if (!must(!!fa && !!fb, 'both door frames opened')) { await ctx.close(); return; }
+  await Promise.all([waitBegin(fa, 30000), waitBegin(fb, 30000)]);
+  await throughDoor(fa); await throughDoor(fb);
+  await Promise.all([chunkChange(A, 'c1', 10000), chunkChange(B, 'c1', 10000)]);
+  const [oa, ob] = await Promise.all([frameReady(A, 20000), frameReady(B, 20000)]);
+  for (const fr of [oa, ob]) await fr.waitForFunction(() => window.OPUI && OPUI.S, null, { timeout: 10000 });
+  await Promise.all([waitOp(oa, 30000), waitOp(ob, 30000)]);
+  for (const fr of [oa, ob]) { for (let i = 0; i < 12 && await fr.evaluate(() => OPUI.tour && OPUI.tour.active()); i++) { await fclick(fr, '#tournext'); await sleep(200); } }
+  const here = fr => fr.evaluate(() => OPUI.S.others.map(o => OPUI.S.presence[o].here).every(Boolean));
+  must(await here(oa) && await here(ob), 'both pupils show each other as here before the quiet');
+  await ob.evaluate(() => firebase.app().database().goOffline());
+  await sleep(36000);
+  const goneA = !(await here(oa));
+  note('after 36 s quiet: Anya sees Cara here = ' + !goneA);
+  must(goneA, 'Anya marks Cara gone after 30 s of quiet (the test really went quiet)');
+  await ob.evaluate(() => firebase.app().database().goOnline());
+  let both = false;
+  for (let i = 0; i < 30 && !both; i++) { await sleep(500); both = (await here(oa)) && (await here(ob)); }
+  note('15 s after waking: ' + JSON.stringify({ anya: (await opState(oa)).here, cara: (await opState(ob)).here }));
+  await shot(A, 'A-back-after-quiet');
+  must(both, 'within 15 s of waking, with NO move from either pupil, both show each other as here again');
+  must(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.slice(0, 6).join(' | ') : ''));
+  await ctx.close();
+}
+
 /* Cara's network blocks the live link: she is sent to sit with Anya. Anya's link works. */
 async function scenBlocked(browser) {
   const { ctx, pages: [A, B], errs } = await start(browser, ['anya', 'cara'], { block: { cara: 1 } });
@@ -686,7 +717,7 @@ async function scenLeave(browser) {
 
 (async () => {
   const browser = await chromium.launch();
-  const run = { pair: scenPair, gone: scenGone, midop: scenMidop, blocked: scenBlocked, reload: scenReload, trio: scenTrio, leave: scenLeave };
+  const run = { pair: scenPair, gone: scenGone, midop: scenMidop, blocked: scenBlocked, reload: scenReload, trio: scenTrio, leave: scenLeave, back: scenBack };
   const list = SCEN === 'all' ? Object.keys(run) : SCEN.split(',');
   for (const s of list) {
     SCEN_NOW = s; console.log('\n=== ' + s + ' ===');

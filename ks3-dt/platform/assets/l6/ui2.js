@@ -34,6 +34,20 @@
   function qs(o) { var keep = ['fast', 'lag', 'idle', 'seed', 'trio', 'robot', 'still']; var out = []; for (var k in o) if (o[k] != null) out.push(k + '=' + encodeURIComponent(o[k])); keep.forEach(function (k) { if (Q[k] != null && o[k] == null) out.push(k + '=' + encodeURIComponent(Q[k])); }); return base + '?' + out.join('&'); }
   function words(t) { return (t || '').split(/\s+/).filter(Boolean).length; }
   function pace(t) { return (1200 + 350 * words(t)) * PACE; }
+  /* V101 (fault u): in a short window the page scrolls and the job line (#bar) stays over its foot, and in the extras
+     a strip (#xtop) stays over its top. A thing a pupil must see is brought out from under both (live 29 Nov at 1093x545:
+     the seventh job card sat under the job line, short of the window's edge, so it was never brought up). */
+  function bringIn(el) {
+    if (!el) return null;
+    var r = el.getBoundingClientRect(), bar = $('bar'), xt = $('xtop'), foot = window.innerHeight, top = 0;
+    if (bar && bar.offsetParent && !bar.contains(el) && !el.contains(bar)) foot = Math.min(foot, bar.getBoundingClientRect().top);
+    if (xt && !xt.hidden && !xt.contains(el)) top = Math.max(top, xt.getBoundingClientRect().bottom);
+    if (r.top < top || r.bottom > foot) { try { el.scrollIntoView({ block: 'nearest' }); } catch (e) {} r = el.getBoundingClientRect(); }
+    /* a thing taller than the gap keeps its top clear of the strip (1366x460, second patient: the question and the first
+       job card sat under #xtop, so 6 of 7 cards were seen) */
+    if (r.top < top - 1) { window.scrollBy(0, r.top - top); r = el.getBoundingClientRect(); }
+    return r;
+  }
   /* ---------- lobby ---------- */
   $('openpair').textContent = U.lobby.pair; $('openbot').textContent = U.lobby.robot; $('opensolo').textContent = U.lobby.solo; $('lobbynote').textContent = U.lobby.note;
   if (!seat && LOCAL && !H) {
@@ -187,7 +201,10 @@
   }
   $('doornext').onclick = function () { if (door.ready && door.card === 1) doorCard2(); };
   function esc(t) { return String(t || '').replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
-  function hideDoor() { door.shown = false; door.timers.forEach(clearTimeout); if (LY) LY.off(); $('door').classList.remove('on'); $('app').hidden = false; $('bubble').classList.add('empty'); }
+  function hideDoor() { door.shown = false; door.timers.forEach(clearTimeout); if (LY) LY.off(); $('door').classList.remove('on'); $('app').hidden = false; $('bubble').classList.add('empty'); showParts(); }
+  /* V101 (fault u, 1366x460 and 683x540): the job line says "Click a part to take it out." When the table opens (and
+     when the tour ends) the parts are brought out from under the job line; before, a short window showed none of them. */
+  function showParts() { setTimeout(function () { if (!(TOUR && TOUR.active()) && !$('app').hidden) bringIn($('slots')); }, 80); }
   function bold(t) { return t.replace(/Dr \w+/g, function (m) { return '<b class="' + (m === S.me ? 'me' : 'them') + '">' + m + '</b>'; }); }
   function teamHTML() { var o = S.others; return bold(E.fmt(U.team, { p: S.me }) + ' ' + E.fmt(o.length === 0 ? U.teamAlone : o.length === 1 ? U.teamWith : U.teamWith3, { p: L.callsigns[o[0]], q: L.callsigns[o[1]] })); }
   /* ---------- the spotlight tour (DFM 322): each area lit in turn, one sentence, Next; once, reopenable ---------- */
@@ -205,6 +222,8 @@
     function fits(b, W, H) { return b.left >= 16 && b.top >= 12 && b.left + b.w <= W - 16 && b.top + b.h <= H - 12; }
     function place() {
       var s = steps[i]; if (!s) return; var el = $(s.at); var r = el.getBoundingClientRect(), pad = 8;
+      /* V101: a short window scrolls (fault u); the lit area is brought on screen first */
+      r = bringIn(el);
       var spot = $('spot'); spot.style.left = (r.left - pad) + 'px'; spot.style.top = (r.top - pad) + 'px'; spot.style.width = (r.width + 2 * pad) + 'px'; spot.style.height = (r.height + 2 * pad) + 'px';
       $('tourstep').textContent = U.tourStep.replace('{n}', i + 1).replace('{t}', steps.length); $('toursay').innerHTML = s.html; $('tournext').textContent = i === steps.length - 1 ? U.tourStart : U.tourNext;
       var box = $('tourbox'), W = window.innerWidth, H = window.innerHeight, bw = box.offsetWidth, bh = box.offsetHeight, gap = 14;
@@ -217,10 +236,11 @@
       S.lastAct = clock.now();
     }
     function start() { build(); if (!steps.length) return; i = 0; on = true; $('tour').hidden = false; place(); }
-    function end() { on = false; i = -1; $('tour').hidden = true; try { localStorage.setItem(KEY, '1'); } catch (e) {} S.lastAct = clock.now(); }
+    function end() { on = false; i = -1; $('tour').hidden = true; try { localStorage.setItem(KEY, '1'); } catch (e) {} S.lastAct = clock.now(); showParts(); }
     function next() { i++; if (i >= steps.length) end(); else place(); }
     $('tournext').onclick = next; $('touragain').onclick = function () { if (S.stage !== 'door') start(); };
     window.addEventListener('resize', function () { if (on) place(); });
+    window.addEventListener('scroll', function () { if (on) place(); }, { passive: true });
     return { enabled: enabled, start: start, end: end, next: next, active: function () { return on; }, step: function () { return i; }, steps: function () { return steps; } };
   })();
   $('beginbtn').onclick = function () {
@@ -291,6 +311,8 @@
       cardsFor = S.my.out; wrongLocal = {}; var board = cardsFor === 'board';
       $('cardimg').src = '../img/l6/' + cardsFor + '.jpg'; $('cardcap').textContent = board ? U.stays : U.took; $('cardh').textContent = board ? U.whichBoard : U.which;
       $('cardlist').innerHTML = E.cards().map(function (c) { return '<button class="card" type="button" data-key="' + c.key + '">' + c.job + '</button>'; }).join('');
+      /* V101 (fault u): in a short window the page scrolls; it is brought to the whole set of job cards */
+      setTimeout(function () { bringIn($('cards')); }, 60);
     }
     if (!showCards) cardsFor = null;
     /* bar */
@@ -306,6 +328,8 @@
       if (H) { $('donereveal').textContent = ''; $('againbtn').hidden = true; } else revealNames();
       $('donenote').textContent = S.others.length && !H ? U.revealNote : '';
       post('done', { save: { pid: S.pid, round: S.round, seats: S.seats, counts: S.counts, chart: S.chart.map(function (p) { return { part: p, by: S.parts[p].by, told: !!S.parts[p].told }; }) } });
+      /* V101 (fault u): in a short window the page scrolls; it is brought to the finished panel and its button */
+      setTimeout(function () { bringIn($('done')); }, 60);
     }
     last.stage = S.stage;
     speechTick(now);
@@ -330,8 +354,15 @@
   /* mid-operation, a partner gone quiet for GONE_MS: the part in her hand goes back in, so the patient can still be finished */
   function goneTick() {
     if (!live || FALLBACK || !window.OPBUS || !OPBUS.quietFor || S.stage === 'door' || S.stage === 'done') return;
-    S.others.forEach(function (s) { if (!S.presence[s].gone && OPBUS.quietFor(s) > OPLIVE.GONE_MS) E.gone(s); });
+    S.others.forEach(function (s) {
+      var q = OPBUS.quietFor(s);
+      if (!S.presence[s].gone && q > OPLIVE.GONE_MS) E.gone(s);
+      /* V101 (29 Nov live walk): her beats came back (screen woke, tab came back) but a gone partner was only
+         marked here again by her next MOVE, so two idle pupils both read "not here". Ask: her reply marks her here. */
+      else if (S.presence[s].gone && q < BACK_FRESH_MS && Date.now() - backAskAt > BACK_ASK_MS) { backAskAt = Date.now(); E.hello(); }
+    });
   }
+  var backAskAt = 0, BACK_FRESH_MS = 10000, BACK_ASK_MS = 3000;
   function loop() { if (FALLBACK && seat !== 'A') return; goneTick(); E.tick(); if (EB) { EB.tick(); if (robotB && !TOUR.active()) robotB.tick(); } if (robot) robot.tick(); turnTick(); render(); }
   setInterval(loop, 100);
   /* jumps for the look and the harness */

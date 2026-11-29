@@ -221,10 +221,105 @@ h2.ask{font-size:26px;margin:0 0 14px;font-weight:600;line-height:1.25}
   .caption{min-height:52px;font-size:20px}
   .why{font-size:17px}
 }
+/* V101 (29 Nov live walk, fault s): in the lesson a school PC (1366x681) gives this page a 540px frame.
+   Live on V100 the Round 3 order reveal hid its Next button 58px below the card's edge. Every card fits at 540. */
+@media (max-height:600px){
+  .job{min-height:50px;padding:6px 20px;font-size:18px}
+  #helpBtn{padding:8px 16px;font-size:17px}
+  #main{padding:10px;gap:10px}
+  #card{padding:12px 18px}
+  #side{padding:12px 16px}
+  .kicker{margin:0 0 4px}
+  h2.ask{font-size:21px;margin:0 0 8px}
+  .patient{margin:0 0 8px}
+  .patient .face{width:84px;height:84px}
+  .order{gap:5px;margin:0 0 8px}
+  .block{padding:4px 10px;font-size:16px}
+  .block .btn.small{padding:3px 10px}
+  .opts{gap:6px}
+  .opt{padding:7px 12px;font-size:17px}
+  .verdict{margin:8px 0;gap:8px}
+  .chip{padding:6px 10px}
+  .verdict .chip{font-size:16px}
+  .why{font-size:16px;margin:0 0 4px}
+  .actions{margin-top:8px}
+  .headline{font-size:20px;margin:0 0 6px}
+  h1.title{font-size:36px;margin:0 0 8px}
+  .lines{font-size:17px;margin:0 0 8px}
+  .lines li{padding:3px 0 3px 20px}
+  .stage{height:160px}
+  .box{padding:6px 10px}
+  .box .bl{font-size:24px;line-height:1.1}
+  .box .shelf{gap:4px}
+  .qslip{font-size:18px;padding:2px 8px}
+  #film{padding:10px;margin:0 0 6px}
+  .caption{min-height:44px;font-size:18px}
+}
 @media (max-width:1000px){
   .job{font-size:17px;padding:8px 14px}
   #helpBtn{font-size:16px;padding:9px 14px}
   #side .state{margin:8px 0 0;font-size:15px}
+}
+/* V101: a half-screen window gives this page a frame near 400px (683x540 gives 399, 1093x545 gives 404). On V100 the
+   scoreboard took half of it and Start round 1, the film's buttons and Lock in this order sat below the card's edge.
+   Here the card's parts shrink, and in a narrow window the scoreboard folds to one line, so each button is on screen. */
+@media (max-height:440px){
+  #app{grid-template-rows:36px minmax(0,1fr) auto}
+  #top{font-size:14px}
+  .job{min-height:44px;padding:4px 16px;font-size:16px}
+  #helpBtn{padding:6px 12px;font-size:15px}
+  #main{padding:6px;gap:6px}
+  #card{padding:8px 14px}
+  .kicker{font-size:12px;margin:0 0 2px}
+  h1.title{font-size:24px;margin:0 0 4px}
+  .lines{font-size:16px;margin:0 0 4px}
+  .lines li{padding:1px 0 1px 18px}
+  .lines li::before{top:8px}
+  .btn{padding:8px 18px;font-size:17px}
+  .actions{margin-top:6px}
+  h2.ask{font-size:18px;margin:0 0 6px}
+  .patient{grid-template-columns:56px 1fr;gap:10px;margin:0 0 6px}
+  .patient .face{width:56px;height:56px}
+  .patient .says{font-size:20px;padding:6px 10px}
+  .trayhead{margin:0 0 4px;font-size:13px}
+  .tile img{aspect-ratio:16/9}
+  .tile .lab{padding:2px 5px;font-size:12px}
+  .opts{grid-template-columns:1fr 1fr;gap:5px}
+  .opt{padding:4px 10px;font-size:15px}
+  .opt .letter{width:26px;height:26px}
+  .order{gap:3px;margin:0 0 4px}
+  .block{padding:1px 8px;font-size:15px;grid-template-columns:30px 1fr auto}
+  .block .n{width:26px;height:26px}
+  .block .btn.small{padding:1px 8px;font-size:13px}
+  .verdict{margin:4px 0;gap:6px}
+  .chip{padding:3px 8px}
+  .chip .lab{font-size:11px}
+  .verdict .chip{font-size:14px}
+  .answer{padding:4px 10px;font-size:15px;margin:0 0 4px}
+  .answer .why{font-size:14px}
+  .why{font-size:15px}
+  .headline{font-size:18px;margin:0 0 4px}
+  #film{padding:6px;margin:0 0 4px}
+  .stage{height:96px;gap:8px;grid-template-columns:60px 1fr 1fr}
+  .stage .bface{width:60px;height:60px}
+  .box{padding:4px 8px}
+  .box .bl{font-size:18px}
+  .box .shelf{gap:3px}
+  .qslip{font-size:14px;line-height:1.15;padding:0 6px}
+  .caption{min-height:0;font-size:15px;padding:4px 2px 0}
+  .beats{margin:4px 0 0}
+  .waitline{margin:6px 0 0;font-size:15px;padding:6px 10px}
+  .note{font-size:14px;margin:2px 0}
+}
+@media (max-height:440px) and (max-width:1000px){
+  .job{font-size:15px}
+  #side{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;padding:4px 12px}
+  .srow{grid-template-columns:28px auto auto;gap:8px;padding:0;border-top:0}
+  .disc{width:28px;height:28px;font-size:13px}
+  .srow .nm{font-size:15px}
+  .srow .pts{font-size:24px;min-width:0}
+  #side .state{flex-basis:100%;margin:0;padding:2px 0;background:none;border:0;font-size:14px}
+  #side .actions{flex-basis:100%;margin-top:2px}
 }
 </style>
 </head>

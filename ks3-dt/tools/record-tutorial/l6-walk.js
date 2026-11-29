@@ -22,9 +22,15 @@ const args = process.argv.slice(2);
 const argOf = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[i + 1]; };
 const BASE = argOf('--base', 'http://localhost:8121');
 const WIDTH = Number(argOf('--width', '1366'));
+const HEIGHT = Number(argOf('--height', '768'));
 const CONTROL = args.includes('--control');
+/* --control-top: the V100 frame placement (no scroll back to the top before the lesson bar is measured); the
+   reachable-buttons check below must then FAIL. Run it with --expect-fail. */
+const CONTROL_TOP = args.includes('--control-top');
+/* --control-short: the operation page served as it is on V100 (git HEAD): in a short window its table squashes */
+const CONTROL_SHORT = args.includes('--control-short');
 const EXPECT_FAIL = args.includes('--expect-fail');
-const OUT = path.join(__dirname, 'qa-l2-l5-review', 'l6-walk', String(WIDTH));
+const OUT = path.join(__dirname, 'qa-l2-l5-review', 'l6-walk', String(WIDTH) + (HEIGHT === 768 ? '' : 'x' + HEIGHT) + (CONTROL_SHORT ? '-control-v100' : '') + (CONTROL_TOP ? '-control-top' : ''));
 fs.mkdirSync(OUT, { recursive: true });
 const URL = BASE + '/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
 const EMAIL = 'anya.murphy@demo';
@@ -122,16 +128,67 @@ async function frameReady(page) {
   return null;
 }
 const fclick = (fr, sel) => fr.evaluate(s => { const b = document.querySelector(s); if (!b || b.disabled || b.hidden) return false; b.click(); return true; }, sel).then(ok => { if (ok) presses++; return ok; });
+/* V101 (29 Nov live walk, fault u): the frame's own buttons must be on screen and pressable at the window's size, not
+   below the frame's foot (the frame page cannot scroll). Centre inside the window, the topmost thing in the frame,
+   and the page's topmost thing at that point is the frame. */
+async function reach(page, fr, sel, what) {
+  /* V101 (29 Nov, 1366x460): the button the job line names is on screen when its screen opens, with nothing scrolled
+     (the second patient's door and the "Your own PC" card showed only the top of their Next above the job line). */
+  const pre = await fr.evaluate(s => { const e = document.querySelector(s); if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); if (!r.width || !r.height) return null;
+    const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return r.top >= 0 && r.bottom <= innerHeight + 1 && !!h && (h === e || e.contains(h)); }, sel).catch(() => null);
+  /* the lesson page outside the frame may still be scrolled by the pupil: only the frame scrolls here, and the lesson
+     page is put back as it was */
+  const py0 = await page.evaluate(() => scrollY);
+  await fr.evaluate(s => { const e = document.querySelector(s); if (!e) return; const r = e.getBoundingClientRect();
+    const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    if (r.top < 0 || r.bottom > innerHeight || !(h && (h === e || e.contains(h)))) e.scrollIntoView({ block: 'nearest' }); }, sel).catch(() => {});
+  await page.evaluate(y => { if (scrollY !== y) scrollTo(0, y); }, py0);
+  await sleep(150);
+  const f = await page.evaluate(() => { const e = document.querySelector('#chunk-host iframe.rescue-frame'); if (!e) return null; const r = e.getBoundingClientRect(); return { top: r.top, left: r.left, vh: innerHeight }; });
+  const b = await fr.evaluate(s => { const e = document.querySelector(s); if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); if (!r.width || !r.height) return null;
+    const x = r.left + r.width / 2, y = r.top + r.height / 2, h = document.elementFromPoint(x, y);
+    return { x, y, bottom: r.bottom, ih: innerHeight, hit: !!h && (h === e || e.contains(h)) }; }, sel).catch(() => null);
+  if (!f || !b) return must(false, 'the ' + what + ' ' + sel + ' button is shown');
+  const py = f.top + b.y;
+  const top = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? e.tagName : 'none'; }, [f.left + b.x, py]);
+  return must(pre === true && b.bottom <= b.ih + 1 && b.y > 0 && b.hit && py < f.vh && top === 'IFRAME',
+    'the ' + what + ' ' + sel + ' button can be seen and pressed at ' + WIDTH + 'x' + HEIGHT + ' (on screen before any scroll ' + pre + ', foot ' + Math.round(b.bottom) + ' of frame ' + b.ih + ', hit ' + b.hit + ', page ' + top + ')');
+}
 
+/* V101 (fault u): the parts on the table keep a size a pupil can click, at every window size */
+/* V101 (fault u): when a part is out, every job card shows inside its list and inside the window, with no scrolling
+   inside the list (a pupil who sees one card and "Click another job card" has nowhere to go) */
+async function cardsAll(page, fr, what) {
+  /* no scrolling here: the page itself must bring the cards on screen when they open */
+  await sleep(300);
+  const r = await fr.evaluate(() => { const l = document.getElementById('cardlist'); const cs = [...document.querySelectorAll('#cardlist .card')]; if (!l || !cs.length) return null;
+    const lr = l.getBoundingClientRect(); const bar = document.getElementById('bar'); const foot = Math.min(innerHeight, bar ? bar.getBoundingClientRect().top : innerHeight);
+    const seen = cs.filter(e => { const b = e.getBoundingClientRect(); const h = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return b.top >= lr.top - 1 && b.bottom <= lr.bottom + 1 && b.top >= 0 && b.bottom <= foot + 1 && h && (h === e || e.contains(h)); }).length;
+    const R = e => { if (!e) return '-'; const b = e.getBoundingClientRect(); return Math.round(b.top) + '..' + Math.round(b.bottom); };
+    const xt = document.getElementById('xtop');
+    return { n: cs.length, seen, scroll: l.scrollHeight - l.clientHeight, small: Math.round(Math.min(...cs.map(e => e.getBoundingClientRect().height))),
+      geo: 'frame ' + innerHeight + ', page scrollY ' + Math.round(scrollY) + ', xtop ' + (xt && !xt.hidden ? R(xt) : 'none') + ', cards ' + R(document.getElementById('cards')) + ', question ' + R(document.getElementById('cardh')) + ', list ' + R(l) + ', bar ' + R(bar) }; }).catch(() => null);
+  if (r && r.seen !== r.n) console.log('    where: ' + r.geo);
+  return must(r && r.seen === r.n && r.scroll <= 1 && r.small >= 22, 'all ' + (r ? r.n : '?') + ' job cards on ' + what + ' can be seen and pressed at ' + WIDTH + 'x' + HEIGHT + ' (' + (r ? r.seen + ' seen, list scrolls ' + r.scroll + 'px, smallest ' + r.small + 'px' : 'no cards') + ')');
+}
+async function partsBig(page, fr, what) {
+  const h = await fr.evaluate(() => { const s = [...document.querySelectorAll('#slots .slot')].filter(e => getComputedStyle(e).display !== 'none'); return s.length ? Math.round(Math.min(...s.map(e => e.getBoundingClientRect().height))) : -1; }).catch(() => -1);
+  if (h < 40) { const g = await fr.evaluate(() => { const R = id => { const e = document.getElementById(id); if (!e || !e.offsetParent && id !== 'app') return id + ' -'; const b = e.getBoundingClientRect(); return id + ' ' + Math.round(b.top) + '..' + Math.round(b.bottom); };
+      const app = document.getElementById('app'); return 'frame ' + innerHeight + ', scrollY ' + Math.round(scrollY) + ', app.class "' + (app ? app.className : '') + '" rows ' + (app ? getComputedStyle(app).gridTemplateRows : '') + ' | ' + ['main', 'patient', 'facecol', 'facewrap', 'bubble', 'chart', 'lines', 'count', 'casewrap', 'case', 'slots', 'bar', 'xtop'].map(R).join(', ') + ' | lines ' + [...document.querySelectorAll('#lines .ln')].map(e => Math.round(e.getBoundingClientRect().height)).join('/') + ' | bubble "' + ((document.getElementById('bubble') || {}).textContent || '').slice(0, 120) + '"' + ' | children of #app: ' + (app ? [...app.children].map(c => (c.id || c.className || c.tagName) + ':' + Math.round(c.getBoundingClientRect().height)).join(' ') : ''); }).catch(e => String(e));
+    console.log('    where: ' + g); }
+  must(h >= 40, 'the parts on ' + what + ' table are big enough to click at ' + WIDTH + 'x' + HEIGHT + ' (smallest ' + h + 'px tall)');
+  return reach(page, fr, '#slots .slot', what + ' first part');
+}
 /* ---------- the frame steps ---------- */
 async function door(page) {
   const fr = await frameReady(page); if (!fr) return false;
   await sleep(1500); await look(page, 'c1');
   /* card 1's Next wakes once the patient has spoken (V2 D1: two cards), then card 2 shows Begin */
   await fr.waitForFunction(() => { const b = document.getElementById('doornext'); return b && !b.hidden && !b.disabled; }, null, { timeout: 15000 }).catch(() => {});
-  await fclick(fr, '#doornext');
+  await reach(page, fr, '#doornext', 'first card\'s Next'); await fclick(fr, '#doornext');
   await fr.waitForFunction(() => { const b = document.getElementById('beginbtn'); return b && !b.hidden && !b.disabled; }, null, { timeout: 15000 }).catch(() => {});
   await look(page, 'c1');
+  await reach(page, fr, '#beginbtn', 'second card\'s Begin');
   const ok = await fclick(fr, '#beginbtn');
   if (!ok) console.log('  door: begin not clickable', await fr.evaluate(() => { const b = document.getElementById('beginbtn'); return JSON.stringify({ b: b && { d: b.disabled, h: b.hidden }, hash: location.hash.slice(0, 200), door: !!document.querySelector('#begin.on') }); }));
   return ok;
@@ -143,17 +200,25 @@ async function op(page) {
   if (await fr.evaluate(() => OPUI.S.stage === 'door')) { await fr.evaluate(() => OPUI.begin()); presses++; }
   /* the tour, if it is up, is walked through by its own button */
   for (let i = 0; i < 12 && await fr.evaluate(() => OPUI.tour && OPUI.tour.active()); i++) { await fclick(fr, '#tournext'); await sleep(250); }
+  await partsBig(page, fr, 'the patient\'s');
   await sleep(600); await look(page, 'c2');
   if (await fr.evaluate(() => OPUI.S.fluff === 'in')) { await fr.evaluate(() => OPUI.act('fluff')); presses++; await sleep(500); }
   const parts = await fr.evaluate(() => Object.keys(OPUI.S.parts));
-  let first = true;
+  let first = true, k = 0;
   for (const p of parts) {
+    /* V101: found jobs add lines to the chart; the parts left on the table must keep their size (683x768 shrank them) */
+    if (k++ === parts.length - 1) {
+      const h = await fr.evaluate(() => { const s = [...document.querySelectorAll('#slots .slot')].filter(e => getComputedStyle(e).display !== 'none'); return s.length ? Math.round(Math.min(...s.map(e => e.getBoundingClientRect().height))) : -1; }).catch(() => -1);
+      must(h >= 40, 'the parts left on the patient\'s table stay big enough to click with 6 of 7 jobs found at ' + WIDTH + 'x' + HEIGHT + ' (smallest ' + h + 'px tall)');
+    }
     await fr.evaluate(x => OPUI.act(x), p); presses++; await sleep(700); await look(page, 'c2');
+    if (first) await cardsAll(page, fr, 'the patient\'s chart');
     /* a confused pupil: the first part gets a wrong card before the right one */
     if (first) { await fr.evaluate(x => { const c = [...document.querySelectorAll('#cardlist .card')].find(e => e.dataset.key !== x); if (c) c.click(); }, p); presses++; await sleep(500); await look(page, 'c2'); first = false; }
     await fr.evaluate(x => OPUI.card(x), p); presses++; await sleep(500);
   }
   await sleep(1200); await look(page, 'c2');
+  await reach(page, fr, '#nextbtn', 'operation\'s Next');
   return fclick(fr, '#nextbtn');
 }
 /* the contest (V2): solo against Bernadette, by the page's own buttons. One wrong answer on question 2 (a pupil
@@ -201,22 +266,56 @@ async function contest(page) {
 }
 /* the extra jobs (V2): three of the six, each by its own way out. Your own PC to its end (Back to the extra jobs at
    the foot ticks it done); the discharge letter (its own button); a second patient left part-way by the top bar's Back. */
+/* V101 (29 Nov live walk): a pupil at school size scrolls down the list to reach the lower jobs. The job's frame must
+   then sit under the lesson bar, and the frame's own Back and Finish buttons must be the thing under the mouse, not the
+   site's top bar. Checked for every job opened, after scrolling the list to its foot. */
+async function scrollListDown(page) {
+  await page.evaluate(() => { const se = document.scrollingElement || document.documentElement; se.scrollTop = se.scrollHeight; });
+  await sleep(250);
+  return page.evaluate(() => (document.scrollingElement || document.documentElement).scrollTop);
+}
+async function buttonsReachable(page, fr, jobId, scrolledBy) {
+  const at = await page.evaluate(() => {
+    const f = document.querySelector('#chunk-host iframe.rescue-frame'); const bar = document.querySelector('#player .player-top');
+    const tb = document.querySelector('#topbar'); const r = f.getBoundingClientRect();
+    return { top: r.top, left: r.left, bar: bar ? bar.getBoundingClientRect().bottom : null, tb: tb ? tb.getBoundingClientRect().bottom : 0 };
+  });
+  const btns = await fr.evaluate(() => ['#xback', '#xfin'].map(id => { const e = document.querySelector(id); if (!e) return null; const r = e.getBoundingClientRect(); return { id, x: r.left + r.width / 2, y: r.top + r.height / 2, shown: r.width > 0 && r.height > 0 }; }).filter(Boolean));
+  must(scrolledBy > 0, 'the list of extra jobs was scrolled down before "' + jobId + '" was opened (by ' + scrolledBy + 'px)');
+  must(at.bar != null && Math.abs(at.top - at.bar) <= 2 && at.top >= at.tb, 'the "' + jobId + '" frame sits under the lesson bar (frame top ' + Math.round(at.top) + ', bar foot ' + Math.round(at.bar) + ', site bar foot ' + Math.round(at.tb) + ')');
+  for (const bt of btns) {
+    if (!bt.shown) continue;
+    const hit = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? e.tagName + (e.id ? '#' + e.id : '') + (e.className && e.className.baseVal == null ? '.' + String(e.className).split(' ')[0] : '') : 'none'; }, [at.left + bt.x, at.top + bt.y]);
+    must(/^IFRAME/.test(hit), 'the "' + jobId + '" ' + bt.id + ' button is under the mouse, not covered (hit ' + hit + ')');
+  }
+}
 async function extras(page, skipLetter) {
   await sleep(800); await look(page, 'extras');
   const hubBack = () => page.waitForFunction(() => !!document.querySelector('.op-hub .pyrun-job'), null, { timeout: 8000 }).then(() => true, () => false);
   for (const jobId of skipLetter ? ['own', 'desmond'] : ['own', 'letter', 'desmond']) {
+    const scrolledBy = await scrollListDown(page);
     const ok = await page.evaluate(id => { const b = document.querySelector('.op-hub .pyrun-job[data-job="' + id + '"]'); if (!b) return false; b.click(); return true; }, jobId);
     if (!must(ok, 'the extra job "' + jobId + '" opens from the list')) continue; presses++;
     const fr = await frameReady(page); if (!must(!!fr, 'the extra job "' + jobId + '" loads')) continue;
     await sleep(900); await look(page, 'extras');
-    if (jobId === 'own') { for (let i = 0; i < 4 && await fclick(fr, '#xfnext'); i++) { await sleep(400); await look(page, 'extras'); } await fclick(fr, '#xnext'); }
+    await buttonsReachable(page, fr, jobId, scrolledBy);
+    if (jobId === 'own') {
+      for (let i = 0; i < 4; i++) {
+        if (!await fr.evaluate(() => { const e = document.getElementById('xfnext'); return !!e && !e.hidden; }).catch(() => false)) break;
+        await reach(page, fr, '#xfnext', '"Your own PC" card\'s Next'); if (!await fclick(fr, '#xfnext')) break; await sleep(400); await look(page, 'extras');
+      }
+      await reach(page, fr, '#xnext', '"Your own PC" card\'s Back to the extra jobs'); await fclick(fr, '#xnext');
+    }
     else if (jobId === 'letter') await fclick(fr, '#lnext');
     else {
       /* a second patient: through its door to the table, one part out, then the top bar's Back (nothing is lost) */
       await fr.waitForFunction(() => window.OPUI && OPUI.S, null, { timeout: 10000 }).catch(() => {});
-      for (const b of ['#doornext', '#beginbtn']) { await fr.waitForFunction(id => { const e = document.querySelector(id); return e && !e.hidden && !e.disabled; }, b, { timeout: 15000 }).catch(() => {}); await fclick(fr, b); await sleep(500); }
+      for (const b of ['#doornext', '#beginbtn']) { await fr.waitForFunction(id => { const e = document.querySelector(id); return e && !e.hidden && !e.disabled; }, b, { timeout: 15000 }).catch(() => {}); await reach(page, fr, b, 'second patient\'s'); await fclick(fr, b); await sleep(500); }
       for (let i = 0; i < 12 && await fr.evaluate(() => OPUI.tour && OPUI.tour.active()); i++) { await fclick(fr, '#tournext'); await sleep(250); }
       await sleep(600); await look(page, 'extras');
+      await partsBig(page, fr, 'the second patient\'s');
+      const p1 = await fr.evaluate(() => Object.keys(OPUI.S.parts)[0]).catch(() => null);
+      if (p1) { await fr.evaluate(x => OPUI.act(x), p1); presses++; await sleep(700); await look(page, 'extras'); await cardsAll(page, fr, 'the second patient\'s chart'); }
       await fclick(fr, '#xback');
     }
     must(await hubBack(), 'the extra job "' + jobId + '" comes back to the list of jobs');
@@ -245,8 +344,14 @@ async function platformStep(page, ck) {
 
 (async () => {
   const b = await chromium.launch();
-  const ctx = await b.newContext({ viewport: { width: WIDTH, height: 768 } });
+  const ctx = await b.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
   const page = await ctx.newPage();
+  if (CONTROL_TOP) await page.addInitScript(() => { window.scrollTo = function () {}; });
+  if (CONTROL_SHORT) { /* the operation page and its script exactly as they are on V100 (git HEAD) */
+    const old = f => require('child_process').execSync('git show HEAD:ks3-dt/platform/assets/l6/' + f, { cwd: __dirname, maxBuffer: 1 << 24 }).toString();
+    const v100 = { 'operation.html': ['text/html', old('operation.html')], 'ui2.js': ['application/javascript', old('ui2.js')] };
+    await ctx.route(/\/assets\/l6\/(operation\.html|ui2\.js)(\?|$)/, route => { const f = route.request().url().match(/(operation\.html|ui2\.js)/)[1]; route.fulfill({ status: 200, contentType: v100[f][0], body: v100[f][1] }); });
+  }
   const errs = []; page.on('pageerror', e => errs.push(String(e)));
   page.on('frameattached', f => f.on && f.on('pageerror', e => errs.push('frame: ' + e)));
   const walked = [];
@@ -300,6 +405,7 @@ async function platformStep(page, ck) {
   must(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.join(' | ').slice(0, 300) : ''));
   await b.close();
   console.log(checks + ' checks, ' + FAILS.length + ' failed. (width ' + WIDTH + ')');
+  if (EXPECT_FAIL && CONTROL_TOP) { const hit = FAILS.some(f => /sits under the lesson bar|is under the mouse/.test(f)); console.log(hit ? 'CONTROL OK: the walk fails when the extra job frame covers the lesson bar.' : 'CONTROL BROKEN: the frame placement check passed with the V100 placement.'); process.exit(hit ? 0 : 1); }
   if (EXPECT_FAIL) { console.log(FAILS.length ? 'CONTROL OK: the walk fails when a landmark is missed.' : 'CONTROL BROKEN: the walk passed with a landmark missed.'); process.exit(FAILS.length ? 0 : 1); }
   process.exit(FAILS.length ? 1 : 0);
 })();

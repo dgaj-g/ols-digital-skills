@@ -149,7 +149,7 @@
    "lesson": "j1-02",
    "topic": "Timing & order",
    "thread": null,
-   "stem": "In Rung 4 you built: on shake → show icon → pause (ms) 1000 → clear screen. What happens if you DELETE the pause block?",
+   "stem": "In Rung 4 you built: on shake → show icon (the ghost) → pause (ms) 1000 → clear screen. What happens if you DELETE the pause block?",
    "options": [
     "You see nothing at all — clear screen wipes the ghost before it can appear",
     "The ghost stays on the screen forever",

@@ -72,6 +72,16 @@
     return ex;
   }
 
+  /* A full-screen lesson frame sits just under the lesson bar. V101 (29 Nov live walk): a pupil who scrolled down a
+     list (the J1 L6 extra jobs at school size) and opened a job had the bar measured while it was scrolled off the
+     top, so the frame went to the very top: the lesson bar vanished and the frame's own Back and Finish buttons hid
+     under the site's top bar. The page goes back to the top first, then the bar is measured. */
+  function rescueTop(wrap) {
+    if ((global.scrollY || global.pageYOffset || 0) > 0) { try { global.scrollTo(0, 0); } catch (e) {} }
+    var bar = document.querySelector('#player .player-top');
+    wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+  }
+
   function finishChunk(ctx, detail, bonus, earned) {
     if (ctx._finished) return;
     ctx._finished = true;
@@ -3839,8 +3849,7 @@
       /* the story sits under the lesson's top bar (its title, help and way out stay in view) and fills the rest */
       function fit() {
         if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-        var bar = document.querySelector('#player .player-top');
-        wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+        rescueTop(wrap);
       }
       fit(); window.addEventListener('resize', fit);
       var frame = wrap.querySelector('iframe');
@@ -12089,13 +12098,15 @@
           H.extras = { back: cfg.backLabel || '', finish: cfg.finishLabel || '', title: jb ? jb.title || '' : '' };
         }
         host.innerHTML = '';
+        /* V101 (29 Nov live walk): the operation, the contest and every extra job draw their own job line and green
+           Stuck? Show me, so the platform's corner button (which only tells) is hidden there, as on J3 L6 and L7.
+           The door has no help of its own, so it keeps the corner button. */
         var wrap = el('<div class="rescue-wrap"><p class="rescue-loading">' + esc(cfg.loading || '') + '</p>' +
-          '<iframe class="rescue-frame" title="' + esc(chunk.title || 'The operation') + '"></iframe></div>');
+          '<iframe class="rescue-frame' + (stage === 'door' ? '' : ' own-help-frame') + '" title="' + esc(chunk.title || 'The operation') + '"></iframe></div>');
         host.appendChild(wrap);
         function fit() {
           if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-          var bar = document.querySelector('#player .player-top');
-          wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+          rescueTop(wrap);
         }
         fit(); window.addEventListener('resize', fit);
         var frame = wrap.querySelector('iframe');
@@ -12176,8 +12187,7 @@
       host.appendChild(wrap);
       function fit() {
         if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-        var bar = document.querySelector('#player .player-top');
-        wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+        rescueTop(wrap);
       }
       fit(); window.addEventListener('resize', fit);
       var frame = wrap.querySelector('iframe');
@@ -12245,8 +12255,7 @@
       host.appendChild(wrap);
       function fit() {
         if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-        var bar = document.querySelector('#player .player-top');
-        wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+        rescueTop(wrap);
       }
       fit(); window.addEventListener('resize', fit);
       var frame = wrap.querySelector('iframe');
@@ -12293,8 +12302,7 @@
       host.appendChild(wrap);
       function fit() {
         if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-        var bar = document.querySelector('#player .player-top');
-        wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+        rescueTop(wrap);
       }
       fit(); window.addEventListener('resize', fit);
       var frame = wrap.querySelector('iframe');
@@ -12347,8 +12355,7 @@
       host.appendChild(wrap);
       function fit() {
         if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-        var bar = document.querySelector('#player .player-top');
-        wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+        rescueTop(wrap);
       }
       fit(); window.addEventListener('resize', fit);
       var frame = wrap.querySelector('iframe');
@@ -12409,8 +12416,7 @@
       host.appendChild(wrap);
       function fit() {
         if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
-        var bar = document.querySelector('#player .player-top');
-        wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
+        rescueTop(wrap);
       }
       fit(); window.addEventListener('resize', fit);
       var frame = wrap.querySelector('iframe');

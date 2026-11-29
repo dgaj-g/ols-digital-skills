@@ -66,7 +66,7 @@
     reveal3: 'Your partners were {p} and {q}.',
     revealNote: 'Prototype note: in the lesson, the real name is shown here.',
     again2: 'Operate again',
-    presence: { away: '{p} is not here yet.', look: '{p} is looking at {me}.', pull: '{p} has a part out.', seal: '{p} found a job. {n} of 7 jobs found.', done: '{p} has finished.' },
+    presence: { away: '{p} is not here yet.', gone: '{p}’s PC has stopped answering. You can keep going without {p}.', look: '{p} is looking at {me}.', pull: '{p} has a part out.', seal: '{p} found a job. {n} of 7 jobs found.', done: '{p} has finished.' },
     stages: ['1 Meet the patient', '2 The operation', '3 Chart complete'],
     lobby: { pair: 'Open my partner’s window', robot: 'Let the computer play my partner', solo: 'Work on my own', note: 'Put the two windows side by side.', lab: 'Tester’s panel. Pupils never see this. In the lesson the two pupils are paired for them.' }
   };

@@ -84,6 +84,12 @@ function playBoth(w, upTo, bAnswer) {
   try { revealInvariant(A); revealInvariant(B); } catch (e) { threw = true; }
   ok('G2 reveal never fires with a seat unanswered', !threw && !A.revealed(0) && !B.revealed(0));
   controlMustFail('G2 a reveal forced at one answered', function () { revealInvariant(A, function (i) { return A.seatState('A').a[i] !== '-'; }); });
+  /* live walk 29 Nov: the board total jumped as soon as a seat answered right, before the reveal */
+  var hidA = A.view().scores.A === 0 && B.view().scores.A === 0;
+  B.answer(0, wrong(0)); w.flush();
+  var shownA = A.view().scores.A === 1 && B.view().scores.A === 1 && A.view().scores.B === 0;
+  ok('G2 board totals count only shown answers: 0 before the reveal, 1 after it, on both PCs', hidA && shownA, JSON.stringify(A.view().scores));
+  controlMustFail('G2 a board that counts every answer (the V100 rule) before the reveal', function () { var w2 = world(['A', 'B'], 'g2c'); w2.make('A'); w2.make('B'); w2.engines.A.answer(0, right(0)); w2.flush(); return w2.engines.B.score('A') === 0; });
 })();
 
 /* ---- G3 ---- */
