@@ -139,7 +139,14 @@
       ownCores: "This PC's processor can do {n} things at once.",
       ownMem: 'This PC has about {n} gigabytes (GB) of memory.', /* 'GB is how memory is measured. More GB means more room.' moved to help.own */
       ownScreen: "This PC's screen is {w} by {h} dots.",
-      ownUnknown: 'This PC does not say how much memory it has.'
+      ownUnknown: 'This PC does not say how much memory it has.',
+      /* V103 (29 Nov live walk): three read-only cards were a thin extra. She guesses each fact first. */
+      ownCoresQ: "How many things can this PC's processor do at once?",
+      ownMemQ: 'How many gigabytes (GB) of memory does this PC have?',
+      ownScreenQ: "How many dots wide is this PC's screen?",
+      ownDots: 'Dots, made bigger',
+      ownRight: 'Yes! Good guess.', ownWrong: 'Not this time.',
+      ownJob: 'Click your guess. Then see the real answer.'
     },
     /* THE EXTRA JOBS (the platform's hub card, then each job's own screen) */
     hub: {
@@ -151,7 +158,7 @@
         { id: 'nigel', title: 'Operate on Nigel', whiff: 'Nigel is a third patient. He talks more than the other patients.' },
         { id: 'find', title: 'Find the parts in a real PC', whiff: 'You see a photo of a PC with its case open. The screen shows the name of one part. Click that part in the photo.' },
         { id: 'customers', title: 'The right part for three customers', whiff: 'Three customers in a computer shop say what their PC needs. Click the part to add to each PC.' },
-        { id: 'own', title: 'Your own PC', whiff: 'You see three facts about the PC you are sitting at.' },
+        { id: 'own', title: 'Your own PC', whiff: 'Guess three facts about the PC you are sitting at. Then see the real answers.' },
         { id: 'letter', title: 'The discharge letter', whiff: "This is Bernadette's letter home. It lists what you did today." }
       ],
       finish: 'Finish the lesson',
@@ -159,7 +166,9 @@
       back: 'Back to the extra jobs',
       done: 'Job done'
     },
-    find: { ask: 'Click the {part}.', right: 'Yes. That is the {part}.', wrong: 'That is not the part the line names. Try again.', done: 'You found all seven.' },
+    find: { ask: 'Click the {part}.', right: 'Yes. That is the {part}.', wrong: 'That is not the {part}. Try again.', done: 'You found all seven.', /* V103 (29 Nov live walk): the wrong line names the part; Show me says where it is */
+      where: { mem: 'Memory is the long stick just above the black fan.', drive: 'Storage drives are flat silver boxes, low on the right.', cpu: 'The processor is hidden under the square black fan. Click that black fan.',
+        gpu: 'The graphics card is the black card, lower left.', fan: 'The big green box on the left is a fan.', psu: 'The power supply is the labelled box at the top.', board: 'The motherboard is the big purple board everything plugs into.' } },
     cust: {
       says: '{customer} says:',
       question: 'Which part should the computer shop add to this customer\'s PC?',
@@ -198,7 +207,9 @@
       hub: ['Click a job to start it.', 'You can leave a job at any time. Press "Back to the extra jobs" at the top.'],
       find: ['The screen shows the name of one part.', 'Click that part in the photo.'],
       cust: ['Read what the customer says.', 'Click the part to add to each PC.'],
-      own: ['GB is how memory is measured.', 'More GB means more room.']
+      own: ['GB is how memory is measured.', 'More GB means more room.'],
+      ownGuess: ['Click your guess.', 'Then this PC shows the real answer.'],
+      ownRead: ['Read the real answer from this PC.']
     },
     /* the platform's own help layer (see/hour.html), copied */
     layer: {

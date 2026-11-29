@@ -194,8 +194,46 @@ const MACHINE_KEYS = new Set([
    grep engines.js for where the value reaches a screen — nowhere. */
 const MACHINE_PATHS = [
   /› features\[\d+\] › word$/, /› features\[\d+\] › words\[\d+\]$/,
-  /› check › words\[\d+\]$/, /› check › stranger$/, /› builds\[\d+\] › from$/
+  /› check › words\[\d+\]$/, /› check › stranger$/, /› builds\[\d+\] › from$/,
+  /* A STAGE'S SHOW-ME RING (V103, 29 Nov 2026). `ring: [{sel, tag, test, all}]` tells the Show me
+     button which control to ring at that stage. `sel` is a CSS selector, `tag` is a KEY into
+     app.js's TAG table ("type" shows "Type here"), `test` is a keyword pick() reads ("empty",
+     "unplayed", "picked:<sel>", "chosen:<sel>"). None of the three reaches a screen as written:
+     grep app.js, target() maps them into a rule and only TAG[tag] is shown, and TAG's words are
+     engine strings with their own gate. ringMachineCheck below makes the exemption honest: a
+     tag that is not a TAG key, or a test pick() does not know, fails the build, so a sentence
+     can never hide in these three keys. */
+  /› ring\[\d+\] › (sel|tag|test)$/
 ];
+/* The ring keys may skip the ledger only while they ARE machine values. */
+const RING_TESTS = /^(empty|unplayed|picked:.+|chosen:.+)$/;
+function ringTagKeys() {
+  const app = fs.readFileSync(path.join(__dirname, '../../platform/app.js'), 'utf8');
+  const m = app.match(/var TAG = \{([^}]*)\}/);
+  if (!m) return null;
+  return new Set((m[1].match(/(\w+)\s*:/g) || []).map(k => k.replace(/\s*:$/, '')));
+}
+function ringMachineCheck(json, fileId, keys) {
+  const bad = [];
+  const walk = (node, p) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) { node.forEach((v, i) => walk(v, p + '[' + i + ']')); return; }
+    Object.keys(node).forEach(k => {
+      if (k === 'ring' && Array.isArray(node[k])) {
+        node[k].forEach((r, i) => {
+          const rp = p + ' › ring[' + i + ']';
+          if (!r || typeof r !== 'object') { bad.push(rp + ' is not a ring object'); return; }
+          if (typeof r.sel !== 'string' || !r.sel.trim()) bad.push(rp + ' › sel is missing');
+          if (r.tag !== undefined && !(keys && keys.has(r.tag))) bad.push(rp + ' › tag "' + r.tag + '" is not a key of app.js TAG');
+          if (r.test !== undefined && !RING_TESTS.test(String(r.test))) bad.push(rp + ' › test "' + r.test + '" is not a keyword pick() reads');
+        });
+      }
+      walk(node[k], p + ' › ' + k);
+    });
+  };
+  walk(json, fileId);
+  return bad;
+}
 /* Order-bearing contracts: a wording change here can silently break an answer
    key, so they are checked by the LEXICON only - never by shape rules, and they
    are still ledgered. (The parsons prompt is the sentence the block order must
@@ -2810,6 +2848,17 @@ function runControls() {
   control(lexiconCheck('Just tap the tile to start this lesson.').length >= 1,
     'a banned word planted in a manifest tagline is caught (the "tap" ban, DFM 150)');
 
+  /* ---- THE RING EXEMPTION, CONTROLLED BOTH WAYS (V103, 29 Nov 2026) ---- */
+  const ringFx = collectStrings({ chunks: [{ id: 's', config: { stageJobs: { a: { job: 'Type your name.',
+    ring: [{ sel: '.std-name', tag: 'type', test: 'empty', note: 'A sentence on a ring.' }] } } } }] }, 'zz');
+  control(ringFx.length === 2 && ringFx.some(x => / › job$/.test(x.path)) && ringFx.some(x => / › ring\[0\] › note$/.test(x.path)),
+    'a ring\'s sel, tag and test skip the ledger, but any OTHER key on a ring (a planted note) and the stage job are still walked');
+  const tagKeys = ringTagKeys();
+  control(tagKeys && tagKeys.has('type') && ringMachineCheck({ x: { ring: [{ sel: '.a', tag: 'Click the big box', test: 'empty' }] } }, 'zz', tagKeys).length === 1,
+    'a sentence planted as a ring tag fails ringMachineCheck (it is not a TAG key), so the exemption cannot hide words');
+  control(ringMachineCheck({ x: { ring: [{ sel: '.a', tag: 'play', test: 'when it is ready' }] } }, 'zz', tagKeys).length === 1,
+    'and a sentence planted as a ring test fails it too');
+
   /* ---- HIS K10 RULING, CONTROLLED BOTH WAYS (15 Aug 2026) ----------------
      "the same reading age that we have for J1 is perfectly fine for both J2
      and J3." The table above was per-year; if it silently drifted back, J2 and
@@ -2994,6 +3043,10 @@ function main() {
   const inScope = (p) => !only || String(p).indexOf(only) === 0;
   const vocab = fs.existsSync(VOCAB_FILE) ? JSON.parse(fs.readFileSync(VOCAB_FILE, 'utf8')) : { terms: [] };
   const ledger = fs.existsSync(LEDGER_FILE) ? JSON.parse(fs.readFileSync(LEDGER_FILE, 'utf8')) : { entries: {} };
+
+  const ringKeys = ringTagKeys();
+  check(!!ringKeys, 'app.js TAG table not found: the ring exemption cannot be checked');
+  lessons.forEach(L => { if (inScope(L.fileId)) ringMachineCheck(L.json, L.fileId, ringKeys).forEach(b => check(false, 'RING ' + b)); });
 
   console.log('\nLAYER 1 — the mechanical net (structure first, lexicon last):');
   let n = 0;

@@ -9,13 +9,14 @@
   var Engines = global.Engines = {};
   var esc = function (s) { return App.esc(s); };
   /* the job line follows the screen inside a part (V99) */
-  var sayJob = function (job, steps) { if (App.showMe && App.showMe.say) App.showMe.say(job, steps); };
+  var sayJob = function (job, steps, ring) { if (App.showMe && App.showMe.say) App.showMe.say(job, steps, ring); };
   /* V102 (29 Nov live walk, J1 L2): a part whose screens each ask for something different names each
      screen's job and steps. The words are the content's own ({job, showMe, soloJob, soloShowMe}). */
   var sayStage = function (o, solo) {
     if (!o) return;
     var job = (solo && o.soloJob) || o.job;
-    if (job) sayJob(job, (solo && o.soloShowMe) || o.showMe || null);
+    /* V103: o.ring [{sel, tag, all}] names what Show me rings on this screen */
+    if (job) sayJob(job, (solo && o.soloShowMe) || o.showMe || null, o.ring || null);
   };
   /* V102: a card that replaces the one she pressed at the foot of the page opened scrolled down, with its
      title under the sticky job line (live: the next rung's name was hidden). Bring its top clear. */
@@ -2562,6 +2563,8 @@
   Engines.briefing = {
     mount: function (host, chunk, ctx) {
       var cfg = chunk.config;
+      /* V103: a catch-up pupil reads lines written for her (J1 L5 said "Tonight the class plays it") */
+      if (ctx && ctx.catchup && cfg && cfg.linesSolo) cfg = Object.assign({}, cfg, { lines: cfg.linesSolo });
       // optional hook-photo strip (real images, credited in assets/img/CREDITS.md)
       var photoStrip = (cfg.images && cfg.images.length)
         ? '<div class="dossier-photos">' + cfg.images.map(function (im) {
@@ -2796,6 +2799,10 @@
      other items chunk renders exactly as before. */
   function itemsExtras(host, chunk, ctx) {
     var cfg = chunk.config, jobs = cfg.jobs || [], doneJobs = {}, scores = {};
+    /* V103 (29 Nov live walk, J1 side quest): inside a job the job line still said "Try an extra job";
+       a job that names its own {job, showMe} says it while she is in it, and the list puts the part's back. */
+    var saidJob = false;
+    function partJob() { if (saidJob) { saidJob = false; sayStage(cfg, !!ctx.catchup); } }
     function finishLabel() { return cfg.finishLabel || ''; }
     function leave() { finishChunk(ctx, (chunk.id || 'extras') + '=extras', 0); }
     function paras(text, cls) {
@@ -2806,6 +2813,7 @@
     function hub() {
       host.innerHTML = '';
       global.scrollTo(0, 0);
+      partJob();
       var lead = (ctx.review && cfg.reviewIntro) ? cfg.reviewIntro + '\n\n' + (cfg.intro || '') : (cfg.intro || '');
       var allDone = jobs.length > 0 && jobs.every(function (j) { return doneJobs[j.id]; });
       var promoted = allDone && cfg.allDoneLabel;
@@ -2864,10 +2872,12 @@
       /* the job's own name sits on its first card, where she reads first */
       var first = box.querySelector('.q-card');
       if (first && j.title) first.insertAdjacentHTML('afterbegin', '<span class="intro-kicker xj-kicker">' + esc(j.title) + '</span>');
+      if (j.job) { saidJob = true; sayStage(j, !!ctx.catchup); }
     }
     function jobDone(j, r) {
       host.innerHTML = '';
       global.scrollTo(0, 0);
+      partJob();
       var c = el('<div class="card intro-card xj-done">' +
         '<span class="intro-kicker">' + esc(j.title || '') + '</span>' +
         '<h2>' + esc(String(cfg.scoreLine || '').replace('{right}', r.right).replace('{total}', r.total)) + '</h2>' +
@@ -2988,10 +2998,40 @@
         setTimeout(showNote, ms);
       });
     }
-    App.armButton(ov.querySelector('.clip-close'), function () {   // DFM 104
+    /* V103 (29 Nov live walk of the side quest): ONE PART OF A FILM. A step
+       can name clip.start / clip.end (seconds) to play only the part of the
+       long film that shows that step - the walk found Drive steps 2-5 and
+       OneDrive steps 2-4 with no film at all, and the only film ran 1:53 from
+       the very start. It opens at start, stops at end, and a second press of
+       play goes back to start. The note (if any) shows when the part ends. */
+    var segA = Math.max(0, Number(clip.start) || 0), segB = Number(clip.end) || 0;
+    if (segA || segB) {
+      var toStart = function () { try { vid.currentTime = segA; } catch (e) {} };
+      vid.addEventListener('loadedmetadata', toStart);
+      if (segB > segA) {
+        vid.addEventListener('timeupdate', function () {
+          if (vid.currentTime >= segB && !vid.paused) {
+            vid.pause();
+            if (note) note.hidden = false;
+          }
+        });
+        vid.addEventListener('play', function () {
+          if (vid.currentTime >= segB - 0.25 || vid.currentTime < segA - 0.5) toStart();
+        });
+      }
+    }
+    /* V103: Escape closes the film, as Back does. The walk pressed Escape at
+       1366x681 and nothing happened; Back sat below the fold (style.css now
+       caps the film's height so Back stays on screen). */
+    var onKey;
+    var closeFilm = function () {
       try { vid.pause(); } catch (e) {}
+      document.removeEventListener('keydown', onKey);
       ov.remove();
-    });
+    };
+    onKey = function (e) { if (e.key === 'Escape' || e.key === 'Esc') closeFilm(); };
+    document.addEventListener('keydown', onKey);
+    App.armButton(ov.querySelector('.clip-close'), closeFilm);   // DFM 104
   }
 
   /* THE GHOST CLIPROW, in one home too. The steps card has rendered this exact
@@ -3788,6 +3828,9 @@
             '<button class="primary-btn" type="button">' + (pass ? 'Claim the badge' : 'Run the inspection again') + '</button></div>');
           host.appendChild(c2);
           if (!pass) wireClipRow(c2, cfg.clip);
+          /* V103 (29 Nov live walk): on a pass the job line still said "Let the website check" with the
+             badge waiting. CONFIG-GATED: content that names passJob/passShowMe says them here. */
+          if (pass && cfg.passJob) sayStage({ job: cfg.passJob, showMe: cfg.passShowMe }, false);
           /* BY CLASS, NEVER BY POSITION — and this line is the reason the rule
              exists. It used to read `c2.querySelector('button')`, "the first
              button in the card", which was true for as long as the card had one.
@@ -3818,7 +3861,7 @@
         introCard(host, {
           /* catching up on her own, nobody else is logging in (25 Nov live walk): the hub owns that title */
           kicker: 'Do-Now', title: (ctx.catchup && chunk.config && chunk.config.soloTitle) || 'While everyone logs in…',
-          text: 'A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public.'
+          text: 'A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.'
         }, 'Warm up', function () {
           itemRunner(host, {
             items: r.items, mode: 'feedback',
@@ -3839,7 +3882,7 @@
             onDone: function (res) {
               host.innerHTML = ''; // replace the last item card - the done card must never hide below the fold
               var c = el('<div class="card recap-done"><h2>Brain warmed up</h2><p class="recap-score">' + res.right + ' of ' + res.total + ' right</p>' +
-                '<p>' + (res.right === res.total ? 'Perfect recall.' : 'The questions you missed will come back at the start of a later lesson.') + '</p>' +
+                '<p>' + (res.right === res.total ? 'Perfect recall.' : 'Anything you missed will come back at the start of a later lesson.') + '</p>' +
                 '<button class="primary-btn" type="button">Start today’s lesson</button></div>');
               host.appendChild(c);
               c.querySelector('button').onclick = function () { ctx.next(); };
@@ -4013,6 +4056,11 @@
       }, cfg.readyLabel || 'Ready', run);
       function run() {
         host.innerHTML = '';
+        /* V103 (29 Nov live walks, J1 L3-L5 + side quest): once Ready has gone, Show me still said
+           "1. Click Ready." over the first question. Every exit check's first step is that click, so the
+           questions keep the content's own steps from the second on. */
+        var later = function (a) { return (a && a.length > 1) ? a.slice(1) : null; };
+        sayStage({ job: cfg.job, soloJob: cfg.soloJob, showMe: later(cfg.showMe), soloShowMe: later(cfg.soloShowMe) }, !!ctx.catchup);
         itemRunner(host, {
           items: cfg.items, mode: 'collect', startAnswers: part,
           /* each answer is kept as she gives it, so a reload carries on from the next question */
@@ -4790,6 +4838,10 @@
         cfg.readyLabel || 'Ready', build);
 
       function build() {
+        /* V103 (29 Nov live walk, J1 L5 Part 2): Show me still said "1. Click Ready." over the blocks.
+           Every build-it puzzle's first step is that click, so the build keeps the steps from the second on. */
+        var later = function (a) { return (a && a.length > 1) ? a.slice(1) : null; };
+        sayStage({ job: cfg.job, soloJob: cfg.soloJob, showMe: later(cfg.showMe), soloShowMe: later(cfg.soloShowMe) }, !!ctx.catchup);
         /* DAMIEN, 4 Aug 2026 (DFM 151). Three faults, all his:
            - the card never said what she was being asked to DO. It showed a
              sentence, a tray of blocks and an unexplained gesture: three
@@ -5187,7 +5239,18 @@
           });
         }
 
+        /* V103 (29 Nov live walk, J1 L4 at a school PC): each block she clicked left the Blocks
+           panel, the panel shrank, and the next click landed on whatever slid up under the cursor
+           (the locked note, the panel's empty foot). The panel now keeps the height it had while
+           it held every block, so nothing moves under her mouse. Taken before a render clears it
+           too, in case the panel was hidden when it was first drawn. */
+        function holdTray() {
+          if (trayZone.dataset.held || !trayZone.offsetHeight || !tray.querySelector('.parsons-block')) return;
+          trayZone.style.minHeight = trayZone.offsetHeight + 'px';
+          trayZone.dataset.held = '1';
+        }
         function render() {
+          holdTray();
           tray.innerHTML = '';
           progLists.forEach(function (l) { l.innerHTML = ''; });
           it.blocks.forEach(function (b, si) {
@@ -5199,6 +5262,7 @@
           if (!tray.children.length) {
             tray.appendChild(el('<p class="pt-empty">All of them are in your program.</p>'));
           }
+          holdTray();
           /* DAMIEN, 8 Aug 2026: the numbers wandered left and right as blocks were
              added. Cause: .pp-list is a FLEX container, and a browser's automatic
              list marker (::marker) is not reliably positioned on a flex item - so
@@ -7756,7 +7820,15 @@
           if (st && !note && cfg.staleSay) verdict.insertAdjacentHTML('afterbegin', '<p class="pyrun-stale">' + esc(cfg.staleSay) + '</p>');
           else if (!st && note) note.parentNode.removeChild(note);
         }
+        /* V103: the same hold as the build-it Blocks panel (29 Nov live walk, J1 L4). The tray keeps
+           the height it had with every line in it, so a click never lands on what slid up beneath. */
+        function holdTray() {
+          if (trayZone.dataset.held || !trayZone.offsetHeight || !tray.querySelector('.in-tray')) return;
+          trayZone.style.minHeight = trayZone.offsetHeight + 'px';
+          trayZone.dataset.held = '1';
+        }
         function render() {
+          holdTray();
           tray.innerHTML = ''; prog.innerHTML = '';
           /* the tray is drawn in the SERVED order (DFM 258), not the authored
              one; `si` stays the authored index everywhere else, so placement,
@@ -7769,6 +7841,7 @@
             tray.appendChild(n);
           });
           if (!tray.children.length) tray.appendChild(el('<p class="pt-empty">' + esc(cfg.trayEmpty || PY_SAY.trayEmpty) + '</p>'));
+          holdTray();
           placed.forEach(function (si, i) {
             /* HER LINES CARRY PYTHON'S OWN NUMBERS (J2 L4 walk, 26 Nov 2026). Under
                five locked lines numbered 1-5 hers restarted at 1, so "SyntaxError ...
@@ -9573,6 +9646,8 @@
         box.insertAdjacentHTML('beforeend', '<p class="dc-skip-note af-skip-note">' +
           esc(cfg.skipText || 'If the check still will not run, you can carry on without it and tell your teacher in class.') + '</p>');
         skipBtn.hidden = false;
+        /* V103 (29 Nov live walk): the job line now names the way out instead of the steps she already did */
+        sayStage(cfg.failStage, !!ctx.catchup);
       }
       runBtn.onclick = function () {
         runBtn.disabled = true;
@@ -9601,11 +9676,12 @@
             runBtn.textContent = 'Claim the badge';
             runBtn.onclick = function () { finishChunk(ctx, 'bank=1'); };
             skipBtn.hidden = true;
+            sayStage(cfg.foundStage, !!ctx.catchup);
           } else {
             lastWhy = r.noFolder ? 'no-folder' : 'not-found';
             box.innerHTML = '<div class="dc-row miss"><span class="dc-mark">&#10007;</span><span>' +
               (r.noFolder ? esc(cfg.noFolderText || 'The website could not find your School > DT Work folder. Build it right now in Drive \u2014 + New \u2192 Folder \u2192 "School", then "DT Work" inside it \u2014 and press the check button again. (The Files That Follow You side quest walks you through it too.)')
-                : 'No freshly-saved build found in DT Work yet.') + '</span></div>' +
+                : esc(cfg.missText || 'No freshly-saved build found in DT Work yet.')) + '</span></div>' +
               '<p>' + esc(cfg.failText || 'Check each step above, then press ' + (cfg.checkLabel || 'Run the inspection') + ' again.') + '</p>';
             wayOut();
           }
@@ -9840,6 +9916,7 @@
           var open = i < timed && !running && !submitted;
           slot.querySelector('.led-display').innerHTML = ledHtml(rounds[i]);
           slot.classList.toggle('is-locked-go', !open);
+          slot.classList.toggle('has-score', rounds[i] != null); /* V103: Show me rings an open go that has no score yet */
           slot.querySelectorAll('.rally-step').forEach(function (b) { b.disabled = !open; });
         });
         var t = total();
@@ -9951,6 +10028,8 @@
       /* post-transmit: solo logs and moves on; a live run holds the suspense */
       function afterTransmit() {
         lockConsole();
+        /* V103 (29 Nov live walk): the job line said "Play two goes" after the scores were sent */
+        sayStage(cfg.afterStage, solo);
         if (solo) {
           afterBox.innerHTML = '<div class="rally-sealed"><p class="rally-sealed-line">Score banked. ' + esc((cfg.suspense && cfg.suspense.sealed) || 'Teams are SEALED.') + '</p>' +
             '<p class="rally-sub">The live reveal happened in class — your points still count for your hidden team.</p></div>' +
@@ -10080,6 +10159,10 @@
         var trainingId = (cases.filter(function (c) { return c.training; })[0] || cases[0]).id;
         return isClosed(trainingId);
       };
+      /* V103 (29 Nov live walk, J1 L4): the job line said "Find and fix the bugs…" on every board
+         screen and Show me rang Job 05 when the Release Desk was next. Each screen now names its own
+         job, steps and ring (content stageJobs), and each new card comes clear of the job line. */
+      var cwStage = function (k, card) { sayStage((cfg.stageJobs || {})[k], solo); if (card) clearTop(card); };
 
       function starsHtml(n) {
         var out = '';
@@ -10197,6 +10280,9 @@
         if (releaseOpen) rel.onclick = function () { releaseView(); };
         var st = b.querySelector('.case-stretch');
         if (st && !stretchSealed) st.onclick = function () { stretchView(); };
+        var trainOpen = cases.some(function (cs) { return cs.training && !isClosed(cs.id); });
+        cwStage(!gg ? 'boardIntake' : !allClosed() ? (trainOpen ? 'boardFirst' : 'boardCases')
+          : !(shipped || shipSkipped) ? 'boardRelease' : 'boardWrap', b);
       }
 
       function backRow(label) {
@@ -10224,6 +10310,9 @@
           backRow() + '</div>');
         host.appendChild(c);
         wireBack(c);
+        var dl = c.querySelector('.case-dl');
+        if (dl) dl.addEventListener('click', function () { dl.classList.add('got'); });
+        cwStage(gg ? 'intakeDone' : 'intake', c);
         if (!gg) c.querySelector('.confirm-step').onclick = function () {
           this.classList.add('ticked');
           gg = true;
@@ -10243,6 +10332,7 @@
             backRow() + '</div>');
           host.appendChild(c0);
           wireBack(c0);
+          cwStage('handbook', c0);
           return;
         }
         var chapters = (v.chapters || []).map(function (ch) {
@@ -10260,6 +10350,7 @@
           bch.onclick = function () { vid.currentTime = Number(bch.getAttribute('data-t')); vid.play(); };
         });
         wireBack(c);
+        cwStage('handbook', c);
       }
 
       /* ---------- a case file ---------- */
@@ -10297,6 +10388,7 @@
             backRow() + '</div>');
           host.appendChild(cDone);
           wireBack(cDone);
+          cwStage('caseClosed', cDone);
           return;
         }
 
@@ -10333,9 +10425,11 @@
           backRow() + '</div>');
         host.appendChild(c);
         wireBack(c);
+        cwStage('case', c);
 
         /* clue routine: free re-read -> peer consult -> HQ clue (stamp goes silver) */
         var clueBox = c.querySelector('.case-clue');
+        var soloClue = solo && cfg.clueHqButtonSolo;
         function paintClue() {
           if (wasSilver || isSilver(cs.id)) {
             clueBox.innerHTML = '<div class="case-clue-open"><p><b>HQ&rsquo;s clue:</b> ' + esc(clue.hq || '') + '</p>' +
@@ -10349,10 +10443,12 @@
                  what you mean by costs nothing. Do you mean it doesn't cost any
                  XP?" The ladder's only price anywhere is the GOLD stamp, and no
                  surface said so where she reads it. It does now, first line. */
-              (cfg.clueLadderCost ? '<p class="case-clue-price">' + fmtBold(cfg.clueLadderCost) + '</p>' : '') +
+              /* V103 (29 Nov live walk): on a catch-up "ask another pair" was a dead step. When content
+                 gives the solo words, a pupil alone sees two clues: the free one, then HQ's. */
+              (((soloClue && cfg.clueLadderCostSolo) || cfg.clueLadderCost) ? '<p class="case-clue-price">' + fmtBold((soloClue && cfg.clueLadderCostSolo) || cfg.clueLadderCost) + '</p>' : '') +
               '<p><b>' + esc(cfg.clueStep1Head || 'Help step 1 — re-read the ticket') + ':</b> ' + esc(clue.free || 'Re-read the ticket. What EXACTLY does the player say happens?') + '</p>' +
-              '<p><b>' + esc(cfg.clueStep2Head || 'Help step 2 — ask another agency (another detective pair)') + ':</b> ' + esc(solo ? (clue.consultSolo || 'No other agencies are on shift today — you are the whole QA team. If re-reading the ticket didn’t crack it, go straight to HQ’s clue below.') : (clue.consult || 'Ask another agency — another detective pair — that has CLOSED this case. One question, detective to detective.')) + '</p>' +
-              '<button class="ghost-btn case-hq-btn" type="button">' + esc(cfg.clueHqButton || 'Help step 3 — show HQ’s clue (this case will then stamp SILVER instead of GOLD)') + '</button></div>';
+              (soloClue ? '' : '<p><b>' + esc(cfg.clueStep2Head || 'Help step 2 — ask another agency (another detective pair)') + ':</b> ' + esc(solo ? (clue.consultSolo || 'No other agencies are on shift today — you are the whole QA team. If re-reading the ticket didn’t crack it, go straight to HQ’s clue below.') : (clue.consult || 'Ask another agency — another detective pair — that has CLOSED this case. One question, detective to detective.')) + '</p>') +
+              '<button class="ghost-btn case-hq-btn" type="button">' + esc(soloClue || cfg.clueHqButton || 'Help step 3 — show HQ’s clue (this case will then stamp SILVER instead of GOLD)') + '</button></div>';
             clueBox.querySelector('.case-hq-btn').onclick = function () {
               if (!isSilver(cs.id)) { silver.push(String(cs.id)); saveBoard(); }
               paintClue();
@@ -10463,6 +10559,7 @@
           backRow() + '</div>');
         host.appendChild(c);
         wireBack(c);
+        cwStage(stretchDone ? 'caseClosed' : 'stretch', c);
         var snBox = c.querySelector('.case-stretch-note');
         var snBtn = c.querySelector('.confirm-step');
         var snNote = c.querySelector('.case-locked-note');
@@ -10523,6 +10620,7 @@
         host.appendChild(c);
         wireBack(c);
         var shipBox = c.querySelector('.case-ship');
+        cwStage(rcDone ? null : 'release', c);
 
         function paintShip() {
           if (shipped || shipSkipped) {
@@ -10531,8 +10629,10 @@
               '<button class="primary-btn case-finish-btn" type="button">Wrap up the board</button>';
             var fb = shipBox.querySelector('.case-finish-btn');
             fb.onclick = function () { maybeFinish(); };
+            cwStage('shipped');
             return;
           }
+          cwStage('ship');
           var steps = (sh.steps || []).map(function (s) {
             return '<li><span class="af-icon">' + esc(s.icon || '') + '</span><div><b>' + esc(s.title) + '</b><p>' + esc(s.text) + '</p></div></li>';
           }).join('');
@@ -10555,6 +10655,7 @@
             box.insertAdjacentHTML('beforeend', '<p class="dc-skip-note af-skip-note">' +
               esc((cfg.ship && cfg.ship.skipText) || 'If HQ still cannot see your Drive, you can sign off without the copy and tell your teacher in class.') + '</p>');
             skipBtn.hidden = false;
+            cwStage('shipFail');
           }
           skipBtn.onclick = function () { shipSkipped = true; saveBoard(); paintShip(); };
           runBtn.onclick = function () {
@@ -10581,8 +10682,9 @@
                 setTimeout(paintShip, 900);
               } else {
                 box.innerHTML = '<div class="dc-row miss"><span class="dc-mark">&#10007;</span><span>' +
-                  (res.noFolder ? 'HQ could not find your School &gt; DT Work folder in Drive &mdash; build it (+ New &rarr; Folder), then inspect again.'
-                    : 'No freshly-saved .sb3 found in DT Work yet &mdash; check the save and the drag, then inspect again.') + '</span></div>';
+                  /* V103: the words are content's when it has them (live: "inspect again" beside a Check my Drive button) */
+                  (res.noFolder ? (sh.noFolderText ? esc(sh.noFolderText) : 'HQ could not find your School &gt; DT Work folder in Drive &mdash; build it (+ New &rarr; Folder), then inspect again.')
+                    : (sh.missText ? esc(sh.missText) : 'No freshly-saved .sb3 found in DT Work yet &mdash; check the save and the drag, then inspect again.')) + '</span></div>';
                 shipWayOut();
               }
             });
@@ -10643,6 +10745,7 @@
           var btns = c.querySelectorAll('button');
           btns[0].onclick = function () { host.innerHTML = ''; stretchView(); };
           btns[1].onclick = function () { finishBoard(); };
+          cwStage('nudge', c);
           return;
         }
         finishBoard();
@@ -10735,6 +10838,8 @@
       var S = function (k, d) { var t = (cfg.strings || {})[k]; return (typeof t === 'string' && t) ? t : d; };
       var solo = !!ctx.catchup;
       var draft = (ctx.draft && ctx.draft.studio) || {};
+      /* V103 (29 Nov live walk, J1 L5): each studio screen names its own job and Show me ring (content stageJobs) */
+      var stStage = function (k, card) { sayStage((cfg.stageJobs || {})[k], solo); if (card) clearTop(card); };
       var tpl = String(draft.tpl || '');
       var sn = String(draft.sn || '');
       var qaStarted = draft.qa && Object.keys(draft.qa).length;
@@ -10790,6 +10895,7 @@
           (cfg.signNote ? '<p class="std-note">' + esc(cfg.signNote) + '</p>' : '') +
           '</div>');
         host.appendChild(b);
+        stStage('contracts', b);
         b.querySelectorAll('.std-contract').forEach(function (btn) {
           btn.onclick = function () { contractView(contractOf(btn.getAttribute('data-c'))); };
         });
@@ -10833,9 +10939,10 @@
           '<div><b>Your studio adds</b><ul>' + adds + '</ul></div></div>' +
           (c.theme ? '<p class="std-theme">&#127912; ' + esc(c.theme) + '</p>' : '') +
           signBlock +
-          '<button class="ghost-btn std-back" type="button">&larr; Back to the desk</button></div>');
+          '<button class="ghost-btn std-back" type="button">&larr; ' + esc(S('backToContracts', 'Back to the contracts')) + '</button></div>');
         host.appendChild(card);
         card.querySelector('.std-back').onclick = function () { host.innerHTML = ''; pickView(); };
+        stStage(mine ? 'signed' : (tpl && qaStarted) ? 'locked' : 'contract', card);
         var input = card.querySelector('.std-sig-input');
         var signBtn = card.querySelector('.std-sign');
         var signNote = card.querySelector('.std-signature .case-locked-note');
@@ -10902,6 +11009,10 @@
       var S = function (k, d) { var t = (cfg.strings || {})[k]; return (typeof t === 'string' && t) ? t : d; };
       var solo = !!ctx.catchup;
       var draft = (ctx.draft && ctx.draft.studio) || {};
+      /* V103 (29 Nov live walk, J1 L5): the desk, blueprint, film and doors each name their own job (content stageJobs).
+         kitGot: the kit link stays crossed off once clicked, so Show me moves on to the tick box */
+      var stStage = function (k, card) { sayStage((cfg.stageJobs || {})[k], solo); if (card) clearTop(card); };
+      var kitGot = false;
       var tpl = String(draft.tpl || '');
       var sn = String(draft.sn || '');
       var t = (cfg.templates || {})[tpl] || null;
@@ -11098,6 +11209,7 @@
                 ? '<button class="ghost-btn std-beta-door" type="button">Out of time? Open in beta &mdash; ask your teacher first</button>'
                 : '<p class="std-beta-hint">' + fmtBold(cfg.betaHint || "Out of time? An 'open in beta' door appears here once you have tried at least two QA checks.") + '</p>')
             : '') +
+          (shipped ? '<button class="primary-btn std-continue" type="button">Head to Press Night &rarr;</button>' : '') +
           '</div>' +
 
           '<div class="card std-stretch' + (stretchDone ? ' done' : '') + '"><span class="std-qa-tag">&#11088; STUDIO NOTE &middot; STRETCH</span>' +
@@ -11120,9 +11232,11 @@
             '<button class="confirm-step std-stretch-confirm" type="button"><span class="confirm-box"></span><span>It works &mdash; I tested it</span></button>') +
           '</div>' +
 
-          (shipped ? '<button class="primary-btn std-continue" type="button">Head to Press Night &rarr;</button>' : '') +
           '</div>');
         host.appendChild(d);
+        stStage(!kit ? 'kit' : shipped ? 'doorsOpen' : allPass() ? 'ready' : (Object.keys(qa).length >= 2 ? 'qaBeta' : 'qa'));
+        var kitA = d.querySelector('.std-tool a[download]');
+        if (kitA) { if (kitGot) kitA.classList.add('got'); kitA.addEventListener('click', function () { kitGot = true; kitA.classList.add('got'); }); }
 
         if (!kit) {
           var kc = d.querySelector('.std-kit-confirm');
@@ -11243,6 +11357,7 @@
           '<button class="ghost-btn std-back" type="button">&larr; Back to the desk</button></div>');
         host.appendChild(c);
         c.querySelector('.std-back').onclick = function () { host.innerHTML = ''; deskView(); };
+        stStage('blueprint', c);
       }
 
       function masterclassView(which) {
@@ -11262,6 +11377,7 @@
           bch.onclick = function () { vid.currentTime = Number(bch.getAttribute('data-t')); vid.play(); };
         });
         c.querySelector('.std-back').onclick = function () { host.innerHTML = ''; deskView(); };
+        stStage('film', c);
       }
 
       /* opening the doors = publishing the LISTING (never a file anywhere).
@@ -11286,6 +11402,7 @@
           '<button class="ghost-btn std-back" type="button">&larr; Back to the desk</button></div>');
         host.appendChild(c);
         c.querySelector('.std-back').onclick = function () { host.innerHTML = ''; deskView(); };
+        stStage(asBeta ? 'doorsBeta' : 'doors', c);
         var ti = c.querySelector('#std-gt'), hi = c.querySelector('#std-gh');
         var doors = c.querySelector('.std-doors');
         var doorsNote = c.querySelector('.std-marquee-form .case-locked-note');
@@ -11325,6 +11442,9 @@
             App.toast('&#127914; ' + S('doorsToast', 'Doors open - your game is on the marquee.'));
             host.innerHTML = '';
             deskView();
+            /* V103: the doors-open desk opened scrolled to the old form's height; bring the next button into view */
+            var rz = host.querySelector('.std-ready-zone');
+            if (rz && rz.scrollIntoView) rz.scrollIntoView({ block: 'center' });
           }).catch(function () {
             status.textContent = S('noConnection', 'No connection - try again.');
             doors.disabled = false;
@@ -11431,11 +11551,14 @@
             '<h2>The marquee</h2><span class="std-count gal-total"></span></div>' +
             '<div class="gal-marquee-grid"></div>' +
             '<div class="card gal-v2-card"><span class="std-qa-tag">YOUR V2 NOTE</span>' +
-            '<p>' + esc((cfg.v2 && cfg.v2.promptNoReviews) || 'Every studio plans a version 2. What is the ONE thing yours would change, and why?') + '</p>' +
-            '<textarea class="gal-v2-input" maxlength="200" placeholder="' + esc((cfg.v2 && cfg.v2.placeholder) || 'In version 2 I would... because...') + '">' + esc(v2) + '</textarea>' +
+            '<p>' + esc((cfg.v2 && (cfg.v2.promptSolo || cfg.v2.promptNoReviews)) || 'Every studio plans a version 2. What is the ONE thing yours would change, and why?') + '</p>' +
+            '<textarea class="gal-v2-input" maxlength="200" placeholder="' + esc((cfg.v2 && (cfg.v2.placeholderSolo || cfg.v2.placeholder)) || 'In version 2 I would... because...') + '">' + esc(v2) + '</textarea>' +
             '<p class="gal-v2-nudge" role="status" aria-live="polite"></p>' +
             '<button class="primary-btn gal-v2-save" type="button">File the note &amp; wrap up</button></div></div>');
           host.appendChild(c);
+          /* V103: the late-edition screen names its own job (V102 kept the class's "Show your game" line) */
+          sayStage((cfg.stageJobs || {}).soloV2, solo);
+          clearTop(c);
           ctx.call('galleryFeed', { lessonId: ctx.lesson.id }).then(function (r) {
             if (!r || !r.ok) return;
             c.querySelector('.gal-total').textContent = r.total + ' ' + S('filedOnNight', 'reviews were filed on the night');

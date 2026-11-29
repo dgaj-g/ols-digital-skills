@@ -1241,7 +1241,7 @@
    "minutes": 2,
    "config": {
     "kicker": "Exit check",
-    "cardTitle": "One question before you finish",
+    "cardTitle": "Answer one question. Then put lines of Python in order.",
     "readyLabel": "Ready",
     "intro": "It is marked. Answer on your own: your teacher sees how the class did.",
     "items": [

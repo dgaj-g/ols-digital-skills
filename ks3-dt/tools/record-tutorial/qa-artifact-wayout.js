@@ -241,7 +241,15 @@ function runDrive(pg, chunk, answers) {
     for (const [label, ans] of [['found', FOUND], ['first could-not-run', ERR], ['first no-folder', NOF], ['first not-found', NF]]) {
       const n = await runArtifact(pgNow, bank, [ans], false);
       const o = await runArtifact(pgOld, bank, [ans], false);
-      check(n.snaps[0].result === o.snaps[0].result, label + ': .af-result identical');
+      /* V103 (29 Nov live walk): a lesson may now give its own missing-file words (config.missText).
+         That one swap is on purpose; set it back to the old default and the rest must still match. */
+      let nr = n.snaps[0].result;
+      if (label === 'first not-found' && bank.config.missText) {
+        const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        check(nr.indexOf(esc(bank.config.missText)) !== -1, label + ': the lesson\'s own words show ("' + bank.config.missText + '")');
+        nr = nr.split(esc(bank.config.missText)).join('No freshly-saved build found in DT Work yet.');
+      }
+      check(nr === o.snaps[0].result, label + ': .af-result identical' + (label === 'first not-found' && bank.config.missText ? ' once the lesson\'s own words are set aside' : ''));
     }
     {
       const n = await runArtifact(pgNow, bank, [], false);

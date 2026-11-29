@@ -3,7 +3,7 @@
  "year": "j1",
  "num": "S1",
  "title": "Files That Follow You",
- "tagline": "Build your real cloud vault — done before Lesson 2.",
+ "tagline": "Build your real cloud vault.",
  "mode": "sidequest",
  "durationMin": 20,
  "objectives": [
@@ -21,8 +21,8 @@
     "clearance": "SIDE QUEST · SELF-PACED",
     "headline": "Files that follow you.",
     "lines": [
-     "Your login comes with TWO clouds: Google Drive and OneDrive.",
-     "Watch the film, then build folders in both before Lesson 2."
+     "Your login comes with two clouds: Google Drive and OneDrive.",
+     "Watch the film, then build the same folders in both."
     ],
     "video": "assets/video/shared/sq-cloud-explainer.mp4",
     "videoFilm": {
@@ -40,10 +40,11 @@
      ]
     },
     "cta": "Accept the side quest",
-    "help": "This card is only for reading. In Mission Control you filed pretend files into a pretend Vault. This side quest is the real thing. The film shows what the cloud is, and why your work follows you. The website checks your Google Drive folders are really there. It takes about twenty minutes, on any device. When the writing finishes, press Accept the side quest at the bottom.",
-    "job": "Read about the side quest, then click Accept the side quest.",
+    "help": "This card is for reading and watching. In Mission Control you filed pretend files into a pretend Vault. This side quest is the real thing. The film shows what the cloud is, and why your work follows you. The website checks your Google Drive folders are really there. It takes about twenty minutes, on any device. Watch the film, then click Accept the side quest at the bottom.",
+    "job": "Watch the film, then click Accept the side quest.",
     "showMe": [
-     "Read the words as they appear.",
+     "Click the film to play it. Watch to the end.",
+     "Read the words under the film.",
      "Click Accept the side quest at the bottom."
     ]
    }
@@ -54,7 +55,7 @@
    "title": "Build your Drive Vault",
    "minutes": 7,
    "config": {
-    "intro": "Google Drive follows your C2k login to ANY device. Build your real Vault in it.",
+    "intro": "Google Drive follows your C2k login to any device. Build your real Vault in it.",
     "steps": [
      {
       "icon": "🗄️",
@@ -64,8 +65,8 @@
       "clip": {
        "src": "assets/video/shared/sq-drive-build.mp4",
        "label": "Show me how",
-       "title": "Getting into Drive and building your folders",
-       "note": "The film shows every step on this card — opening Drive, building School, building DT Work inside it, and putting a first document in. The film's document is called Test Document; yours gets your codename instead.",
+       "title": "Opening your Google Drive",
+       "note": "The film shows how to open Google Drive. Each card after this has its own short film.",
        "captions": [
         {
          "from": 0,
@@ -107,11 +108,20 @@
          "to": 110,
          "text": "You can see that the document lives inside the DT Work folder, which lives inside the School folder, which lives inside My Drive. Subfolders are folders that live inside other folders - so DT Work is a subfolder inside School."
         }
-       ]
+       ],
+       "start": 0,
+       "end": 15
       },
       "lines": [
        "In Launch, click View All, then Google Workspace.",
        "Click Launch App under Google Drive."
+      ],
+      "job": "Open your real Google Drive in a second tab.",
+      "showMe": [
+       "Open My-School in a new tab.",
+       "Click View All, then Google Workspace.",
+       "Click Launch App under Google Drive.",
+       "Back here, click the tick box."
       ]
      },
      {
@@ -122,6 +132,19 @@
       "lines": [
        "Name it exactly: School.",
        "Leave any other folders as they are."
+      ],
+      "clip": {
+       "src": "assets/video/shared/sq-drive-build.mp4",
+       "label": "Show me how",
+       "title": "Making your School folder",
+       "start": 15,
+       "end": 32
+      },
+      "job": "Make a folder called School in your Google Drive.",
+      "showMe": [
+       "In Drive, click + New, then New folder.",
+       "Type School. Click Create.",
+       "Back here, click the tick box."
       ]
      },
      {
@@ -132,31 +155,78 @@
       "lines": [
        "Click + New, then New folder.",
        "Name it exactly: DT Work."
+      ],
+      "clip": {
+       "src": "assets/video/shared/sq-drive-build.mp4",
+       "label": "Show me how",
+       "title": "Making DT Work inside School",
+       "start": 33,
+       "end": 56
+      },
+      "job": "Make a DT Work folder inside your School folder.",
+      "showMe": [
+       "Double-click School to open it.",
+       "Click + New, then New folder.",
+       "Type DT Work. Click Create.",
+       "Back here, click the tick box."
       ]
      },
      {
       "icon": "📄",
-      "title": "Put a real file in it",
-      "text": "In DT Work, click + New, then Google Docs.",
+      "title": "New file",
+      "text": "Open DT Work. Click + New, Google Docs, then Blank document.",
       "confirm": "My first file is in DT Work",
       "lines": [
+       "Click Untitled document. Type your codename.",
+       "Click the white page. Type a sentence."
+      ],
+      "clip": {
+       "src": "assets/video/shared/sq-drive-build.mp4",
+       "label": "Show me how",
+       "title": "Making a Google Doc in DT Work",
+       "start": 59,
+       "end": 92,
+       "note": "In the film, the file is called Test Document. Name your file with your codename instead."
+      },
+      "job": "Make a Google Doc in DT Work. Name it with your codename.",
+      "showMe": [
+       "In DT Work, click + New, then Google Docs.",
        "Click Blank document.",
-       "Type your codename, then close the tab."
+       "Click Untitled document. Type your codename.",
+       "Click the white page. Type a sentence.",
+       "Close that tab, then click the tick box here."
       ]
      },
      {
       "icon": "🔁",
       "title": "Prove the cloud kept it",
-      "text": "Open drive.google.com again. Double-click your file in DT Work. Your words are still there.",
-      "confirm": "I re-opened my file and my words were there"
+      "text": "Close the document's tab. Go back to your Drive.",
+      "confirm": "I re-opened my file and my words were there",
+      "lines": [
+       "Double-click the file with your codename.",
+       "Is your sentence still there?"
+      ],
+      "clip": {
+       "src": "assets/video/shared/sq-drive-build.mp4",
+       "label": "Show me how",
+       "title": "Finding your file again",
+       "start": 93,
+       "end": 112.5
+      },
+      "job": "Open your file again to prove the cloud kept it.",
+      "showMe": [
+       "Go back to your Drive tab.",
+       "Open School, then DT Work.",
+       "Double-click your file. Check your words are there.",
+       "Back here, click the tick box."
+      ]
      }
     ],
     "help": "Do the steps in a second tab. This tab is your checklist. Names matter: School and DT Work, spelled exactly, capitals and all. The inspection checks the real names. Google Drive already a tile in Launch? Click that instead. At home, go to drive.google.com and sign in with your C2k email. Other folders already in your Drive? Leave them as they are. Every folder you make yourself goes inside School. Name wrong? Right-click the folder, click Rename and fix it. DT Work is your DT home on the Google side. Google Docs saves as you type, so there is no save button.",
     "job": "Build your School and DT Work folders in Google Drive.",
     "showMe": [
-     "Click Start. Open drive.google.com in a second tab.",
-     "Do each step there, then come back here.",
-     "When you finish a card, click the button under it."
+     "Read what this part is for.",
+     "Click Start."
     ]
    }
   },
@@ -188,21 +258,28 @@
       "label": "A folder named DT Work inside School"
      }
     ],
-    "passText": "Inspection PASSED. Your Vault is real, and it will follow you to every device you ever sign in on. That has earned you the Vault Builder badge — 20 XP. Press the button below to claim it, and the points are banked.",
-    "failText": "Not there yet — that's fixable in under a minute. Check the exact names, and if you are not sure how to build the folders, Show me how below plays the film again. Then try the inspection again.",
-    "help": "Press the button and the website checks your real Drive for the two folders. It uses the permission you gave on your first day. Nothing else is looked at. If it fails, the message names what is missing. Fix it in the Drive tab and run it again. You can try as often as you like.",
+    "passText": "Inspection passed. Both folders are really in your Drive. You have earned the Vault Builder badge: 20 XP.",
+    "failText": "Not there yet. In your Drive tab, check School is in My Drive. Check DT Work is inside School. Check the spelling of both. Then click Run the inspection again.",
+    "help": "Click Run the inspection. The website checks your real Drive for the two folders. It uses the permission you gave on your first day. Nothing else is looked at. If it fails, the message names what is missing. Fix it in your Drive tab, then run it again. You can try as often as you like.",
     "clip": {
      "src": "assets/video/shared/sq-drive-build.mp4",
      "label": "Show me how",
-     "title": "Getting into Drive and building your folders",
+     "title": "Building your two folders",
      "close": "Back to the inspection",
-     "note": "The film shows the whole build — opening Drive, building School, and building DT Work inside it. The last part makes a test document; the inspection only checks the two folders."
+     "note": "The film shows School, then DT Work inside it. The inspection checks just those two.",
+     "start": 15,
+     "end": 56
     },
     "job": "Let the website check that your two folders are there.",
     "showMe": [
      "Click Run the inspection.",
      "If something is missing, fix it in Drive.",
-     "Then click Try again."
+     "Then click Run the inspection again."
+    ],
+    "passJob": "Click Claim the badge to get your 20 XP.",
+    "passShowMe": [
+     "Read what the inspection found.",
+     "Click Claim the badge."
     ]
    }
   },
@@ -222,8 +299,8 @@
       "clip": {
        "src": "assets/video/shared/sq-onedrive.mp4",
        "label": "Show me how",
-       "title": "Getting into OneDrive and building your folders",
-       "note": "That squares menu sits in the very top-left corner of every Microsoft 365 page. The film goes on to make a Word document inside DT Work - you do not have to do that part, it is showing you what this cloud is for.",
+       "title": "Opening your OneDrive",
+       "note": "The grid of dots sits at the top left of every Microsoft 365 page. Each card after this has its own short film.",
        "captions": [
         {
          "from": 0,
@@ -290,12 +367,21 @@
          "to": 145,
          "text": "You can see that, because we created the document inside the folder we wanted it to live in, that's where we will find it."
         }
-       ]
+       ],
+       "start": 0,
+       "end": 34
       },
       "lines": [
        "In Launch, click Microsoft 365 Web Apps.",
-       "Top-left squares menu: click OneDrive.",
+       "Click the grid of dots (top left), then OneDrive.",
        "Click My files."
+      ],
+      "job": "Open your OneDrive in a second tab.",
+      "showMe": [
+       "Open My-School in a new tab. Click Microsoft 365 Web Apps.",
+       "Click the grid of dots, then OneDrive.",
+       "Click My files.",
+       "Back here, click the tick box."
       ]
      },
      {
@@ -306,6 +392,19 @@
       "lines": [
        "Name it exactly: School.",
        "Leave any other folders as they are."
+      ],
+      "clip": {
+       "src": "assets/video/shared/sq-onedrive.mp4",
+       "label": "Show me how",
+       "title": "Making your School folder",
+       "start": 34,
+       "end": 49
+      },
+      "job": "Make a folder called School in your OneDrive.",
+      "showMe": [
+       "In OneDrive, click + Create or upload.",
+       "Click Folder. Type School. Click Create.",
+       "Back here, click the tick box."
       ]
      },
      {
@@ -315,25 +414,52 @@
       "confirm": "DT Work is inside School — in OneDrive too",
       "lines": [
        "Name it exactly: DT Work."
+      ],
+      "clip": {
+       "src": "assets/video/shared/sq-onedrive.mp4",
+       "label": "Show me how",
+       "title": "Making DT Work inside School",
+       "start": 49,
+       "end": 84
+      },
+      "job": "Make a DT Work folder inside School in OneDrive.",
+      "showMe": [
+       "Double-click School to open it.",
+       "Click + Create or upload, then Folder.",
+       "Type DT Work. Click Create.",
+       "Back here, click the tick box."
       ]
      },
      {
       "icon": "🧭",
-      "title": "Which cloud is it in?",
-      "text": "The app decides. In DT you will use BOTH clouds.",
+      "title": "Which cloud?",
+      "text": "Each app saves to its own cloud.",
       "confirm": "I know how to tell which cloud a file lives in",
       "lines": [
-       "Word, Excel, PowerPoint: OneDrive.",
-       "Google Docs: Google Drive."
+       "Word, Excel and PowerPoint save to OneDrive.",
+       "Google Docs, Slides and Sheets save to Google Drive."
+      ],
+      "clip": {
+       "src": "assets/video/shared/sq-onedrive.mp4",
+       "label": "Show me how",
+       "title": "Where a Word file is saved",
+       "start": 84,
+       "end": 147.2,
+       "note": "The film makes a Word file to show where it goes. You do not need to make one."
+      },
+      "job": "Learn which cloud each kind of file goes to.",
+      "showMe": [
+       "Read the two lines on the card.",
+       "Watch the film if you are not sure.",
+       "Click the tick box."
       ]
      }
     ],
-    "help": "Follow the route exactly: My-School, Launch, Microsoft 365 Web Apps, the squares menu, OneDrive. Cannot see OneDrive in the squares menu? Type OneDrive into its search box. If a sign-in appears at home, it is the normal school one. OneDrive and Teams make some folders of their own. Leave those as they are. Name wrong? Right-click the folder, click Rename and fix it. DT Work here is your DT home on the Microsoft side. Word, Excel and PowerPoint save into OneDrive. Google Docs saves into Google Drive. Every lesson tells you which one to use.",
+    "help": "Follow these steps exactly.\n1. Open My-School.\n2. In Launch, click Microsoft 365 Web Apps.\n3. Click the grid of dots.\n4. Click OneDrive.\nIs OneDrive missing from the grid of dots? Type OneDrive in the search box at the top.\nIf a sign-in appears at home, it is the normal school one.\nOneDrive and Microsoft Teams make some folders of their own. Leave those as they are.\nIs a folder name wrong? Right-click the folder, click Rename and fix it.\nWord, Excel and PowerPoint save into OneDrive. Google Docs saves into Google Drive.",
     "job": "Build the same two folders in your OneDrive.",
     "showMe": [
-     "Click Start, then follow each card.",
-     "Follow the card: open My-School, click Launch, then Microsoft 365.",
-     "When you finish a card, click the button under it."
+     "Read what this part is for.",
+     "Click Start."
     ]
    }
   },
@@ -346,21 +472,21 @@
     "extrasMode": true,
     "kicker": "Optional — extra jobs",
     "title": "Extra jobs",
-    "intro": "Your main work is done and saved. These jobs are extra. You get no points for them. Stop when your teacher calls time.",
+    "intro": "Your main work is saved. These jobs are extra and give no points. Stop when you run out of time.",
     "reviewIntro": "You have finished this lesson. You can open these extra jobs again at any time.",
-    "finishLabel": "Finish the rest of the lesson",
+    "finishLabel": "Go to the last question",
     "backLabel": "Back to the extra jobs",
     "scoreTick": "{right} of {total} right",
     "scoreLine": "You got {right} of {total} right.",
-    "doneSay": "Pick another job from the list, or finish the rest of the lesson.",
-    "allDoneLabel": "Finish the rest of the lesson",
+    "doneSay": "Pick another job from the list, or go to the last question.",
+    "allDoneLabel": "Go to the last question",
     "allDoneSay": "You have done every extra job.",
     "job": "Try an extra job if you have time. You do not have to.",
     "help": "Each job is five questions. Click an answer and you are told straight away if it is right, and why. You can stop at any time.",
     "showMe": [
      "Click a job in the list to open it.",
      "Click an answer, read the reason, then click Next.",
-     "Time up? Click Finish the rest of the lesson."
+     "Done? Click Go to the last question."
     ],
     "jobs": [
      {
@@ -368,6 +494,16 @@
       "title": "Name That File",
       "whiff": "Five questions on naming and filing your work.",
       "items": [
+       {
+        "id": "x1fn-4",
+        "stem": "You make a new Google Doc and do not give it a name. What is it called?",
+        "options": [
+         "Untitled document",
+         "New file",
+         "My document",
+         "Doc 1"
+        ]
+       },
        {
         "id": "x1fn-1",
         "stem": "Which file name will be easiest to find later?",
@@ -399,16 +535,6 @@
         ]
        },
        {
-        "id": "x1fn-4",
-        "stem": "You make a new Google Doc and do not give it a name. What is it called?",
-        "options": [
-         "Untitled document",
-         "New file",
-         "My document",
-         "Doc 1"
-        ]
-       },
-       {
         "id": "x1fn-5",
         "stem": "Why put your files into folders?",
         "options": [
@@ -418,6 +544,12 @@
          "So your teacher cannot see them"
         ]
        }
+      ],
+      "job": "Pick the best answer about naming and filing.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -447,12 +579,12 @@
        },
        {
         "id": "x1cl-3",
-        "stem": "Your file is only on a USB stick, and you left the stick in school. Can you open the file at home?",
+        "stem": "You make a spreadsheet in Excel Online. Where is it saved?",
         "options": [
-         "No — the file is on the stick in school",
-         "Yes, from Google Drive",
-         "Yes, from OneDrive",
-         "Yes, from your email"
+         "OneDrive",
+         "Google Drive",
+         "A USB stick",
+         "The desktop of the school PC"
         ]
        },
        {
@@ -475,6 +607,12 @@
          "Your teacher's docs"
         ]
        }
+      ],
+      "job": "Pick which cloud each file is saved in.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      }
     ]
@@ -490,21 +628,21 @@
     "items": [
      {
       "id": "sq-ex1",
-      "stem": "You typed an essay in Word Online for English, and made a quiz in Google Docs for DT. Which is TRUE?",
+      "stem": "You type an essay in Word Online and a quiz in Google Docs. Which is true?",
       "options": [
-       "The essay is in OneDrive and the quiz is in Google Drive — two separate clouds",
-       "Both files are in the same place, because it's the same login",
-       "The files copy themselves between the two clouds overnight",
-       "Neither is saved unless you clicked a save button"
+       "The essay is in OneDrive. The quiz is in Google Drive.",
+       "Both are in the same cloud, because you used one login.",
+       "The two clouds copy the files to each other overnight.",
+       "Neither is saved unless you clicked a save button."
       ]
      }
     ],
-    "help": "One marked question. Your verdict arrives when the report files.",
+    "help": "One marked question about today. Answer it on your own. You find out how you did at the end, after the last screen.",
     "job": "Answer one marked question on your own.",
     "showMe": [
      "Click Ready.",
      "Click the answer you think is right.",
-     "Clicking saves your answer. The questions move on by themselves."
+     "Clicking an answer saves it. You then move on."
     ],
     "cardTitle": "One last question"
    }
@@ -534,5 +672,6 @@
    }
   }
  ],
- "keysEnc": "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"
+ "finishTitle": "Side quest complete",
+ "keysEnc": "pKRhiWGU1uA7tVDshRxe5hvC0IgIrXR+S1lC3U+yOY2VyhVfrk99NxCieBvilNGk7pkQgmYVOPKtO8X+mcOhnzDVhy0eLf/oOwNvhjp6s1Tmkhb8ZxHOmXH7Dd84is4gX3mVC+2ItGBY8uergWGNsvDYswIWIxgyut/lgutm6EA+ASYvF1ITuYaaeEugGWiYDqQWzU24aV+Bw7UkddPIPzrF5pNBGY2oAO84Rc2fBbEw7E6Q7LvxdUp/rMHFSGnk0vfMbQ26oJdjqNt3uRSxpWhJOatyzjof78eGyQXztQGo33xmRZgG+OEr/pETVAMjhn7FpVxMK2xpplkIC4mY4XIe+EB9aBmHhD7cvzb3oNrbxa4yOcIN1mnHxzI6/lcvr0iTsrYkrAvvr99HMZEzIhwQrLQsUmX5m+n1uMmXaNFlmzjldlKdkak8o7Y3PPP8tvTE9np3YuRYFwbPBC7XbTGAnrmORQSS94ULJj7p/26gPs6eu2vkGP0osDX5rEqEPJU9RXw49fd80uwZqu09/hECfGzfleVPXdLLvLhUubGCXis7JP61JUr/+4v70em2Y+mqkUx8KdBc1ZnP5+g5EkYqoCDNOooZA7v0fXmCJe+1Ab3x4K0pAK0+8qTmvxnHlwol7KyQVFUdOhFKDQamGO9bRSZE9lgMaEhtbJIGX8otUjdSW4crEmEButnX6rziP6YgG4ZD7uz1H3mN/MT6FEgDXM4EFiL5sHFBDGLZX7EJnNQI/E1ieuy2tA0/Kx/G+7GsEI7QvE0wWm/I7yyW+pxVXOyVdrBewn1iTI/74yAmLFFRgGobSQuel5O+ZY3yFaUk+ISJGQfFrDjjxmYe4TUmLuVgo9u+CIAcmzbnoxBNLYUo0cGU4NLxgcFwCEL5lr4Qz3vNIXlRE5NImSHuUwFqvhkDRpidSY2VJatOo7iyUziiZRm6JuaoFFELCxDo3XhC48dToAwrZEvP1XlIZRPh40ltGLxRgQIMm23fbZnBDEIaGY7L5SBFa66iFXrQiplVwvsJJ4Vsck7gpCtQT7a0xExhvYddIgKHCvICEwjktykSAQRAekge95FzlQ6sf20sicolgrjKAgmmj6rcGjV6LRD2WOTW/9gxjUi7+MPEtWYkIPvw0XT8MinlM/Wr1QqZG4uAbGQ1NgiaPzfnCqCmBDzee4EGTLiVQ4NdI3JwIi2k7LbohO1rm23JCXHraY1U27WWzZlavIrLbhFX9hi7VRDebTwZCDL4Af4/W2O0eVdkomoYK4SZE/Oe0/D5z2KKuhN5ShAeeTVTjZ5ALxmrAm98u6eds7eeAI5ntGUA2l0FQbjTGOcI0BYxD0vdVqYPXqNrtpxRdBf/OKCI+Qb07iiCGdvAkcTjm0SNqdQvq9XUe7bukXXzo8DLtv36TfAFZwpxQyQ8hlkjKIrQ68ZDPn7KTN9PNfVoxIAmXyQZQxIJG3Waosiaq+h/Nw1KXHdSI1JkySiXYx1PLZ7sgj2MhX8XxN/HEaSg93xN0giyQxVfa1mbQPLEFpxc607Vcmy8X8wiP+VqU99AkOlCuQJU5fhI0ejHrpqQgFY6eeQDAq2WjsaWzVK/VJ2nKCkXVTkOPA9cEFeHFlPHqhf7m6ScCno05z7+Mb3vMbfvK8wSCRAcWd4wX8/mVWGbmp0AtuEReURFGs4nRkMmn6KBvM7iI8uwzqUIKmuyWxdboi6ZLXpfazDjO8ivi80Y73Ckwq+3tuaP5N35797Ppmhv8PLXh/b23LNb5vLGQmRgJ10LXs8qWLZTGjsmm/aQLJoesMnzo9C2pNIPqJlK/tBlEWUhBf1K1hpvfkgu8MIx83oUVgnDRX+CJorN7MLUL9e/LP6JMKqvovpqkzV6arza4goS3em0A7vuxVZ5vEPV4GUyk/rPUUsvwlPIOOXRM1NwJ4lgmuy4DRtvPkm4mlThm/5pNx7/efKea1Rq8GHJeU7x9H3nUAe2CXQnQuRvHaq5MeUi8iObHwQEAjc7to2Xwr6IGOkJr4oF6FmaC0nOJhdvqkGkS5S5fScyNXpFrl/aoi8aPk0WHiN/J4Yiqm/RQ/NRvw7FXHkhNpkhfduqWQnjnAWSEC7vm2w059z+OP1AnJ6Go0lst8a4fHbdMGmepNPId3Qyd9kieIv3HhDdHcP5dby5gmgnZa2xcNndxFwIr2fhEdvxDWNEjNJ3kMDRx0Iudv+B3F/g39YE0CcFu2KAOSB+bpQf29K67FoqEbDmBzyTg8Cy2thfBbrbm8tcZQH2n8midG9CJPd76JDVL81y07WSda1uErre5wM8u9Ou/h3GC3nZ/DgB5PnduqT0UZZXxi5iAD9/SYZYsD4j3MjGaU1UI7iF7WpI61s/13NK7VIorfkSfKdntodhOyqzf2nF0GczaVgazmofuFyTv1GJOhCBjPUo/pzdEGs5QKg0OU4J7TCEjh04l3kDEMoYznjWp58B9TUF9f4agSESC6RbYha2zwUyrZrOkmOrD73F7fDP2ilLoPd9PIb285qWVzFGrJrvcQLAqXqq4NqWBLEmPghXgaD+zGhs6I9Z5/cTEHJk9sSzJnNR8FYM3eN84RsauQHak9bYAxfs2dSZcCAh6QnF2c4aAXVQdKdY4ayxihMKiYAerdJGCKWebocpktx2vxVrhxAbkQDaVZ8//PMK998B6SIBhLWDatack01yljjx14XFpMyZDypApeSGXj77nR7EBXdCSr7/GS9hi1Bx0ZCpHQ6qqSw48BV/1/ghZjE8QrnOucijRi5DAbQNdV1Li25yxmGRCRkd5T0FcCEYFFKD/dPmCj15lcFNmDmakMf1UUo2rI9Gg6gO9xsvL0amVrRoduay7q7ZJA/CjQRaSt8TVLWuQcdwNlMbgZJnQwZuwmtAcjs2qj1UhigRZ5d1YqtLaPq7ciSLN/jCjwKaWcs4l8MQ16tFPw8yUTj3MG+rUnvIRQsmwWzSZ6uhKCJUbHQ6MagFRJSU5ghzWPsCJEut173DWSR9i9+ASRKzS4jQD7EFAs/It9C7bP+/ExosieWAbs2Dl7tZ58j+oK0JIuBeiRAHYQB8XUwF4lqCLFKL/IpieWuPbL+g7ji4Sbp7QsFoAWIgYGjneE5lE//8xS+xKXlNhLbaSflGc3UoXxRPfmAsEP2nz9sb6PFicyiM/l1EwzVcKtuLeGkkwij9EpJiU/HU5gpLeE+mtzxCnj+NQd4QuR9jYSSWKT/vbsVJw6VengRV+DiRj2FqxMWFVToKrshtuzUxLjWbi4ehMxPZlVWLkkgy+8F1zTem/bLpt4XoXS7kRrwcuwSyuatxMX9QAx9V5g62nI8+gDR9NljV5jDWovjM8czWs2n5c/++reEPus8yzdTqx4ZTUe/yf4WoVaBlETdAeZnMZcSZy2suLi72/xyEQ/WYV/Xyl1LEoMR87FIeRVSN2v9yHsstJ6C1QFF674afEuUWd3jzJ7SQh/rBkf69O2UdaB6EurTZEuMPEDBTl6opvxt8EyiRYLtsuRaZhlehpxmSe3qCNijYs6/Uxac1BxmeJB7DuSRZEdT/d9bHjJ8iw0ERmMeBq9wsKkv/kWgHQqKZ0mr/37dLwLkrjsaNDvGc3goGsbjFGJP5olrIpV/llhidsv7MpbEGcWHnlDPcO+xwA/Zg22mIaupGSFbwkEe6iHssaoi3UqbEPDiE2hwXcWaJD+zApQvClXCN/fBk4EMZUiF74aEZfct9ol8ky5SP9/lEDGrn2ESlnoHfvpeqk3xlLbgqqJ2WpUgtoIAbfmXmnG6sTe9CvVl1AKm0oFJRf7JoPhIGi930aXiKFCzmhANf+RPsJ+74sHWPC6nFa1HCNqIqA5E54gx6reUBWKTrd0JPLSaDLKUK7obAOBIeGD6B2bUYv3ncqvzD5/sqvIarSndWfxy6aMJBgim013nMNRv475y3RfYzsHq5x84hW9OYPGt32IUoKJkNmVdciTZCJ0RNrR7giYw68o3B2HSfHtQwfnc0pSu9kd2C0A/L1ewvmogGTbk1pJ8U2TMZJABycXYe8vyaLM5PqT1Yt8OjVvvyADHDDq/bR9kC+qGEFHbYzslu3ABgfSIzjSTzey6ch6pFBNvGFX9pajMoKaaKpSWYTOAqQVq0T90q7GO62ZTQvbWoK0wR3AW2d9GhJQrwRy7Bq2B99XIUJv3fAfv22vIoh7HPlfkMNn2OYbGl2DyKV+2HcQenaaEj1acVQRzjEmj02JAC76c+AhsD31mKwhxbFkMyhXmlpN1k/32dl2Z6akg0v43WXtDFMuuWcUUWEuPNrIe8tteMucGlExyYPy3LT56IqGAiX8B6oBcuefSlUhghbM1oTxJNm11zJWuJSMBzk70bzBjs1Ilce16axjz3/4wgkjBGV+1Zxlx4lLE0vmXTj3Lo9YRkFuYyxbZXrqRTlAop1/MCub8qoYEd1MCxtrxWg9wgY3KhNxPDAK9M/CGqoxVHJhjI2yhMJdhhDVaeq0cjn088QWjEOxoL1he9761sA3yfA56hr/dqELXxQ0cQ0U9CSwg6HQIrj0XdbpMY5Z/VqVeY85rUyOLP8Pm/q7yAY+XrGlg9HRyXGpLpXF5Iaa/w0UjQA9K1T8mx/JnHvp05K99oLAcCJaCE/9KvwH4SnJotHaIYgFqePBTl8arYc289WRTQZBZFGtyPAnSU/gViNp/WGiXcFZZCR+82/o+FiZLL54iJVY0F6gdzbR2bNxDE2V1PdkMHP81sFxSdpaob0zTaT6Z9ItpMp2by1M3WmIhTCSlH1D0uAFvjrD9T+J5U4hmTyZL1Rq4bILtZR4066nRITNHiBkskFc6fPTsz7DMe59n75Wh7aZmJ0HvDBJfwgW0wJg9Kg9VX/uIDexBavT5HY7ANm+MLtXLHFuHedIRA4YqDsY9w267rKnGtB4z4BVeUwwGQ6AzTAvT9GEUAi80gDpOlZJUhoGrjj/405rpyKxgNateHTIDGS1LnfgXCMauURAJZ4ELVr37mjnrd7lpMT4TIIEdw7A2gHsSIQ+rEyeMIXRext5WmaliHtL9JxpkJu+XqVl9vHSmq+ZJcATVG3GewX3QTr3M9FkUdQUEpSiXszKaJ032ClichbafeeTox1m8CyckUkdPtQLWUzVlEN96+EPSp+NxVienCghuYt6GWyB9bbXWgM7ZhxEwU1es/+yg2gfcyuCDsNtmy49PTFZyyZg8aPejjbEXlEljCYYUU3919g1iv84ws+NfjeTDc+Sglmi9H6vEoDr0JLzxbfeCRjNusDfOSzrjLGEdVj+/kYtWHYQslJX4QAjfp9reO9RMROu1ceCIjV16q7uonSs0n90uGpgzxZJy9JlGho+KQ7Oxf8GMI3DNYuq57ILPWmTSkx0oNELDrBqXj76fONSrGUf2G4bFcrktOSt/9gmI/nU/uqCRjdFDXya/wDQRI55+59waz5cblc6izkvv5l3Tte9v5+NalTjNxKucuxoajFg8OJMQ8dTr3OQje+3OGoa3wETbKfH5iiZS7Bi8Iba2sowhym7H5suz5VmEjpVDJhTgRv3tA+y7ZY2kc9Rc40huNwHOMbyXZi0CRn4kM2hLZZ+KAdkm2LEdVHGa7HOxtSU/7KKDna7SIXU6bOq0lebVFzVT74BpGIuJdbYKDyWWpMjzYHjhjINxTwAHMam14Zw+wcB9RfKnafP4PBw2SaUnrtN/uzJljUhw8c/srop86LZxaenGIK1p94Z6hboLSwnbVVcRCZT6THFHAD5qO7Dd3yr7VBwWrsELafx767dgVtxL9yiFaxxPHjeMIj/sfR9dR2LdZbeidmQygzTRTMeE5nF1EcWExPh/Xbnnl1kVTkKwTGpA4/kccZKPQOJmHwZ57Tboi1s310lDQ1cyWwNy2tKsJ8GcLQnVu2sPRLjXy2TX2csSQOK47mvYNb+6LyHSaBfZZkmF+rjnbXOy3sbx0KVrkc4GVWb5oiAbQv1qPQTy5yzXxwgsnByLEJ9ubQ8j738BPrQyUugET4ab6cYnx5TMxNqBia1Bn7hMmfI/ZZ1sA3DgA3OBH2sGu7d4nPE+HOz4jbeY4NvQbDBu0q1eOukdcHGHL+ee1oml1o03B7rjdzwcrHZohoVkGCvnggBedNPHAnP+J7B8OolkZpUhOuUBU+T5rTMGso2NXH9MmgGGASb/B251rEGzUrXb+jGIYtAhds6QdngQS58eK4ariyJTpTOTXGK+nT77+63Es0c8sVwxqtiE1d1UY2GjVK8fYuDcYAZkZKaEC9HRf6SwUg8dJeD+jb4gA3K7YUUX6FQpNaiu2tiRrzy3VPIRsnJa+mP+D5gfDVVhBW2msEdQ5+u8utD/4R1vKtMpxYiY78YUjJqUrjMRCefYmfJn3VtFaqoFCFcXlRrcpi+lV0bsVtPsQNSW9hDMlDML5YrTjV1oTwCyG9aMXJ3seSmvataPhFNCnBJg3mKqGtYOEVKw1YZpAw0/ClytyvXQQmGVNnp3HHyylUGZM3hGSOZYwkaDm64VERJ1oI56UpQJdhiP/LH17gel7vHzHf7Gq5oI5eyCNvO/8KTUGKNmhjO7N9m9hNUjEBk8m4do+0MgjEEG/7qgN8AnOFBH/15iiWItKuvwNJUKGsK4lMprmG2CZCqEcgHlLaSykiVwlkT6dX2Bs34TasYg+snkBIK4z8omDMUIv152QRipUNq7KINip6zKxp+fnre2RU7YPOTqBMzqk4ogqy2O6mXs8gGolBKszpuBwTP+mYJDtr2ZtviRTCD954eNUHfdxCaoD7qDak15fXt+VWGxLiyTeHnvzTh/8e32UUBpPSOOn7PphAVNlj2syp67BXDDaef+eo3aW8fNdeGKSxAVObqPpGhX5ix7yfnsH1Ci+4x+X0u/bGrPBJ8CA/zeZsl3fze2UQyPnkE4ZnLtPf4UL953go4Miq6fHvDojheqFQN64rAUWLSjbVU3kGCmtbEQRED28RnGXHQJo1o/RQNEAPLj09CeHrb74fR74CPAV1kVEKqvbeCyFz9f0L7HX6JXjGfI2iUoXGxH+oNAGxFQEKOfEEKqywtyc8T73OIrrfiNzdu6FQvBFQD1hnNmrQfAxNJq9YKQxl5m8wPw1YdgSnljEhVfY1ZsbLwKW59bh8JiIlwGlLMu1YoaIKuBXm8lek2IsczH9tXoR2CQYUNihqjGIYr6MaidvnoLmKIJzCal8CEU2JYFsC0+pgFBw9VlUdaYKH/4j55am6UhxS8ER0NURy3xYAJy5prB2NJbI0f5fO9HP0ryPan9/ulvuj1siGpVx6RcEdwi2M7sMSsXSJUQ7t3kZVJxgh1odnGiMsbl4/h/8BDoU/PNaTPDSEkhJv96iFOkzDifVy7ICuTYwwY9I+K9+WkerPzvFIqxUDooLT1M6BgowovUrtF4F/U8Udn/ayFVQeUa6KjWg96dTBLXkOyi0yy1NOq4pFOVn/xIQCfMTjrSdjAwkGH/1liRXVfQeSRSfrDcErccRc6/z4XcUZISCdeHuPp3zpVEuhqpI4veecmy95EP8WMRY39MQysb45j0yJJ3sDXzrvZfgX9V9F1ZjtcP6WQPSlDD4xHtDzeWMKRUbJBNe1oELPTiEKBkenwuQywi1Pwpiy/p83JpgHxf7aw6d2QWHSF1RinLSprPhSvGcp7WoVeO8zDmHBJv3xOiRRdu7e4KhpcJCxknycEOL4BetScKiL3HRd85ftrAq5h6N3ZRHDZ+nWqJ0CenIlDcKOEYJTo3aYXSNKNNQAeI2CpoGYE62tNCkbjpk37cY+/Q+h1viwv2jbYyKWQobzDAnhuxo4ZcxbtJ67EuE88d4hjAOJW1pc4wOBUTGWciel6uRImONDLi/TgQfpK6qyh0mWHO0yb7ho9hb7lGguy+DItnLKkoI5gxghjQaJG9YWOsIOIXojeXT/e0ex+u1hLQGTcvi1g8HHbh6IZSgGIfGkHO2lfcbXVMVTYexCvcX/e2KSUkWHkr06fcoE+U62O6ui4gjL+cjx7bGs7MWhWpE/5ksDRpC6e2IvtKz7r9xj0EiMriXvn7yQegs6QbnMbhzOBNCIgfaI3iME2WBYqj4y1ioYP8P5VjarND+/5Z75dfJ3twijkYPWAm8lb9CBmU9UefiGUeFJk/ancr6+J3pYo7G7ncqV78cHR77OQSpaW8/L/RbVzoqdM97eFxotupta4ZJpz/xslnYNyQNo3zEfbpZIGfOsenW0/8lHmUHYSnTmbJTUjI7Zi9BHgsyaQ+FCGt1Cr0IPyshGuXUZXteBnH3YFCPQ5H50tjDSzAhVLD7/PX7ri2ThTsRpBf8EBt+LLlr/uAtEdCA4Xv4OBodNF5EpdzssYuvay7pWH5hTDJ1IOYc1jEIrfX7f9AljUuZfbq8t/v95ZwZLNJ4GhDYp3V1w6LKE0MIYWrCx6sUzL/GpG8f750tS6l5MXe8gQXosPA0ZMXe4GwbQzNvcsS/G+ssY+OrSzM5xIdL+oUQGZvlE44tJPCMc1hve5QF9PhpR/wblIL7Ljue3Zep7SwqitXM0eXgpzcmv6jB6Idq9TD1qDLP1Bq9Os0XW8J5QMr0PO88LlKeZ7tv+sX2CQJM46x4olsSaFFZ9QwfF2TvKDyIHR4z4sZDv29jEMqke2LQO4pw+6AspShd2ty5sZ2pckJd3jM0nPBSZRpBBm5x1pam4YtluKJ1G3MuNU7h0n9MuuxBHLQwWzKbzN0CJIDrCVj3Z49bw7/Mqw=="
 }

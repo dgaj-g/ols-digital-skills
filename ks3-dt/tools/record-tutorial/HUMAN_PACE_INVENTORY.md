@@ -91,7 +91,7 @@ timer never fired, the only consequence is a highlight that stays on screen.
 | `engines.js :: finishStage :: 700` | The beat before the Vault debrief card. | A screen change she is not waiting on; nothing is refused meanwhile. |
 | `engines.js :: startHold :: 800` | The press-and-hold that signs the oath. | A deliberate act, and it is HER finger that holds it: the timer measures the press, not her thinking. Releasing early simply does not sign. |
 | `engines.js :: c :: 550` | The beat before the unplugged card is replaced. | Cosmetic. |
-| `engines.js :: c :: 650` | The beat before the case board is redrawn. | Cosmetic. |
+| `engines.js :: dl :: 650` | The beat before the case board is redrawn (after the Evidence Intake tick; V103 added the download-link line `dl` above it, so the gate now names it dl). | Cosmetic. |
 | `engines.js :: pyNode :: 520` | Clearing the picked state after a wrong pair bounces. | Cosmetic; the desk is live again immediately after. |
 | `engines.js :: pyNode :: 560` | Clearing the bounce class on the block. | Cosmetic. |
 | `engines.js :: wait :: 400` | The beat before a Match round's reveal is drawn. | She has already committed; nothing can be entered during it. |

@@ -117,6 +117,15 @@
       if (r && r.ok) {
         var q2 = outboxRead(); q2.shift(); outboxWrite(q2);
         backoff = 1000;
+        /* V103 (29 Nov live walk): work saved from an earlier visit is sent
+           while the hub is already drawn, so the hub showed the side quest as
+           Ready and the old XP until a second reload. When the last queued
+           write lands and the hub is on screen, fetch the state and redraw. */
+        if (!q2.length && !App.state.lesson && $('#hub') && !$('#hub').hidden && App.refreshState) {
+          App.refreshState().then(function (ok) {
+            if (ok && !App.state.lesson && !$('#hub').hidden) renderHub();
+          });
+        }
         App.flushOutbox();
       } else if (r && r.error && PERMANENT_ERRORS[r.error] === 1) {
         // definitive server rejection: retrying can never succeed - drop it
@@ -794,6 +803,8 @@
      lessons that run in their own frame) keeps the corner button exactly as before. */
   var ShowMe = (function () {
     var cur = null, open = false, idleRing = false, last = Date.now(), idleMs = 20000, lastFirst = null, lastEls = null, builtin = null;
+    /* V103 (29 Nov live walk): a screen inside a part may name what to ring (stage ring); a new part clears it */
+    var sRing = null;
     var TAG = { press: 'Click this', choose: 'Choose one', type: 'Type here', play: 'Click play', drag: 'Move these', click: 'Click this', line: 'Click a line', read: 'Read this' };
     var INTRO = '.card.intro-card button.primary-btn';
     /* what to ring, most-advanced state first: [selector, tag, ring all?, test]. Mapped from engines.js
@@ -874,7 +885,7 @@
     function target() {
       var host = document.getElementById('chunk-host'), w = cur && wordsFor(cur);
       if (!host || !w) return null;
-      var rules = (w.ring || []).map(function (r) { return [r.sel, r.tag || 'press', r.all ? 1 : 0, r.test || '']; })
+      var rules = (sRing || w.ring || []).map(function (r) { return [r.sel, r.tag || 'press', r.all ? 1 : 0, r.test || '']; })
         .concat(RINGS[cur.engine] || [], TAIL);
       for (var i = 0; i < rules.length; i++) {
         var got = pick(host, rules[i]);
@@ -1004,6 +1015,7 @@
     }
     function mount(ch) {
       setOpen(false);
+      sRing = null;
       var w = wordsFor(ch), wrap = document.getElementById('job-wrap');
       cur = w ? ch : null;
       document.body.classList.toggle('sm-on', !!w);
@@ -1032,10 +1044,11 @@
     }
     /* a part with more than one screen names the job of the screen she is on (V99: the Vault's debrief cards kept
        "Drag each file…", the last card kept the self-check's line) */
-    function say(job, steps) {
+    function say(job, steps, ringRules) {
       var wrap = document.getElementById('job-wrap');
       if (!cur || !wrap || wrap.hidden || !job) return;
       setOpen(false);
+      sRing = (ringRules && ringRules.length) ? ringRules : null;
       document.getElementById('job-text').textContent = String(job);
       if (steps && steps.length) document.getElementById('showme-steps').innerHTML = steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
       last = Date.now();
@@ -2041,7 +2054,8 @@
       '<div class="finish-glyph">&#127942;</div>' +
       /* the last J1 literal on the shared finish overlay: a J2 girl ended her
          first hour on "Mission complete" (found by the J2 L1 cold read) */
-      '<h2>' + esc(kitWord_('finishTitle')) + '</h2><p class="badge-pop-name">' + esc(s.lesson.title) + '</p>' +
+      /* V103 (29 Nov live walk): the side quest ended on "Mission complete"; a lesson may name its own */
+      '<h2>' + esc((s.lesson && s.lesson.finishTitle) || kitWord_('finishTitle')) + '</h2><p class="badge-pop-name">' + esc(s.lesson.title) + '</p>' +
       '<p class="badge-pop-xp">' + App.state.xp + ' XP total</p>' +
       '<button class="primary-btn" type="button">Back to ' + esc(App.hubName()) + '</button></div>';
     document.body.appendChild(ov);

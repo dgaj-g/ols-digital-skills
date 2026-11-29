@@ -315,6 +315,18 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .xfimg:empty{display:none}
 .xfimg img{width:100%;height:110px;object-fit:contain;display:block}
 .xline.xbig{font-size:clamp(20px,1.9vw,27px);font-weight:600}
+/* V103: Your own PC guesses (four choices) and the screen card's real dots */
+.xfact .xfside{display:flex;flex-direction:column;gap:10px;min-width:0}
+.xfopts{display:flex;flex-wrap:wrap;gap:10px}
+.xfopts[hidden]{display:none}
+.xopt{font:inherit;font-size:clamp(17px,1.5vw,22px);font-weight:700;min-width:84px;padding:9px 16px;background:#fff;color:#1a1a1a;border:2px solid #d8d2c4;border-radius:10px;cursor:pointer}
+.xopt:hover:not(:disabled){border-color:var(--gold)}
+.xopt:disabled{cursor:default}
+.xopt:disabled:not(.right):not(.wrong){opacity:.55}
+.xopt.wrong{opacity:.45;text-decoration:line-through}
+.xopt.right{background:#dff5e7;border-color:#2f9e62}
+.xdots{height:96px;background:url(../img/l6/case.jpg) no-repeat;background-size:9600px 7200px;background-position:-2633px -2577px;image-rendering:pixelated;border-radius:4px}
+.xcap{display:block;text-align:center;font-size:13px;font-weight:600;color:#3f5b63;margin-top:4px}
 @media (max-width:760px){.xtray{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* V2: the letter as an extra job sits between the top bar and the job bar: the seven lines in two columns */
 body.x #lpaper{max-width:1040px;padding:12px 22px}

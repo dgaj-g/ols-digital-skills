@@ -127,7 +127,7 @@
       "testSteps": [
        "Press Download and drag the new file across.",
        "Press A three times. Does it show 1, 2, 3?",
-       "On the SIMULATOR, drag 'show number score' out of forever.",
+       "In MakeCode, drag 'show number score' out of 'forever'.",
        "The simulator goes dark. The real micro:bit still counts.",
        "That's the OLD program running. Put the block back.",
        "The micro:bit only changes when you download again."
@@ -275,7 +275,7 @@
      }
     ],
     "passText": "Saved and checked. Your scoreboard follows your login to any machine — and you're ready to compete. The Rally is next.",
-    "failText": "Not registered yet. Check the .hex went INTO DT Work, not just the desktop. Then press Check my Drive again.",
+    "failText": "Check the .hex went into DT Work, not the desktop. Then click Check my Drive again.",
     "help": "Download the .hex from MakeCode and drag it into your Drive, in School, then DT Work. Then press Check my Drive — the website really does look in your Drive. It is the same routine as Lesson 2, and it only takes a minute.",
     "checkLabel": "Check my Drive",
     "demo": {
@@ -286,7 +286,7 @@
     "checking": "Looking inside your Drive for your file…",
     "errorText": "The check could not reach your Drive — try again in a moment.",
     "foundText": "The website found **{name}** in your DT Work folder",
-    "noFolderText": "The website could not find your School > DT Work folder. Build it right now in Drive — + New → Folder → \"School\", then \"DT Work\" inside it — and press the check button again. (The Files That Follow You side quest walks you through it too.)",
+    "noFolderText": "Your Drive has no DT Work folder inside School yet. Make one inside School. Then click Check my Drive. Not sure how? Do the Side Quest called Files That Follow You, in Mission Control.",
     "skipLabel": "Carry on without registering",
     "skipText": "Still not working? You can carry on without registering your rig. Tell your teacher. They can look in your Drive with you.",
     "job": "Save your scoreboard into your Google Drive, then check it.",
@@ -294,7 +294,34 @@
      "Download the .hex file from MakeCode.",
      "Drag the file into DT Work, inside your School folder.",
      "Click Check my Drive."
-    ]
+    ],
+    "missText": "Your .hex file is not in DT Work yet.",
+    "failStage": {
+     "job": "Still not working? Try once more, or carry on without registering.",
+     "showMe": [
+      "Check the .hex file is inside DT Work.",
+      "Click Check my Drive again.",
+      "Still stuck? Click Carry on without registering.",
+      "Then tell your teacher."
+     ],
+     "ring": [
+      {
+       "sel": ".af-card .rung-actions button",
+       "all": true
+      }
+     ]
+    },
+    "foundStage": {
+     "job": "The website found your file. Click Claim the badge.",
+     "showMe": [
+      "Click Claim the badge."
+     ],
+     "ring": [
+      {
+       "sel": ".af-card .rung-actions .primary-btn"
+      }
+     ]
+    }
    }
   },
   {
@@ -345,11 +372,51 @@
     "timerSeconds": 5,
     "job": "Play two goes each, then send in your own scores.",
     "showMe": [
-     "On the micro:bit, press B to reset. Press A fast.",
-     "Set your score with the + and − buttons.",
-     "Click We played it fair, then Send in my scores."
+     "Player presses B. Referee clicks Start the 5 seconds.",
+     "Press A fast. Set the score with + and −.",
+     "Tick the box. Click Send in my scores."
     ],
-    "soloJob": "Play two goes on your own, then send in your scores."
+    "soloJob": "Play two goes on your own, then send in your scores.",
+    "soloShowMe": [
+     "Press B on the micro:bit. Click Start the 5 seconds.",
+     "Press A fast. Set the score with + and −.",
+     "Tick the box. Click Send in my scores."
+    ],
+    "ring": [
+     {
+      "sel": ".rally-transmit"
+     },
+     {
+      "sel": ".rally-round:not(.is-locked-go):not(.has-score) .rally-step[data-d=\"1\"]"
+     },
+     {
+      "sel": ".rally-timer-btn"
+     },
+     {
+      "sel": ".rally-confirm:not(.ticked)"
+     }
+    ],
+    "afterStage": {
+     "job": "Your scores are sent. Watch the big screen, then click Continue.",
+     "soloJob": "Your scores are saved. Click Continue.",
+     "showMe": [
+      "Your scores are sent.",
+      "Watch the big screen for the reveal.",
+      "Click Continue to the exit check."
+     ],
+     "soloShowMe": [
+      "Your score is banked for your hidden team.",
+      "Click Continue."
+     ],
+     "ring": [
+      {
+       "sel": ".rally-continue"
+      },
+      {
+       "sel": ".rung-actions .primary-btn:not(.rally-transmit)"
+      }
+     ]
+    }
    }
   },
   {
@@ -398,7 +465,7 @@
      "Click the answer you think is right.",
      "Clicking saves your answer. The questions move on by themselves."
     ],
-    "cardTitle": "Three questions before you finish"
+    "cardTitle": "Three questions, then a build puzzle"
    }
   },
   {

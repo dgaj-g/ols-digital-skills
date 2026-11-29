@@ -4,7 +4,7 @@
      the part. An overlay of every box on the photo is saved for the eye (look_find_boxes_*.png).
    - CUSTOMERS: a wrong part is struck out, the right one turns green with the reason, Next customer, three times,
      then the end button and the done line.
-   - OWN: three facts, Next, then the end button.
+   - OWN: three facts, each guessed first from four choices (V103), then the real answer, Next, then the end button.
    - LETTER: the top bar and the job bar.
    Every job: the top bar names the job, Back and Finish post xback / xfinish to the platform, the job bar is on and
    the green Stuck? Show me rings the thing to use; nothing is off screen, under the job bar or under the top bar;
@@ -19,7 +19,7 @@ var SHOTS = path.join(__dirname, 'qa-l2-l5-review', 'l6-jobs'); fs.mkdirSync(SHO
 var ROOT = BASE + '/ks3-dt/platform/assets/l6/operation.html';
 global.window = {}; eval(fs.readFileSync(path.join(__dirname, '../../platform/assets/l6/cstrings.js'), 'utf8')); var C = window.L6C_STRINGS;
 var EXTRAS = { back: C.hub.back, finish: C.hub.finish };
-var SIZES = [[1366, 617], [683, 704], [746, 833], [1920, 1016]];  /* the frame at 1366x681, 683x768, 746x897, 1920x1080 (the window less the lesson bar) */
+var SIZES = [[1366, 540], [1366, 617], [683, 704], [746, 833], [1920, 1016]];  /* the frame at a school PC (1366x681 window: the 29 Nov live walk measured 540), 1366x681, 683x768, 746x897, 1920x1080 (the window less the lesson bar) */
 var bad = 0; function fail(m) { bad++; console.log('FAIL', m); }
 function title(id) { return C.hub.jobs.filter(function (j) { return j.id === id; })[0].title; }
 function hashFor(stage, extra) { var h = { stage: stage, seat: 'A', seats: ['A'], extras: { back: EXTRAS.back, finish: EXTRAS.finish, title: title(stage) } }; for (var k in extra || {}) h[k] = extra[k]; return '#' + encodeURIComponent(JSON.stringify(h)); }
@@ -80,12 +80,13 @@ function wordsFn() {
   }
   async function help(o, tag, wantSel, wantTag) {
     await o.f.click('#helpBtn'); await o.f.waitForTimeout(250);
-    var r = await o.f.evaluate(function () { var s = document.querySelector('.spot'), tg = document.getElementById('tag'); return { open: !document.getElementById('help').hidden, spot: s ? (s.id || s.className) : '', tag: tg.style.display === 'block' ? tg.textContent : '', n: document.querySelectorAll('#helpText li').length }; });
+    var r = await o.f.evaluate(function () { var s = document.querySelector('.spot'), tg = document.getElementById('tag'); return { open: !document.getElementById('help').hidden, spot: s ? (s.id || s.className) : '', tag: tg.style.display === 'block' ? tg.textContent : '', n: document.querySelectorAll('#helpText li').length, lines: Array.prototype.map.call(document.querySelectorAll('#helpText li'), function (li) { return li.textContent; }) }; });
     if (!r.open || !r.n) fail(tag + ' help strip did not open with steps');
     if (wantSel && r.spot.indexOf(wantSel) === -1) fail(tag + ' help rings "' + r.spot + '" want ' + wantSel);
     if (wantTag != null && r.tag !== wantTag) fail(tag + ' help tag "' + r.tag + '" want "' + wantTag + '"');
     await o.p.screenshot({ path: SHOTS + '/' + tag.replace(/\s+/g, '_') + '_help.png' });
     await o.f.click('#helpClose'); await o.f.waitForTimeout(150);
+    return r;
   }
   async function endCheck(o, tag) {
     var e = await o.f.evaluate(function () { var x = document.getElementById('xnext'); return { shown: !!(x && !x.hidden && x.offsetParent), text: x ? x.textContent : '', job: document.getElementById('job').textContent }; });
@@ -105,7 +106,7 @@ function wordsFn() {
     var w = SIZES[si][0], h = SIZES[si][1], sz = w + 'x' + h;
     /* ---------- FIND ---------- */
     var o = await open(w, h, 'find'), tag = 'find ' + sz;
-    await common(o, tag, 'find'); await help(o, tag, 'xphoto', '');
+    await common(o, tag, 'find'); var findHelp = await help(o, tag, 'xphoto', '');
     var BOX = await o.f.evaluate(function () { return window.OPFIND_BOX; });
     if (si === 0) {
       /* the overlay for the eye: every box drawn with its part name */
@@ -124,7 +125,9 @@ function wordsFn() {
     var first = await asked(); if (!first) fail(tag + ' no part asked');
     var missPt = await o.f.evaluate(function () { var r = document.querySelector('#xphoto img').getBoundingClientRect(); return { x: r.left + 0.97 * r.width, y: r.top + 0.30 * r.height }; });
     await o.p.mouse.click(missPt.x, missPt.y);
-    var say1 = await o.f.textContent('#xsay'); if (say1 !== C.find.wrong) fail(tag + ' miss gave "' + say1 + '"');
+    /* V103: Show me says where the asked part is in the photo; the miss line names the part */
+    if (!C.find.where || findHelp.lines[0] !== C.find.where[first]) fail(tag + ' Show me step 1 "' + findHelp.lines[0] + '" does not say where the ' + first + ' is');
+    var say1 = await o.f.textContent('#xsay'); if (say1 !== C.find.wrong.replace('{part}', C.parts[first])) fail(tag + ' miss gave "' + say1 + '"');
     await o.p.mouse.click(missPt.x, missPt.y);
     var shown = await o.f.evaluate(function () { return document.querySelectorAll('.xspot.show').length; }); if (shown !== 1) fail(tag + ' two misses did not outline the part (' + shown + ')');
     if (si === 0) await o.p.screenshot({ path: SHOTS + '/look_find_miss2_' + sz + '.png' });
@@ -190,14 +193,37 @@ function wordsFn() {
 
     /* ---------- OWN ---------- */
     o = await open(w, h, 'own'); tag = 'own ' + sz;
-    await common(o, tag, 'own'); await help(o, tag, 'xfnext', C.layer.tagPress);
-    var facts = [];
+    /* V103: each fact is a guess first (four choices, Show me rings them), then the real answer and Next */
+    await common(o, tag, 'own'); await help(o, tag, 'xfopts', C.layer.tagChoose);
+    var facts = [], guesses = 0, saidRight = 0, saidWrong = 0;
     for (var fi = 0; fi < 4; fi++) {
+      var q = await o.f.evaluate(function () { var x = document.getElementById('xfopts'); return x && !x.hidden ? { q: document.getElementById('xfact').textContent, opts: Array.prototype.map.call(x.querySelectorAll('.xopt'), function (b) { return b.textContent; }), nextShown: !document.getElementById('xfnext').hidden } : null; });
+      if (q) {
+        guesses++;
+        if ([C.fixes.ownCoresQ, C.fixes.ownMemQ, C.fixes.ownScreenQ].indexOf(q.q) === -1) fail(tag + ' guess ' + fi + ' question not from cstrings: ' + q.q);
+        if (q.opts.length !== 4) fail(tag + ' guess ' + fi + ' has ' + q.opts.length + ' choices');
+        if (q.nextShown) fail(tag + ' guess ' + fi + ' shows Next before the guess');
+        if (fi > 0) await help(o, tag + ' guess ' + fi, 'xfopts', C.layer.tagChoose);
+        await common(o, tag + ' guess ' + fi, 'own');
+        if (si < 2) await o.p.screenshot({ path: SHOTS + '/look_own_q' + fi + '_' + sz + '.png' });
+        /* first choice on even facts, last on odd ones, so both the right and the wrong reply are seen */
+        await o.f.click('#xfopts .xopt:' + (fi % 2 ? 'last-child' : 'first-child')); await o.f.waitForTimeout(80);
+        var a = await o.f.evaluate(function () { return { say: document.getElementById('xfsay').textContent, right: document.querySelectorAll('#xfopts .xopt.right').length, live: document.querySelectorAll('#xfopts .xopt:not(:disabled)').length }; });
+        if (a.say === C.fixes.ownRight) saidRight++; else if (a.say === C.fixes.ownWrong) saidWrong++; else fail(tag + ' guess ' + fi + ' reply "' + a.say + '"');
+        if (a.right !== 1) fail(tag + ' guess ' + fi + ' marks ' + a.right + ' choices right');
+        if (a.live) fail(tag + ' guess ' + fi + ' leaves ' + a.live + ' choices live after the guess');
+      }
       facts.push(await o.f.textContent('#xfact')); await common(o, tag + ' fact ' + fi, 'own');
-      if (si === 0) await o.p.screenshot({ path: SHOTS + '/look_own' + fi + '_' + sz + '.png' });
+      if (si < 2) await o.p.screenshot({ path: SHOTS + '/look_own' + fi + '_' + sz + '.png' });
       var nx = await o.f.evaluate(function () { var b = document.getElementById('xfnext'); return !b.hidden; });
-      if (!nx) break; await o.f.click('#xfnext');
+      if (!nx) break;
+      if (fi === 0) await help(o, tag + ' next', 'xfnext', C.layer.tagPress);
+      await o.f.click('#xfnext');
     }
+    if (guesses < 2) fail(tag + ' only ' + guesses + ' guesses');
+    if (!saidRight && !saidWrong) fail(tag + ' no guess reply seen');
+    var dots = await o.f.evaluate(function () { var d = document.querySelector('.xdots'); return d ? d.getBoundingClientRect().height : -1; });
+    if (dots < 60) fail(tag + ' the screen card has no dots picture (' + dots + ')');
     if (facts.length !== 3) fail(tag + ' facts ' + facts.length + ': ' + JSON.stringify(facts));
     facts.forEach(function (t) { var ok = [C.fixes.ownCores, C.fixes.ownMem, C.fixes.ownScreen].some(function (s) { return new RegExp('^' + s.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{[a-z]\\?\}/g, '\\d+').replace(/\{[a-z]\}/g, '\\d+') + '$').test(t); }) || t === C.fixes.ownUnknown; if (!ok) fail(tag + ' fact not from cstrings: ' + t); });
     await endCheck(o, tag); await bars(o, tag); await o.ctx.close();
