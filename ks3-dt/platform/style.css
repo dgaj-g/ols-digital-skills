@@ -1148,6 +1148,9 @@ body.sm-on .help-beacon { display: none; }
   background: #fff; border: 1px solid var(--line-l); border-radius: var(--r-sm);
   padding: 12px 15px; margin-bottom: 9px; flex-wrap: wrap;
 }
+/* V101 (29 Nov live walk): the row's words take the spare width and wrap inside it, so the buttons
+   always sit at the right, on every row, unless the panel itself is too narrow */
+.staff-row > span:first-child { flex: 1 1 260px; min-width: 0; }
 .staff-row-name { font-family: var(--font-display); font-weight: 700; color: var(--ols-blue); }
 .staff-row-meta { color: var(--muted); font-size: 0.8rem; }
 .staff-actions { display: flex; gap: 7px; flex-wrap: wrap; }
@@ -4790,3 +4793,5 @@ body:has(.rescue-frame) .help-beacon { bottom: auto; top: 80px; }
 body:has(.see-frame) .help-beacon { display: none; }
 /* J3 Lesson 6: the Night Desk has its own green Stuck? Show me on every screen, so the platform one is not shown */
 body:has(.nightdesk-frame) .help-beacon { display: none; }
+/* J1 Lesson 6: the operation, the contest and each extra job have their own green Stuck? Show me (the door does not) */
+body:has(.own-help-frame) .help-beacon { display: none; }

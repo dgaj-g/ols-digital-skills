@@ -218,7 +218,7 @@ const SHOTS = {
       const s = window.App && App.state && App.state.chunks[App.state.chunkIdx];
       if (!s || s.id !== 'b3-vault') return false;
       const h = document.querySelector('.chunk-host');
-      return !!h && /(waiting|finding|looking for)/i.test(h.textContent || '') &&
+      return !!h && /(waiting|finding|looking for|become partners|stay on this screen)/i.test(h.textContent || '') &&
         !document.querySelector('.pair-pop');
     },
     says: 'the waiting card, while a partner is found'

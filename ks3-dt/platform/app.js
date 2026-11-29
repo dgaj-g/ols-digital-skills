@@ -535,6 +535,10 @@
      link the server does not know still goes to the join screen: Try again
      cannot fix that one. */
   var GUARD_SLOW_MS = 20000;
+  /* The card's four lines are content-owned (content/themes.json bootWords),
+     copied into the page by build-pathb.js because this card shows before any
+     content can be fetched. The words below are only the local dev fallback. */
+  function bootWords() { return window.OLS_BOOT_WORDS || {}; }
   var guardTry = 0, guardSlowT = null, bootLostCount = 0, bootHaveId = false;
   function guardBits() {
     var g = $('#guard');
@@ -545,7 +549,7 @@
     guardSlowT = setTimeout(function () {
       var b = guardBits();
       if (my !== guardTry || !b.g || b.g.hidden || !b.more || !b.btn) return;
-      b.more.textContent = 'This is taking a while. Click Try again.';
+      b.more.textContent = bootWords().slow || 'This is taking a while. Click Try again.';
       b.more.hidden = false;
       b.btn.hidden = false;
     }, GUARD_SLOW_MS);
@@ -580,11 +584,11 @@
     var b = guardBits();
     $('#join').hidden = true;
     $('#nameform').hidden = true;
-    guardSays('The page did not load.');
+    guardSays(bootWords().lost || 'The page did not load.');
     if (b.sp) b.sp.hidden = true;
     if (b.more) {
-      b.more.textContent = 'Your work is safe. Click Try again.' +
-        (bootLostCount >= 2 ? ' If it still does not load, tell your teacher.' : '');
+      b.more.textContent = (bootWords().safe || 'Your work is safe. Click Try again.') +
+        (bootLostCount >= 2 ? ' ' + (bootWords().tell || 'If it still does not load, tell your teacher.') : '');
       b.more.hidden = false;
     }
     if (b.btn) b.btn.hidden = false;

@@ -206,7 +206,8 @@
           else if (st.q > q) partnerState[o] = 'ahead';
           else partnerState[o] = 'thinking';
         });
-        var scores = {}; all.forEach(function (s) { scores[s] = E.score(s); });
+        /* the board counts only shown answers: a total that jumps before the reveal gives the answer away */
+        var scores = {}; all.forEach(function (s) { var n = 0; for (var k = 0; k < N; k++) if (revealed(k) && isRight(k, S[s].a[k])) n++; scores[s] = n; });
         return { q: q, i: i, round: r, idxInRound: i - r.from + 1, roundTotal: r.to - r.from + 1, mine: mine, S: S, revealed: q < N && revealed(q), done: done, partnerState: partnerState, scores: scores, firstOfRound: q < N && q === r.from, lastOfRound: q < N && q === r.to };
       }
     };

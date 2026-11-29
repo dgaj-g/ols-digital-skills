@@ -6,7 +6,8 @@
    sizes, scrolls each screen to the bottom (where a covered button cannot be scrolled out from under it)
    and checks:
      - the hub and every lesson part: the button reads "Stuck? Show me", its words fit, it is on screen;
-     - the Night Desk and the J3 L7 hour (their own green Stuck? on every screen): it is not shown;
+     - the Night Desk, the J3 L7 hour and the J1 L6 operation, contest and extra jobs (own-help-frame, V101):
+       their own green Stuck? on every screen, so it is not shown; the L6 door keeps it;
      - nothing a pupil can click (in the page or inside an hour's frame) is underneath it;
      - clicking it opens the help box, named for the part she is on.
    CONTROL=1 serves origin/main's index.html, app.js and style.css: the bare "?" must fail.
@@ -68,7 +69,15 @@ const measure = (page) => page.evaluate(() => {
     onScreen: r.left >= 0 && r.top >= 0 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5,
     rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
     frame: (document.querySelector('[class*="-frame"]') || {}).className || '',
-    under: []
+    under: [],
+    /* since the job line came in (after 25 Nov), a part with a job line has its own green Stuck? Show me
+       in that line, and body.sm-on hides the corner button by design */
+    sm: document.body.classList.contains('sm-on'),
+    jh: (() => { const j = document.getElementById('job-help'); if (!j) return { shown: false };
+      const jc = getComputedStyle(j), jr = j.getBoundingClientRect();
+      return { shown: j.getClientRects().length > 0 && jc.visibility !== 'hidden', text: j.textContent.trim(),
+        fits: j.scrollWidth <= j.clientWidth + 1 && j.scrollHeight <= j.clientHeight + 1,
+        onScreen: jr.left >= 0 && jr.top >= 0 && jr.right <= innerWidth + 0.5 && jr.bottom <= innerHeight + 0.5 }; })()
   };
   if (!shown) return out;
   const SEL = 'button, a[href], input, textarea, select, [role=button], [contenteditable=true], .rail-jump';
@@ -104,7 +113,7 @@ const measure = (page) => page.evaluate(() => {
   const srv = spawn('node', [path.join(ROOT, 'ks3-dt/tools/dev-static.js'), String(PORT), ROOT], { stdio: 'ignore' });
   await sleep(700);
   const browser = await puppeteer.launch({ headless: 'shell', args: ['--no-sandbox'] });
-  let parts = 0, hidden = 0;
+  let parts = 0, hidden = 0, jobLine = 0;
   try {
     for (const [w, h] of SIZES) {
       console.log('\n== ' + w + 'x' + h + ' ==');
@@ -131,9 +140,14 @@ const measure = (page) => page.evaluate(() => {
             const title = await page.evaluate(() => { const c = App.state.chunks[App.state.chunkIdx]; return c && c.title; });
             const tag = `${id} ${w}x${h} part ${i + 1} "${title}"`;
             parts++;
-            if (/(nightdesk|see)-frame/.test(m.frame)) {
+            if (/(nightdesk|see|own-help)-frame/.test(m.frame)) {
               hidden++;
               check(!m.shown, `${tag}: the hour has its own Stuck? Show me, so the platform one is hidden (shown ${m.shown})`);
+            } else if (m.sm) {
+              jobLine++;
+              check(!m.shown, `${tag}: the job line has its own Stuck? Show me, so the corner one is hidden (shown ${m.shown})`);
+              check(m.jh.shown && m.jh.text === 'Stuck? Show me', `${tag}: the job line's button reads "Stuck? Show me" ("${m.jh.text}", shown ${m.jh.shown})`);
+              check(m.jh.fits && m.jh.onScreen, `${tag}: the job line's button fits and is on screen`);
             } else {
               check(m.shown && m.text === 'Stuck? Show me', `${tag}: the button reads "Stuck? Show me" ("${m.text}", shown ${m.shown})`);
               check(m.fits && m.onScreen, `${tag}: its words fit and it is on screen (${m.rect})`);
@@ -155,7 +169,7 @@ const measure = (page) => page.evaluate(() => {
       }
     }
   } finally { await browser.close(); srv.kill(); }
-  console.log(`\n${parts} lesson parts at ${SIZES.length} sizes (${hidden} in hours with their own help)`);
+  console.log(`\n${parts} lesson parts at ${SIZES.length} sizes (${hidden} in hours with their own help, ${jobLine} with a job line's Stuck? Show me)`);
   console.log(FAILS.length ? `FAILED ${FAILS.length} of ${PASS + FAILS.length} checks` : `PASSED all ${PASS} checks`);
   process.exit(FAILS.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

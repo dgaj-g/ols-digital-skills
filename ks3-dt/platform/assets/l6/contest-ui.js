@@ -455,10 +455,18 @@
 
   /* ---- drawing ---- */
   var lastCard = '', lastSide = '', lastWhere = '', lastYou = '';
+  /* V101 (29 Nov live walk, fault s): in a short window the card scrolls; a card opens with its button on screen
+     (the card scrolls only as far as the button needs, so the question stays in view when it can) */
+  function cardButtonInView() {
+    var c = $('card'), a = c.querySelector('.actions [data-act]:not([disabled])'); if (!a) return;
+    var cr = c.getBoundingClientRect(), ar = a.getBoundingClientRect(), foot = Math.min(cr.bottom, window.innerHeight) - 10;
+    if (ar.bottom > foot) c.scrollTop += Math.ceil(ar.bottom - foot);
+  }
   function setCard(html) {
     if (html === lastCard) return false;
     lastCard = html; $('card').innerHTML = html;
     if (ui.focusK != null) { var b = document.querySelector('#card .order .block[data-k="' + ui.focusK + '"]'); if (b) b.focus(); ui.focusK = null; }
+    cardButtonInView();
     return true;
   }
   function renderTop(v, ph) {

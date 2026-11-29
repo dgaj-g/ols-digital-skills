@@ -94,6 +94,28 @@ const styleCss     = fs.readFileSync(P_STYLE, 'utf8')
 const qrcodeJs     = fs.readFileSync(P_QRCODE, 'utf8');
 const codeTemplate = fs.readFileSync(P_CODETPL, 'utf8');
 
+/* The first-load card's four lines (V100 Try again card) are CONTENT-owned
+   (content/themes.json bootWords), but that card shows before any content
+   can be fetched - so the words are copied INTO the page here, at build
+   time. A missing line stops the build rather than shipping a blank card.
+   Escaped to pure ASCII, with < as <, so no </script can leak. */
+/* Read from the content SOURCE when this Mac has it: pack-content.js runs this
+   build as its bundle gate BEFORE it writes content/, so the packed copy is
+   still the old one at that moment (29 Nov: new words in content-src were
+   reported missing and the pack stopped). The packed copy is the fallback. */
+const P_THEMES_SRC = path.join(process.env.KS3DT_SRC ||
+  path.join(process.env.HOME || '', 'Desktop/Claude Work/KS3 DT Platform/content-src'), 'themes.json');
+const P_THEMES = fs.existsSync(P_THEMES_SRC) ? P_THEMES_SRC : path.join(ACT, '..', 'content', 'themes.json');
+const BOOT_KEYS = ['slow', 'lost', 'safe', 'tell'];
+const bootWords = (JSON.parse(fs.readFileSync(P_THEMES, 'utf8')).bootWords) || {};
+const bootMissing = BOOT_KEYS.filter(function (k) { return typeof bootWords[k] !== 'string' || !bootWords[k].trim(); });
+if (bootMissing.length) {
+  console.error('ERROR: content/themes.json bootWords is missing: ' + bootMissing.join(', '));
+  process.exit(1);
+}
+const bootWordsJs = JSON.stringify(BOOT_KEYS.reduce(function (o, k) { o[k] = bootWords[k]; return o; }, {}))
+  .replace(/[\u007f-￿<>&]/g, function (c) { return '\\u' + ('0000' + c.charCodeAt(0).toString(16)).slice(-4); });
+
 /* ============================================================
    ASCII-escaping helpers
    ============================================================ */
@@ -260,6 +282,7 @@ const staffBlock   = jsBlock(staffJs);
 const bootScriptletHtml =
   '<script>window.OLS_BOOT = { classCode: "<?= classCode ?>", baseUrl: "<?= baseUrl ?>" };\n' +
   'window.OLS_CONTENT_BASE = "' + CONTENT_BASE + '";\n' +
+  'window.OLS_BOOT_WORDS = ' + bootWordsJs + ';\n' +
   'window.OLS_ASSET_BASE = "' + PLATFORM_BASE + '";</script>';
 const finalBootHtml = "<script>window.addEventListener('DOMContentLoaded', function(){ App.boot(); });</script>";
 

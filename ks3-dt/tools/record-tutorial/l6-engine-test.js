@@ -50,7 +50,8 @@ gate('tapping a sealed part is refused', Bb.tap('fan') === 'sealed' && Bb.prompt
 T.run(3100);
 gate('B taps mem → out', Bb.tap('mem') === 'out' && last(Bb).text === B.pulled.mem);
 gate('right card → back line, sealed, credited to B, not told', Bb.card('mem') === 'right' && last(Bb).text === B.back.mem && Bb.S.parts.mem.status === 'sealed' && Bb.S.parts.mem.told === false && Bb.S.counts.B === 1);
-T.run(2300); gate('A learns B’s line after the lag; both charts agree on 2', A.S.parts.mem.by === 'B' && A.sealedCount() === 2 && Bb.sealedCount() === 2);
+gate('V101 (p): once B finds her own job, her strip no longer says Dr Marmalade found one (it read as his find)', Bb.presence()[0].text === 'Dr Marmalade is looking at Bernadette.', Bb.presence()[0].text);
+T.run(2300); gate('A learns B’s line after the lag; both charts agree on 2',A.S.parts.mem.by === 'B' && A.sealedCount() === 2 && Bb.sealedCount() === 2);
 
 /* 5 · the board stays in; its card is asked */
 gate('board tap → refusal line, prompt is the stays-in question', A.tap('board') === 'board' && last(A).text === B.pulled.board && A.prompt().text === 'That one stays in. Pick the job it does.');
@@ -123,7 +124,7 @@ var r2 = robots(['A', 'B'], 11); gate('two robots reach done', r2.T.E.A.S.stage 
 gate('robot pair: charts agree, counts sum 7, exactly one owner per part', r2.T.E.A.sealedCount() === 7 && r2.T.E.A.S.counts.A + r2.T.E.A.S.counts.B === 7 && OP.PARTS.every(function (p) { return r2.T.E.A.S.parts[p].by === r2.T.E.B.S.parts[p].by; }));
 var r3 = robots(['A', 'B', 'C'], 13); gate('three robots reach done, charts agree', ['A', 'B', 'C'].every(function (s) { return r3.T.E[s].S.stage === 'done' && r3.T.E[s].sealedCount() === 7; }) && OP.PARTS.every(function (p) { return r3.T.E.A.S.parts[p].by === r3.T.E.C.S.parts[p].by; }), Math.round(r3.ms / 1000) + ' s');
 var r1 = robots(['A'], 17); gate('solo robot reaches done (all seven hers)', r1.T.E.A.S.stage === 'done' && r1.T.E.A.S.counts.A === 7 && r1.T.E.A.presence().length === 0, Math.round(r1.ms / 1000) + ' s');
-gate('solo door line', r1.T.E.A.fmt(L.ui2.alone) === 'You work on Bernadette on your own.');
+gate('solo door line (V97 wording)', r1.T.E.A.fmt(L.ui2.alone) === 'You work alone on Bernadette.');
 var anyLost = 0; [r2, r3].forEach(function (r) { r.T.seats.forEach(function (s) { anyLost += r.T.E[s].S.stats.lost; }); });
 gate('robot runs log their clashes honestly (count is a number)', typeof anyLost === 'number', anyLost + ' lost');
 

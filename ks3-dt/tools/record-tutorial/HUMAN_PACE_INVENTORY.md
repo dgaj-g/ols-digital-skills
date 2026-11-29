@@ -44,6 +44,7 @@ inventory nobody keeps.
 | `app.js :: end :: 15000` | The same backstop on the shell's own film overlay. | Same shape: it reveals the way on. Nothing is taken away at 15 s. |
 | `app.js :: end :: 2500` | How long after a film is paused before the overlay treats it as finished. | Only fires when the video is ALREADY paused, so it cannot interrupt watching. |
 | `app.js :: beatN :: 30000` | The presence heartbeat that tells the class she is still here. | Writes a timestamp; nothing about her work depends on it, and a missed beat costs a stale "live" count on a teacher's screen, never a lost answer. |
+| `app.js :: GUARD_SLOW_MS :: 20000` | How long a server call may wait behind the loading overlay before a Try again button shows under the spinner (V100). | Takes nothing away: it only ADDS a Try again button. The first call is still awaited, and a late reply from an older attempt is dropped (guardLive), so nothing paints twice. Twenty seconds waits on the network, never on her. |
 
 ## THE POLL WINDOWS — how often the app asks the server for news
 
