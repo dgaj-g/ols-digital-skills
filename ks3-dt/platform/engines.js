@@ -3811,8 +3811,8 @@
             },
             onDone: function (res) {
               host.innerHTML = ''; // replace the last item card - the done card must never hide below the fold
-              var c = el('<div class="card recap-done"><h2>Brain warmed up</h2><p class="recap-score">' + res.right + ' of ' + res.total + '</p>' +
-                '<p>' + (res.right === res.total ? 'Perfect recall.' : 'The ones you missed will come back around — that’s how remembering works.') + '</p>' +
+              var c = el('<div class="card recap-done"><h2>Brain warmed up</h2><p class="recap-score">' + res.right + ' of ' + res.total + ' right</p>' +
+                '<p>' + (res.right === res.total ? 'Perfect recall.' : 'The questions you missed will come back at the start of a later lesson.') + '</p>' +
                 '<button class="primary-btn" type="button">Start today’s lesson</button></div>');
               host.appendChild(c);
               c.querySelector('button').onclick = function () { ctx.next(); };

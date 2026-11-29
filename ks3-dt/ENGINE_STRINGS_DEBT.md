@@ -29,9 +29,9 @@ counted and printed for ever and is never a to-do (the ruling and its date are b
 
 > **WAIVED BY HIS RULING 23 August 2026 — DFM 255:** Lesson 1's vault engine — HIS RULING, "no just leave lesson 1 alone".
 > 3 of 3 literal(s) matched in the source. All of them are still where the ruling left them.
-> · `engines.js:3176` &#127919; Solo run cleared by HQ &mdash; reason each drop out in your head first.
-> · `engines.js:3473` &#127919; HQ closed the channel &mdash; finish the Vault on your own. Everything you have filed is safe.
-> · `engines.js:3474` HQ closed the channel &mdash; carry on solo, nothing is lost.
+> · `engines.js:3186` &#127919; Solo run cleared by HQ &mdash; reason each drop out in your head first.
+> · `engines.js:3483` &#127919; HQ closed the channel &mdash; finish the Vault on your own. Everything you have filed is safe.
+> · `engines.js:3484` HQ closed the channel &mdash; carry on solo, nothing is lost.
 
 ## (shared / app shell) — 41 outstanding of 83
 
@@ -40,70 +40,70 @@ counted and printed for ever and is never a to-do (the ruling and its date are b
 | OUTSTANDING | `app.js:71` | [App.call] no transport available |
 | OUTSTANDING | `app.js:132` | Saving is full — tell your teacher to check the platform storage. |
 | OUTSTANDING | `app.js:133` | One piece of work could not be saved — tell your teacher. |
-| MIGRATED | `engines.js:416` | Checking who else is at the Vault right now… |
-| MIGRATED | `engines.js:418` | You are one of the last three. |
-| MIGRATED | `engines.js:419` | The last three pupils share one Vault as a three — waiting for your third partner to arrive… |
-| MIGRATED | `engines.js:421` | Waiting to be paired. |
-| MIGRATED | `engines.js:422` | You are in the queue. The website is waiting for another pupil in your class to reach the Vault — the moment one does, you become partners and this sc |
-| MIGRATED | `engines.js:434` | Waiting a while? Wave your teacher over — they can clear you for a solo run. |
+| MIGRATED | `engines.js:426` | Checking who else is at the Vault right now… |
+| MIGRATED | `engines.js:428` | You are one of the last three. |
+| MIGRATED | `engines.js:429` | The last three pupils share one Vault as a three — waiting for your third partner to arrive… |
+| MIGRATED | `engines.js:431` | Waiting to be paired. |
+| MIGRATED | `engines.js:432` | You are in the queue. The website is waiting for another pupil in your class to reach the Vault — the moment one does, you become partners and this sc |
 | OUTSTANDING | `app.js:443` | Your Agent Kit is kind of like this website’s own wardrobe or costumes! |
-| MIGRATED | `engines.js:474` | Nobody left to pair with. |
-| MIGRATED | `engines.js:476` | Everyone else in your class has already been through the Vault, so you are |
-| MIGRATED | `engines.js:477` | doing this one solo &mdash; you make the calls yourself, and everything else |
+| MIGRATED | `engines.js:444` | Waiting a while? Wave your teacher over — they can clear you for a solo run. |
 | OUTSTANDING | `app.js:478` | New looks unlocked. Click Open Agent Kit to try one. |
 | OUTSTANDING | `app.js:479` | Equipped — saved to your Agent File. |
 | OUTSTANDING | `app.js:481` | shows beside your codename |
 | OUTSTANDING | `app.js:482` | That insignia is above your clearance. |
+| MIGRATED | `engines.js:484` | Nobody left to pair with. |
 | OUTSTANDING | `app.js:484` | Locked — Clearance {level} kit. {short} XP to go, Agent. |
+| MIGRATED | `engines.js:486` | Everyone else in your class has already been through the Vault, so you are |
+| MIGRATED | `engines.js:487` | doing this one solo &mdash; you make the calls yourself, and everything else |
 | OUTSTANDING | `app.js:490` | Top {rank} reached. Legend. |
 | OUTSTANDING | `app.js:494` | Open your Agent Kit |
 | OUTSTANDING | `app.js:499` | Click to equip — every choice saves to your Agent File by itself. Earn XP by completing missions and nailing your checks; higher clearance unlocks mor |
-| OUTSTANDING | `engines.js:547` | they really are stays |
-| OUTSTANDING | `engines.js:547` | she really is stays |
-| MIGRATED | `engines.js:548` | secret until the Vault is sealed &mdash; so keep real names out of the message box, |
-| MIGRATED | `engines.js:549` | including your own. Remember: your teacher can read every message. |
-| OUTSTANDING | `engines.js:552` | Your partners for this Vault are |
-| OUTSTANDING | `engines.js:552` | . Your class has an odd |
 | MIGRATED | `app.js:552` | This is taking a while. Click Try again. |
-| OUTSTANDING | `engines.js:553` | number at the Vault, so the last three share one Vault together. |
-| OUTSTANDING | `engines.js:556` | Your partner for this Vault is |
-| MIGRATED | `engines.js:557` | . She is at another computer, looking at the same Vault as you. |
-| OUTSTANDING | `engines.js:560` | Talk it through, agree, and take turns at the controls. |
-| OUTSTANDING | `engines.js:561` | Talk it through, agree, then whoever holds the controls drops the file. |
-| MIGRATED | `engines.js:569` | Open the Vault together |
+| OUTSTANDING | `engines.js:557` | they really are stays |
+| OUTSTANDING | `engines.js:557` | she really is stays |
+| MIGRATED | `engines.js:558` | secret until the Vault is sealed &mdash; so keep real names out of the message box, |
+| MIGRATED | `engines.js:559` | including your own. Remember: your teacher can read every message. |
+| OUTSTANDING | `engines.js:562` | Your partners for this Vault are |
+| OUTSTANDING | `engines.js:562` | . Your class has an odd |
+| OUTSTANDING | `engines.js:563` | number at the Vault, so the last three share one Vault together. |
+| OUTSTANDING | `engines.js:566` | Your partner for this Vault is |
+| MIGRATED | `engines.js:567` | . She is at another computer, looking at the same Vault as you. |
+| OUTSTANDING | `engines.js:570` | Talk it through, agree, and take turns at the controls. |
+| OUTSTANDING | `engines.js:571` | Talk it through, agree, then whoever holds the controls drops the file. |
+| MIGRATED | `engines.js:579` | Open the Vault together |
 | MIGRATED | `app.js:587` | The page did not load. |
 | MIGRATED | `app.js:590` | Your work is safe. Click Try again. |
 | MIGRATED | `app.js:591` | If it still does not load, tell your teacher. |
 | OUTSTANDING | `app.js:635` | Type your name first. |
 | OUTSTANDING | `app.js:651` | That class link is not active. Check with your teacher. |
-| MIGRATED | `engines.js:730` | MONITORED CHANNEL &mdash; Mission Command (your teacher) can read every message. |
-| MIGRATED | `engines.js:740` | Message your partner agentu2026 |
-| OUTSTANDING | `engines.js:774` | Easy, Agent — one message a second. |
-| OUTSTANDING | `engines.js:775` | Message did not send — try again. |
-| MIGRATED | `engines.js:779` | Channel open. Say hello — and remember Mission Command can see this. |
+| MIGRATED | `engines.js:740` | MONITORED CHANNEL &mdash; Mission Command (your teacher) can read every message. |
+| MIGRATED | `engines.js:750` | Message your partner agentu2026 |
+| OUTSTANDING | `engines.js:784` | Easy, Agent — one message a second. |
+| OUTSTANDING | `engines.js:785` | Message did not send — try again. |
+| MIGRATED | `engines.js:789` | Channel open. Say hello — and remember Mission Command can see this. |
 | OUTSTANDING | `app.js:1201` | it is already selected. Press |
-| MIGRATED | `engines.js:1300` | That program was still going after a few seconds, so it was stopped. Look for a loop that never ends. |
-| MIGRATED | `engines.js:1301` | One of the lines is not lined up with the others. Lines inside a loop start four spaces in. |
-| MIGRATED | `engines.js:1302` | Python does not know that name. Check how it is spelled, and check you made it before you used it. |
-| MIGRATED | `engines.js:1303` | Python could not read that line. Look for a missing bracket or a missing speech mark. |
-| MIGRATED | `engines.js:1304` | You have joined a word to a number. Put str( ) around the number first. |
-| MIGRATED | `engines.js:1305` | Python understood the line, but not the value it was given. |
-| MIGRATED | `engines.js:1306` | Python stopped at the line named above. Read that line again, slowly. |
+| MIGRATED | `engines.js:1310` | That program was still going after a few seconds, so it was stopped. Look for a loop that never ends. |
+| MIGRATED | `engines.js:1311` | One of the lines is not lined up with the others. Lines inside a loop start four spaces in. |
+| MIGRATED | `engines.js:1312` | Python does not know that name. Check how it is spelled, and check you made it before you used it. |
+| MIGRATED | `engines.js:1313` | Python could not read that line. Look for a missing bracket or a missing speech mark. |
+| MIGRATED | `engines.js:1314` | You have joined a word to a number. Put str( ) around the number first. |
+| MIGRATED | `engines.js:1315` | Python understood the line, but not the value it was given. |
+| MIGRATED | `engines.js:1316` | Python stopped at the line named above. Read that line again, slowly. |
 | OUTSTANDING | `app.js:1343` | could not load — check your connection and refresh. |
-| MIGRATED | `engines.js:1477` | Nothing has run yet. Build your program, then press RUN. |
-| MIGRATED | `engines.js:1491` | Python did not load just now. Ask your teacher, and try RUN again in a moment. |
-| MIGRATED | `engines.js:1496` | Your program printed this: |
+| MIGRATED | `engines.js:1487` | Nothing has run yet. Build your program, then press RUN. |
 | OUTSTANDING | `app.js:1497` | That kit is above your clearance. |
 | OUTSTANDING | `app.js:1497` | Could not save your kit — try again. |
-| MIGRATED | `engines.js:1499` | Your program ran, and it printed nothing at all. |
-| MIGRATED | `engines.js:1504` | Python stopped, and this is exactly what it said: |
+| MIGRATED | `engines.js:1501` | Python did not load just now. Ask your teacher, and try RUN again in a moment. |
+| MIGRATED | `engines.js:1506` | Your program printed this: |
+| MIGRATED | `engines.js:1509` | Your program ran, and it printed nothing at all. |
+| MIGRATED | `engines.js:1514` | Python stopped, and this is exactly what it said: |
 | OUTSTANDING | `app.js:1520` | Could not save your kit — try again. |
-| MIGRATED | `engines.js:1540` | Nothing has been said yet. Press RUN to start the conversation. |
+| MIGRATED | `engines.js:1550` | Nothing has been said yet. Press RUN to start the conversation. |
 | OUTSTANDING | `app.js:1553` | Click to go back to your codename |
 | OUTSTANDING | `app.js:1554` | Click to show your own first name |
-| CODE | `engines.js:1609` | for _olsk in globals(): |
-| CODE | `engines.js:1610` | if _olsk[0:1] != "_": |
-| CODE | `engines.js:1613` | print("L\|" + _olsk + "\|" + "~".join([str(_olsx) for _olsx in _olsv])) |
+| CODE | `engines.js:1619` | for _olsk in globals(): |
+| CODE | `engines.js:1620` | if _olsk[0:1] != "_": |
+| CODE | `engines.js:1623` | print("L\|" + _olsk + "\|" + "~".join([str(_olsx) for _olsx in _olsv])) |
 | OUTSTANDING | `app.js:1678` | This lesson is being prepared — it will be ready before your class needs it. |
 | OUTSTANDING | `app.js:1680` | Locked — your teacher opens each lesson when it’s time. |
 | OUTSTANDING | `app.js:1690` | This lesson is being prepared. |
@@ -113,352 +113,352 @@ counted and printed for ever and is never a to-do (the ruling and its date are b
 | OUTSTANDING | `app.js:1772` | First, a quick warm-up |
 | OUTSTANDING | `app.js:1789` | Could not load your saved work — nothing will be overwritten. Refresh when your connection is back. |
 | OUTSTANDING | `app.js:1810` | Finished — click any dot to look at that part again. You are on: |
-| CODE | `engines.js:1847` | except NameError as _olse: |
-| CODE | `engines.js:1851` | , "ERROR", "NameError: " + str(_olse)) |
-| CODE | `engines.js:1852` | except Exception as _olse: |
-| CODE | `engines.js:1853` | , "ERROR", type(_olse).__name__ + ": " + str(_olse)) |
+| CODE | `engines.js:1857` | except NameError as _olse: |
+| CODE | `engines.js:1861` | , "ERROR", "NameError: " + str(_olse)) |
+| CODE | `engines.js:1862` | except Exception as _olse: |
+| CODE | `engines.js:1863` | , "ERROR", type(_olse).__name__ + ": " + str(_olse)) |
 | OUTSTANDING | `app.js:2073` | This lesson is already finished and nothing you do here is recorded, so there is nothing to save. You can come back and look through it any time. |
 | MIGRATED | `app.js:2078` | Your progress so far is saved — you can come back to where you left off. |
-| MIGRATED | `engines.js:2223` | Type your program here |
+| MIGRATED | `engines.js:2233` | Type your program here |
 
 ## Engines.casework — 15 outstanding of 49
 
 | state | line | sentence |
 |---|---|---|
-| OUTSTANDING | `engines.js:10063` | The fixed game is saved in your Drive. |
-| OUTSTANDING | `engines.js:10063` | The fixed build lives on in Scratch. |
-| OUTSTANDING | `engines.js:10078` | Back to the board |
-| OUTSTANDING | `engines.js:10078` | Open the case board |
-| MIGRATED | `engines.js:10101` | SEALED UNTIL YOU HAVE THE GAME |
-| MIGRATED | `engines.js:10102` | SEALED UNTIL CASE 01 CLOSES |
-| MIGRATED | `engines.js:10115` | SEALED UNTIL CASE 01 CLOSES |
-| OUTSTANDING | `engines.js:10127` | broken game secured &#10003; |
-| OUTSTANDING | `engines.js:10127` | START HERE &middot; get the broken game |
-| OUTSTANDING | `engines.js:10132` | ALL CASES CLOSED &mdash; GO |
-| MIGRATED | `engines.js:10154` | Pin it back on the board |
-| MIGRATED | `engines.js:10174` | The broken game is open in Scratch and I can see its code |
-| OUTSTANDING | `engines.js:10182` | Evidence secured &mdash; Case 01 is unsealed. |
-| MIGRATED | `engines.js:10193` | The handbook film is being made. Your teacher’s demo covers everything it will show. |
-| MIGRATED | `engines.js:10203` | How to read someone else’s code |
-| MIGRATED | `engines.js:10206` | Come back to this film any time. Chapter 3 helps most while you are working on a case. |
-| MIGRATED | `engines.js:10266` | Make your fix in Scratch. Then write your case log in the box just below — one sentence with two halves: **what was wrong**, and **what you changed**. |
-| MIGRATED | `engines.js:10271` | The bug was... so I... |
-| MIGRATED | `engines.js:10275` | This tick is a promise. It says: I played the game again, and I watched the bug NOT happen. |
-| MIGRATED | `engines.js:10293` | You took HQ’s clue, so this case stamps SILVER when it closes. A silver case still counts — solve the next one without the clue for GOLD. |
-| MIGRATED | `engines.js:10296` | Stuck? Open the help steps |
-| MIGRATED | `engines.js:10304` | Help step 1 — re-read the ticket |
-| MIGRATED | `engines.js:10304` | Re-read the ticket. What EXACTLY does the player say happens? |
-| MIGRATED | `engines.js:10305` | Help step 2 — ask another agency (another detective pair) |
-| MIGRATED | `engines.js:10305` | No other agencies are on shift today — you are the whole QA team. If re-reading the ticket didn’t crack it, go straight to HQ’s clue below. |
-| MIGRATED | `engines.js:10305` | Ask another agency — another detective pair — that has CLOSED this case. One question, detective to detective. |
-| MIGRATED | `engines.js:10306` | Help step 3 — show HQ’s clue (this case will then stamp SILVER instead of GOLD) |
-| MIGRATED | `engines.js:10334` | Your log needs both halves in one sentence: what was wrong, and what you changed. |
-| MIGRATED | `engines.js:10336` | Say it in your OWN words — the grey line in the box is only a starter. |
-| MIGRATED | `engines.js:10342` | This stamp is locked until your case log in step 3 is written — both halves. |
-| OUTSTANDING | `engines.js:10392` | Training case closed &mdash; Cases 02&ndash;04 are UNSEALED. Take them in any order. |
-| OUTSTANDING | `engines.js:10392` | All four cases closed &mdash; the RELEASE DESK is open. |
-| MIGRATED | `engines.js:10410` | One line for the release notes: what did you add, and what does it do to the player? |
-| MIGRATED | `engines.js:10411` | I added... and now... |
-| MIGRATED | `engines.js:10428` | This tick unlocks when your release note above is written — a full sentence. |
-| OUTSTANDING | `engines.js:10447` | Feature shipped. The players are thrilled (and in danger). |
-| MIGRATED | `engines.js:10468` | What score did you finish the full run on? |
-| MIGRATED | `engines.js:10471` | Full run clean — every fix held |
-| OUTSTANDING | `engines.js:10481` | Build shipped &mdash; the fixed game is in your Drive. |
-| OUTSTANDING | `engines.js:10481` | Signed off without the Drive copy. |
-| MIGRATED | `engines.js:10494` | Run the HQ Inspection |
-| MIGRATED | `engines.js:10495` | Sign off without the Drive copy |
-| MIGRATED | `engines.js:10507` | If HQ still cannot see your Drive, you can sign off without the copy and tell your teacher in class. |
-| MIGRATED | `engines.js:10522` | Your teacher has not opened this lesson yet u2014 ask them. |
-| MIGRATED | `engines.js:10523` | The line to HQ dropped u2014 try again in a moment. |
-| OUTSTANDING | `engines.js:10535` | HQ could not find your School &gt; DT Work folder in Drive &mdash; build it (+ New &rarr; Folder), then inspect again. |
-| OUTSTANDING | `engines.js:10536` | No freshly-saved .sb3 found in DT Work yet &mdash; check the save and the drag, then inspect again. |
-| MIGRATED | `engines.js:10555` | This button unlocks when you type the number of fish you caught into the box above. |
-| MIGRATED | `engines.js:10589` | The build has shipped — but a five-star feature request is still on the board. Take the job, or clock off? |
+| OUTSTANDING | `engines.js:10072` | The fixed game is saved in your Drive. |
+| OUTSTANDING | `engines.js:10072` | The fixed build lives on in Scratch. |
+| OUTSTANDING | `engines.js:10087` | Back to the board |
+| OUTSTANDING | `engines.js:10087` | Open the case board |
+| MIGRATED | `engines.js:10110` | SEALED UNTIL YOU HAVE THE GAME |
+| MIGRATED | `engines.js:10111` | SEALED UNTIL CASE 01 CLOSES |
+| MIGRATED | `engines.js:10124` | SEALED UNTIL CASE 01 CLOSES |
+| OUTSTANDING | `engines.js:10136` | broken game secured &#10003; |
+| OUTSTANDING | `engines.js:10136` | START HERE &middot; get the broken game |
+| OUTSTANDING | `engines.js:10141` | ALL CASES CLOSED &mdash; GO |
+| MIGRATED | `engines.js:10163` | Pin it back on the board |
+| MIGRATED | `engines.js:10183` | The broken game is open in Scratch and I can see its code |
+| OUTSTANDING | `engines.js:10191` | Evidence secured &mdash; Case 01 is unsealed. |
+| MIGRATED | `engines.js:10202` | The handbook film is being made. Your teacher’s demo covers everything it will show. |
+| MIGRATED | `engines.js:10212` | How to read someone else’s code |
+| MIGRATED | `engines.js:10215` | Come back to this film any time. Chapter 3 helps most while you are working on a case. |
+| MIGRATED | `engines.js:10275` | Make your fix in Scratch. Then write your case log in the box just below — one sentence with two halves: **what was wrong**, and **what you changed**. |
+| MIGRATED | `engines.js:10280` | The bug was... so I... |
+| MIGRATED | `engines.js:10284` | This tick is a promise. It says: I played the game again, and I watched the bug NOT happen. |
+| MIGRATED | `engines.js:10302` | You took HQ’s clue, so this case stamps SILVER when it closes. A silver case still counts — solve the next one without the clue for GOLD. |
+| MIGRATED | `engines.js:10305` | Stuck? Open the help steps |
+| MIGRATED | `engines.js:10313` | Help step 1 — re-read the ticket |
+| MIGRATED | `engines.js:10313` | Re-read the ticket. What EXACTLY does the player say happens? |
+| MIGRATED | `engines.js:10314` | Help step 2 — ask another agency (another detective pair) |
+| MIGRATED | `engines.js:10314` | No other agencies are on shift today — you are the whole QA team. If re-reading the ticket didn’t crack it, go straight to HQ’s clue below. |
+| MIGRATED | `engines.js:10314` | Ask another agency — another detective pair — that has CLOSED this case. One question, detective to detective. |
+| MIGRATED | `engines.js:10315` | Help step 3 — show HQ’s clue (this case will then stamp SILVER instead of GOLD) |
+| MIGRATED | `engines.js:10343` | Your log needs both halves in one sentence: what was wrong, and what you changed. |
+| MIGRATED | `engines.js:10345` | Say it in your OWN words — the grey line in the box is only a starter. |
+| MIGRATED | `engines.js:10351` | This stamp is locked until your case log in step 3 is written — both halves. |
+| OUTSTANDING | `engines.js:10401` | Training case closed &mdash; Cases 02&ndash;04 are UNSEALED. Take them in any order. |
+| OUTSTANDING | `engines.js:10401` | All four cases closed &mdash; the RELEASE DESK is open. |
+| MIGRATED | `engines.js:10419` | One line for the release notes: what did you add, and what does it do to the player? |
+| MIGRATED | `engines.js:10420` | I added... and now... |
+| MIGRATED | `engines.js:10437` | This tick unlocks when your release note above is written — a full sentence. |
+| OUTSTANDING | `engines.js:10456` | Feature shipped. The players are thrilled (and in danger). |
+| MIGRATED | `engines.js:10477` | What score did you finish the full run on? |
+| MIGRATED | `engines.js:10480` | Full run clean — every fix held |
+| OUTSTANDING | `engines.js:10490` | Build shipped &mdash; the fixed game is in your Drive. |
+| OUTSTANDING | `engines.js:10490` | Signed off without the Drive copy. |
+| MIGRATED | `engines.js:10503` | Run the HQ Inspection |
+| MIGRATED | `engines.js:10504` | Sign off without the Drive copy |
+| MIGRATED | `engines.js:10516` | If HQ still cannot see your Drive, you can sign off without the copy and tell your teacher in class. |
+| MIGRATED | `engines.js:10531` | Your teacher has not opened this lesson yet u2014 ask them. |
+| MIGRATED | `engines.js:10532` | The line to HQ dropped u2014 try again in a moment. |
+| OUTSTANDING | `engines.js:10544` | HQ could not find your School &gt; DT Work folder in Drive &mdash; build it (+ New &rarr; Folder), then inspect again. |
+| OUTSTANDING | `engines.js:10545` | No freshly-saved .sb3 found in DT Work yet &mdash; check the save and the drag, then inspect again. |
+| MIGRATED | `engines.js:10564` | This button unlocks when you type the number of fish you caught into the box above. |
+| MIGRATED | `engines.js:10598` | The build has shipped — but a five-star feature request is still on the board. Take the job, or clock off? |
 
 ## Engines.vault — 13 outstanding of 23
 
 | state | line | sentence |
 |---|---|---|
-| OUTSTANDING | `engines.js:3175` | &#127919; Solo run &mdash; reason each drop out in your head first. |
-| WAIVED | `engines.js:3176` | &#127919; Solo run cleared by HQ &mdash; reason each drop out in your head first. |
-| OUTSTANDING | `engines.js:3177` | &#128225; Agree in the channel first &mdash; then whoever is at the controls releases the file. |
-| OUTSTANDING | `engines.js:3178` | &#129309; Agree together before you release each file. |
-| OUTSTANDING | `engines.js:3229` | Not your drop — Agent |
-| OUTSTANDING | `engines.js:3229` | is at the controls. |
-| OUTSTANDING | `engines.js:3303` | &#127918; YOU are at the controls &mdash; agree in the channel, then drag. |
-| OUTSTANDING | `engines.js:3304` | is at the controls &mdash; advise in the channel. |
-| OUTSTANDING | `engines.js:3310` | ’s signal is weak &mdash; the controls pass on. |
-| OUTSTANDING | `engines.js:3311` | is back on the channel. |
-| OUTSTANDING | `engines.js:3357` | Returned — the Vault disagrees. Talk it through and try again. |
-| OUTSTANDING | `engines.js:3358` | &#8617;&#65039; The Vault returned “ |
-| OUTSTANDING | `engines.js:3358` | ” &mdash; talk it through, the controls change hands. |
-| OUTSTANDING | `engines.js:3377` | &#128274; Vault sealed &mdash; stand by for the debrief. |
-| MIGRATED | `engines.js:3421` | Read why each file goes in its folder. |
-| MIGRATED | `engines.js:3421` | Read the line beside each file. |
-| MIGRATED | `engines.js:3421` | Click One more thing. |
-| MIGRATED | `engines.js:3434` | Read what SYNCHRONOUS means. |
-| MIGRATED | `engines.js:3434` | Click And the flip side. |
-| MIGRATED | `engines.js:3440` | Read what ASYNCHRONOUS means, then claim the badge. |
-| MIGRATED | `engines.js:3440` | Click Claim the badge. |
-| WAIVED | `engines.js:3473` | &#127919; HQ closed the channel &mdash; finish the Vault on your own. Everything you have filed is safe. |
-| WAIVED | `engines.js:3474` | HQ closed the channel &mdash; carry on solo, nothing is lost. |
+| OUTSTANDING | `engines.js:3185` | &#127919; Solo run &mdash; reason each drop out in your head first. |
+| WAIVED | `engines.js:3186` | &#127919; Solo run cleared by HQ &mdash; reason each drop out in your head first. |
+| OUTSTANDING | `engines.js:3187` | &#128225; Agree in the channel first &mdash; then whoever is at the controls releases the file. |
+| OUTSTANDING | `engines.js:3188` | &#129309; Agree together before you release each file. |
+| OUTSTANDING | `engines.js:3239` | Not your drop — Agent |
+| OUTSTANDING | `engines.js:3239` | is at the controls. |
+| OUTSTANDING | `engines.js:3313` | &#127918; YOU are at the controls &mdash; agree in the channel, then drag. |
+| OUTSTANDING | `engines.js:3314` | is at the controls &mdash; advise in the channel. |
+| OUTSTANDING | `engines.js:3320` | ’s signal is weak &mdash; the controls pass on. |
+| OUTSTANDING | `engines.js:3321` | is back on the channel. |
+| OUTSTANDING | `engines.js:3367` | Returned — the Vault disagrees. Talk it through and try again. |
+| OUTSTANDING | `engines.js:3368` | &#8617;&#65039; The Vault returned “ |
+| OUTSTANDING | `engines.js:3368` | ” &mdash; talk it through, the controls change hands. |
+| OUTSTANDING | `engines.js:3387` | &#128274; Vault sealed &mdash; stand by for the debrief. |
+| MIGRATED | `engines.js:3431` | Read why each file goes in its folder. |
+| MIGRATED | `engines.js:3431` | Read the line beside each file. |
+| MIGRATED | `engines.js:3431` | Click One more thing. |
+| MIGRATED | `engines.js:3444` | Read what SYNCHRONOUS means. |
+| MIGRATED | `engines.js:3444` | Click And the flip side. |
+| MIGRATED | `engines.js:3450` | Read what ASYNCHRONOUS means, then claim the badge. |
+| MIGRATED | `engines.js:3450` | Click Claim the badge. |
+| WAIVED | `engines.js:3483` | &#127919; HQ closed the channel &mdash; finish the Vault on your own. Everything you have filed is safe. |
+| WAIVED | `engines.js:3484` | HQ closed the channel &mdash; carry on solo, nothing is lost. |
 
 ## Engines.ladder — 6 outstanding of 12
 
 | state | line | sentence |
 |---|---|---|
-| OUTSTANDING | `engines.js:4290` | &#9733; = extra challenge. |
-| OUTSTANDING | `engines.js:4300` | , extra challenge complete |
-| OUTSTANDING | `engines.js:4300` | , extra challenge now available |
-| MIGRATED | `engines.js:4456` | First, set up MakeCode: |
-| OUTSTANDING | `engines.js:4473` | Back to the ladder |
-| MIGRATED | `engines.js:4482` | We both took a turn |
-| OUTSTANDING | `engines.js:4485` | No screens yet &mdash; today YOU are the whole circuit |
-| OUTSTANDING | `engines.js:4485` | No screens yet &mdash; you two ARE the circuit |
-| MIGRATED | `engines.js:4545` | The blocks for this rung |
-| MIGRATED | `engines.js:4555` | &#9314; Prove it &mdash; the real test: |
-| MIGRATED | `engines.js:4555` | Flash it to the device and make it happen for real. |
-| MIGRATED | `engines.js:4595` | Rung cleared &mdash; signal locked in. |
+| OUTSTANDING | `engines.js:4299` | &#9733; = extra challenge. |
+| OUTSTANDING | `engines.js:4309` | , extra challenge complete |
+| OUTSTANDING | `engines.js:4309` | , extra challenge now available |
+| MIGRATED | `engines.js:4465` | First, set up MakeCode: |
+| OUTSTANDING | `engines.js:4482` | Back to the ladder |
+| MIGRATED | `engines.js:4491` | We both took a turn |
+| OUTSTANDING | `engines.js:4494` | No screens yet &mdash; today YOU are the whole circuit |
+| OUTSTANDING | `engines.js:4494` | No screens yet &mdash; you two ARE the circuit |
+| MIGRATED | `engines.js:4554` | The blocks for this rung |
+| MIGRATED | `engines.js:4564` | &#9314; Prove it &mdash; the real test: |
+| MIGRATED | `engines.js:4564` | Flash it to the device and make it happen for real. |
+| MIGRATED | `engines.js:4604` | Rung cleared &mdash; signal locked in. |
 
 ## Engines.steps — 4 outstanding of 4
 
 | state | line | sentence |
 |---|---|---|
-| OUTSTANDING | `engines.js:3033` | Nothing typed yet — give it a go. |
-| OUTSTANDING | `engines.js:3034` | Sneaky SPACE spotted — usernames never have spaces. Try again. |
-| OUTSTANDING | `engines.js:3035` | ALL CAPITALS? Check Caps Lock isn’t on — usernames are lowercase. Try again. |
-| OUTSTANDING | `engines.js:3057` | Check you have it |
+| OUTSTANDING | `engines.js:3043` | Nothing typed yet — give it a go. |
+| OUTSTANDING | `engines.js:3044` | Sneaky SPACE spotted — usernames never have spaces. Try again. |
+| OUTSTANDING | `engines.js:3045` | ALL CAPITALS? Check Caps Lock isn’t on — usernames are lowercase. Try again. |
+| OUTSTANDING | `engines.js:3067` | Check you have it |
 
 ## Engines.tournament — 4 outstanding of 9
 
 | state | line | sentence |
 |---|---|---|
-| OUTSTANDING | `engines.js:9708` | The Rally runs live, in class — nothing to replay here. |
-| MIGRATED | `engines.js:9744` | You are refereeing yourself today. When you are ready, click the button below to start your |
-| MIGRATED | `engines.js:9745` | Referee — this screen belongs to the player, not to you. When she is ready, click the button below to start her |
-| MIGRATED | `engines.js:9756` | We played it fair |
-| MIGRATED | `engines.js:9770` | This wakes up when both goes have been played, both scores are in, and you have ticked the box above. |
-| OUTSTANDING | `engines.js:9810` | Run a go again |
-| OUTSTANDING | `engines.js:9827` | PRESS BUTTON A as fast as you can! |
-| OUTSTANDING | `engines.js:9841` | TIME! Hands off — read the number off the micro:bit. |
-| MIGRATED | `engines.js:9921` | Eyes on the big screen. |
+| OUTSTANDING | `engines.js:9717` | The Rally runs live, in class — nothing to replay here. |
+| MIGRATED | `engines.js:9753` | You are refereeing yourself today. When you are ready, click the button below to start your |
+| MIGRATED | `engines.js:9754` | Referee — this screen belongs to the player, not to you. When she is ready, click the button below to start her |
+| MIGRATED | `engines.js:9765` | We played it fair |
+| MIGRATED | `engines.js:9779` | This wakes up when both goes have been played, both scores are in, and you have ticked the box above. |
+| OUTSTANDING | `engines.js:9819` | Run a go again |
+| OUTSTANDING | `engines.js:9836` | PRESS BUTTON A as fast as you can! |
+| OUTSTANDING | `engines.js:9850` | TIME! Hands off — read the number off the micro:bit. |
+| MIGRATED | `engines.js:9930` | Eyes on the big screen. |
 
 ## Engines.drivecheck — 3 outstanding of 7
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:3707` | Looking inside your Drive… |
-| OUTSTANDING | `engines.js:3714` | This side quest is not unlocked for your class yet — check with your teacher. |
-| MIGRATED | `engines.js:3715` | The website could not be reached just then. Nothing is lost — try again in a moment. |
-| MIGRATED | `engines.js:3717` | If the inspection still will not run, you can carry on without it and tell your teacher in class. |
-| MIGRATED | `engines.js:3723` | Carry on without the inspection |
-| OUTSTANDING | `engines.js:3739` | Not quite there yet |
-| OUTSTANDING | `engines.js:3751` | Run the inspection again |
+| MIGRATED | `engines.js:3717` | Looking inside your Drive… |
+| OUTSTANDING | `engines.js:3724` | This side quest is not unlocked for your class yet — check with your teacher. |
+| MIGRATED | `engines.js:3725` | The website could not be reached just then. Nothing is lost — try again in a moment. |
+| MIGRATED | `engines.js:3727` | If the inspection still will not run, you can carry on without it and tell your teacher in class. |
+| MIGRATED | `engines.js:3733` | Carry on without the inspection |
+| OUTSTANDING | `engines.js:3749` | Not quite there yet |
+| OUTSTANDING | `engines.js:3761` | Run the inspection again |
 
 ## Engines.recap — 2 outstanding of 3
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:3783` | While everyone logs in… |
-| OUTSTANDING | `engines.js:3784` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public. |
-| OUTSTANDING | `engines.js:3805` | The ones you missed will come back around — that’s how remembering works. |
+| MIGRATED | `engines.js:3793` | While everyone logs in… |
+| OUTSTANDING | `engines.js:3794` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public. |
+| OUTSTANDING | `engines.js:3815` | The questions you missed will come back at the start of a later lesson. |
 
 ## Engines.pyrun — 2 outstanding of 9
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:5582` | You have already finished this build. Click |
-| MIGRATED | `engines.js:5779` | Show me the shape |
-| MIGRATED | `engines.js:5799` | What this looks like |
-| MIGRATED | `engines.js:5805` | Back to my program |
-| MIGRATED | `engines.js:6141` | Lines you can use |
-| MIGRATED | `engines.js:6166` | What it has to do |
-| MIGRATED | `engines.js:6170` | Put the shape in for me |
-| OUTSTANDING | `engines.js:7676` | — press Enter to move this line |
-| OUTSTANDING | `engines.js:7679` | " type="button" draggable="false" data-si=" |
+| MIGRATED | `engines.js:5591` | You have already finished this build. Click |
+| MIGRATED | `engines.js:5788` | Show me the shape |
+| MIGRATED | `engines.js:5808` | What this looks like |
+| MIGRATED | `engines.js:5814` | Back to my program |
+| MIGRATED | `engines.js:6150` | Lines you can use |
+| MIGRATED | `engines.js:6175` | What it has to do |
+| MIGRATED | `engines.js:6179` | Put the shape in for me |
+| OUTSTANDING | `engines.js:7685` | — press Enter to move this line |
+| OUTSTANDING | `engines.js:7688` | " type="button" draggable="false" data-si=" |
 
 ## Engines.tour — 1 outstanding of 1
 
 | state | line | sentence |
 |---|---|---|
-| OUTSTANDING | `engines.js:3072` | Learn your way around |
+| OUTSTANDING | `engines.js:3082` | Learn your way around |
 
 ## Engines.diagnostic — 1 outstanding of 4
 
 | state | line | sentence |
 |---|---|---|
-| OUTSTANDING | `engines.js:3507` | Solo mission — your own answers only. |
-| MIGRATED | `engines.js:3510` | Open my Agent File |
-| MIGRATED | `engines.js:3515` | Sealing your Agent File… |
-| MIGRATED | `engines.js:3524` | Sixteen answers, logged for the record. At the end of the year you’ll open this file again — and see how far you’ve come. |
+| OUTSTANDING | `engines.js:3517` | Solo mission — your own answers only. |
+| MIGRATED | `engines.js:3520` | Open my Agent File |
+| MIGRATED | `engines.js:3525` | Sealing your Agent File… |
+| MIGRATED | `engines.js:3534` | Sixteen answers, logged for the record. At the end of the year you’ll open this file again — and see how far you’ve come. |
 
 ## Engines.selfeval — 1 outstanding of 7
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:4037` | Answer every sentence above — and how it felt — and this button wakes up. |
-| OUTSTANDING | `engines.js:4058` | The box is full — 0 characters left. |
-| MIGRATED | `engines.js:4100` | This mission report went to your teacher the first time — a review visit never overwrites it. |
-| MIGRATED | `engines.js:4116` | Your connection is playing up, so your answers are safe here and will send automatically. Mission complete. |
-| MIGRATED | `engines.js:4154` | Read your results, then click the button at the bottom. |
-| MIGRATED | `engines.js:4154` | Read each answer and why. |
-| MIGRATED | `engines.js:4154` | Click the button at the bottom. |
+| MIGRATED | `engines.js:4046` | Answer every sentence above — and how it felt — and this button wakes up. |
+| OUTSTANDING | `engines.js:4067` | The box is full — 0 characters left. |
+| MIGRATED | `engines.js:4109` | This mission report went to your teacher the first time — a review visit never overwrites it. |
+| MIGRATED | `engines.js:4125` | Your connection is playing up, so your answers are safe here and will send automatically. Mission complete. |
+| MIGRATED | `engines.js:4163` | Read your results, then click the button at the bottom. |
+| MIGRATED | `engines.js:4163` | Read each answer and why. |
+| MIGRATED | `engines.js:4163` | Click the button at the bottom. |
 
 ## Engines.artifact — 1 outstanding of 9
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:9492` | Carry on without the check |
-| MIGRATED | `engines.js:9525` | If the check still will not run, you can carry on without it and tell your teacher in class. |
-| MIGRATED | `engines.js:9532` | Looking inside your Drive for your fileu2026 |
-| MIGRATED | `engines.js:9541` | Your teacher has not opened this lesson yet u2014 ask them. |
-| MIGRATED | `engines.js:9542` | The check could not reach your Drive u2014 try again in a moment. |
-| MIGRATED | `engines.js:9548` | The website found **{name}** in your DT Work folder |
-| MIGRATED | `engines.js:9551` | Your build now follows your login anywhere. That is the whole point of the Vault. |
-| OUTSTANDING | `engines.js:9559` | No freshly-saved build found in DT Work yet. |
-| MIGRATED | `engines.js:9560` | Check each step above, then press |
+| MIGRATED | `engines.js:9501` | Carry on without the check |
+| MIGRATED | `engines.js:9534` | If the check still will not run, you can carry on without it and tell your teacher in class. |
+| MIGRATED | `engines.js:9541` | Looking inside your Drive for your fileu2026 |
+| MIGRATED | `engines.js:9550` | Your teacher has not opened this lesson yet u2014 ask them. |
+| MIGRATED | `engines.js:9551` | The check could not reach your Drive u2014 try again in a moment. |
+| MIGRATED | `engines.js:9557` | The website found **{name}** in your DT Work folder |
+| MIGRATED | `engines.js:9560` | Your build now follows your login anywhere. That is the whole point of the Vault. |
+| OUTSTANDING | `engines.js:9568` | No freshly-saved build found in DT Work yet. |
+| MIGRATED | `engines.js:9569` | Check each step above, then press |
 
 ## Engines.briefing — 0 outstanding of 1
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:2611` | The film will not play just now. Carry on reading below - everything the film shows is said again on the cards that follow. |
+| MIGRATED | `engines.js:2621` | The film will not play just now. Carry on reading below - everything the film shows is said again on the cards that follow. |
 
 ## Engines.items — 0 outstanding of 2
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:2895` | Give them a go |
-| MIGRATED | `engines.js:2929` | Back to the step |
+| MIGRATED | `engines.js:2905` | Give them a go |
+| MIGRATED | `engines.js:2939` | Back to the step |
 
 ## Engines.exitcheck — 0 outstanding of 1
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:3975` | Before you clock off… |
+| MIGRATED | `engines.js:3984` | Before you clock off… |
 
 ## Engines.parsons — 0 outstanding of 18
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:4778` | Your challenge: build the program yourself. Move all {n} |
-| MIGRATED | `engines.js:4780` | Your challenge: build the program yourself. Move all {n} |
-| MIGRATED | `engines.js:4787` | to take it out again. |
-| MIGRATED | `engines.js:4815` | Click every block from the tray into your program, then this button wakes up. |
-| MIGRATED | `engines.js:5213` | Correct u2014 that program does exactly what the mission asked. |
-| MIGRATED | `engines.js:5262` | Click a block on the left to start. |
-| MIGRATED | `engines.js:5263` | Now click the Python line you think does the same job. |
-| MIGRATED | `engines.js:5264` | Not a pair. Both go back — look at them again and try another one. |
-| MIGRATED | `engines.js:5265` | That is a pair. Both are locked in. |
-| MIGRATED | `engines.js:5266` | Move at least one line into your program, then RUN wakes up. |
-| MIGRATED | `engines.js:5276` | Your program stopped before it could be checked — read the console. |
-| MIGRATED | `engines.js:5278` | One of the boxes is still empty. Type something into it, then press RUN. |
-| MIGRATED | `engines.js:5279` | Every line is in your program. |
-| MIGRATED | `engines.js:5280` | Nothing here yet — drag or click a line across. |
-| MIGRATED | `engines.js:5281` | The console said exactly what the target asked for. |
-| MIGRATED | `engines.js:5282` | The console did not say what the target asked for. Read what it really printed, change your program, and run it again. |
-| MIGRATED | `engines.js:5287` | Your program ran to the end, but it did not print an answer you typed. Find the line that is meant to print your answer: the box name on that line mus |
-| MIGRATED | `engines.js:5288` | Put this line back |
+| MIGRATED | `engines.js:4787` | Your challenge: build the program yourself. Move all {n} |
+| MIGRATED | `engines.js:4789` | Your challenge: build the program yourself. Move all {n} |
+| MIGRATED | `engines.js:4796` | to take it out again. |
+| MIGRATED | `engines.js:4824` | Click every block from the tray into your program, then this button wakes up. |
+| MIGRATED | `engines.js:5222` | Correct u2014 that program does exactly what the mission asked. |
+| MIGRATED | `engines.js:5271` | Click a block on the left to start. |
+| MIGRATED | `engines.js:5272` | Now click the Python line you think does the same job. |
+| MIGRATED | `engines.js:5273` | Not a pair. Both go back — look at them again and try another one. |
+| MIGRATED | `engines.js:5274` | That is a pair. Both are locked in. |
+| MIGRATED | `engines.js:5275` | Move at least one line into your program, then RUN wakes up. |
+| MIGRATED | `engines.js:5285` | Your program stopped before it could be checked — read the console. |
+| MIGRATED | `engines.js:5287` | One of the boxes is still empty. Type something into it, then press RUN. |
+| MIGRATED | `engines.js:5288` | Every line is in your program. |
+| MIGRATED | `engines.js:5289` | Nothing here yet — drag or click a line across. |
+| MIGRATED | `engines.js:5290` | The console said exactly what the target asked for. |
+| MIGRATED | `engines.js:5291` | The console did not say what the target asked for. Read what it really printed, change your program, and run it again. |
+| MIGRATED | `engines.js:5296` | Your program ran to the end, but it did not print an answer you typed. Find the line that is meant to print your answer: the box name on that line mus |
+| MIGRATED | `engines.js:5297` | Put this line back |
 
 ## Engines.video — 0 outstanding of 2
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:9574` | This tutorial video is being filmed. For now, your teacher will talk you through this bit. |
-| MIGRATED | `engines.js:9608` | The film will not play just now. Carry on — everything it shows is written again on the cards that come next. Tell whoever is in the room that the fil |
+| MIGRATED | `engines.js:9583` | This tutorial video is being filmed. For now, your teacher will talk you through this bit. |
+| MIGRATED | `engines.js:9617` | The film will not play just now. Carry on — everything it shows is written again on the cards that come next. Tell whoever is in the room that the fil |
 
 ## Engines.studio — 0 outstanding of 38
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:10718` | Three contracts on the desk |
-| MIGRATED | `engines.js:10720` | Back to the contracts |
-| MIGRATED | `engines.js:10738` | Every contract carries the same brief |
-| MIGRATED | `engines.js:10773` | e.g. Golden Otter Games |
-| MIGRATED | `engines.js:10801` | Type your studio name above — at least 3 letters — and the signing line unlocks. |
-| MIGRATED | `engines.js:10825` | Click again to shred this contract |
-| MIGRATED | `engines.js:10826` | Tear it up &amp; choose again |
-| MIGRATED | `engines.js:10941` | Back to the desk |
-| MIGRATED | `engines.js:10967` | Make your fix in Scratch, then run the test again. |
-| MIGRATED | `engines.js:10971` | I made the fix &mdash; run the test again |
-| MIGRATED | `engines.js:10971` | I ran the test &mdash; record what happened |
-| MIGRATED | `engines.js:10992` | Download your starter kit and load it at scratch.mit.edu. |
-| MIGRATED | `engines.js:11003` | The kit is open in Scratch and I can see its code |
-| MIGRATED | `engines.js:11007` | Exactly what your studio adds - in order. |
-| MIGRATED | `engines.js:11022` | Watch the first half again |
-| MIGRATED | `engines.js:11027` | Four checks stand between your build and the gallery. Run each test in Scratch, then record what actually happened - crosses are QA doing its job. |
-| MIGRATED | `engines.js:11035` | These four checks wake up the moment you tick step 1 above — the kit open in Scratch, with its STUDIO NOTE found. Until then there is nothing to test. |
-| MIGRATED | `engines.js:11041` | DOORS OPEN &mdash; IN BETA |
-| MIGRATED | `engines.js:11041` | DOORS OPEN &mdash; SEE YOU AT PRESS NIGHT |
-| MIGRATED | `engines.js:11042` | All four checks passed &mdash; open your doors. |
-| MIGRATED | `engines.js:11042` | Lights up when all four QA checks pass. |
-| MIGRATED | `engines.js:11050` | Out of time? An 'open in beta' door appears here once you have tried at least two QA checks. |
-| MIGRATED | `engines.js:11058` | What did you add, and what does it change? |
-| MIGRATED | `engines.js:11084` | Kit secured &mdash; the QA Desk is open. |
-| MIGRATED | `engines.js:11107` | What did you actually see? |
-| MIGRATED | `engines.js:11146` | Click again &mdash; players will see IN BETA on your listing |
-| MIGRATED | `engines.js:11147` | Out of time? Open in beta &mdash; ask your teacher first |
-| MIGRATED | `engines.js:11159` | Say what you added AND what it changes - a real release note (5+ words). |
-| MIGRATED | `engines.js:11189` | What your studio adds |
-| MIGRATED | `engines.js:11192` | The finished blocks - yours should read like this. |
-| MIGRATED | `engines.js:11206` | Making your game react |
-| MIGRATED | `engines.js:11226` | In beta is a real studio state. Your listing goes up with an IN BETA tag - reviewers play what is there. |
-| MIGRATED | `engines.js:11226` | Your listing goes up on the class marquee. Make it worth a visit. |
-| MIGRATED | `engines.js:11232` | e.g. Arrow keys to move. Catch sushi, dodge wasabi! |
-| MIGRATED | `engines.js:11251` | The doors open when your game title and the how-to-play line are both filled in. |
-| MIGRATED | `engines.js:11269` | The marquee did not answer |
-| MIGRATED | `engines.js:11276` | Doors open - your game is on the marquee. |
-| MIGRATED | `engines.js:11280` | No connection - try again. |
+| MIGRATED | `engines.js:10727` | Three contracts on the desk |
+| MIGRATED | `engines.js:10729` | Back to the contracts |
+| MIGRATED | `engines.js:10747` | Every contract carries the same brief |
+| MIGRATED | `engines.js:10782` | e.g. Golden Otter Games |
+| MIGRATED | `engines.js:10810` | Type your studio name above — at least 3 letters — and the signing line unlocks. |
+| MIGRATED | `engines.js:10834` | Click again to shred this contract |
+| MIGRATED | `engines.js:10835` | Tear it up &amp; choose again |
+| MIGRATED | `engines.js:10950` | Back to the desk |
+| MIGRATED | `engines.js:10976` | Make your fix in Scratch, then run the test again. |
+| MIGRATED | `engines.js:10980` | I made the fix &mdash; run the test again |
+| MIGRATED | `engines.js:10980` | I ran the test &mdash; record what happened |
+| MIGRATED | `engines.js:11001` | Download your starter kit and load it at scratch.mit.edu. |
+| MIGRATED | `engines.js:11012` | The kit is open in Scratch and I can see its code |
+| MIGRATED | `engines.js:11016` | Exactly what your studio adds - in order. |
+| MIGRATED | `engines.js:11031` | Watch the first half again |
+| MIGRATED | `engines.js:11036` | Four checks stand between your build and the gallery. Run each test in Scratch, then record what actually happened - crosses are QA doing its job. |
+| MIGRATED | `engines.js:11044` | These four checks wake up the moment you tick step 1 above — the kit open in Scratch, with its STUDIO NOTE found. Until then there is nothing to test. |
+| MIGRATED | `engines.js:11050` | DOORS OPEN &mdash; IN BETA |
+| MIGRATED | `engines.js:11050` | DOORS OPEN &mdash; SEE YOU AT PRESS NIGHT |
+| MIGRATED | `engines.js:11051` | All four checks passed &mdash; open your doors. |
+| MIGRATED | `engines.js:11051` | Lights up when all four QA checks pass. |
+| MIGRATED | `engines.js:11059` | Out of time? An 'open in beta' door appears here once you have tried at least two QA checks. |
+| MIGRATED | `engines.js:11067` | What did you add, and what does it change? |
+| MIGRATED | `engines.js:11093` | Kit secured &mdash; the QA Desk is open. |
+| MIGRATED | `engines.js:11116` | What did you actually see? |
+| MIGRATED | `engines.js:11155` | Click again &mdash; players will see IN BETA on your listing |
+| MIGRATED | `engines.js:11156` | Out of time? Open in beta &mdash; ask your teacher first |
+| MIGRATED | `engines.js:11168` | Say what you added AND what it changes - a real release note (5+ words). |
+| MIGRATED | `engines.js:11198` | What your studio adds |
+| MIGRATED | `engines.js:11201` | The finished blocks - yours should read like this. |
+| MIGRATED | `engines.js:11215` | Making your game react |
+| MIGRATED | `engines.js:11235` | In beta is a real studio state. Your listing goes up with an IN BETA tag - reviewers play what is there. |
+| MIGRATED | `engines.js:11235` | Your listing goes up on the class marquee. Make it worth a visit. |
+| MIGRATED | `engines.js:11241` | e.g. Arrow keys to move. Catch sushi, dodge wasabi! |
+| MIGRATED | `engines.js:11260` | The doors open when your game title and the how-to-play line are both filled in. |
+| MIGRATED | `engines.js:11278` | The marquee did not answer |
+| MIGRATED | `engines.js:11285` | Doors open - your game is on the marquee. |
+| MIGRATED | `engines.js:11289` | No connection - try again. |
 
 ## Engines.gallery — 0 outstanding of 27
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:11359` | The gallery has been archived &mdash; your reviews live in the class record now. |
-| MIGRATED | `engines.js:11362` | The reviews your game received: |
-| MIGRATED | `engines.js:11376` | Press Night has closed |
-| MIGRATED | `engines.js:11377` | The gallery ran live in class. You can still browse the marquee - and every studio still files a V2 note. |
-| MIGRATED | `engines.js:11385` | Every studio plans a version 2. What is the ONE thing yours would change, and why? |
-| MIGRATED | `engines.js:11386` | In version 2 I would... because... |
-| MIGRATED | `engines.js:11392` | reviews were filed on the night |
-| MIGRATED | `engines.js:11402` | A real design note names the change AND the reason (6+ words). |
-| MIGRATED | `engines.js:11428` | Your teacher reads every signed review. |
-| MIGRATED | `engines.js:11525` | Read your reviews. Pick ONE that sparked something - what will version 2 change, and why? |
-| MIGRATED | `engines.js:11526` | While reviews come in: what is the ONE thing version 2 of your game would change, and why? |
-| MIGRATED | `engines.js:11560` | your press pass is |
-| MIGRATED | `engines.js:11560` | both press passes are |
-| MIGRATED | `engines.js:11566` | In version 2 I would... because a review said... |
-| MIGRATED | `engines.js:11577` | A real design note names the change AND the reason (6+ words). |
-| MIGRATED | `engines.js:11594` | Play it at their desk first. Then write like a reviewer: kind, specific, helpful. |
-| MIGRATED | `engines.js:11596` | name the exact bit you liked, and why it works |
-| MIGRATED | `engines.js:11598` | a question or idea that could make version 2 even better |
-| MIGRATED | `engines.js:11612` | Specific means at least 5 real words in each line - name the exact thing. |
-| MIGRATED | `engines.js:11623` | All three press passes are spent. |
-| MIGRATED | `engines.js:11624` | You already reviewed this studio - spread the passes around. |
-| MIGRATED | `engines.js:11625` | Too thin for print - name the exact thing. |
-| MIGRATED | `engines.js:11626` | Nice try - you cannot review your own studio. |
-| MIGRATED | `engines.js:11627` | The review did not file - try again. |
-| MIGRATED | `engines.js:11631` | Review filed - signed and delivered. |
-| MIGRATED | `engines.js:11636` | No connection - try again. |
-| MIGRATED | `engines.js:11651` | No scores. No rankings. Real games, real reviewers, real notes for version 2 - that is how studios grow. |
+| MIGRATED | `engines.js:11368` | The gallery has been archived &mdash; your reviews live in the class record now. |
+| MIGRATED | `engines.js:11371` | The reviews your game received: |
+| MIGRATED | `engines.js:11385` | Press Night has closed |
+| MIGRATED | `engines.js:11386` | The gallery ran live in class. You can still browse the marquee - and every studio still files a V2 note. |
+| MIGRATED | `engines.js:11394` | Every studio plans a version 2. What is the ONE thing yours would change, and why? |
+| MIGRATED | `engines.js:11395` | In version 2 I would... because... |
+| MIGRATED | `engines.js:11401` | reviews were filed on the night |
+| MIGRATED | `engines.js:11411` | A real design note names the change AND the reason (6+ words). |
+| MIGRATED | `engines.js:11437` | Your teacher reads every signed review. |
+| MIGRATED | `engines.js:11534` | Read your reviews. Pick ONE that sparked something - what will version 2 change, and why? |
+| MIGRATED | `engines.js:11535` | While reviews come in: what is the ONE thing version 2 of your game would change, and why? |
+| MIGRATED | `engines.js:11569` | your press pass is |
+| MIGRATED | `engines.js:11569` | both press passes are |
+| MIGRATED | `engines.js:11575` | In version 2 I would... because a review said... |
+| MIGRATED | `engines.js:11586` | A real design note names the change AND the reason (6+ words). |
+| MIGRATED | `engines.js:11603` | Play it at their desk first. Then write like a reviewer: kind, specific, helpful. |
+| MIGRATED | `engines.js:11605` | name the exact bit you liked, and why it works |
+| MIGRATED | `engines.js:11607` | a question or idea that could make version 2 even better |
+| MIGRATED | `engines.js:11621` | Specific means at least 5 real words in each line - name the exact thing. |
+| MIGRATED | `engines.js:11632` | All three press passes are spent. |
+| MIGRATED | `engines.js:11633` | You already reviewed this studio - spread the passes around. |
+| MIGRATED | `engines.js:11634` | Too thin for print - name the exact thing. |
+| MIGRATED | `engines.js:11635` | Nice try - you cannot review your own studio. |
+| MIGRATED | `engines.js:11636` | The review did not file - try again. |
+| MIGRATED | `engines.js:11640` | Review filed - signed and delivered. |
+| MIGRATED | `engines.js:11645` | No connection - try again. |
+| MIGRATED | `engines.js:11660` | No scores. No rankings. Real games, real reviewers, real notes for version 2 - that is how studios grow. |
 
 ## Engines.compass — 0 outstanding of 2
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:11717` | Which one sounds more like you? |
-| MIGRATED | `engines.js:11721` | Answer all three and the button below wakes up. |
+| MIGRATED | `engines.js:11726` | Which one sounds more like you? |
+| MIGRATED | `engines.js:11730` | Answer all three and the button below wakes up. |
 
 ## Engines.inspect — 0 outstanding of 8
 
 | state | line | sentence |
 |---|---|---|
-| MIGRATED | `engines.js:11848` | How the inspection works: |
-| MIGRATED | `engines.js:11890` | File my inspection report |
-| MIGRATED | `engines.js:11910` | You have flagged 1 place. |
-| MIGRATED | `engines.js:11911` | You have flagged {n} places. |
-| MIGRATED | `engines.js:11949` | You missed this one |
-| MIGRATED | `engines.js:11992` | You found the one thing that breaks a rule. |
-| MIGRATED | `engines.js:11993` | You found all {total} of them. |
-| MIGRATED | `engines.js:11994` | You found {found} of the {total} things that break a rule. The rest are named below. |
+| MIGRATED | `engines.js:11857` | How the inspection works: |
+| MIGRATED | `engines.js:11899` | File my inspection report |
+| MIGRATED | `engines.js:11919` | You have flagged 1 place. |
+| MIGRATED | `engines.js:11920` | You have flagged {n} places. |
+| MIGRATED | `engines.js:11958` | You missed this one |
+| MIGRATED | `engines.js:12001` | You found the one thing that breaks a rule. |
+| MIGRATED | `engines.js:12002` | You found all {total} of them. |
+| MIGRATED | `engines.js:12003` | You found {found} of the {total} things that break a rule. The rest are named below. |
 
