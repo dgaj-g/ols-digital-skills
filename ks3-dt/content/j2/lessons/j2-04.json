@@ -283,7 +283,14 @@
      "Click Ready.",
      "Click each line in the order the room needs.",
      "Click Check my program when all eight are in."
-    ]
+    ],
+    "after": {
+     "job": "Read the right order and why it works. Then click Continue.",
+     "showMe": [
+      "Read the box under your program.",
+      "Click Continue."
+     ]
+    }
    }
   },
   {
@@ -1254,7 +1261,7 @@
     "showMe": [
      "Click Ready.",
      "Click the answer you think is right.",
-     "Click Finish when you are sure."
+     "Clicking saves your answer. The questions move on by themselves."
     ]
    }
   },
@@ -1293,7 +1300,14 @@
      "Click Ready.",
      "Click each line in the order the fork needs.",
      "Click Check my program when you are sure."
-    ]
+    ],
+    "after": {
+     "job": "Read the right order and why it works. Then click Continue.",
+     "showMe": [
+      "Read the box under your program.",
+      "Click Continue."
+     ]
+    }
    }
   },
   {

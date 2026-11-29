@@ -480,7 +480,14 @@
     ],
     "goalLine": "Put the {n} lines in the order that works:",
     "howLine": "Click a line to move it into Your program. Drag a line to change the order.",
-    "lockedNote": "Move every line into Your program. Then you can click this button."
+    "lockedNote": "Move every line into Your program. Then you can click this button.",
+    "after": {
+     "job": "Read the right order and why it works. Then click Continue.",
+     "showMe": [
+      "Read the box under your program.",
+      "Click Continue."
+     ]
+    }
    }
   },
   {
@@ -989,7 +996,7 @@
     "showMe": [
      "Click Ready.",
      "Click the answer you think is right.",
-     "Click Finish when you are sure."
+     "Clicking saves your answer. The questions move on by themselves."
     ]
    }
   },
@@ -1025,7 +1032,14 @@
     ],
     "goalLine": "Put the {n} lines in the order that works:",
     "howLine": "Click a line to move it into Your program. Drag a line to change the order.",
-    "lockedNote": "Move every line into Your program. Then you can click this button."
+    "lockedNote": "Move every line into Your program. Then you can click this button.",
+    "after": {
+     "job": "Read the right order and why it works. Then click Continue.",
+     "showMe": [
+      "Read the box under your program.",
+      "Click Continue."
+     ]
+    }
    }
   },
   {

@@ -406,7 +406,11 @@
      "why": "Read why each file goes in its folder.",
      "sync": "Read what SYNCHRONOUS means.",
      "async": "Read what ASYNCHRONOUS means, then claim the badge."
-    }
+    },
+    "soloShowMe": [
+     "Click Open the Vault.",
+     "Drag each file from the Inbox to the folder where it belongs."
+    ]
    }
   },
   {
@@ -1005,7 +1009,7 @@
     "showMe": [
      "Click Ready.",
      "Click the answer you think is right.",
-     "Click Finish when you are sure."
+     "Clicking saves your answer. The questions move on by themselves."
     ],
     "cardTitle": "One question before you finish"
    }

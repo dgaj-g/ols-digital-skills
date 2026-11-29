@@ -178,7 +178,9 @@
       "Press B, score just 2, and shake.",
       "Still 5 after the H? It remembers the best!"
      ],
-     "note": "That 'if' block asks a question. More next lesson."
+     "note": "That 'if' block asks a question. More next lesson.",
+     "doneLabel": "We built it! ⭐",
+     "soloDoneLabel": "I built it! ⭐"
     },
     "introSolo": "Build each rung on your own today.",
     "help": "Watch each rung's short film first. Then build what it showed in MakeCode. Then run the proof steps on the card. The micro:bit is the judge. Its display shows if your code works. Today is a NEW project called scoreboard. Missed the name box? Click Untitled at the bottom and type scoreboard. On rung 2 you make the simulator's display go dark on purpose. That is part of the proof. The Debug Hint costs 2 XP. It points to the problem, never the fix. The film button plays the whole film without losing your place.",
@@ -210,7 +212,31 @@
      "Click Start climbing, then watch the rung film.",
      "Build it in MakeCode. Test it on the real micro:bit.",
      "When it works, click It worked!"
-    ]
+    ],
+    "soloJob": "Build the scoreboard one rung at a time.",
+    "stageJobs": {
+     "rung": {
+      "job": "Build this rung in MakeCode. Test it on the real micro:bit.",
+      "showMe": [
+       "Watch the rung film on the card.",
+       "Build it in MakeCode, then test it on the micro:bit.",
+       "When it works, click It worked!"
+      ]
+     },
+     "stretch": {
+      "job": "This challenge is extra. Try it, or finish the ladder without it.",
+      "showMe": [
+       "Build the challenge step by step, then test it.",
+       "Click We built it! when it works.",
+       "Or click Finish the ladder without it."
+      ],
+      "soloShowMe": [
+       "Build the challenge step by step, then test it.",
+       "Click I built it! when it works.",
+       "Or click Finish the ladder without it."
+      ]
+     }
+    }
    }
   },
   {
@@ -262,7 +288,7 @@
     "foundText": "The website found **{name}** in your DT Work folder",
     "noFolderText": "The website could not find your School > DT Work folder. Build it right now in Drive — + New → Folder → \"School\", then \"DT Work\" inside it — and press the check button again. (The Files That Follow You side quest walks you through it too.)",
     "skipLabel": "Carry on without registering",
-    "skipText": "If the check will not run, carry on without registering your rig. Tell your teacher in class — they can look in your Drive with you.",
+    "skipText": "Still not working? You can carry on without registering your rig. Tell your teacher. They can look in your Drive with you.",
     "job": "Save your scoreboard into your Google Drive, then check it.",
     "showMe": [
      "Download the .hex file from MakeCode.",
@@ -370,7 +396,7 @@
     "showMe": [
      "Click Ready.",
      "Click the answer you think is right.",
-     "Click Next. On the last question, click Finish."
+     "Clicking saves your answer. The questions move on by themselves."
     ],
     "cardTitle": "Three questions before you finish"
    }
@@ -412,7 +438,14 @@
      "Click Ready.",
      "Click each block in the order the sentence says.",
      "Click Check my program when you are sure."
-    ]
+    ],
+    "after": {
+     "job": "Read the right order and why it works. Then click Continue.",
+     "showMe": [
+      "Read the box under your program.",
+      "Click Continue."
+     ]
+    }
    }
   },
   {

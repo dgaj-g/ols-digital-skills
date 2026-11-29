@@ -20,7 +20,7 @@ const { chromium } = require('./node_modules/playwright');
 
 const ROOT = path.resolve(__dirname, '../../..');
 const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=';
-const PREFIX_REF = process.env.KS3DT_SKIP_PREFIX_REF || '2f28033'; // last commit before this fix
+const PREFIX_REF = process.env.KS3DT_SKIP_PREFIX_REF || '74f768ff^'; // last commit before this fix (2f28033 went in the history purge)
 const LIVE_LATENCY = 2000;   // measured shape of a real Apps Script round trip
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -216,7 +216,10 @@ async function doubleClickFinish(page) {
   const stored = await page.evaluate(() => {
     const db = JSON.parse(localStorage.getItem('ks3dt-dev') || '{}');
     const me = Object.keys(db.userProps || {}).find(e => /anya/.test(e));
-    return ((db.userProps[me] || {}).draft || {})['1'] || {};
+    /* 8186eab3 keyed each draft by its run (year:lesson:class), so read that key, not the old '1' */
+    const dr = (db.userProps[me] || {}).draft || {};
+    const k = Object.keys(dr).find(x => /^j\d:1:/.test(x)) || '1';
+    return dr[k] || {};
   });
   check((stored.done || []).indexOf('b3-vault') === -1,
     'her SAVED progress does not contain the Vault either: ' + JSON.stringify(stored.done || []));

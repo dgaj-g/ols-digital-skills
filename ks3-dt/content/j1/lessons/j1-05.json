@@ -934,7 +934,7 @@
     "foundText": "The website found **{name}** in your DT Work folder",
     "noFolderText": "The website could not find your School > DT Work folder. Build it right now in Drive — + New → Folder → \"School\", then \"DT Work\" inside it — and press the check button again. (The Files That Follow You side quest walks you through it too.)",
     "skipLabel": "Carry on without shipping",
-    "skipText": "If the check will not run, carry on without shipping your game. Tell your teacher in class — they can look in your Drive with you.",
+    "skipText": "Still not working? You can carry on without shipping your game. Tell your teacher. They can look in your Drive with you.",
     "job": "Save your game into your Google Drive, then check it.",
     "showMe": [
      "In Scratch, click File, then Save to your computer.",
@@ -977,7 +977,7 @@
     "showMe": [
      "Click Ready.",
      "Click the answer you think is right.",
-     "Click Next. On the last question, click Finish."
+     "Clicking saves your answer. The questions move on by themselves."
     ],
     "cardTitle": "Two questions before you finish"
    }
@@ -1008,7 +1008,14 @@
      "Click Ready.",
      "Click each block in the order the sentence says.",
      "Click Check my program when you are sure."
-    ]
+    ],
+    "after": {
+     "job": "Read the right order and why it works. Then click Continue.",
+     "showMe": [
+      "Read the box under your program.",
+      "Click Continue."
+     ]
+    }
    }
   },
   {

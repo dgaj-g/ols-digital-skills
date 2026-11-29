@@ -804,7 +804,7 @@
       ladder: [['.confirm-step', 'press'], ['.ladder-card .rung-worked', 'press'], ['.rung-actions .primary-btn', 'press']],
       artifact: [['.af-card .rung-actions .primary-btn', 'press'], ['.af-demo-btn', 'press']],
       parsons: [['.pt-list .parsons-block', 'drag', 1], ['.parsons-check', 'press']],
-      steps: [['.step-action .confirm-step', 'press'], ['input.sim-user', 'type', 0, 'empty']],
+      steps: [['.step-link:not(.got)', 'press'], ['.step-action .confirm-step', 'press'], ['input.sim-user', 'type', 0, 'empty']],
       selfeval: [['.se-chips', 'choose', 'row:.se-chip:.se-chip.on'], ['.se-submit', 'press']],
       compass: [['.cmp-row', 'choose', 'row:.cmp-side:.cmp-side.on'], ['.cmp-settle', 'press']],
       tour: [['.tour-callout .primary-btn', 'press']],
