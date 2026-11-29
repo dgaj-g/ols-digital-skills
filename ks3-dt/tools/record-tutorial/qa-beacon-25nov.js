@@ -7,10 +7,12 @@
    and checks:
      - the hub and every lesson part: the button reads "Stuck? Show me", its words fit, it is on screen;
      - the Night Desk, the J3 L7 hour and the J1 L6 operation, contest and extra jobs (own-help-frame, V101):
-       their own green Stuck? on every screen, so it is not shown; the L6 door keeps it;
+       their own green Stuck? on every screen, so it is not shown; V102: the L6 door too (it has its own job line
+       and green Stuck? Show me: the 29 Nov live walk saw two), and every L6 page must show its own one;
      - nothing a pupil can click (in the page or inside an hour's frame) is underneath it;
      - clicking it opens the help box, named for the part she is on.
    CONTROL=1 serves origin/main's index.html, app.js and style.css: the bare "?" must fail.
+   CONTROL_DOOR=<ref> serves that ref's engines.js (V101: 848f81b3): the L6 door's two Stuck? buttons must fail.
    Run: NODE_PATH=$(npm root -g) node tools/record-tutorial/qa-beacon-25nov.js [--port=8862] [--shots=DIR] */
 const puppeteer = require('puppeteer'), path = require('path'), fs = require('fs'), { spawn, execFileSync } = require('child_process');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k + '=')); return m ? m.slice(k.length + 3) : d; };
@@ -19,7 +21,8 @@ const SHOTS = arg('shots', '');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let PASS = 0; const FAILS = [];
 const check = (ok, msg) => { if (ok) PASS++; else { FAILS.push(msg); console.log('  FAIL  ' + msg); } };
-const OLD = {};
+const OLD = {}; const CONTROL_DOOR = process.env.CONTROL_DOOR || '';
+if (CONTROL_DOOR) OLD['engines.js'] = execFileSync('git', ['show', CONTROL_DOOR + ':ks3-dt/platform/engines.js'], { cwd: ROOT, maxBuffer: 1 << 27 });
 if (CONTROL) ['index.html', 'app.js', 'style.css'].forEach(f => { OLD[f] = execFileSync('git', ['show', 'origin/main:ks3-dt/platform/' + f], { cwd: ROOT, maxBuffer: 1 << 27 }); });
 const SIZES = arg('sizes', '1366x625,1280x720,1920x1080,1024x768').split(',').map(s => s.split('x').map(Number));
 const YEARS = [['j1', 'Demo-8A', 'anya'], ['j2', 'Demo-9A', 'aoife'], ['j3', 'Demo-10A', 'orla']];
@@ -27,10 +30,10 @@ const YEARS = [['j1', 'Demo-8A', 'anya'], ['j2', 'Demo-9A', 'aoife'], ['j3', 'De
 async function freshPage(browser, w, h, cls, who) {
   const page = await browser.newPage(); await page.setViewport({ width: w, height: h });
   const errs = []; page.on('pageerror', e => errs.push(e.message)); page.__errs = errs;
-  if (CONTROL) {
+  if (CONTROL || CONTROL_DOOR) {
     await page.setRequestInterception(true);
     page.on('request', q => {
-      const m = q.url().match(/\/platform\/(index\.html|app\.js|style\.css)(\?|$)/);
+      const m = q.url().match(CONTROL_DOOR ? /\/platform\/(engines\.js)(\?|$)/ : /\/platform\/(index\.html|app\.js|style\.css)(\?|$)/);
       if (m) q.respond({ status: 200, contentType: m[1].endsWith('.css') ? 'text/css' : m[1].endsWith('.html') ? 'text/html' : 'text/javascript', body: OLD[m[1]] }); else q.continue();
     });
   }
@@ -69,6 +72,13 @@ const measure = (page) => page.evaluate(() => {
     onScreen: r.left >= 0 && r.top >= 0 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5,
     rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
     frame: (document.querySelector('[class*="-frame"]') || {}).className || '',
+    /* V102: a J1 L6 page (door, operation, contest, extra jobs) and whether its own green Stuck? Show me is on screen */
+    l6: Array.prototype.some.call(document.querySelectorAll('iframe'), (f) => /assets\/l6\//.test(f.src || '')),
+    ownHelp: Array.prototype.some.call(document.querySelectorAll('iframe'), (f) => { try {
+      const d = f.contentDocument, w = d.defaultView;
+      return Array.prototype.some.call(d.querySelectorAll('button'), (x) => x.textContent.trim() === 'Stuck? Show me' && !x.closest('[hidden]')
+        && x.getClientRects().length > 0 && w.getComputedStyle(x).visibility !== 'hidden' && w.getComputedStyle(x).display !== 'none');
+    } catch (x) { return false; } }),
     under: [],
     /* since the job line came in (after 25 Nov), a part with a job line has its own green Stuck? Show me
        in that line, and body.sm-on hides the corner button by design */
@@ -113,7 +123,7 @@ const measure = (page) => page.evaluate(() => {
   const srv = spawn('node', [path.join(ROOT, 'ks3-dt/tools/dev-static.js'), String(PORT), ROOT], { stdio: 'ignore' });
   await sleep(700);
   const browser = await puppeteer.launch({ headless: 'shell', args: ['--no-sandbox'] });
-  let parts = 0, hidden = 0, jobLine = 0;
+  let parts = 0, hidden = 0, jobLine = 0, l6parts = 0;
   try {
     for (const [w, h] of SIZES) {
       console.log('\n== ' + w + 'x' + h + ' ==');
@@ -140,7 +150,11 @@ const measure = (page) => page.evaluate(() => {
             const title = await page.evaluate(() => { const c = App.state.chunks[App.state.chunkIdx]; return c && c.title; });
             const tag = `${id} ${w}x${h} part ${i + 1} "${title}"`;
             parts++;
-            if (/(nightdesk|see|own-help)-frame/.test(m.frame)) {
+            if (m.l6) {
+              hidden++; l6parts++;
+              check(!m.shown, `${tag}: the J1 L6 page (door, operation, contest or extra job) has its own Stuck? Show me, so the corner one is hidden (shown ${m.shown})`);
+              check(m.ownHelp, `${tag}: the J1 L6 page shows its own green Stuck? Show me`);
+            } else if (/(nightdesk|see|own-help)-frame/.test(m.frame)) {
               hidden++;
               check(!m.shown, `${tag}: the hour has its own Stuck? Show me, so the platform one is hidden (shown ${m.shown})`);
             } else if (m.sm) {
@@ -169,7 +183,8 @@ const measure = (page) => page.evaluate(() => {
       }
     }
   } finally { await browser.close(); srv.kill(); }
-  console.log(`\n${parts} lesson parts at ${SIZES.length} sizes (${hidden} in hours with their own help, ${jobLine} with a job line's Stuck? Show me)`);
+  console.log(`\n${parts} lesson parts at ${SIZES.length} sizes (${hidden} in hours with their own help, ${l6parts} of them J1 L6 pages, ${jobLine} with a job line's Stuck? Show me)`);
+  check(l6parts > 0, 'the walk stood on at least one J1 L6 page');
   console.log(FAILS.length ? `FAILED ${FAILS.length} of ${PASS + FAILS.length} checks` : `PASSED all ${PASS} checks`);
   process.exit(FAILS.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

@@ -12100,9 +12100,10 @@
         host.innerHTML = '';
         /* V101 (29 Nov live walk): the operation, the contest and every extra job draw their own job line and green
            Stuck? Show me, so the platform's corner button (which only tells) is hidden there, as on J3 L6 and L7.
-           The door has no help of its own, so it keeps the corner button. */
+           V102 (29 Nov live walk): the door draws its own job line and green Stuck? Show me too (ui2.js, LY.job), so a
+           pupil at the door saw two Stuck? buttons; the corner one is hidden there as well. */
         var wrap = el('<div class="rescue-wrap"><p class="rescue-loading">' + esc(cfg.loading || '') + '</p>' +
-          '<iframe class="rescue-frame' + (stage === 'door' ? '' : ' own-help-frame') + '" title="' + esc(chunk.title || 'The operation') + '"></iframe></div>');
+          '<iframe class="rescue-frame own-help-frame" title="' + esc(chunk.title || 'The operation') + '"></iframe></div>');
         host.appendChild(wrap);
         function fit() {
           if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
