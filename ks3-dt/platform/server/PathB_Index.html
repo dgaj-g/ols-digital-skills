@@ -5862,7 +5862,7 @@ window.OLS_TRANSPORT = {
       ladder: [['.confirm-step', 'press'], ['.ladder-card .rung-worked', 'press'], ['.rung-actions .primary-btn', 'press']],
       artifact: [['.af-card .rung-actions .primary-btn', 'press'], ['.af-demo-btn', 'press']],
       parsons: [['.pt-list .parsons-block', 'drag', 1], ['.parsons-check', 'press']],
-      steps: [['.step-action .confirm-step', 'press'], ['input.sim-user', 'type', 0, 'empty']],
+      steps: [['.step-link:not(.got)', 'press'], ['.step-action .confirm-step', 'press'], ['input.sim-user', 'type', 0, 'empty']],
       selfeval: [['.se-chips', 'choose', 'row:.se-chip:.se-chip.on'], ['.se-submit', 'press']],
       compass: [['.cmp-row', 'choose', 'row:.cmp-side:.cmp-side.on'], ['.cmp-settle', 'press']],
       tour: [['.tour-callout .primary-btn', 'press']],
@@ -7183,6 +7183,26 @@ window.OLS_TRANSPORT = {
   var esc = function (s) { return App.esc(s); };
   /* the job line follows the screen inside a part (V99) */
   var sayJob = function (job, steps) { if (App.showMe && App.showMe.say) App.showMe.say(job, steps); };
+  /* V102 (29 Nov live walk, J1 L2): a part whose screens each ask for something different names each
+     screen's job and steps. The words are the content's own ({job, showMe, soloJob, soloShowMe}). */
+  var sayStage = function (o, solo) {
+    if (!o) return;
+    var job = (solo && o.soloJob) || o.job;
+    if (job) sayJob(job, (solo && o.soloShowMe) || o.showMe || null);
+  };
+  /* V102: a card that replaces the one she pressed at the foot of the page opened scrolled down, with its
+     title under the sticky job line (live: the next rung's name was hidden). Bring its top clear. */
+  function clearTop(el) {
+    var jw = document.getElementById('job-wrap');
+    for (var k = 0; k < 4; k++) {
+      if ((global.scrollY || global.pageYOffset || 0) <= 0) return;
+      var jr = (jw && !jw.hidden) ? jw.getBoundingClientRect() : null;
+      var room = (jr && jr.top < global.innerHeight / 2) ? jr.bottom : 0;
+      var d = el.getBoundingClientRect().top - room - 12;
+      if (d >= -2) return;
+      try { global.scrollBy(0, Math.round(d)); } catch (e) { return; }
+    }
+  }
   /* Resolve repo-relative asset paths through App.asset so engine-rendered media
      works under the hosted (googleusercontent) origin too. Absolute URLs pass through. */
   var asset = function (p) { return /^https?:/i.test(String(p)) ? p : App.asset(p); };
@@ -7255,10 +7275,12 @@ window.OLS_TRANSPORT = {
     wrap.style.setProperty('--rescue-top', Math.max(0, Math.round(bar ? bar.getBoundingClientRect().bottom : 0)) + 'px');
   }
 
-  function finishChunk(ctx, detail, bonus, earned) {
+  function finishChunk(ctx, detail, bonus, earned, busyHost) {
     if (ctx._finished) return;
     ctx._finished = true;
     if (earned === false) {
+      /* V102 (29 Nov live walk): the skip button sat still for seconds while this saved; show it is working */
+      if (busyHost) busyHost.innerHTML = '<div class="panel-loading"><span class="panel-spinner"></span><span>Saving&hellip;</span></div>';
       var q = ctx.saveEvent({ xp: 0, detail: detail || '' });
       if (q && q.then) q.then(function () { ctx.next(); }, function () { ctx.next(); });
       else ctx.next();
@@ -10205,6 +10227,11 @@ window.OLS_TRANSPORT = {
         host.innerHTML = '';
         host.appendChild(c);
         wireClip(c, st);
+        sayStage(st, !!ctx.catchup);
+        clearTop(c);
+        /* V102: Stuck? Show me rings the file to fetch first, then the tick box */
+        var lk = c.querySelector('.step-link');
+        if (lk) lk.addEventListener('click', function () { lk.classList.add('got'); });
         var action = c.querySelector('.step-action');
         if (st.sim === 'username') {
           action.innerHTML = '<div class="sim-login"><label>Practice console</label>' +
@@ -10910,7 +10937,7 @@ window.OLS_TRANSPORT = {
                button today and "today" is exactly how the fault above got in */
             errC.querySelector('.primary-btn').onclick = function () { host.innerHTML = ''; run(); };
             var skipBtn = errC.querySelector('.dc-skip-btn');
-            if (skipBtn) skipBtn.onclick = function () { finishChunk(ctx, 'skipped=1', 0, false); };
+            if (skipBtn) skipBtn.onclick = function () { finishChunk(ctx, 'skipped=1', 0, false, host); };
             return;
           }
           var results = { school: !!r.school, dtwork: !!r.dtwork };
@@ -10984,8 +11011,8 @@ window.OLS_TRANSPORT = {
             },
             onDone: function (res) {
               host.innerHTML = ''; // replace the last item card - the done card must never hide below the fold
-              var c = el('<div class="card recap-done"><h2>Brain warmed up</h2><p class="recap-score">' + res.right + ' of ' + res.total + '</p>' +
-                '<p>' + (res.right === res.total ? 'Perfect recall.' : 'The ones you missed will come back around \u2014 that\u2019s how remembering works.') + '</p>' +
+              var c = el('<div class="card recap-done"><h2>Brain warmed up</h2><p class="recap-score">' + res.right + ' of ' + res.total + ' right</p>' +
+                '<p>' + (res.right === res.total ? 'Perfect recall.' : 'The questions you missed will come back at the start of a later lesson.') + '</p>' +
                 '<button class="primary-btn" type="button">Start today\u2019s lesson</button></div>');
               host.appendChild(c);
               c.querySelector('button').onclick = function () { ctx.next(); };
@@ -11643,6 +11670,8 @@ window.OLS_TRANSPORT = {
       // Catch-up runs are SOLO: swap the pair framing out (Session B rule -
       // an absent pupil is never told to confer with a partner who isn't there)
       var solo = !!ctx.catchup;
+      /* V102: each ladder screen's job line and Show me steps (content: stageJobs.unplugged / rung / stretch) */
+      var stage = function (k) { return (cfg.stageJobs || {})[k]; };
       /* DAMIEN, 3 Aug 2026: "the need to be able to watch the video again in case
          'Done watching' was pressed by mistake". The film button was only ever on
          the rung cards, so a mis-click on Done watching stranded her across the
@@ -11671,6 +11700,8 @@ window.OLS_TRANSPORT = {
           '</div>');
         host.appendChild(c);
         wireFilmBtn(c, 0);
+        sayStage(stage('unplugged'), solo);
+        clearTop(c);
         c.querySelector('.confirm-step').onclick = function () {
           this.classList.add('ticked');
           unpluggedDone = true;
@@ -11751,6 +11782,8 @@ window.OLS_TRANSPORT = {
           '</div></div>');
         host.innerHTML = '';
         host.appendChild(c);
+        sayStage(stage('rung'), solo);
+        clearTop(c);
         /* DFM 143's letter: the two screens straight after the film open it at
            the BEGINNING, because a pupil who mis-clicked "Done watching" may
            have seen none of it. On a ladder with an unplugged rung (L2) that
@@ -11794,6 +11827,7 @@ window.OLS_TRANSPORT = {
         pausePart();
         if (!cfg.stretch || stretchDone) { finishLadder(); return; }
         var s = cfg.stretch;
+        var doneLbl = (solo && s.soloDoneLabel) || s.doneLabel;
         var c = el('<div class="card ladder-card">' +
           ledStrip('\u2605', done.length) +
           '<span class="intro-kicker">' + esc(s.title || 'Stretch') + '</span>' +
@@ -11812,9 +11846,13 @@ window.OLS_TRANSPORT = {
           '<button class="ghost-btn" type="button">Finish the ladder without it</button>' +
           filmBtn() +
           '</div></div>');
+        /* V102: the lesson names the button (doneLabel; soloDoneLabel on a catch-up, where she built it alone) */
+        if (doneLbl) c.querySelector('.rung-actions .primary-btn').textContent = doneLbl;
         host.innerHTML = '';
         host.appendChild(c);
         wireFilmBtn(c);
+        sayStage(stage('stretch'), solo);
+        clearTop(c);
         /* same guard as the rung buttons: this card replaces the one she just
            pressed, and both of these end the ladder */
         var btns = c.querySelectorAll('button');
@@ -12426,6 +12464,8 @@ window.OLS_TRANSPORT = {
                 '<button class="primary-btn" type="button">Continue</button>';
             }
             if (!ctx.review && r && r.ok) ctx.saveEvent({ detail: 'ep=' + (r.correct ? 1 : 0) });
+            /* V102 (29 Nov live walk, J1 L2): once marked, the job line still said to put the blocks in order */
+            sayStage(cfg.after, !!ctx.catchup);
             fb.querySelector('button').onclick = function () { ctx.next(); };
             fb.querySelector('button').focus();
           });
@@ -16700,7 +16740,7 @@ window.OLS_TRANSPORT = {
          what the check answered. Words are content-owned (skipText/skipLabel,
          DFM 190d/192g); the fallbacks are neutral. The FIRST failure and the
          found path render byte-for-byte what they always did (qa-artifact-wayout). */
-      skipBtn.onclick = function () { finishChunk(ctx, 'skipped=' + (lastWhy || 'unknown'), 0, false); };
+      skipBtn.onclick = function () { finishChunk(ctx, 'skipped=' + (lastWhy || 'unknown'), 0, false, host); };
       function wayOut() {
         if (tries < 2) return;
         box.insertAdjacentHTML('beforeend', '<p class="dc-skip-note af-skip-note">' +
@@ -19273,9 +19313,10 @@ window.OLS_TRANSPORT = {
         host.innerHTML = '';
         /* V101 (29 Nov live walk): the operation, the contest and every extra job draw their own job line and green
            Stuck? Show me, so the platform's corner button (which only tells) is hidden there, as on J3 L6 and L7.
-           The door has no help of its own, so it keeps the corner button. */
+           V102 (29 Nov live walk): the door draws its own job line and green Stuck? Show me too (ui2.js, LY.job), so a
+           pupil at the door saw two Stuck? buttons; the corner one is hidden there as well. */
         var wrap = el('<div class="rescue-wrap"><p class="rescue-loading">' + esc(cfg.loading || '') + '</p>' +
-          '<iframe class="rescue-frame' + (stage === 'door' ? '' : ' own-help-frame') + '" title="' + esc(chunk.title || 'The operation') + '"></iframe></div>');
+          '<iframe class="rescue-frame own-help-frame" title="' + esc(chunk.title || 'The operation') + '"></iframe></div>');
         host.appendChild(wrap);
         function fit() {
           if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }

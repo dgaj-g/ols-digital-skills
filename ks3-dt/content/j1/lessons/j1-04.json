@@ -369,7 +369,7 @@
     "showMe": [
      "Click Ready.",
      "Click the answer you think is right.",
-     "Click Next. On the last question, click Finish."
+     "Clicking saves your answer. The questions move on by themselves."
     ],
     "cardTitle": "Two questions before you finish"
    }
@@ -400,7 +400,14 @@
      "Click Ready.",
      "Click each block in the order the sentence says.",
      "Click Check my program when you are sure."
-    ]
+    ],
+    "after": {
+     "job": "Read the right order and why it works. Then click Continue.",
+     "showMe": [
+      "Read the box under your program.",
+      "Click Continue."
+     ]
+    }
    }
   },
   {

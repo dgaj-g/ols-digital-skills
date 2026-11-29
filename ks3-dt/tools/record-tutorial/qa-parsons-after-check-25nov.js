@@ -17,7 +17,8 @@ const check = (ok, msg) => { if (ok) { PASS++; console.log('  PASS  ' + msg); } 
 const old = f => execFileSync('git', ['show', 'origin/main:ks3-dt/platform/' + f], { cwd: ROOT, maxBuffer: 1 << 27 });
 const OLD = CONTROL ? { 'engines.js': old('engines.js'), 'style.css': old('style.css') } : null;
 /* every parsons part whose config keeps the take-back (trayClickEject false) */
-const PARTS = [['j1-03', 'exitp'], ['j1-02', 'exitp'], ['j1-06', 'c6'], ['j2-03', 'training-2'], ['j3-03', 'exitp']];
+/* j1-06 c6 left in V96 (0285a1b8): J1 L6 became The Operation and has no build-it question */
+const PARTS = [['j1-03', 'exitp'], ['j1-02', 'exitp'], ['j2-03', 'training-2'], ['j3-03', 'exitp']];
 
 (async () => {
   const srv = spawn('node', [path.join(ROOT, 'ks3-dt/tools/dev-static.js'), String(PORT), ROOT], { stdio: 'ignore' });

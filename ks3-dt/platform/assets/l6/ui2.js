@@ -133,7 +133,9 @@
     }); $('slots').innerHTML = h;
     var ln = ''; for (var i = 0; i < 7; i++) ln += '<div class="ln" data-i="' + i + '"><span class="num">' + (i + 1) + '</span><span class="body"><span class="dots">' + U.emptyLine + '</span></span></div>'; $('lines').innerHTML = ln;
     $('beginbtn').textContent = U.begin; $('againbtn').textContent = U.again2; $('caselab').textContent = E.fmt(U.caselab);
-    var mq = window.matchMedia('(max-width:1000px)'); function place() { var st = $('strip'); (mq.matches ? $('bar') : $('chartcol')).appendChild(st); } place(); mq.addEventListener('change', place);
+    /* V102 (29 Nov live paired walk): in a short window too (a school PC gives a 540px frame) the partner's line sits in the job line's bar, just before the green help;
+       under the chart it went under the job line once the chart grew */
+    var mq = window.matchMedia('(max-width:1000px),(max-height:620px)'); function place() { var st = $('strip'); if (mq.matches) $('bar').insertBefore(st, $('touragain')); else $('chartcol').appendChild(st); } place(); mq.addEventListener('change', place);
     $('slots').querySelectorAll('.slot').forEach(function (b) { b.querySelectorAll('.badge,.name,.tick').forEach(function (x) { x.style.display = 'none'; }); });
   }
   /* ---------- speech: paced, one line at a time, never skipped ---------- */

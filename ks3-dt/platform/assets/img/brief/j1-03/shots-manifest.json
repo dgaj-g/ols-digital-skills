@@ -1,16 +1,16 @@
 {
  "lesson": "j1-03",
  "kind": "brief",
- "contentVersion": "2026-11-26s",
+ "contentVersion": "2026-11-29c",
  "shots": {
   "01-do-now.jpg": {
    "name": "01-do-now.jpg",
    "chunkId": "_recap",
    "synthetic": true,
-   "textSnippet": "Not unlocked yet — your teacher controls it",
+   "textSnippet": "Which of these is the STRONGEST password?",
    "contentAnchor": null,
    "says": "the Do-Now, mid-question",
-   "contentVersion": "2026-11-26s",
+   "contentVersion": "2026-11-29c",
    "chunkHash": null
   },
   "02-briefing.jpg": {
@@ -19,7 +19,7 @@
    "textSnippet": "YEAR 8 · LESSON 3 OF 17",
    "contentAnchor": "YEAR 8 · LESSON 3 OF 17",
    "says": "the briefing card that opens the lesson",
-   "contentVersion": "2026-11-26s",
+   "contentVersion": "2026-11-29c",
    "chunkHash": "10fcfb9fa95e"
   },
   "04-rung-card.jpg": {
@@ -28,8 +28,8 @@
    "textSnippet": "Drag 'show number score' into the forever block already there.",
    "contentAnchor": "Drag 'show number score' into the forever block already there.",
    "says": "a rung card with its own part-film on top, then the steps and the proof",
-   "contentVersion": "2026-11-26s",
-   "chunkHash": "6ea3d887b5b1"
+   "contentVersion": "2026-11-29c",
+   "chunkHash": "087974b4f2e3"
   },
   "glance-stretch.png": {
    "name": "glance-stretch.png",
@@ -37,8 +37,8 @@
    "textSnippet": "Your stretch challenge: make your micro:bit REMEMBER the best score.",
    "contentAnchor": "Your stretch challenge: make your micro:bit REMEMBER the best score.",
    "says": "the stretch card — a second variable and the first if-block they meet",
-   "contentVersion": "2026-11-26s",
-   "chunkHash": "6ea3d887b5b1"
+   "contentVersion": "2026-11-29c",
+   "chunkHash": "087974b4f2e3"
   },
   "05-rig.jpg": {
    "name": "05-rig.jpg",
@@ -46,8 +46,8 @@
    "textSnippet": "Your rig is your scoreboard program. Save it to Drive before the Rally.",
    "contentAnchor": "Your rig is your scoreboard program. Save it to Drive before the Rally.",
    "says": "Register Your Rig — the Lesson 2 Drive routine, checked for real",
-   "contentVersion": "2026-11-26s",
-   "chunkHash": "b7a10b9e0190"
+   "contentVersion": "2026-11-29c",
+   "chunkHash": "28383decae2e"
   },
   "06-rally.jpg": {
    "name": "06-rally.jpg",
@@ -55,7 +55,7 @@
    "textSnippet": "Referee: this is the player's screen. Start when ready.",
    "contentAnchor": "Referee: this is the player's screen. Start when ready.",
    "says": "the Rally console, before any score is entered",
-   "contentVersion": "2026-11-26s",
+   "contentVersion": "2026-11-29c",
    "chunkHash": "cee321ace6d8"
   },
   "08-exit.jpg": {
@@ -64,8 +64,8 @@
    "textSnippet": "🎯 Your scoreboard has two jobs. The first keeps the current score on the LEDs all by itself, over and over, showing whatever number is in the box. The second waits for button A, and adds one to that ",
    "contentAnchor": "🎯 Your scoreboard has two jobs. The first keeps the current score on the LEDs all by itself, over and over, showing whatever number is in the box. The second waits for button A, and adds one to that number every time it is pressed.",
    "says": "the two-stack puzzle, before any block is placed",
-   "contentVersion": "2026-11-26s",
-   "chunkHash": "fe3b1fd9991f"
+   "contentVersion": "2026-11-29c",
+   "chunkHash": "608b6b79303f"
   },
   "glance-selfeval.png": {
    "name": "glance-selfeval.png",
@@ -73,7 +73,7 @@
    "textSnippet": "Answer each sentence and how today felt. Then you can send.",
    "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
    "says": "the final screen — compulsory",
-   "contentVersion": "2026-11-26s",
+   "contentVersion": "2026-11-29c",
    "chunkHash": "faaeb86e53a8"
   }
  },

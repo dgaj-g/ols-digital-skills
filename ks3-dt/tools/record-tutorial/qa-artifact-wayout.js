@@ -246,7 +246,9 @@ function runDrive(pg, chunk, answers) {
     {
       const n = await runArtifact(pgNow, bank, [], false);
       const o = await runArtifact(pgOld, bank, [], false);
-      const norm = h => h.replace(/(<button class="ghost-btn" type="button" hidden="">)[^<]*(<\/button>)/, '$1~$2');
+      /* V94 (a6b56daf) moved the film's length into its header on purpose: set the header aside too */
+      const norm = h => h.replace(/(<button class="ghost-btn" type="button" hidden="">)[^<]*(<\/button>)/, '$1~$2')
+        .replace(/<p class="af-demo-head">.*?<\/p>/, '<p class="af-demo-head">~</p>').replace('<p class="af-demo-len"></p>', '');
       check(norm(n.cardHtml) === norm(o.cardHtml), 'the mounted card: identical once the ghost button\'s words are set aside');
     }
 
