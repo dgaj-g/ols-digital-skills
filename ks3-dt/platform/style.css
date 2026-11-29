@@ -988,6 +988,13 @@ ol { text-align: left; }
    rendered <video>, which is why guessing at CSS could not slip past it. */
 .ols-modal-card.ols-modal-film { width: min(1040px, 94vw); max-width: min(1040px, 94vw); }
 .ols-modal-film video { width: 100%; border-radius: var(--r-md); background: #000; margin: 8px 0; }
+/* V103 (29 Nov live walk at 1366x681): the 16:9 film at full card width was
+   taller than the screen, so "Back to the step" sat below the fold. The film's
+   height is capped so the card's title, the film and Back all fit; the film
+   keeps its shape inside the cap. Back also sticks to the card's foot when the
+   note below the film makes the card scroll. */
+.ols-modal-film video { max-height: calc(88vh - 200px); min-height: 160px; object-fit: contain; }
+.ols-modal-film .confirm-actions { position: sticky; bottom: 0; background: #FDFDFE; padding: 8px 0 4px; margin-top: 10px; }
 .video-card video { width: 100%; border-radius: var(--r-md); background: #000; margin: 8px 0; }
 .vid-chapters { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
 .vid-chapter {
@@ -2836,6 +2843,9 @@ button.agent-chip:hover { border-color: var(--gold-hi); box-shadow: 0 0 0 4px rg
   box-shadow: var(--shadow-md); }
 .std-blueprint-fig figcaption { font-size: 0.8rem; color: #5A6784; margin-top: 6px; }
 .std-marquee-form { max-width: 560px; }
+/* V103 (29 Nov live walk, J1 L5): OPEN THE DOORS and Back to the desk touched. A gap both ways, so they
+   stay apart side by side and when Back wraps under at a narrow frame. */
+.std-marquee-form .std-doors { margin: 0 12px 10px 0; }
 .std-marquee-status { color: #5A6784; font-size: 0.88rem; min-height: 1.2em; }
 .std-review-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed #E0E4EE; }
 

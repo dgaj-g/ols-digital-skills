@@ -301,6 +301,9 @@ async function extras(page, skipLetter) {
     await buttonsReachable(page, fr, jobId, scrolledBy);
     if (jobId === 'own') {
       for (let i = 0; i < 4; i++) {
+        /* V103: a card with a question shows four guesses first; Next comes only after she picks one */
+        const guessed = await fr.evaluate(() => { const o = document.getElementById('xfopts'); const b = o && !o.hidden && o.querySelector('.xopt:not(:disabled)'); if (b) { b.click(); return true; } return false; }).catch(() => false);
+        if (guessed) { await sleep(500); await look(page, 'extras'); }
         if (!await fr.evaluate(() => { const e = document.getElementById('xfnext'); return !!e && !e.hidden; }).catch(() => false)) break;
         await reach(page, fr, '#xfnext', '"Your own PC" card\'s Next'); if (!await fclick(fr, '#xfnext')) break; await sleep(400); await look(page, 'extras');
       }

@@ -302,7 +302,9 @@
      ],
      "checkLabel": "Check my Drive",
      "skipLabel": "Sign off without the Drive copy",
-     "skipText": "If HQ still cannot see your Drive, you can sign off without the copy. Tell your teacher in class — they can look in your Drive with you."
+     "skipText": "If HQ still cannot see your Drive, you can sign off without the copy. Tell your teacher in class — they can look in your Drive with you.",
+     "missText": "Your new .sb3 file is not in DT Work yet. Check you saved it and dragged it in. Then click Check my Drive.",
+     "noFolderText": "Your Drive has no DT Work folder inside School yet. Make one inside School. Then click Check my Drive."
     },
     "boardTip": "Lost your game? Nothing is broken. Reload the Scratch tab. Click File, then ‘Load from your computer’. Pick the .sb3 file again.",
     "help": "The board is your home screen. Start with Evidence Intake: it gives you the broken game. A sprite is one character or thing in the game, like the Shark. Click a sprite to see its scripts. Its SCRIPTS are the stacks of blocks that tell it what to do. A CLONE is a temporary copy of a sprite, made while the game runs. Then open the TRAINING case. The other three cases open after it, in any order. Every case: see the bug, read the code, fix one thing, log it, re-play. Your case log is one sentence: what was wrong and what you changed. A written log and a ticked re-play close the case. Stuck on a case? Open the help steps on the card. The first help steps are free. The last clue from HQ, the company’s head office, turns your stamp silver. A silver case still counts. The website cannot see inside Scratch, so only tick what you saw. The release desk sends the fixed game back to the players. Chapter 3 of the film is worth watching again.",
@@ -318,21 +320,253 @@
     "lockedNote": "Write your case log first.",
     "nudgeShort": "Your log needs both halves in one sentence: what was wrong, and what you changed.",
     "nudgeOwnWords": "Say it in your OWN words — the grey line in the box is only a starter.",
-    "clueButton": "Stuck? Open the help steps",
-    "clueStep1Head": "Help step 1 — re-read the ticket",
-    "clueStep2Head": "Help step 2 — ask another agency (another detective pair)",
-    "clueHqButton": "Help step 3 — show HQ's clue (this case will then stamp SILVER instead of GOLD)",
+    "clueButton": "Need a clue? Open the clue steps",
+    "clueStep1Head": "Clue 1 (free)",
+    "clueStep2Head": "Clue 2 (free) — ask another pair",
+    "clueHqButton": "Clue 3 — show HQ's clue. This case then stamps silver, not gold.",
     "clueSilverNote": "You took HQ's clue, so this case stamps SILVER when it closes. A silver case still counts — solve the next one without the clue for GOLD.",
     "handbookNote": "Come back to this film any time. Chapter 3 helps most while you are working on a case.",
     "sealedNoKit": "SEALED UNTIL YOU HAVE THE GAME",
     "sealedRibbon": "SEALED UNTIL CASE 01 CLOSES",
-    "clueLadderCost": "These help steps are FREE — your gold stamp is safe. Only step 3, HQ’s clue, turns this case’s stamp from GOLD to SILVER.",
+    "clueLadderCost": "Clues 1 and 2 are free. Only clue 3, HQ's clue, turns this case's gold stamp to silver.",
     "job": "Find and fix the bugs in the game, one case at a time.",
     "showMe": [
-     "Click Open the case board.",
-     "Start with Evidence Intake, then Case 01.",
-     "Follow the steps inside each case."
-    ]
+     "Read the five steps for each case.",
+     "Click Open the case board at the bottom."
+    ],
+    "stageJobs": {
+     "boardIntake": {
+      "job": "Click Evidence Intake first. It gives you the broken game.",
+      "showMe": [
+       "Click Evidence Intake on the board.",
+       "Follow its steps to open the game.",
+       "Then come back to the board."
+      ],
+      "ring": [
+       {
+        "sel": ".case-tool[data-view=\"intake\"]"
+       }
+      ]
+     },
+     "boardFirst": {
+      "job": "Click Case 01. It is your training case.",
+      "showMe": [
+       "Click Case 01 on the board.",
+       "Follow the steps inside the case."
+      ],
+      "ring": [
+       {
+        "sel": ".case-file[data-case]:not(.sealed):not(.closed)"
+       }
+      ]
+     },
+     "boardCases": {
+      "job": "Click an open case. Close all four cases.",
+      "showMe": [
+       "Click any case marked OPEN.",
+       "Follow the steps inside the case.",
+       "Close all four to open the Release Desk."
+      ],
+      "ring": [
+       {
+        "sel": ".case-file[data-case]:not(.sealed):not(.closed)",
+        "tag": "click",
+        "all": true
+       }
+      ]
+     },
+     "boardRelease": {
+      "job": "All four cases are closed. Click the Release Desk.",
+      "showMe": [
+       "Click the Release Desk on the board.",
+       "Play the whole game once to check it.",
+       "Then save the game to your Drive."
+      ],
+      "ring": [
+       {
+        "sel": ".case-release:not(.sealed)"
+       }
+      ]
+     },
+     "boardWrap": {
+      "job": "Click the Release Desk, then click Wrap up the board.",
+      "showMe": [
+       "Click the Release Desk on the board.",
+       "Click Wrap up the board."
+      ],
+      "ring": [
+       {
+        "sel": ".case-release"
+       }
+      ]
+     },
+     "intake": {
+      "job": "Open the broken game in Scratch, then click the tick box.",
+      "showMe": [
+       "Click Download the broken game.",
+       "Click Open the Scratch editor.",
+       "Click File, then Load from your computer.",
+       "Pick the file you downloaded.",
+       "Click the tick box."
+      ],
+      "ring": [
+       {
+        "sel": ".case-dl:not(.got)"
+       },
+       {
+        "sel": ".confirm-step:not([disabled])"
+       }
+      ]
+     },
+     "intakeDone": {
+      "job": "You have the game. Click Pin it back on the board.",
+      "showMe": [
+       "Click Pin it back on the board.",
+       "Then click Case 01."
+      ],
+      "ring": [
+       {
+        "sel": ".case-back"
+       }
+      ]
+     },
+     "handbook": {
+      "job": "Watch the training film. Then click Pin it back on the board.",
+      "showMe": [
+       "Click the film to play it.",
+       "Click a chapter to jump to it.",
+       "Click Pin it back on the board."
+      ],
+      "ring": [
+       {
+        "sel": ".case-filecard video",
+        "tag": "play",
+        "test": "unplayed"
+       },
+       {
+        "sel": ".case-back"
+       }
+      ]
+     },
+     "case": {
+      "job": "Fix this bug in Scratch. Write your case log, then tick.",
+      "showMe": [
+       "Read the ticket. Play the game to see the bug.",
+       "Find the ONE wrong thing in the code.",
+       "Fix it in Scratch.",
+       "Write your case log in the box.",
+       "Play again. Then click the tick box."
+      ]
+     },
+     "caseClosed": {
+      "job": "This case is closed. Click Pin it back on the board.",
+      "showMe": [
+       "Read your case log if you want.",
+       "Click Pin it back on the board."
+      ],
+      "ring": [
+       {
+        "sel": ".case-back"
+       }
+      ]
+     },
+     "stretch": {
+      "job": "Add the jellyfish, write your release note, then tick.",
+      "showMe": [
+       "Click Choose a Sprite. Search Jellyfish.",
+       "Build the blocks in the picture.",
+       "Swim into it. The game should freeze.",
+       "Write one full sentence in the box.",
+       "Click the tick box."
+      ],
+      "ring": [
+       {
+        "sel": "textarea.case-stretch-note",
+        "tag": "type",
+        "test": "empty"
+       },
+       {
+        "sel": ".case-filecard .confirm-step"
+       }
+      ]
+     },
+     "release": {
+      "job": "Play the whole game once. Then type how many fish you caught.",
+      "showMe": [
+       "Play the game for a whole minute.",
+       "Check all four fixes still work.",
+       "Type how many fish you caught.",
+       "Click the tick box."
+      ],
+      "ring": [
+       {
+        "sel": "input.case-rc-score",
+        "tag": "type",
+        "test": "empty"
+       },
+       {
+        "sel": ".case-rc-btn"
+       }
+      ]
+     },
+     "ship": {
+      "job": "Save your game into DT Work. Then click Check my Drive.",
+      "showMe": [
+       "In Scratch, click File, then Save to your computer.",
+       "Open Google Drive. Go into School, then DT Work.",
+       "Drag the saved .sb3 file in there.",
+       "Click Check my Drive."
+      ],
+      "ring": [
+       {
+        "sel": ".case-ship-btn"
+       }
+      ]
+     },
+     "shipFail": {
+      "job": "Click Check my Drive again, or click Sign off without the Drive copy.",
+      "showMe": [
+       "Check the file is in School, then DT Work.",
+       "Click Check my Drive again.",
+       "Still stuck? Click Sign off without the Drive copy."
+      ],
+      "ring": [
+       {
+        "sel": ".case-ship-btn, .case-ship-skip",
+        "all": true
+       }
+      ]
+     },
+     "shipped": {
+      "job": "Your game is signed off. Click Wrap up the board.",
+      "showMe": [
+       "Read the green line.",
+       "Click Wrap up the board."
+      ],
+      "ring": [
+       {
+        "sel": ".case-finish-btn"
+       }
+      ]
+     },
+     "nudge": {
+      "job": "Take the Jellyfish Job, or click Clock off to finish.",
+      "showMe": [
+       "Read the five-star request pinned to the board.",
+       "Click Take the job to try it.",
+       "Or click Clock off to finish the board."
+      ],
+      "ring": [
+       {
+        "sel": ".case-filecard .rung-actions button",
+        "all": true,
+        "tag": "choose"
+       }
+      ]
+     }
+    },
+    "clueHqButtonSolo": "Clue 2 — show HQ's clue. This case then stamps silver, not gold.",
+    "clueLadderCostSolo": "Clue 1 is free. Clue 2, HQ's clue, turns this case's gold stamp to silver."
    }
   },
   {
@@ -371,7 +605,7 @@
      "Click the answer you think is right.",
      "Clicking saves your answer. The questions move on by themselves."
     ],
-    "cardTitle": "Two questions before you finish"
+    "cardTitle": "Two questions, then a build puzzle"
    }
   },
   {

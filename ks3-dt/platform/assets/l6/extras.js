@@ -101,7 +101,7 @@
     };
     var ask = function () {
       var line = F.ask.replace('{part}', PN[order[at]]); $('xask').textContent = line;
-      jobBar(line, C.help.find, function () { return { el: $('xphoto'), tag: '' }; });
+      jobBar(line, [(F.where && F.where[order[at]]) || C.help.find[0], C.help.find[1]], function () { return { el: $('xphoto'), tag: '' }; });
     };
     $('xphoto').addEventListener('click', function (e) {
       if (at >= order.length || busy) return;
@@ -118,7 +118,7 @@
         }, 1500);
         return;
       }
-      miss++; $('xsay').className = 'xsay'; $('xsay').textContent = F.wrong;
+      miss++; $('xsay').className = 'xsay'; $('xsay').textContent = F.wrong.replace('{part}', PN[p]);
       var ph = $('xphoto'); ph.classList.remove('shake'); void ph.offsetWidth; ph.classList.add('shake');
       /* genuine consequence, never a dead end: after two misses the part is outlined, and she still clicks it */
       if (miss === 2) spot(p, 'show', false);
@@ -162,23 +162,52 @@
     person();
   }
 
-  /* YOUR OWN PC: three facts read from the PC she sits at, one at a time */
+  /* YOUR OWN PC: three facts read from the PC she sits at, one at a time. V103 (29 Nov live walk: three read-only
+     cards were a thin extra, and the screen card had no picture): she guesses each fact first from four choices,
+     then the PC shows the real answer. The screen card shows real dots: a corner of the case photo, made bigger. */
   if (H.stage === 'own') {
-    var O = C.fixes, nav = window.navigator || {}, sc = window.screen || {}, facts = [], fi = 0;
-    if (nav.hardwareConcurrency) facts.push({ img: 'cpu', t: O.ownCores.replace('{n}', nav.hardwareConcurrency) });
-    facts.push({ img: 'mem', t: nav.deviceMemory ? O.ownMem.replace('{n}', nav.deviceMemory) : O.ownUnknown });
-    if (sc.width && sc.height) facts.push({ img: '', t: O.ownScreen.replace('{w}', sc.width).replace('{h}', sc.height) });
-    $('xbody').innerHTML = '<div class="xfact"><div class="xfimg" id="xfimg"></div><p class="xline xbig" id="xfact"></p></div><button class="btn" id="xfnext" type="button" hidden></button>';
-    var fact = function () {
+    var O = C.fixes, nav = window.navigator || {}, sc = window.screen || {}, facts = [], fi = 0, picked = false;
+    /* four choices that always hold the real answer: it takes the place of the nearest standard one */
+    var choices = function (std, n) {
+      if (std.indexOf(n) !== -1) return std.slice();
+      var near = 0; std.forEach(function (v, i) { if (Math.abs(v - n) < Math.abs(std[near] - n)) near = i; });
+      var out = std.slice(); out[near] = n; return out.sort(function (x, y) { return x - y; });
+    };
+    if (nav.hardwareConcurrency) facts.push({ img: 'cpu', q: O.ownCoresQ, opts: choices([2, 4, 8, 16], nav.hardwareConcurrency), ans: nav.hardwareConcurrency, t: O.ownCores.replace('{n}', nav.hardwareConcurrency) });
+    if (nav.deviceMemory) facts.push({ img: 'mem', q: O.ownMemQ, opts: choices([1, 2, 4, 8], nav.deviceMemory), ans: nav.deviceMemory, t: O.ownMem.replace('{n}', nav.deviceMemory), more: C.help.own });
+    else facts.push({ img: 'mem', t: O.ownUnknown, more: C.help.own });
+    if (sc.width && sc.height) facts.push({ img: 'dots', q: O.ownScreenQ, opts: choices([1280, 1366, 1920, 2560], sc.width), ans: sc.width, t: O.ownScreen.replace('{w}', sc.width).replace('{h}', sc.height) });
+    $('xbody').innerHTML = '<div class="xfact"><div class="xfimg" id="xfimg"></div><div class="xfside"><p class="xline xbig" id="xfact"></p>' +
+      '<div class="xfopts" id="xfopts"></div><p class="xsay" id="xfsay"></p></div></div><button class="btn" id="xfnext" type="button" hidden></button>';
+    var L2 = (window.LINES && LINES.ui2) || { tourNext: 'Next' };
+    var after = function () {
       var f = facts[fi];
-      $('xfimg').innerHTML = f.img ? '<img src="../img/l6/' + f.img + '.jpg" alt="">' : '';
       $('xfact').textContent = f.t;
       if (fi < facts.length - 1) {
         $('xfnext').textContent = L2.tourNext; $('xfnext').hidden = false;
-        jobBar(C.job.intro.replace('{btn}', L2.tourNext), C.help.own, LY && LY.press($('xfnext')));
+        jobBar(C.job.intro.replace('{btn}', L2.tourNext), f.more || C.help.ownRead, LY && LY.press($('xfnext')));
       } else { $('xfnext').hidden = true; endJob(); }
     };
-    var L2 = (window.LINES && LINES.ui2) || { tourNext: 'Next' };
+    var fact = function () {
+      var f = facts[fi]; picked = false;
+      $('xfimg').innerHTML = f.img === 'dots' ? '<div class="xdots" role="img" aria-label="' + esc(O.ownDots) + '"></div><span class="xcap">' + esc(O.ownDots) + '</span>'
+        : f.img ? '<img src="../img/l6/' + f.img + '.jpg" alt="">' : '';
+      $('xfsay').textContent = ''; $('xfsay').className = 'xsay'; $('xfnext').hidden = true;
+      if (!f.q) { $('xfopts').innerHTML = ''; $('xfopts').hidden = true; after(); return; }
+      $('xfact').textContent = f.q; $('xfopts').hidden = false;
+      $('xfopts').innerHTML = f.opts.map(function (v) { return '<button class="xopt" type="button" data-v="' + v + '">' + v + '</button>'; }).join('');
+      jobBar(O.ownJob, C.help.ownGuess, function () { return { el: $('xfopts'), tag: C.layer.tagChoose }; });
+    };
+    $('xfopts').addEventListener('click', function (e) {
+      var bt = e.target.closest('.xopt'); if (!bt || picked) return;
+      var f = facts[fi], ok = Number(bt.dataset.v) === f.ans; picked = true;
+      Array.prototype.forEach.call($('xfopts').querySelectorAll('.xopt'), function (x) {
+        x.disabled = true; if (Number(x.dataset.v) === f.ans) x.classList.add('right');
+      });
+      if (!ok) bt.classList.add('wrong');
+      $('xfsay').className = ok ? 'xsay good' : 'xsay'; $('xfsay').textContent = ok ? O.ownRight : O.ownWrong;
+      after();
+    });
     $('xfnext').onclick = function () { if (fi < facts.length - 1) { fi++; fact(); } };
     fact();
   }

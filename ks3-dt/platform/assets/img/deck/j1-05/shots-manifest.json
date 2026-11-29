@@ -11,7 +11,7 @@
    "ring": null,
    "inset": null,
    "says": "the real if/else block on the neutral demo, both parts labelled",
-   "contentVersion": "2026-11-26s",
+   "contentVersion": "2026-11-29g",
    "px": "1440x768"
   },
   "contracts": {
@@ -23,9 +23,9 @@
    "contentAnchor": "Signed the wrong one? Tear it up and re-sign before your first QA test. Re-signing gives a fresh kit. Your Scratch work stays with the old contract.",
    "cardText": "OLS GAMES · COMMISSIONS · Every contract carries the same brief · REACT — an if/else that chooses · TRACK — a variable that changes in play · END — a game that can finish · WORKS — passes all four QA tests · Catch It · Apples fall. One bowl waits below. Miss three and it's game over. · OPEN · Maze Escape · Walls bounce you back. Three stars unlock the door to freedom. · OPEN · Quiz Master · A chatty host asks three questions, with two answer tiles. You write the script. · OPEN · Signed the wrong",
    "says": "the contracts desk, all three still open",
-   "contentVersion": "2026-11-26s",
+   "contentVersion": "2026-11-29g",
    "crop": null,
-   "chunkHash": "c3d4c95a8f3a",
+   "chunkHash": "cdbf7aac4051",
    "px": "1892x1178"
   },
   "film": {
@@ -37,7 +37,7 @@
    "contentAnchor": "This film teaches the if/else block on its own. Your blueprint shows where it goes in YOUR game.",
    "cardText": "Masterclass: Making Your Game React · From sequence to selection · The if/else block · This film teaches the if/else block on its own. Your blueprint shows where it goes in YOUR game. · Done watching",
    "says": "the masterclass player and its two chapters",
-   "contentVersion": "2026-11-26s",
+   "contentVersion": "2026-11-29g",
    "crop": null,
    "chunkHash": "74e8c1bf8206",
    "px": "1748x1484"
@@ -51,9 +51,9 @@
    "contentAnchor": "Your kit cannot choose, count or end. Its STUDIO NOTE, a programmer's sticky-note, marks your spot.",
    "cardText": "1 · THE KIT · Start here. · Your kit cannot choose, count or end. Its STUDIO NOTE, a programmer's sticky-note, marks your spot. · ⬇️ Download the Catch It kit · Open the Scratch editor ↗ · 📍 Find it on the Apple sprite. · The kit is open in Scratch and I found the STUDIO NOTE comment in its code",
    "says": "the Studio Desk at the top of the sprint, QA checks still locked",
-   "contentVersion": "2026-11-26s",
+   "contentVersion": "2026-11-29g",
    "crop": null,
-   "chunkHash": "6fe0cf354d4f",
+   "chunkHash": "06017d4eedfb",
    "px": "912x960"
   },
   "press": {
@@ -65,14 +65,14 @@
    "contentAnchor": "🎪 Exhibiting? Have your game running FULL SCREEN in Scratch, with this marquee page beside it. Welcome your players, show them the controls, and watch your reviews land below. Still in beta? Exhibit anyway — reviews are written about what is there.",
    "cardText": "OLS GAMES · PRESS NIGHT · The gallery floor · Press passes: 2 to spend · Two rounds — your teacher calls the swap. · 🎪 Exhibiting? Have your game running FULL SCREEN in Scratch, with this marquee page beside it. Welcome your players, show them the controls, and watch your reviews land below. Still in beta? Exhibit anyway — reviews are written about what is there. · 🙈 Touring? Play 2 or 3 games at their desks first. Remember the studio names — back here, you will pick them off the marquee and w",
    "says": "Press Night down to the first studio really on the marquee",
-   "contentVersion": "2026-11-26s",
+   "contentVersion": "2026-11-29g",
    "crop": {
     "to": ".gal-marquee-grid .gal-marquee-card",
     "keepFrac": 0.78,
     "from": null,
     "fromFrac": 0
    },
-   "chunkHash": "05a0a91ec933",
+   "chunkHash": "61c3cffb6192",
    "px": "1892x1466"
   },
   "selfeval": {
@@ -82,16 +82,16 @@
    "selector": ".chunk-host .se-card",
    "textSnippet": "Answer each sentence and how today felt. Then you can send.",
    "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
-   "cardText": "How did it go? · I can use if/else so my game reacts differently. · ✓ I can · ≈ Getting there · ✗ Not yet · I can check my game against a checklist before sharing. · ✓ I can · ≈ Getting there · ✗ Not yet · I know a game that looks finished may not work. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
+   "cardText": "How did it go? · I can use if/else so my game reacts differently. · ✓ I can · ≈ Getting there · ✗ Not yet · I can check my game against a checklist before sharing. · ✓ I can · ≈ Getting there · ✗ Not yet · I can find bugs in a game that looks finished. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
    "says": "the top of the compulsory How did it go? screen: its heading and the first rating row, untouched",
-   "contentVersion": "2026-11-26s",
+   "contentVersion": "2026-11-29g",
    "crop": {
     "to": ".se-row .se-chips",
     "keepFrac": 0.222,
     "from": null,
     "fromFrac": 0
    },
-   "chunkHash": "f2865b2304be",
+   "chunkHash": "759f9dd00f15",
    "px": "1372x351"
   }
  }
