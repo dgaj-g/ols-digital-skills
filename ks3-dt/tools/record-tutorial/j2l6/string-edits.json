@@ -13,7 +13,7 @@
  },
  "common.outOfTime": {
   "from": "Time is nearly up. Finish this part. Then press Finish in the strip at the top. The other parts stay open for next time.",
-  "to": "Time is nearly up. Finish this part. Then press Finish in the row of parts along the top of the screen. The other parts stay open for next time."
+  "to": "Time is nearly up. Finish this part. Then press Finish in the row of parts at the top. The other parts stay open for next time."
  },
  "common.lighter": {
   "from": null,
@@ -50,7 +50,7 @@
  },
  "c1.show2": {
   "from": "Press Enter and the box shows 30000. The sum stays hidden behind it.",
-  "to": "Watch. Enter is pressed and D3 shows 30000. The sum has not gone. You can still see it in the Sum bar. The box itself only shows the answer."
+  "to": "Watch. Enter is pressed, and D3 shows 30000. The sum is still there in the Sum bar. The box itself only shows the answer."
  },
  "c1.judge.no-follow": {
   "from": "The number is right, but the sum uses the wrong boxes. Use B3 and C3, so it changes when they change.",
@@ -126,7 +126,7 @@
  },
  "c2.predictD12Wrong": {
   "from": "Out is bigger than in, so profit sits below zero. Write the sum and see.",
-  "to": "The money out is bigger than the money in. So the profit is below zero. Write the sum in D12 and look for the minus sign."
+  "to": "The money out is bigger than the money in, so profit is below zero. Write the sum in D12 and look for the minus sign."
  },
  "c3.show1": {
   "from": "IF asks a question, then picks words.",
@@ -134,7 +134,7 @@
  },
  "c3.show3": {
   "from": "The brackets hold the question, then the yes words, then the no words.",
-  "to": "Put three things inside the brackets, in this order. Type the question first. Next, type the words to show for yes. The words for no go last."
+  "to": "Put three things in the brackets, in this order. Type the question first. Then type the words for yes. Last, type the words for no."
  },
  "c3.ask": {
   "from": "In D13: if the profit is more than 0, say Book her. Otherwise say Not yet.",
@@ -170,7 +170,7 @@
  },
  "c4.intro": {
   "from": "Ivy Rain’s manager is on the phone with three questions. You have 90 seconds for each one. If time runs out, Aoife asks again with no clock.",
-  "to": "Ivy Rain’s manager is on the phone with three questions. You have 90 seconds for each question. If time runs out, Aoife asks you the same question again. The second time, there is no clock."
+  "to": "Aoife is phoning with three questions from Ivy Rain’s manager. You get 90 seconds for each question. If time runs out, Aoife asks that question again. The second time, there is no clock."
  },
  "c4.q.1.ask": {
   "from": "He says at £30 only 1,000 tickets sell. Do we still make money?",
@@ -186,7 +186,7 @@
  },
  "c4.hintsOpen": {
   "from": "Hints are on now. Press Give me a hint if you need one.",
-  "to": "You can ask for hints now. Press Give me a hint if you need one."
+  "to": "You can ask for hints now. If you need one, click Give me a hint."
  },
  "c5.h3_1": {
   "from": "The $ sign is Shift and 4 on the keyboard.",
@@ -206,11 +206,11 @@
  },
  "c5.predictRight": {
   "from": "Yes. The hoodie is 30, and 30 times 1.25 is 37.50. Now change B1 and see.",
-  "to": "Yes. The hoodie costs £30. With VAT at 25%, you multiply by 1.25, and 30 times 1.25 is 37.50. Now change B1 and see."
+  "to": "Yes. The hoodie costs £30. With VAT at 25%, you multiply by 1.25. £30 times 1.25 is £37.50. Now change B1 and see."
  },
  "c5.predictWrong": {
   "from": "Not that one. The hoodie is 30, and 30 times 1.25 is 37.50. Now change B1 and see.",
-  "to": "Not that one. The hoodie costs £30. With VAT at 25%, you multiply by 1.25, and 30 times 1.25 is 37.50. Now change B1 and see."
+  "to": "Not that one. The hoodie costs £30. With VAT at 25%, you multiply by 1.25. £30 times 1.25 is £37.50. Now change B1 and see."
  },
  "c5.doneLine": {
   "from": "Part 5 is done. You can pin a box, and you know why.",
@@ -250,7 +250,7 @@
  },
  "close.felt.1": {
   "from": "I can say why fill down moves names.",
-  "to": "I can say why filling a sum down moves the box names."
+  "to": "I know why box names move when I fill down."
  },
  "close.free.0.ok": {
   "from": "You found it. At £27 a ticket you book her with £700 to spare.",
@@ -366,7 +366,7 @@
  },
  "brief.runningTheHour.5.text": {
   "from": "She sees the poster, badges, recap, five exit questions and one feeling question. Early finishers get three free tasks on the sheet.",
-  "to": "The pupil finishes with a poster, badges, a recap, five last questions and a short page on how the hour went. Pupils who finish early get three free tasks on the sheet."
+  "to": "The pupil finishes with a poster, badges, a recap, five last questions and a short page on how the hour went. Pupils who finish early get five free tasks on the sheet."
  },
  "brief.atAGlance.1.what": {
   "from": "=B3*C3, then two predict-then-change tests",
@@ -398,7 +398,7 @@
  },
  "brief.goesWrong.3.a": {
   "from": "Three free tasks on the sheet: lowest price, fewest tickets, her own plan.",
-  "to": "The pupil can try three free tasks on the sheet. They find the lowest ticket price that still books the headliner. They find the fewest tickets that still book the headliner. Then they make a plan of their own."
+  "to": "The pupil can try five free tasks on the sheet. They find the lowest ticket price that still books the headliner. They find the fewest tickets that still book the headliner. They find the highest fee and the fewest T-shirts that still book the headliner. Then they make a plan of their own."
  },
  "recapPool.3.stem": {
   "from": "In a sheet, D12 holds 7,300. In D13 you type =IF(D12>0,\"Book her\",\"Not yet\"). What does D13 show?",
@@ -527,14 +527,6 @@
    "If D13 says Not yet, try more tickets. If it says Book her, try fewer. Find the smallest number that still says Book her."
   ]
  },
- "close.free.2.help": {
-  "from": null,
-  "to": [
-   "Change one number, such as a price in column C.",
-   "Look at D13 after each change.",
-   "If it says Not yet, change another number to fix it."
-  ]
- },
  "close.setB3": {
   "from": null,
   "to": "First, B3 must say 1,200. Click B3, type 1200, press Enter."
@@ -572,5 +564,54 @@
   "from": "When one number changes, it redoes every sum on its own.",
   "to": "Change one number and it redoes every sum.",
   "why": "26 Nov 2026 V94: the opening screen held to 25 words (his \"pupils don't read long text\")"
+ },
+ "close.freeOf": {
+  "from": "Challenge {n} of 3",
+  "to": "Challenge {n} of {of}"
+ },
+ "close.wholeShirts": {
+  "from": null,
+  "to": "Type a whole number of T-shirts, such as 500."
+ },
+ "close.free.2": {
+  "from": {
+   "text": "You choose. Change any numbers, but keep D13 saying Book her. Then tell your teacher your plan."
+  },
+  "to": {
+   "text": "Ivy Rain will take a lower fee. Keep 1,200 tickets at £25. Find the highest fee in D10 that still books her.",
+   "help": [
+    "Look at D12. It shows how far below zero the profit is.",
+    "Take that much off the fee in D10, then press Enter.",
+    "The profit must be above zero. If D13 still says Not yet, take one more pound off."
+   ],
+   "ok": "You found it. At £{v} she is booked, and £1 is left over.",
+   "over": "At £{v} she is booked. Could you pay her a little more and still book her?",
+   "under": "At £{v} D13 says Not yet. Try a lower fee. D12 shows how far off you are."
+  }
+ },
+ "close.free.3": {
+  "from": null,
+  "to": {
+   "text": "Put her fee back to £18,000. Keep 1,200 tickets at £25. Find the fewest T-shirts in B5 that still book her.",
+   "help": [
+    "Look at D12. It shows how much money is missing.",
+    "Each T-shirt brings in £12. Work out how many more T-shirts you need.",
+    "Add them to the number in B5 and press Enter. If D13 says Not yet, add one more."
+   ],
+   "ok": "You found it. Sell {v} T-shirts and she is booked.",
+   "over": "With {v} T-shirts she is booked. Can fewer T-shirts still book her?",
+   "under": "With {v} T-shirts D13 says Not yet. Try more T-shirts."
+  }
+ },
+ "close.free.4": {
+  "from": null,
+  "to": {
+   "text": "You choose. Change any numbers, but keep D13 saying Book her. Then tell your teacher your plan.",
+   "help": [
+    "Change one number, such as a price in column C.",
+    "Look at D13 after each change.",
+    "If it says Not yet, change another number to fix it."
+   ]
+  }
  }
 }

@@ -51,6 +51,8 @@ const V99_WHY = "V99 pair-text fixes (28 Nov 2026): his feedback on the paired w
    deliberate enumeration really does repeat itself, and a gate that condemned
    one would have me mangling a correct sentence to go green. */
 const ALLOWED_SHRINK = [
+  ['j3-03', '/chunks/1/config/help', 'V104 text pass (29 Nov 2026): every J1-J3 screen brought to the J3 L7 standard he set (25 words or fewer a screen, sentences of 14 words or fewer, no shouty capitals). Shorter on purpose, the meaning kept; two separated readers in two rounds, and ledgered. The cards after the film still say it all again in writing.'],
+  ['j3-03', '/chunks/11/config/help', 'V104 text pass (29 Nov 2026): every J1-J3 screen brought to the J3 L7 standard he set (25 words or fewer a screen, sentences of 14 words or fewer, no shouty capitals). Shorter on purpose, the meaning kept; two separated readers in two rounds, and ledgered. The button names Easy, Just right and Tricky are now named outright.'],
   ['j2-03', '/chunks/0/config/lines/7',
    'DFM 171: the opening card had a numbered sequence inside ONE string, which renders as run-on prose. Split into one line per step, so every index from 7 on now carries what the line before it used to — the words are all still on the card, one index down'],
   ['j2-03', '/chunks/0/config/lines/9',
@@ -193,6 +195,8 @@ const ALLOWED_SHRINK = [
    V99_WHY],
 ];
 const ALLOWED_REPEATS = [
+  ['part runs when the condition is',
+   'j1-05 key e15ie-4: "The if part runs when the condition is true. The else part runs when the condition is false." Two parts, the same shape on purpose, so the only word that changes is true/false. The second half once said "when it is false", and a separated reader read "it" as the else part, so "the condition" is spelt out in both halves (V104 text pass, my decision after two reader rounds)'],
   ['when i was beep flew metres',
    'j2-05 ch3 held3, a deliberate parallel: "When i was 0, BEEP flew 0 metres. When i was 9, BEEP flew 90 metres." The two sentences show the first and last value of i side by side; the cold read kept it (26 Oct 2026)'],
   ['This is going well.',

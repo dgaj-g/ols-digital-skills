@@ -208,14 +208,14 @@ const DECK_SHOTS = {
     intake: {
       chunk: 'board',
       selector: '.chunk-host .card',
-      mustShow: /Detectives study the REAL thing/i,
+      mustShow: /Detectives look at the real game for themselves/i,
       at: () => {
         const s = window.App && App.state && App.state.chunks[App.state.chunkIdx];
         if (!s || s.id !== 'board') return false;
         const h = document.querySelector('.chunk-host');
         if (!h || document.querySelector('.case-board')) return false;
         /* the Evidence Intake view, its steps rendered and NOT yet confirmed */
-        return /Detectives study the REAL thing/i.test(h.textContent || '') &&
+        return /Detectives look at the real game for themselves/i.test(h.textContent || '') &&
           !!h.querySelector('.confirm-step:not(.ticked)');
       },
       says: 'the Evidence Intake card — how she gets the broken game'
@@ -479,7 +479,7 @@ const DECK_SHOTS = {
         /* NAMED BY ITS STEM, not by its number, and the stem is deliberately one
            of the items the year-end re-serve does NOT ask again. Unanswered, so
            no choice of anybody's is projected. */
-        return /A robot is told to take three steps/i.test(c.textContent || '') &&
+        return /A robot takes three steps forward/i.test(c.textContent || '') &&
           !c.querySelector('.q-logged');
       },
       mustShow: /1 OF 12/i,
@@ -1498,7 +1498,7 @@ const BRIEF_SHOTS = {
       at: () => {
         const h = document.querySelector('.chunk-host');
         return !!h && !document.querySelector('.case-board') &&
-          /Detectives study the REAL thing/i.test(h.textContent || '');
+          /Detectives look at the real game for themselves/i.test(h.textContent || '');
       }
     },
     '04-case.jpg': {

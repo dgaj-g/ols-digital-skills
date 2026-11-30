@@ -122,7 +122,7 @@ const ROOM = (w1, w2, opts) => {
 
     console.log('\n== 0. the words the engine needs are in the lesson');
     const STALE = C('myroom').staleSay, J5 = C('myroom').builds[0].features[4], OPEN = (C('classadventure').words || {}).openingSay;
-    check(['training-1', 'training-3', 'myroom', 'extras'].every(id => /Press RUN again/.test(C(id).staleSay || '')), 'all four run screens carry a staleSay line', 'content');
+    check(['training-1', 'training-3', 'myroom', 'extras'].every(id => /Click Run (my|this) room again/.test(C(id).staleSay || '')), 'all four run screens carry a staleSay line', 'content');
     /* V91 (26 Nov walk #10): the extras sat after the self-check, so "finish the rest of the lesson" was untrue
        and the teacher brief's "After the extra jobs, there is one marked question" was wrong. Extras go before the exit. */
     const ORDER = lesson.chunks.map(c => c.id);
@@ -130,7 +130,7 @@ const ROOM = (w1, w2, opts) => {
       'the extra jobs come straight after the class adventure and before the exit check; the self-check is last (' + ORDER.slice(6).join(' > ') + ')', 'content');
     check(J5.id === 'different' && JSON.stringify(J5.waitFor) === '["path-1","path-2"]' && !!J5.waitNudge, 'job 5 waits for jobs 2 and 3 and has its own waiting line', 'content');
     check(!!OPEN, 'the class adventure has an opening line for a room that loads', 'content');
-    check(/up to five rooms/.test(C('classadventure').intro) && /last room/.test(C('classadventure').steps[2]), 'the adventure promises up to five rooms and ends after the last one', 'content');
+    check(/up to five rooms/.test(C('classadventure').intro) && /After the last room/.test(C('classadventure').help), 'the adventure promises up to five rooms and ends after the last one', 'content');
 
     let page = await newPage(browser); await openLesson(page);
     check(await goTo(page, 'myroom'), 'reached her own room', 'setup');

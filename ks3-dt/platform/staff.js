@@ -408,12 +408,12 @@
     return m ? m[1] : '';
   }
   /* A CONFIDENCE CARD IS NOT A QUESTION SHE CAN GET WRONG. J3's Portfolio Zero
-     ends with three "NO RIGHT ANSWER - be honest" cards, and they are declared
+     ends with three "There is no right answer here, so be honest" cards, declared
      that way in the sentence the pupil herself reads, so the same sentence is
      what identifies them here. They are counted out of the score and out of the
      wrong list; counting them in would have told a teacher that every pupil in
      J3 got three questions wrong on the first day of the year. */
-  function isConfidenceItem(it) { return /^\s*NO RIGHT ANSWER/i.test(String((it && it.stem) || '')); }
+  function isConfidenceItem(it) { return /^\s*(?:there is\s+)?no right answer/i.test(String((it && it.stem) || '')); }
 
   function baselineTitle(rec, l1) {
     var disp = baselineDisplay(rec, l1);

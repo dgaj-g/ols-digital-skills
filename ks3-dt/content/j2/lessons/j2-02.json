@@ -34,7 +34,7 @@
      "Python does the same jobs, but you type it."
     ],
     "cta": "Start the film",
-    "help": "This card types itself out. Your teacher may read it with the class. Click the button at the bottom when you are ready. Nothing on this screen is marked.",
+    "help": "Wait for the card to finish typing, then click the button at the bottom. Your teacher may read it with the class. Nothing here is marked.",
     "job": "Read what today is about, then start the film.",
     "showMe": [
      "Read the words as they appear.",
@@ -50,7 +50,7 @@
    "config": {
     "src": "assets/video/j2/j2-l2.mp4",
     "intro": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
-    "fallback": "If the film will not play, carry on — every block it shows appears again on the next screen, with a line underneath saying what it does. Tell whoever is in the room that the film would not play.",
+    "fallback": "If the film will not play, go on to the next screen. It shows every block from the film, and says what each one does. Tell whoever is in the room that the film would not play.",
     "chapters": [
      {
       "t": 0,
@@ -69,7 +69,7 @@
       "label": "Reading a whole program"
      }
     ],
-    "help": "Press play, or click one of the four part buttons underneath the film to jump to that part. Everything the film shows is written again on the cards that come after it, so you do not need to come back to it. Nothing here is marked.",
+    "help": "Click play to start the film. Under the film are four part buttons. Click one to jump to that part. The cards after the film show everything again. You do not need to come back to it. Nothing here is marked.",
     "job": "Watch the film about blocks and Python.",
     "showMe": [
      "Click play, or click a button under the film.",
@@ -129,7 +129,7 @@
       "id": "j2p-set",
       "img": "assets/img/j2/blocks/set-score.png",
       "imgAlt": "An orange Scratch block that reads: set score to 0",
-      "gloss": "This block puts the number 0 into a variable called score. A variable is a box with a name on it that holds one value for you."
+      "gloss": "This block puts the number 0 into a variable called score. A variable is a box with a name on it. It holds one value for you."
      },
      {
       "id": "j2p-change",
@@ -146,8 +146,8 @@
      {
       "id": "j2p-joins",
       "img": "assets/img/j2/blocks/say-join.png",
-      "imgAlt": "A purple Scratch say block holding a green join block, which holds the words Score: and the orange score variable",
-      "gloss": "The green join block sticks two things together, so this says the words Score: followed by whatever number is in the score box."
+      "imgAlt": "A purple Scratch say block holds a green join block. The join block holds the word Score: and the orange score variable.",
+      "gloss": "The green join block sticks two things together. This block says Score: followed by the number in the score variable."
      },
      {
       "id": "j2p-sayvar",
@@ -156,7 +156,7 @@
       "gloss": "This block says the number that is in the score box, and nothing else."
      }
     ],
-    "help": "Click a Scratch block on the left. Then click the Python line that does the same job. The line under each block says what it does. A wrong pair just comes back, and nothing is taken off you. The desk never shows an answer, so read them again.",
+    "help": "Click a Scratch block on the left. Then click the Python line that does the same job. Each block has a sentence under it that says what it does. A wrong pair goes back, and you lose nothing. The screen does not tell you the answer. Read the sentence under the block. Then read each Python line again.",
     "pythonNote": "You do not need to know what str( ) does yet.",
     "job": "Match each Scratch block to the Python line that does the same job.",
     "showMe": [
@@ -188,32 +188,32 @@
     "targetLead": "The target — make the console print exactly this",
     "trayLabel": "The lines",
     "progLabel": "Your program",
-    "runLabel": "RUN my program",
+    "runLabel": "Run my program",
     "howLine": "**How it works:** click or drag a line into **Your program**. Drag it back to take it out. Python runs the top line first.",
     "trayEmpty": "Every line is in your program.",
     "progEmpty": "Nothing here yet — drag or click a line across.",
-    "lockedNote": "Move at least one line into Your program, and the RUN button turns on.",
+    "lockedNote": "Move at least one line into Your program. Then the Run my program button turns on.",
     "matchedLabel": "MATCHED",
     "notYetLabel": "NOT YET",
     "matchedSay": "The console printed exactly what The target shows. That is a working program, and you wrote it.",
-    "notYetSay": "The console did not print what The target shows. Read what the console says, under your program. Then change one line and press RUN again.",
-    "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
+    "notYetSay": "The console did not print what The target shows. Read what the console says, under your program. Then change one line and click Run my program again.",
+    "staleSay": "You have changed the program since you last ran it. Click Run my program again to check it.",
     "continueLabel": "Continue",
     "firstTryXp": 5,
     "firstTryXpCap": 15,
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Build your program, then press RUN.",
+     "idle": "Nothing has run yet. Build your program, then click Run my program.",
      "running": "Running your program…",
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load just now. Tell your teacher, and press RUN again in a moment."
+     "offline": "Python did not load just now. Tell your teacher, then click Run my program again in a moment."
     },
     "errorWords": {
-     "name": "Python does not know that name. Check how it is spelled — Python treats a capital letter as a different letter altogether.",
+     "name": "Python does not know that name. Check how it is spelled. To Python, a capital letter is a different letter.",
      "syntax": "Python could not read that line at all. Look for a missing bracket or a missing speech mark.",
-     "type": "You have tried to join a word to a number. The + cannot join those by itself — wrap the number in str( ) and then the + can join it on.",
+     "type": "You have tried to join a word to a number. The + cannot join those by itself. Put the number inside str( ), and then the + can join it.",
      "other": "Python stopped at the line named above. Read that line again, slowly."
     },
     "builds": [
@@ -225,7 +225,7 @@
       "target": [
        "Score: 2"
       ],
-      "matchedSay": "That is your first working Python program: a variable, two changes to it, and a line that prints the result.",
+      "matchedSay": "You have written your first working Python program. It sets a variable, changes it twice, then prints the result.",
       "lines": [
        {
         "t": "score = 0"
@@ -253,12 +253,12 @@
      {
       "id": "j2b-stars",
       "tab": "Stars",
-      "goalLine": "**Build the star counter.** The target tells you how many stars there are — count them and build it.",
-      "brief": "The stars start at 0. Something adds one star at a time. Then the console prints the word Stars: followed by the number. Read The target below: the number in it tells you how many adding lines you need.",
+      "goalLine": "**Build the star counter.** The target shows how many stars there are. Use that number to build it.",
+      "brief": "The stars start at 0. Each adding line adds one star. Then the console prints the word Stars: followed by the number. Read The target below. Its number tells you how many adding lines you need.",
       "target": [
        "Stars: 3"
       ],
-      "matchedSay": "Nothing told you how many adding lines to use — you read the number in The target and worked it out. That is exactly what a programmer does.",
+      "matchedSay": "Nothing told you how many adding lines to use. You used the number in The target to work it out, like a programmer.",
       "lines": [
        {
         "t": "stars = 0"
@@ -289,8 +289,8 @@
      {
       "id": "j2b-level",
       "tab": "Level up",
-      "goalLine": "**Build the level card.** This one prints TWO lines, so the order you put them in shows up in the console.",
-      "brief": "The level starts at 0 and goes up by one, twice. The console prints Level up! first, and then the word Level: followed by the number. Two lines out, in that order.",
+      "goalLine": "**Build the level card.** This program prints two lines. They come out in the order you stack them.",
+      "brief": "The level starts at 0 and goes up by one, twice. The console prints Level up! first. Then it prints the word Level: followed by the number.",
       "target": [
        "Level up!",
        "Level: 2"
@@ -321,7 +321,7 @@
       ]
      }
     ],
-    "help": "Drag the lines you want into Your program, in order. Then press RUN. The console under your program shows what it printed. If Python stops, the console says why, in plain English. Three of the seven lines have mistakes. You can run it as often as you like.",
+    "help": "Drag the lines you want into Your program, in order. Then click Run my program. The console under your program shows what it printed. If Python stops, the console says why. Some of the lines have mistakes. You can run it as often as you like.",
     "nextBuildLabel": "Next build",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
@@ -329,7 +329,7 @@
     "showMe": [
      "Click Open the build.",
      "Drag the lines you need into Your program.",
-     "Click RUN my program."
+     "Click Run my program."
     ]
    }
   },
@@ -350,30 +350,30 @@
     "targetLead": "The target — make the console print exactly this",
     "trayLabel": "The lines",
     "progLabel": "Your program",
-    "runLabel": "RUN my program",
+    "runLabel": "Run my program",
     "howLine": "**How it works:** click or drag a line into **Your program**. Drag it back to take it out. Python runs the top line first.",
     "trayEmpty": "Every line is in your program.",
     "progEmpty": "Nothing here yet — drag or click a line across.",
-    "lockedNote": "Move at least one line into Your program, and the RUN button turns on.",
-    "blankEmptySay": "One of the gaps in your lines is still empty, so there is nothing for Python to put there. Click the gap, type into it, then press RUN.",
+    "lockedNote": "Move at least one line into Your program. Then the Run my program button turns on.",
+    "blankEmptySay": "One of the gaps in your lines is still empty. Python has nothing to put there. Click the gap, type into it, then click Run my program.",
     "matchedLabel": "MATCHED",
     "notYetLabel": "NOT YET",
     "matchedSay": "The console printed exactly what The target shows. That is a working program, and you wrote it.",
-    "notYetSay": "The console did not print what The target shows. Read what the console says, under your program. Then change one line and press RUN again.",
-    "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
+    "notYetSay": "The console did not print what The target shows. Read what the console says, under your program. Then change one line and click Run my program again.",
+    "staleSay": "You have changed the program since you last ran it. Click Run my program again to check it.",
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Build your program, then press RUN.",
+     "idle": "Nothing has run yet. Build your program, then click Run my program.",
      "running": "Running your program…",
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load just now. Tell your teacher, and press RUN again in a moment."
+     "offline": "Python did not load just now. Tell your teacher, then click Run my program again in a moment."
     },
     "errorWords": {
-     "name": "Python does not know that name. Check how it is spelled — Python treats a capital letter as a different letter altogether.",
+     "name": "Python does not know that name. Check how it is spelled. To Python, a capital letter is a different letter.",
      "syntax": "Python could not read that line at all. Look for a missing bracket or a missing speech mark.",
-     "type": "You have tried to join a word to a number. The + cannot join those by itself — wrap the number in str( ) and then the + can join it on.",
+     "type": "You have tried to join a word to a number. The + cannot join those by itself. Put the number inside str( ), and then the + can join it.",
      "other": "Python stopped at the line named above. Read that line again, slowly."
     },
     "builds": [
@@ -382,11 +382,11 @@
       "title": "The Bureau's hard job",
       "whiff": "One number is missing from the program. The target is the only thing that tells you what it has to be.",
       "goalLine": "**The hard job.** One number is missing. Work out what it has to be.",
-      "brief": "This program puts a number into a box called score, then adds 3 to it, then prints the answer. The target says the console has to print Score: 10. Type the missing number into the gap, build the three lines in order, and press RUN.",
+      "brief": "This program puts a number into a box called score (a variable). Then it adds 3 and prints the answer. The target says the console must print Score: 10. Type the missing number into the gap. Build the three lines in order, then click Run my program.",
       "target": [
        "Score: 10"
       ],
-      "matchedSay": "You worked backwards from the answer to the number that had to go in the box, and the console proved you right.",
+      "matchedSay": "You worked backwards from the answer to find the starting number. The console proved you right.",
       "lines": [
        {
         "t": "score = ____",
@@ -412,14 +412,14 @@
      {
       "id": "j2x-two",
       "title": "Two counters",
-      "whiff": "Two boxes at the same time, and the two printed lines have to come out in the right order.",
-      "goalLine": "**Two counters.** This program keeps TWO boxes at the same time, and it prints what is in both of them.",
-      "brief": "The stars start at 0 and go up one at a time. The score does not count up at all — its number goes straight into its own box in one line. Read The target below: the stars line comes out first and the score line second, so the order you stack them in matters.",
+      "whiff": "Use two variables at once, and print them in the right order.",
+      "goalLine": "**Two counters.** This program keeps two variables at the same time. It prints what is in both of them.",
+      "brief": "The stars start at 0 and go up by 1 each time. The score does not go up like that. One line sets score to its number straight away. Read The target below. The stars line prints first. The score line prints second. Put your print lines in that order.",
       "target": [
        "Stars: 2",
        "Score: 4"
       ],
-      "matchedSay": "Two boxes, each with its own name, each printed in its own line. Python kept them apart the whole way through, because you gave them different names.",
+      "matchedSay": "You made two variables, each with its own name. Each one printed on its own line. Python kept them apart because you gave them different names.",
       "lines": [
        {
         "t": "stars = 0"
@@ -450,13 +450,13 @@
      {
       "id": "j2x-climb",
       "title": "The long climb",
-      "whiff": "The target is the only thing that tells you how many adding lines you need, and how much each one adds.",
-      "goalLine": "**The long climb.** Get the score all the way up to 6, using only the lines you are given.",
-      "brief": "The score starts at 0. There are adding lines waiting, and they do not all add the same amount. Read The target below and work out which adding lines get you to 6, and how many of them you need.",
+      "whiff": "Only The target tells you which adding lines you need, and how many.",
+      "goalLine": "**The long climb.** Get the score up to 6. Use only the lines you are given.",
+      "brief": "The score starts at 0. The adding lines do not all add the same amount. Read The target below. Work out which adding lines get you to 6, and how many you need.",
       "target": [
        "Score: 6"
       ],
-      "matchedSay": "Nobody told you how many adding lines to use, or how much each one added. You read the number in The target and worked it out, which is the whole job.",
+      "matchedSay": "Nobody told you how many adding lines to use, or what each one added. You read the number in The target and worked it out yourself.",
       "lines": [
        {
         "t": "score = 0"
@@ -482,13 +482,13 @@
       ]
      }
     ],
-    "help": "Every job here is extra and carries no points. Click a job, build it, then press RUN. Back to the extra jobs shows the list again. The Nearly time up? button takes you on to the rest of the hour. Click it whenever your teacher calls time, even half way through a job.",
+    "help": "Extra jobs carry no points. Click a job, build it, then click Run my program. When your teacher calls time, click \"Nearly time up? Click here to finish the rest of the lesson.\"",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
     "job": "Try an extra job if you have time. You do not have to.",
     "showMe": [
      "Click a job in the list to open it.",
-     "Build it, then click RUN my program.",
+     "Build it, then click Run my program.",
      "To try another job, click Back to the extra jobs."
     ]
    }
@@ -547,7 +547,7 @@
       ]
      }
     ],
-    "help": "One marked question about the Python you wrote today. You are told whether you were right, and why, at the very end of the lesson — after the How did it go? screen.",
+    "help": "Answer one marked question about the Python you wrote today. The lesson's last screen tells you if you were right, and why. It comes after the How did it go? screen.",
     "job": "Answer one marked question on your own.",
     "showMe": [
      "Click Ready.",
@@ -562,8 +562,8 @@
    "title": "How did it go?",
    "minutes": 4,
    "config": {
-    "alreadyFiled": "You have already sent this to your teacher. You can read back through it as often as you like, and nothing you click now will change what you sent.",
-    "offlineSay": "Your connection is playing up, so your answers are safe on this computer and will send by themselves. That is the lesson finished.",
+    "alreadyFiled": "You have already sent this to your teacher. Read back through it as often as you like. Nothing you click now changes what you sent.",
+    "offlineSay": "Your connection has stopped, so your answers are saved on this computer. They send by themselves when it comes back. You have finished the lesson.",
     "statements": [
      "I can say what a Scratch block does.",
      "I can match a Scratch block to its Python line.",
@@ -571,7 +571,7 @@
     ],
     "difficulty": true,
     "comment": true,
-    "help": "Under each sentence, click the button that says how today really went. Then, at the bottom of the screen, click how hard the hour felt. The comment box goes to your teacher and nobody else. Everyone finishes this screen before leaving — it is how your teacher hears from everyone, not just the loudest.",
+    "help": "Under each sentence, click the button that says how today really went. Then, at the bottom, click Easy, Just right or Tricky to say how hard the lesson felt. You can write in the comment box if you want. Only your teacher reads it. Everyone finishes this screen before leaving. That way your teacher hears from everyone.",
     "job": "Tell your teacher honestly how today went.",
     "showMe": [
      "Click one button under each sentence.",

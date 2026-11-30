@@ -131,6 +131,15 @@ button { font-family: inherit; cursor: pointer; }
 .cmp .mine .cap { color: #a8700a; }
 .opts { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 10px; }
 .opt { text-align: left; font-family: var(--mono); font-size: 24px; padding: 10px 16px; border-radius: 10px; border: 2px solid rgba(255,255,255,.3); background: rgba(255,255,255,.04); color: var(--text); }
+.cards { display: flex; gap: 8px; margin: 2px 0 8px; }
+.ccard { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px 7px; border-radius: 12px; border: 2px solid rgba(255,255,255,.25); background: rgba(255,255,255,.04); color: var(--text); font: 600 16px "Space Grotesk", sans-serif; cursor: pointer; }
+.ccard canvas { width: 72px; height: 52px; }
+.ccard:hover { border-color: rgba(233,196,106,.7); }
+.ccard.got { border-color: #8fd18a; }
+.ccard.sel { border-color: var(--gold); background: rgba(233,196,106,.16); }
+.ccard .tick { position: absolute; right: 5px; top: 2px; font-size: 19px; font-weight: 700; color: #8fd18a; visibility: hidden; }
+.ccard.got .tick { visibility: visible; }
+.goal { font-size: 21px; line-height: 1.3; margin: 0 0 8px; min-height: 28px; color: var(--blue); }
 .opt.right { border-color: #8fd18a; background: rgba(143,209,138,.18); }
 .opt.wrong { border-color: var(--orange); background: rgba(244,162,97,.12); }
 .opt .kw { color: var(--gold); font-weight: 700; } .opt .num { color: var(--blue); }

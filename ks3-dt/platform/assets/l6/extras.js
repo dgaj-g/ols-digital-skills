@@ -101,14 +101,21 @@
     };
     var ask = function () {
       var line = F.ask.replace('{part}', PN[order[at]]); $('xask').textContent = line;
-      jobBar(line, [(F.where && F.where[order[at]]) || C.help.find[0], C.help.find[1]], function () { return { el: $('xphoto'), tag: '' }; });
+      /* V104 (W-L6-1, live 29 Nov): Show me rang the whole photo, so "Click the fan." just after the processor's fan
+         left her guessing. It now rings the part itself in the photo (a gold box that pulses); she still clicks it. */
+      jobBar(line, [(F.where && F.where[order[at]]) || C.help.find[0], C.help.find[1]], function () {
+        var p = order[at]; if (!p) return { el: $('xphoto'), tag: '' };
+        var h = $('xphoto').querySelector('.xspot.hint');
+        if (!h || h.dataset.p !== p) { if (h) h.remove(); h = spot(p, 'hint', false); }
+        return { el: h, tag: '' };
+      });
     };
     $('xphoto').addEventListener('click', function (e) {
       if (at >= order.length || busy) return;
       var r = $('xphoto').querySelector('img').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100, p = order[at];
       if (inBox(p, x, y)) {
         busy = true; miss = 0; at++;
-        Array.prototype.forEach.call($('xphoto').querySelectorAll('.xspot.show'), function (s) { s.remove(); });
+        Array.prototype.forEach.call($('xphoto').querySelectorAll('.xspot.show, .xspot.hint'), function (s) { s.remove(); });
         spot(p, 'found', true).classList.add('flash');
         $('xsay').className = 'xsay good'; $('xsay').textContent = F.right.replace('{part}', PN[p]);
         setTimeout(function () {

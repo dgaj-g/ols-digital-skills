@@ -10,9 +10,9 @@
    "contentAnchor": "Find the green word Saved, top right. Your work saves by itself, on any school computer.",
    "cardText": "STEP 3 OF 5 · 💾 · Watch your work save itself · Find the green word Saved, top right. Your work saves by itself, on any school computer. · I found the green word Saved at the top",
    "says": "an orientation step: what to look for, and the box to tick when it is found",
-   "contentVersion": "2026-11-26r",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "639c22ba2f75",
+   "chunkHash": "9bcb089d3505",
    "px": "1372x604"
   },
   "badge": {
@@ -24,9 +24,9 @@
    "contentAnchor": null,
    "cardText": "Badge earned · Studio Pass · +12 XP · Onward",
    "says": "the badge card that appears over the lesson, with its points",
-   "contentVersion": "2026-11-26r",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "639c22ba2f75",
+   "chunkHash": "9bcb089d3505",
    "px": "912x776"
   },
   "code-intro": {
@@ -34,13 +34,13 @@
    "kind": "app",
    "chunkId": "code",
    "selector": ".chunk-host .intro-card",
-   "textSnippet": "Read eight real cases from a DT room. Decide if each is IN LINE with the room rules or AGAINST them.",
-   "contentAnchor": "Read eight real cases from a DT room. Decide if each is IN LINE with the room rules or AGAINST them.",
-   "cardText": "THE STUDIO CODE · Quick check · Read eight real cases from a DT room. Decide if each is IN LINE with the room rules or AGAINST them. · Open the first case",
+   "textSnippet": "Read eight real cases from a DT room. Does each follow the room rules, called the Studio Code?",
+   "contentAnchor": "Read eight real cases from a DT room. Does each follow the room rules, called the Studio Code?",
+   "cardText": "THE STUDIO CODE · Quick check · Read eight real cases from a DT room. Does each follow the room rules, called the Studio Code? · Open the first case",
    "says": "the card that opens the Studio Code and explains the judging job",
-   "contentVersion": "2026-11-26r",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "f64a3e60465c",
+   "chunkHash": "56c3554ce769",
    "px": "1372x578"
   },
   "portfolio-q": {
@@ -50,25 +50,25 @@
    "selector": ".chunk-host .q-card",
    "textSnippet": "A playlist holds four songs. Song 2 is deleted. What is the playlist like afterwards?",
    "contentAnchor": "A playlist holds four songs. Song 2 is deleted. What is the playlist like afterwards?",
-   "cardText": "2 OF 12 · A playlist holds four songs. Song 2 is deleted. What is the playlist like afterwards? · A · Three songs, with an empty gap where song 2 used to be · B · Three songs — and the songs that were after the gap have each moved up one place · C · Three songs, shuffled into a brand-new order · D · Four songs, but song 2 is silent",
+   "cardText": "2 OF 12 · A playlist holds four songs. Song 2 is deleted. What is the playlist like afterwards? · A · Three songs, and songs 3 and 4 each move up one place · B · Four songs, but song 2 is silent · C · Three songs, with an empty gap where song 2 used to be · D · Three songs, shuffled into a brand-new order",
    "says": "a Portfolio Zero question, unanswered — one question, four choices, no verdict",
-   "contentVersion": "2026-11-26r",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "4fc8d6df457a",
-   "px": "1372x922"
+   "chunkHash": "3041e5e8d1bb",
+   "px": "1372x886"
   },
   "compass": {
    "name": "compass",
    "kind": "app",
    "chunkId": "compass",
    "selector": ".chunk-host .cmp-card",
-   "textSnippet": "Your group is making a quiz game for the school open night. Somebody has to design how it looks and how the questions are worded. Somebody has to write the code that keeps the score and picks the winn",
-   "contentAnchor": "Your group is making a quiz game for the school open night. Somebody has to design how it looks and how the questions are worded. Somebody has to write the code that keeps the score and picks the winner. You get first pick.",
-   "cardText": "Which one sounds more like you? · Pick one from each pair. You can change them until you press the button. · Your group is making a quiz game for the school open night. Somebody has to design how it looks and how the questions are worded. Somebody has to write the code that keeps the score and picks the winner. You get first pick. · I would rather design how it looks and reads · I would rather write the code that keeps the score · Something you made is not working properly and nobody knows why. ",
+   "textSnippet": "Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick.",
+   "contentAnchor": "Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick.",
+   "cardText": "Which one sounds more like you? · Pick one from each pair. You can change them until you press the button. · Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick. · I would rather design how it looks and reads · I would rather write the code that keeps the score · Something you made is not working properly and nobody knows why. · I would rather work out h",
    "says": "the Compass board — three pairs, nothing picked, the settle button still locked",
-   "contentVersion": "2026-11-26r",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "f09e8914091b",
+   "chunkHash": "952bfda15efc",
    "px": "1372x1442"
   },
   "selfeval": {
@@ -80,9 +80,9 @@
    "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
    "cardText": "How did it go? · I know what this year is building towards. · ✓ I can · ≈ Getting there · ✗ Not yet · I know the studio code, and I judged the cases. · ✓ I can · ≈ Getting there · ✗ Not yet · I know how to check my progress on this website. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
    "says": "the compulsory How did it go? screen, untouched",
-   "contentVersion": "2026-11-26r",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "4f80fd26dd28",
+   "chunkHash": "aeb9e2b42f86",
    "px": "1372x1402"
   }
  }

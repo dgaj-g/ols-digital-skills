@@ -1,16 +1,16 @@
 {
  "lesson": "j1-03",
  "kind": "brief",
- "contentVersion": "2026-11-29g",
+ "contentVersion": "2026-11-29i",
  "shots": {
   "01-do-now.jpg": {
    "name": "01-do-now.jpg",
    "chunkId": "_recap",
    "synthetic": true,
-   "textSnippet": "Where should your DT work live so you can open it anywhere, even at home?",
+   "textSnippet": "Which of these is the STRONGEST password?",
    "contentAnchor": null,
    "says": "the Do-Now, mid-question",
-   "contentVersion": "2026-11-29g",
+   "contentVersion": "2026-11-29i",
    "chunkHash": null
   },
   "02-briefing.jpg": {
@@ -19,8 +19,8 @@
    "textSnippet": "YEAR 8 · LESSON 3 OF 17",
    "contentAnchor": "YEAR 8 · LESSON 3 OF 17",
    "says": "the briefing card that opens the lesson",
-   "contentVersion": "2026-11-29g",
-   "chunkHash": "10fcfb9fa95e"
+   "contentVersion": "2026-11-29i",
+   "chunkHash": "fa51aee0a012"
   },
   "04-rung-card.jpg": {
    "name": "04-rung-card.jpg",
@@ -28,17 +28,17 @@
    "textSnippet": "Drag 'show number score' into the forever block already there.",
    "contentAnchor": "Drag 'show number score' into the forever block already there.",
    "says": "a rung card with its own part-film on top, then the steps and the proof",
-   "contentVersion": "2026-11-29g",
-   "chunkHash": "e3a54389010c"
+   "contentVersion": "2026-11-29i",
+   "chunkHash": "533b24e27ded"
   },
   "glance-stretch.png": {
    "name": "glance-stretch.png",
    "chunkId": "ladder",
-   "textSnippet": "Your stretch challenge: make your micro:bit REMEMBER the best score.",
-   "contentAnchor": "Your stretch challenge: make your micro:bit REMEMBER the best score.",
+   "textSnippet": "Your stretch challenge: make your micro:bit remember the best score.",
+   "contentAnchor": "Your stretch challenge: make your micro:bit remember the best score.",
    "says": "the stretch card — a second variable and the first if-block they meet",
-   "contentVersion": "2026-11-29g",
-   "chunkHash": "e3a54389010c"
+   "contentVersion": "2026-11-29i",
+   "chunkHash": "533b24e27ded"
   },
   "05-rig.jpg": {
    "name": "05-rig.jpg",
@@ -46,8 +46,8 @@
    "textSnippet": "Your rig is your scoreboard program. Save it to Drive before the Rally.",
    "contentAnchor": "Your rig is your scoreboard program. Save it to Drive before the Rally.",
    "says": "Register Your Rig — the Lesson 2 Drive routine, checked for real",
-   "contentVersion": "2026-11-29g",
-   "chunkHash": "9ea9b692853c"
+   "contentVersion": "2026-11-29i",
+   "chunkHash": "9cd7a4c96e07"
   },
   "06-rally.jpg": {
    "name": "06-rally.jpg",
@@ -55,17 +55,17 @@
    "textSnippet": "Referee: this is the player's screen. Start when ready.",
    "contentAnchor": "Referee: this is the player's screen. Start when ready.",
    "says": "the Rally console, before any score is entered",
-   "contentVersion": "2026-11-29g",
-   "chunkHash": "2e0ac1c5ed94"
+   "contentVersion": "2026-11-29i",
+   "chunkHash": "cb85ccce9c0a"
   },
   "08-exit.jpg": {
    "name": "08-exit.jpg",
    "chunkId": "exitp",
-   "textSnippet": "🎯 Your scoreboard has two jobs. The first keeps the current score on the LEDs all by itself, over and over, showing whatever number is in the box. The second waits for button A, and adds one to that ",
-   "contentAnchor": "🎯 Your scoreboard has two jobs. The first keeps the current score on the LEDs all by itself, over and over, showing whatever number is in the box. The second waits for button A, and adds one to that number every time it is pressed.",
+   "textSnippet": "How to build it: drag each block into the right job — or click it to drop it into the first empty space. Drag blocks up and down inside a job, and drag one back to Blocks to take it out again.",
+   "contentAnchor": "🎯 Your scoreboard has two jobs. Job 1 keeps showing the score, over and over, by itself. Job 2 waits for button A and adds one each time it is pressed.",
    "says": "the two-stack puzzle, before any block is placed",
-   "contentVersion": "2026-11-29g",
-   "chunkHash": "608b6b79303f"
+   "contentVersion": "2026-11-29i",
+   "chunkHash": "1d0080c96fc7"
   },
   "glance-selfeval.png": {
    "name": "glance-selfeval.png",
@@ -73,8 +73,8 @@
    "textSnippet": "Answer each sentence and how today felt. Then you can send.",
    "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
    "says": "the final screen — compulsory",
-   "contentVersion": "2026-11-29g",
-   "chunkHash": "faaeb86e53a8"
+   "contentVersion": "2026-11-29i",
+   "chunkHash": "7030c57b1d2b"
   }
  },
  "reused": {

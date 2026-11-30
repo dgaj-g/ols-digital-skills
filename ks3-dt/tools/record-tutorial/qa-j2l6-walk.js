@@ -151,7 +151,34 @@ const RED = 'rgb(255, 138, 128)';
       must(/1,300/.test(l.text), 'challenge 2 tries say tickets with a comma (' + l.text.slice(0, 50) + ')');
       await type(page, 'B3', '1269'); t = await mainText(page);
       must(/You found it\. 1,269/.test(t), 'challenge 2 won at 1,269 tickets');
-      must(/Press Done when you finish/.test(t) && !/The hour is over/.test(t), 'challenge 3 says how to finish, never "The hour is over" as it opens');
+      /* V104 (29 Nov): two more judged challenges so a fast finisher cannot run out - the fee, then the T-shirts */
+      must(/Challenge 3 of 5/i.test(t), 'challenge 3 says "Challenge 3 of 5"');
+      must(/First, B3 must say 1,200/.test(t), 'challenge 3 opens with the exact step (B3 must say 1,200)');
+      await type(page, 'B3', '1200'); await type(page, 'D10', '17000'); l = await line(page);
+      must(/17,000/.test(l.text) && /Not yet/.test(l.text) && /lower/i.test(l.text), 'challenge 3 at £17,000: Not yet, try a lower fee (' + l.text.slice(0, 70) + ')');
+      await type(page, 'D10', '16000'); l = await line(page);
+      must(/16,000/.test(l.text) && /more/i.test(l.text) && !/You found it/.test(l.text), 'challenge 3 at £16,000: booked, but could she be paid more (' + l.text.slice(0, 70) + ')');
+      { const sb3 = await page.$('[data-act="free-help"]'); if (sb3) { await sb3.click(); await page.waitForTimeout(120); }
+        const li3 = await page.$$eval('main .hint ol li', a => a.map(x => x.textContent)).catch(() => []);
+        must(!!sb3 && li3.length === 3 && /D12/.test(li3[0]), 'challenge 3 has its own Stuck? Show me, three steps, starting at D12 (' + li3.length + ')'); }
+      await type(page, 'D10', '16300'); l = await line(page);
+      must(/Not yet/.test(l.text), 'challenge 3 at £16,300: profit is exactly zero, so Not yet (' + l.text.slice(0, 60) + ')');
+      await type(page, 'D10', '16299'); t = await mainText(page);
+      must(/You found it\. At £16,299/.test(t), 'challenge 3 won at £16,299');
+      must(/Challenge 4 of 5/i.test(t) && /First, D10 must say 18,000/.test(t), 'challenge 4 opens with the exact step (D10 must say 18,000)');
+      await type(page, 'D10', '18000'); await type(page, 'B5', '600'); l = await line(page);
+      must(/600/.test(l.text) && /fewer/i.test(l.text), 'challenge 4 at 600 T-shirts: booked, can fewer still book her (' + l.text.slice(0, 70) + ')');
+      await type(page, 'B5', '541'); l = await line(page);
+      must(/541/.test(l.text) && /more/i.test(l.text), 'challenge 4 at 541 T-shirts: Not yet, try more (' + l.text.slice(0, 70) + ')');
+      await type(page, 'B5', '541.5'); l = await line(page);
+      must(/whole number/i.test(l.text), 'challenge 4 with 541.5: asks for a whole number of T-shirts (' + l.text.slice(0, 70) + ')');
+      { const sb4 = await page.$('[data-act="free-help"]'); if (sb4) { await sb4.click(); await page.waitForTimeout(120); }
+        const li4 = await page.$$eval('main .hint ol li', a => a.map(x => x.textContent)).catch(() => []);
+        must(!!sb4 && li4.length === 3 && /£12/.test(li4.join(' ')), 'challenge 4 has its own Stuck? Show me, three steps, naming the £12 a T-shirt (' + li4.length + ')'); }
+      await type(page, 'B5', '542'); t = await mainText(page);
+      must(/You found it\. Sell 542 T-shirts/.test(t), 'challenge 4 won at 542 T-shirts');
+      must(/Challenge 5 of 5/i.test(t), 'challenge 5 says "Challenge 5 of 5"');
+      must(/Press Done when you finish/.test(t) && !/The hour is over/.test(t), 'challenge 5 says how to finish, never "The hour is over" as it opens');
       must(page.errs.length === 0, 'no page errors in free time' + (page.errs.length ? ': ' + page.errs.join('; ') : ''));
       await page.close(); }
   } catch (e) { fails++; console.log('  FAIL gate crashed: ' + String(e).split('\n')[0]); }

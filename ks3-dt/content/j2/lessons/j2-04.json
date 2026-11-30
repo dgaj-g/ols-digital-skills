@@ -64,7 +64,7 @@
      }
     ],
     "cta": "Start the film",
-    "help": "The words on this card appear a few at a time. A text adventure is a story a program tells one piece at a time. One room of it plays under the first line. Its question splits the story into two roads the player can take. Somebody typed every sentence in it, and the line that chooses. Today that somebody is you. The whole class is building one adventure today. Next comes a film, then three practice builds. Then you write your room and play the class adventure. Read the card, then press Start the film.",
+    "help": "The words on this card appear a few at a time. A text adventure is a story that a program tells bit by bit. The card shows one room of it. The room asks a question, and the question splits the story into two roads. Somebody typed every sentence in that room. Somebody typed the line that chooses, too. Today that somebody is you. The whole class is building one adventure together. Next comes a film, then three training builds. Then you write your room and play the class adventure. Read the card, then click Start the film.",
     "job": "Read the card and watch the adventure on it. Then click Start the film.",
     "showMe": [
      "Read the words as they appear.",
@@ -81,7 +81,7 @@
    "config": {
     "src": "assets/video/j2/j2-l4-a.mp4",
     "intro": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
-    "fallback": "If the film will not play, carry on — everything it shows is on the cards that come next, in writing. Tell whoever is in the room that the film did not play.",
+    "fallback": "If the film will not play, carry on. Everything it shows is on the next cards, in writing. Tell your teacher it did not play.",
     "chapters": [
      {
       "t": 0,
@@ -97,7 +97,7 @@
      }
     ],
     "_chapterTimes": "COMPUTED AT BUILD 17 Sep 2026 from j2-l4/chapters.json (halves parts/j2-l4-a.mp4, 390.86s); qa-cross-lesson §4 holds these to the served file",
-    "help": "Press play, or click one of the three buttons underneath the film to jump to that part. Everything the film shows is written again on the cards that follow, so if you miss something you can carry on.",
+    "help": "Click play to watch. The three buttons under the film jump to each part. If you miss something, the next cards have it in writing.",
     "job": "Watch the film about the fork in the road.",
     "showMe": [
      "Click play, or click a button under the film.",
@@ -111,27 +111,27 @@
    "title": "Training build 1: fix the fork",
    "minutes": 7,
    "config": {
-    "runLabel": "RUN my room",
+    "runLabel": "Run my room",
     "matchedLabel": "IT WORKS",
     "notYetLabel": "NOT WORKING YET",
     "notCheckedLabel": "could not be checked",
     "continueLabel": "Continue",
-    "runDiedSay": "Your room stopped before it finished, so this card cannot say whether it works. Read the console under your room to see what Python said and which line it stopped at. Fix that line, and press RUN again.",
-    "waitingSay": "The room has stopped and is waiting for the player to type. Look just below the RUN button for the box called The adventure. Type your choice in the reply space there and press Send.",
-    "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
+    "runDiedSay": "Your room stopped early, so this card cannot tell if it works. The console below shows what Python said and where it stopped. Fix the line it stopped on, then click Run my room again.",
+    "waitingSay": "The room is waiting for the player to type. Find the box titled The adventure. It is just below the Run my room button. Type your choice there and click Send.",
+    "staleSay": "You have changed the program since it last ran. Click Run my room again to check it.",
     "sendLabel": "Send",
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Press RUN when you are ready.",
+     "idle": "Nothing has run yet. Click Run my room when you are ready.",
      "running": "Running your program…",
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load just now. Tell whoever is in the room, and press RUN again in a moment."
+     "offline": "Python did not load just now. Tell your teacher, then click Run my room again in a moment."
     },
     "chatLabels": {
      "title": "The adventure",
-     "idle": "Nothing has happened yet. Press RUN to start the room.",
+     "idle": "Nothing has happened yet. Click Run my room to start the room.",
      "botWho": "The room",
      "userWho": "The player",
      "replyLabel": "Your choice",
@@ -141,10 +141,10 @@
     "errorWords": {
      "name": "Python does not know a box (a variable) with that name. Check the spelling matches the box name on the input( ) line.",
      "type": "You have joined a number onto words with a +. Put the number inside speech marks, or wrap it with str( ).",
-     "badinput": "Python could not read that line. Check three things. A fork line asks its question with two equals signs, ==. Every if, elif and else line ends with a colon. The lines that belong under it are pushed in by four spaces.",
+     "badinput": "Python could not read that line. Check three things. A fork line uses two equals signs: ==. Every if, elif and else line ends with a colon. Lines under them start four spaces in.",
      "eof": "Something was opened on that line and never closed. Look for a bracket or a speech mark with no partner.",
-     "unindent": "The lines under the fork are not lined up. Every line that belongs to an if, an elif or an else starts exactly four spaces in — no more and no less.",
-     "timelimit": "Your program was still going after a few seconds, so the website stopped it. Press RUN again. If it happens a second time, tell whoever is in the room.",
+     "unindent": "The lines under the fork are not lined up. Each line under an if, elif or else must start exactly four spaces in.",
+     "timelimit": "Your program was still going after a few seconds, so the website stopped it. Click Run my room again. If it happens a second time, tell your teacher.",
      "other": "Python stopped at the line named above. Read that line again, slowly, and check every bracket and every speech mark."
     },
     "shapeLabel": "Show me the shape",
@@ -153,9 +153,9 @@
     "shapeLead": "Every room has the same shape: where you are, one question, then the fork.",
     "shapeClose": "Back to my room",
     "kicker": "Training build 1",
-    "intro": "The canteen room from the first card has one wrong symbol.",
+    "intro": "The canteen room has one wrong symbol.",
     "steps": [
-     "Press RUN my room. Python stops.",
+     "Click Run my room. Python stops at the mistake.",
      "Fix the line that starts with if."
     ],
     "beginLabel": "Open the room",
@@ -165,7 +165,7 @@
       "mode": "worked",
       "chat": true,
       "goalLine": "Make the canteen room choose the right road.",
-      "brief": "The fork is the line that starts with if. It asks: did the player type trolley? Once it is fixed, run it twice: type trolley, then window.",
+      "brief": "Fix the fork line, the one that starts with if. It asks: did the player type trolley? Then click Run my room twice. Type trolley the first time. Type window the second time.",
       "lines": [
        {
         "t": "print(\"You are in the canteen. Every chair is stacked on the tables.\")"
@@ -185,7 +185,7 @@
           "pre": "=",
           "size": 3,
           "max": 2,
-          "label": "the sign that ASKS a question: is what the player typed the same as trolley?"
+          "label": "the sign that asks: is what the player typed the same as trolley?"
          }
         ]
        },
@@ -215,7 +215,7 @@
        "    print( what happens for anything else )",
        "    print( \"NEXT: door B\" )"
       ],
-      "shapeNote": "The two lines pushed in under the if belong to the if. They only run when the answer was the first word. The two lines pushed in under else run for anything else.",
+      "shapeNote": "The two lines pushed in under the if run only for the first word. Any other word runs the two lines pushed in under else.",
       "check": {
        "kind": "clean",
        "uses": [
@@ -223,16 +223,16 @@
        ],
        "usesSay": "It ran, but the fork line still has a single = on it. A single = puts something into a box (a variable). Asking whether two things are the same takes two: =="
       },
-      "matchedSay": "It works. The fork line asks a question now: is what the player typed the same as trolley? If you have tried only one word, press RUN again and type the other, to see the other road.",
-      "notYetSay": "It is not working yet. Read what Python said in the console, then look at the fork line — the one that starts with if."
+      "matchedSay": "It works. The fork line asks: is what the player typed the same as trolley? If you tried only one word, click Run my room again. Type the other word to see the other road.",
+      "notYetSay": "It is not working yet. Read what Python said in the console. Then look at the fork line, the one that starts with if."
      }
     ],
-    "help": "This room has nine lines and one mistake.\n\n1. Read the lines.\n2. Press RUN my room.\n3. Python stops and shows what it said in the console, with a plain line under it.\n4. Fix the fork line — the one that starts with if — and press RUN again.\n5. When the room asks, type trolley in the box and press Send. Then run it again and try window.",
+    "help": "This room has nine lines and one mistake.\n\n1. Read the lines.\n2. Click Run my room.\n3. Python will stop. The console shows what Python said. Below that, a line explains the mistake in plain words.\n4. Fix the fork line, the one that starts with if. Click Run my room again.\n5. When the room asks, type trolley in the box titled The adventure. Click Send. Then click Run my room again and type window.",
     "chatPrints": true,
-    "blankEmptySay": "The gap on the fork line is still empty. The fork line is the one that starts with if. In that gap, type the sign that asks the question: is what the player typed the same as trolley? Then press RUN.",
+    "blankEmptySay": "The gap on the fork line is still empty. The fork line starts with if. Type the sign that asks: is what the player typed the same as trolley? Then click Run my room.",
     "job": "Run the canteen room, find the wrong symbol, and fix it.",
     "showMe": [
-     "Click Open the room, then RUN my room.",
+     "Click Open the room, then Run my room.",
      "Read what Python says in the console.",
      "Fix the line that starts with if. Run again."
     ]
@@ -267,8 +267,8 @@
       "    print(\"NEXT: door A\")"
      ]
     },
-    "doneText": "Correct. The question has to be asked before the fork can check the answer, and each road has its own door line pushed in under it.",
-    "help": "Click a line on the left to move it into Your program. You can drag it across instead. The lines under the if and the else are already pushed in. Drag a line back to take it out. Press Check my program when every line is across. You get one go.",
+    "doneText": "Correct. The question has to be asked before the fork can check the answer. Each road has its own door line, pushed in under it.",
+    "help": "Click or drag a line on the left to move it into Your program. The lines under the if and the else are already pushed in. Drag a line back to take it out. When every line is across, click Check my program. You get one go.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
     "trayLabel": "The lines",
@@ -305,27 +305,27 @@
     "xp": 14
    },
    "config": {
-    "runLabel": "RUN my room",
+    "runLabel": "Run my room",
     "matchedLabel": "IT WORKS",
     "notYetLabel": "NOT WORKING YET",
     "notCheckedLabel": "could not be checked",
     "continueLabel": "Continue",
-    "runDiedSay": "Your room stopped before it finished, so this card cannot say whether it works. Read the console under your room to see what Python said and which line it stopped at. Fix that line, and press RUN again.",
-    "waitingSay": "The room is waiting for the player to type. Look just below the RUN button for the box called The adventure. Type your choice in the reply space there and press Send.",
-    "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
+    "runDiedSay": "Your room stopped early, so this card cannot tell if it works. The console below shows what Python said and where it stopped. Fix the line it stopped on, then click Run my room again.",
+    "waitingSay": "The room is waiting for the player to type. Find the box titled The adventure. It is just below the Run my room button. Type your choice there and click Send.",
+    "staleSay": "You have changed the program since it last ran. Click Run my room again to check it.",
     "sendLabel": "Send",
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Press RUN when you are ready.",
+     "idle": "Nothing has run yet. Click Run my room when you are ready.",
      "running": "Running your program…",
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load just now. Tell whoever is in the room, and press RUN again in a moment."
+     "offline": "Python did not load just now. Tell your teacher, then click Run my room again in a moment."
     },
     "chatLabels": {
      "title": "The adventure",
-     "idle": "Nothing has happened yet. Press RUN to start the room.",
+     "idle": "Nothing has happened yet. Click Run my room to start the room.",
      "botWho": "The room",
      "userWho": "The player",
      "replyLabel": "Your choice",
@@ -333,12 +333,12 @@
      "doorSay": "You go through door {d}."
     },
     "errorWords": {
-     "name": "Python does not know a box (a variable) with that name. Check that it is spelled exactly the same as the box name on the input( ) line.",
+     "name": "Python does not know a box (a variable) with that name. Check its spelling. It must match the box name on the input( ) line exactly.",
      "type": "You have joined a number onto words with a +. Put the number inside speech marks, or put it inside the brackets of str( ).",
-     "badinput": "Python could not read that line. Check three things. A fork line asks its question with two equals signs: ==. Every if, elif and else line ends with a colon. The lines that belong under an if, an elif or an else are pushed in by four spaces.",
+     "badinput": "Python could not read that line. Check three things. A fork line uses two equals signs: ==. Every if, elif and else line ends with a colon. Lines under them start four spaces in.",
      "eof": "Something was opened on that line and never closed. Look for a bracket or a speech mark with no partner.",
-     "unindent": "The lines under the fork are not lined up. Every line that belongs to an if, an elif or an else starts exactly four spaces in — no more and no less.",
-     "timelimit": "Your program was still going after a few seconds, so the website stopped it. Press RUN again. If it happens a second time, tell whoever is in the room.",
+     "unindent": "The lines under the fork are not lined up. Each line under an if, elif or else must start exactly four spaces in.",
+     "timelimit": "Your program was still going after a few seconds, so the website stopped it. Click Run my room again. If it happens a second time, tell your teacher.",
      "other": "Python stopped at the line named above. Read that line again, slowly, and check every bracket and every speech mark."
     },
     "shapeLabel": "Show me the shape",
@@ -355,14 +355,14 @@
     "beginLabel": "Open the room",
     "firstTryXp": 8,
     "firstTryXpCap": 8,
-    "lockedNote": "RUN switches on as soon as there is at least one line in Your program.",
+    "lockedNote": "Run my room switches on once Your program has a line in it.",
     "howLine": "Move the lines you need into **Your program**, in order. Then type into every gap.",
     "trayLabel": "The lines",
     "progLabel": "Your program",
     "takeBackLabel": "Put this line back",
     "trayEmpty": "Every line has been moved across.",
     "progEmpty": "Nothing here yet — click or drag a line across from The lines.",
-    "blankEmptySay": "One of the gaps is still empty. Type something into it, then press RUN again.",
+    "blankEmptySay": "One of the gaps is still empty. Type something into it, then click Run my room again.",
     "trayClickEject": false,
     "builds": [
      {
@@ -449,19 +449,19 @@
       "actions": [
        "Read the five lines already in Your program.",
        "Read all eight lines on the left. Six of them make the room work.",
-       "Move the six across, in this order: the elif line, its story line, its door line, the else line, its story line, its door line.",
-       "Leave the **two mistakes** where they are: one has a single = on it, and one door line has no spaces in front of it.",
+       "Move the six lines across in this order. Start with the elif line, its story line, its door line. Then move the else line, its story line, its door line.",
+       "Leave the **two mistakes** where they are. One has a single = on it. One is a door line with no spaces in front of it.",
        "Type into both gaps.",
-       "Press **RUN my room**. When the room asks, type lamp. Run it again and type your second word. Run it once more and type banana."
+       "Click **Run my room**. When the room asks, type lamp. Run it again and type your second word. Run it once more and type banana."
       ],
-      "matchedSay": "All three roads work, and the banana test passed: a word you did not plan for still reached a door.",
-      "notYetSay": "It is not working yet. The path check shows which words reached a door. If a word reached no door, look at the road for that word: its if, elif or else line, and the door line pushed in under it.",
-      "runCheckedSay": "Your second word and its story are your own, so this card cannot show you the exact words to expect. Press RUN and read what the room says."
+      "matchedSay": "All three roads work, and the banana test passed. A word you did not plan for still reached a door.",
+      "notYetSay": "It is not working yet. The path check shows where each word went. If a word reached no door, check its if, elif or else line. Then check the door line pushed in under it.",
+      "runCheckedSay": "You chose your second word and wrote its story. This card cannot tell you what to expect, because the words are yours. Click Run my room and read what the room says."
      }
     ],
     "pathTable": {
      "title": "The path check",
-     "lead": "The website played your room three times — once with lamp, once with your second word, and once with a word you did not plan for.",
+     "lead": "The website played your room three times. It tried lamp, your second word, and a word you did not plan for.",
      "cols": [
       "The player typed",
       "The room said",
@@ -472,13 +472,13 @@
      "stoppedLead": "Python stopped:",
      "doorWord": "door"
     },
-    "help": "The top five lines are already in place and cannot move.\n\n1. Read the eight lines on the left.\n2. Move the six you need into Your program, in this order: the elif line, its story line, its door line, then the else line, its story line, its door line.\n3. Type your second word into the first gap. Type what happens on its road into the second gap.\n4. Press RUN my room. Try lamp, then your second word, then banana.\n\nThe two lines you leave behind are mistakes on purpose: a fork line with a single =, and a door line with no spaces in front of it.",
+    "help": "The top five lines are already in place and cannot move.\n\n1. Read the eight lines on the left.\n2. Move the six you need into Your program. Start with the elif line, its story line, its door line. Then move the else line, its story line, its door line.\n3. Type your second word into the first gap. Type what happens on its road into the second gap.\n4. Click Run my room. Try lamp, then your second word, then banana.\n\nThe two lines you leave behind are mistakes on purpose. One is a fork line with a single =. The other is a door line with no spaces in front of it.",
     "chatPrints": true,
     "job": "Add the second road with elif, and the else road.",
     "showMe": [
      "Click Open the room.",
      "Click six lines in order. Leave out the two mistakes.",
-     "Type in the gaps, then click RUN my room."
+     "Type in the gaps, then click Run my room."
     ]
    }
   },
@@ -494,27 +494,27 @@
     "xp": 16
    },
    "config": {
-    "runLabel": "RUN my room",
+    "runLabel": "Run my room",
     "matchedLabel": "IT WORKS",
     "notYetLabel": "NOT WORKING YET",
     "notCheckedLabel": "could not be checked",
     "continueLabel": "Continue",
-    "runDiedSay": "Your room stopped before it finished, so this card cannot say whether it works. Read the console under your room to see what Python said and which line it stopped at. Fix that line, and press RUN again.",
-    "waitingSay": "The room is waiting for the player to type. Look just below the RUN button for the box called The adventure. Type your choice in the reply space there and press Send.",
-    "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
+    "runDiedSay": "Your room stopped early, so this card cannot tell if it works. The console below shows what Python said and where it stopped. Fix the line it stopped on, then click Run my room again.",
+    "waitingSay": "The room is waiting for the player to type. Find the box titled The adventure. It is just below the Run my room button. Type your choice there and click Send.",
+    "staleSay": "You have changed the program since it last ran. Click Run my room again to check it.",
     "sendLabel": "Send",
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Press RUN when you are ready.",
+     "idle": "Nothing has run yet. Click Run my room when you are ready.",
      "running": "Running your program…",
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load just now. Tell whoever is in the room, and press RUN again in a moment."
+     "offline": "Python did not load just now. Tell your teacher, then click Run my room again in a moment."
     },
     "chatLabels": {
      "title": "The adventure",
-     "idle": "Nothing has happened yet. Press RUN to start the room.",
+     "idle": "Nothing has happened yet. Click Run my room to start the room.",
      "botWho": "The room",
      "userWho": "The player",
      "replyLabel": "Your choice",
@@ -522,12 +522,12 @@
      "doorSay": "You go through door {d}."
     },
     "errorWords": {
-     "name": "Python does not know a box (a variable) with that name. Check that it is spelled exactly the same as the box name on the input( ) line.",
+     "name": "Python does not know a box (a variable) with that name. Check its spelling. It must match the box name on the input( ) line exactly.",
      "type": "You have joined a number onto words with a +. Put the number inside speech marks, or put it inside the brackets of str( ).",
-     "badinput": "Python could not read that line. Check three things. A fork line asks its question with two equals signs: ==. Every if, elif and else line ends with a colon. The lines that belong under an if, an elif or an else are pushed in by four spaces.",
+     "badinput": "Python could not read that line. Check three things. A fork line uses two equals signs: ==. Every if, elif and else line ends with a colon. Lines under them start four spaces in.",
      "eof": "Something was opened on that line and never closed. Look for a bracket or a speech mark with no partner.",
-     "unindent": "The lines under the fork are not lined up. Every line that belongs to an if, an elif or an else starts exactly four spaces in — no more and no less.",
-     "timelimit": "Your program was still going after a few seconds, so the website stopped it. Press RUN again. If it happens a second time, tell whoever is in the room.",
+     "unindent": "The lines under the fork are not lined up. Each line under an if, elif or else must start exactly four spaces in.",
+     "timelimit": "Your program was still going after a few seconds, so the website stopped it. Click Run my room again. If it happens a second time, tell your teacher.",
      "other": "Python stopped at the line named above. Read that line again, slowly, and check every bracket and every speech mark."
     },
     "shapeLabel": "Show me the shape",
@@ -546,13 +546,13 @@
     "checklistLabel": "The five jobs",
     "pendingLabel": "not yet",
     "matchedAllLabel": "ALL FIVE JOBS DONE",
-    "emptySay": "Your room is empty. Click a line on the right to put it in, or press Put the shape in for me.",
+    "emptySay": "Your room is empty. Click a line on the right to put it in. Or click Put the shape in for me.",
     "paletteLabel": "Lines you can use — click one, then change its words",
-    "paletteLead": "Click a line to add it where the cursor blinks. Change the words in CAPITALS.",
-    "firstInsertSay": "The line you clicked is in your room now. Change its CAPITAL words to your own before you press RUN.",
-    "starterSay": "Want the whole shape put in for you? Every CAPITAL word will still be yours to change.",
+    "paletteLead": "Click a line to add it where the cursor blinks. Change the words in capitals.",
+    "firstInsertSay": "The line you clicked is in your room now. Change its words in capitals to your own before you click Run my room.",
+    "starterSay": "Want the whole shape put in for you? Every word in capitals will still be yours to change.",
     "starterLabel": "Put the shape in for me",
-    "starterDoneSay": "The shape is in. Now change every CAPITAL word, and write your own story lines.",
+    "starterDoneSay": "The shape is in. Now change every word in capitals, and write your own story lines.",
     "editor": {
      "title": "Your room",
      "aria": "Type your room here",
@@ -574,13 +574,13 @@
        "max": 12
       }
      ],
-     "emptySay": "Type both words first. They are the words your player will type, and the website uses them to test your room.",
+     "emptySay": "Type both words first. Your player will type them, and the website uses them to test your room.",
      "sameSay": "Your two words are the same. The player needs two different words to choose between.",
      "pinnedLabel": "Your two words:"
     },
     "pathTable": {
      "title": "The path check",
-     "lead": "The website played your room three times — once with each of your words, and once with a word you did not plan for.",
+     "lead": "The website played your room three times. It tried both your words and a word you did not plan for.",
      "cols": [
       "The player typed",
       "The room said",
@@ -616,15 +616,15 @@
        {
         "id": "scene-ask",
         "probe": "scene-ask",
-        "label": "It names a place, then asks ONE question.",
-        "nudge": "Your first line should print the place. Then count the lines with input( ) in them: your room needs exactly one, and the question inside it must say both of your words."
+        "label": "It names a place, then asks one question.",
+        "nudge": "Your first line should print the place. Then count the lines with input( ) in them. Your room needs exactly one. Its question must say both of your words."
        },
        {
         "id": "path-1",
         "probe": "path",
         "word": "w1",
         "door": true,
-        "label": "FIRST word: one road, ending at a door.",
+        "label": "First word: one road, ending at a door.",
         "nudge": "Look at the word in speech marks on your if line. It must match your first word exactly. Capital letters count. The road under it needs a NEXT: door line."
        },
        {
@@ -632,8 +632,8 @@
         "probe": "path",
         "word": "w2",
         "door": true,
-        "label": "SECOND word: another road, ending at a door.",
-        "nudge": "Look at the word in speech marks on your elif line. It must match your second word exactly, and its road needs a NEXT: door line."
+        "label": "The second word’s road ends at a door.",
+        "nudge": "Look at the word in speech marks on your elif line. It must match your second word exactly. Its road needs a door line, the one with NEXT: in it."
        },
        {
         "id": "catch-all",
@@ -641,7 +641,7 @@
         "word": "stranger",
         "door": true,
         "label": "Any other word: still a door.",
-        "nudge": "The banana test: the player typed banana, and your room had no road for it. The else road catches every word you did not plan for — check it is there, and that it ends with a door line."
+        "nudge": "When the website tried banana, your room had no road for it. The else road catches every word you did not plan for. Check your room has an else line. Check that its road ends with a door line."
        },
        {
         "id": "different",
@@ -703,8 +703,8 @@
        "    print( what happens for anything else )",
        "    print( \"NEXT: door A\" )"
       ],
-      "shapeNote": "Every road has its own door line, pushed in under it. The else road is the one that catches any word you did not plan for.",
-      "matchedSay": "Every road works, the banana test passed, and every word in your room is your own. Press Publish to put your room into the class adventure.",
+      "shapeNote": "Every road has its own door line, pushed in under it. The else road catches any word you did not plan for.",
+      "matchedSay": "Every road works, and the banana test passed. Every word in your room is your own. Now click Publish my room to the class adventure.",
       "notYetSay": "Your room is not doing every job yet. The path check shows which words reached a door and which did not. Read the console too, in case Python stopped."
      },
      {
@@ -715,12 +715,12 @@
       "from": "l4room",
       "offerKicker": "Here is one more thing to try, if you want it.",
       "offerTitle": "The twist door",
-      "offerLead": "Inside one of your roads, ask a second question with its own if and else — a road that forks again. It is not worth any points, and you can skip it.",
+      "offerLead": "Ask a second question inside one road, with its own if and else. That road forks again. It earns no points, and you can skip it.",
       "offerYes": "Add a twist",
       "offerNo": "No thanks — carry on",
       "offerFree": "You get no points either way.",
-      "goalLine": "Give one road a twist: a second question, with its own if and else, pushed in under that road.",
-      "brief": "Your room is still there, in the box you type in.\n1. Pick one road.\n2. Under that road's story line, add a second question with input( ). Give its answer a new name. In the shape, that line is: twist = input( a second question )\n3. Under that question, add an if line and an else line. They belong to the road, so push them in FOUR spaces, the same as the road's story line. The if line asks about the new name. In the shape, it is: if twist == \"a word\":\n4. Under the twist's if line, put a door line. Under the twist's else line, put another door line. Those two lines belong to the twist, so push them in EIGHT spaces — four for the road, four more for the twist.\n5. The road's old door line is not needed now. The twist's two door lines take its place, so take the old one out.",
+      "goalLine": "Give one road a twist. Add a second question and a second fork. Push them in under that road.",
+      "brief": "Your room is still there, in the box you type in.\n1. Pick one road.\n2. Under that road's story line, add a second question with input( ). Give its answer a new name. In the shape, that line is: twist = input( a second question )\n3. Under that question, add an if line and an else line. They belong to the road, so push them in four spaces. The road's story line is pushed in four spaces too. The if line asks about the new name. In the shape, it is: if twist == \"a word\":\n4. Under the twist's if line, put a door line. Under the twist's else line, put another door line. Those two lines belong to the twist, so push them in eight spaces. That is four for the road and four more for the twist.\n5. The road's old door line is not needed now. The twist's two door lines take its place, so take the old one out.",
       "shape": [
        "if choice == \"first word\":",
        "    print( what happens on that road )",
@@ -732,25 +732,25 @@
        "        print( the other ending )",
        "        print( \"NEXT: door B\" )"
       ],
-      "shapeNote": "A fork inside a road is pushed in twice: four spaces for the road, four more for the twist.",
+      "shapeNote": "Lines inside the twist are pushed in twice. That is four spaces for the road, and four more for the twist.",
       "check": {
        "kind": "clean",
        "uses": [
         "    if ",
         "    else:"
        ],
-       "usesSay": "It ran, but there is no second fork pushed in under a road yet. The twist is an if and an else with eight spaces in front of them."
+       "usesSay": "It ran, but there is no second fork pushed in under a road yet. The twist's if and else sit four spaces in, like the road's story line."
       },
       "matchedSay": "It runs, and one of your roads forks again. A fork inside a fork is called a nested if.",
-      "notYetSay": "It is not working yet. Read the console. A twist needs eight spaces in front of its if and its else, and each part of the twist needs a door line.",
-      "runCheckedSay": "The twist is yours, so this card cannot tell you the exact words to expect. Press RUN, take the road with the twist in it, and answer the second question.",
+      "notYetSay": "It is not working yet. Read the console. The twist's if and else need four spaces in front of them. Each part of the twist needs a door line.",
+      "runCheckedSay": "The twist is yours, so this card cannot tell you what to expect. Click Run my room and take the road with the twist. Then answer the second question.",
       "finishLabel": "Finish this part and carry on",
       "staged": true,
       "matchedLabel": "IT WORKS",
       "stopLabel": "Skip the twist and go to the class adventure"
      }
     ],
-    "help": "This card has two parts: get ready, then write your room.\n\n1. Watch the film and read the five jobs.\n2. Pick a place anyone here could picture, like the gym.\n3. Type your two words. Your question must say both.\n4. Press Start writing.\n5. Click a line to add it, then change its CAPITAL words.\n6. Press RUN my room and play it. The path check shows which words reached a door.\n7. When all five jobs say done, press Publish my room to the class adventure.",
+    "help": "This card has two parts: get ready, then write your room.\n\n1. Watch the film and read the five jobs.\n2. Pick a place anyone here could picture, like the gym.\n3. Type your two words. Your question must say both.\n4. Click Start writing.\n5. Click a line to add it, then change its words in capitals.\n6. Click Run my room and play it. The path check shows which words reached a door.\n7. When all five jobs say done, click Publish my room to the class adventure.",
     "jobWord": "Job",
     "chatPrints": true,
     "placeholders": [
@@ -762,12 +762,12 @@
      "SAY WHAT HAPPENS"
     ],
     "capsLabel": "NOT FINISHED YET",
-    "capsSay": "All five jobs work, but your room still has CAPITAL words from the shape in it: {caps}. Change them to your own words, then press RUN again.",
+    "capsSay": "All five jobs work. Some words from the shape are still in capitals: {caps}. Change them to your own words, then click Run my room again.",
     "job": "Write your own room for the class adventure.",
     "showMe": [
      "Click the box. Type two words players can choose from.",
      "Click Start writing, then write your room.",
-     "Click RUN my room to test it."
+     "Click Run my room to test it."
     ]
    }
   },
@@ -926,7 +926,7 @@
      "replyLabel": "Your choice",
      "sendLabel": "Send"
     },
-    "help": "Each room is a small program. Somebody in your class wrote it, or it is a training room. Nobody's name is shown, only a number. Read the room. Type one of its words and press Send. You go through a door into the next room. After the last room, press Play again for a new path. The button at the bottom carries on with the lesson. Leave early and there is no badge this time. You can still earn it next time.",
+    "help": "Each room is a small program. A classmate wrote it, or it is a training room. Nobody's name is shown, only a number. Read the room, type one of its words and click Send. You go through a door into the next room. After the last room, click Play again for a new path. The button at the bottom carries on with the lesson. If you leave early, you get no badge this time. You can still earn it next time.",
     "job": "Play up to five rooms from your class and the training builds.",
     "showMe": [
      "Click Start the adventure.",
@@ -941,27 +941,27 @@
    "title": "The Workshop's extra jobs",
    "minutes": 0,
    "config": {
-    "runLabel": "RUN this room",
+    "runLabel": "Run this room",
     "matchedLabel": "IT WORKS",
     "notYetLabel": "NOT WORKING YET",
     "notCheckedLabel": "could not be checked",
     "continueLabel": "Continue",
-    "runDiedSay": "Your room stopped before it finished, so this card cannot say whether it works. Read the console under your room to see what Python said, fix that line, and press RUN again.",
-    "waitingSay": "The room is waiting for the player to type. Look just below the RUN button for the box called The adventure. Type your choice in the reply space there and press Send.",
-    "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
+    "runDiedSay": "Your room stopped early, so this card cannot tell if it works. The console below shows what Python said and where it stopped. Fix the line it stopped on, then click Run this room again.",
+    "waitingSay": "The room is waiting for the player to type. The box called The adventure is just below the Run this room button. Type your choice there and click Send.",
+    "staleSay": "You have changed the program since it last ran. Click Run this room again to check it.",
     "sendLabel": "Send",
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Press RUN when you are ready.",
+     "idle": "Nothing has run yet. Click Run this room when you are ready.",
      "running": "Running your program…",
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load just now. Tell whoever is in the room, and press RUN again in a moment."
+     "offline": "Python did not load just now. Tell your teacher, then click Run this room again in a moment."
     },
     "chatLabels": {
      "title": "The adventure",
-     "idle": "Nothing has happened yet. Press RUN to start the room.",
+     "idle": "Nothing has happened yet. Click Run this room to start the room.",
      "botWho": "The room",
      "userWho": "The player",
      "replyLabel": "Your choice",
@@ -971,33 +971,33 @@
     "errorWords": {
      "name": "Python does not know a box (a variable) with that name. Check the spelling matches the box name on the input( ) line.",
      "type": "You have joined a number onto words with a +. Put the number inside speech marks, or wrap it with str( ).",
-     "badinput": "Python could not read that line. Check three things. A fork line asks its question with two equals signs: ==. Every if, elif and else line ends with a colon. The lines that belong under an if, an elif or an else are pushed in by four spaces.",
+     "badinput": "Python could not read that line. Check three things. A fork line uses two equals signs: ==. Every if, elif and else line ends with a colon. Lines under them start four spaces in.",
      "eof": "Something was opened on that line and never closed. Look for a bracket or a speech mark with no partner.",
-     "unindent": "The lines under the fork are not lined up. Every line that belongs to an if, an elif or an else starts exactly four spaces in — no more and no less.",
-     "timelimit": "Your program was still going after a few seconds, so the website stopped it. Press RUN again. If it happens a second time, tell whoever is in the room.",
+     "unindent": "The lines under the fork are not lined up. Each line under an if, elif or else must start exactly four spaces in.",
+     "timelimit": "Your program was still going after a few seconds, so the website stopped it. Click Run this room again. If it happens a second time, tell your teacher.",
      "other": "Python stopped at the line named above. Read that line again, slowly, and check every bracket and every speech mark."
     },
     "extrasMode": true,
     "kicker": "Extra jobs",
     "intro": "Four extra jobs. They carry no points, and nothing is saved.",
-    "reviewIntro": "**You have already finished this lesson.** These jobs still work, so you can come back and try them any time.",
+    "reviewIntro": "**You have already finished this lesson.** These jobs still work. You can come back and try them any time.",
     "finishLabel": "Is the hour nearly up? Click here to finish the rest of the lesson.",
     "backLabel": "Back to the extra jobs",
     "doneTick": "job done",
-    "howLine": "Move the lines you need into **Your program**, fill in every gap, then press RUN.",
+    "howLine": "Move the lines you need into **Your program**. Fill in every gap, then click Run this room.",
     "trayLabel": "The lines",
     "progLabel": "Your program",
     "trayEmpty": "Every line has been moved across.",
     "progEmpty": "Nothing is here yet. Click or drag a line across from The lines.",
-    "lockedNote": "RUN switches on as soon as there is at least one line in Your program.",
-    "blankEmptySay": "One of the gaps is still empty. Type something into it, then press RUN again.",
+    "lockedNote": "Run this room switches on once Your program has a line in it.",
+    "blankEmptySay": "One of the gaps is still empty. Type something into it, then click Run this room again.",
     "matchedSay": "Your room works.",
-    "notYetSay": "Your room is not working yet. Read the console, find the first line that is not right, and fix that one.",
+    "notYetSay": "Your room is not working yet. Read the console. Find the first line that is not right, and fix it.",
     "targetLead": "This is what your program should print:",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
     "allDoneLabel": "All four jobs are done — carry on with the lesson",
-    "allDoneSay": "**All four jobs are done.** Nothing here was marked and nothing was saved, so there is nothing left to do on this screen.",
+    "allDoneSay": "**All four jobs are done.** Nothing here was marked, and nothing was saved. Click the button below to carry on with the lesson.",
     "help": "Every job here is extra. None carries points, and nothing is saved. Pick one from the list. The button at the bottom carries on with the lesson.",
     "builds": [
      {
@@ -1006,7 +1006,7 @@
       "title": "Job 1 — the password door",
       "whiff": "A door that opens for one exact word, and stays shut for everything else.",
       "goalLine": "Build a door that opens only when the player types the password you choose.",
-      "brief": "This is a fork with one road and an else. The password is a word you choose. The two equals signs, ==, check whether what the player typed is EXACTLY that word, capital letters included.",
+      "brief": "This fork has one road and an else. The password is a word you choose. The two equals signs, ==, check if the player typed exactly that word. Capital letters count.",
       "lines": [
        {
         "t": "print(\"A door with a keypad. It wants a word.\")"
@@ -1046,16 +1046,16 @@
         "=="
        ]
       },
-      "matchedSay": "It runs. Try the password, then run it again and try the same word with a capital letter. The two equals signs only match the exact word, capital letters included.",
-      "runCheckedSay": "The password is yours, so this card cannot tell you what to expect. Press RUN, type the password, then run it again and type something else."
+      "matchedSay": "It runs. Try the password. Then run it again and try the same word with a capital letter. The two equals signs only match the exact word, capital letters included.",
+      "runCheckedSay": "The password is yours, so this card cannot tell you what to expect. Click Run this room and type the password. Then run it again and type something else."
      },
      {
       "id": "j2x4-fourth",
       "chat": true,
       "title": "Job 2 — four roads",
       "whiff": "A room with four roads: if, elif, another elif, and else.",
-      "goalLine": "Add a third word and a third road to this room, so it has four roads in all.",
-      "brief": "A room can have as many elif roads as you like. Python checks them from the top and takes the FIRST one whose word matches.",
+      "goalLine": "Add a third word and a third road, so the room has four roads.",
+      "brief": "A room can have as many elif roads as you like. Python checks them from the top and takes the first one whose word matches.",
       "fixedTop": [
        "print(\"You are in the gym. The lights hum.\")",
        "choice = input(\"Do you take the ball, the rope or the ____? Type ball, rope or ____.\")",
@@ -1126,16 +1126,16 @@
         "else:"
        ]
       },
-      "matchedSay": "Your room has four roads now, and Python takes the first one whose word matches.",
-      "runCheckedSay": "The third word is yours, so this card cannot tell you what to expect. Press RUN and try all three words. Then try a word that is not in the question."
+      "matchedSay": "Your room has four roads now. Python takes the first one whose word matches.",
+      "runCheckedSay": "The third word is yours, so this card cannot tell you what to expect. Click Run this room and try all three words. Then try a word the question does not offer."
      },
      {
       "id": "j2x4-name",
       "chat": true,
       "title": "Job 3 — the player's name",
       "whiff": "Ask the player's name first, and use it in the story.",
-      "goalLine": "Ask the player's name before the question, and put it into what the room says.",
-      "brief": "Asking the player's name and using it is what you learned in Lesson 3. Now it goes inside a room. input( ) keeps the name in a box (a variable), and the + sign joins the name onto words.",
+      "goalLine": "Ask the player's name before the question, then use it in the story.",
+      "brief": "In Lesson 3, you asked the player's name and used it. Now you do it inside a room. input( ) keeps the name in a box (a variable). The + sign joins the name onto words.",
       "lines": [
        {
         "t": "name = input(\"Before we start — what is your name?\")"
@@ -1173,11 +1173,11 @@
        "usesReplies": [
         0
        ],
-       "repliesSay": "The room ran to the end, but the name the player typed never came back out. Look for a line where name is inside speech marks: that line prints the word name, not the player's name. Put it back on the left and use the line where name has no speech marks."
+       "repliesSay": "The room ran, but the player's name never appeared. One line has name in speech marks, so it prints the word name. Take the speech marks off name."
       },
       "matchedSay": "It works, and the room used the name the player typed.",
-      "notYetSay": "Not yet. If the room printed the word name instead of the name you typed, look for a line where name is inside speech marks — that line is the mistake.",
-      "runCheckedSay": "The name is whatever you type, so this card cannot tell you the exact words to expect. Press RUN, type a name, then type sit.",
+      "notYetSay": "Not yet. Look at what the room printed. If it printed the word name, one line has name inside speech marks. Take the speech marks off name.",
+      "runCheckedSay": "You type the name, so this card cannot tell you what to expect. Click Run this room, type a name, then type sit.",
       "_provenance": "DFM 197 14 Sep 2026: usesReplies true → [0] — a fork room never echoes the CHOICE word, so \"every reply must come back out\" could not be passed; the NAME (reply 0) is what the job is about"
      },
      {
@@ -1187,7 +1187,7 @@
       "staged": false,
       "title": "Job 4 — a room from nothing",
       "whiff": "Write a whole room yourself, from nothing. There are no ready-made lines this time.",
-      "goalLine": "Write a whole room from nothing: a place, one question, two roads and an else.",
+      "goalLine": "Write a room from nothing: a place, one question, two roads and an else.",
       "brief": "There are no lines to click this time. If you get stuck, the Show me the shape button is still there.",
       "editor": {
        "title": "Your room",
@@ -1219,17 +1219,17 @@
         "else:",
         "NEXT: door"
        ],
-       "usesSay": "It ran, but a whole room needs a question with input( ), an if road, an else road, and a NEXT: door line on every road."
+       "usesSay": "It ran, but something is missing. Your room needs a question with input( ). It needs an if road and an else road. Each road needs a NEXT: door line."
       },
       "matchedSay": "You wrote a whole room from nothing. It is a real program, and you wrote every word of it.",
-      "runCheckedSay": "Every word here is yours, so this card cannot tell you what to expect. Press RUN and play your room."
+      "runCheckedSay": "Every word here is yours, so this card cannot tell you what to expect. Click Run this room and play it."
      }
     ],
     "chatPrints": true,
     "job": "Try an extra job if you have time. You do not have to.",
     "showMe": [
      "Click a job in the list to open it.",
-     "Build it, then click RUN this room.",
+     "Build it, then click Run this room.",
      "To try another job, click Back to the extra jobs."
     ]
    }
@@ -1247,7 +1247,7 @@
     "items": [
      {
       "id": "j2x4-1",
-      "stem": "Saoirse's room prints \"You found the key!\" whatever the player types — trolley, window, even banana. What is the most likely mistake?",
+      "stem": "Saoirse's room prints \"You found the key!\" whatever the player types. It does this for trolley, window and even banana. What is the most likely mistake?",
       "options": [
        "The if and elif lines, or the lines pushed in under them, are wrong",
        "The input( ) line is missing from the top of the room",
@@ -1256,7 +1256,7 @@
       ]
      }
     ],
-    "help": "This is one marked question about the fork you built today. You are told whether you were right, and why, at the very end of the lesson — not straight away.",
+    "help": "This is one marked question about the fork you built today. You find out if you were right, and why, when the lesson ends.",
     "job": "Answer one marked question on your own.",
     "showMe": [
      "Click Ready.",
@@ -1284,8 +1284,8 @@
       "if choice == \"left\":"
      ]
     },
-    "doneText": "Correct. The question comes first, then the fork checks the answer, and each road's line is pushed in under its own if or else.",
-    "help": "Click a line in The lines to move it into Your program, or drag it across. Press Check my program when you are sure. You get one go.",
+    "doneText": "Correct. The question comes first, then the fork checks the answer. Each road's line is pushed in under its own if or else.",
+    "help": "Click or drag a line from The lines into Your program. Click Check my program when you are sure. You get one go.",
     "pre": true,
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
@@ -1316,11 +1316,11 @@
    "title": "How did it go?",
    "minutes": 2,
    "config": {
-    "alreadyFiled": "You have already sent this to your teacher. You can read back through it as often as you like, and nothing you click now will change what you sent.",
-    "offlineSay": "The internet has dropped out. Your answers are saved on this computer and will send on their own when it comes back. The lesson is finished.",
+    "alreadyFiled": "You have already sent this to your teacher. You can read it as often as you like. Nothing you click now will change what you sent.",
+    "offlineSay": "The internet has dropped out. Your answers are saved on this computer. They will send on their own when it comes back. The lesson is finished.",
     "difficulty": true,
     "comment": true,
-    "help": "Under each sentence, click the button that says how today really went. Then, at the bottom of the screen, click the button that says how hard the hour felt, and write a comment if you want to. Only your teacher reads the comment. Press Send when every part is done.",
+    "help": "Under each sentence, click the button that says how today really went. At the bottom, click the button that says how hard the hour felt. You can also write a comment if you want to. Only your teacher reads the comment. When every part is done, click Send & finish.",
     "statements": [
      "I can write if and else lines for two roads.",
      "I can add a third road with elif.",

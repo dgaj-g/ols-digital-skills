@@ -34,7 +34,7 @@
     ],
     "video": null,
     "cta": "Open the Case Board",
-    "help": "This card is only for reading. In 1947, engineers found a real moth stuck inside a computer. Ever since, a BUG has meant a mistake in a program. QA means Quality Assurance: checking a game works before players get it. Last night, OLS GAMES released Shark Attack, and players found four bugs. Each complaint is called a TICKET. Today you read the code, test it and fix each bug. When the writing finishes, press the button at the bottom.",
+    "help": "This card is only for reading. In 1947, engineers found a real moth inside a computer. Since then, a bug has meant a mistake in a program. QA means Quality Assurance: checking a game works before players get it. Last night, OLS Games released Shark Attack. Players found four bugs. Each complaint is called a ticket. Today you read the code, test it and fix each bug. When the writing finishes, click Open the Case Board.",
     "job": "Read what today is about, then click Open the Case Board.",
     "showMe": [
      "Read the words as they appear.",
@@ -56,12 +56,12 @@
    "config": {
     "title": "The Case Board",
     "intro": "Each case is one bug. Close every case like this:",
-    "introSolo": "On your own today: you play AND fix. Close every case like this:",
+    "introSolo": "On your own today, you play and fix. Close every case like this:",
     "pairNote": "Player plays. Engineer moves the blocks. Swap jobs each case.",
     "getgame": {
      "url": "https://scratch.mit.edu/projects/editor/",
      "file": "assets/games/shark-attack-broken-edition.sb3",
-     "intro": "Detectives study the REAL thing. Open the broken game on your own screen:",
+     "intro": "Detectives look at the real game for themselves. Open the broken game on your own screen:",
      "steps": [
       {
        "icon": "⬇️",
@@ -86,7 +86,7 @@
       {
        "icon": "🗂️",
        "title": "Look around",
-       "text": "Click each sprite. Its blocks are its SCRIPTS."
+       "text": "Click each sprite (character) to see its blocks."
       }
      ],
      "confirm": "The broken game is open in Scratch and I can see its code"
@@ -95,7 +95,7 @@
      "title": "Reading Someone Else's Code",
      "src": "assets/video/l4/l4-tutorial.mp4",
      "poster": "assets/video/l4/l4-poster.jpg",
-     "fallback": "If the film won't load, don't worry — your teacher's demonstration covers everything it shows, and the cards on this screen walk you through the rest.",
+     "fallback": "If the film won't load, don't worry. Your teacher's demonstration shows what is in the film. The cards on this screen explain what to do.",
      "chapters": [
       {
        "t": 0,
@@ -124,20 +124,20 @@
       "stars": 1,
       "spanners": 1,
       "player": "FinnTastic_11",
-      "ticket": "My shark won’t swim RIGHT. Left, up, down all work. One star.",
-      "symptom": "Click the green flag. Press the RIGHT arrow. Then try the other three arrows.",
-      "look": "Open the Shark’s scripts. What do all the WORKING arrow scripts have on top?",
+      "ticket": "My shark won’t swim right. Left, up and down all work. One star.",
+      "symptom": "Click the green flag. Press the right arrow. Then try the other three arrows.",
+      "look": "Open the Shark’s scripts. What do all the working arrow scripts have on top?",
       "logHint": "The right-arrow script had no… so I…",
       "replay": "Click the flag. Swim a full lap, using all four arrows.",
       "replayConfirm": "Full lap swum — all four arrows work",
       "clue": {
-       "free": "Re-read the ticket. Which arrows work? Which ONE doesn’t? That tells you which script to check. Can’t see every stack? Click the minus (–) button at the bottom right of the code area.",
-       "consult": "Ask another agency — another detective pair — that has CLOSED Case 01. One question, detective to detective. (Your teacher also solved this one at the front.)",
-       "consultSolo": "No other agencies are on shift today — you are the whole QA team. If re-reading the ticket didn’t crack it, go straight to HQ’s clue below.",
-       "hq": "The bug lives on the SHARK. Compare the very TOP of each arrow script."
+       "free": "Re-read the ticket. Which arrow doesn’t work? Check that arrow’s script. Can’t see every stack of blocks? Click the minus (–) button at the bottom right of the code area.",
+       "consult": "Ask another pair of detectives who have closed Case 01. You can ask them one question. Your teacher also solved this case at the front of the class.",
+       "consultSolo": "No other detective pairs are working today. You are the whole bug-finding team. Stuck after re-reading the ticket? Click the button for HQ’s clue below.",
+       "hq": "The bug is in the Shark sprite. Compare the top block of each arrow script."
       },
       "mechanicSteps": [
-       "The top block of a stack is a HAT BLOCK.",
+       "The top block of a stack is a hat block.",
        "It has a curved top. With no hat, nothing runs.",
        "Click Events (yellow) and find ‘when space key pressed’.",
        "Drag it onto the right-arrow stack until it snaps on.",
@@ -156,17 +156,17 @@
       "stars": 2,
       "spanners": 2,
       "player": "ChompChamp07",
-      "ticket": "I can HEAR the bite, but the score sits on 0. It’s eating my points!",
+      "ticket": "I can hear the bite, but the score stays on 0. I get no points!",
       "symptom": "Click the green flag. Steer the shark onto the fish. Listen for the bite, then check the score.",
-      "look": "Find the script that runs when the fish is eaten. Which NUMBER is wrong?",
+      "look": "Find the script that runs when the fish is eaten. Which number is wrong?",
       "logHint": "The change-score block said… so I…",
       "replay": "Three times: click the flag, eat the fish, check the score is 1.",
       "replayConfirm": "Three restarts, a clean point every time — the scoreboard tells the truth",
       "clue": {
-       "free": "Re-read the ticket. The bite HAPPENS: the sound plays and the fish vanishes. So the eating works. What is the one thing that never moves?",
-       "consult": "Ask an agency that has CLOSED Case 02 — one question only, detective to detective. Nobody near you has closed it yet? Go straight to HQ’s clue below.",
-       "consultSolo": "No other agencies are on shift today — you are the whole QA team. If re-reading the ticket didn’t crack it, go straight to HQ’s clue below.",
-       "hq": "The bug lives on the FISH. Look in the ‘when I start as a clone’ script."
+       "free": "Re-read the ticket. The bite does happen: the sound plays and the fish vanishes. So eating works. What is the one thing that does not change?",
+       "consult": "Ask another pair of detectives who have closed Case 02. You can ask them one question. Has nobody closed it yet? Then click HQ’s clue button below.",
+       "consultSolo": "No other detective pairs are working today. You are the whole bug-finding team. Stuck after re-reading the ticket? Click the button for HQ’s clue below.",
+       "hq": "The bug is in the Fish sprite. Look in the script that starts with ‘when I start as a clone’."
       },
       "img": {
        "src": "assets/img/l4/evidence-c2.png",
@@ -188,24 +188,24 @@
       "stars": 1,
       "spanners": 3,
       "player": "SharkSnackSara",
-      "ticket": "One fish. ONE. I ate it, then swam round an empty ocean. Where did they GO?",
+      "ticket": "Only one fish came. I ate it, then the ocean stayed empty. Where are the rest?",
       "symptom": "Click the green flag and eat the first fish. Keep playing while you count to ten. Do new fish arrive?",
-      "look": "Find the script that makes each new fish (a CLONE). How many does it make?",
+      "look": "Find the script that makes new fish (clones). How many does it make?",
       "logHint": "The fish-maker script only ran… so I…",
       "replay": "Click the flag and play for twenty seconds. Count five new fish.",
       "replayConfirm": "Fish kept coming the whole time",
       "clue": {
-       "free": "Re-read the ticket. The FIRST fish was fine. The fish after it never show up. Which script's whole job is making fish? Every swimming fish is a copy of the Fish in the sprite list.",
-       "consult": "Ask an agency — another detective pair — that has already CLOSED Case 03. One question, so make it a good one. Nobody in the room has closed it yet? Skip this step and go straight to HQ’s clue below.",
-       "consultSolo": "No other agencies are on shift today — you are the whole QA team. If re-reading the ticket didn’t crack it, go straight to HQ’s clue below.",
-       "hq": "The bug lives on the FISH. It is in the ‘when green flag clicked’ script, not the clone one."
+       "free": "Re-read the ticket. Only one fish came, and then no more fish came. Every swimming fish is a copy (a clone) of the Fish sprite. Which script makes the copies?",
+       "consult": "Ask another pair of detectives who have closed Case 03. You can ask them one question. Has nobody closed it yet? Then click HQ’s clue button below.",
+       "consultSolo": "No other detective pairs are working today. You are the whole bug-finding team. Stuck after re-reading the ticket? Click the button for HQ’s clue below.",
+       "hq": "The bug is in the Fish sprite. It is in the ‘when green flag clicked’ script. It is not in the ‘when I start as a clone’ script."
       },
       "mechanicSteps": [
        "Keep the hide block on top — it belongs there.",
        "Drag the blocks inside repeat out to empty space.",
        "Drag the empty repeat onto the block list. It disappears.",
        "Drop a forever block under the hide block.",
-       "Drag your blocks back INSIDE the forever block’s mouth.",
+       "Drag the loose blocks into the forever block’s C-shaped gap.",
        "A white shadow line shows where they will land."
       ],
       "img": {
@@ -221,23 +221,23 @@
       "stars": 2,
       "spanners": 4,
       "player": "OceanOlivia",
-      "ticket": "Every time I start, the screen is WHITE. The sea strolls in late!",
-      "symptom": "Click the green flag and watch ONLY the very first second. Then click it again. And again. Does the same wrong thing happen every time?",
-      "look": "This bug lives on the STAGE. Click the Stage panel, far right. What shows first?",
+      "ticket": "Every time I start, the screen is white. The sea shows up late!",
+      "symptom": "Click the green flag and watch only the first second. Click it two more times. Does the same wrong thing happen every time?",
+      "look": "Click the Stage box beside the sprite list. Which backdrop picture shows first?",
       "logHint": "The script switched to… before… so I…",
       "replay": "Click the flag three times. The ocean must be there instantly.",
       "replayConfirm": "Three starts, three instant oceans",
       "clue": {
-       "free": "Re-read the ticket. The sea is not missing — it ‘strolls in late’. So it does arrive. Watch the very first second again and say exactly what you see, in order.",
-       "consult": "Ask an agency that has CLOSED Case 04 — one question, detective to detective. First pair to reach it? Take HQ’s clue below — no shame in it.",
-       "consultSolo": "No other agencies are on shift today — you are the whole QA team. If re-reading the ticket didn’t crack it, go straight to HQ’s clue below.",
+       "free": "Re-read the ticket. The sea shows up late, so it does arrive. Watch the first second again. Say out loud what you see, in the order it happens.",
+       "consult": "Ask another pair who closed Case 04. You can ask them one question. Are you the first pair here? Being first is fine. Click the button for HQ’s clue below.",
+       "consultSolo": "No other detective pairs are working today. You are the whole bug-finding team. Stuck after re-reading the ticket? Click the button for HQ’s clue below.",
        "hq": "The first switch block shows ‘backdrop1’: a blank white screen."
       },
       "mechanicSteps": [
        "To change a backdrop, click the switch block’s white arrow.",
        "Pick from the list, like Case 01’s key menu.",
        "To delete a block, drag it onto the blocks list.",
-       "Careful: dragging a block lifts every block UNDER it too.",
+       "Careful: dragging a block lifts every block under it too.",
        "Put back the blocks you want to keep."
       ],
       "img": {
@@ -253,8 +253,8 @@
      "name": "The Jellyfish Job",
      "stars": 5,
      "player": "DeepSeaDara",
-     "ticket": "Five stars! But NOTHING can hurt you. Add something to dodge.",
-     "job": "Click ‘Choose a Sprite’ and search ‘Jellyfish’. Build the blocks in the picture. Want more? Add your own change, like a speed-up.",
+     "ticket": "Five stars! But nothing can hurt you. Add something to dodge.",
+     "job": "Click ‘Choose a Sprite’, search ‘Jellyfish’, then build the blocks in the picture.",
      "img": "assets/img/l4/stretch-jellyfish.png",
      "test": "Dodge it, then swim into it. The game should freeze.",
      "confirm": "Danger installed — touching the jellyfish ends the game",
@@ -263,10 +263,10 @@
      "lockedNote": "Write a full sentence first.",
      "sealedRibbon": "SEALED UNTIL CASE 01 CLOSES"
     },
-    "stretchNudge": "Your fixed game has gone back to the players — but one five-star request is still pinned to the board. Take the job, or finish for today?",
+    "stretchNudge": "Your fixed game has gone back to the players. One five-star request is still pinned to the board. Take the job, or finish for today?",
     "rc": {
      "title": "The whole-game check",
-     "text": "Play the WHOLE game for a minute. Watch all four fixes:",
+     "text": "Play the whole game for a minute. Watch all four fixes:",
      "watch": [
       "All four arrows — swim a full lap.",
       "Eat five fish — the score counts every one.",
@@ -278,7 +278,7 @@
      "lockedNote": "Type your fish count first."
     },
     "ship": {
-     "intro": "Games companies call sending a game out SHIPPING. Ship your fixed game to your Drive:",
+     "intro": "Games companies call sending a game out ‘shipping’. Ship your fixed game to your Drive:",
      "kinds": [
       "sb3"
      ],
@@ -302,29 +302,29 @@
      ],
      "checkLabel": "Check my Drive",
      "skipLabel": "Sign off without the Drive copy",
-     "skipText": "If HQ still cannot see your Drive, you can sign off without the copy. Tell your teacher in class — they can look in your Drive with you.",
+     "skipText": "HQ still cannot see your Drive? Click Sign off without the Drive copy. Tell your teacher in class. Your teacher can check your Drive with you.",
      "missText": "Your new .sb3 file is not in DT Work yet. Check you saved it and dragged it in. Then click Check my Drive.",
      "noFolderText": "Your Drive has no DT Work folder inside School yet. Make one inside School. Then click Check my Drive."
     },
     "boardTip": "Lost your game? Nothing is broken. Reload the Scratch tab. Click File, then ‘Load from your computer’. Pick the .sb3 file again.",
-    "help": "The board is your home screen. Start with Evidence Intake: it gives you the broken game. A sprite is one character or thing in the game, like the Shark. Click a sprite to see its scripts. Its SCRIPTS are the stacks of blocks that tell it what to do. A CLONE is a temporary copy of a sprite, made while the game runs. Then open the TRAINING case. The other three cases open after it, in any order. Every case: see the bug, read the code, fix one thing, log it, re-play. Your case log is one sentence: what was wrong and what you changed. A written log and a ticked re-play close the case. Stuck on a case? Open the help steps on the card. The first help steps are free. The last clue from HQ, the company’s head office, turns your stamp silver. A silver case still counts. The website cannot see inside Scratch, so only tick what you saw. The release desk sends the fixed game back to the players. Chapter 3 of the film is worth watching again.",
+    "help": "The board is your home screen. Start with Evidence Intake: it gives you the broken game. A sprite is one thing in the game, like the Shark. Click a sprite to see its scripts. Scripts are the stacks of blocks that tell it what to do. A clone is a copy of a sprite, made while the game runs. Then open the training case, Case 01. The other three cases open after it, in any order. In every case, see the bug, read the code and fix one thing. Then write your case log and play the game again. Your case log is one sentence: what was wrong and what you changed. A written log and a ticked re-play close the case. Stuck? On the card, click the button that says “Need a clue? Open the clue steps”. The first clues are free. The last clue comes from HQ, the company’s head office. HQ’s clue turns your gold stamp silver, but a silver case still counts. The website cannot see inside Scratch, so only tick what you saw. The Release Desk sends the fixed game back to the players. Chapter 3 of the film is worth watching again.",
     "introSteps": [
-     "Play the game and SEE the bug.",
-     "Read the code. Find the ONE wrong thing.",
+     "Play the game and see the bug.",
+     "Read the code. Find the one wrong thing.",
      "Fix that one thing in Scratch.",
-     "Write your CASE LOG: one sentence saying what was wrong.",
-     "Play again. Tick only if you SAW it work."
+     "Case log: write what was wrong and what you changed.",
+     "Play again. Tick only if you saw it work."
     ],
     "logLead": "Fix it in Scratch. Then write your case log below: **what was wrong** and **what you changed**.",
     "proofNote": "Only tick if you saw it work.",
     "lockedNote": "Write your case log first.",
-    "nudgeShort": "Your log needs both halves in one sentence: what was wrong, and what you changed.",
-    "nudgeOwnWords": "Say it in your OWN words — the grey line in the box is only a starter.",
+    "nudgeShort": "Write one sentence with both halves: what was wrong and what you changed.",
+    "nudgeOwnWords": "Say it in your own words. The grey line in the box is only a starter.",
     "clueButton": "Need a clue? Open the clue steps",
     "clueStep1Head": "Clue 1 (free)",
     "clueStep2Head": "Clue 2 (free) — ask another pair",
     "clueHqButton": "Clue 3 — show HQ's clue. This case then stamps silver, not gold.",
-    "clueSilverNote": "You took HQ's clue, so this case stamps SILVER when it closes. A silver case still counts — solve the next one without the clue for GOLD.",
+    "clueSilverNote": "You took HQ's clue, so this case stamps silver when it closes. Silver still counts. Solve the next one without the clue for gold.",
     "handbookNote": "Come back to this film any time. Chapter 3 helps most while you are working on a case.",
     "sealedNoKit": "SEALED UNTIL YOU HAVE THE GAME",
     "sealedRibbon": "SEALED UNTIL CASE 01 CLOSES",
@@ -452,7 +452,7 @@
       "job": "Fix this bug in Scratch. Write your case log, then tick.",
       "showMe": [
        "Read the ticket. Play the game to see the bug.",
-       "Find the ONE wrong thing in the code.",
+       "Find the one wrong thing in the code.",
        "Fix it in Scratch.",
        "Write your case log in the box.",
        "Play again. Then click the tick box."
@@ -570,6 +570,263 @@
    }
   },
   {
+   "id": "extras",
+   "engine": "items",
+   "title": "Extra jobs",
+   "minutes": 0,
+   "config": {
+    "extrasMode": true,
+    "kicker": "Optional — extra jobs",
+    "title": "Extra jobs",
+    "intro": "Your main work is saved. These jobs are extra and give no points. Do as many as you like before the lesson ends.",
+    "reviewIntro": "You have finished this lesson. You can open these extra jobs again at any time.",
+    "finishLabel": "Nearly time up? Click here to finish the rest of the lesson.",
+    "backLabel": "Back to the extra jobs",
+    "scoreTick": "{right} of {total} right",
+    "scoreLine": "You got {right} of {total} right.",
+    "doneSay": "Pick another job from the list, or finish the rest of the lesson.",
+    "allDoneLabel": "Finish the rest of the lesson",
+    "allDoneSay": "You have done every extra job.",
+    "job": "Try an extra job if you have time. You do not have to.",
+    "help": "Each job is five questions. Click an answer. You see straight away if it is right, and why.",
+    "showMe": [
+     "Click a job in the list to open it.",
+     "Click an answer, read the reason, then click Next.",
+     "Time nearly up? Click the \"Nearly time up?\" button."
+    ],
+    "jobs": [
+     {
+      "id": "pr",
+      "title": "Predict It",
+      "whiff": "Read the Scratch code. What will happen?",
+      "items": [
+       {
+        "id": "e14pr-1",
+        "stem": "Read this Scratch script:\n`when green flag clicked → say Hello! for 2 seconds`\nWhat happens when you click the green flag?",
+        "options": [
+         "The sprite says Hello! for 2 seconds",
+         "Nothing happens",
+         "The sprite moves across the stage",
+         "The sprite says Hello! and never stops"
+        ]
+       },
+       {
+        "id": "e14pr-2",
+        "stem": "Read this Scratch script:\n`when right arrow key pressed → change x by 10`\n(x is how far across the stage the sprite is.)\nYou press the right arrow 3 times. Where does the sprite end up?",
+        "options": [
+         "30 to the right of where it started",
+         "10 to the right of where it started",
+         "3 to the right of where it started",
+         "30 to the left of where it started"
+        ]
+       },
+       {
+        "id": "e14pr-3",
+        "stem": "Read this Scratch script:\n`when green flag clicked → set score to 0 → forever [ change score by 1 → wait 1 seconds ]`\nWhat is the score about 5 seconds after you click the green flag?",
+        "options": [
+         "About 5",
+         "0",
+         "1",
+         "About 100"
+        ]
+       },
+       {
+        "id": "e14pr-4",
+        "stem": "Read this Scratch script:\n`when this sprite clicked → hide`\nWhat happens when you click the sprite?",
+        "options": [
+         "It disappears from the stage",
+         "It moves to the middle",
+         "It says the word hide",
+         "Nothing happens"
+        ]
+       },
+       {
+        "id": "e14pr-5",
+        "stem": "Read this Scratch script:\n`when green flag clicked → go to x: 0 y: 0`\n(x is how far across the stage the sprite is. y is how far up or down the stage the sprite is.)\nWhere does the sprite go?",
+        "options": [
+         "The middle of the stage",
+         "The top left corner",
+         "Off the edge of the stage",
+         "Nowhere: it stays put"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sp",
+      "title": "Spot the Bug",
+      "whiff": "Each question has one bug. Find it.",
+      "items": [
+       {
+        "id": "e14sp-1",
+        "stem": "The cat should move right when you press the right arrow.\n`when right arrow key pressed → change x by -10`\n(x is how far across the stage the sprite is.)\nWhat is the bug?",
+        "options": [
+         "-10 moves it left. It should be 10",
+         "The key should be the space key",
+         "It needs a forever loop",
+         "There is no bug"
+        ]
+       },
+       {
+        "id": "e14sp-2",
+        "stem": "The score should go up when the shark eats a fish.\n`if <touching Fish?> then [ change score by 0 ]`\nWhat is the bug?",
+        "options": [
+         "The `change score by 0` block adds nothing. The 0 should be 1.",
+         "Fish should be Shark",
+         "The if should be a wait",
+         "There is no bug"
+        ]
+       },
+       {
+        "id": "e14sp-3",
+        "stem": "A fish should disappear when it is eaten, but it stays on the stage. Which block is missing?",
+        "options": [
+         "hide",
+         "show",
+         "say",
+         "go to x: 0 y: 0"
+        ]
+       },
+       {
+        "id": "e14sp-4",
+        "stem": "The shark should keep checking if it touches a fish. It only checks once. What is missing?",
+        "options": [
+         "A forever loop around the check",
+         "A second sprite",
+         "A wait block",
+         "A new costume"
+        ]
+       },
+       {
+        "id": "e14sp-5",
+        "stem": "A timer should count down once a second, but it counts much too fast.\n`forever [ change timer by -1 → wait 0.1 seconds ]`\nWhat is the bug?",
+        "options": [
+         "The wait should be 1 second",
+         "The change should be +1",
+         "It needs a hide block",
+         "There is no bug"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "ts",
+      "title": "Test Like a Detective",
+      "whiff": "How do good testers find bugs?",
+      "items": [
+       {
+        "id": "e14ts-1",
+        "stem": "What should you do before you change any code?",
+        "options": [
+         "Run it and see what really goes wrong",
+         "Add new blocks to the script",
+         "Change some blocks and hope",
+         "Start a new project"
+        ]
+       },
+       {
+        "id": "e14ts-2",
+        "stem": "What is a prediction?",
+        "options": [
+         "Saying what you think will happen before you test",
+         "Fixing the code",
+         "The score at the end",
+         "A type of sprite"
+        ]
+       },
+       {
+        "id": "e14ts-3",
+        "stem": "You changed one block and the bug has gone. What should you do next?",
+        "options": [
+         "Test again to check nothing else broke",
+         "Stop testing straight away",
+         "Change five more blocks",
+         "Give the game to players straight away"
+        ]
+       },
+       {
+        "id": "e14ts-4",
+        "stem": "Why change only one thing at a time?",
+        "options": [
+         "So you know which change fixed it",
+         "Because Scratch only lets you change one",
+         "To make the game slower",
+         "It does not matter"
+        ]
+       },
+       {
+        "id": "e14ts-5",
+        "stem": "A bug only happens some of the time. What is the best test?",
+        "options": [
+         "Run it several times and note when it goes wrong",
+         "Run it once",
+         "Wait for it to go away",
+         "Change the costume"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "bw",
+      "title": "Bug Words",
+      "whiff": "Five words every bug fixer needs.",
+      "items": [
+       {
+        "id": "e14bw-1",
+        "stem": "What is a bug?",
+        "options": [
+         "A mistake in a program that makes it go wrong",
+         "A sprite that looks like an insect",
+         "A type of Scratch block",
+         "A block that makes a sprite move"
+        ]
+       },
+       {
+        "id": "e14bw-2",
+        "stem": "What is debugging?",
+        "options": [
+         "Finding and fixing bugs",
+         "Adding new sprites",
+         "Making the game harder",
+         "Saving the project"
+        ]
+       },
+       {
+        "id": "e14bw-3",
+        "stem": "What does the green flag do in Scratch?",
+        "options": [
+         "It starts the game",
+         "It saves the project",
+         "It stops the game",
+         "It makes a new sprite"
+        ]
+       },
+       {
+        "id": "e14bw-4",
+        "stem": "What does the red stop sign do in Scratch?",
+        "options": [
+         "It stops every script",
+         "It starts the game",
+         "It saves the game",
+         "It hides the sprite"
+        ]
+       },
+       {
+        "id": "e14bw-5",
+        "stem": "What is a sprite?",
+        "options": [
+         "A character or object that scripts control",
+         "The background",
+         "A type of loop",
+         "A bug"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
    "id": "exit",
    "engine": "exitcheck",
    "title": "Exit Check",
@@ -579,20 +836,20 @@
     "items": [
      {
       "id": "ex4-1",
-      "stem": "A sprite's script never runs when the green flag is clicked. What's the MOST likely reason?",
+      "stem": "A sprite's script never runs when the green flag is clicked. What is the most likely reason?",
       "options": [
        "The sprite is too small",
        "The costume hasn't been chosen",
-       "There's no green-flag hat block on that script",
+       "That script has no green-flag hat block",
        "The code is at the bottom of the workspace"
       ]
      },
      {
       "id": "ex4-2",
-      "stem": "Your partner says: 'Fixed it! I saw one fish get eaten and the score moved.' What does a real QA tester do next?",
+      "stem": "Your partner saw one fish get eaten and the score go up. 'Fixed it!' they say. What does a real QA tester do next?",
       "options": [
-       "Stamp it CASE CLOSED — it worked once",
-       "Re-play it and watch the fix work at least three times before closing the case",
+       "Close the case now — it worked once",
+       "Watch the fix work in at least three re-plays",
        "Delete the whole script and rebuild it, just to be safe",
        "Add a few extra blocks so it definitely works"
       ]
@@ -617,7 +874,7 @@
     "intro": "Last one: five real blocks. Two are new: hide makes the sprite invisible, show makes it visible.",
     "item": {
      "id": "ex4-p",
-     "prompt": "When the flag is clicked, the sprite gets into position without the player seeing it move, then appears in the middle of the screen and animates by changing costume forever.",
+     "prompt": "When the flag is clicked, the sprite moves to the middle without being seen. Then it appears and changes costume forever.",
      "blocks": [
       "forever [ next costume + wait 0.2 seconds ]",
       "show",
@@ -626,13 +883,13 @@
       "go to x: 0  y: 0"
      ]
     },
-    "help": "Click blocks from the tray into your program, in the order the sentence says. Hide makes the sprite invisible. Show makes it visible again. Check when you are sure. If the order is wrong, you are shown the working order.",
+    "help": "Click the blocks in the order the card describes. The hide block makes a sprite invisible. The show block brings it back. Then click Check my program. If you are wrong, you will see the right order.",
     "doneText": "Correct — that program does exactly what the card asked.",
     "introKicker": "Exit check — part 2",
-    "job": "Put five blocks in the order the sentence describes.",
+    "job": "Put five blocks in the order the card describes.",
     "showMe": [
      "Click Ready.",
-     "Click each block in the order the sentence says.",
+     "Click each block in the order the card says.",
      "Click Check my program when you are sure."
     ],
     "after": {
@@ -657,7 +914,7 @@
     ],
     "difficulty": true,
     "comment": true,
-    "help": "Click the button under each sentence that says how today really went, then the one that says how it felt. The comment box goes to your teacher and nobody else. Everyone finishes this screen before leaving.",
+    "help": "Click one button under each sentence. Be honest. Then click Easy, Just right or Tricky to say how today felt. Only your teacher can read what you write in the comment box. Click Send & finish before you leave.",
     "job": "Tell your teacher honestly how today went.",
     "showMe": [
      "Click one button under each sentence.",
@@ -668,5 +925,5 @@
    }
   }
  ],
- "keysEnc": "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"
+ "keysEnc": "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"
 }

@@ -94,8 +94,8 @@ function listCards(ch) {
     if (c.stretch) rung('stretch', c.stretch);
     const u = c.unplugged;
     /* the unplugged card's title is its kicker (not counted); its heading is the engine's own line */
-    if (u) { add('unplugged', ['No screens yet — you two ARE the circuit'], [L(u.lines)]);
-      if (u.soloLines) add('unplugged solo', ['No screens yet — today YOU are the whole circuit'], [L(u.soloLines)]); }
+    if (u) { add('unplugged', ['No screens yet — you two are the circuit'], [L(u.lines)]);
+      if (u.soloLines) add('unplugged solo', ['No screens yet — today you are the whole circuit'], [L(u.soloLines)]); }
   }
   if (ch.engine === 'tour') (c.stops || []).forEach((s, k) => add('stop ' + (k + 1), [s.title, s.text || s.body]));
   if (ch.engine === 'casework') {
@@ -105,7 +105,7 @@ function listCards(ch) {
       const t = 'case ' + (k + 1) + ' ';
       add(t + 'ticket', [cs.name, cs.ticket, cs.img && cs.img.caption]);
       add(t + '1 see it', [cs.symptom]);
-      add(t + '2 read the code', [cs.look, 'Find the ONE thing wrong — don’t rebuild the whole script.'], [],
+      add(t + '2 read the code', [cs.look, 'Find the one wrong thing. Do not rebuild the whole script.'], [],
         cs.clue ? [cs.clue.free, cs.clue.consult, cs.clue.consultSolo, cs.clue.hq] : []);
       add(t + '3 fix it', [c.logLead], [L(cs.mechanicSteps, 'Doing that in Scratch:')]);
       add(t + '4 re-play', [cs.replay, c.proofNote, c.lockedNote]);

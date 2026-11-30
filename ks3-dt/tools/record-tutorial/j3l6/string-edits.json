@@ -826,8 +826,8 @@
   },
   "story.b3": {
     "from": "You are on the night desk tonight. The facts are in a table of data. You ask the table questions. Then you stamp each headline PRINT or SPIKE. PRINT sends it to the paper. SPIKE throws it out.",
-    "to": "PRINT the true ones. SPIKE the rest. SPIKE means you throw the headline in the bin.",
-    "why": "V85 (16 Nov): the J3 L7 help standard (job line, Stuck? Show me) and the late shift; screens cut to 25 words or fewer; then cold read v85 r1 (both readers failed some lines)",
+    "to": "Stamp PRINT on the true ones. Stamp SPIKE on the rest. SPIKE means you throw the headline in the bin.",
+    "why": "V85 (16 Nov): the J3 L7 help standard (job line, Stuck? Show me) and the late shift; screens cut to 25 words or fewer; then cold read v85 r1 (both readers failed some lines) V104 (29 Nov): says what to stamp on each.",
     "last": true
   },
   "story.readAll": {
@@ -3260,5 +3260,29 @@
     "to": "For example: The NOT rules were hard.",
     "why": "V88 (17 Nov): as front.namePh — the note-for-your-teacher box was empty with no grey example",
     "last": true
+  },
+  "common.outOfTime": {
+    "from": "Time is nearly up. Finish this headline. Then press Finish in the row of parts at the top. The parts you have not done stay open for next time.",
+    "to": "Time is nearly up. Finish this headline. Then press Finish in the row of parts at the top. Unfinished parts stay open for next time.",
+    "last": true,
+    "why": "V104 text pass (29 Nov): every sentence 14 words or fewer"
+  },
+  "c3.h2": {
+    "from": "Write day_no, then BETWEEN, then the first day, then AND, then the last day.",
+    "to": "Write day_no, then BETWEEN, then the first day. Then write AND and the last day.",
+    "last": true,
+    "why": "V104 text pass (29 Nov): every sentence 14 words or fewer"
+  },
+  "late.heads.items.3.ok": {
+    "from": "SPIKE. Teens sleep {a:sleep_hours} hours a night and adults sleep {r:sleep_hours} hours. Teens sleep more, not less.",
+    "to": "SPIKE. Teens sleep {a:sleep_hours} hours a night. Adults sleep {r:sleep_hours} hours. Teens sleep more, not less.",
+    "last": true,
+    "why": "V104 text pass (29 Nov): every sentence 14 words or fewer"
+  },
+  "late.heads.items.11.ok": {
+    "from": "SPIKE. Pet owners average {a:cafe_visits} café visits. Everyone else averages {r:cafe_visits}. The two numbers are almost the same. Pet owners do not visit far more.",
+    "to": "SPIKE. Pet owners average {a:cafe_visits} café visits. Everyone else averages {r:cafe_visits}. The numbers are almost the same, so pet owners do not visit far more.",
+    "last": true,
+    "why": "V104 text pass (29 Nov): every sentence 14 words or fewer"
   }
 }

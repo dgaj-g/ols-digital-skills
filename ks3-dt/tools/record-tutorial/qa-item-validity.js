@@ -65,7 +65,7 @@ const VERDICT_FILES = fs.readdirSync(KS3)
    signed off would let a later edit slip past the judgement it once had. */
 const UNDER_REVIEW = ['j2-01', 'j3-01', 'j2-02', 'j3-02', 'j2-03', 'j3-03', 'j2-04', 'j3-04'];
 const SCORING = ['diagnostic', 'items', 'quiz', 'exit', 'exitcheck'];
-const isConfidence = (it) => /^\s*NO RIGHT ANSWER/i.test(String(it.stem || ''));
+const isConfidence = (it) => /^\s*(?:there is\s+)?no right answer/i.test(String(it.stem || ''));
 
 const FAILS = [];
 const check = (ok, m) => { console.log((ok ? '  PASS  ' : '  FAIL  ') + m); if (!ok) FAILS.push(m); };

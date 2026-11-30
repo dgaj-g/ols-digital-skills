@@ -15,7 +15,7 @@
       { id: 'poster', label: 'The festival poster', min: 3 },
       { id: 'close', label: 'Finish', min: 8 }
     ],
-    common: { ifNoQuotes: 'Words inside an IF need quote marks round them, like "Book her". Numbers and box names do not.', noEq: 'Put = at the start of the sum. Without =, the box shows your typing, not the answer.', fillEmptyOne: '{boxes} is still empty. Drag the square down to {to}, or press Fill down.', fillEmptyMany: '{boxes} are still empty. Drag the square down to {to}, or press Fill down.', next: 'Next', start: 'Start', check: 'Check', fill: 'Fill down', fillPick: 'Click {from} first. Then press Fill down.', fillNow: '{from} is right. Now press Fill down to copy it down to {to}.', back: 'Back', hint: 'Give me a hint', hint2: 'Another hint', hint3: 'Show me the answer', gotIt: 'Got it', tryAgain: 'Try again', skip: 'I know this. Skip.', watched: 'I have watched. Now I will try.', youAreHere: 'You are here', partOf: 'Part {n} of {total}', minsLeft: '{m} minutes left in this hour', pause: 'Pause', paused: 'Paused. Nothing is lost. Press Pause again to carry on.', welcomeBack: 'Welcome back. You were on {where}. Your sheet is exactly as you left it.', welcomeWhere: { donow: 'the Do now questions', open: 'the screen called The job', poster: 'the festival poster', close: 'the last part' }, outOfTime: 'Time is nearly up. Finish this part. Then press Finish in the row of parts along the top of the screen. The other parts stay open for next time.', xp: '+{n} points', done: 'Done', lighter: 'This computer shows the lesson in a simpler way.', nextTime: 'Next time', soundOn: 'Sound is on', soundOff: 'Sound is off', doneWhen: 'This part is done when {what}.' },
+    common: { ifNoQuotes: 'Words inside an IF need quote marks round them, like "Book her". Numbers and box names do not.', noEq: 'Put = at the start of the sum. Without =, the box shows your typing, not the answer.', fillEmptyOne: '{boxes} is still empty. Drag the square down to {to}, or press Fill down.', fillEmptyMany: '{boxes} are still empty. Drag the square down to {to}, or press Fill down.', next: 'Next', start: 'Start', check: 'Check', fill: 'Fill down', fillPick: 'Click {from} first. Then press Fill down.', fillNow: '{from} is right. Now press Fill down to copy it down to {to}.', back: 'Back', hint: 'Give me a hint', hint2: 'Another hint', hint3: 'Show me the answer', gotIt: 'Got it', tryAgain: 'Try again', skip: 'I know this. Skip.', watched: 'I have watched. Now I will try.', youAreHere: 'You are here', partOf: 'Part {n} of {total}', minsLeft: '{m} minutes left in this hour', pause: 'Pause', paused: 'Paused. Nothing is lost. Press Pause again to carry on.', welcomeBack: 'Welcome back. You were on {where}. Your sheet is exactly as you left it.', welcomeWhere: { donow: 'the Do now questions', open: 'the screen called The job', poster: 'the festival poster', close: 'the last part' }, outOfTime: 'Time is nearly up. Finish this part. Then press Finish in the row of parts at the top. The other parts stay open for next time.', xp: '+{n} points', done: 'Done', lighter: 'This computer shows the lesson in a simpler way.', nextTime: 'Next time', soundOn: 'Sound is on', soundOff: 'Sound is off', doneWhen: 'This part is done when {what}.' },
     donow: { kicker: 'Do now', intro: 'Here are five questions from earlier lessons. Click the answer you think is right.', progress: 'Question {n} of 5', right: 'Right.', wrong: 'Not that one. The right answer is shown.', finish: 'The warm-up is done. Now for today’s job.', button: 'On to the job' },
     opening: {
       kicker: 'J2 · Lesson 6',
@@ -50,7 +50,7 @@
       goal: 'In this part you make one box do one sum. It is done when D3 shows the ticket money.',
       show1: 'Watch. 1,200 tickets sell at £25 each. The * key means times.',
       showDemo: '=B3*C3',
-      show2: 'Watch. Enter is pressed and D3 shows 30000. The sum has not gone. You can still see it in the Sum bar. The box itself only shows the answer.',
+      show2: 'Watch. Enter is pressed, and D3 shows 30000. The sum is still there in the Sum bar. The box itself only shows the answer.',
       ask: 'Your turn. Click D3, type =B3*C3 and press Enter.',
       h1: 'Click D3 first. Then type the = sign.',
       h2: 'After the =, type B3, then *, then C3.',
@@ -108,7 +108,7 @@
       show1: 'IF is a kind of sum that asks a question. Then it picks which words to show.',
       showDemo: '=IF(B3>1000,"Big night","Quiet night")',
       show2: 'The > sign asks: is B3 more than 1,000? Yes, so it says Big night.',
-      show3: 'Put three things inside the brackets, in this order. Type the question first. Next, type the words to show for yes. The words for no go last.',
+      show3: 'Put three things in the brackets, in this order. Type the question first. Then type the words for yes. Last, type the words for no.',
       ask: 'Click D13 and write an IF sum. If the profit is more than 0, it must show Book her. Otherwise it must show Not yet.',
       h1: 'Type =IF( to start. Then type the question D12>0. Then type a comma.',
       h2: 'Next type "Book her" in quote marks, then a comma. Then type "Not yet" in quote marks. Last, type a closing bracket.',
@@ -122,7 +122,7 @@
       goal: 'In this part Aoife asks three questions on the phone. You get 90 seconds for each. It is done when she has three answers.',
       ring: 'Aoife is calling',
       pickUp: 'Answer the call',
-      intro: 'Ivy Rain’s manager is on the phone with three questions. You have 90 seconds for each question. If time runs out, Aoife asks you the same question again. The second time, there is no clock.',
+      intro: 'Aoife is phoning with three questions from Ivy Rain’s manager. You get 90 seconds for each question. If time runs out, Aoife asks that question again. The second time, there is no clock.',
       timer: '{s} seconds left',
       q: [
         { ask: 'If we charge £30 a ticket, do we make money?', predict: 'What do you think, before you try?', change: 'Change C3 to 30, then read D13.', hint: 'Click C3. Type 30 and press Enter. Then look at D13 at the bottom of the sheet. Book her means yes. Not yet means no.', yes: 'Tell her: yes, we make money', no: 'Tell her: no, we lose money', right: 'yes', line: 'At £30 the profit is £4,300, and D13 says Book her.' },
@@ -134,7 +134,7 @@
       notYet: 'D13 does not show the answer yet. Make the change that the question asks for. Then read D13 again.',
       wrongAnswer: 'Read D13 again. Your answer does not match it.',
       timeout: 'Time ran out and the call ended. Aoife rings back with the same question. There is no clock this time.',
-      hintsOpen: 'You can ask for hints now. Press Give me a hint if you need one.',
+      hintsOpen: 'You can ask for hints now. If you need one, click Give me a hint.',
       doneLine: 'Part 4 is done. Aoife has her three answers.'
     },
     c5: {
@@ -167,8 +167,8 @@
       whatif: 'VAT might go up to 25% next year. What would the hoodie cost?',
       predict: 'Before you change B1, what will C4 show?',
       predictOptions: ['37.50', '36.00', '37.00'],
-      predictRight: 'Yes. The hoodie costs £30. With VAT at 25%, you multiply by 1.25, and 30 times 1.25 is 37.50. Now change B1 and see.',
-      predictWrong: 'Not that one. The hoodie costs £30. With VAT at 25%, you multiply by 1.25, and 30 times 1.25 is 37.50. Now change B1 and see.',
+      predictRight: 'Yes. The hoodie costs £30. With VAT at 25%, you multiply by 1.25. £30 times 1.25 is £37.50. Now change B1 and see.',
+      predictWrong: 'Not that one. The hoodie costs £30. With VAT at 25%, you multiply by 1.25. £30 times 1.25 is £37.50. Now change B1 and see.',
       change: 'Click B1, type 0.25 and press Enter.',
       changeJudge: { ok: 'Every price changed. One pinned box controls all of them.', no: 'B1 is not 0.25 yet. Click it, type 0.25, press Enter.', pct: 'Look at C4: the hoodie now costs £780. In B1, 20% is written 0.2, so 25% is written 0.25. Type 0.25 and press Enter.' },
       doneLine: 'Part 5 is done. You can pin a box with $ signs, and you know why it matters.'
@@ -204,7 +204,7 @@
       exitRight: 'Right.', exitWrong: 'Not that one. The right answer is shown.',
       feltTitle: 'How did it go?',
       feltIntro: 'Pick what is true for you.',
-      felt: ['I can write a sum with box names.', 'I can say why filling a sum down moves the box names.', 'I know what $B$1 does.'],
+      felt: ['I can write a sum with box names.', 'I know why box names move when I fill down.', 'I know what $B$1 does.'],
       feltScale: ['Not yet', 'Nearly', 'Yes'],
       difficulty: 'How hard was today?', difficultyScale: ['Easy', 'About right', 'Hard'],
       comment: 'A note for your teacher',
@@ -214,17 +214,19 @@
   };
 })(typeof window !== 'undefined' ? window : global);
 
-/* Added 26 Oct 2026 after the first measured walk: a second test in Part 1, two predictions in Part 2, a live test of IF in Part 3, a second what-if in Part 5, and three free-time challenges. */
+/* Added 26 Oct 2026 after the first measured walk: a second test in Part 1, two predictions in Part 2, a live test of IF in Part 3, a second what-if in Part 5, and three free-time challenges. V104 (29 Nov): two more judged challenges, the fee and the T-shirts, so five in all. */
 (function (S) {
   Object.assign(S.c1, { trick2: 'Here is one more change. The ticket price goes up to £30.', predict2: 'What will D3 show?', predictOptions2: ['36,000', '30,000', '35,000', '1,230'], predictRight2: 'Yes. 1,200 times 30 is 36,000. Now change C3 and see.', predictWrong2: 'It will show 36,000, because 1,200 times 30 is 36,000. Now change C3 and see.', change2: 'Click C3, type 30, press Enter.', changeJudge2: { ok: 'D3 jumped to 36,000. You changed one number and the sum did the rest.', no: 'C3 should hold 30. Click C3, type 30, press Enter.' }, back2: 'Put the price back. Click C3, type 25, press Enter.', backJudge2: { ok: 'D3 is back to 30,000. You changed two numbers and never typed the sum again.', no: 'C3 should say 25 again. Click C3, type 25, press Enter.' } });
-  Object.assign(S.c2, { predictD6: 'Before you write it: 30,000 + 1,500 + 4,800 is…', predictD6Options: ['36,300', '35,300', '36,800', '31,500'], predictD6Right: 'Yes, the answer is 36,300. Now type the sum in D6 so that it shows 36,300.', predictD6Wrong: 'The answer is 36,300. Now type the sum in D6 so that it shows 36,300.', predictD12: 'Money in is 36,300. Money out is 38,000. Profit will be…', predictD12Options: ['below zero', 'above zero', 'exactly zero'], predictD12Right: 'Yes. The money out is bigger than the money in. Write the sum in D12 and look for the minus sign.', predictD12Wrong: 'The money out is bigger than the money in. So the profit is below zero. Write the sum in D12 and look for the minus sign.' });
+  Object.assign(S.c2, { predictD6: 'Before you write it: 30,000 + 1,500 + 4,800 is…', predictD6Options: ['36,300', '35,300', '36,800', '31,500'], predictD6Right: 'Yes, the answer is 36,300. Now type the sum in D6 so that it shows 36,300.', predictD6Wrong: 'The answer is 36,300. Now type the sum in D6 so that it shows 36,300.', predictD12: 'Money in is 36,300. Money out is 38,000. Profit will be…', predictD12Options: ['below zero', 'above zero', 'exactly zero'], predictD12Right: 'Yes. The money out is bigger than the money in. Write the sum in D12 and look for the minus sign.', predictD12Wrong: 'The money out is bigger than the money in, so profit is below zero. Write the sum in D12 and look for the minus sign.' });
   Object.assign(S.c3, { testKicker: 'Test it', test1: 'Wait. What if Ivy Rain’s fee were £9,000 instead of £18,000?', testPredict: 'What will D13 say? Pick one.', testOptions: ['Book her', 'Not yet'], testRight: 'Yes. A cheaper fee leaves a profit above zero. Now try it.', testWrong: 'A cheaper fee leaves a profit above zero, so D13 says Book her. Now try it.', testChange: 'Click D10, type 9000, press Enter.', testChangeJudge: { ok: 'D12 is now 7,300 and D13 says Book her. You did not retype any sum.', no: 'D10 is not 9000 yet. Click D10, type 9000, press Enter.' }, testBack: 'Sadly her fee is £18,000 after all. Click D10, type 18000, press Enter.', testBackJudge: { ok: 'D13 says Not yet again. Your sheet now answers in words.', no: 'D10 is not 18000 yet. Click D10, type 18000, press Enter.' } });
   Object.assign(S.c5, { predict2: 'Next you will change the hoodie price in B4 to £40. Before you do, which boxes in column C will change?', predict2Options: ['C4 only', 'C3 to C6', 'C4 and C5', 'None'], predict2Right: 'Yes, only C4 changes. Each row uses its own price and the one pinned rate in B1.', predict2Wrong: 'Not that one. Only C4 changes. Each row uses its own price and the one pinned rate in B1.', change2: 'Click B4, type 40, press Enter.', change2Judge: { ok: 'C4 now shows 50.00. You changed one price, so only C4 changed.', no: 'B4 is not 40 yet. Click B4, type 40, press Enter.' } });
-  Object.assign(S.close, { freeOf: 'Challenge {n} of 3', wholePounds: 'For this challenge, use whole pounds only. For example, type 27, not 27.50.',
+  Object.assign(S.close, { freeOf: 'Challenge {n} of {of}', wholeShirts: 'Type a whole number of T-shirts, such as 500.', wholePounds: 'For this challenge, use whole pounds only. For example, type 27, not 27.50.',
     setB3: 'First, B3 must say 1,200. Click B3, type 1200, press Enter.', setC3: 'First, C3 must say 25. Click C3, type 25, press Enter.', setD10: 'First, D10 must say 18,000. Click D10, type 18000, press Enter.',
     freeEnd: 'Everything you change is saved. Press Done when you finish.', helpBtn: 'Stuck? Show me', helpHow: 'Do this:', helpStuck: 'Still stuck? Ask the person beside you. Then put your hand up.', free: [
     { text: 'Find the lowest whole-pound ticket price that still books Ivy Rain. Keep 1,200 tickets in B3. Try prices in C3.', help: ['Type 25 in C3 and press Enter. D13 says Not yet.', 'Go up one pound each time. Watch D13 after each one.', 'Stop at the first price where D13 says Book her.'], ok: 'You found it. At £27 a ticket you book her, and £700 is left over.', over: 'At £{v} the sheet says Book her. Can a lower price still book her?', under: 'At £{v} the sheet does not say Book her yet. Try a price one pound higher.', },
     { text: 'Put the price back to £25. Now find the fewest tickets that still book her. Try numbers in B3.', help: ['Type 1300 in B3 and press Enter. D13 says Book her.', 'Now try fewer tickets, such as 1250. Watch D13.', 'If D13 says Not yet, try more tickets. If it says Book her, try fewer. Find the smallest number that still says Book her.'], ok: 'You found it. 1,269 tickets at £25 each book her.', over: 'With {v} tickets the sheet says Book her. Can fewer tickets still book her?', under: 'With {v} tickets the sheet does not say Book her yet. Try more tickets.', },
+    { text: 'Ivy Rain will take a lower fee. Keep 1,200 tickets at £25. Find the highest fee in D10 that still books her.', help: ['Look at D12. It shows how far below zero the profit is.', 'Take that much off the fee in D10, then press Enter.', 'The profit must be above zero. If D13 still says Not yet, take one more pound off.'], ok: 'You found it. At £{v} she is booked, and £1 is left over.', over: 'At £{v} she is booked. Could you pay her a little more and still book her?', under: 'At £{v} D13 says Not yet. Try a lower fee. D12 shows how far off you are.', },
+    { text: 'Put her fee back to £18,000. Keep 1,200 tickets at £25. Find the fewest T-shirts in B5 that still book her.', help: ['Look at D12. It shows how much money is missing.', 'Each T-shirt brings in £12. Work out how many more T-shirts you need.', 'Add them to the number in B5 and press Enter. If D13 says Not yet, add one more.'], ok: 'You found it. Sell {v} T-shirts and she is booked.', over: 'With {v} T-shirts she is booked. Can fewer T-shirts still book her?', under: 'With {v} T-shirts D13 says Not yet. Try more T-shirts.', },
     { text: 'You choose. Change any numbers, but keep D13 saying Book her. Then tell your teacher your plan.', help: ['Change one number, such as a price in column C.', 'Look at D13 after each change.', 'If it says Not yet, change another number to fix it.'] } ] });
 })(window.S);
 
@@ -382,7 +384,7 @@
     {
       "part": "Finishing · Slides 7–8",
       "mins": 12,
-      "text": "The pupil finishes with a poster, badges, a recap, five last questions and a short page on how the hour went. Pupils who finish early get three free tasks on the sheet.",
+      "text": "The pupil finishes with a poster, badges, a recap, five last questions and a short page on how the hour went. Pupils who finish early get five free tasks on the sheet.",
       "say": "When you reach the badges, you are nearly done."
     }
   ],
@@ -431,7 +433,7 @@
     },
     {
       "q": "A pupil finished early.",
-      "a": "The pupil can try three free tasks on the sheet. They find the lowest ticket price that still books the headliner. They find the fewest tickets that still book the headliner. Then they make a plan of their own."
+      "a": "The pupil can try five free tasks on the sheet. They find the lowest ticket price that still books the headliner. They find the fewest tickets that still book the headliner. They find the highest fee and the fewest T-shirts that still book the headliner. Then they make a plan of their own."
     },
     {
       "q": "No headphones.",

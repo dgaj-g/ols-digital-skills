@@ -220,7 +220,7 @@ function check(cond, msg) {
     await sleep(400);
     await page.evaluate(() => {
       const opts = Array.from(document.querySelectorAll('.std-outcome'));
-      const pass = opts.find(b => /exactly|One per star|0 → 1|0, then 1|both times|Bounced me back|announced my actual|arrived anyway|climbing on rights|on stage the whole time|Called me out|went green|froze|one thing each time|holding still/i.test(b.textContent));
+      const pass = opts.find(b => /exactly|One per star|0 → 1|0, then 1|both times|Bounced me back|announced my actual|arrived anyway|climbing on rights|on stage the whole time|Called me out|went green|froze|one thing each time|Only one counter changed|holding still/i.test(b.textContent));
       (pass || opts[0]).click();
     });
     await sleep(800);
@@ -315,7 +315,7 @@ function check(cond, msg) {
   });
   await page.evaluate(() => document.querySelector('.gal-v2-save').click());
   await sleep(500);
-  check(await page.evaluate(() => /6\+ words|reason/.test(document.querySelector('.gal-v2-nudge').textContent)), 'thin V2 note blocked');
+  check(await page.evaluate(() => /6\+ words|at least 6 words|reason/.test(document.querySelector('.gal-v2-nudge').textContent)), 'thin V2 note blocked');
   await page.evaluate(() => {
     const t = document.querySelector('.gal-v2-input');
     t.value = 'In version 2 the wasabi would move sideways because a review said the ending felt too easy';

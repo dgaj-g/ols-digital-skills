@@ -1145,7 +1145,7 @@
   var CH_OF = { film: 0, close: 5 }; STEPS.forEach(function (s) { var c = { t: 1, w: 2, g: 3, h: 4 }[s[0][0]]; if (c) CH_OF[s[0]] = c; });
   var FIRST_OF = { 0: 'film', 1: 't1', 2: 'w1', 3: 'g1', 4: 'h1', 5: 'close' }, LAST_OF = { t8: 1, w5: 2, g5: 3, h5: 4 };
   var AT = 'film';
-  function save(at) { SearchBridge.save({ v: 2, chapter: at === 'done' ? 5 : CH_OF[at] || 0, step: at === 'done' ? 'close' : at, finished: at === 'done' || undefined, lambName: LAMBNAME, got: GOT.slice() }); }
+  function save(at) { SearchBridge.save({ v: 2, chapter: at === 'done' ? 5 : CH_OF[at] || 0, step: at === 'done' ? 'close' : at, finished: at === 'done' || undefined, lambName: LAMBNAME, got: GOT.slice(), free: (SearchBridge.place || {}).free }); }
   window.__hour = { get at() { return AT; } };
   var warned = false;
   U.every(function () { if (!warned && U.minutes && U.minutes() >= 48) { warned = true; if (U.note) U.note(S.common.runningOut); } });

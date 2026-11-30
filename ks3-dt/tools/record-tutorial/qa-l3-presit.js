@@ -120,17 +120,17 @@ const PRE_GB_S2TEST = "Download it again and drag the new file across — your m
     check(DOWNLOAD_AGAIN.test(rtxt('s2')), label + ': rung 2 opens by telling her to download');
     check(DOWNLOAD_AGAIN.test(rtxt('s3')), label + ': rung 3 opens by telling her to download again');
     check(/OLD program/i.test(rtxt('s2')), label + ': rung 2 says why — the micro:bit keeps running the OLD program');
-    check(/SIMULATOR/.test(rtxt('s2')) && /goes dark/.test(rtxt('s2')),
+    check(/simulator goes dark/i.test(rtxt('s2')),
       label + ': rung 2 carries the break-it proof, on the SIMULATOR');
     check(/only changes when you download again/i.test(rtxt('s2')),
       label + ': and says a micro:bit only changes on a fresh download');
-    check(/First check you downloaded again/i.test(r('s2').hint),
+    check(/^[^.?!]*[.?!]\s*Check you downloaded again/i.test(r('s2').hint),
       label + ': rung 2\'s hint names the fresh download as the FIRST thing to check');
     check(/Part 2/.test(rtxt('s1')) && /Part 3/.test(rtxt('s2')),
       label + ': the rung targets point at their own film parts');
 
     // A6 help
-    check(/simulator's display go dark/.test(lad.help), label + ': the ladder help names the simulator for the break-it step');
+    check(/simulator's display goes dark/.test(lad.help), label + ': the ladder help names the simulator for the break-it step');
 
     // DFM 168: the standalone film chunk is GONE — the film lives on the ladder in parts
     check(!L3.chunks.find(c => c.id === 'howto'),
@@ -182,8 +182,8 @@ const PRE_GB_S2TEST = "Download it again and drag the new file across — your m
 
     // A8 the exit item
     const ex = L3.chunks.find(c => c.id === 'exit').config.items.find(i => i.id === 'ex3-1');
-    check(/says 1 after every single press/.test(ex.stem), label + ': ex3-1 asks about a scoreboard stuck on 1');
-    check(/'set score to 1' inside it instead of 'change score by 1'/.test(ex.options[1]),
+    check(/shows 1 after every press/.test(ex.stem), label + ': ex3-1 asks about a scoreboard stuck on 1');
+    check(/'set score to 1', not 'change score by 1'/.test(ex.options[1]),
       label + ': ex3-1 option 1 is the set-instead-of-change cause');
     /* the pack lifts every answer key out of the pupil-facing file, so the keys
        are asserted where they actually live - and the packed file is asserted
@@ -272,7 +272,7 @@ const PRE_GB_S2TEST = "Download it again and drag the new file across — your m
     if (label === 'source') {
       check(Number(L2.keys['ex2-1'].a) === 1, label + ': ex2-1 key is untouched (still option 1)');
       check(!/TO the device|the device's reaction/.test(L2.keys['ex2-2'].explain), label + ': ex2-2 explanation names the micro:bit');
-      check(/TO the micro:bit/.test(L2.keys['ex2-2'].explain), label + ': and says so in the words the pupil reads back');
+      check(/\bto the micro:bit/i.test(L2.keys['ex2-2'].explain), label + ': and says so in the words the pupil reads back');
     }
   }
 
