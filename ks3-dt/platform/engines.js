@@ -3903,8 +3903,9 @@
             },
             onDone: function (res) {
               host.innerHTML = ''; // replace the last item card - the done card must never hide below the fold
-              var c = el('<div class="card recap-done"><h2>Brain warmed up</h2><p class="recap-score">' + res.right + ' of ' + res.total + ' right</p>' +
-                '<p>' + (res.right === res.total ? 'Perfect recall.' : 'Anything you missed will come back at the start of a later lesson.') + '</p>' +
+              /* 30 Nov V107 (two cold readers agree): full sentences, and the number says what it counts */
+              var c = el('<div class="card recap-done"><h2>Your brain is warmed up.</h2><p class="recap-score">You got ' + res.right + ' of the ' + res.total + ' questions right.</p>' +
+                '<p>' + (res.right === res.total ? 'You remembered every answer.' : 'Anything you missed will come back at the start of a later lesson.') + '</p>' +
                 '<button class="primary-btn" type="button">Start today’s lesson</button></div>');
               host.appendChild(c);
               c.querySelector('button').onclick = function () { ctx.next(); };

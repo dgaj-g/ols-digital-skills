@@ -927,7 +927,9 @@
       var b = t.els[0];
       if (!b.closest || b.closest('.q-card, .q-feedback, .pair-wait, .intro-card')) return '';
       var lab = btnLabel(b);
-      if (!lab || lab.split(' ').length > 7 || !ONWARD.test(lab) || filmOn(host)) return '';
+      /* 30 Nov V106 re-walk (F-PLAT-5): the Do-Now done card ("Brain warmed up") kept the warm-up job and its
+         three steps; its one way on is "Start today's lesson", so that is what the job line now says */
+      if (!lab || lab.split(' ').length > 7 || !(ONWARD.test(lab) || b.closest('.recap-done')) || filmOn(host)) return '';
       var j = (base && base.job || '').toLowerCase();
       if (j.indexOf(lab.toLowerCase()) !== -1 || /\bthe button\b/.test(j)) return '';
       return lab;

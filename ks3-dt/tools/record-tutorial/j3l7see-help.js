@@ -23,13 +23,20 @@ const faults = rs => { const f = []; rs.forEach(r => r.report.forEach(x => { if 
   J.must(t0 === t1 && t2 !== t1, 'the speed round clock holds while help is open, then runs on (' + t0 + ' / ' + t1 + ' / ' + t2 + ')'); await p.close();
   // left alone: pulse, then the ring (timed short by the idle flag; the real times are read from the page)
   p = await lib.fresh(1366, 768, 'new-fast-idle'); await lib.sleep(1000); const a = await p.evaluate(() => [document.getElementById('helpBtn').classList.contains('nudge'), !!document.querySelector('.spot')]);
-  await lib.sleep(900); const b = await p.evaluate(() => [!!document.querySelector('.spot'), App.info().tag, App.info().helpOpen]);
+  await lib.sleep(900); const b = await p.evaluate(() => [!!document.querySelector('.spot'), App.info().tag, App.info().helpOpen, document.getElementById('tag').getBoundingClientRect().top - document.querySelector('.job').getBoundingClientRect().bottom]);
   J.must(a[0] && !a[1] && b[0] && !!b[1] && !b[2], 'left alone, the button pulses first and the ring with its tag shows second, without help opening');
+  J.must(b[3] >= 0, 'left alone, the ring\'s tag sits clear of the job line (gap ' + Math.round(b[3]) + ' px)');
   await p.mouse.click(700, 400); await lib.sleep(100); J.must(!(await p.evaluate(() => document.querySelector('.spot') || document.querySelector('#helpBtn.nudge'))), 'one touch clears the pulse and the ring'); await p.close();
   J.must(/\? 700 : 20000;/.test(fs.readFileSync(path.join(lib.SEE, 'hour.html'), 'utf8')), 'the real wait is 20 seconds, and 40 for the ring');
   let c = await lib.walk({ W: 1366, H: 768, shots: false, maxScreens: 4, fault: "document.getElementById('helpBtn').style.display = 'none'" });
   J.control(faults([c]).some(t => /no proper/.test(t)), 'the Stuck? Show me button hidden');
   c = await lib.walk({ W: 1366, H: 768, shots: false, maxScreens: 4, fault: "if (!window.__k) { window.__k = 1; var a = DOMTokenList.prototype.add; DOMTokenList.prototype.add = function (c) { if (c !== 'spot') a.apply(this, arguments); }; }" });
   J.control(faults([c]).some(t => /points at nothing/.test(t)), 'the pointer stripped');
+  /* F-J3L7-7 (30 Nov live walk): the tag placed without looking at what is under it */
+  c = await lib.walk({ W: 1366, H: 768, shots: false, maxScreens: 12, fault: "if (!window.__t) { window.__t = 1; window.tagFree = function () { return true; }; }" });
+  J.control(faults([c]).some(t => /tag covers|tag on the help/.test(t)), 'the tag placed without looking (tagFree always true)');
+  /* walked in the school PC's short window, where words sit close to the ring (at 1366x768 the first screens have room for 14 px) */
+  c = await lib.walk({ W: 1366, H: 625, shots: false, maxScreens: 14, fault: "if (!window.__r) { window.__r = 1; var s = document.createElement('style'); s.textContent = '@keyframes spot { to { outline-offset:10px; } }'; document.head.appendChild(s); }" });
+  J.control(faults([c]).some(t => /ring crosses/.test(t)), 'the old ring that pulsed out to 14 px');
   await J.end();
 })();

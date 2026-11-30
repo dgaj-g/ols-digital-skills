@@ -25,8 +25,9 @@ button:focus-visible, input:focus-visible { outline:3px solid #fff; outline-offs
 #helpBtn { background:var(--green); color:#06231b; font-size:18px; padding:10px 20px; white-space:nowrap; flex:0 0 auto; }
 #helpBtn.nudge { animation:nudge .7s ease-in-out infinite alternate; }
 @keyframes nudge { to { transform:scale(1.09); box-shadow:0 0 0 10px rgba(61,214,163,.28); } }
-.spot { outline:4px solid var(--green) !important; outline-offset:5px; border-radius:14px; animation:spot .8s ease-in-out infinite alternate; }
-@keyframes spot { to { outline-offset:10px; } }
+/* 30 Nov V107: the ring pulsed out to 14 px and ran through the words next to it; it now stays 7 px out and pulses its colour */
+.spot { outline-style:solid !important; outline-width:4px !important; outline-color:var(--green); outline-offset:3px; border-radius:14px; animation:spot .8s ease-in-out infinite alternate; }
+@keyframes spot { to { outline-color:rgba(61,214,163,.35); } }
 .mins { color:var(--dim); font-weight:800; font-size:15px; white-space:nowrap; }
 #veil { position:fixed; inset:0; z-index:20; background:rgba(7,19,26,.94); display:flex; align-items:center; justify-content:center; padding:24px; }
 #veil[hidden] { display:none; }
@@ -385,7 +386,7 @@ var SCREENS = {
   'c-card': function () {
     var p = pool(), C = S.card, ok = st.name.length > 0 && st.gap >= 0;
     var h = '<div class="mcard"><h2 class="kicker">' + C.head + '</h2><div class="pick"><span class="lab">' + C.nameLabel + '</span><input type="text" id="nm" maxlength="14" placeholder="' + C.namePh + '" value="' + esc(st.name) + '"></div><div class="pick">' + C.names.map(function (n, i) { return '<button class="sm' + (st.name === n ? ' on' : '') + '" data-act="nm" data-arg="' + n + '"' + (i === 0 && !st.name ? ' data-want="1"' : '') + '>' + n + '</button>'; }).join('') + '</div>' + cardLines() +
-      '<p class="say" style="font-weight:800;margin-top:14px">' + C.gapLabel + '</p><div class="opts">' + C.gaps.map(function (g, i) { return '<button class="opt sm' + (st.gap === i ? ' good"' : '" style="color:#14242b;background:#fff"') + ' data-act="gap" data-arg="' + i + '"' + (i === 1 && st.name && st.gap < 0 ? ' data-want="1"' : '') + '>' + g + '</button>'; }).join('') + '</div></div><div class="row">' + btn('keep', C.keep, !ok, ok ? 1 : 0) + '</div>';
+      '<p class="say" style="font-weight:800;margin:14px 0 12px">' + C.gapLabel + '</p><div class="opts">' + C.gaps.map(function (g, i) { return '<button class="opt sm' + (st.gap === i ? ' good"' : '" style="color:#14242b;background:#fff"') + ' data-act="gap" data-arg="' + i + '"' + (i === 1 && st.name && st.gap < 0 ? ' data-want="1"' : '') + '>' + g + '</button>'; }).join('') + '</div></div><div class="row">' + btn('keep', C.keep, !ok, ok ? 1 : 0) + '</div>';
     return { chip: 4, job: C.job, help: C.help, stage: h, input: function (el) { st.name = el.value.trim().slice(0, 14); save(); var b = document.querySelector('[data-act=keep]'); if (b) b.disabled = !(st.name && st.gap >= 0); },
       acts: { nm: function (a) { st.name = a; }, gap: function (a) { st.gap = +a; }, keep: function () { st.kept = 1; snd('fanfare'); go('c-kept'); } } };
   },
@@ -737,15 +738,59 @@ function target() {
   if (!b) return null;
   var g = b.closest('.opts, .pick, .tiles'); return g ? { el: g, tag: S.tagChoose } : { el: b, tag: S.tagPress };
 }
+var tagRects = null, tagIn = false, WORDS = 'p, li, h2, h3, label, .lab, .th, .say, .big, .stem, .guess, .legend span';
+function tagFree(x, y, w, h, el) {   /* nothing she reads or presses sits under this place: the job line, the help, a button, words, another box */
+  if (!tagRects) {   /* measured once for each placing: the search below tries many places (tagIn: inside the ring, so what is in it counts too) */
+    tagRects = [$('job').parentNode.getBoundingClientRect()]; if (helpOpen) tagRects.push($('help').getBoundingClientRect());
+    document.querySelectorAll('button, input, canvas, h1, h2, h3, p, li, label, .lab, .th, .legend span, .guess, .kicker, .say, .big, .stem, .chip, .opts, .pick, .tiles, #live').forEach(function (e) {
+      if (e.id === 'tag' || e.offsetParent === null || e === el || (el.contains(e) && !tagIn) || e.closest('#help') || (e.contains(el) && !e.matches(WORDS))) return;
+      tagRects.push(e.getBoundingClientRect());
+    });
+  }
+  for (var i = 0; i < tagRects.length; i++) { var b = tagRects[i]; if (b.width > 0 && b.height > 0 && x < b.right && x + w > b.left && y < b.bottom && y + h > b.top) return false; }
+  return true;
+}
+function ringRoom(el, r) {   /* 30 Nov V107 gate (F-J3L7-9): at the school PC's short window words sit closer than 7 px, so the ring comes in to miss them */
+  var room = 7;
+  document.querySelectorAll(WORDS + ', input, button').forEach(function (e) {
+    if (e.offsetParent === null || e.closest('#help') || el.contains(e) || e.contains(el) || (e.tagName !== 'INPUT' && !e.textContent.trim())) return;
+    var b = e.getBoundingClientRect(); if (!b.width || !b.height) return;
+    room = Math.min(room, Math.max(b.left - r.right, r.left - b.right, b.top - r.bottom, r.top - b.bottom, 0));
+  });
+  return room;
+}
 function spot() {
-  document.querySelectorAll('.spot').forEach(function (e) { e.classList.remove('spot'); });
-  var tg = $('tag'), t; tg.style.display = 'none';
+  document.querySelectorAll('.spot').forEach(function (e) { e.classList.remove('spot'); e.style.outlineOffset = ''; });
+  var tg = $('tag'), t; tg.style.display = 'none'; tagRects = null; tagIn = false;
   if (!(helpOpen || nudge > 1)) return;
   t = demoOn ? { el: pad, tag: S.tagWatch } : target(); if (!t) return;
-  t.el.classList.add('spot'); var r = t.el.getBoundingClientRect(), floor = helpOpen ? $('help').getBoundingClientRect().bottom + 4 : 0;
+  t.el.classList.add('spot'); var r = t.el.getBoundingClientRect(), floor = Math.max(helpOpen ? $('help').getBoundingClientRect().bottom + 4 : 0, $('job').parentNode.getBoundingClientRect().bottom + 4);
+  var off = Math.max(-6, Math.min(3, ringRoom(t.el, r) - 4)); if (off < 3) t.el.style.outlineOffset = off + 'px';
   tg.textContent = t.tag; tg.style.display = 'block'; tg.style.left = Math.max(8, r.left + 10) + 'px';
+  /* 30 Nov V106 re-walk (F-J3L7-7): the tag sat on the job line, and with help open across the yellow button's words.
+     It now takes the first free place: above the ring, below, right, left, then inside a drawing box's corner.
+     30 Nov V107 gate (F-J3L7-9): at 1024 wide and in the school PC's short window none of those was free, so it
+     then looks further out round the ring, nearest first. */
+  var th = tg.offsetHeight || 26, tw = tg.offsetWidth || 90, L = Math.max(8, r.left + 10), side = Math.max(floor, r.top),
+    spots = [[L, r.top - th - 9], [L, r.bottom + 9], [r.right + 15, side], [r.left - 15 - tw, side]];
+  if (t.el.tagName === 'CANVAS' && r.height > 3 * th && r.width > tw + 30) spots.push([r.left + 10, r.top + 10], [r.right - tw - 10, r.top + 10], [r.left + 10, r.bottom - th - 10], [r.right - tw - 10, r.bottom - th - 10]);
+  for (var d = 9; d <= 189; d += 12) {
+    for (var gx = r.left - tw; gx <= r.right; gx += 24) spots.push([gx, r.top - th - d], [gx, r.bottom + d]);
+    for (var gy = r.top - th; gy <= r.bottom; gy += 12) spots.push([r.right + d + 6, gy], [r.left - d - 6 - tw, gy]);
+  }
+  for (var i = 0; i < spots.length; i++) {
+    var x = spots[i][0], y = spots[i][1];
+    if (y >= floor && y + th <= innerHeight - 2 && x >= 4 && x + tw <= innerWidth - 4 && tagFree(x, y, tw, th, t.el)) { tg.style.left = x + 'px'; tg.style.top = y + 'px'; return; }
+  }
+  /* 30 Nov V107 gate: at 1024 wide the extras menu's tiles fill the screen, so no place round the ring was free and the
+     tag sat on "The speed round". It now takes an empty part inside the ring, clear of every tile. */
+  tagRects = null; tagIn = true;
+  for (var iy = r.bottom - th - 10; iy >= r.top + 10; iy -= 12) for (var ix = r.right - tw - 10; ix >= r.left + 10; ix -= 24) {
+    if (iy >= floor && iy + th <= innerHeight - 2 && ix >= 4 && ix + tw <= innerWidth - 4 && tagFree(ix, iy, tw, th, t.el)) { tagIn = false; tg.style.left = ix + 'px'; tg.style.top = iy + 'px'; return; }
+  }
+  tagIn = false;
   /* 30 Nov live walk (F-J3L7-3): the tag sat across the top of the ring and hid the first answer's words. It now sits just outside the ring. */
-  var th = tg.offsetHeight || 26, top = r.top - th - 9; if (top < floor) top = r.bottom + 9;
+  var top = r.top - th - 9; if (top < floor) top = r.bottom + 9;
   if (top + th > innerHeight) {   /* no room above or below: beside the ring; only on a narrow screen across its right end */
     var tw = tg.offsetWidth; top = Math.max(floor, r.top);
     if (r.right + 15 + tw < innerWidth - 4) tg.style.left = (r.right + 15) + 'px'; else if (r.left - 15 - tw > 4) tg.style.left = (r.left - 15 - tw) + 'px';

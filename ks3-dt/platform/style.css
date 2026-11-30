@@ -853,7 +853,7 @@ ol { text-align: left; }
 
 /* ============ recap / exit / self-eval ============ */
 .recap-done { text-align: center; }
-.recap-score { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; color: var(--gold-deep); margin: 4px 0 8px; }
+.recap-score { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--gold-deep); margin: 4px 0 8px; }
 .se-card { text-align: left; }
 .se-row { margin-bottom: 15px; }
 .se-row p { margin: 0 0 8px; font-weight: 600; color: var(--ink); }
