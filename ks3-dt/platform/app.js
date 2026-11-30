@@ -76,7 +76,7 @@
     var p = Object.assign({ action: action, classCode: App.state.classCode }, params || {});
     return _T.call(p).then(function (r) {
       // green only when THIS write succeeded and nothing is still queued
-      if (isSave && r && r.ok && outboxRead().length === 0) App.saveStatus('saved');
+      if (isSave && r && r.ok && outboxRead().length === 0 && !pendingDraft) App.saveStatus('saved');
       return r;
     }).catch(function (err) {
       console.error('[App.call ' + action + ']', err);
@@ -149,11 +149,92 @@
       updateOutboxDot();
     });
   };
+  /* V105, 30 Nov 2026 - THE SAVE JAM (a live incident, real classes).
+     Every click in a lesson saved her resume point (the draft) straight away,
+     so a class of 25 sent several saves a second and the server queue jammed.
+     A save that carries nothing but the draft now waits until her clicks pause
+     (DRAFT_IDLE_MS), and never longer than DRAFT_MAX_MS: only the newest draft
+     is sent. Anything else (XP, a badge, minutes, a codename) still goes at
+     once. A save that carries a draft makes older queued drafts for the same
+     lesson stale: they are dropped so an old draft can never land last.
+     Held by qa-save-jam.js. */
+  var DRAFT_IDLE_MS = 2500, DRAFT_MAX_MS = 10000;
+  var pendingDraft = null, draftTimer = null, draftFirstAt = 0;
+  /* The newest resume point this page has written for each lesson. Leaving and
+     coming straight back reads it from here, because the server copy may still
+     be on its way (a queued or in-flight save). */
+  var draftMemo = {};
+  function memoKey(lessonNum) { return (App.state.classCode || '') + ':' + lessonNum; }
+  App.draftMemo = function (lessonNum) {
+    var d = draftMemo[memoKey(String(lessonNum))];
+    if (d == null) return null;
+    try { return JSON.parse(d); } catch (e) { return null; }
+  };
+  function rememberDraft(lessonNum, draft) {
+    try { draftMemo[memoKey(String(lessonNum))] = JSON.stringify(draft); } catch (e) {}
+  }
+  function isDraftOnly(payload) {
+    if (!payload || payload.draft == null) return false;
+    return payload.detail == null && payload.codename == null && !Number(payload.xp || 0) && !Number(payload.minDelta || 0);
+  }
+  function dropStaleDrafts(lessonNum) {
+    if (pendingDraft && pendingDraft.lessonNum === lessonNum) {
+      pendingDraft = null; clearTimeout(draftTimer); draftTimer = null; draftFirstAt = 0;
+    }
+    var q = outboxRead(), keep = [], changed = false;
+    q.forEach(function (e, i) {
+      var p = e.params || {};
+      // the head of the queue may be in flight: leave it exactly as it is
+      if ((i === 0 && flushing) || e.action !== 'saveEvent' || String(p.lessonNum) !== lessonNum || p.draft == null) { keep.push(e); return; }
+      changed = true;
+      if (isDraftOnly(p)) return;
+      delete p.draft; keep.push(e);
+    });
+    if (changed) outboxWrite(keep);
+  }
+  /* The one door for a save that must not be lost: sent now, queued in the
+     outbox if it fails (only the outbox itself decides what is permanent). */
+  App.sendSave = function (payload) {
+    payload = payload || {};
+    if (payload.draft != null) { dropStaleDrafts(String(payload.lessonNum)); rememberDraft(payload.lessonNum, payload.draft); }
+    return App.call('saveEvent', payload).then(function (r) {
+      if (!r || !r.ok) App.enqueue('saveEvent', payload);
+      return r;
+    });
+  };
+  App.queueDraft = function (lessonNum, draft) {
+    lessonNum = String(lessonNum);
+    if (pendingDraft && pendingDraft.lessonNum !== lessonNum) App.flushDraft();
+    pendingDraft = { lessonNum: lessonNum, draft: draft };
+    rememberDraft(lessonNum, draft);
+    var now = Date.now();
+    if (!draftFirstAt) draftFirstAt = now;
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(App.flushDraft, Math.max(0, Math.min(DRAFT_IDLE_MS, draftFirstAt + DRAFT_MAX_MS - now)));
+    App.saveStatus('saving');
+  };
+  App.flushDraft = function () {
+    clearTimeout(draftTimer); draftTimer = null; draftFirstAt = 0;
+    var p = pendingDraft;
+    if (!p) return Promise.resolve({ ok: true });
+    pendingDraft = null;
+    var payload = { lessonNum: p.lessonNum, draft: p.draft };
+    // minutes ride along now and then, so the teacher's time-on-task stays fresh
+    var s = App.state;
+    if (s.lesson && !s.review && s.lessonEntry && String(s.lessonEntry.num) === p.lessonNum && s.pendingMin >= 3) {
+      payload.minDelta = Math.round(s.pendingMin); s.pendingMin = 0;
+    }
+    return App.sendSave(payload);
+  };
+  App.hasPendingDraft = function () { return !!pendingDraft; };
+  document.addEventListener('visibilitychange', function () { if (document.hidden) App.flushDraft(); });
+  global.addEventListener('pagehide', function () { App.flushDraft(); });
+
   function updateOutboxDot() {
     // queued writes keep the chip amber; an emptied queue means all saved
     var chip = $('#save-chip');
     if (!chip || chip.hidden) return;
-    if (outboxRead().length > 0) { App.saveStatus('saving'); return; }
+    if (outboxRead().length > 0 || pendingDraft) { App.saveStatus('saving'); return; }
     // AUDIT FIX: an empty queue is NOT proof of a save if something was dropped
     if (lostWrite) { chip.hidden = false; chip.className = 'save-chip lost'; chip.innerHTML = 'Not saved &#9888;'; return; }
     App.saveStatus('saved');
@@ -1755,7 +1836,7 @@
         var rstAt = Number((App.state.resets || {})[String(le.num)] || 0);
         if (rstAt && Number((App.state.draft || {}).t || 0) < rstAt) {
           App.state.draft = {};
-          if (!App.state.draftUnavailable) App.call('saveEvent', { lessonNum: String(le.num), draft: { t: clientTmin_() } });
+          if (!App.state.draftUnavailable) App.sendSave({ lessonNum: String(le.num), draft: { t: clientTmin_() } });
         }
         var done = (App.state.review || !App.state.draft) ? [] : (App.state.draft.done || []);
         var idx = 0;
@@ -1803,6 +1884,9 @@
          and every draft write is suppressed until a good read succeeds. */
       App.state.draftUnavailable = !(r && r.ok);
       App.state.draft = (r && r.ok && r.draft) ? r.draft : {};
+      // V105: this page's own newest resume point wins over a server copy that may lag behind it
+      var memo = (r && r.ok && !App.state.review) ? App.draftMemo(App.state.lessonEntry.num) : null;
+      if (memo) App.state.draft = memo;
       if (App.state.draftUnavailable) {
         App.toast('Could not load your saved work — nothing will be overwritten. Refresh when your connection is back.', 6000);
       }
@@ -1950,16 +2034,19 @@
         // overwrite the stored draft with a blank one. Keep the XP/badge half.
         if (s.draftUnavailable && payload.draft) delete payload.draft;
         payload.lessonNum = String(s.lessonEntry.num);
+        // V105: a save that only moves her resume point waits for a pause (save jam)
+        if (isDraftOnly(payload)) { App.queueDraft(payload.lessonNum, payload.draft); return Promise.resolve({ ok: true, xp: s.xp, queued: 1 }); }
         if (s.pendingMin >= 1) { payload.minDelta = Math.round(s.pendingMin); s.pendingMin = 0; }
-        return App.call('saveEvent', payload).then(function (r) {
+        return App.sendSave(payload).then(function (r) {
           if (r && r.ok && r.xp != null) { s.xp = Number(r.xp); syncXp(); }
-          else if (!r || !r.ok) App.enqueue('saveEvent', payload);
           return r;
         });
       },
       saveDraft: function (data) {
         s.draft = data;
-        return App.call('saveEvent', { lessonNum: String(s.lessonEntry.num), draft: data });
+        if (s.review || s.draftUnavailable) return Promise.resolve({ ok: true, xp: s.xp });
+        App.queueDraft(String(s.lessonEntry.num), data);
+        return Promise.resolve({ ok: true, xp: s.xp, queued: 1 });
       },
       awardBadge: function (badge, detail) {
         /* DAMIEN, 3 Aug 2026: "the pupil is still able to claim badges, which is
@@ -2036,7 +2123,7 @@
       // flush accumulated active minutes with the chunk-advance save (review
       // finding: minutes were silently dropped unless a badge happened to fire)
       if (s.pendingMin >= 1) { payload.minDelta = Math.round(s.pendingMin); s.pendingMin = 0; }
-      App.call('saveEvent', payload);
+      App.sendSave(payload);
     }
     if (s.chunkIdx < s.chunks.length - 1 && !s.endNow) { s.chunkIdx++; mountChunk(); }
     else { s.endNow = false; finishLesson(); }
@@ -2100,8 +2187,9 @@
       if (global.PairKit) global.PairKit.stop(); // never poll a channel from the hub
       // flush active minutes so a pupil who worked but didn't finish a badge
       // still counts as present for absence inference
+      App.flushDraft(); // V105: her newest resume point goes before she leaves
       if (App.state.lesson && !App.state.review && App.state.pendingMin >= 1) {
-        App.call('saveEvent', { lessonNum: String(App.state.lessonEntry.num), minDelta: Math.round(App.state.pendingMin) });
+        App.sendSave({ lessonNum: String(App.state.lessonEntry.num), minDelta: Math.round(App.state.pendingMin) });
         App.state.pendingMin = 0;
       }
       guardToHub();
@@ -2111,6 +2199,7 @@
   /* Exit submission: 0-5s random jitter (red team #3), retry, outbox fallback. */
   App.submitExit = function (payload, onDone) {
     payload.lessonId = App.state.lesson.id;
+    App.flushDraft(); // V105: the resume point first, so the report never waits behind it
     var wait = Math.floor(Math.random() * 5000);
     setTimeout(function () {
       var attempts = 0;

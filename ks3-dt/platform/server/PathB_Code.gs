@@ -907,6 +907,31 @@ function draftKey_(cls, numStr) {
   return 'draft:' + (cls ? classYear_(cls) : 'j1') + ':' + numStr + ':' + str_(cls);
 }
 
+/* V105, 30 Nov 2026 - THE SAVE JAM (a live incident, real classes).
+   Every click in a lesson sends a save. Every save used to queue for the ONE
+   script-wide lock and rewrite the pupil's record, even when it carried
+   nothing but her resume point (the draft). The draft lives in her OWN
+   UserProperties and needs no lock. With several classes in at once the queue
+   passed the lock's 10-second wait, and real saves failed (Executions, 30 Nov:
+   about ten a second failing at 11 s from 11:17). Now:
+   1. the draft is written FIRST, outside the lock (her own store: nobody else
+      writes it), so a busy lock can never cost her resume point;
+   2. a save that changes nothing in the shared record (no detail, no minutes,
+      no codename) skips the lock when her record already shows the lesson
+      started and active within the last LAST_SEEN_SLACK_MIN minutes;
+   3. a lock that cannot be had in time returns 'busy' (the client's outbox
+      retries it) instead of throwing.
+   Every write to the shared record still happens under the script lock, so
+   staff resets and group writes can never race a pupil's save.
+   Held by qa-save-jam.js (control: the V104 template takes the lock for a
+   draft-only save and loses the draft when the lock times out). */
+var LAST_SEEN_SLACK_MIN = 2;
+function tryWithLock_(fn) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return { ok: false, error: 'busy' };
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+
 function apiSaveEvent(req) {
   req = req || {};
   var email = userEmail_();
@@ -920,12 +945,24 @@ function apiSaveEvent(req) {
   // console replays), capped per event AND per lesson. Same-pupil concurrent
   // RPCs (two tabs, heartbeat + badge) serialise under the lock.
   if (!lessonAccessible_(cls, numStr, email)) return { ok: false, error: 'locked' };
-  var out = withLock_(function () {
+  var peek = readPupil_(cls, email);
+  if (!peek) return { ok: false, error: 'not-joined' };
+  if (req.draft != null) {
+    var draft = str_(JSON.stringify(req.draft));
+    if (draft.length < 8000) up_().setProperty(draftKey_(cls, numStr), draft);
+  }
+  var pa = larr_(peek, numStr);
+  // Archived lessons are SEALED: their detail ledger (the XP idempotency
+  // record) now lives in the year archive, so no further grants or writes.
+  if ((num_(pa[7]) & 4) && num_(pa[0]) === 2) return { ok: true, xp: num_(peek.xp), sealed: true };
+  var changesRecord = req.detail != null || num_(req.minDelta) > 0 || req.codename != null;
+  if (!changesRecord && num_(pa[0]) >= 1 && num_(pa[5]) >= tmin_() - LAST_SEEN_SLACK_MIN) {
+    return { ok: true, xp: num_(peek.xp) };
+  }
+  return tryWithLock_(function () {
     var rec = readPupil_(cls, email);
     if (!rec) return { ok: false, error: 'not-joined' };
     var a = larr_(rec, numStr);
-    // Archived lessons are SEALED: their detail ledger (the XP idempotency
-    // record) now lives in the year archive, so no further grants or writes.
     if ((num_(a[7]) & 4) && num_(a[0]) === 2) return { ok: true, xp: num_(rec.xp), sealed: true };
     if (num_(a[0]) < 1) a[0] = 1;
     var xpDelta = Math.max(0, Math.min(40, num_(req.xp)));
@@ -942,11 +979,6 @@ function apiSaveEvent(req) {
     if (!tryWritePupil_(cls, email, rec)) return STORE_FULL_;
     return { ok: true, xp: num_(rec.xp) };
   });
-  if (out.ok && req.draft != null) {
-    var draft = str_(JSON.stringify(req.draft));
-    if (draft.length < 8000) up_().setProperty(draftKey_(cls, numStr), draft);
-  }
-  return out;
 }
 
 function apiLoadDraft(req) {
@@ -2215,16 +2247,21 @@ function apiRoomGet(req) {
   if (!hitEmail) return { ok: false, error: 'no-room', n: n };
   var r = m.rooms[hitEmail];
   if (hitEmail !== a.email) {
-    withLock_(function () {
-      var m2 = roomMap_(a.cls, a.lessonId);
-      var cur = m2.rooms[hitEmail];
-      if (!cur) return;
-      cur.v = num_(cur.v) + 1;
+    /* V105 (save jam, 30 Nov): the reach count is best-effort. A busy lock
+       skips the count and the room still opens; withLock_ used to throw here. */
+    var rl = LockService.getScriptLock();
+    if (rl.tryLock(3000)) {
       try {
-        var ns2 = shardPut_(roomSBase_(a.cls, a.lessonId), m2.head.ns, hitEmail, cur);
-        roomSaveHead_(a.cls, a.lessonId, m2.head.seq, ns2);
-      } catch (e) { /* a reach that could not be counted never stops the play */ }
-    });
+        var m2 = roomMap_(a.cls, a.lessonId);
+        var cur = m2.rooms[hitEmail];
+        if (cur) {
+          cur.v = num_(cur.v) + 1;
+          var ns2 = shardPut_(roomSBase_(a.cls, a.lessonId), m2.head.ns, hitEmail, cur);
+          roomSaveHead_(a.cls, a.lessonId, m2.head.seq, ns2);
+        }
+      } catch (e) { /* a reach that could not be counted never stops the play */
+      } finally { rl.releaseLock(); }
+    }
   }
   return { ok: true, n: num_(r.n), h: str_(r.h), code: str_(r.code), mine: hitEmail === a.email ? 1 : 0 };
 }
