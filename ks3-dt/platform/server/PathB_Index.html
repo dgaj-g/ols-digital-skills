@@ -4800,6 +4800,14 @@ button.agent-chip:hover { border-color: var(--gold-hi); box-shadow: 0 0 0 4px rg
   background: var(--field); border: 1.5px solid var(--line-l); border-radius: var(--r-md); color: var(--ols-blue);
 }
 .q-code-note { font-size: 0.9rem; color: var(--muted); margin: 0 0 6px; }
+/* 30 Nov live walk (F-J3L4-12): five or more lines of code sit beside the question on a wide screen,
+   so the answers stay on a school PC's 737-high window. Narrow screens stack them as before. */
+@media (min-width: 900px) {
+  .q-card.q-card-split { max-width: 940px; }
+  .q-split { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 28px; align-items: start; margin-top: 6px; }
+  .q-split .q-pre { margin-top: 0; max-width: 420px; }
+  .q-split .q-stem { margin-top: 0; }
+}
 .exit-score { font-weight: 700; margin: 4px 0 12px; }
 .exit-fb-q { font-weight: 600; margin: 2px 0; }
 .se-story-back { display: block; margin: 12px auto 0; }
@@ -4939,7 +4947,12 @@ window.OLS_ASSET_BASE = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/plat
     </div>
   </div>
   <!-- the help words for the two parts the platform draws itself (the Do-Now and the catch-up card) -->
-  
+  <div id="sm-builtin" hidden>{
+    "recap": { "job": "Warm up with quick questions from past lessons. Nothing is graded.",
+      "showMe": ["Click Warm up.", "Click the answer you think is right.", "Read the reason, then click Next."] },
+    "catchupintro": { "job": "Start the lesson you missed, at your own pace.",
+      "showMe": ["Click Start the lesson."] }
+  }</div>
   <div class="chunk-host" id="chunk-host"></div>
 </main>
 
@@ -5954,6 +5967,64 @@ window.OLS_TRANSPORT = {
     var cur = null, open = false, idleRing = false, last = Date.now(), idleMs = 20000, lastFirst = null, lastEls = null, builtin = null;
     /* V103 (29 Nov live walk): a screen inside a part may name what to ring (stage ring); a new part clears it */
     var sRing = null;
+    /* 30 Nov live walk (F-J3L1-1, F-J3L2-1, F-J3L3-4/6): step 1 "Click Open the call sheet." stayed in the list
+       after she had opened it. Once the Start/Open button that step 1 names has done its work, that step leaves
+       the list for the rest of the part. */
+    var gone = {};
+    function keepSteps(steps) { var k = (steps || []).filter(function (x) { return !gone[x]; }); return k.length ? k : (steps || []); }
+    function dropOpener(e) {
+      var host = document.getElementById('chunk-host'), ol = document.getElementById('showme-steps');
+      var b = cur && e.target && e.target.closest ? e.target.closest('button, a, [role="button"]') : null;
+      if (!b || !host || !host.contains(b) || !ol || ol.children.length < 2) return;
+      var t = (b.textContent || '').replace(/\s+/g, ' ').trim().replace(/[^A-Za-z0-9)]+$/, '');
+      if (!/^(Start|Open|Begin)\b/.test(t)) return;
+      var s1 = ol.children[0].textContent || '', ch = cur;
+      if (!/^Click\b/.test(s1) || s1.toLowerCase().indexOf(t.toLowerCase()) === -1) return;
+      global.setTimeout(function () {
+        if (cur !== ch) return;
+        var still = b.isConnected && b.offsetParent && !b.disabled && (b.textContent || '').replace(/\s+/g, ' ').trim().replace(/[^A-Za-z0-9)]+$/, '') === t;
+        if (still) return;
+        gone[s1] = 1;
+        if (ol.children.length > 1 && ol.children[0].textContent === s1) ol.removeChild(ol.children[0]);
+      }, 350);
+    }
+    /* 30 Nov live walk (F-PLAT-1: J2 L1 build done, J2 L2 desk done, J2 L3 training done, J2 L4 rooms and the
+       adventure end card): once a part's work was finished, the job line and the Show me steps still named that
+       work while the ring sat on the button that goes on. Now, when the ring's target is one onward button and no
+       work is left on the screen, the job line and steps say to click it ("Click Next build."). When work comes
+       back (the next build opens), the part's own words return. An engine's own words win: a line that already
+       names the button, or points at "the button", is left alone. Quiz Next buttons and the pair wait are left
+       alone, and a film still playing keeps its line. It only happens after the screen had work on it, so a
+       reading card that only ever shows Continue keeps its own words. */
+    var base = null, auto = '', worked = false;
+    var ONWARD = /^(Continue|Carry on|Next|Go to|On to|Move on|Keep going|See the|See your|Back to the|Finish|Done|Return to)\b/i;
+    function btnLabel(b) { return (b.textContent || '').replace(/\s+/g, ' ').trim().replace(/^[^A-Za-z0-9]+/, '').replace(/[^A-Za-z0-9)]+$/, ''); }
+    function filmOn(host) {
+      return [].slice.call(host.querySelectorAll('video')).some(function (v) { return usable(v) && !v.ended && v.currentTime > 0.5; });
+    }
+    function onwardLabel() {
+      var host = document.getElementById('chunk-host'), t = target();
+      if (!host || !t || t.els.length !== 1 || t.tag !== TAG.press) return '';
+      var b = t.els[0];
+      if (!b.closest || b.closest('.q-card, .q-feedback, .pair-wait, .intro-card')) return '';
+      var lab = btnLabel(b);
+      if (!lab || lab.split(' ').length > 7 || !ONWARD.test(lab) || filmOn(host)) return '';
+      var j = (base && base.job || '').toLowerCase();
+      if (j.indexOf(lab.toLowerCase()) !== -1 || /\bthe button\b/.test(j)) return '';
+      return lab;
+    }
+    function paint(job, steps) {
+      document.getElementById('job-text').textContent = job;
+      document.getElementById('showme-steps').innerHTML = steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    }
+    function follow() {
+      if (!cur || !base) return;
+      var lab = onwardLabel();
+      if (!lab) { if (!auto && target()) worked = true; }
+      else if (!worked) lab = '';
+      if (lab && lab !== auto) { auto = lab; paint('Click ' + lab + '.', ['Click ' + lab + '.']); if (open) ring(); }
+      else if (!lab && auto) { auto = ''; paint(base.job, keepSteps(base.steps)); if (open) ring(); }
+    }
     var TAG = { press: 'Click this', choose: 'Choose one', type: 'Type here', play: 'Click play', drag: 'Move these', click: 'Click this', line: 'Click a line', read: 'Read this' };
     var INTRO = '.card.intro-card button.primary-btn';
     /* what to ring, most-advanced state first: [selector, tag, ring all?, test]. Mapped from engines.js
@@ -5984,7 +6055,7 @@ window.OLS_TRANSPORT = {
       items: [['.xj-job:not(.done)', 'choose', 1]],
       inspect: [['.insp-report .insp-next', 'press'], ['.insp-file', 'press'], ['.insp-zone', 'click', 1]],
       snap: [['.snap-done .primary-btn', 'press'], ['.snap-py', 'choose', 1, 'picked:.snap-block'], ['.snap-block', 'click', 1]],
-      pyrun: [['.pyrun-verdict.is-matched .primary-btn', 'press'], ['#pyx-reply', 'type', 0, 'empty'], ['.pyx-send', 'press'],
+      pyrun: [['.pth-published-go', 'press'], ['.pyrun-verdict.is-matched .primary-btn', 'press'], ['#pyx-reply', 'type', 0, 'empty'], ['.pyx-send', 'press'],
         ['.pyt-list .pyrun-line', 'line', 1], ['.pyrun-run', 'press'], ['.pyrun-job', 'click', 1]],
       chatswap: [['.swap-done', 'press'], ['.swap-go', 'press'], ['.swap-send-report', 'press'], ['.swap-report-btn', 'press']],
       relay: [['#pyx-reply', 'type', 0, 'empty'], ['.pyx-send', 'press']],
@@ -6160,6 +6231,7 @@ window.OLS_TRANSPORT = {
       var idle = Date.now() - last, btn = document.getElementById('job-help');
       if (btn) btn.classList.toggle('nudge', !open && idle >= idleMs);
       if (!open && !idleRing && idle >= 2 * idleMs) idleRing = true;
+      follow();
       if (open || idleRing) ring();
     }
     function mount(ch) {
@@ -6173,6 +6245,7 @@ window.OLS_TRANSPORT = {
       if (!w) return;
       stickUnder();
       document.getElementById('job-text').textContent = w.job;
+      gone = {}; base = { job: w.job, steps: w.steps }; auto = ''; worked = false;
       document.getElementById('showme-steps').innerHTML = w.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
       last = Date.now();
     }
@@ -6181,12 +6254,13 @@ window.OLS_TRANSPORT = {
       var wrap = document.getElementById('job-wrap'), bar = document.getElementById('topbar');
       if (wrap) wrap.style.top = ((bar && !bar.hidden && bar.offsetHeight) ? bar.offsetHeight + 6 : 6) + 'px';
     }
-    function hide() { setOpen(false); cur = null; document.body.classList.remove('sm-on'); var w = document.getElementById('job-wrap'); if (w) w.hidden = true; }
+    function hide() { setOpen(false); cur = null; base = null; auto = ''; worked = false; document.body.classList.remove('sm-on'); var w = document.getElementById('job-wrap'); if (w) w.hidden = true; }
     function wire() {
       var btn = document.getElementById('job-help'), close = document.getElementById('showme-close');
       if (btn) btn.onclick = function () { setOpen(!open); };
       if (close) close.onclick = function () { setOpen(false); };
       ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (evt) { document.addEventListener(evt, poke, { passive: true, capture: true }); });
+      document.addEventListener('click', dropOpener, true);
       global.addEventListener('resize', function () { if (cur) stickUnder(); if (open || idleRing) ring(); });
       global.addEventListener('scroll', function () { if (lastFirst) placeTag(lastFirst, (document.getElementById('sm-tag') || {}).textContent || '', lastEls); }, { passive: true });
       global.setInterval(tick, 400);
@@ -6198,8 +6272,9 @@ window.OLS_TRANSPORT = {
       if (!cur || !wrap || wrap.hidden || !job) return;
       setOpen(false);
       sRing = (ringRules && ringRules.length) ? ringRules : null;
+      base = { job: String(job), steps: (steps && steps.length) ? steps.map(String) : (base ? base.steps : []) }; auto = ''; worked = false;
       document.getElementById('job-text').textContent = String(job);
-      if (steps && steps.length) document.getElementById('showme-steps').innerHTML = steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+      if (steps && steps.length) document.getElementById('showme-steps').innerHTML = keepSteps(steps).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
       last = Date.now();
     }
     return { mount: mount, hide: hide, wire: wire, say: say, isOpen: function () { return open; }, close: function () { setOpen(false); },
@@ -6413,7 +6488,7 @@ window.OLS_TRANSPORT = {
        keeps her place (never kick anyone out mid-lesson). */
     var accessible = !!delivered && (!!open || !!rec);
     return { delivered: !!delivered, open: !!open, accessible: accessible,
-      done: !!done, flagged: flagged, ready: le.status === 'ready' };
+      done: !!done, flagged: flagged, ready: le.status === 'ready', started: !!rec && !done };
   }
 
   function showHub() {
@@ -6832,7 +6907,7 @@ window.OLS_TRANSPORT = {
         '<span class="tile-tag">' + esc(le.tagline || '') + '</span>' +
         (st.done ? '<span class="tile-state done">&#10003; Complete</span>'
           : st.flagged ? '<span class="tile-state flag">Absent? Catch up</span>'
-          : (st.accessible && st.ready) ? '<span class="tile-state open">Ready</span>'
+          : (st.accessible && st.ready) ? '<span class="tile-state open">' + (st.started ? 'Continue' : 'Ready') + '</span>'
           : '<span class="tile-state lock">&#128274;</span>') +
       '</span>';
     el.onclick = function () {
@@ -8208,21 +8283,27 @@ window.OLS_TRANSPORT = {
         var j = Math.floor(Math.random() * (s + 1));
         var t = curOrd[s]; curOrd[s] = curOrd[j]; curOrd[j] = t;
       }
-      wrap.innerHTML =
-        '<div class="card q-card">' +
-        progress() +
-        (it.topic ? '<span class="q-topic">' + esc(it.topic) + '</span>' : '') +
-        /* J3 L4 The Rescue: a question can name what she saw (seen), show the code it is about (code) and
-           say one thing about that code (codeNote). Each only when the item has it, so every other lesson
-           renders as before. */
-        (it.seen ? '<p class="q-seen">' + esc(it.seen) + '</p>' : '') +
-        (it.code ? '<pre class="q-pre">' + esc(it.code) + '</pre>' : '') +
-        (it.codeNote ? '<p class="q-code-note">' + esc(it.codeNote) + '</p>' : '') +
-        '<h2 class="q-stem">' + stemHtml(it.stem) + '</h2>' +
+      /* J3 L4 The Rescue: a question can name what she saw (seen), show the code it is about (code) and
+         say one thing about that code (codeNote). Each only when the item has it, so every other lesson
+         renders as before. */
+      var codeHtml = (it.code ? '<pre class="q-pre">' + esc(it.code) + '</pre>' : '') +
+        (it.codeNote ? '<p class="q-code-note">' + esc(it.codeNote) + '</p>' : '');
+      var askHtml = '<h2 class="q-stem">' + stemHtml(it.stem) + '</h2>' +
         '<div class="q-options">' + curOrd.map(function (oi, i) {
           return '<button class="q-opt" type="button" data-i="' + i + '"><span class="q-letter">' +
             'ABCD'.charAt(i) + '</span><span>' + inlineCode(esc(it.options[oi])) + '</span></button>';
-        }).join('') + '</div>' +
+        }).join('') + '</div>';
+      /* 30 Nov live walk (F-J3L4-12): five or more lines of code pushed the answers off a school PC's
+         screen (the dash() question ended at 866 on a 737 window). Long code now sits beside the
+         question, so she reads the code and the answers together; a narrow screen still stacks them. */
+      var split = it.code && String(it.code).split('\n').length >= 5;
+      wrap.innerHTML =
+        '<div class="card q-card' + (split ? ' q-card-split' : '') + '">' +
+        progress() +
+        (it.topic ? '<span class="q-topic">' + esc(it.topic) + '</span>' : '') +
+        (it.seen ? '<p class="q-seen">' + esc(it.seen) + '</p>' : '') +
+        (split ? '<div class="q-split"><div class="q-split-code">' + codeHtml + '</div><div class="q-split-ask">' + askHtml + '</div></div>'
+          : codeHtml + askHtml) +
         '<div class="q-feedback" hidden></div>' +
         '</div>';
       shownAt = Date.now();
@@ -11217,6 +11298,8 @@ window.OLS_TRANSPORT = {
   Engines.rescue = {
     mount: function (host, chunk, ctx) {
       var cfg = chunk.config, s = App.state;
+      /* 30 Nov live walk (F-J3L4-10): the 2 hard questions swap in their own help (ending, below); back in the story, the story's help */
+      if (cfg.storyHelp == null) cfg.storyHelp = cfg.help; else cfg.help = cfg.storyHelp;
       var draft = s.draft = s.draft || {};
       var place = draft.rescue ? JSON.parse(JSON.stringify(draft.rescue)) : null;
       if (place && draft.exitAnswers) { place.data = place.data || {}; place.data.quizDone = 1; }
@@ -11285,6 +11368,7 @@ window.OLS_TRANSPORT = {
           '<div class="stretch-actions"><button class="primary-btn stretch-go" type="button">' + esc(st.goLabel) + '</button>' +
           '<button class="ghost-btn stretch-skip" type="button">' + esc(st.skipLabel) + '</button></div></div>');
         host.appendChild(c);
+        if (st.help) cfg.help = st.help;
         App.armButton(c.querySelector('.stretch-go'), function () {
           host.innerHTML = '';
           itemRunner(host, {
@@ -13003,7 +13087,18 @@ window.OLS_TRANSPORT = {
         }, cfg.continueLabel || 'Continue', function () { at++; done(); });
         return;
       }
+      /* 30 Nov live walk (F-J3L2-2, F-J3L3-5, F-J3L2-5): the job line follows her. A build with its own
+         job says it when it opens; a build with doneJob says that once it works; a finished extras set
+         says allDoneJob. Content-gated: a zone without these keys says exactly what it said before. */
+      var bJob = false;
+      function buildJob(b) { if (b && b.job) { bJob = true; sayStage(b, !!ctx.catchup); } }
+      function matchedJob() { var b = builds[at]; if (b && b.doneJob) { bJob = true; sayJob(b.doneJob, b.doneShowMe || null); } }
+      function hubJob(promoted) {
+        if (promoted && cfg.allDoneJob) { bJob = true; sayJob(cfg.allDoneJob, cfg.allDoneShowMe || null); }
+        else if (bJob) { bJob = false; sayStage(cfg, !!ctx.catchup); }
+      }
       function keepMatched() {
+        matchedJob();
         if (ctx.review || cfg.extrasMode || !ctx.saveDraft || !global.App || !App.state || App.state.draftUnavailable) return;
         if (App.state.lesson !== ctx.lesson) return;          /* a late save never lands in another lesson */
         var d0 = App.state.draft || {};
@@ -13077,6 +13172,7 @@ window.OLS_TRANSPORT = {
            supply one renders exactly the row it renders today. */
         var allDone = builds.length > 0 && builds.every(function (bb) { return doneJobs[bb.id]; });
         var promoted = allDone && (cfg.allDoneLabel || '');
+        hubJob(promoted);
         var c = el('<div class="card pyrun-hub">' +
           '<span class="intro-kicker">' + esc(cfg.kicker || '') + '</span>' +
           '<h2>' + esc(cfg.title || '') + '</h2>' +
@@ -13093,6 +13189,8 @@ window.OLS_TRANSPORT = {
             var i = builds.findIndex(function (b) { return String(b.id) === btn.getAttribute('data-job'); });
             if (i < 0) return;
             at = i;
+            /* 30 Nov live walk (F-J3L3-9): an extra job opens at its top, not under the job bar */
+            global.scrollTo(0, 0);
             startBuild();
           });
         });
@@ -13639,6 +13737,8 @@ window.OLS_TRANSPORT = {
           sb.onclick = function () {
             ed.set((b.starter || []).join('\n'));
             sb.disabled = true;
+            /* 30 Nov live walk (F-J3L3-7): the empty-box note goes once the shape fills the box */
+            if (verdict && verdict.classList.contains('is-note')) { verdict.hidden = true; verdict.innerHTML = ''; }
             var box = c.querySelector('.pye-starter');
             if (box && (b.starterDoneSay || cfg.starterDoneSay)) {
               box.insertAdjacentHTML('beforeend',
@@ -13827,6 +13927,7 @@ window.OLS_TRANSPORT = {
             /* a finished extra job ticks on the hub and promotes the way back \u2014 the
                assemble card's own behaviour; a Continue here ended the whole zone */
             doneJobs[b.id] = true;
+            matchedJob();
             var backW = c.querySelector('.pyrun-back');
             if (backW) backW.className = 'primary-btn pyrun-back';
             return;
@@ -14288,6 +14389,8 @@ window.OLS_TRANSPORT = {
             sb.onclick = function () {
               ed.set((b.starter || []).join('\n'));
               starterUsed = true;
+              /* 30 Nov live walk (F-J3L3-7): the empty-box note goes once the shape fills the box */
+              if (verdict && verdict.classList.contains('is-note')) { verdict.hidden = true; verdict.innerHTML = ''; }
               var box = c.querySelector('.pye-starter');
               if (box) {
                 box.innerHTML = '<p class="pye-starter-done">' +
@@ -14573,6 +14676,7 @@ window.OLS_TRANSPORT = {
           var skipRow = c.querySelector('.pyrun-stop'); if (skipRow && skipRow.parentNode) skipRow.parentNode.hidden = true;
           if (cfg.extrasMode) {
             doneJobs[b.id] = true;
+            matchedJob();
             var backS = c.querySelector('.pyrun-back');
             if (backS) backS.className = 'primary-btn pyrun-back';
             return;
@@ -14600,6 +14704,7 @@ window.OLS_TRANSPORT = {
         if (liveRun) { try { liveRun.abandon(); } catch (e) { /* already settled */ } liveRun = null; }
         keepAt();
         if (builds[at] && builds[at].optional && !accepted) { offerExtra(); return; }
+        buildJob(builds[at]);
         var mode = String((builds[at] || {}).mode || cfg.mode || 'assemble');
         if (mode === 'worked') { startWorked(); return; }
         if (mode === 'editor') {
@@ -15334,6 +15439,7 @@ window.OLS_TRANSPORT = {
               if (chatB) runBtn.disabled = false;
               if (isExtra) {
                 doneJobs[b.id] = true;
+                matchedJob();
                 /* ONE back control, not two. The ghost that has been sitting in the
                    exit row all along is PROMOTED to the primary action rather than a
                    second button being added beside it \u2014 she has just finished the
@@ -16777,7 +16883,8 @@ window.OLS_TRANSPORT = {
               '<button class="primary-btn duel-next" type="button">' + esc(
                 at + 1 >= rounds.length ? (cfg.lastLabel || '') : (cfg.nextLabel || '')) + '</button>';
             PairKit.arrive(box, { announce: cfg.revealArrivedSay || '' });
-            App.armButton(box.querySelector('.duel-next'), function () { at++; drawRound(); });
+            /* 30 Nov live walk (F-J3L3-3): the next round opens at its top, its heading clear of the job bar */
+            App.armButton(box.querySelector('.duel-next'), function () { at++; global.scrollTo(0, 0); drawRound(); });
           });
         }
       }
@@ -19283,6 +19390,8 @@ window.OLS_TRANSPORT = {
             esc(cfg.doneLabel || 'Keep going') + '</button></div>' +
           '</div>');
         host.appendChild(c);
+        /* 30 Nov live walk (F-J3L1-5): the result kept the job line "Pick the one you enjoy more..." */
+        sayStage(cfg.resultStage, !!ctx.catchup);
         requestAnimationFrame(function () { c.querySelector('.cmp-needle').classList.add('settled'); });
         App.armButton(c.querySelector('.cmp-done'), function () {
           /* her lean is saved so the January checkpoint (K13a) and the re-aimed
@@ -19679,6 +19788,8 @@ window.OLS_TRANSPORT = {
       var stage = cfg.stage || 'story', pw = lessonPairWords(cfg, ctx);
       var H = { stage: stage };
       if (stage === 'story' && draft.tlPair && !ctx.review) H.pair = draft.tlPair;
+      /* 30 Nov live walk (F-J3L5-11/12): the extras page after the questions names its way out, and keeps the ticks she earned in the story */
+      if (stage === 'extras') { H.finish = cfg.finishLabel || ''; H.xdone = Object.keys(draft.tlXd || {}); }
       var wrap = el('<div class="rescue-wrap"><p class="rescue-loading">' + esc(cfg.loading || '') + '</p>' +
         '<iframe class="rescue-frame twolights-frame" title="' + esc(chunk.title || 'The story') + '" allow="autoplay"></iframe></div>');
       host.appendChild(wrap);
@@ -19708,13 +19819,27 @@ window.OLS_TRANSPORT = {
           tell({ type: 'pair', pair: pair });
         }, pw);
       }
-      var paid = {}, begun = false, gone = false, inFlight = [];
+      var paid = {}, begun = false, gone = false, inFlight = [], asked = {}, askN = 0;
+      /* 30 Nov live walk (F-J3L5-1): the lesson's green Stuck? Show me asks the story first, as the Rescue's does.
+         While she picks a partner (the frame is hidden) or once the story has ended, the general help opens as before. */
+      App.askStory = function (cb) {
+        if (!frame.isConnected || !frame.contentWindow || gone) { App.askStory = null; return false; }
+        if (wrap.style.display === 'none') return false;
+        var id = ++askN; asked[id] = cb;
+        tell({ type: 'stuck', id: id });
+        setTimeout(function () { var c = asked[id]; if (c) { delete asked[id]; c(false); } }, 800);
+        return true;
+      };
       function onMsg(e) {
         if (!frame.isConnected) { window.removeEventListener('message', onMsg); return; }
         var m = e.data;
         if (e.source !== frame.contentWindow || !m || m.tl !== 1 || gone) return;
         if (m.type === 'begin' && !begun) { begun = true; pairUp(); }
-        else if (m.type === 'save' && m.save && !ctx.review) { draft.tlSave = m.save; save(); }
+        else if (m.type === 'save' && m.save && !ctx.review) {
+          if (m.save.xd && m.save.xd.length) { draft.tlXd = draft.tlXd || {}; m.save.xd.forEach(function (id) { draft.tlXd[id] = 1; }); }
+          if (stage !== 'extras') draft.tlSave = m.save;
+          save();
+        }
         else if (m.type === 'badge') {
           var b = (cfg.badges || {})[m.id];
           if (!b || paid[b.id] || ctx.review) return;
@@ -19725,8 +19850,10 @@ window.OLS_TRANSPORT = {
           if (!st || !st.room) return;
           if (st.names) { tell({ type: 'names', names: st.names }); return; }
           PairKit.complete(ctx).then(function (r) { if (r && r.names) tell({ type: 'names', names: r.names }); });
+        } else if (m.type === 'stuck') {
+          var c = asked[m.id]; if (c) { delete asked[m.id]; c(!!m.shown); }
         } else if (m.type === 'done') {
-          gone = true; window.removeEventListener('message', onMsg);
+          gone = true; window.removeEventListener('message', onMsg); App.askStory = null;
           if (ctx.review) { ctx.next(); return; }
           // a badge sent a moment before 'done' finishes saving first, so the finish cannot race it
           Promise.all(inFlight).then(function () { finishChunk(ctx, stage === 'extras' ? (chunk.id || 'extras') + '=extras' : 'story=' + ((draft.tlSave && draft.tlSave.fault) || 0), 0); });
@@ -19908,6 +20035,9 @@ window.OLS_TRANSPORT = {
       for (var i = 0; i < id.length; i++) who = (who * 31 + id.charCodeAt(i)) >>> 0;
       var place = { who: who.toString(36), words: cfg.words || {} };
       if (draft.see) place.saved = JSON.parse(JSON.stringify(draft.see));
+      /* 30 Nov live walk (F-J3L7-1): after a teacher's Start again the frame's own copy on this computer is old - send the reset time so the page drops it */
+      var rst = Number((s.resets || {})[String((ctx.lessonEntry || {}).num)] || 0);
+      if (rst) place.reset = 1767225600000 + rst * 60000;
       var wrap = el('<div class="rescue-wrap"><p class="rescue-loading">' + esc(cfg.loading || '') + '</p>' +
         '<iframe class="rescue-frame see-frame" title="' + esc(chunk.title || 'The lesson') + '" allow="autoplay"></iframe></div>');
       host.appendChild(wrap);

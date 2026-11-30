@@ -10,7 +10,7 @@
    "contentAnchor": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
    "cardText": "A list is a rack of boxes (the film) · Watch on your own computer. There is no sound. The buttons underneath jump to each part. · One box, then a rack of them · Counting starts at 0 · How many things are in the list? · Adding one on the end · Done watching",
    "says": "the first film screen with its four chapter buttons",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "c47c76e8fdfb",
    "px": "1748x1504"
@@ -24,9 +24,9 @@
    "contentAnchor": "Ah. An empty stage. I am Margo, and I review whatever is put in front of me. At the moment that is nothing.",
    "cardText": "Waiting for somebody to play against. · Somebody else in your class has to reach this screen too. Stay here. This screen changes on its own. · MARGO · Ah. An empty stage. I am Margo, and I review whatever is put in front of me. At the moment that is nothing. · You have left the pair game. Carry on with the lesson. You keep everything you have earned. · Leave the Match and carry on with the lesson",
    "says": "the waiting card while the website finds somebody to play against, with Margo on it",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
-   "chunkHash": "0600c8db9237",
+   "chunkHash": "8bf005b88f34",
    "px": "1372x1260"
   },
   "matched": {
@@ -36,11 +36,11 @@
    "selector": ".pair-pop .badge-pop-card",
    "textSnippet": "Your partner sees anything you type. Never type a real name, not even your own.",
    "contentAnchor": "Your partner sees anything you type. Never type a real name, not even your own.",
-   "cardText": "MATCHED · You have somebody to play against. · Your partner is Sound 7. They are at another computer in this room. · They see you as Camera 4. · Your partner sees anything you type. Never type a real name, not even your own. · Pick what the code prints and lock it in. Then it runs. · Start the Match",
+   "cardText": "MATCHED · You have somebody to play against. · Your partner is Writer 9. They are at another computer in this room. · They see you as Lighting 6. · Your partner sees anything you type. Never type a real name, not even your own. · Pick what the code prints and lock it in. Then it runs. · Start the Match",
    "says": "the card that says a partner has been found: her own call sign, her opponent's, and the button that starts the Match",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
-   "chunkHash": "0600c8db9237",
+   "chunkHash": "8bf005b88f34",
    "px": "912x960"
   },
   "filmb": {
@@ -52,7 +52,7 @@
    "contentAnchor": "This is the second film. It has no sound. Its last part explains round 6.",
    "cardText": "Taking things out, and putting them in order (the film) · This is the second film. It has no sound. Its last part explains round 6. · Taking one out · Taking just the first three · Putting the titles in order, and the trap that catches people · Done watching",
    "says": "the second film screen with its three chapter buttons",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "d59c25871ec7",
    "px": "1748x1504"
@@ -66,9 +66,9 @@
    "contentAnchor": "Line 1 makes the list. Lines 2 and 3 change it. Lines 4 to 6 print a heading, then the titles that are left.",
    "cardText": "Run the playlist engine that is already written, and watch what each line does. · Line 1 makes the list. Lines 2 and 3 change it. Lines 4 to 6 print a heading, then the titles that are left. · THE PROGRAM · playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"] · playlist.append(\"The Long Way Round\") · playlist.remove(\"Curtain Up\") · print(\"Now Playing - Top 3\") · for song in playlist[0:3]: · print(song) · Show me the shape · Run this program · THE CONSOLE · Your program printed this: · Now",
    "says": "the first build after its run: the six lines, and the console printing Now Playing and three titles",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
-   "chunkHash": "6d98f8a64818",
+   "chunkHash": "7ab03ac9e563",
    "px": "1572x1874"
   },
   "tray": {
@@ -78,16 +78,16 @@
    "selector": ".chunk-host .pyrun-card",
    "textSnippet": "Use four of the six lines. Two are wrong: leave them out. Make up the title on the append line.",
    "contentAnchor": "Use four of the six lines. Two are wrong: leave them out. Make up the title on the append line.",
-   "cardText": "Make the console print how many titles are in the list at the end. · Use four of the six lines. Two are wrong: leave them out. Make up the title on the append line. · THIS IS WHAT IT SHOULD PRINT: · 3 · Move the lines you need into Your program. Put them in order, then fill every gap. · THE LINES · print(len()) · the name of the list · playlist[3] = \"The Long Way Round\" · playlist.append(\"\") · a title of your own to add on the end · playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"] · p",
+   "cardText": "Make the console print how many titles are in the list at the end. · Use four of the six lines. Two are wrong: leave them out. Make up the title on the append line. · THIS IS WHAT IT SHOULD PRINT: · 3 · Move the lines you need into Your program. Put them in order, then fill every gap. · THE LINES · playlist.(\"Curtain Up\") · the job that takes one out · playlist[3] = \"The Long Way Round\" · playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"] · playlist.append(\"\") · a title of your own to a",
    "says": "the third build before a line is moved: six lines shuffled, the gaps in them, and the empty program",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": {
     "to": ".pyt-list",
     "keepFrac": 0.767,
     "from": ".pyrun-cols",
     "fromFrac": 0.272
    },
-   "chunkHash": "03c1884e5c5e",
+   "chunkHash": "28c4b00bae10",
    "px": "2052x1024"
   },
   "plan": {
@@ -99,9 +99,9 @@
    "contentAnchor": "random.choice(playlist) picks a song. Line 1 must say import random.",
    "cardText": "YOUR PLAYLIST ENGINE · Your five songs · FIVE JOBS · Write a playlist engine for your five songs. · It adds a song, so the list grows. · It takes one song out. · It prints a song picked at random. · It sorts the list A to Z. · It prints Now Playing, then exactly three songs. · random.choice(playlist) picks a song. Line 1 must say import random. · Start writing",
    "says": "the PLAN face of the engine: the goal and the five jobs in order, before anything can be typed",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
-   "chunkHash": "a1c90bcd5dfa",
+   "chunkHash": "ed4c4b2e5257",
    "px": "1692x986"
   },
   "bench": {
@@ -113,9 +113,9 @@
    "contentAnchor": "Not sure where to start? Click the button below. It writes the shape, with the song titles left blank.",
    "cardText": "Write a playlist engine for your five songs. · THE FIVE JOBS YOUR ENGINE HAS TO DO · 1NOT CHECKED YET · It adds a song, so the list grows. · 2NOT CHECKED YET · It takes one song out. · 3NOT CHECKED YET · It prints a song picked at random. · 4NOT CHECKED YET · It sorts the list A to Z. · 5NOT CHECKED YET · It prints Now Playing, then exactly three songs. · YOUR ENGINE · 1 line · 1 · Not sure where to start? Click the button below. It writes the shape, with the song titles left blank. · Write the ",
    "says": "the BENCH face: the five jobs along the top, the empty typing box with its line numbers, and the free help row",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
-   "chunkHash": "a1c90bcd5dfa",
+   "chunkHash": "ed4c4b2e5257",
    "px": "1692x1650"
   },
   "extras": {
@@ -127,9 +127,9 @@
    "contentAnchor": "These jobs are extra and carry no points. Do one, all three, or none.",
    "cardText": "EXTRA JOBS · Three extra things to try · These jobs are extra and carry no points. Do one, all three, or none. · Job 1 — print only the titles marked Live · A taste of next year: the program decides which ones to print. · Job 2 — the list in reverse · One line puts the whole list back to front. · Job 3 — what else can go in a list? · This one is an experiment: a list will hold anything you put in it. · Leave the extra jobs and carry on with the lesson",
    "says": "the extra-jobs screen, untouched, with the button that carries her on to the rest of the lesson",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
-   "chunkHash": "bca5fa9e10ae",
+   "chunkHash": "6a4a13a813f2",
    "px": "1572x1068"
   }
  }

@@ -37,7 +37,7 @@
      "soloLine": "You will do the lesson on your own.",
      "soloButton": "Continue"
     },
-    "help": "Every fault has four steps. Do them in this order.\n\n1. Run the program.\n2. Point at the line with the fault.\n3. Fix the line.\n4. Name the fault.\n\nThere are two jobs. The Reader reads the red message that Python shows. The Fixer types the fix.\nLook for \"You are the Reader\" or \"You are the Fixer\" on your screen. That line tells you which job is yours.",
+    "help": "Every fault has four steps. Do them in this order.\n\n1. Run the program.\n2. Point at the line with the fault.\n3. Fix the line.\n4. Name the fault.\n\nWith a partner, one of you is the Reader and one is the Fixer. The Reader reads the red message that Python shows. The Fixer types the fix. Your screen says which job is yours.\nOn your own, you do both jobs.",
     "badges": {
      "j3-b13": {
       "id": "j3-b13",
@@ -143,7 +143,7 @@
    "minutes": 2,
    "config": {
     "alreadyFiled": "You have already sent this to your teacher. You can read it back as often as you like. Nothing you click now changes what you sent.",
-    "offlineSay": "The internet has stopped. Your answers are saved on this computer. They will be sent when it comes back. You have finished the lesson.",
+    "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson.",
     "statements": [
      "I can use Python's red lines to find each fault.",
      "I can spot a function defined but never called.",
@@ -152,9 +152,11 @@
     "difficulty": true,
     "comment": true,
     "lockedNote": "Answer each sentence and how today felt. Then you can send.",
-    "doneTitle": "Your answers are sent. Bug Bounty is finished.",
+    "doneTitle": "Your answers are sent. If there is time, click Fix more programs.",
     "scoreLine": "You got {n} of the {total} questions right.",
     "optionLines": true,
+    "flightLabel": "Fix more programs",
+    "finishLabel": "Finish the lesson",
     "storyChunk": "twolights",
     "storyBackLabel": "Go back to the story",
     "help": "Under each sentence, click the button that says how today really went. At the bottom, click the button for how hard the hour felt. You can type a comment in the box, for your teacher only. Then click \"Send & finish\". Everyone finishes this screen before they leave.",
@@ -163,6 +165,11 @@
      "Click one button under each sentence.",
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
+    ],
+    "doneJob": "Read your results. Then click Fix more programs or Finish the lesson.",
+    "doneSteps": [
+     "Read each answer and the reason for it.",
+     "Click Fix more programs, or click Finish the lesson."
     ]
    }
   },

@@ -1572,7 +1572,7 @@
    "minutes": 2,
    "config": {
     "alreadyFiled": "You have already sent this to your teacher. Nothing you click now changes what you sent.",
-    "offlineSay": "The internet connection has stopped. Your answers are saved on this computer. They are sent when the connection comes back. You have finished the lesson.",
+    "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson.",
     "statements": [
      "I can write a rule with AND, OR or NOT.",
      "I can say what BETWEEN keeps.",
@@ -1581,7 +1581,7 @@
     "difficulty": true,
     "comment": true,
     "lockedNote": "Answer each sentence and how today felt. Then you can send.",
-    "doneTitle": "The hour is over. Everything you did is saved.",
+    "doneTitle": "Everything you did is saved. If there is time, click The late shift.",
     "scoreLine": "You got {n} of the {total} questions right.",
     "optionLines": true,
     "flightLabel": "The late shift",
@@ -1592,6 +1592,11 @@
      "Click one button under each sentence.",
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
+    ],
+    "doneJob": "Read your results. Then click The late shift or Finish.",
+    "doneSteps": [
+     "Read each answer and the reason for it.",
+     "Click The late shift, or click Finish."
     ]
    }
   },

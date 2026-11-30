@@ -11,7 +11,7 @@
    "ring": null,
    "inset": null,
    "says": "the real if/else block on the neutral demo, both parts labelled",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "px": "1440x768"
   },
   "contracts": {
@@ -23,7 +23,7 @@
    "contentAnchor": "Signed the wrong contract? Tear it up and sign a different one before your first QA test. You get a new kit, which is the starter game for that contract. Your Scratch work stays with the old kit.",
    "cardText": "OLS GAMES · COMMISSIONS · Every contract carries the same brief · REACT — an if/else that chooses · TRACK — a variable that changes in play · END — a game that can finish · WORKS — passes all four QA tests · Catch It · Apples fall. One bowl waits below. Miss three and it's game over. · OPEN · Maze Escape · Walls bounce you back. Three stars unlock the door to freedom. · OPEN · Quiz Master · A chatty host asks three questions, with two answer tiles. You write the script. · OPEN · Signed the wrong",
    "says": "the contracts desk, all three still open",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "c8f20d5736fc",
    "px": "1892x1178"
@@ -37,7 +37,7 @@
    "contentAnchor": "This film teaches only the if/else block. Next, your blueprint lists the blocks to add to your game.",
    "cardText": "Masterclass: Making Your Game React · From sequence to selection · The if/else block · This film teaches only the if/else block. Next, your blueprint lists the blocks to add to your game. · Done watching",
    "says": "the masterclass player and its two chapters",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "b1d1132905f8",
    "px": "1748x1484"
@@ -51,7 +51,7 @@
    "contentAnchor": "Your kit cannot choose, count or end. Its STUDIO NOTE, a programmer's sticky-note, marks your spot.",
    "cardText": "1 · THE KIT · Start here. · Your kit cannot choose, count or end. Its STUDIO NOTE, a programmer's sticky-note, marks your spot. · ⬇️ Download the Catch It kit · Open the Scratch editor ↗ · 📍 Find it on the Apple sprite. · The kit is open in Scratch, and I found its STUDIO NOTE comment",
    "says": "the Studio Desk at the top of the sprint, QA checks still locked",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "6731078bbb62",
    "px": "912x960"
@@ -65,7 +65,7 @@
    "contentAnchor": "🙈 Touring? First, go to 2 or 3 classmates' desks and play their games. Remember each studio name, so you can find the games. Then come back to this page. Choose those games from the marquee and write your reviews.",
    "cardText": "OLS GAMES · PRESS NIGHT · The gallery floor · Press passes: 2 to spend · Two rounds — your teacher calls the swap. · 🎪 Exhibiting? Keep this page open beside Scratch. Run your game full screen. Welcome players and show them the controls. Reviews of your game appear below. If your game has the IN BETA tag, show it anyway. · 🙈 Touring? First, go to 2 or 3 classmates' desks and play their games. Remember each studio name, so you can find the games. Then come back to this page. Choose those games ",
    "says": "Press Night down to the first studio really on the marquee",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": {
     "to": ".gal-marquee-grid .gal-marquee-card",
     "keepFrac": 0.775,
@@ -84,14 +84,14 @@
    "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
    "cardText": "How did it go? · I can use if/else so my game reacts differently. · ✓ I can · ≈ Getting there · ✗ Not yet · I can check my game against a checklist before sharing. · ✓ I can · ≈ Getting there · ✗ Not yet · I can find bugs in a game that looks finished. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
    "says": "the top of the compulsory How did it go? screen: its heading and the first rating row, untouched",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": {
     "to": ".se-row .se-chips",
     "keepFrac": 0.222,
     "from": null,
     "fromFrac": 0
    },
-   "chunkHash": "72e06268542c",
+   "chunkHash": "fe4df6795fd1",
    "px": "1372x351"
   }
  }

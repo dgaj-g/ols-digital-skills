@@ -4792,6 +4792,14 @@ button.agent-chip:hover { border-color: var(--gold-hi); box-shadow: 0 0 0 4px rg
   background: var(--field); border: 1.5px solid var(--line-l); border-radius: var(--r-md); color: var(--ols-blue);
 }
 .q-code-note { font-size: 0.9rem; color: var(--muted); margin: 0 0 6px; }
+/* 30 Nov live walk (F-J3L4-12): five or more lines of code sit beside the question on a wide screen,
+   so the answers stay on a school PC's 737-high window. Narrow screens stack them as before. */
+@media (min-width: 900px) {
+  .q-card.q-card-split { max-width: 940px; }
+  .q-split { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 28px; align-items: start; margin-top: 6px; }
+  .q-split .q-pre { margin-top: 0; max-width: 420px; }
+  .q-split .q-stem { margin-top: 0; }
+}
 .exit-score { font-weight: 700; margin: 4px 0 12px; }
 .exit-fb-q { font-weight: 600; margin: 2px 0; }
 .se-story-back { display: block; margin: 12px auto 0; }

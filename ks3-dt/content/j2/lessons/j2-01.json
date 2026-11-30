@@ -1013,7 +1013,7 @@
    "minutes": 2,
    "config": {
     "alreadyFiled": "Your answers on this screen went to your teacher the first time. Looking back at them does not change what you sent.",
-    "offlineSay": "Your connection has stopped, so your answers are saved on this computer. They send by themselves when it comes back. You have finished the lesson.",
+    "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson.",
     "statements": [
      "I know my way around this website.",
      "I know the DT room rules from the inspection.",

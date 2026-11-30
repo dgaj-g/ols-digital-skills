@@ -7,9 +7,9 @@
    "selector": ".chunk-host .q-card",
    "textSnippet": "Your answer is checked right on your own computer, so the verdict and the reason appear straight away. If the connection to the website seems slower than usual, it may say 'Checking…' for a few second",
    "contentAnchor": "You click an answer to a question like this. What do you think happens next?",
-   "cardText": "1 OF 3 · You click an answer to a question like this. What do you think happens next? · A · Your teacher gets a message about it · C · You are told straight away whether you were right, and why · Not this time. · Your answer is checked right on your own computer, so the verdict and the reason appear straight away. If the connection to the website seems slower than usual, it may say 'Checking…' for a few seconds first — that is normal, and it is not broken. · Next",
+   "cardText": "1 OF 3 · You click an answer to a question like this. What do you think happens next? · A · Your teacher gets a message about it · D · You are told straight away whether you were right, and why · Not this time. · Your answer is checked right on your own computer, so the verdict and the reason appear straight away. If the connection to the website seems slower than usual, it may say 'Checking…' for a few seconds first — that is normal, and it is not broken. · Next",
    "crop": null,
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "cce307f65804",
    "px": "1372x1096"
   },
@@ -21,7 +21,7 @@
    "contentAnchor": "🤝 Work with the person beside you. Agree out loud before you drop a file.",
    "cardText": "BADGE 3 — THE VAULT · The Vault · Drag each file to where it belongs. · 🤝 Work with the person beside you. Agree out loud before you drop a file. · Open the Vault",
    "crop": null,
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "4378f15d1e50",
    "px": "1372x628"
   },
@@ -33,7 +33,7 @@
    "contentAnchor": "Open a new tab and go to drive.google.com. This is your real Vault: it follows your login anywhere.",
    "cardText": "STEP 1 OF 2 · 🗄️ · Open your real Drive · Open a new tab and go to drive.google.com. This is your real Vault: it follows your login anywhere. · 🎥 Show me how · I can see my Google Drive",
    "crop": null,
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "b998545da34d",
    "px": "1372x692"
   },
@@ -43,9 +43,9 @@
    "selector": ".chunk-host .q-card",
    "textSnippet": "Which of these is a piece of hardware?",
    "contentAnchor": "Which of these is a piece of hardware?",
-   "cardText": "1 OF 16 · Which of these is a piece of hardware? · A · The keyboard · B · A website · C · Google Docs · D · A password",
+   "cardText": "1 OF 16 · Which of these is a piece of hardware? · A · Google Docs · B · A website · C · The keyboard · D · A password",
    "crop": null,
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "1b03ef85ac04",
    "px": "1372x842"
   },
@@ -55,9 +55,9 @@
    "selector": ".chunk-host .q-card",
    "textSnippet": "Which of these is a piece of hardware?",
    "contentAnchor": "Which of these is a piece of hardware?",
-   "cardText": "1 OF 16 · Which of these is a piece of hardware? · A · The keyboard · Answer saved · B · A website · C · Google Docs · D · A password",
+   "cardText": "1 OF 16 · Which of these is a piece of hardware? · A · Google Docs · Answer saved · B · A website · C · The keyboard · D · A password",
    "crop": null,
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "1b03ef85ac04",
    "px": "1372x842"
   },
@@ -65,11 +65,11 @@
    "name": "codename",
    "chunkId": "b5-codename",
    "selector": ".chunk-host .codename-card",
-   "textSnippet": "YOUR CODENAME Agent Coral Meteor 🎲 Shuffle Keep this name",
+   "textSnippet": "YOUR CODENAME Agent Indigo Quill 🎲 Shuffle Keep this name",
    "contentAnchor": null,
-   "cardText": "YOUR CODENAME · Agent Coral Meteor · 🎲 Shuffle · Keep this name",
+   "cardText": "YOUR CODENAME · Agent Indigo Quill · 🎲 Shuffle · Keep this name",
    "crop": null,
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "b0b3f39f5976",
    "px": "1372x512"
   },
@@ -81,8 +81,8 @@
    "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
    "cardText": "How did it go? · I know what makes a password hard to guess. · ✓ I can · ≈ Getting there · ✗ Not yet · I know the rules of the DT rooms. · ✓ I can · ≈ Getting there · ✗ Not yet · I can find my saved work again. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
    "crop": null,
-   "contentVersion": "2026-11-29i",
-   "chunkHash": "9a980dc8aaaa",
+   "contentVersion": "2026-11-30d",
+   "chunkHash": "0f7f0fa1c370",
    "px": "1372x1402"
   },
   "vault-matched": {
@@ -91,12 +91,12 @@
    "selector": ".pair-pop .badge-pop-card",
    "textSnippet": "Keep real names secret until the Vault is sealed. Your teacher reads every message.",
    "contentAnchor": "Keep real names secret until the Vault is sealed. Your teacher reads every message.",
-   "cardText": "PARTNER FOUND · You’ve been paired! · Your partner is Agent Osprey, on another computer. · Keep real names secret until the Vault is sealed. Your teacher reads every message. · Agree with your partner before you drop each file. · Open the Vault together",
+   "cardText": "PARTNER FOUND · You’ve been paired! · Your partner is Agent Merlin, on another computer. · Keep real names secret until the Vault is sealed. Your teacher reads every message. · Agree with your partner before you drop each file. · Open the Vault together",
    "crop": {
     "to": ".pair-pop-line",
     "keepFrac": 0.468
    },
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "4378f15d1e50",
    "px": "912x419"
   },
@@ -108,7 +108,7 @@
    "contentAnchor": "When another pupil reaches the Vault, you become partners. Stay on this screen.",
    "cardText": "Waiting to be paired. · When another pupil reaches the Vault, you become partners. Stay on this screen.",
    "crop": null,
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "4378f15d1e50",
    "px": "1372x626"
   }

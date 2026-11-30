@@ -43,9 +43,10 @@
     "stretch": {
      "kicker": "EXTRA CHALLENGE",
      "title": "2 hard questions about functions",
-     "text": "A function is a set of instructions with a name.\n\nSkip these if you like: Blink's 5 questions come next.",
+     "text": "A function is a set of instructions with a name.\n\nSkip these if you like. The extra jobs come next, then Blink's 5 questions.",
      "goLabel": "Try the 2 hard questions",
-     "skipLabel": "Skip them and go to Blink's 5 questions",
+     "skipLabel": "Skip them and go on",
+     "help": "Click the answer you think is right. Read why it is right or wrong. Then click Next.",
      "xp": 5,
      "items": [
       {
@@ -71,7 +72,7 @@
      ]
     },
     "loading": "The story is loading. It takes a few seconds the first time.",
-    "help": "Read what Blink says. Type the line the card asks for into the box, then press Enter. If your line is not right, the card tells you what to change. You get more help each time you try again.\n\nTo stop for a while, click the \"Pause the story\" button at the bottom left. The story waits until you click \"Carry on\"."
+    "help": "Read what Blink says. Sometimes a card shows a line of code. Type that line and press Enter. To stop the story, click Pause the story."
    }
   },
   {
@@ -437,7 +438,7 @@
    "minutes": 2,
    "config": {
     "alreadyFiled": "You have already sent your answers to your teacher. You can read them again as often as you like. Nothing you click now changes what you sent.",
-    "offlineSay": "The internet has stopped. Your answers are saved on this computer. They will be sent when it comes back. You have finished the lesson.",
+    "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson.",
     "statements": [
      "I can say why functions save retyping the same lines.",
      "I can write a function with a gap in it.",

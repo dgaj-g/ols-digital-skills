@@ -10,7 +10,7 @@
    "contentAnchor": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
    "cardText": "First words in Python (the film) · Watch on your own computer. There is no sound. The buttons underneath jump to each part. · What Python is · print, exactly · A box with a name on it (a variable) · Reading an error without fear · Done watching",
    "says": "the film screen with its four chapter buttons",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "90a901a5ac2b",
    "px": "1748x1504"
@@ -24,9 +24,9 @@
    "contentAnchor": "print( ) is the Python word for putting something on the console. Words inside its brackets and speech marks come out exactly as you typed them.",
    "cardText": "1 · TITLE · 2 · TIMES · Build 1. Print the theatre's name at the top of the call sheet. · print( ) is the Python word for putting something on the console. Words inside its brackets and speech marks come out exactly as you typed them. · THE TARGET — MAKE THE CONSOLE PRINT EXACTLY THIS · THE HARBOUR LIGHT · How it works: click or drag a line into Your program. Python runs the top line first. · THE LINES · print(\"\") · the theatre name, exactly as the target shows it · YOUR PROGRAM · Nothing here y",
    "says": "the first build before a line is moved: the target, the lines with their typing gap, and the empty program",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
-   "chunkHash": "6c91b24aa68b",
+   "chunkHash": "2297f99317de",
    "px": "2052x1482"
   },
   "variable": {
@@ -38,9 +38,9 @@
    "contentAnchor": "Type the name once, into the gap in the first line. That puts it in the box called venue (a variable). Both lines then print exactly the same name. In a print line, a + sticks two pieces together. The words in speech marks come first, then what is in the box.",
    "cardText": "3 · VENUE · 4 · MONEY · Build 3. Put the theatre's name in a box (a variable). Use the box in both lines. · Type the name once, into the gap in the first line. That puts it in the box called venue (a variable). Both lines then print exactly the same name. In a print line, a + sticks two pieces together. The words in speech marks come first, then what is in the box. · THE TARGET — MAKE THE CONSOLE PRINT EXACTLY THIS · Tonight at THE HARBOUR LIGHT · Thank you for coming to THE HARBOUR LIGHT · How ",
    "says": "the build that makes a variable, before a line is moved: the = line still in the tray",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
-   "chunkHash": "6a02e10dcd6e",
+   "chunkHash": "88c7a3aff707",
    "px": "2052x1826"
   }
  }

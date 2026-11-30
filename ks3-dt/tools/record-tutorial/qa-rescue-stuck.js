@@ -3,7 +3,8 @@
    asking for a line, and the story's own help rungs only came by waiting 30, 60, 90 seconds. Now:
    1. STORY SIDE (probe page). On a typing step, window.__rescueStuck() raises the next rung under her box
       at once (door ladder, the lane mend, the river hog); once every rung is up it beats the help box (or Run)
-      so her eye goes there. On a film step, or while paused, it says no (false) and nothing changes.
+      so her eye goes there. On a film step it says no (false) and nothing changes. While paused (30 Nov live
+      walk, F-J3L4-1) it makes Carry on beat and shows no rung. 1b: the typing steps that had no rung before.
    2. PLATFORM SIDE (Demo-10A, J3 L4). With the story on a typing step, the green button asks the story first:
       a rung appears in the story and the general help box stays shut. With the story on a film step the
       general help box opens as before.
@@ -71,7 +72,9 @@ async function probe(browser, step) {
       const p = await probe(browser, 'd_def');
       await p.evaluate(() => document.getElementById('hpause').click()); await sleep(300);
       const a = await ask(p); const h = await hhelp(p);
-      check(a === false && !h, 'paused: Stuck says no and shows nothing (' + JSON.stringify(a) + ')', 'engine');
+      /* 30 Nov live walk (F-J3L4-1): paused, Stuck points at Carry on (no rung appears) instead of opening the general box */
+      const pb = await p.evaluate(() => document.getElementById('hpgo').classList.contains('beat'));
+      check(a === true && !h && pb, 'paused: Stuck makes Carry on beat and shows no hint (' + JSON.stringify(a) + ', beat ' + pb + ')', 'engine');
       await p.close();
       const f = await browser.newPage(); await f.setViewport({ width: 1366, height: 625 }); await serveOld(f);
       await f.goto(`http://localhost:${PORT}/ks3-dt/probes/rescue/hour.html?h=r_hogfilm&hfresh&mute`, { waitUntil: 'domcontentloaded' });
@@ -80,6 +83,49 @@ async function probe(browser, step) {
       const af = await ask(f);
       check(af === false, 'a film step: Stuck says no, so the platform can open its own help (' + JSON.stringify(af) + ')', 'engine');
       await f.close();
+    }
+
+    console.log('\n1b. 30 Nov live walk: the typing steps with no rungs before (F-J3L4-5, -6, -7, -9)');
+    {
+      const nowBeat = p => p.evaluate(() => { const li = document.querySelector('#hlines li.now'); return li ? li.classList.contains('beat') : null; });
+      const lines = p => p.evaluate(() => [...document.querySelectorAll('#hlines li')].map(li => li.textContent));
+      /* the river make: 4 lines to copy, Stuck points at the one to type now */
+      let p = await probe(browser, 'r_make');
+      let a = await ask(p); await sleep(50);
+      check(a === true && await nowBeat(p) === true, 'r_make: Stuck makes the line to type now beat', 'engine');
+      await p.close();
+      /* the river gap: no line to copy until Stuck, which shows it (as 2 wrong tries do) and keeps what she typed */
+      p = await probe(browser, 'r_gap');
+      check((await lines(p)).length === 0, 'r_gap: no line to copy at first', 'setup');
+      await p.evaluate(() => { document.getElementById('hinp').value = 'def cro'; });
+      a = await ask(p); await sleep(50);
+      const L1 = await lines(p), kept = await p.evaluate(() => document.getElementById('hinp').value);
+      check(a === true && L1.length === 1 && /def cross\(who\):/.test(L1[0]) && await nowBeat(p) === true && kept === 'def cro',
+        'r_gap: Stuck shows the line to copy, beats it, keeps her typing (' + JSON.stringify(L1) + ', "' + kept + '")', 'engine');
+      /* the def line never holds a name: the worked call shows who, with a chip for what who holds */
+      const defRow = await p.evaluate(() => { Hour.go('r_call2'); return new Promise(r => setTimeout(() => r(document.getElementById('hfnl').textContent.split('\n')[0]), 300)); });
+      check(/def cross\(who\):/.test(defRow), 'the river panel def line keeps who (' + defRow + ')', 'setup');
+      check(p.__errs.length === 0, 'r_gap: no page errors (' + p.__errs.join(' | ') + ')', 'setup');
+      await p.close();
+      /* the lane make: no lines to copy until Stuck, which shows them and beats the one to type */
+      p = await probe(browser, 'l_make');
+      a = await ask(p); await sleep(50);
+      const L2 = await lines(p);
+      check(a === true && L2.length >= 3 && await nowBeat(p) === true, 'l_make: Stuck shows the lines to copy and beats the one to type (' + L2.length + ' lines)', 'engine');
+      await p.close();
+      /* the door body on a retry: Stuck shows the order help at once */
+      p = await probe(browser, 'd_def');
+      await p.evaluate(() => { Hour.save.fails.door = 1; Hour.save.data.door = { gap: 'who', body: [], old: [{ k: 'word', w: 'open' }], loop: null }; Hour.go('d_body'); });
+      await p.waitForFunction(() => Hour.id === 'd_body' && Hour.input, { timeout: 15000 }).catch(() => {});
+      await sleep(300);
+      const h0 = await hhelp(p);
+      a = await ask(p); await sleep(50);
+      const h1 = await hhelp(p);
+      check(!h0 && a === true && /open/.test(h1) && /shut/.test(h1), 'door retry: Stuck shows the order help at once ("' + h1.slice(0, 60) + '")', 'engine');
+      await p.close();
+      /* the def-line hint names the real mistake */
+      const msg = await (async () => { const q = await probe(browser, 'r_gap'); const m = await q.evaluate(() => { const J = window.HourJudge || window.Judge || (Hour && Hour.J); return J && J.gap ? J.gap(0, 'def cross("Bobby"):').msg : null; }); await q.close(); return m; })();
+      if (msg != null) check(/not in the def line/.test(msg), 'def cross("Bobby"): gets a hint that names the name in the def line ("' + msg + '")', 'engine');
     }
 
     console.log('\n2. The green button on the lesson asks the story first');
@@ -132,6 +178,15 @@ async function probe(browser, step) {
       await page.click('#help-beacon'); await sleep(1400);
       const modal2 = await page.evaluate(() => { const m = document.getElementById('help-modal'); return !!m && !m.hidden && getComputedStyle(m).display !== 'none'; });
       check(modal2, 'on a film step the general help box opens as before', 'setup');
+    }
+    /* 30 Nov live walk (F-J3L4-10): at the story's end the 2 hard questions card has its own help, not the story's */
+    if (fr) {
+      await page.evaluate(() => App.closeModal && App.closeModal('help-modal'));
+      await fr.evaluate(() => parent.postMessage({ rescue: 1, type: 'done' }, '*')).catch(() => {});
+      await page.waitForFunction(() => document.querySelector('.stretch-go'), { timeout: 10000 }).catch(() => {});
+      await page.click('#help-beacon'); await sleep(600);
+      const hb = await page.evaluate(() => (document.getElementById('help-body') || {}).textContent || '');
+      check(/Click the answer/.test(hb) && !/Pause the story/.test(hb), 'the 2 hard questions card: Stuck opens their own help ("' + hb.slice(0, 50) + '")', 'engine');
     }
     check(perrs.length === 0, 'no page errors in the lesson (' + perrs.join(' | ') + ')', 'setup');
     await page.close();

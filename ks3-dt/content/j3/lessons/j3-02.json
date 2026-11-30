@@ -157,6 +157,11 @@
          }
         ]
        }
+      ],
+      "doneJob": "It works. Click Next build.",
+      "doneShowMe": [
+       "Read what the console printed.",
+       "Click Next build."
       ]
      },
      {
@@ -179,6 +184,11 @@
        {
         "t": "print(\"Doors open at seven\")"
        }
+      ],
+      "doneJob": "It works. Click Continue.",
+      "doneShowMe": [
+       "Read what the console printed.",
+       "Click Continue."
       ]
      }
     ],
@@ -286,6 +296,17 @@
        {
         "t": "print(\"Tonight at venue\")"
        }
+      ],
+      "job": "Build 3: put the theatre's name in a box (a variable). Use the box twice.",
+      "showMe": [
+       "Drag the lines into Your program, in order.",
+       "Type in any gap.",
+       "Click Run my program."
+      ],
+      "doneJob": "It works. Click Next build.",
+      "doneShowMe": [
+       "Read what the console printed.",
+       "Click Next build."
       ]
      },
      {
@@ -333,6 +354,17 @@
        {
         "t": "print(\"Money taken: price * seats pounds\")"
        }
+      ],
+      "job": "Build 4: make Python work out how much money the seats bring in.",
+      "showMe": [
+       "Drag the lines into Your program, in order.",
+       "Type in any gap.",
+       "Click Run my program."
+      ],
+      "doneJob": "It works. Click Continue.",
+      "doneShowMe": [
+       "Read what the console printed.",
+       "Click Continue."
       ]
      }
     ],
@@ -395,7 +427,7 @@
       "id": "j3b-encore",
       "title": "The encore",
       "whiff": "Nobody tells you the price or how many seats. You decide, as long as the money comes out right.",
-      "goalLine": "**The encore.** Pick your own price and number of seats. The money must come out right.",
+      "goalLine": "**The encore.** Pick your own price and number of seats. The seats must bring in 300 pounds.",
       "brief": "Tonight the theatre has to take 300 pounds. Pick a seat price and a number of seats that multiply to make 300. Type them into the two gaps, then click Run my program. The console only checks the money, so more than one answer is correct.",
       "target": [
        "Money taken: 300 pounds"
@@ -431,6 +463,17 @@
        {
         "t": "print(\"Money taken: \" + str(price * seats) + \" pounds\")"
        }
+      ],
+      "job": "Pick a price and a number of seats that bring in 300 pounds.",
+      "showMe": [
+       "Drag the lines into Your program, in order.",
+       "Type your own price and seats in the gaps.",
+       "Click Run my program."
+      ],
+      "doneJob": "It works. Click Back to the encore sheet.",
+      "doneShowMe": [
+       "Read what the console printed.",
+       "Click Back to the encore sheet."
       ]
      },
      {
@@ -463,6 +506,17 @@
        {
         "t": "print(\"Money taken: \" + price * seats + \" pounds\")"
        }
+      ],
+      "job": "Print the money before and after the price goes up.",
+      "showMe": [
+       "Drag the lines into Your program, in order.",
+       "There is nothing to type. Put the lines in order.",
+       "Click Run my program."
+      ],
+      "doneJob": "It works. Click Back to the encore sheet.",
+      "doneShowMe": [
+       "Read what the console printed.",
+       "Click Back to the encore sheet."
       ]
      },
      {
@@ -499,6 +553,17 @@
        {
         "t": "print(\"Money taken: \" + price * seats + \" pounds\")"
        }
+      ],
+      "job": "Print all three call sheet lines with one program.",
+      "showMe": [
+       "Drag the lines into Your program, in order.",
+       "There is nothing to type. Put the lines in order.",
+       "Click Run my program."
+      ],
+      "doneJob": "It works. Click Back to the encore sheet.",
+      "doneShowMe": [
+       "Read what the console printed.",
+       "Click Back to the encore sheet."
       ]
      }
     ],
@@ -510,6 +575,13 @@
      "Click a job in the list to open it.",
      "Build it, then click Run my program.",
      "Click Back to the encore sheet for another."
+    ],
+    "allDoneLabel": "Finish the rest of the lesson",
+    "allDoneSay": "**All three jobs are done.** You can finish the rest of the lesson now.",
+    "allDoneJob": "All three jobs are done. Click Finish the rest of the lesson.",
+    "allDoneShowMe": [
+     "Find the button at the bottom of this screen.",
+     "Click Finish the rest of the lesson."
     ]
    }
   },
@@ -557,7 +629,7 @@
     "items": [
      {
       "id": "j3x2-1",
-      "stem": "Ciara starts her call sheet program with this line:\n`venue = \"THE HARBOUR LIGHT\"`\nOn the next line, she can write venue or \"venue\". What is the difference?",
+      "stem": "Ciara starts her call sheet program with this line:\n`venue = \"THE HARBOUR LIGHT\"`\nOn the next line, she can write `venue` or `\"venue\"`. What is the difference?",
       "options": [
        "venue gives you what is in the box; \"venue\" gives you those five letters",
        "There is no difference — Python treats both the same way",
@@ -582,7 +654,7 @@
    "minutes": 5,
    "config": {
     "alreadyFiled": "You already sent this to your teacher when you finished the lesson. Looking back through it now does not change what you sent.",
-    "offlineSay": "The internet has dropped out. Your answers are saved on this computer and will send on their own. That is the lesson finished.",
+    "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson.",
     "statements": [
      "I can print exactly the words I want.",
      "I can reuse a value stored in a variable.",

@@ -886,6 +886,64 @@
     var cur = null, open = false, idleRing = false, last = Date.now(), idleMs = 20000, lastFirst = null, lastEls = null, builtin = null;
     /* V103 (29 Nov live walk): a screen inside a part may name what to ring (stage ring); a new part clears it */
     var sRing = null;
+    /* 30 Nov live walk (F-J3L1-1, F-J3L2-1, F-J3L3-4/6): step 1 "Click Open the call sheet." stayed in the list
+       after she had opened it. Once the Start/Open button that step 1 names has done its work, that step leaves
+       the list for the rest of the part. */
+    var gone = {};
+    function keepSteps(steps) { var k = (steps || []).filter(function (x) { return !gone[x]; }); return k.length ? k : (steps || []); }
+    function dropOpener(e) {
+      var host = document.getElementById('chunk-host'), ol = document.getElementById('showme-steps');
+      var b = cur && e.target && e.target.closest ? e.target.closest('button, a, [role="button"]') : null;
+      if (!b || !host || !host.contains(b) || !ol || ol.children.length < 2) return;
+      var t = (b.textContent || '').replace(/\s+/g, ' ').trim().replace(/[^A-Za-z0-9)]+$/, '');
+      if (!/^(Start|Open|Begin)\b/.test(t)) return;
+      var s1 = ol.children[0].textContent || '', ch = cur;
+      if (!/^Click\b/.test(s1) || s1.toLowerCase().indexOf(t.toLowerCase()) === -1) return;
+      global.setTimeout(function () {
+        if (cur !== ch) return;
+        var still = b.isConnected && b.offsetParent && !b.disabled && (b.textContent || '').replace(/\s+/g, ' ').trim().replace(/[^A-Za-z0-9)]+$/, '') === t;
+        if (still) return;
+        gone[s1] = 1;
+        if (ol.children.length > 1 && ol.children[0].textContent === s1) ol.removeChild(ol.children[0]);
+      }, 350);
+    }
+    /* 30 Nov live walk (F-PLAT-1: J2 L1 build done, J2 L2 desk done, J2 L3 training done, J2 L4 rooms and the
+       adventure end card): once a part's work was finished, the job line and the Show me steps still named that
+       work while the ring sat on the button that goes on. Now, when the ring's target is one onward button and no
+       work is left on the screen, the job line and steps say to click it ("Click Next build."). When work comes
+       back (the next build opens), the part's own words return. An engine's own words win: a line that already
+       names the button, or points at "the button", is left alone. Quiz Next buttons and the pair wait are left
+       alone, and a film still playing keeps its line. It only happens after the screen had work on it, so a
+       reading card that only ever shows Continue keeps its own words. */
+    var base = null, auto = '', worked = false;
+    var ONWARD = /^(Continue|Carry on|Next|Go to|On to|Move on|Keep going|See the|See your|Back to the|Finish|Done|Return to)\b/i;
+    function btnLabel(b) { return (b.textContent || '').replace(/\s+/g, ' ').trim().replace(/^[^A-Za-z0-9]+/, '').replace(/[^A-Za-z0-9)]+$/, ''); }
+    function filmOn(host) {
+      return [].slice.call(host.querySelectorAll('video')).some(function (v) { return usable(v) && !v.ended && v.currentTime > 0.5; });
+    }
+    function onwardLabel() {
+      var host = document.getElementById('chunk-host'), t = target();
+      if (!host || !t || t.els.length !== 1 || t.tag !== TAG.press) return '';
+      var b = t.els[0];
+      if (!b.closest || b.closest('.q-card, .q-feedback, .pair-wait, .intro-card')) return '';
+      var lab = btnLabel(b);
+      if (!lab || lab.split(' ').length > 7 || !ONWARD.test(lab) || filmOn(host)) return '';
+      var j = (base && base.job || '').toLowerCase();
+      if (j.indexOf(lab.toLowerCase()) !== -1 || /\bthe button\b/.test(j)) return '';
+      return lab;
+    }
+    function paint(job, steps) {
+      document.getElementById('job-text').textContent = job;
+      document.getElementById('showme-steps').innerHTML = steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    }
+    function follow() {
+      if (!cur || !base) return;
+      var lab = onwardLabel();
+      if (!lab) { if (!auto && target()) worked = true; }
+      else if (!worked) lab = '';
+      if (lab && lab !== auto) { auto = lab; paint('Click ' + lab + '.', ['Click ' + lab + '.']); if (open) ring(); }
+      else if (!lab && auto) { auto = ''; paint(base.job, keepSteps(base.steps)); if (open) ring(); }
+    }
     var TAG = { press: 'Click this', choose: 'Choose one', type: 'Type here', play: 'Click play', drag: 'Move these', click: 'Click this', line: 'Click a line', read: 'Read this' };
     var INTRO = '.card.intro-card button.primary-btn';
     /* what to ring, most-advanced state first: [selector, tag, ring all?, test]. Mapped from engines.js
@@ -916,7 +974,7 @@
       items: [['.xj-job:not(.done)', 'choose', 1]],
       inspect: [['.insp-report .insp-next', 'press'], ['.insp-file', 'press'], ['.insp-zone', 'click', 1]],
       snap: [['.snap-done .primary-btn', 'press'], ['.snap-py', 'choose', 1, 'picked:.snap-block'], ['.snap-block', 'click', 1]],
-      pyrun: [['.pyrun-verdict.is-matched .primary-btn', 'press'], ['#pyx-reply', 'type', 0, 'empty'], ['.pyx-send', 'press'],
+      pyrun: [['.pth-published-go', 'press'], ['.pyrun-verdict.is-matched .primary-btn', 'press'], ['#pyx-reply', 'type', 0, 'empty'], ['.pyx-send', 'press'],
         ['.pyt-list .pyrun-line', 'line', 1], ['.pyrun-run', 'press'], ['.pyrun-job', 'click', 1]],
       chatswap: [['.swap-done', 'press'], ['.swap-go', 'press'], ['.swap-send-report', 'press'], ['.swap-report-btn', 'press']],
       relay: [['#pyx-reply', 'type', 0, 'empty'], ['.pyx-send', 'press']],
@@ -1092,6 +1150,7 @@
       var idle = Date.now() - last, btn = document.getElementById('job-help');
       if (btn) btn.classList.toggle('nudge', !open && idle >= idleMs);
       if (!open && !idleRing && idle >= 2 * idleMs) idleRing = true;
+      follow();
       if (open || idleRing) ring();
     }
     function mount(ch) {
@@ -1105,6 +1164,7 @@
       if (!w) return;
       stickUnder();
       document.getElementById('job-text').textContent = w.job;
+      gone = {}; base = { job: w.job, steps: w.steps }; auto = ''; worked = false;
       document.getElementById('showme-steps').innerHTML = w.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
       last = Date.now();
     }
@@ -1113,12 +1173,13 @@
       var wrap = document.getElementById('job-wrap'), bar = document.getElementById('topbar');
       if (wrap) wrap.style.top = ((bar && !bar.hidden && bar.offsetHeight) ? bar.offsetHeight + 6 : 6) + 'px';
     }
-    function hide() { setOpen(false); cur = null; document.body.classList.remove('sm-on'); var w = document.getElementById('job-wrap'); if (w) w.hidden = true; }
+    function hide() { setOpen(false); cur = null; base = null; auto = ''; worked = false; document.body.classList.remove('sm-on'); var w = document.getElementById('job-wrap'); if (w) w.hidden = true; }
     function wire() {
       var btn = document.getElementById('job-help'), close = document.getElementById('showme-close');
       if (btn) btn.onclick = function () { setOpen(!open); };
       if (close) close.onclick = function () { setOpen(false); };
       ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (evt) { document.addEventListener(evt, poke, { passive: true, capture: true }); });
+      document.addEventListener('click', dropOpener, true);
       global.addEventListener('resize', function () { if (cur) stickUnder(); if (open || idleRing) ring(); });
       global.addEventListener('scroll', function () { if (lastFirst) placeTag(lastFirst, (document.getElementById('sm-tag') || {}).textContent || '', lastEls); }, { passive: true });
       global.setInterval(tick, 400);
@@ -1130,8 +1191,9 @@
       if (!cur || !wrap || wrap.hidden || !job) return;
       setOpen(false);
       sRing = (ringRules && ringRules.length) ? ringRules : null;
+      base = { job: String(job), steps: (steps && steps.length) ? steps.map(String) : (base ? base.steps : []) }; auto = ''; worked = false;
       document.getElementById('job-text').textContent = String(job);
-      if (steps && steps.length) document.getElementById('showme-steps').innerHTML = steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+      if (steps && steps.length) document.getElementById('showme-steps').innerHTML = keepSteps(steps).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
       last = Date.now();
     }
     return { mount: mount, hide: hide, wire: wire, say: say, isOpen: function () { return open; }, close: function () { setOpen(false); },
@@ -1345,7 +1407,7 @@
        keeps her place (never kick anyone out mid-lesson). */
     var accessible = !!delivered && (!!open || !!rec);
     return { delivered: !!delivered, open: !!open, accessible: accessible,
-      done: !!done, flagged: flagged, ready: le.status === 'ready' };
+      done: !!done, flagged: flagged, ready: le.status === 'ready', started: !!rec && !done };
   }
 
   function showHub() {
@@ -1764,7 +1826,7 @@
         '<span class="tile-tag">' + esc(le.tagline || '') + '</span>' +
         (st.done ? '<span class="tile-state done">&#10003; Complete</span>'
           : st.flagged ? '<span class="tile-state flag">Absent? Catch up</span>'
-          : (st.accessible && st.ready) ? '<span class="tile-state open">Ready</span>'
+          : (st.accessible && st.ready) ? '<span class="tile-state open">' + (st.started ? 'Continue' : 'Ready') + '</span>'
           : '<span class="tile-state lock">&#128274;</span>') +
       '</span>';
     el.onclick = function () {

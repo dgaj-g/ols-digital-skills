@@ -262,7 +262,7 @@ body.h-on #hpause:hover, body.h-on #hpause:focus-visible { opacity: 1 !important
 #hbadge .card { text-align: center; padding: 36px 40px; width: min(430px, 100%); box-sizing: border-box; border-radius: 1.2rem; background: #141b2e; border: 0.09rem solid #ffd27a;
   box-shadow: 0 0 3rem rgba(255, 210, 122, 0.45); color: #fff; animation: hbadgeIn 0.5s cubic-bezier(0.2, 1.4, 0.4, 1); }
 @keyframes hbadgeIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-#hhelp.beat, #hrun.beat { animation: hhelpBeat 0.9s ease-out; }
+#hhelp.beat, #hrun.beat, #hlines li.beat, #hpgo.beat { animation: hhelpBeat 0.9s ease-out; }
 /* "Stuck? Show me" with nothing else to show: the card's own heading lights for a moment (hour.js H.stuck) */
 #hh.beat { animation: hhBeat 0.9s ease-out; }
 @keyframes hhBeat { 30% { color: #ffd27a; text-shadow: 0 0 0.6rem rgba(255, 210, 122, 0.6); } }

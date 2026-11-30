@@ -67,7 +67,19 @@
     var same = want.length === got.length && want.every(function (l, i) { return l === got[i]; });
     // what light(), horn() and radio() did, as words for her console (fault 52)
     var fx = (run.effects || []).map(function (e) { var v = e.v; return { fx: e.fx, v: !v ? '' : v.t === 'NoneType' ? 'None' : v.v != null ? String(v.v) : '' }; });
-    return { fixed: same && !run.error, red: run.red || '', console: run.out || [], effects: fx, error: run.error };
+    /* 30 Nov live walk (F-J3L5-9): any working fix counts, not only the poster's own lines.
+       Working = a clean run that does what the poster wants, with a def still there and a call to it outside the def. */
+    var ok = same && !run.error, w = x.want;
+    if (!ok && !run.error && w) {
+      var met = w.print ? (run.out || []).some(function (l) { return String(l).trim() === w.print; })
+        : w.radio ? fx.some(function (e) { return e.fx === 'radio' && e.v && e.v !== 'None' && e.v.indexOf(w.radio) >= 0; })
+        : w.fx ? fx.some(function (e) { return e.fx === w.fx && e.v && e.v !== 'None'; }) : false;
+      var ls = String(text).replace(/\r/g, '').split('\n'), defs = [];
+      ls.forEach(function (l) { var m = /^def\s+([A-Za-z_]\w*)\s*\(/.exec(l); if (m) defs.push(m[1]); });
+      var called = defs.some(function (nm) { var re = new RegExp('\\b' + nm + '\\s*\\('); return ls.some(function (l) { return /^[^\s#]/.test(l) && !/^def\s/.test(l) && re.test(l); }); });
+      ok = met && called;
+    }
+    return { fixed: ok, red: run.red || '', console: run.out || [], effects: fx, error: run.error };
   }
 
   /* ---------- the fold ---------- */

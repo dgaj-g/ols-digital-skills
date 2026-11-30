@@ -229,6 +229,12 @@
     /* help a rung at a time: the first rung by waiting only, the pattern after 2 wrong tries or a longer wait, the order last (the sub line goes, for the words law) */
     if (!again) lad = ladder(this, { wrongs: [Infinity, 2, Infinity], stuck: function () { return dd.body.length < 3; },
       text: function (n) { if (n === 3) sub(); return n === 1 ? (dd.body.length ? '' : HINT_BODY) : n === 2 ? PATTERN : { html: tpl(ORDER, gap) }; } });
+    /* 30 Nov live walk (F-J3L4-9): on a retry Stuck shows the order help at once, as 2 failed runs would, then keeps pointing at it */
+    else if (!exact) H.onStuck = function () {
+      if (dd.body.length >= 3) return false;
+      if (!helpOn) { helpOn = true; sub(); helpHtml(ORDER, gap); }
+      H.beatHelp(); return true;
+    };
   }, exit: function () { this.tick = null; } });
 
   /* ---------- a reminder of lists and loops from Lesson 3 (his look, 6 Oct 2026): three short pages, once per pupil ---------- */

@@ -45,6 +45,8 @@ inventory nobody keeps.
 | `app.js :: end :: 2500` | How long after a film is paused before the overlay treats it as finished. | Only fires when the video is ALREADY paused, so it cannot interrupt watching. |
 | `app.js :: beatN :: 30000` | The presence heartbeat that tells the class she is still here. | Writes a timestamp; nothing about her work depends on it, and a missed beat costs a stale "live" count on a teacher's screen, never a lost answer. |
 | `app.js :: GUARD_SLOW_MS :: 20000` | How long a server call may wait behind the loading overlay before a Try again button shows under the spinner (V100). | Takes nothing away: it only ADDS a Try again button. The first call is still awaited, and a late reply from an older attempt is dropped (guardLive), so nothing paints twice. Twenty seconds waits on the network, never on her. |
+| `app.js :: DRAFT_IDLE_MS :: 2500` | DRAFT_IDLE_MS: how long her clicks must pause before a save that carries only her resume draft is sent (V105 save-jam fix). | It only delays a background save of where she is. Nothing she does waits on it, and XP, badges and answers still go at once. |
+| `app.js :: DRAFT_IDLE_MS :: 10000` | DRAFT_MAX_MS (same line): the longest a draft-only save may wait while she keeps clicking. | A ceiling on the delay above, so her place is never more than 10 s behind. It cuts nothing off. |
 
 ## THE POLL WINDOWS — how often the app asks the server for news
 

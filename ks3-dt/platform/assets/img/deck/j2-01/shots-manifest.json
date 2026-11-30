@@ -10,7 +10,7 @@
    "contentAnchor": "Find the green word Saved, top right. Your work saves by itself, on any school computer.",
    "cardText": "STEP 3 OF 5 · 💾 · Watch your work save itself · Find the green word Saved, top right. Your work saves by itself, on any school computer. · I found the green word Saved at the top",
    "says": "a workbench step: what to look for, and the box to tick when it is found",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "8c8f38c399fe",
    "px": "1372x604"
@@ -24,7 +24,7 @@
    "contentAnchor": null,
    "cardText": "Badge earned · Your Workbench · +12 XP · Onward",
    "says": "the badge card that appears over the lesson, with its points",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "8c8f38c399fe",
    "px": "912x776"
@@ -38,7 +38,7 @@
    "contentAnchor": "Tell your teacher about anything broken, straight away.",
    "cardText": "Line up quietly outside until your teacher arrives. · No food or drink near the machines. · Never unplug, move or take apart the equipment. · Leave your area tidy, chair pushed in. · Sign out every time you finish. · Tell your teacher about anything broken, straight away.",
    "says": "the six room rules off the inspection's own opening card",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "70e8af7d07ad",
    "px": "1104x432"
@@ -50,9 +50,9 @@
    "selector": ".chunk-host .q-card",
    "textSnippet": "A robot takes three steps forward, turns left, then takes two more steps. What would change if it turned left first, then took all five steps?",
    "contentAnchor": "A robot takes three steps forward, turns left, then takes two more steps. What would change if it turned left first, then took all five steps?",
-   "cardText": "1 OF 12 · A robot takes three steps forward, turns left, then takes two more steps. What would change if it turned left first, then took all five steps? · A · It would end up somewhere different · B · It would not move at all · C · The robot would break · D · It would end up in exactly the same place",
+   "cardText": "1 OF 12 · A robot takes three steps forward, turns left, then takes two more steps. What would change if it turned left first, then took all five steps? · A · It would end up somewhere different · B · It would end up in exactly the same place · C · It would not move at all · D · The robot would break",
    "says": "a Snapshot question, unanswered — one question, four choices, no verdict",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "156ed9a3cefe",
    "px": "1372x930"
@@ -66,7 +66,7 @@
    "contentAnchor": "Six quick questions about this hour. Each is marked straight away, with the reason.",
    "cardText": "THE WORKSHOP WARRANT · Quick check · Six quick questions about this hour. Each is marked straight away, with the reason. · Start",
    "says": "the card that opens the Workshop Warrant",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "03c86bd8e7ce",
    "px": "1372x578"
@@ -80,9 +80,9 @@
    "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
    "cardText": "How did it go? · I know my way around this website. · ✓ I can · ≈ Getting there · ✗ Not yet · I know the DT room rules from the inspection. · ✓ I can · ≈ Getting there · ✗ Not yet · I understand what the Snapshot was for. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
    "says": "the compulsory How did it go? screen, untouched",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
-   "chunkHash": "f9420ca7b6ab",
+   "chunkHash": "b4b1cb6432c2",
    "px": "1372x1402"
   }
  }

@@ -61,7 +61,9 @@
   function fnHtml(o) {
     o = o || {};
     var n = o.n == null ? 4 : o.n, c = o.cls || {}, L = [];
-    var rows = ['def cross(' + (o.def || '') + '):', '    print(' + (o.arg == null ? '"Billy"' : o.arg) + ')', '    print("pull")', '    print("tip")'];
+    /* 30 Nov live walk (F-J3L4-6): a name sent in never sits in the def line (def cross("Bobby"): is not Python). The def keeps
+       who, and a chip beside it shows what who holds, as the door's panel does. */
+    var rows = ['def cross(' + (o.def || '') + '):' + (o.chip ? '<span class="chip">' + o.chip + '</span>' : ''), '    print(' + (o.arg == null ? '"Billy"' : o.arg) + ')', '    print("pull")', '    print("tip")'];
     for (var i = 0; i < n; i++) L.push('<span class="' + (c[i] || '') + '">' + rows[i] + '</span>');
     return L.join('\n') + (o.call ? '<span class="callrow">' + o.call + '</span>' : '');
   }
@@ -119,9 +121,9 @@
     /* two stages, as Blink showed it: into the def gap first, then on into the print gap */
     var g = el.hfnl.querySelector('.gap');
     H.fly('"' + name + '"', el.hinp, g, 0.9, function () {
-      H.fn(fnNew({ def: full(name) })); Snd.move('key');
+      H.fn(fnNew({ chip: 'who = "' + esc(name) + '"' })); Snd.move('key');
       var g2 = el.hfnl.querySelectorAll('.gap');
-      H.fly('"' + name + '"', g2[0], g2[1], 0.6, function () { H.fn(fnNew({ def: full(name), arg: full(name) })); Au.land(); then(); });
+      H.fly('"' + name + '"', g2[0], g2[1], 0.6, function () { H.fn(fnNew({ chip: 'who = "' + esc(name) + '"', arg: full(name) })); Au.land(); then(); });
     });
   }
 
@@ -206,10 +208,10 @@
           st.at = 1;
           var gs = el.hfnl.querySelectorAll('.gap');
           H.fly('"' + name + '"', el.hfnl.querySelector('.callrow .hot'), gs[0], 0.9, function () {
-            H.fn(fnNew({ def: full(name), call: 'cross("' + name + '")' })); Snd.move('key');
+            H.fn(fnNew({ chip: 'who = "' + esc(name) + '"', call: 'cross("' + name + '")' })); Snd.move('key');
             var g2 = el.hfnl.querySelectorAll('.gap');
             H.fly('"' + name + '"', g2[0], g2[1], 0.6, function () {
-              H.fn(fnNew({ def: full(name), arg: full(name), call: 'cross("' + name + '")' })); Au.land(); st.at = 2;
+              H.fn(fnNew({ chip: 'who = "' + esc(name) + '"', arg: full(name), call: 'cross("' + name + '")' })); Au.land(); st.at = 2;
             });
           });
         }
@@ -249,7 +251,9 @@
     world({ billy: 'far', bobby: 'near', held: true });
     var n = 0, HEAD = ['Type the def line again with who in its brackets.', 'Type the first print line again with who in its brackets.'], EXACT = ['def cross(who):', '    print(who)'];
     function panel() { H.fn(n === 0 ? fnHtml({ cls: { 0: 'now' } }) : n === 1 ? fnHtml({ def: WHO, cls: { 0: 'hot', 1: 'now' } }) : fnNew({ cls: { 0: 'hot', 1: 'hot' } }), 'pull and tip stay the same.'); }
+    var shownExact = false;
     function show(keep, exact) {
+      shownExact = !!exact;
       H.card({ k: 'THE RIVER', h: HEAD[n], lines: exact ? [EXACT[n]] : [], now: 0, keepFb: keep });
       panel();
       H.ask({ pre: n ? '    ' : '', judge: function (t) { return J.gap(n, t); },
@@ -257,6 +261,11 @@
         good: function () { n++; if (n < 2) show(true); else { panel(); H.wait(); after('The winch will ask for whatever name is in the gap.', function () { H.go('r_call2'); }); } } });
     }
     show(false);
+    /* 30 Nov live walk (F-J3L4-5): Stuck shows the line to copy, as 2 wrong tries would, and points at it */
+    H.onStuck = function () {
+      if (shownExact || !H.input || n >= 2) return false;
+      var o = H.input, v = el.hinp.value; show(true, true); H.input.tries = o.tries; el.hinp.value = v; H.beatNow(); return true;
+    };
   } });
 
   /* ---------- 6.5: she fills the gap with Bobby's name ---------- */

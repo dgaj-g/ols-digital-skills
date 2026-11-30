@@ -724,7 +724,7 @@
    "minutes": 2,
    "config": {
     "alreadyFiled": "You have already sent this to your teacher. Nothing you click now changes what you sent.",
-    "offlineSay": "The internet connection has stopped. Your answers are saved on this computer. They are sent when the connection comes back. You have finished the lesson.",
+    "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson.",
     "statements": [
      "I can write a sum with box names.",
      "I know why box names move when I fill down.",
@@ -733,7 +733,7 @@
     "difficulty": true,
     "comment": true,
     "lockedNote": "Answer each sentence and how today felt. Then you can send.",
-    "doneTitle": "The hour is over. Everything you made is saved.",
+    "doneTitle": "Everything you made is saved. If there is time, click Free time.",
     "scoreLine": "You got {n} of the {total} questions right.",
     "optionLines": true,
     "flightLabel": "Free time",
@@ -744,6 +744,11 @@
      "Click one button under each sentence.",
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
+    ],
+    "doneJob": "Read your results. Then click Free time or Finish.",
+    "doneSteps": [
+     "Read each answer and the reason for it.",
+     "Click Free time, or click Finish to end the lesson."
     ]
    }
   },

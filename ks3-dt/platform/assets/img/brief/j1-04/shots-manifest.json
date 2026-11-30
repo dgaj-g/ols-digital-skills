@@ -1,16 +1,16 @@
 {
  "lesson": "j1-04",
  "kind": "brief",
- "contentVersion": "2026-11-29i",
+ "contentVersion": "2026-11-30d",
  "shots": {
   "01-do-now.jpg": {
    "name": "01-do-now.jpg",
    "chunkId": "_recap",
    "synthetic": true,
-   "textSnippet": "Not unlocked yet — your teacher controls it",
+   "textSnippet": "Where should your DT work live so you can open it anywhere, even at home?",
    "contentAnchor": null,
    "says": "the Do-Now, mid-question",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": null
   },
   "02-briefing.jpg": {
@@ -19,7 +19,7 @@
    "textSnippet": "First bug: a moth, 1947. US Navy, public domain.",
    "contentAnchor": "First bug: a moth, 1947. US Navy, public domain.",
    "says": "the briefing, with the real 1947 logbook page",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "771f3e50e239"
   },
   "03-board.jpg": {
@@ -28,7 +28,7 @@
    "textSnippet": "Lost your game? Nothing is broken. Reload the Scratch tab. Click File, then ‘Load from your computer’. Pick the .sb3 file again.",
    "contentAnchor": "Lost your game? Nothing is broken. Reload the Scratch tab. Click File, then ‘Load from your computer’. Pick the .sb3 file again.",
    "says": "the Case Board — the hour’s home screen",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "3aecbdece2df"
   },
   "glance-intake.png": {
@@ -37,7 +37,7 @@
    "textSnippet": "Detectives look at the real game for themselves. Open the broken game on your own screen:",
    "contentAnchor": "Detectives look at the real game for themselves. Open the broken game on your own screen:",
    "says": "Evidence Intake — the steps to get the broken game open",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "3aecbdece2df"
   },
   "04-case.jpg": {
@@ -46,7 +46,7 @@
    "textSnippet": "Fix it in Scratch. Then write your case log below: what was wrong and what you changed.",
    "contentAnchor": "Fix it in Scratch. Then write your case log below: what was wrong and what you changed.",
    "says": "a case file as a pupil first meets it — log box empty",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "3aecbdece2df"
   },
   "glance-clues.png": {
@@ -55,7 +55,7 @@
    "textSnippet": "Clue 1 (free): Re-read the ticket. Which arrow doesn’t work? Check that arrow’s script. Can’t see every stack of blocks? Click the minus (–) button at the bottom right of the code area.",
    "contentAnchor": "Clue 1 (free): Re-read the ticket. Which arrow doesn’t work? Check that arrow’s script. Can’t see every stack of blocks? Click the minus (–) button at the bottom right of the code area.",
    "says": "the help steps, open — two free, one that costs a gold stamp",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "3aecbdece2df"
   },
   "glance-jellyfish.png": {
@@ -64,7 +64,7 @@
    "textSnippet": "Click ‘Choose a Sprite’, search ‘Jellyfish’, then build the blocks in the picture.",
    "contentAnchor": "Click ‘Choose a Sprite’, search ‘Jellyfish’, then build the blocks in the picture.",
    "says": "the Jellyfish Job — the stretch, with next lesson’s block previewed",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "3aecbdece2df"
   },
   "05-release.jpg": {
@@ -73,7 +73,7 @@
    "textSnippet": "Play the whole game for a minute. Watch all four fixes:",
    "contentAnchor": "Play the whole game for a minute. Watch all four fixes:",
    "says": "the release desk — four things to watch, and the count that proves she played",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "3aecbdece2df"
   },
   "06-exit.jpg": {
@@ -82,7 +82,7 @@
    "textSnippet": "How to build it: drag a block from Blocks across into Your program — or just click it, if you prefer. Drag the blocks up and down to change the order, and drag one back to Blocks to take it out again.",
    "contentAnchor": "🎯 When the flag is clicked, the sprite moves to the middle without being seen. Then it appears and changes costume forever.",
    "says": "the ordering puzzle, before any block is placed",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "67c56b561098"
   }
  },

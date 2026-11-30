@@ -202,6 +202,8 @@ button { font-family: inherit; cursor: pointer; }
 .newword { color: var(--gold); font-weight: 700; }
 .btn.stopit { border-color: var(--orange); color: var(--orange); }
 .cmp.three .mine { font-size: 16px; padding: 8px; }
+/* 30 Nov live walk (F-J2L5-5): the third card ran off the panel at 1366 - the cards wrap to a second row instead */
+.cmp.three { flex-wrap: wrap; gap: 10px 14px; } .cmp.three > div { flex: 1 1 auto; }
 .namebox { font: 700 30px "Space Grotesk", sans-serif; width: 100%; max-width: 420px; padding: 10px 16px; border-radius: 10px; border: 2px solid var(--gold); background: #f6f1e4; color: #1d1b26; }
 .badges { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0 14px; }
 .badge { flex: 1 1 180px; border: 2px solid var(--gold); border-radius: 14px; padding: 12px 14px; background: rgba(233,196,106,.1); }

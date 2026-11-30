@@ -10,7 +10,7 @@
    "contentAnchor": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
    "cardText": "From blocks to Python (the film) · Watch on your own computer. There is no sound. The buttons underneath jump to each part. · Why anyone types code · Meet print() · A variable: a box with a name on it · Reading a whole program · Done watching",
    "says": "the film screen with its four chapter buttons",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "404d12326f7e",
    "px": "1748x1504"
@@ -24,7 +24,7 @@
    "contentAnchor": "This block puts the number 0 into a variable called score. A variable is a box with a name on it. It holds one value for you.",
    "cardText": "Your challenge: match all six blocks to their Python lines. · How it works: click a block, then a Python line. A wrong pair comes back. · SCRATCH BLOCKS · This block makes your character say Hello! in a speech bubble on the screen. · This block puts the number 0 into a variable called score. A variable is a box with a name on it. It holds one value for you. · This block adds 1 to whatever is already in the score box. · This block puts the word Aoife into a variable called name. Words go in speec",
    "says": "the top of the matching desk before anything is matched: the blocks on the left, the lines of Python on the right",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": {
     "to": ".snap-blocks .snap-list .snap-block:nth-of-type(2)",
     "keepFrac": 0.405,
@@ -41,9 +41,9 @@
    "selector": ".chunk-host .pyrun-card",
    "textSnippet": "How it works: click or drag a line into Your program. Drag it back to take it out. Python runs the top line first.",
    "contentAnchor": "How it works: click or drag a line into Your program. Drag it back to take it out. Python runs the top line first.",
-   "cardText": "SCOREBOARD · STARS · LEVEL UP · Build the scoreboard. Four of these seven lines make it work. · The score starts at 0. It goes up by one, twice. Then the console prints the word Score: followed by the number. · THE TARGET — MAKE THE CONSOLE PRINT EXACTLY THIS · Score: 2 · How it works: click or drag a line into Your program. Drag it back to take it out. Python runs the top line first. · THE LINES · score = score + 1 · print(\"Score: \" + str(score)) · print(\"Score: \" + str(score) · score = score +",
+   "cardText": "SCOREBOARD · STARS · LEVEL UP · Build the scoreboard. Four of these seven lines make it work. · The score starts at 0. It goes up by one, twice. Then the console prints the word Score: followed by the number. · THE TARGET — MAKE THE CONSOLE PRINT EXACTLY THIS · Score: 2 · How it works: click or drag a line into Your program. Drag it back to take it out. Python runs the top line first. · THE LINES · print(\"Score: \" + score) · print(\"Score: \" + str(score)) · score = score + 1 · print(\"Score: \" + s",
    "says": "the build screen before a line is moved: the target, the lines, the empty program and RUN still asleep",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "a66e9b1fb5de",
    "px": "2052x1956"
@@ -55,9 +55,9 @@
    "selector": ".chunk-host .pyc",
    "textSnippet": "Python could not read that line at all. Look for a missing bracket or a missing speech mark.",
    "contentAnchor": "Python could not read that line at all. Look for a missing bracket or a missing speech mark.",
-   "cardText": "THE CONSOLE · Python stopped, and this is exactly what it said: · SyntaxError: bad input on line 4 · Python could not read that line at all. Look for a missing bracket or a missing speech mark.",
+   "cardText": "THE CONSOLE · Python stopped, and this is exactly what it said: · SyntaxError: bad input on line 5 · Python could not read that line at all. Look for a missing bracket or a missing speech mark.",
    "says": "the console after a run that did not work: Python's own words, and a line underneath in plain English",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "a66e9b1fb5de",
    "px": "1932x408"
@@ -71,9 +71,9 @@
    "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
    "cardText": "How did it go? · I can say what a Scratch block does. · ✓ I can · ≈ Getting there · ✗ Not yet · I can match a Scratch block to its Python line. · ✓ I can · ≈ Getting there · ✗ Not yet · I can read the console to see what really happened. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
    "says": "the compulsory How did it go? screen, untouched",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
-   "chunkHash": "5544c715e275",
+   "chunkHash": "4eb15bb88317",
    "px": "1372x1402"
   }
  }

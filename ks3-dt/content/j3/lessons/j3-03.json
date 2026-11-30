@@ -113,7 +113,7 @@
        "Opening Night\nCurtain Up\nLast Bus Home",
        "playlist"
       ],
-      "teach": "Python prints a list with square brackets round it. Commas go between the titles. Speech marks go round each title."
+      "teach": "Python prints a list with square brackets round it. Commas go between the titles. Each title gets single quote marks, like 'Curtain Up'."
      },
      {
       "id": "r2",
@@ -427,7 +427,12 @@
        "kind": "target"
       },
       "matchedSay": "Your console matches. remove took Curtain Up out. append put The Long Way Round on the end.",
-      "notYetSay": "Not yet. Compare the console with the four lines above it. Find the first line that differs."
+      "notYetSay": "Not yet. Compare the console with the four lines above it. Find the first line that differs.",
+      "doneJob": "It works. Click Continue.",
+      "doneShowMe": [
+       "Read what the console printed.",
+       "Click Continue."
+      ]
      }
     ],
     "waitingSay": "Your program is waiting for an answer. Look in the box headed The conversation, just below the Run this program button. Type your answer there, then click Send.",
@@ -623,7 +628,12 @@
        "print( len( <list name> ) )"
       ],
       "matchedSay": "Your program printed 3. The list started with three titles. It gained one and lost one. The len( ) line counted the titles that were left.",
-      "notYetSay": "Not yet. Read the console. If Python does not know a word, check what you typed after the dot."
+      "notYetSay": "Not yet. Read the console. If Python does not know a word, check what you typed after the dot.",
+      "doneJob": "It works. Click Continue.",
+      "doneShowMe": [
+       "Read what the console printed.",
+       "Click Continue."
+      ]
      }
     ],
     "waitingSay": "Your program is waiting for an answer. Look in the box headed The conversation, just below the Run my program button. Type your answer there, then click Send.",
@@ -788,7 +798,12 @@
        "arrivedSay": "Their card has arrived."
       },
       "staged": true,
-      "planLabel": "Five jobs"
+      "planLabel": "Five jobs",
+      "doneJob": "Your engine works. Click Continue.",
+      "doneShowMe": [
+       "Read what your engine printed in the console.",
+       "Click Continue."
+      ]
      }
     ],
     "waitingSay": "Your program is waiting for an answer. Look in the box headed The conversation, just below the Run my engine button. Type your answer there, then click Send.",
@@ -887,7 +902,18 @@
        "Curtain Up (Live)",
        "The Long Way Round (Live)"
       ],
-      "matchedSay": "Two of the four titles printed. The if line is what made the loop choose."
+      "matchedSay": "Two of the four titles printed. The if line is what made the loop choose.",
+      "job": "Print only the titles that have the word Live in them.",
+      "showMe": [
+       "Click each line you need. It moves into Your program.",
+       "Click Run this program.",
+       "Read what the console prints."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs.",
+      "doneShowMe": [
+       "Read what the console printed.",
+       "Click Back to the extra jobs."
+      ]
      },
      {
       "id": "j3x3-reverse",
@@ -921,7 +947,18 @@
       "target": [
        "['Last Bus Home', 'Curtain Up', 'Opening Night']"
       ],
-      "matchedSay": "The list is reversed. You left out print(playlist.reverse()). That line would print None, just like sort."
+      "matchedSay": "The list is reversed. You left out print(playlist.reverse()). That line would print None, just like sort.",
+      "job": "Print the list with the titles in the opposite order.",
+      "showMe": [
+       "Click each line you need. It moves into Your program.",
+       "Click Run this program.",
+       "Read what the console prints."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs.",
+      "doneShowMe": [
+       "Read what the console printed.",
+       "Click Back to the extra jobs."
+      ]
      },
      {
       "id": "j3x3-mixed",
@@ -951,7 +988,18 @@
        "3",
        "Last Bus Home"
       ],
-      "matchedSay": "Three lines printed, and one of them is a number. A list can hold a number and words together. If you ask for a position that is not in the list, Python stops."
+      "matchedSay": "Three lines printed, and one of them is a number. A list can hold a number and words together. If you ask for a position that is not in the list, Python stops.",
+      "job": "Put a number and some words in one list. Print every item.",
+      "showMe": [
+       "Click each line you need. It moves into Your program.",
+       "Click Run this program.",
+       "Read what the console prints."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs.",
+      "doneShowMe": [
+       "Read what the console printed.",
+       "Click Back to the extra jobs."
+      ]
      }
     ],
     "waitingSay": "Your program is waiting for an answer. Look in the box headed The conversation, just below the Run this program button. Type your answer there, then click Send.",
@@ -959,13 +1007,18 @@
     "takeBackLabel": "Put this line back",
     "runDiedSay": "Your program stopped before it could be checked. Read the console to see why. Nothing was marked wrong.",
     "notCheckedLabel": "could not be checked",
-    "allDoneLabel": "You have finished all three jobs — carry on with the lesson",
+    "allDoneLabel": "Carry on with the lesson",
     "allDoneSay": "**All three jobs are done.** Nothing here was marked or saved, so you can carry on.",
     "job": "Try an extra job if you have time. You do not have to.",
     "showMe": [
      "Click a job in the list to open it.",
      "Build it, then click Run this program.",
      "Click Back to the extra jobs for another."
+    ],
+    "allDoneJob": "All three jobs are done. Click Carry on with the lesson.",
+    "allDoneShowMe": [
+     "Find the button at the bottom of this screen.",
+     "Click Carry on with the lesson."
     ]
    }
   },
@@ -1049,7 +1102,7 @@
    "minutes": 2,
    "config": {
     "alreadyFiled": "You have already sent this to your teacher. You can read it back, but clicks now change nothing.",
-    "offlineSay": "The connection has dropped. Your answers are saved here and will send when it is back. You have finished the lesson.",
+    "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson.",
     "statements": [
      "I can make a list and get items by position.",
      "I can add, remove and sort items in a list.",

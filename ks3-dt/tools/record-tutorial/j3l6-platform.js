@@ -280,7 +280,9 @@ async function look(page) {
     await sleep(500);
     const dn = await page.evaluate(() => { const d = document.querySelector('.exit-done'); return d ? { h: d.querySelector('h2').textContent, t: d.textContent,
       btns: Array.from(d.querySelectorAll('button')).map(x => x.textContent.trim()) } : null; });
-    must(dn && dn.h === S.close.end, 'A10 the done card says "' + S.close.end + '" (got "' + (dn && dn.h) + '")');
+    /* V106 (30 Nov live walk, F-J3L6-2): the done card names The late shift, so she knows where to go next. */
+    const DONE_TITLE = 'Everything you did is saved. If there is time, click The late shift.';
+    must(dn && dn.h === DONE_TITLE, 'A10 the done card says "' + DONE_TITLE + '" (got "' + (dn && dn.h) + '")');
     must(dn && dn.t.indexOf('You got 5 of the 5 questions right.') !== -1, 'A10 the done card gives her score');
     must(dn && dn.t.indexOf('[') === -1, 'A10 no raw data on the done card');
     must(dn && dn.btns.join('|') === [S.late.kicker, 'Finish'].join('|'), 'A10 the done card offers ' + S.late.kicker + ' and Finish (' + (dn && dn.btns.join(', ')) + ')');
