@@ -82,6 +82,18 @@ function helpCheck() {
     if (r.bottom > innerHeight + 2 || r.width < 20) bad.push('pointer off screen');
     if (sp.matches('[data-want]') && sp.closest('.opts, .pick, .tiles')) bad.push('points at the right answer');
     if (!i.tag) bad.push('no tag');
+    else {   /* 30 Nov V106 re-walk (F-J3L7-7): the tag never sits on the help, the job line, a button or words */
+      const q = document.getElementById('tag').getBoundingClientRect(), on = b => b.width > 0 && b.height > 0 && q.left < b.right - 1 && q.right > b.left + 1 && q.top < b.bottom - 1 && q.bottom > b.top + 1;
+      if (on(box)) bad.push('tag on the help');
+      document.querySelectorAll('button, input, .lab, .th, .legend span, .guess, .say, .big, .stem, h2, h3, p, li').forEach(e => { if (e.offsetParent !== null && !e.closest('#help') && on(e.getBoundingClientRect())) bad.push('tag covers ' + (e.textContent.trim().slice(0, 24) || e.id)); });
+      if (q.bottom > innerHeight + 1 || q.top < -1 || q.left < -1 || q.right > innerWidth + 1) bad.push('tag off screen');
+    }
+    /* 30 Nov V107 shots: at the top of its pulse the ring ran through the words under the card's name buttons */
+    const cs = getComputedStyle(sp), an = sp.getAnimations ? sp.getAnimations()[0] : null; let off = parseFloat(cs.outlineOffset) || 0;
+    if (an && an.effect) an.effect.getKeyframes().forEach(k => { if (k.outlineOffset) off = Math.max(off, parseFloat(k.outlineOffset)); });
+    const reach = off + (parseFloat(cs.outlineWidth) || 0), R = { l: r.left - reach, r: r.right + reach, t: r.top - reach, b: r.bottom + reach };
+    document.querySelectorAll('p, li, h2, h3, label, input, .lab, .say, .big, .stem, .guess, .legend span').forEach(e => { if (e.offsetParent === null || e.closest('#help') || sp.contains(e) || e.contains(sp) || (e.tagName !== 'INPUT' && !e.textContent.trim())) return;
+      const b = e.getBoundingClientRect(); if (b.width > 0 && b.height > 0 && b.left < R.r - 1 && b.right > R.l + 1 && b.top < R.b - 1 && b.bottom > R.t + 1) bad.push('ring crosses ' + (e.textContent.trim().slice(0, 24) || e.placeholder || (e.tagName + '.' + e.className + ' ' + [b.left, b.top, b.width, b.height].map(Math.round) + ' by ' + (sp.id || sp.className)))); });
   }
   if (document.documentElement.scrollHeight > innerHeight) bad.push('help makes the page taller');
   const demo = i.demoRuns > i0.demoRuns;

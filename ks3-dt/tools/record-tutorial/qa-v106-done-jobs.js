@@ -94,6 +94,13 @@ const check = (c, msg, kind) => { if (c) pass++; else fail++; console.log((c ? '
     await same('<div class="card"><button class="primary-btn" type="button">Run my room</button></div>', null, 'a button that does not go on keeps the job line');
     await same('<div class="card"><p>Read the three rules.</p><button class="primary-btn" type="button">Continue</button></div>', 'Read the three rules.', 'a reading card that never had work keeps its own line', true);
     await same('<div class="card intro-card"><button class="primary-btn" type="button">Continue</button></div>', null, 'the part\'s opening card keeps its job line');
+    await same('<div class="card"><button class="primary-btn" type="button">Start again</button></div>', null, 'a Start button outside the Do-Now done card keeps the job line');
+
+    /* F-PLAT-5 (30 Nov V106 re-walk): the Do-Now done card's one way on is Start today's lesson */
+    await put('<div class="card recap-done"><h2>Your brain is warmed up.</h2><p class="recap-score">You got 5 of the 5 questions right.</p><p>You remembered every answer.</p><button class="primary-btn" type="button">Start today’s lesson</button></div>');
+    await sleep(1000);
+    r = await read();
+    check(r.job === 'Click Start today’s lesson.' && r.steps.join('|') === 'Click Start today’s lesson.', 'Do-Now done card: job line and steps say "Click Start today’s lesson." (got "' + r.job + '" / ' + JSON.stringify(r.steps) + ')');
 
     /* an engine's own words (say) still win until the screen changes */
     await put('<div class="card"><button class="primary-btn" type="button">See the optional twist</button></div>');
