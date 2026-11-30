@@ -86,6 +86,8 @@ async function makePage(browser, engineSrc) {
         ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),
       asset: p => p,
       armButton: (b, fn) => { if (b) b.onclick = fn; },
+      /* the real page always has App.state; the work-in-progress save reads it */
+      state: { draft: {} },
       toast: () => {}
     };
   });
