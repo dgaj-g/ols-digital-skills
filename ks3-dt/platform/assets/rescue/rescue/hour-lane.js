@@ -201,6 +201,11 @@
         } });
     }
     show(false);
+    /* 30 Nov live walk (F-J3L4-5): Stuck shows the lines to copy, as 2 wrong tries would, and points at the one to type */
+    H.onStuck = function () {
+      if (exact || !H.input) return false;
+      var o = H.input, v = el.hinp.value; exact = true; show(true); H.input.tries = o.tries; el.hinp.value = v; H.beatNow(); return true;
+    };
   } });
 
   /* ---------- 8.3: the whole plan, then Run ---------- */

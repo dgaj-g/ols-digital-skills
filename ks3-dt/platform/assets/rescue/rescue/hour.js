@@ -132,9 +132,14 @@
      (a film, chapter 1, the pause screen), and then the platform's own help opens. */
   function beat(node) { if (!node) return; Snd.move('knock'); cls(node, 'beat', false); void node.offsetWidth; cls(node, 'beat', true); }
   H.beatHelp = function () { beat(el.hhelp); };
+  /* 30 Nov live walk (F-J3L4-5): a card with lines to copy points at the one she types now */
+  H.beatNow = function () { var now = el.hlines.querySelector('li.now'); if (!now) return false; beat(now); return true; };
   H.stuck = function () {
-    if (!H.on || H.paused || !want.card) return false;
+    /* 30 Nov live walk (F-J3L4-1): on the pause screen the Carry on button beats, chapter 1 included */
+    if (H.paused) { beat(el.hpgo); return true; }
+    if (!H.on || !want.card) return false;
     if (H.onStuck && H.onStuck()) return true;
+    if (H.beatNow()) return true;
     if (el.hrun.classList.contains('on') && !el.hrun.disabled) { beat(el.hrun); return true; }
     if ((el.hhelp.textContent || '').trim()) { beat(el.hhelp); return true; }
     beat(el.hh); return true;

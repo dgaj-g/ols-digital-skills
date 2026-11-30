@@ -917,21 +917,27 @@
         var j = Math.floor(Math.random() * (s + 1));
         var t = curOrd[s]; curOrd[s] = curOrd[j]; curOrd[j] = t;
       }
-      wrap.innerHTML =
-        '<div class="card q-card">' +
-        progress() +
-        (it.topic ? '<span class="q-topic">' + esc(it.topic) + '</span>' : '') +
-        /* J3 L4 The Rescue: a question can name what she saw (seen), show the code it is about (code) and
-           say one thing about that code (codeNote). Each only when the item has it, so every other lesson
-           renders as before. */
-        (it.seen ? '<p class="q-seen">' + esc(it.seen) + '</p>' : '') +
-        (it.code ? '<pre class="q-pre">' + esc(it.code) + '</pre>' : '') +
-        (it.codeNote ? '<p class="q-code-note">' + esc(it.codeNote) + '</p>' : '') +
-        '<h2 class="q-stem">' + stemHtml(it.stem) + '</h2>' +
+      /* J3 L4 The Rescue: a question can name what she saw (seen), show the code it is about (code) and
+         say one thing about that code (codeNote). Each only when the item has it, so every other lesson
+         renders as before. */
+      var codeHtml = (it.code ? '<pre class="q-pre">' + esc(it.code) + '</pre>' : '') +
+        (it.codeNote ? '<p class="q-code-note">' + esc(it.codeNote) + '</p>' : '');
+      var askHtml = '<h2 class="q-stem">' + stemHtml(it.stem) + '</h2>' +
         '<div class="q-options">' + curOrd.map(function (oi, i) {
           return '<button class="q-opt" type="button" data-i="' + i + '"><span class="q-letter">' +
             'ABCD'.charAt(i) + '</span><span>' + inlineCode(esc(it.options[oi])) + '</span></button>';
-        }).join('') + '</div>' +
+        }).join('') + '</div>';
+      /* 30 Nov live walk (F-J3L4-12): five or more lines of code pushed the answers off a school PC's
+         screen (the dash() question ended at 866 on a 737 window). Long code now sits beside the
+         question, so she reads the code and the answers together; a narrow screen still stacks them. */
+      var split = it.code && String(it.code).split('\n').length >= 5;
+      wrap.innerHTML =
+        '<div class="card q-card' + (split ? ' q-card-split' : '') + '">' +
+        progress() +
+        (it.topic ? '<span class="q-topic">' + esc(it.topic) + '</span>' : '') +
+        (it.seen ? '<p class="q-seen">' + esc(it.seen) + '</p>' : '') +
+        (split ? '<div class="q-split"><div class="q-split-code">' + codeHtml + '</div><div class="q-split-ask">' + askHtml + '</div></div>'
+          : codeHtml + askHtml) +
         '<div class="q-feedback" hidden></div>' +
         '</div>';
       shownAt = Date.now();
@@ -3926,6 +3932,8 @@
   Engines.rescue = {
     mount: function (host, chunk, ctx) {
       var cfg = chunk.config, s = App.state;
+      /* 30 Nov live walk (F-J3L4-10): the 2 hard questions swap in their own help (ending, below); back in the story, the story's help */
+      if (cfg.storyHelp == null) cfg.storyHelp = cfg.help; else cfg.help = cfg.storyHelp;
       var draft = s.draft = s.draft || {};
       var place = draft.rescue ? JSON.parse(JSON.stringify(draft.rescue)) : null;
       if (place && draft.exitAnswers) { place.data = place.data || {}; place.data.quizDone = 1; }
@@ -3994,6 +4002,7 @@
           '<div class="stretch-actions"><button class="primary-btn stretch-go" type="button">' + esc(st.goLabel) + '</button>' +
           '<button class="ghost-btn stretch-skip" type="button">' + esc(st.skipLabel) + '</button></div></div>');
         host.appendChild(c);
+        if (st.help) cfg.help = st.help;
         App.armButton(c.querySelector('.stretch-go'), function () {
           host.innerHTML = '';
           itemRunner(host, {
@@ -5712,7 +5721,18 @@
         }, cfg.continueLabel || 'Continue', function () { at++; done(); });
         return;
       }
+      /* 30 Nov live walk (F-J3L2-2, F-J3L3-5, F-J3L2-5): the job line follows her. A build with its own
+         job says it when it opens; a build with doneJob says that once it works; a finished extras set
+         says allDoneJob. Content-gated: a zone without these keys says exactly what it said before. */
+      var bJob = false;
+      function buildJob(b) { if (b && b.job) { bJob = true; sayStage(b, !!ctx.catchup); } }
+      function matchedJob() { var b = builds[at]; if (b && b.doneJob) { bJob = true; sayJob(b.doneJob, b.doneShowMe || null); } }
+      function hubJob(promoted) {
+        if (promoted && cfg.allDoneJob) { bJob = true; sayJob(cfg.allDoneJob, cfg.allDoneShowMe || null); }
+        else if (bJob) { bJob = false; sayStage(cfg, !!ctx.catchup); }
+      }
       function keepMatched() {
+        matchedJob();
         if (ctx.review || cfg.extrasMode || !ctx.saveDraft || !global.App || !App.state || App.state.draftUnavailable) return;
         if (App.state.lesson !== ctx.lesson) return;          /* a late save never lands in another lesson */
         var d0 = App.state.draft || {};
@@ -5786,6 +5806,7 @@
            supply one renders exactly the row it renders today. */
         var allDone = builds.length > 0 && builds.every(function (bb) { return doneJobs[bb.id]; });
         var promoted = allDone && (cfg.allDoneLabel || '');
+        hubJob(promoted);
         var c = el('<div class="card pyrun-hub">' +
           '<span class="intro-kicker">' + esc(cfg.kicker || '') + '</span>' +
           '<h2>' + esc(cfg.title || '') + '</h2>' +
@@ -5802,6 +5823,8 @@
             var i = builds.findIndex(function (b) { return String(b.id) === btn.getAttribute('data-job'); });
             if (i < 0) return;
             at = i;
+            /* 30 Nov live walk (F-J3L3-9): an extra job opens at its top, not under the job bar */
+            global.scrollTo(0, 0);
             startBuild();
           });
         });
@@ -6348,6 +6371,8 @@
           sb.onclick = function () {
             ed.set((b.starter || []).join('\n'));
             sb.disabled = true;
+            /* 30 Nov live walk (F-J3L3-7): the empty-box note goes once the shape fills the box */
+            if (verdict && verdict.classList.contains('is-note')) { verdict.hidden = true; verdict.innerHTML = ''; }
             var box = c.querySelector('.pye-starter');
             if (box && (b.starterDoneSay || cfg.starterDoneSay)) {
               box.insertAdjacentHTML('beforeend',
@@ -6536,6 +6561,7 @@
             /* a finished extra job ticks on the hub and promotes the way back — the
                assemble card's own behaviour; a Continue here ended the whole zone */
             doneJobs[b.id] = true;
+            matchedJob();
             var backW = c.querySelector('.pyrun-back');
             if (backW) backW.className = 'primary-btn pyrun-back';
             return;
@@ -6997,6 +7023,8 @@
             sb.onclick = function () {
               ed.set((b.starter || []).join('\n'));
               starterUsed = true;
+              /* 30 Nov live walk (F-J3L3-7): the empty-box note goes once the shape fills the box */
+              if (verdict && verdict.classList.contains('is-note')) { verdict.hidden = true; verdict.innerHTML = ''; }
               var box = c.querySelector('.pye-starter');
               if (box) {
                 box.innerHTML = '<p class="pye-starter-done">' +
@@ -7282,6 +7310,7 @@
           var skipRow = c.querySelector('.pyrun-stop'); if (skipRow && skipRow.parentNode) skipRow.parentNode.hidden = true;
           if (cfg.extrasMode) {
             doneJobs[b.id] = true;
+            matchedJob();
             var backS = c.querySelector('.pyrun-back');
             if (backS) backS.className = 'primary-btn pyrun-back';
             return;
@@ -7309,6 +7338,7 @@
         if (liveRun) { try { liveRun.abandon(); } catch (e) { /* already settled */ } liveRun = null; }
         keepAt();
         if (builds[at] && builds[at].optional && !accepted) { offerExtra(); return; }
+        buildJob(builds[at]);
         var mode = String((builds[at] || {}).mode || cfg.mode || 'assemble');
         if (mode === 'worked') { startWorked(); return; }
         if (mode === 'editor') {
@@ -8043,6 +8073,7 @@
               if (chatB) runBtn.disabled = false;
               if (isExtra) {
                 doneJobs[b.id] = true;
+                matchedJob();
                 /* ONE back control, not two. The ghost that has been sitting in the
                    exit row all along is PROMOTED to the primary action rather than a
                    second button being added beside it — she has just finished the
@@ -9486,7 +9517,8 @@
               '<button class="primary-btn duel-next" type="button">' + esc(
                 at + 1 >= rounds.length ? (cfg.lastLabel || '') : (cfg.nextLabel || '')) + '</button>';
             PairKit.arrive(box, { announce: cfg.revealArrivedSay || '' });
-            App.armButton(box.querySelector('.duel-next'), function () { at++; drawRound(); });
+            /* 30 Nov live walk (F-J3L3-3): the next round opens at its top, its heading clear of the job bar */
+            App.armButton(box.querySelector('.duel-next'), function () { at++; global.scrollTo(0, 0); drawRound(); });
           });
         }
       }
@@ -11992,6 +12024,8 @@
             esc(cfg.doneLabel || 'Keep going') + '</button></div>' +
           '</div>');
         host.appendChild(c);
+        /* 30 Nov live walk (F-J3L1-5): the result kept the job line "Pick the one you enjoy more..." */
+        sayStage(cfg.resultStage, !!ctx.catchup);
         requestAnimationFrame(function () { c.querySelector('.cmp-needle').classList.add('settled'); });
         App.armButton(c.querySelector('.cmp-done'), function () {
           /* her lean is saved so the January checkpoint (K13a) and the re-aimed
@@ -12388,6 +12422,8 @@
       var stage = cfg.stage || 'story', pw = lessonPairWords(cfg, ctx);
       var H = { stage: stage };
       if (stage === 'story' && draft.tlPair && !ctx.review) H.pair = draft.tlPair;
+      /* 30 Nov live walk (F-J3L5-11/12): the extras page after the questions names its way out, and keeps the ticks she earned in the story */
+      if (stage === 'extras') { H.finish = cfg.finishLabel || ''; H.xdone = Object.keys(draft.tlXd || {}); }
       var wrap = el('<div class="rescue-wrap"><p class="rescue-loading">' + esc(cfg.loading || '') + '</p>' +
         '<iframe class="rescue-frame twolights-frame" title="' + esc(chunk.title || 'The story') + '" allow="autoplay"></iframe></div>');
       host.appendChild(wrap);
@@ -12417,13 +12453,27 @@
           tell({ type: 'pair', pair: pair });
         }, pw);
       }
-      var paid = {}, begun = false, gone = false, inFlight = [];
+      var paid = {}, begun = false, gone = false, inFlight = [], asked = {}, askN = 0;
+      /* 30 Nov live walk (F-J3L5-1): the lesson's green Stuck? Show me asks the story first, as the Rescue's does.
+         While she picks a partner (the frame is hidden) or once the story has ended, the general help opens as before. */
+      App.askStory = function (cb) {
+        if (!frame.isConnected || !frame.contentWindow || gone) { App.askStory = null; return false; }
+        if (wrap.style.display === 'none') return false;
+        var id = ++askN; asked[id] = cb;
+        tell({ type: 'stuck', id: id });
+        setTimeout(function () { var c = asked[id]; if (c) { delete asked[id]; c(false); } }, 800);
+        return true;
+      };
       function onMsg(e) {
         if (!frame.isConnected) { window.removeEventListener('message', onMsg); return; }
         var m = e.data;
         if (e.source !== frame.contentWindow || !m || m.tl !== 1 || gone) return;
         if (m.type === 'begin' && !begun) { begun = true; pairUp(); }
-        else if (m.type === 'save' && m.save && !ctx.review) { draft.tlSave = m.save; save(); }
+        else if (m.type === 'save' && m.save && !ctx.review) {
+          if (m.save.xd && m.save.xd.length) { draft.tlXd = draft.tlXd || {}; m.save.xd.forEach(function (id) { draft.tlXd[id] = 1; }); }
+          if (stage !== 'extras') draft.tlSave = m.save;
+          save();
+        }
         else if (m.type === 'badge') {
           var b = (cfg.badges || {})[m.id];
           if (!b || paid[b.id] || ctx.review) return;
@@ -12434,8 +12484,10 @@
           if (!st || !st.room) return;
           if (st.names) { tell({ type: 'names', names: st.names }); return; }
           PairKit.complete(ctx).then(function (r) { if (r && r.names) tell({ type: 'names', names: r.names }); });
+        } else if (m.type === 'stuck') {
+          var c = asked[m.id]; if (c) { delete asked[m.id]; c(!!m.shown); }
         } else if (m.type === 'done') {
-          gone = true; window.removeEventListener('message', onMsg);
+          gone = true; window.removeEventListener('message', onMsg); App.askStory = null;
           if (ctx.review) { ctx.next(); return; }
           // a badge sent a moment before 'done' finishes saving first, so the finish cannot race it
           Promise.all(inFlight).then(function () { finishChunk(ctx, stage === 'extras' ? (chunk.id || 'extras') + '=extras' : 'story=' + ((draft.tlSave && draft.tlSave.fault) || 0), 0); });
@@ -12617,6 +12669,9 @@
       for (var i = 0; i < id.length; i++) who = (who * 31 + id.charCodeAt(i)) >>> 0;
       var place = { who: who.toString(36), words: cfg.words || {} };
       if (draft.see) place.saved = JSON.parse(JSON.stringify(draft.see));
+      /* 30 Nov live walk (F-J3L7-1): after a teacher's Start again the frame's own copy on this computer is old - send the reset time so the page drops it */
+      var rst = Number((s.resets || {})[String((ctx.lessonEntry || {}).num)] || 0);
+      if (rst) place.reset = 1767225600000 + rst * 60000;
       var wrap = el('<div class="rescue-wrap"><p class="rescue-loading">' + esc(cfg.loading || '') + '</p>' +
         '<iframe class="rescue-frame see-frame" title="' + esc(chunk.title || 'The lesson') + '" allow="autoplay"></iframe></div>');
       host.appendChild(wrap);

@@ -12,7 +12,7 @@
    ],
    "captions": "Press → doors open · Press → green man · Step → count goes up",
    "says": "the three input photographs from her own hook, with their captions",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "e97c3244e521",
    "px": "1440x530"
   },
@@ -25,7 +25,7 @@
    ],
    "captions": "The black button is on the back, between the USB and battery sockets. Photo: SimonWaldherr, CC BY 4.0, with marks added by us.",
    "says": "the annotated reset-button photo, credit intact",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "375e6aedaf3e",
    "px": "1440x778"
   },
@@ -44,7 +44,7 @@
    },
    "inset": null,
    "says": "the .hex mid-drag onto the MICROBIT drive, from the film itself, with the drive ringed",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "px": "1440x768"
   },
   "film": {
@@ -56,7 +56,7 @@
    "contentAnchor": "Build along on your own computer. Later, partners send their program to the micro:bit from one computer.",
    "cardText": "How to use MakeCode (the film) · Build along on your own computer. Later, partners send their program to the micro:bit from one computer. · Find MakeCode · First blocks · Onto the real micro:bit · Test it properly · Done watching",
    "says": "the film screen with its four chapter buttons",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "83458cc8ab34",
    "px": "1748x1552"
@@ -70,7 +70,7 @@
    "contentAnchor": "Flash it: drag the downloaded file onto the MICROBIT drive.",
    "cardText": "RUNG 2 — YOUR FIRST SIGNAL · Your challenge: make button B show a happy face. · 🔥 The real test: · Press Download in MakeCode. · Flash it: drag the downloaded file onto the MICROBIT drive. · Press the real button B. See the happy face? · No micro:bit working? The simulator counts today. · It worked! ⚡ · Debug Hint (costs 2 XP) · 🎥 Watch the film again",
    "says": "a rung card — the challenge, the test and the Debug Hint",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "7ffc5386550b",
    "px": "1332x1214"
@@ -84,7 +84,7 @@
    "contentAnchor": "Press the purple Download button in MakeCode.",
    "cardText": "💾 · Download · Press the purple Download button in MakeCode. · 🗄️ · Open your Drive · drive.google.com → School → DT Work · 🎯 · Drag it in · Drag the .hex file into DT Work.",
    "says": "the three Bank Your Build steps",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "b59a9ee97cca",
    "px": "1212x524"
@@ -98,14 +98,14 @@
    "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
    "cardText": "How did it go? · I can tell an input from an output. · ✓ I can · ≈ Getting there · ✗ Not yet · I can build code that reacts when something happens. · ✓ I can · ≈ Getting there · ✗ Not yet · I can test my code and spot a problem. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
    "says": "the top of the compulsory How did it go? screen: its heading and the first rating row, untouched",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": {
     "to": ".se-row .se-chips",
     "keepFrac": 0.222,
     "from": null,
     "fromFrac": 0
    },
-   "chunkHash": "67efbd9a60f7",
+   "chunkHash": "f947083bc4f6",
    "px": "1372x351"
   }
  }

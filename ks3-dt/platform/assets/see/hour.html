@@ -85,6 +85,8 @@ input[type=text] { font:inherit; font-size:20px; font-weight:800; padding:10px 1
  .thumbs.g .th canvas { width:56px; height:56px; } .thumbs.chk { flex-wrap:wrap; margin-top:10px; } .thumbs.chk .th b { font-size:14px; }
 #piles { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0; } #piles .card { padding:10px 12px; } .pks { display:flex; flex-wrap:wrap; gap:4px; }
 .pk { padding:3px; background:transparent; border:3px solid transparent; border-radius:10px; line-height:0; cursor:pointer; } .pk canvas[data-pv] { width:52px; height:52px; }
+/* 30 Nov live walk (F-J3L7-4): the short frame shrank these to 44 px and a flat fish read as a dash. They keep 54 px. */
+#piles .pk { padding:1px; } #piles .pk canvas[data-pv] { width:54px; height:54px; }
 button.pk:hover { border-color:var(--dim); } .pk.on { border-color:var(--amber); } .pk.hit { border-color:var(--green); } .pk.miss { border-color:var(--red); } .pk.wrong { border:3px dashed var(--dim); }
 .clock { font-size:24px; font-weight:900; color:var(--amber); }
 .feltrow { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:12px 0; } .feltrow p { flex:1; min-width:280px; margin:0; }
@@ -176,6 +178,8 @@ function two() { return [{ n: 'sun', pl: 'suns', a: 'a sun', ex: [] }, { n: 'fis
 function fresh() { return { rev: 0, scr: 'about', shown: 0, cls: two(), t1: [], f1: [], f2: [], odd: [], who: null, line: 0, name: '', gap: -1, kept: 0, x: {}, dn: { i: 0, pick: -1, right: 0 }, eq: { i: 0, pick: -1, right: 0 }, felt: [-1, -1, -1], fin: 0, ret: null, retShown: 0, t0: Date.now() }; }
 var st = null, WELCOME = false, PAUSED = false, LIMIT = 7600, lastPack = 0;
 try { if (!/new/.test(FLAG)) st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+/* 30 Nov live walk (F-J3L7-1): a copy started before the teacher's Start again is thrown away */
+if (st && PLACE && PLACE.reset && (st.t0 || 0) < PLACE.reset) st = null;
 /* the platform's copy wins when it is newer (another computer, or this one was cleared) */
 if (PLACE && PLACE.saved && (!st || (PLACE.saved.rev || 0) > (st.rev || 0))) { try { st = unpack(PLACE.saved); } catch (e) {} }
 if (st && st.scr === 'donow') st.scr = 'about';
@@ -388,7 +392,7 @@ var SCREENS = {
   'c-kept': function () { return { chip: 4, job: S.card.keptJob, help: S.card.keptHelp, stage: '<p class="big">' + S.card.keptLines[0] + '</p>' + lines(S.card.keptLines.slice(1)) + cardView() + '<div class="row">' + btn('go', S.card.go, 0, 1) + '</div>', acts: { go: function () { go('x-menu'); } } }; },
   'x-menu': function () {
     var M = S.menu;
-    return { chip: 5, job: M.job, help: M.help, stage: '<div class="tiles">' + M.tiles.map(function (t, i) { var d = st.x[t.id] && st.x[t.id].done; return '<button class="tile" data-act="open" data-arg="' + t.id + '"><strong>' + t.t + '</strong>' + t.d + '<small>' + f(M.mins, { m: t.m }) + (t.s ? ' · <span class="hard">' + M.stretch + '</span>' : '') + (d ? ' · <span class="tag">' + M.done + '</span>' : '') + '</small></button>'; }).join('') + '</div>',
+    return { chip: 5, job: M.job, help: st.fin ? M.helpFin : M.help, stage: '<div class="tiles">' + M.tiles.map(function (t, i) { var d = st.x[t.id] && st.x[t.id].done; return '<button class="tile" data-act="open" data-arg="' + t.id + '"><strong>' + t.t + '</strong>' + t.d + '<small>' + f(M.mins, { m: t.m }) + (t.s ? ' · <span class="hard">' + M.stretch + '</span>' : '') + (d ? ' · <span class="tag">' + M.done + '</span>' : '') + '</small></button>'; }).join('') + '</div>',
       acts: { open: function (id) { X[id].open(); go('x-' + id); } } };
   },
   'e-q': function () { return quiz(S.end.qs, st.eq, S.end, 6, S.end.toFelt, function () { go('e-felt'); }); },
@@ -472,7 +476,7 @@ SCREENS['x-bad'] = function () {
   else if (x.tr.length < 2 || st.shown) {
     var i = x.tr.length - (st.shown ? 1 : 0), w = i === 0 ? 1 : 0;
     s = testStep({ chip: 5, m: m, want: w, list: x.tr, zone: w ? TOP : BOT, draw: m[w].n, job: f(B.trickJob, { a: m[w].a }), help: B.trickHelp, fin: f(S.finished, { n: m[w].n }), nextLabel: S.next, onNext: function () { if (x.tr.length >= 2) x.done = 1; } });
-  } else s = { chip: 5, job: B.endJob, help: B.endHelp, stage: '<div class="thumbs" style="margin:0 0 14px">' + x.tr.map(function (t) { return th(t, '', m[t.g].n); }).join('') + '</div>' + lines(B.lines) + '<div class="gwrap">' + ghosts(m) + '</div>' + backRow(1), acts: {} };
+  } else s = { chip: 5, job: B.endJob, help: B.endHelp, stage: '<div class="thumbs" style="margin:0 0 14px">' + x.tr.map(function (t) { return th(t, '', f(B.said, { n: m[t.g].n })); }).join('') + '</div>' + lines(B.lines) + '<div class="gwrap">' + ghosts(m) + '</div>' + backRow(1), acts: {} };
   return withMenu(s);
 };
 X.own = { open: function () { st.x.own = { a: '', b: '', cls: null, done: (st.x.own || {}).done }; } };
@@ -486,8 +490,10 @@ SCREENS['x-own'] = function () {
   } else if (x.cls[1].ex.length < 5) { s = collect({ chip: 5, m: x.cls, k: x.cls[0].ex.length < 5 ? 0 : 1, need: 5, job: O.job, help: O.help, keep: O.keep, mine: O, draw: 'own' }); }
   else {
     x.done = 1;
-    s = { chip: 5, job: O.testJob, help: O.testHelp, pad: {}, draw: 'own', spot: '#btns', btns: btn('rub', O.another, !strokes.length, 0) + btn('menu', S.menu.back, 0, 1, 'ghost sm') + (inkOK() ? x.cls.map(function (c, i) { return btn('learn', f(O.was, { n: c.n }), 0, 0, 'ghost sm', i); }).join('') : ''),
-      side: guessCard(x.cls) + ghosts(x.cls), acts: { rub: clear, learn: function (i) { x.cls[+i].ex.push(take()); clear(); snd('flip'); } } };
+    /* 30 Nov live walk (F-J3L7-5): once it has guessed, the job line asks her to say what it really was; after Learn it says so */
+    var guessed = inkOK();
+    s = { chip: 5, job: guessed ? O.guessJob : O.testJob, help: guessed ? O.guessHelp : O.testHelp, pad: {}, draw: 'own', spot: '#btns', btns: btn('rub', O.another, !strokes.length, 0) + btn('menu', S.menu.back, 0, 1, 'ghost sm') + (inkOK() ? x.cls.map(function (c, i) { return btn('learn', f(O.was, { n: c.n }), 0, 0, 'ghost sm', i); }).join('') : ''),
+      side: (x.lt != null && !guessed ? '<div class="card"><p class="say">' + esc(f(O.learned, { n: x.cls[x.lt].n })) + '</p></div>' : '') + guessCard(x.cls) + ghosts(x.cls), acts: { rub: clear, learn: function (i) { x.cls[+i].ex.push(take()); x.lt = +i; clear(); snd('flip'); } } };
   }
   return withMenu(s);
 };
@@ -737,7 +743,15 @@ function spot() {
   if (!(helpOpen || nudge > 1)) return;
   t = demoOn ? { el: pad, tag: S.tagWatch } : target(); if (!t) return;
   t.el.classList.add('spot'); var r = t.el.getBoundingClientRect(), floor = helpOpen ? $('help').getBoundingClientRect().bottom + 4 : 0;
-  tg.textContent = t.tag; tg.style.display = 'block'; tg.style.left = Math.max(8, r.left + 10) + 'px'; tg.style.top = Math.max(floor, r.top - 15) + 'px';
+  tg.textContent = t.tag; tg.style.display = 'block'; tg.style.left = Math.max(8, r.left + 10) + 'px';
+  /* 30 Nov live walk (F-J3L7-3): the tag sat across the top of the ring and hid the first answer's words. It now sits just outside the ring. */
+  var th = tg.offsetHeight || 26, top = r.top - th - 9; if (top < floor) top = r.bottom + 9;
+  if (top + th > innerHeight) {   /* no room above or below: beside the ring; only on a narrow screen across its right end */
+    var tw = tg.offsetWidth; top = Math.max(floor, r.top);
+    if (r.right + 15 + tw < innerWidth - 4) tg.style.left = (r.right + 15) + 'px'; else if (r.left - 15 - tw > 4) tg.style.left = (r.left - 15 - tw) + 'px';
+    else { top = Math.max(floor, r.top - 15); tg.style.left = Math.max(8, r.right - tw - 10) + 'px'; }
+  }
+  tg.style.top = top + 'px';
 }
 function demo() {
   var Q = P(7), k = CUR.draw, tok = ++demoTok;
@@ -760,6 +774,7 @@ function demo() {
   })();
 }
 /* ---------- fit: the drawing box takes the room the frame really has, and open help moves the page down, never over it ---------- */
+var padKey = null, padW = 0;
 function fit() {
   var b = document.body, bar = $('job').parentNode, h = $('help'), m = $('draw'), k, room, over = function () { return document.documentElement.scrollHeight > innerHeight; };
   b.classList.toggle('tight', innerHeight < 720); b.classList.toggle('short', innerHeight < 560); b.classList.remove('stack', 'squeeze'); b.style.paddingTop = ''; h.style.minHeight = ''; pad.style.width = '';
@@ -769,7 +784,10 @@ function fit() {
     if (!CUR || !CUR.pad) return;
     pad.style.width = '';
     room = innerHeight - (pad.getBoundingClientRect().top + scrollY) - (pad.parentNode.getBoundingClientRect().bottom - pad.getBoundingClientRect().bottom) - parseFloat(getComputedStyle(m).paddingBottom);
-    pad.style.width = Math.max(260, Math.min(428, Math.floor(room))) + 'px';
+    var w = Math.max(260, Math.min(428, Math.floor(room)));
+    /* 30 Nov live walk (F-J3L7-6): the answer screen has fewer buttons, so the box grew and her drawing jumped. It keeps the size she drew at. */
+    if (st.shown && padKey === st.scr && padW) w = Math.min(w, padW); else if (!st.shown) { padKey = st.scr; padW = w; }
+    pad.style.width = w + 'px';
   };
   size(); if (over()) { b.classList.add('squeeze'); size(); }
 }

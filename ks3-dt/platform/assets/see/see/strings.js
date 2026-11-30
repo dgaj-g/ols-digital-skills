@@ -107,6 +107,7 @@
     menu: {
       job: 'Choose any activity.',
       help: ['Press any activity.', 'Stop any time: press Go to the end questions.'],
+      helpFin: ['Click any activity.', 'To see your result again, click See your result.'],
       mins: 'About {m} minutes', done: 'Done', stretch: 'Harder', back: 'Back to the activities',
       tiles: [
         { id: 'third', t: 'A third thing', d: 'Teach it a star, then a house. Does it still know a sun?', m: 9 },
@@ -157,6 +158,7 @@
       out: 'Keep your drawing inside the dotted box.',
       trickJob: 'Now draw {a} inside the dotted box.', trickHelp: ['The box has moved. Draw inside it.', 'Press the yellow button.'],
       lines: ['You taught it where, not what.', 'It learned the wrong clue from your drawings.', 'Real AI does this too.'],
+      said: 'Your computer said: {n}',
       endJob: 'Read what went wrong.', endHelp: ['Look where your fish is: the top box.', 'Every sun it was given was up there.', 'Press Back to the activities.']
     },
     own: {
@@ -165,6 +167,8 @@
       job: 'Draw: {n}. This is drawing {i} of {of}.', help: ['Draw it in the white box.', 'Press the yellow button.', 'Do this five times.'],
       keep: 'Keep this drawing', count: '{n}: {c} drawings',
       testJob: 'Draw either thing. See if your computer knows which.', testHelp: ['Draw one of your two things.', 'Was it wrong? Press what it really was.', 'It learns from that.'],
+      guessJob: 'Was your computer right? Click the button for what you drew.', guessHelp: ['Read your computer\'s guess.', 'Click the button for what your drawing really was.', 'Your computer learns from the button you click.'],
+      learned: 'Your computer learned from your {n} drawing. Draw another.',
       another: 'Try another drawing', was: 'It was: {n}. Learn it.'
     },
 

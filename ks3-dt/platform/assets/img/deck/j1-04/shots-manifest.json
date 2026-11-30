@@ -10,7 +10,7 @@
    ],
    "captions": "First bug: a moth, 1947. US Navy, public domain.",
    "says": "the 1947 moth, wide, with its public-domain credit",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "chunkHash": "771f3e50e239",
    "px": "1440x748"
   },
@@ -23,7 +23,7 @@
    "contentAnchor": "Lost your game? Nothing is broken. Reload the Scratch tab. Click File, then ‘Load from your computer’. Pick the .sb3 file again.",
    "cardText": "OLS GAMES · QA DIVISION · The Case Board · 0 of 4 cases closed · 🎥 · Detective’s Handbook · training film · watch any time · 📥 · Evidence Intake · START HERE · get the broken game · CASE 01 · TRAINING · The Frozen Shark · ★★★★★ · 🔧 · SEALED UNTIL YOU HAVE THE GAME · CASE 02 · The Broken Scoreboard · ★★★★★ · 🔧🔧 · SEALED UNTIL YOU HAVE THE GAME · CASE 03 · The Vanishing Fish · ★★★★★ · 🔧🔧🔧 · SEALED UNTIL YOU HAVE THE GAME · CASE 04 · The White Void · ★★★★★ · 🔧🔧🔧🔧 · SEALED UNTIL YOU HAVE",
    "says": "the Case Board, the hour’s home, with nothing closed yet",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "3aecbdece2df",
    "px": "1812x1294"
@@ -37,7 +37,7 @@
    "contentAnchor": "Detectives look at the real game for themselves. Open the broken game on your own screen:",
    "cardText": "EVIDENCE INTAKE · Get the broken game · Detectives look at the real game for themselves. Open the broken game on your own screen: · ⬇️ Download the broken game · Open the Scratch editor ↗ · ⬇️ · Download the evidence · Click Download the broken game. · 🧪 · Open Scratch · Click Open the Scratch editor. No login needed. · 📂 · Load the game · Click File, then ‘Load from your computer’. · 🗂️ · Keep both tabs open · Case board here, game in Scratch. · 🗂️ · Look around · Click each sprite (charact",
    "says": "the Evidence Intake card — how she gets the broken game",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "3aecbdece2df",
    "px": "1372x1650"
@@ -51,7 +51,7 @@
    "contentAnchor": "“My shark won’t swim right. Left, up and down all work. One star.”",
    "cardText": "★★★★★ · “My shark won’t swim right. Left, up and down all work. One star.” · — FinnTastic_11",
    "says": "the case ticket as a pupil first meets it — the players’ own report",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "3aecbdece2df",
    "px": "1252x332"
@@ -65,7 +65,7 @@
    "contentAnchor": "Play the whole game for a minute. Watch all four fixes:",
    "cardText": "RELEASE DESK · The whole-game check · THE FULL RUN · Play the whole game for a minute. Watch all four fixes: · All four arrows — swim a full lap. · Eat five fish — the score counts every one. · Fish keep arriving for the whole minute. · Restart twice — the ocean shows from the first instant. · How many fish did you catch? · Type your fish count first. · Full sixty-second run — every fix held · ← Pin it back on the board",
    "says": "the release desk — the whole-game check",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": null,
    "chunkHash": "3aecbdece2df",
    "px": "1372x1190"
@@ -79,14 +79,14 @@
    "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
    "cardText": "How did it go? · I can work out what someone else's code should do. · ✓ I can · ≈ Getting there · ✗ Not yet · I can find a bug by testing, not guessing. · ✓ I can · ≈ Getting there · ✗ Not yet · I can explain what was wrong and what I changed. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
    "says": "the top of the compulsory How did it go? screen: its heading and the first rating row, untouched",
-   "contentVersion": "2026-11-29i",
+   "contentVersion": "2026-11-30d",
    "crop": {
     "to": ".se-row .se-chips",
     "keepFrac": 0.222,
     "from": null,
     "fromFrac": 0
    },
-   "chunkHash": "744b5ec526ba",
+   "chunkHash": "fce78558465b",
    "px": "1372x351"
   }
  }

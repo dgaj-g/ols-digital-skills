@@ -638,6 +638,9 @@
     if (S.labels) for (i = 0; i < S.labels.length; i++) {
       var L = S.labels[i]; if (L.a <= 0.01) continue;
       var q = toScreen(cam, L.wx, L.wy);
+      /* 30 Nov live walk (F-J3L4-3): on a school PC the typing shot puts the branch at the top edge, and
+         "crack!" above it was cut off by the lesson bar. A sound word now stays inside the picture. */
+      var half = (L.size || 34) * k * 0.6 + 6; q[1] = Math.max(q[1], half); q[0] = Math.max(half * 2, Math.min(W - half * 2, q[0]));
       ctx.save(); ctx.translate(q[0] + shx, q[1] + shy); ctx.rotate(L.rot || 0); ctx.globalAlpha = clamp(L.a, 0, 1);
       ctx.font = '700 ' + Math.round((L.size || 34) * k) + 'px "Caveat", "Space Grotesk", cursive'; ctx.textAlign = L.align || 'center'; ctx.textBaseline = 'middle';
       ctx.lineWidth = 6 * k; ctx.strokeStyle = 'rgba(6,10,20,0.75)'; ctx.lineJoin = 'round'; ctx.strokeText(L.text, 0, 0);

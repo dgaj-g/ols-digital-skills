@@ -97,6 +97,8 @@
       f = defFault(t, 'cross'); if (f) return bad(f);
       m = /^def\s+cross\s*\(\s*(.*?)\s*\)\s*:$/.exec(t);
       if (m && m[1] === '') return bad('The brackets are empty. Put the name of the gap in them.');
+      /* 30 Nov live walk (F-J3L4-7): def cross("Bobby"): put a name in the def line. The hint now says so. */
+      if (m && quoted(m[1]) != null && quoted(m[1]).toLowerCase() !== 'who') return bad('"' + quoted(m[1]) + '" goes in when you use cross, not in the def line. Type who in the brackets.');
       if (m && quoted(m[1]) != null) return bad('who is the name of the gap, not a word to print. Take the speech marks away.');
       if (m && m[1].toLowerCase() === 'who') return bad('Python treats ' + m[1] + ' and who as two different names. This gap is called who in small letters, so type who.');
       if (m && /^[A-Za-z_]\w*$/.test(m[1])) return bad('A gap called ' + m[1] + ' would work in Python. This gap is called who, so type who.');

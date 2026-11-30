@@ -202,6 +202,12 @@ const bodyOpen = bodyTagMatch[0];
 let body = indexHtml.slice(indexHtml.indexOf(bodyOpen) + bodyOpen.length);
 const bodyCloseIdx = body.lastIndexOf('</body>');
 if (bodyCloseIdx > -1) body = body.slice(0, bodyCloseIdx);
+/* 30 Nov live walk (F-PLAT-3): the Show me words for the Do-Now and catch-up cards sit in a JSON block
+   (#sm-builtin). Stripping every <script> dropped it, so on the live page those two screens had no job
+   line and no Show me. A data block is kept as a hidden div; app.js reads its textContent the same way. */
+body = body.replace(/<script type="application\/json" id="([A-Za-z0-9_-]+)">([\s\S]*?)<\/script>/gi, function (m, id, json) {
+  return '<div id="' + id + '" hidden>' + json.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>';
+});
 body = body.replace(/<script[\s\S]*?<\/script>/gi, '');
 
 /* ---- 2b. Asset rewrite: the shared crest can't be resolved with a

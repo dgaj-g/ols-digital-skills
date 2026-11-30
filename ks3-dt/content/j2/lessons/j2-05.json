@@ -239,7 +239,7 @@
    "minutes": 2,
    "config": {
     "alreadyFiled": "You have already sent this to your teacher. Nothing you click now changes what you sent.",
-    "offlineSay": "The internet connection has stopped. Your answers are saved on this computer. They are sent when the connection comes back. You have finished the lesson.",
+    "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson.",
     "statements": [
      "I can write a loop with for and range.",
      "I can use i inside the loop.",

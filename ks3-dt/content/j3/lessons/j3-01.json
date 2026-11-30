@@ -51,31 +51,61 @@
       "icon": "🗺️",
       "title": "Find the Year map button",
       "text": "It is at the top left. It takes you back to all seventeen lessons. Do not press it now.",
-      "confirm": "I can see the Year map button at the top left"
+      "confirm": "I can see the Year map button at the top left",
+      "job": "Find the Year map button. Do not click it.",
+      "showMe": [
+       "Look at the top left of the page.",
+       "Find the words Year map.",
+       "Click the button under this card."
+      ]
      },
      {
       "icon": "🔒",
       "title": "A padlock is normal",
       "text": "A locked tile is a lesson your class has not reached yet. Your teacher opens each one on the day.",
-      "confirm": "I understand what a locked tile means"
+      "confirm": "I understand what a locked tile means",
+      "job": "Read what a padlock on a lesson means.",
+      "showMe": [
+       "Read the card.",
+       "Click the button under this card."
+      ]
      },
      {
       "icon": "💾",
       "title": "Watch your work save itself",
       "text": "Find the green word Saved, top right. Your work saves by itself, on any school computer.",
-      "confirm": "I found the green word Saved at the top"
+      "confirm": "I found the green word Saved at the top",
+      "job": "Find the green word Saved.",
+      "showMe": [
+       "Look at the top right of the page.",
+       "Find the green word Saved.",
+       "Click the button under this card."
+      ]
      },
      {
       "icon": "❓",
       "title": "Find the help button",
-      "text": "Click the green Stuck? Show me button, bottom right. It shows what to do on this screen.",
-      "confirm": "I opened Stuck? Show me and read what it said"
+      "text": "Look near the top for the words “Your job now”. Click the green “Stuck? Show me” button beside them. It shows what to do on this screen.",
+      "confirm": "I opened Stuck? Show me and read what it said",
+      "job": "Open Stuck? Show me and read what it says.",
+      "showMe": [
+       "Find the words “Your job now” near the top.",
+       "Click the green “Stuck? Show me” button beside them.",
+       "Read the steps, then click Got it.",
+       "Click the button under this card."
+      ]
      },
      {
       "icon": "🎭",
       "title": "Open your Wardrobe",
       "text": "Click your name, top right. Your Wardrobe holds looks you earn by finishing lessons. Then close it.",
-      "confirm": "I opened my Wardrobe and saw what is in it"
+      "confirm": "I opened my Wardrobe and saw what is in it",
+      "job": "Open your Wardrobe, look inside, then close it.",
+      "showMe": [
+       "Click your name at the top right.",
+       "Look at your Wardrobe, then close it.",
+       "Click the button under this card."
+      ]
      }
     ],
     "help": "Find what each step asks for, then click the button under that step. The next step appears. If you cannot find something, ask the pupil beside you where they clicked.",
@@ -429,7 +459,14 @@
      "Click Ask me the three questions.",
      "Click one choice in each pair.",
      "Click Settle my compass."
-    ]
+    ],
+    "resultStage": {
+     "job": "Read your result, then click Keep going.",
+     "showMe": [
+      "Read what your compass says.",
+      "Click Keep going at the bottom."
+     ]
+    }
    }
   },
   {
@@ -518,6 +555,12 @@
          "`a + b`"
         ]
        }
+      ],
+      "job": "Read each program. Pick what it prints.",
+      "showMe": [
+       "Read the program on the card.",
+       "Click what you think it prints.",
+       "Read the reason, then click Next."
       ]
      },
      {
@@ -575,6 +618,12 @@
          "It is not a problem"
         ]
        }
+      ],
+      "job": "Read each question about websites and games. Pick the best answer.",
+      "showMe": [
+       "Read the question on the card.",
+       "Click the answer you think is right.",
+       "Read the reason, then click Next."
       ]
      },
      {
@@ -632,6 +681,12 @@
          "It is always a lie"
         ]
        }
+      ],
+      "job": "Read each question about what you see online. Pick the best answer.",
+      "showMe": [
+       "Read what the card says.",
+       "Click the answer you think is right.",
+       "Read the reason, then click Next."
       ]
      },
      {
@@ -689,6 +744,12 @@
          "The list will not open"
         ]
        }
+      ],
+      "job": "Read each question about numbers and data. Pick the best answer.",
+      "showMe": [
+       "Read the question on the card.",
+       "Click the answer you think is right.",
+       "Read the reason, then click Next."
       ]
      }
     ]
@@ -758,7 +819,7 @@
    "minutes": 3,
    "config": {
     "alreadyFiled": "You have already sent this to your teacher. Nothing you click now changes what you sent.",
-    "offlineSay": "Your connection is not working right now. Your answers are safe on this computer and will send by themselves. You have finished the lesson.",
+    "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson.",
     "statements": [
      "I know what this year is building towards.",
      "I know the studio code, and I judged the cases.",

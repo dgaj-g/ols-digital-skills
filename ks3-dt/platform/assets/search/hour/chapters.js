@@ -944,6 +944,7 @@
       if (j.pass) { tk.box.under(j.msg, 'good'); tk.box.hideRun(); tk.box.lock(true); if (o.won) await o.won(st); tk.scr.showNext(U.nextDelay(8)); await tk.scr.done; return { pass: true }; }
       missed(tk, lines, j.msg + '\nBEEP flew back. Your lines are kept.');
       tk.box.lock(true); await U.wait(1.4); await homeReset(o.where); tk.box.lock(false); tk.box.focus();
+      if (o.afterMiss) o.afterMiss();
     }
   }
   function bugQuiz(step, opts) { return quiz({ step: step, h: "Name the bug in Dad's flight.", opts: shuffle(opts) }); }
@@ -1045,7 +1046,8 @@
     for (;;) {
       res = await fixTask({ step: STEP4(4), h: 'Change the first line to a for loop that stops at the barn, then click Run.', lines: dad, keep: keep, tries: tries, lockRest: true,
         help: 'The barn is 60 metres. Each step is 10 metres.', read: { known: ['forward', 'look'], loops: true, whileNo: true, card: dad }, where: 'barn', race: failP,
-        onFirstKey: startClock, onRun: startClock, runOpts: { stopper: function (st) { live = st; st.stopPast = true; /* two steps past the barn ends the flight, so range(60) gets its line before the battery dies */ if (U.clock.on && U.clock.left <= 0) st.stop = st.dead = true; } },
+        /* 30 Nov live walk (F-J2L5-4): the battery waits while BEEP flies and flies back, as the growing square's clock does, so a right answer typed in time is never lost */
+        onFirstKey: startClock, onRun: function () { startClock(); U.clock.stop(); }, afterMiss: function () { if (clockOn) U.clock.start(); }, runOpts: { stopper: function (st) { live = st; st.stopPast = true; /* two steps past the barn ends the flight, so range(60) gets its line before the battery dies */ if (U.clock.on && U.clock.left <= 0) st.stop = st.dead = true; } },
         judge: function (p) {
           var lp = loopOf(p);
           if (!lp) return { msg: 'Your lines ran, but BEEP did not reach the barn. Check the first line.' };

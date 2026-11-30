@@ -1115,7 +1115,7 @@
    "minutes": 2,
    "config": {
     "alreadyFiled": "You have already sent this to your teacher. You can read it back as often as you like. Nothing you click now changes what you sent.",
-    "offlineSay": "The internet has dropped out. Your answers are saved on this computer. They will send themselves when it comes back. The lesson is finished.",
+    "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson.",
     "statements": [
      "I can ask a question and keep the answer.",
      "I can print a sentence with somebody's answer in it.",
