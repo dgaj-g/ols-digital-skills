@@ -392,7 +392,7 @@ for (const year of fs.readdirSync(CONTENT)) {
   /* the second half of the control: a stale row must fail too */
   const stale = Object.assign({}, planted, {
     textSnippet: 'Which of these is a piece of HARDWARE?',
-    contentAnchor: 'Which of these is a piece of HARDWARE?',
+    contentAnchor: 'Which of these is a piece of hardware?',
     chunkHash: '000000000000'
   });
   const staleErrs = checkShot('exam-question', stale, 'j1-01', lessonJson, { skipFile: true });

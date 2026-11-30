@@ -1,6 +1,6 @@
 /* J2 L5 THE SEARCH Version 2 · the clocks gate (spec V2 §5.5, §7.4, §8.4, §9.4, §10.5, §11.5; A6; gate 16).
    1. The hour's clocks, read from the SHIPPED chapters, in order: 55 s the snow fills the trail, 45 s the drifts bury
-      the fold, 45 s her bleat fades, 40 s BEEP's battery, 360 s free flight. The trail's, the fold's and the bleat's
+      the fold, 45 s her bleat fades, 40 s BEEP's battery. The free flight has no clock (V104 challenge cards). The trail's, the fold's and the bleat's
       start at her first key; the battery's at her first Run.
    2. A clock runs on the clock, not on frames: a 2 s clock ends at 2.0 s ± 0.35 at 60 frames a second AND at
       5 frames a second (gate 16: the picture drains from clock.left, never from frames).
@@ -28,7 +28,7 @@ function clocksOf(src) { const out = []; src.replace(/clock\.show\(("[^"]*"|'[^'
 function statics(src) {
   const f = [];
   const got = clocksOf(src).join(',');
-  if (got !== '55,45,45,40,360') f.push('the clocks in order are 55,45,45,40,360 (got ' + got + ')');
+  if (got !== '55,45,45,40') f.push('the clocks in order are 55,45,45,40, and the free flight has none (got ' + got + ')');
   if (!/onFirstKey: function \(\) \{ U\.clock\.start\(\); \}/.test(src)) f.push('the trail clock starts at her first key');
   if (!/onFirstKey: o\.clock \? function \(\) \{ U\.clock\.start\(\); \}/.test(src)) f.push('the fold clock starts at her first key');
   if (!/function startClock\(\) \{ if \(!clockOn\) \{ clockOn = true; U\.clock\.start\(\); \} \}/.test(src)) f.push('the battery clock starts once, at her first Run');
@@ -38,7 +38,7 @@ const files = ['chapters.js', 'free.js'].map(f => path.join(HOUR, f)).filter(f =
 if (!files.length) must(false, 'the shipped hour ' + HOUR + ' exists');
 const SRC = files.map(f => fs.readFileSync(f, 'utf8')).join('\n');
 const st = statics(SRC); st.forEach(x => console.log('    ' + x));
-must(files.length && st.length === 0, 'the clocks as written: 55 s, 45 s, 45 s, 40 s and 360 s, each starting where the design says');
+must(files.length && st.length === 0, 'the clocks as written: 55 s, 45 s, 45 s and 40 s, each starting where the design says; no clock on the free flight (V104 challenge cards)');
 must(statics(SRC.replace('The snow fills the trail in\', 55', 'The snow fills the trail in\', 50')).length > 0, 'CONTROL a 50-second long way fails');
 
 (async () => {

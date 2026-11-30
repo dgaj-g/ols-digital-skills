@@ -154,9 +154,16 @@ const MOUNT = `(function(chunk, review){
          a Level-4 chunk ever fills. It draws nothing here, so it is set aside -- but
          only when EMPTY, and the emptiness is asserted below, so a host that starts
          drawing on a non-Level-4 card still fails this gate. */
+      /* AND ONE MORE, IN THE OPEN (29 Nov 2026, V103 item H). The live walk found the Python lines tray shrank as
+         lines left it, so her next click landed on what slid up. V103 holds the tray at its first height: the tray
+         div gains data-held="1" and a min-height. That draws no new thing, so it is set aside here -- but only on
+         the lines tray, and that is asserted below, so a held height anywhere else still fails this gate. */
       const shape = h => h.replace(/<(button|div)[^>]*class="pyrun-line[^"]*"[\s\S]*?<\/\1>/g, '')
                           .replace(/data-si="\d+"/g, '')
-                          .replace(/<div class="pyl4-host"><\/div>/g, '');
+                          .replace(/<div class="pyl4-host"><\/div>/g, '')
+                          .replace(/ data-held="1" style="min-height: \d+px;"/g, '');
+      check((a.match(/data-held="1"/g) || []).length === (a.match(/class="[^"]*pyrun-(tray|lines|bank)[^"]*"[^>]*data-held="1"/g) || []).length,
+        '  and the held height (V103 H) sits only on the lines tray');
       check((a.match(/class="pyl4-host"/g) || []).length === (a.match(/<div class="pyl4-host"><\/div>/g) || []).length,
         '  and the Level-4 host on this card is EMPTY, so setting it aside hides nothing she sees');
       check(shape(a) === shape(b),

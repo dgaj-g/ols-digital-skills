@@ -75,7 +75,7 @@
       "errValue": "After the sign, type a number or a word in quotes.",
       "welcomeBack": "Welcome back. You were on {where}. The desk is exactly as you left it.",
       "startAgain": "Start again",
-      "outOfTime": "Time is nearly up. Finish this headline. Then press Finish in the row of parts at the top. The parts you have not done stay open for next time.",
+      "outOfTime": "Time is nearly up. Finish this headline. Then press Finish in the row of parts at the top. Unfinished parts stay open for next time.",
       "soundOn": "Sound is on",
       "soundOff": "Sound is off",
       "lighter": "The lesson is running in a simpler way on this computer.",
@@ -133,7 +133,7 @@
       "from": "Dee",
       "b1": "Fionn, our reporter, went home sick.",
       "b2": "Check his six headlines before midnight.",
-      "b3": "PRINT the true ones. SPIKE the rest. SPIKE means you throw the headline in the bin.",
+      "b3": "Stamp PRINT on the true ones. Stamp SPIKE on the rest. SPIKE means you throw the headline in the bin.",
       "readAll": "Show all the texts",
       "go": "Open the desk"
      },
@@ -236,7 +236,7 @@
       "show2": "Here: summer days at 20, 21 or 22 degrees.",
       "ask": "Fionn only looked at days 40 to 46. Keep those days.",
       "h1": "The column is day_no.",
-      "h2": "Write day_no, then BETWEEN, then the first day, then AND, then the last day.",
+      "h2": "Write day_no, then BETWEEN, then the first day. Then write AND and the last day.",
       "h3": "Type this, then press Enter.",
       "h3code": "day_no BETWEEN 40 AND 46",
       "judge": {
@@ -774,7 +774,7 @@
           "These {n} teens sleep {a:sleep_hours} hours a night on average.",
           "The other {rn} people sleep {r:sleep_hours} hours."
          ],
-         "ok": "SPIKE. Teens sleep {a:sleep_hours} hours a night and adults sleep {r:sleep_hours} hours. Teens sleep more, not less."
+         "ok": "SPIKE. Teens sleep {a:sleep_hours} hours a night. Adults sleep {r:sleep_hours} hours. Teens sleep more, not less."
         },
         {
          "head": "Wet days have fewer visitors",
@@ -847,7 +847,7 @@
           "These {n} pet owners average {a:cafe_visits} café visits.",
           "The other {rn} people average {r:cafe_visits}."
          ],
-         "ok": "SPIKE. Pet owners average {a:cafe_visits} café visits. Everyone else averages {r:cafe_visits}. The two numbers are almost the same. Pet owners do not visit far more."
+         "ok": "SPIKE. Pet owners average {a:cafe_visits} café visits. Everyone else averages {r:cafe_visits}. The numbers are almost the same, so pet owners do not visit far more."
         },
         {
          "head": "Hot days bring the biggest crowds",
@@ -1496,7 +1496,7 @@
       "xp": 15
      }
     },
-    "help": "Every screen says what to do and when it is done. Read the card, then type a rule in the question box and press Enter. Stuck? Press Hint. The last hint shows the exact rule.\n\nTo stop for a while, press Pause. Press it again to carry on."
+    "help": "Read what the screen asks you to do. Then type a rule in the box and press Enter. If you are stuck, press the Hint button. The third hint shows the exact rule.\n\nTo stop for a while, press Pause. Press Carry on when you come back."
    }
   },
   {
@@ -1556,7 +1556,7 @@
       ]
      }
     ],
-    "help": "There are 5 questions about the rules you typed today. Click one answer for each. The last screen of the lesson tells you how you did, and why.",
+    "help": "There are five questions about the rules you typed today. Click one answer for each question. After each answer, you see why it is right or wrong.",
     "job": "Answer five marked questions on your own.",
     "showMe": [
      "Click Start the questions.",
@@ -1586,7 +1586,7 @@
     "optionLines": true,
     "flightLabel": "The late shift",
     "finishLabel": "Finish",
-    "help": "Under each sentence, pick the answer that is true for you. Then pick how hard today was. Then press Send & finish. Your teacher reads what you send.",
+    "help": "Under each sentence, click I can, Getting there or Not yet. Then click Easy, Just right or Tricky. Click Send & finish. Your teacher reads what you send.",
     "job": "Tell your teacher honestly how today went.",
     "showMe": [
      "Click one button under each sentence.",
@@ -1606,7 +1606,7 @@
     "page": "assets/nightdesk/hour.html",
     "loading": "Getting the night desk ready.",
     "badges": {},
-    "help": "This screen has five extra jobs. You use rules like the ones you typed tonight. Nothing is marked. When you are done, press the button called \"Finish the lesson\"."
+    "help": "Try five extra jobs with rules like the ones you typed tonight. Nothing is marked. When you are done, press Finish the lesson."
    }
   }
  ],

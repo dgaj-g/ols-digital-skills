@@ -106,7 +106,10 @@ function wordsFn() {
     var w = SIZES[si][0], h = SIZES[si][1], sz = w + 'x' + h;
     /* ---------- FIND ---------- */
     var o = await open(w, h, 'find'), tag = 'find ' + sz;
-    await common(o, tag, 'find'); var findHelp = await help(o, tag, 'xphoto', '');
+    /* V104 (W-L6-1): Show me now rings the asked part itself (a gold .xspot.hint box), not the whole photo. */
+    await common(o, tag, 'find'); var findHelp = await help(o, tag, 'xspot hint', '');
+    var hintOn = await o.f.evaluate(function () { var hs = document.querySelector('#xphoto .xspot.hint'); return { p: hs ? hs.dataset.p : '', ask: (document.getElementById('xask') || {}).textContent || '' }; });
+    if (!hintOn.p || !C.parts[hintOn.p] || hintOn.ask.indexOf(C.parts[hintOn.p]) === -1) fail(tag + ' Show me ringed part "' + hintOn.p + '" but the job asks: ' + hintOn.ask);
     var BOX = await o.f.evaluate(function () { return window.OPFIND_BOX; });
     if (si === 0) {
       /* the overlay for the eye: every box drawn with its part name */

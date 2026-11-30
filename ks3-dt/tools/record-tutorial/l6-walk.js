@@ -333,6 +333,8 @@ async function platformStep(page, ck) {
   for (let i = 0; i < 60; i++) {
     await look(page, ck);
     if (await chunkNow(page) !== ck) return true;
+    /* the done card is where the walk ends: its own button goes home, so stop on it (V104) */
+    if (await page.evaluate(() => !!document.querySelector(".exit-done"))) return false;
     const st = await page.evaluate(WALK.detectKind);
     if (WALK.ACTIONS && WALK.ACTIONS[st.kind]) { await WALK.ACTIONS[st.kind](page); presses++; }
     else if (WALK.MOVES[st.kind]) {

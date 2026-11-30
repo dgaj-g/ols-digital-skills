@@ -22,23 +22,23 @@
     "clearance": "YEAR 8 · LESSON 5 OF 17",
     "headline": "You fixed their game. Now ship your own.",
     "lines": [
-     "Today your game makes a DECISION with **if/else**.",
-     "Tonight the class plays it at **PRESS NIGHT**."
+     "Today your game makes a decision with **if/else**.",
+     "Later, classmates play your game at **Press Night**."
     ],
     "images": [],
     "video": null,
     "cta": "Start your studio",
-    "help": "This card is only for reading. An if/else block asks one question, like: is the apple touching the bowl? It runs one set of blocks for yes and another for no. Computing calls this SELECTION. A CONTRACT is a signed deal to build one game. Choose a catching game, a maze escape or a quiz show. Every game must choose, count and end. Your name, look and rules are yours. Tonight the class plays your game, so test it hard first. When the writing finishes, press Start your studio at the bottom.",
+    "help": "This card is only for reading. An if/else block asks one question, like: is the apple touching the bowl? It runs one set of blocks for yes and another for no. Computing calls this selection. A contract is a signed deal to build one game. You choose a catching game, a maze escape or a quiz show. Every game must make a choice, keep count and have an end. You choose its name, its look and its rules. Tonight the class plays your game, so test it hard first. When the words stop appearing, click Start your studio at the bottom.",
     "job": "Read what today is about, then start your studio.",
     "showMe": [
      "Read the words as they appear.",
      "Click Start your studio at the bottom."
     ],
     "linesSolo": [
-     "Today your game makes a DECISION with **if/else**.",
+     "Today your game makes a decision with **if/else**.",
      "You build it and test it. Then you plan **version 2**: how to make your game better."
     ],
-    "soloHelp": "This card is only for reading. An if/else block asks one question, for example: is the apple touching the bowl? It runs one set of blocks for yes and another for no. Computing calls this SELECTION. A CONTRACT is a signed deal to build one game. You choose a catching game, a maze escape or a quiz show. Every game must make a choice, keep a score and have an end. You choose its name, its look and its rules. Test your game hard. Then plan version 2: what you would change to make it better. When the words stop appearing, click Start your studio at the bottom."
+    "soloHelp": "This card is only for reading. An if/else block asks one question, like: is the apple touching the bowl? It runs one set of blocks for yes and another for no. Computing calls this selection. A contract is a signed deal to build one game. You choose a catching game, a maze escape or a quiz show. Every game must make a choice, keep a score and have an end. You choose its name, its look and its rules. Test your game hard. Then plan version 2: what would make it better. When the words stop appearing, click Start your studio at the bottom."
    }
   },
   {
@@ -55,10 +55,10 @@
    "config": {
     "phase": "sign",
     "title": "Three contracts on the desk",
-    "intro": "Read all three, then sign one with a STUDIO NAME. Each has the same brief and XP.",
-    "introSolo": "Catch-up day: read all three, then sign one with a STUDIO NAME. Same brief, same XP.",
+    "intro": "Read all three, then sign one with a studio name. Each has the same brief and XP.",
+    "introSolo": "Today is a catch-up day. Read all three contracts, then sign one with a studio name. Each has the same brief and XP.",
     "namePlaceholder": "e.g. Golden Otter Games",
-    "signNote": "Signed the wrong one? Tear it up and re-sign before your first QA test. Re-signing gives a fresh kit. Your Scratch work stays with the old contract.",
+    "signNote": "Signed the wrong contract? Tear it up and sign a different one before your first QA test. You get a new kit, which is the starter game for that contract. Your Scratch work stays with the old kit.",
     "brief": {
      "title": "Every contract carries the same brief",
      "items": [
@@ -83,7 +83,7 @@
       ],
       "adds": [
        "score and lives variables",
-       "THE if/else: caught… or dropped?",
+       "The if/else: caught… or dropped?",
        "Game over the instant lives hit zero"
       ],
       "theme": "Re-skin it: sushi, stars, falling socks."
@@ -94,7 +94,7 @@
       "headline": "The escape room",
       "pitch": "Walls bounce you back. Three stars unlock the door to freedom.",
       "img": "assets/img/l5/contract-maze.png",
-      "imgAlt": "The Maze Escape starter: a beetle in a walled maze with stars and a locked door",
+      "imgAlt": "The Maze Escape starter: a beetle, a maze, stars and a locked door",
       "ships": [
        "A beetle with full arrow-key controls",
        "Walls that bounce you back to the start",
@@ -103,7 +103,7 @@
       ],
       "adds": [
        "the stars counter, wired to all three stars",
-       "THE if/else at the door: escape or not?",
+       "The if/else at the door: escape or not?",
        "A proper ending when the door swings open"
       ],
       "theme": "Re-skin it: haunted house, space station, school at midnight."
@@ -114,7 +114,7 @@
       "headline": "The quiz show",
       "pitch": "A chatty host asks three questions, with two answer tiles. You write the script.",
       "img": "assets/img/l5/contract-quiz.png",
-      "imgAlt": "The Quiz Master starter: a host by a chalkboard with T and F answer tiles",
+      "imgAlt": "The Quiz Master starter: a host, a chalkboard and T and F answer tiles",
       "ships": [
        "A host who asks three questions in a row",
        "T and F answer tiles that already sense every click",
@@ -122,13 +122,13 @@
       ],
       "adds": [
        "the score, displayed on stage for the audience",
-       "THE if/else inside each tile: right… or wrong?",
+       "The if/else inside each tile: right… or wrong?",
        "A finale that announces the final score"
       ],
-      "theme": "The questions are YOURS: football, K-pop, Minecraft, Irish."
+      "theme": "The questions are yours: football, K-pop, Minecraft, Irish."
      }
     ],
-    "help": "Read all three contracts, then press Sign on the one you WANT to build. Every contract has the same brief, checks and XP. Type a studio name you would be proud to see in lights. You can tear it up and re-sign until your first QA test is recorded.",
+    "help": "Read all three contracts. Open the one you want to build. Every contract has the same brief, QA tests and XP. Type a studio name you are proud of. Then click Sign the contract. You can tear it up and re-sign until your first QA test is recorded.",
     "strings": {
      "seeContracts": "See the contracts",
      "backToContracts": "Back to the contracts",
@@ -160,7 +160,7 @@
      "contract": {
       "job": "Read this contract. Type a studio name, then sign it.",
       "showMe": [
-       "Read the contract's two lists: what the game can already do, and what you add.",
+       "Read both lists: what the game does now, and what you add.",
        "Type a studio name, three letters or more.",
        "Click Sign the contract.",
        "Want another game? Click Back to the contracts."
@@ -210,7 +210,7 @@
    "config": {
     "src": "assets/video/l5/l5-half1.mp4",
     "poster": "assets/video/l5/l5-poster.jpg",
-    "fallback": "If the film won't load, don't worry — your teacher's demonstration covers everything it shows, and the cards on this screen walk you through the rest.",
+    "fallback": "If the film won't load, don't worry. Your teacher's demonstration covers everything in it. The cards on this screen show you the rest.",
     "chapters": [
      {
       "t": 0,
@@ -221,8 +221,8 @@
       "label": "The if/else block"
      }
     ],
-    "help": "Watch this whichever contract you signed. The block is the same in all three games. Nobody's answer is given away here. Your blueprint shows where it goes in your game. The worked example and testing chapters wait on your Studio Desk.",
-    "note": "This film teaches the if/else block on its own. Your blueprint shows where it goes in YOUR game.",
+    "help": "Everyone watches this film. The film uses its own example game. It does not show you how to build yours. The if/else block is the same in every game. Your blueprint is your list of blocks to add, in order. The blueprint shows where the block goes in your game. The worked example and testing chapters are on the next screen.",
+    "note": "This film teaches only the if/else block. Next, your blueprint lists the blocks to add to your game.",
     "job": "Watch the film about making your game react.",
     "showMe": [
      "Click play, or click a chapter button.",
@@ -244,19 +244,19 @@
    "config": {
     "phase": "build",
     "introTitle": "The Studio Sprint",
-    "intro": "You have about 25 minutes: one short, focused burst, called a SPRINT.",
+    "intro": "You have about 25 minutes. This work time is called a sprint.",
     "introSteps": [
      "**THE KIT** — open your game in Scratch.",
      "**THE BLUEPRINT** — the blocks to add, in order.",
      "**THE QA DESK** — four tests that prove it works."
     ],
-    "introSolo": "You have about 25 minutes: one short, focused burst, called a SPRINT.",
+    "introSolo": "You have about 25 minutes. This work time is called a sprint.",
     "introSoloAfter": "Today you run your own four tests.",
     "pairNote": "When your teacher calls swap, your partner tests your game.",
     "qaIntro": "Try each test in Scratch. Click what really happened. A fail shows the fix.",
     "kit": {
      "intro": "Your kit cannot choose, count or end. Its STUDIO NOTE, a programmer's sticky-note, marks your spot.",
-     "confirm": "The kit is open in Scratch and I found the STUDIO NOTE comment in its code"
+     "confirm": "The kit is open in Scratch, and I found its STUDIO NOTE comment"
     },
     "masterclass": {
      "title": "The worked example & the tests",
@@ -276,11 +276,11 @@
     },
     "marquee": {
      "title": "Open the doors",
-     "intro": "Your game goes up on the class marquee, a board of every game. Players use it to choose what to play. Make yours worth a visit.",
+     "intro": "Your game goes up on the class marquee, a board of every game. Players choose from it. Make yours worth a visit.",
      "titlePlaceholder": "e.g. Sushi Drop",
      "howPlaceholder": "e.g. Arrow keys to move. Catch sushi, dodge the wasabi!",
-     "confirmLabel": "OPEN THE DOORS",
-     "betaIntro": "IN BETA is a real thing in real studios: showing a game that is not finished yet. Your listing goes up with an IN BETA tag, and players review what is there."
+     "confirmLabel": "Open the doors",
+     "betaIntro": "Real studios mark unfinished games as IN BETA. Your game on the marquee gets an IN BETA tag. Players review the parts you have built so far."
     },
     "templates": {
      "catch": {
@@ -324,8 +324,8 @@
           "The STUDIO NOTE points at the spot.",
           "Click Sensing. Drag 'touching …?' into the pointed slot.",
           "Pick Bowl from its little menu.",
-          "IF part, the top gap: change score by 1, then start sound pop.",
-          "ELSE part, the gap underneath: change lives by -1."
+          "In the if part, the top gap: change score by 1. Then start sound pop.",
+          "In the else part, the gap underneath: change lives by -1."
          ]
         },
         {
@@ -337,13 +337,13 @@
           "Its question: Operators (=), asking lives = 0.",
           "Inside it, say 'Game over!' for 2 seconds.",
           "Then add 'stop all' from Control. It ends every script.",
-          "Remember: (=) only ASKS if lives is 0. Set would CHANGE lives."
+          "Remember: the (=) block only asks if lives is 0. A set block would change lives, so do not use one."
          ]
         },
         {
          "icon": "🎨",
          "title": "Make it yours",
-         "text": "Re-skin everything. It only has to WORK.",
+         "text": "Change the look. It must still work.",
          "how": [
           "Pick new costumes for the apple and the bowl.",
           "Add a new backdrop and new sounds.",
@@ -352,7 +352,7 @@
         }
        ],
        "img": "assets/img/l5/blueprint-catch.png",
-       "imgAlt": "The finished Catch It if/else: touching Bowl scores and plays pop, else lives drops and game over fires at zero",
+       "imgAlt": "The finished Catch It if/else. If touching Bowl, the score goes up and the sound called pop plays. Else, lives goes down by 1. The game is over when lives reaches 0.",
        "imgCaption": "The finished landing check — yours should read like this.",
        "howLabel": "Show me how"
       },
@@ -360,7 +360,7 @@
        {
         "id": "c1",
         "name": "The catch scores",
-        "test": "Click the green flag. Catch ONE apple — just one — and watch the score before and after.",
+        "test": "Click the green flag. Catch just one apple, and watch the score before and after.",
         "ask": "What did the score actually do?",
         "outcomes": [
          {
@@ -369,25 +369,25 @@
          },
          {
           "t": "It kept climbing on its own, without me catching anything.",
-          "fix": "Your change score block is loose in the fall loop. It runs on every lap. Move it into the IF part, the top gap. A point should only happen when 'touching Bowl?' is true.",
-          "mech": "Drag change score by 1 into the IF part. That is the top gap, under the touching Bowl question."
+          "fix": "Your change score block is in the fall loop, not in the if part. It runs every time round the loop. Move it into the if part, the top gap. A point should come only when 'touching Bowl?' is true.",
+          "mech": "Drag change score by 1 into the if part. That is the top gap, under the touching Bowl question."
          },
          {
           "t": "Nothing — the score never moved.",
-          "fix": "Either the if/else is outside the forever, so it ran only once. Or its question is not checking the Bowl. Either way, your code never sees the catch.",
+          "fix": "There are two possible causes. Maybe the if/else is outside the forever, so it ran only once. Or maybe its question is not checking the Bowl. Either way, the if/else never checks for the catch.",
           "mech": "Check the if/else sits after the fall loop, inside the forever. Then click its question's menu: it must say Bowl."
          },
          {
-          "t": "The score went up even when I MISSED.",
-          "fix": "Scoring is happening outside the choice. If change score sits outside the if/else, every apple scores. Caught or dropped, it pays out. Selection means the game must CHOOSE.",
-          "mech": "Move change score by 1 into the IF part, the top gap. Then only a real catch counts."
+          "t": "The score went up even when I missed.",
+          "fix": "Your change score block is outside the if/else. So every apple adds a point, caught or dropped. Selection means the game must choose. Only a catch should score.",
+          "mech": "Move change score by 1 into the if part, the top gap. Then only a real catch counts."
          }
         ]
        },
        {
         "id": "c2",
         "name": "A miss costs a life",
-        "test": "Click the green flag. Steer away so THREE apples miss. Watch lives.",
+        "test": "Click the green flag. Steer away so three apples miss. Watch lives.",
         "ask": "What did lives do?",
         "outcomes": [
          {
@@ -396,45 +396,45 @@
          },
          {
           "t": "Lives never moved at all.",
-          "fix": "Nothing is handling the miss. That is what ELSE is for. The ELSE part runs when 'touching Bowl?' is no. Also check the flag sets lives to 3. A variable that is never set cannot count down.",
-          "mech": "Drag change lives by -1 into the ELSE part — the gap underneath. Check set lives to 3 sits at the flag."
+          "fix": "Nothing is handling the miss. That is the else part's job: it runs when 'touching Bowl?' is no. Also check the flag sets lives to 3. A variable never set cannot count down.",
+          "mech": "Drag change lives by -1 into the else part, the gap underneath. Then check that the set lives to 3 block is in your flag script."
          },
          {
-          "t": "I lost a life even when I CAUGHT the apple.",
-          "fix": "Your lives block runs whatever happens. It sits outside the else, or after the whole if/else. If/else runs exactly ONE part. A catch runs the IF part; a miss runs the ELSE part.",
-          "mech": "Move change lives by -1 so it sits only inside the ELSE part."
+          "t": "I lost a life even when I caught the apple.",
+          "fix": "Your change lives block runs whatever happens. It is outside the else part, or it is after the if/else. An if/else block runs exactly one part. A catch runs the if part. A miss runs the else part.",
+          "mech": "Move change lives by -1 so it sits only inside the else part."
          },
          {
-          "t": "Lives went UP, or dropped by more than 1 at a time.",
-          "fix": "The number on the block is wrong. A miss costs exactly one life. Use change lives by -1, once, in the ELSE part.",
+          "t": "Lives went up, or dropped by more than 1 at a time.",
+          "fix": "The number on the block is wrong. A miss costs exactly one life. Use change lives by -1, once, in the else part.",
           "mech": "Click the number in change lives by and retype -1."
          },
          {
-          "t": "Lives behaved — but the SCORE also changed while I was dodging.",
-          "fix": "That's not a lives bug. Your scoring is loose. If change score sits outside the if/else, every apple pays out. Check 1's fix is your fix.",
-          "mech": "Move change score by 1 inside the IF part, the top gap. Then run this dodge test again."
+          "t": "Lives went down by exactly 1 for each miss, but the score also changed.",
+          "fix": "The problem is not with lives. Your change score block is outside the if/else. So every apple scores. Use the fix from the test called The catch scores.",
+          "mech": "Move change score by 1 inside the if part, the top gap. Then run this dodge test again."
          }
         ]
        },
        {
         "id": "c3",
         "name": "One fall, one outcome",
-        "test": "Catch one apple, then deliberately miss one — watching BOTH counters each time.",
+        "test": "Catch one apple, then miss one on purpose. Watch both counters each time.",
         "ask": "For a single apple, what happened?",
         "outcomes": [
          {
-          "t": "Exactly one thing each time: a catch moved only the score, a miss moved only lives.",
+          "t": "Only one counter changed each time. A catch changed only the score. A miss changed only the lives.",
           "pass": true
          },
          {
-          "t": "One apple changed BOTH — score up AND a life gone.",
-          "fix": "One of your blocks has escaped the if/else. It runs whichever part fires. That is the point of selection: one situation, one part, never both.",
-          "mech": "Both blocks live inside the if/else. Score goes in the IF part, lives in the ELSE part. Nothing about score goes after it."
+          "t": "One apple changed both counters. The score went up and I lost a life.",
+          "fix": "One of your blocks is outside the if/else, so it runs every time. Selection means each apple uses one part, never both.",
+          "mech": "Put both blocks inside the if/else. Put change score in the if part. Put change lives in the else part. Do not put any score block after the if/else."
          },
          {
-          "t": "Sometimes an apple fell and NOTHING changed.",
+          "t": "Sometimes an apple fell and nothing changed.",
           "fix": "Your if/else has slipped outside the forever loop, so it runs only once. Every apple needs its own landing check.",
-          "mech": "Drag the whole if/else INSIDE the forever, straight after the fall loop."
+          "mech": "Drag the whole if/else inside the forever, straight after the fall loop."
          }
         ]
        },
@@ -455,12 +455,12 @@
          },
          {
           "t": "Nothing happened — lives just kept going: -1, -2, -3…",
-          "fix": "Nothing is checking lives. The check goes where a life is lost: inside the else. Put it straight after change lives by -1. That is the only moment lives can hit zero.",
+          "fix": "No block checks lives yet. The check goes in the else part, where a life is lost. Put an if straight after change lives by -1. Then the game can end when lives reach 0.",
           "mech": "Drag an if into the else under change lives by -1. Condition: Operators (=) with lives and 0."
          },
          {
           "t": "The game ended too early, before my lives ran out.",
-          "fix": "Either lives never started at 3, or the condition isn't asking for exactly 0. Set lives to 3 at the flag; the check reads lives = 0.",
+          "fix": "Maybe lives never started at 3. Or the question is not asking if lives is exactly 0. Add set lives to 3 at the flag. The question must read lives = 0.",
           "mech": "Check the flag script sets lives to 3. The if condition must read lives = 0 exactly."
          }
         ]
@@ -468,7 +468,7 @@
       ],
       "stretch": {
        "title": "The second variable",
-       "text": "Real games get harder as you go. Add a SECOND variable and make it matter: a timer counting down, a level that speeds the fall every 5 points, a streak that doubles the next catch. Your studio, your call — then test it like everything else.",
+       "text": "Make the game harder with one more variable. Try a countdown. Or make apples faster every 5 points. Or give double points for catching apples in a row. Then test it.",
        "placeholder": "I added a ... variable that ... — tested and working."
       }
      },
@@ -503,7 +503,7 @@
         },
         {
          "icon": "⭐",
-         "title": "Count ALL THREE stars",
+         "title": "Count all three stars",
          "text": "Each star adds 1 when collected.",
          "how": [
           "Click Star1. Its script plays a sound, then hides.",
@@ -517,14 +517,14 @@
          "title": "The door's if/else",
          "text": "All 3 stars open the door.",
          "how": [
-          "Walk into a wall first: an IF already sends you back.",
+          "First, play your game and steer the beetle into a wall. The beetle goes back to the start. The kit already has an if block that does this.",
           "Click the Door. The STUDIO NOTE marks a gap.",
           "The gap sits between its two wait until blocks.",
           "Put an if/else there, asking stars = 3 with Operators (=).",
-          "IF part, the top gap: switch costume to door-open.",
+          "In the if part, the top gap: switch costume to door-open.",
           "Then say 'You escaped!' for 2 seconds, then add 'stop all'.",
-          "ELSE part, the gap underneath: say 'Locked! Collect all 3 stars.' for 2 seconds.",
-          "Remember: (=) only ASKS if stars is 3. Set would CHANGE stars."
+          "In the else part, the gap underneath: say 'Locked! Collect all 3 stars.' for 2 seconds.",
+          "Remember: the (=) block only asks if stars is 3. A set block would change stars, so do not use one."
          ]
         },
         {
@@ -540,7 +540,7 @@
         }
        ],
        "img": "assets/img/l5/blueprint-maze.png",
-       "imgAlt": "The finished Door if/else: stars = 3 opens the door and stops the game, else the door stays locked",
+       "imgAlt": "The finished Door if/else. If stars = 3, the door opens and the game stops. Else, the door stays locked.",
        "imgCaption": "The finished door check — yours should read like this.",
        "howLabel": "Show me how"
       },
@@ -557,17 +557,17 @@
          },
          {
           "t": "Stars vanished, but the counter stayed on 0.",
-          "fix": "The stars still are not counting. Each star needs change stars by 1 inside its touching-Beetle if. Also check you made the stars variable. Is it set to 0 at the flag?",
+          "fix": "The stars are not being counted yet. Each star needs a change stars by 1 block inside its if. That if asks 'touching Beetle?'. Did you make the stars variable? Is it set to 0 at the flag?",
           "mech": "Open each Star sprite. Drag change stars by 1 into its if, between the sound and the hide."
          },
          {
-          "t": "ONE star counted — the other two didn't.",
-          "fix": "You edited one star and left the other two unfinished. Every sprite owns its own scripts: the Lesson 4 rule. The block on Star1 does not exist on Star2 or Star3. You must add it there too.",
+          "t": "One star counted, but the other two didn't.",
+          "fix": "You edited one star and left the other two. Every sprite owns its own scripts: the Lesson 4 rule. The block on Star1 is not on Star2 or Star3. Add it there too.",
           "mech": "Click Star2 in the sprite list, add change stars by 1 to its if. Repeat for Star3."
          },
          {
           "t": "The counter jumped past 3, or double-counted a star.",
-          "fix": "Either stars never resets, or a star counts more than once. Set stars to 0 at the flag. The hide must come straight after the count. Then a collected star cannot keep counting.",
+          "fix": "Maybe the stars variable never resets to 0. Or a star is counted more than once. Add set stars to 0 at the flag. Put the hide block straight after the change stars block. Then a collected star cannot be counted again.",
           "mech": "Check the Beetle's flag script sets stars to 0. Each star's script must go: play sound, change stars by 1, then hide."
          }
         ]
@@ -575,7 +575,7 @@
        {
         "id": "c2",
         "name": "The door refuses early guests",
-        "test": "Fresh green flag. Go STRAIGHT to the door with zero stars and touch it.",
+        "test": "Click the green flag again. Touch the door before you collect any stars.",
         "ask": "What did the door do?",
         "outcomes": [
          {
@@ -584,13 +584,13 @@
          },
          {
           "t": "Nothing. The door ignored me completely.",
-          "fix": "The doorbell rings, but nobody answers. Your if/else is not in the door's script yet. The kit only SENSES the beetle. Deciding what happens is your job.",
+          "fix": "The door notices the beetle, but nothing happens. Your if/else is not in the Door's script yet. The kit only senses the beetle touching the door. Deciding what happens is your job.",
           "mech": "Open the Door sprite. The if/else goes between the two wait until blocks. The STUDIO NOTE marks the gap."
          },
          {
-          "t": "It let me escape with ZERO stars!",
-          "fix": "The two parts are swapped, or the condition is wrong. 'You escaped!' belongs in the IF part. That part runs when stars = 3 is TRUE. The ELSE part is the door saying no.",
-          "mech": "Check the condition reads stars = 3. 'You escaped!' goes in the IF part; 'Locked!' goes in the ELSE part."
+          "t": "It let me escape with zero stars!",
+          "fix": "The two parts may be swapped, or the question may be wrong. 'You escaped!' belongs in the if part. The if part runs when stars = 3 is true. The else part runs when stars = 3 is not true. 'Locked!' belongs in the else part.",
+          "mech": "Check the condition reads stars = 3. 'You escaped!' goes in the if part. 'Locked!' goes in the else part."
          }
         ]
        },
@@ -606,20 +606,20 @@
          },
          {
           "t": "Still locked, even with all 3 stars collected.",
-          "fix": "The condition cannot see your stars. It must compare the round orange stars VARIABLE with 3. A typed word 'stars' is just text. Is QA check 1 green yet? If not, the counter may never reach 3.",
+          "fix": "The question is not using your stars variable. In the (=) block, use the round orange stars variable and the number 3. The typed word 'stars' is just text. Is the test 'Every star counts' green? If not, stars may never reach 3.",
           "mech": "In the (=) block, the left side is the orange stars oval from Variables. The right side is 3."
          },
          {
           "t": "It said 'You escaped!' but the game kept running behind the message.",
-          "fix": "An escape should end the game: that is the END part of the brief. After the say, the IF part needs 'stop all'. That block ends every running script.",
-          "mech": "Add 'stop all' from Control, right after 'You escaped!' inside the IF part."
+          "fix": "The brief is the list of what your game must do. It says an escape must end the game. After the say block, the if part needs 'stop all'. That block ends every running script.",
+          "mech": "Add 'stop all' from Control, right after 'You escaped!' inside the if part."
          }
         ]
        },
        {
         "id": "c4",
         "name": "The walls still bite",
-        "test": "After ALL your changes: run into a wall on purpose. Twice.",
+        "test": "After all your changes, run into a wall on purpose, twice.",
         "ask": "What did the wall do?",
         "outcomes": [
          {
@@ -628,12 +628,12 @@
          },
          {
           "t": "I walked straight through a wall like a ghost.",
-          "fix": "Something in the sprint broke the wall rule. Studios re-test EVERYTHING before shipping, because new code can break old code. Put back the Beetle's wall script.",
+          "fix": "Something in the sprint broke the wall rule. Studios re-test everything before shipping, because new code can break old code. Put back the Beetle's wall script.",
           "mech": "Check the Beetle's second flag script. Inside its forever: if touching Maze, then go to x -165 y 0."
          },
          {
           "t": "The wall bounced me somewhere strange, not the start.",
-          "fix": "The go-to in the wall rule has drifted. It should send the beetle to the exact start. That is the same x and y the flag script uses.",
+          "fix": "The go to block in the wall script has the wrong numbers. It should send the beetle back to the start. Use the same x and y numbers as the flag script.",
           "mech": "Compare the wall rule's go-to with the flag script's go-to. Both should read x -165, y 0."
          }
         ]
@@ -641,7 +641,7 @@
       ],
       "stretch": {
        "title": "The countdown",
-       "text": "Escape rooms have clocks. Add a SECOND variable: a timer ticking down from 60 (escape before zero!), or a moves counter for a par score. Make it change something real — then test it like everything else.",
+       "text": "Add a second variable, like a 60-second countdown timer. Or count how many moves the player makes. Make it change something in the game, then test it.",
        "placeholder": "I added a ... variable that ... — tested and working."
       }
      },
@@ -714,7 +714,7 @@
         },
         {
          "icon": "🎨",
-         "title": "Write YOUR quiz",
+         "title": "Write your quiz",
          "text": "Three questions, any topic, true or false.",
          "how": [
           "Rewrite the three questions in the host's scripts.",
@@ -724,7 +724,7 @@
         }
        ],
        "img": "assets/img/l5/blueprint-quiz.png",
-       "imgAlt": "The finished True Tile if/else: answer = true scores and praises, else Not this time",
+       "imgAlt": "The finished True Tile if/else. If answer = true, the score goes up and it says Correct. Else it says Not this time.",
        "imgCaption": "The finished tile check — yours should read like this.",
        "howLabel": "Show me how"
       },
@@ -732,7 +732,7 @@
        {
         "id": "c1",
         "name": "Right answers score",
-        "test": "Click the green flag. Answer question 1 CORRECTLY and watch the score.",
+        "test": "Click the green flag. Answer question 1 correctly and watch the score.",
         "ask": "What happened?",
         "outcomes": [
          {
@@ -741,17 +741,17 @@
          },
          {
           "t": "It said 'Correct!' but the score never moved.",
-          "fix": "The praise runs, but the point does not. Change score by 1 must sit in the SAME IF part as 'Correct!'. Below the if/else, it never meets the choice.",
-          "mech": "Drag change score by 1 into the IF part, the top gap. Put it next to say 'Correct!'."
+          "fix": "The 'Correct!' message runs, but the score does not go up. Change score by 1 must sit in the same if part as 'Correct!'. If it is below the if/else, it is not part of the choice.",
+          "mech": "Drag change score by 1 into the if part, the top gap. Put it next to say 'Correct!'."
          },
          {
           "t": "Nothing at all — no reply, no point.",
-          "fix": "The tile still cannot check answers. Maybe the if/else has not replaced the purple say block yet. Or the script lost its broadcast. The tile must check the answer, reply, THEN broadcast next.",
+          "fix": "The tile still cannot check answers. Maybe the if/else has not replaced the purple say block yet. Or the 'broadcast next' block is missing. The tile must check the answer, reply, then run 'broadcast next'.",
           "mech": "Open the tile. The if/else replaces the purple say block the STUDIO NOTE marks. Broadcast next stays at the bottom."
          },
          {
-          "t": "It said 'Not this time!' to a RIGHT answer.",
-          "fix": "The tile is checking the wrong word. The True tile asks answer = true. A typo like 'ture' breaks the match every time. So does a stray space, or the False tile's word.",
+          "t": "It said 'Not this time!' to a right answer.",
+          "fix": "The tile is checking the wrong word. The True tile asks answer = true. A typo like 'ture' breaks the match. A stray space breaks it too. Typing 'false' in the True tile breaks it as well.",
           "mech": "Click the (=) block's text slot. Retype: true, with no stray spaces or extra characters."
          }
         ]
@@ -759,7 +759,7 @@
        {
         "id": "c2",
         "name": "Wrong answers don't score",
-        "test": "Fresh green flag. Answer question 1 WRONGLY on purpose. Watch the score AND what happens next.",
+        "test": "Click the green flag again. Answer question 1 wrongly on purpose. Watch the score and what happens next.",
         "ask": "What happened?",
         "outcomes": [
          {
@@ -768,8 +768,8 @@
          },
          {
           "t": "A wrong answer still scored a point!",
-          "fix": "Points are leaking through the choice. Change score may sit outside the if/else, or in the ELSE part. Then every click scores. Points live ONLY in the IF part. Check BOTH tiles.",
-          "mech": "On each tile: change score by 1 belongs inside the IF part, nowhere else."
+          "fix": "A wrong answer is getting a point. Find the change score block. If it is outside the if/else, every answer scores. If it is in the else part, wrong answers score. Move the change score block into the if part only. Check the True tile and the False tile.",
+          "mech": "Check the True tile and the False tile. Put change score by 1 inside the if part only."
          },
          {
           "t": "The quiz got stuck — no reply ever came, or no next question.",
@@ -812,12 +812,12 @@
          },
          {
           "t": "It ended with a plain 'That's the quiz!' — no score in sight.",
-          "fix": "The finale has not been upgraded yet. The join block glues your words and the live score together. That turns an ending into a FINALE.",
+          "fix": "The finale is still the plain ending. The join block puts your words and the score together in one message. Use it to make the finale say your score.",
           "mech": "Click Operators and drag out the join block. Slot 1: 'That's the quiz! You scored '. Slot 2: the orange score variable. Drop the join into the final say."
          },
          {
           "t": "It announced 'You scored score' — the word, not the number!",
-          "fix": "The word 'score' was typed where the VARIABLE should go. A typed word is just text. The orange oval from Variables is the live number.",
+          "fix": "You typed the word 'score' where the variable should go. A typed word is just text. The round orange score variable from Variables holds the real number.",
           "mech": "Drag the round orange score block into join's second slot, replacing the typed word."
          }
         ]
@@ -825,12 +825,12 @@
       ],
       "stretch": {
        "title": "The bonus round",
-       "text": "Add a SECOND variable and raise the stakes: a streak that doubles the next point after two rights in a row, or lives — two wrong answers and the show ends early. Test it like everything else.",
+       "text": "Add a second variable to make the quiz harder. Try double points for several right answers in a row. Or add lives that end the quiz early. Then test it.",
        "placeholder": "I added a ... variable that ... — tested and working."
       }
      }
     },
-    "help": "Work down the desk from the top. THE KIT gives you your game to open in Scratch. Download the kit and open the Scratch editor. Then click File, then 'Load from your computer'. Click the sprite the card names to find its STUDIO NOTE. THE BLUEPRINT lists the blocks to add, in order. Click 'Show me how' on any step for the exact clicks. THE QA DESK holds four tests. Try each one in Scratch, then click what really happened. A wrong result shows you exactly what to fix. Change the look as much as you like. A game that LOOKS finished may not WORK. READY FOR GALLERY lights up only when all four tests are green. Fix a test you got wrong, and you earn a FOUND BY QA badge.",
+    "help": "Work down the desk from the top. THE KIT gives you your game. Download the kit and open the Scratch editor. Then click File, then 'Load from your computer'. Click the sprite the card names to find its STUDIO NOTE. THE BLUEPRINT lists the blocks to add, in order. Click 'Show me how' on any step for the exact clicks. THE QA DESK holds four tests. Try each one in Scratch, then click what really happened. A wrong result shows you what to fix. Change the look as much as you like. A game that looks finished may still not work. 'Ready for gallery' lights up only when all four tests are green. Fix a test you got wrong to earn a FOUND BY QA badge.",
     "masterclassAlt": {
      "title": "The idea: sequence, then selection",
      "button": "The idea — watch the first half again",
@@ -853,14 +853,14 @@
      "kitToast": "Kit secured &mdash; the QA Desk is open.",
      "qaRunFirst": "I tried it — let me say what happened",
      "qaRunAgain": "I fixed it — let me try the test again",
-     "readyLabel": "READY FOR GALLERY",
+     "readyLabel": "Ready for gallery",
      "readyNote": "This lights up when all four tests are green.",
      "readyAllPass": "All four checks passed &mdash; open your doors.",
-     "doorsOpen": "DOORS OPEN &mdash; SEE YOU AT PRESS NIGHT",
-     "doorsOpenBeta": "DOORS OPEN &mdash; IN BETA",
+     "doorsOpen": "Doors open &mdash; see you at Press Night",
+     "doorsOpenBeta": "Doors open &mdash; IN BETA",
      "betaIdle": "Out of time? Open in beta &mdash; ask your teacher first",
      "betaArm": "Click again &mdash; players will see IN BETA on your listing",
-     "stretchNudge": "Say what you added AND what it changes - a real release note (5+ words).",
+     "stretchNudge": "Write a short note. Say what you added and what it changes. Use at least 5 words.",
      "doorsToast": "Doors open - your game is on the marquee.",
      "marqueeNoAnswer": "The marquee did not answer",
      "tryAgain": "try again.",
@@ -941,9 +941,9 @@
       ]
      },
      "ready": {
-      "job": "All four tests passed. Click READY FOR GALLERY.",
+      "job": "Click Ready for gallery, now that all four tests have passed.",
       "showMe": [
-       "Click READY FOR GALLERY under the tests."
+       "Click Ready for gallery under the tests."
       ],
       "ring": [
        {
@@ -954,8 +954,8 @@
      "doorsOpen": {
       "job": "Doors open. Click Head to Press Night.",
       "showMe": [
-       "Click Head to Press Night, under DOORS OPEN.",
-       "The STRETCH card below is optional."
+       "Click Head to Press Night, under 'Doors open'.",
+       "You can also try the Studio note card below. You do not have to."
       ],
       "ring": [
        {
@@ -1003,7 +1003,7 @@
       "showMe": [
        "Type your game's title.",
        "Type how to play in one line.",
-       "Click OPEN THE DOORS."
+       "Click Open the doors."
       ],
       "ring": [
        {
@@ -1026,7 +1026,7 @@
       "showMe": [
        "Type your game's title.",
        "Type how to play in one line.",
-       "Click OPEN THE DOORS."
+       "Click Open the doors."
       ],
       "ring": [
        {
@@ -1079,35 +1079,35 @@
     },
     "rounds": {
      "note": "Two rounds — your teacher calls the swap.",
-     "exhibitTip": "Have your game running FULL SCREEN in Scratch, with this marquee page beside it. Welcome your players, show them the controls, and watch your reviews land below. Still in beta? Exhibit anyway — reviews are written about what is there.",
-     "tourTip": "Play 2 or 3 games at their desks first. Remember the studio names — back here, you will pick them off the marquee and write your reviews."
+     "exhibitTip": "Keep this page open beside Scratch. Run your game full screen. Welcome players and show them the controls. Reviews of your game appear below. If your game has the IN BETA tag, show it anyway.",
+     "tourTip": "First, go to 2 or 3 classmates' desks and play their games. Remember each studio name, so you can find the games. Then come back to this page. Choose those games from the marquee and write your reviews."
     },
-    "deskNote": "Play it at their desk first. Does it REACT? TRACK? END? Then write your review: kind, specific, helpful.",
+    "deskNote": "Play this game at its maker's desk first. Does it react, does it keep track, and does it end? Then write your review. Make it kind, specific and helpful.",
     "likePlaceholder": "name the exact bit you liked, and why it works",
     "wonderPlaceholder": "a question or idea that could make version 2 even better",
     "v2": {
-     "prompt": "Read your reviews. Pick ONE that gives you an idea — what will version 2 of your game change, and why?",
-     "promptNoReviews": "While the reviews come in: what's the ONE thing version 2 of your game would change, and why?",
+     "prompt": "Read your reviews. Pick one that gives you an idea. What will version 2 of your game change, and why?",
+     "promptNoReviews": "While the reviews come in, think about version 2. What one thing would it change, and why?",
      "placeholder": "In version 2 I would... because a review said...",
      "promptSolo": "Every studio plans a version 2. What one thing would you change in your game, and why?",
      "placeholderSolo": "In version 2 I would... because..."
     },
     "wrap": {
      "title": "Press Night is done",
-     "note": "No scores. No rankings. Real games, real reviews, real ideas for version 2. Late reviews will be waiting next time you open this lesson. To keep building at home, click File in Scratch, then 'Save to your computer'."
+     "note": "Nobody gets a score or a ranking. Reviews that arrive late wait until next time you open Press Night. To keep building at home, click File in Scratch. Then click 'Save to your computer'."
     },
     "closed": {
      "title": "Press Night has closed",
      "note": "The class reviewed each other's games in the lesson. See them on the marquee, then plan your version 2."
     },
-    "help": "Half the room exhibits and half tours. Your teacher calls the swap. Exhibiting: run your game full screen and welcome your players. Touring: play 2 or 3 games at their desks. Then come back, pick them off the marquee and write your reviews. Every review is kind, specific, helpful and signed. Your V2 note unlocks once both your reviews are in.",
+    "help": "Half the room exhibits their games and half tours the room. Then your teacher calls the swap. If you exhibit, run your game full screen and welcome players. If you tour, play 2 or 3 games at classmates' desks. Then choose those games from the marquee and write your reviews. Every review is kind, specific, helpful and signed. Your version 2 note unlocks once both reviews are in.",
     "strings": {
      "yourReviews": "The reviews your game received:",
      "filedOnNight": "reviews were filed on the night",
      "archived": "The gallery has been archived &mdash; your reviews live in the class record now.",
      "passOne": "your press pass is",
      "passBoth": "both press passes are",
-     "v2Nudge": "A real design note names the change AND the reason (6+ words).",
+     "v2Nudge": "Write what you would change and why. Use at least 6 words.",
      "specificNudge": "Specific means at least 5 real words in each line - name the exact thing.",
      "passesSpent": "All three press passes are spent.",
      "alreadyReviewed": "You already reviewed this studio - spread the passes around.",
@@ -1185,12 +1185,12 @@
       "text": "Drag the .sb3 file into DT Work."
      }
     ],
-    "help": "Shipping your game takes three steps. First, save the .sb3 from Scratch: open the File menu and choose 'Save to your computer'. Then drag that file into your Google Drive, into School, then DT Work. Last, press Check my Drive. The website really does look in your Drive, the same check as every build this term.",
+    "help": "Shipping your game takes three steps. First, in Scratch, click File, then 'Save to your computer'. Then, in your Google Drive, drag the .sb3 file into the DT Work folder. That folder is inside School. Last, click Check my Drive. The website really does look inside your Drive. It has done this in every build lesson this term.",
     "checkLabel": "Check my Drive",
     "checking": "Looking inside your Drive for your file…",
     "errorText": "The check could not reach your Drive — try again in a moment.",
     "foundText": "The website found **{name}** in your DT Work folder",
-    "noFolderText": "Your Drive has no DT Work folder inside School yet. Make one inside School. Then click Check my Drive. Not sure how? Do the Side Quest called Files That Follow You, in Mission Control.",
+    "noFolderText": "Make a folder called DT Work inside your School folder. Then click Check my Drive. Stuck? Do the Files That Follow You side quest in Mission Control.",
     "skipLabel": "Carry on without shipping",
     "skipText": "Still not working? You can carry on without shipping your game. Tell your teacher. They can look in your Drive with you.",
     "job": "Save your game into your Google Drive, then check it.",
@@ -1226,6 +1226,263 @@
       }
      ]
     }
+   }
+  },
+  {
+   "id": "extras",
+   "engine": "items",
+   "title": "Extra jobs",
+   "minutes": 0,
+   "config": {
+    "extrasMode": true,
+    "kicker": "Optional — extra jobs",
+    "title": "Extra jobs",
+    "intro": "Your main work is saved. These jobs are extra and give no points. Do as many as you like before the lesson ends.",
+    "reviewIntro": "You have finished this lesson. You can open these extra jobs again at any time.",
+    "finishLabel": "Nearly time up? Click here to finish the rest of the lesson.",
+    "backLabel": "Back to the extra jobs",
+    "scoreTick": "{right} of {total} right",
+    "scoreLine": "You got {right} of {total} right.",
+    "doneSay": "Pick another job from the list, or finish the rest of the lesson.",
+    "allDoneLabel": "Finish the rest of the lesson",
+    "allDoneSay": "You have done every extra job.",
+    "job": "Try an extra job if you have time. You do not have to.",
+    "help": "Each job is five questions. Click an answer. You see straight away if it is right, and why.",
+    "showMe": [
+     "Click a job in the list to open it.",
+     "Click an answer, read the reason, then click Next.",
+     "Time nearly up? Click the \"Nearly time up?\" button."
+    ],
+    "jobs": [
+     {
+      "id": "ie",
+      "title": "If or Else?",
+      "whiff": "Which part of the if block runs?",
+      "items": [
+       {
+        "id": "e15ie-1",
+        "stem": "Read this Scratch script:\n`if score > 9 then say \"You win!\" else say \"Keep going!\"`\nscore is 12. What does the sprite say?",
+        "options": [
+         "You win!",
+         "Keep going!",
+         "Both, one after the other",
+         "Nothing"
+        ]
+       },
+       {
+        "id": "e15ie-2",
+        "stem": "Read this Scratch script:\n`if score > 9 then say \"You win!\" else say \"Keep going!\"`\nscore is 9. What does the sprite say?",
+        "options": [
+         "Keep going!",
+         "You win!",
+         "Both, one after the other",
+         "Nothing"
+        ]
+       },
+       {
+        "id": "e15ie-3",
+        "stem": "Read this Scratch script:\n`if lives = 0 then say \"Game over!\"`\nlives is 2. What happens?",
+        "options": [
+         "Nothing from this block, because lives is not 0",
+         "The sprite says Game over!",
+         "lives becomes 0",
+         "The game starts again"
+        ]
+       },
+       {
+        "id": "e15ie-4",
+        "stem": "In an if then else block, when does the else part run?",
+        "options": [
+         "When the condition is false",
+         "Every time",
+         "Before the if part",
+         "Only at the end of the game"
+        ]
+       },
+       {
+        "id": "e15ie-5",
+        "stem": "An if then else block runs once. How many of its two parts run?",
+        "options": [
+         "Exactly one: the if part or the else part",
+         "Both parts",
+         "Neither part",
+         "The else part, then the if part"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tf",
+      "title": "True or False?",
+      "whiff": "A condition is the question after if. Say if each condition is true or false.",
+      "items": [
+       {
+        "id": "e15tf-1",
+        "stem": "score is 5. Is `score > 3` true or false?",
+        "options": [
+         "True, because 5 is more than 3",
+         "False, because 5 is less than 3",
+         "True, because 3 is more than 5",
+         "False, because they are not equal"
+        ]
+       },
+       {
+        "id": "e15tf-2",
+        "stem": "lives is 0. Is `lives = 0` true or false?",
+        "options": [
+         "True, because lives is exactly 0",
+         "False, because 0 means nothing",
+         "True, because lives is more than 0",
+         "False, because you cannot check 0"
+        ]
+       },
+       {
+        "id": "e15tf-3",
+        "stem": "stars is 3. Is `stars < 3` true or false?",
+        "options": [
+         "False, because 3 is not less than 3",
+         "True, because 3 is less than 3",
+         "True, because stars is 3",
+         "False, because stars is more than 3"
+        ]
+       },
+       {
+        "id": "e15tf-4",
+        "stem": "You want the sprite to say \"You win!\" when score reaches 10 or more. Which condition works?",
+        "options": [
+         "score > 9",
+         "score < 10",
+         "score = 9",
+         "score > 10"
+        ]
+       },
+       {
+        "id": "e15tf-5",
+        "stem": "In Maze Escape, the walls are a sprite called Maze. Which condition is true when the beetle hits a wall?",
+        "options": [
+         "touching Maze?",
+         "touching Star?",
+         "score > 0",
+         "lives = 3"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "bc",
+      "title": "Brief Checker",
+      "whiff": "Does each game still meet its brief?",
+      "items": [
+       {
+        "id": "e15bc-1",
+        "stem": "What is a design brief?",
+        "options": [
+         "A short list of what the finished game must do",
+         "A picture of the game",
+         "The game's high score",
+         "A Scratch block"
+        ]
+       },
+       {
+        "id": "e15bc-2",
+        "stem": "The brief says the game has three lives. Mia's game has five lives. What should Mia do?",
+        "options": [
+         "Change it to three lives, because the brief must be met",
+         "Keep five, because it is more fun",
+         "Delete lives",
+         "Add more sprites"
+        ]
+       },
+       {
+        "id": "e15bc-3",
+        "stem": "In the Catch It game, which change makes the game your own and still meets the brief?",
+        "options": [
+         "Changing the apple into a banana",
+         "Taking the score away",
+         "Taking away game over, so the game never ends",
+         "Stopping the bowl from moving"
+        ]
+       },
+       {
+        "id": "e15bc-4",
+        "stem": "How do you check that your game meets the brief?",
+        "options": [
+         "Test each point of the brief, one by one",
+         "Play it once and move on",
+         "Ask a friend if it looks nice",
+         "Count the sprites"
+        ]
+       },
+       {
+        "id": "e15bc-5",
+        "stem": "A tester says the game is too hard. The brief is met. What kind of feedback is that?",
+        "options": [
+         "Useful advice to make the game better",
+         "A bug that breaks the brief",
+         "Something to ignore",
+         "A new brief"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "qc",
+      "title": "Quality Control",
+      "whiff": "Test your game the way a real games studio does.",
+      "items": [
+       {
+        "id": "e15qc-1",
+        "stem": "Your test says \"score goes up when the apple lands in the bowl\". When should you tick it?",
+        "options": [
+         "Only after you have tested it and seen it work",
+         "As soon as you add the block",
+         "Before you start building",
+         "Never"
+        ]
+       },
+       {
+        "id": "e15qc-2",
+        "stem": "You test your game by catching 3 apples. Each apple adds 1 to the score. The score shows 2. What does that mean?",
+        "options": [
+         "There is a bug to find",
+         "The test went well",
+         "The brief is wrong",
+         "The apple sprite is broken"
+        ]
+       },
+       {
+        "id": "e15qc-3",
+        "stem": "What is the expected result of a test?",
+        "options": [
+         "What should happen if the game works",
+         "What actually happened",
+         "The final score",
+         "The number of tests"
+        ]
+       },
+       {
+        "id": "e15qc-4",
+        "stem": "Which is the best test for \"game over after 3 misses\"?",
+        "options": [
+         "Miss on purpose three times and watch",
+         "Catch every apple",
+         "Play for ten seconds",
+         "Read the code and do not play"
+        ]
+       },
+       {
+        "id": "e15qc-5",
+        "stem": "Why should someone else test your game, as well as you?",
+        "options": [
+         "Another person can spot problems you missed",
+         "It is quicker than building",
+         "To copy their score",
+         "To change their brief"
+        ]
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -1276,16 +1533,16 @@
     "intro": "This is the last part of the exit check. Read the description of the program. Then put its five blocks in order.",
     "item": {
      "id": "ex5-p",
-     "prompt": "When the green flag is clicked, the score is set to 0. Then the game repeats forever. Each time, it asks: is the sprite touching the ball? If yes, it adds 1 to the score. If not, it waits 0.1 seconds.",
+     "prompt": "When the green flag is clicked, set the score to 0. Then, forever: if the sprite touches the ball, add 1 to the score. If not, wait 0.1 seconds.",
      "blocks": [
-      "else — with wait 0.1 seconds in the ELSE part",
+      "else — with wait 0.1 seconds in the else part",
       "when green flag clicked",
       "forever",
       "set score to 0",
-      "if <touching Ball?> then — with change score by 1 in the IF part"
+      "if <touching Ball?> then — with change score by 1 in the if part"
      ]
     },
-    "help": "Click blocks from the tray into your program, in the order the description gives. Check when you are sure. If the order is wrong, you are shown the working order.",
+    "help": "Click the blocks in the order the description gives. Then click Check my program. If you are wrong, the page shows you the right order.",
     "doneText": "Correct — that program does exactly what the card asked.",
     "introKicker": "Exit check — part 2",
     "job": "Put five blocks in the order the description gives.",
@@ -1316,7 +1573,7 @@
     ],
     "difficulty": true,
     "comment": true,
-    "help": "Click the button under each sentence that says how today really went, then the one that says how it felt. The comment box goes to your teacher and nobody else. Everyone finishes this screen before leaving.",
+    "help": "Under each sentence, click the button that is true for you. Then click Easy, Just right or Tricky to show how today felt. If you write in the comment box, only your teacher sees it. Finish this screen before you leave.",
     "job": "Tell your teacher honestly how today went.",
     "showMe": [
      "Click one button under each sentence.",
@@ -1327,5 +1584,5 @@
    }
   }
  ],
- "keysEnc": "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"
+ "keysEnc": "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"
 }

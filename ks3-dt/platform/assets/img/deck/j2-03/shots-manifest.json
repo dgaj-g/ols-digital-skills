@@ -10,9 +10,9 @@
    "contentAnchor": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
    "cardText": "How a program waits for you (the film) · Watch on your own computer. There is no sound. The buttons underneath jump to each part. · What a chatbot really is · The program stops and waits · Reading the whole program · Done watching",
    "says": "the film screen with its three chapter buttons",
-   "contentVersion": "2026-11-28a",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "a81366e055de",
+   "chunkHash": "f14a6e76624d",
    "px": "1748x1504"
   },
   "asks": {
@@ -20,14 +20,14 @@
    "kind": "app",
    "chunkId": "training-1",
    "selector": ".chunk-host .pyrun-card",
-   "textSnippet": "Your bot is waiting for your answer. Type it in The conversation, just below RUN. Then press Send.",
-   "contentAnchor": "Your bot is waiting for your answer. Type it in The conversation, just below RUN. Then press Send.",
-   "cardText": "Make this bot say hello, ask your name, and greet you by it. · Pick a style, then press RUN. One name is spelled wrong on purpose. Python stops and names it. · You picked The Butler. Its three lines are below. · THE BOT'S PROGRAM · print(\"Good afternoon.\") · = input(\"And what may I call you?\") · the name of the box the answer goes into · print(\"A pleasure, \" + name + \". Do sit down.\") · Show me the shape · RUN this bot · Your bot is waiting for your answer. Type it in The conversation, just belo",
+   "textSnippet": "Pick a style, then press Run this bot. One box name is spelled wrong on purpose. Python stops and says which name it does not know.",
+   "contentAnchor": "Pick a style, then press Run this bot. One box name is spelled wrong on purpose. Python stops and says which name it does not know.",
+   "cardText": "Make this bot say hello, ask your name, and greet you by it. · Pick a style, then press Run this bot. One box name is spelled wrong on purpose. Python stops and says which name it does not know. · You picked The Butler. Its three lines are below. · THE BOT'S PROGRAM · print(\"Good afternoon.\") · = input(\"And what may I call you?\") · the name of the box the answer goes into · print(\"A pleasure, \" + name + \". Do sit down.\") · Show me the shape · Run this bot · Your bot is waiting for your answer. T",
    "says": "the first training build, stopped and waiting: the bot has asked its question and the reply space has appeared",
-   "contentVersion": "2026-11-28a",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "987d9e4e30ea",
-   "px": "1572x1674"
+   "chunkHash": "ce4690f77b2e",
+   "px": "1572x1766"
   },
   "console": {
    "name": "console",
@@ -38,9 +38,9 @@
    "contentAnchor": "Python does not know a box (a variable) with that name. Check that it is spelled the same as the box name further up.",
    "cardText": "THE CONSOLE · Your program printed this: · Good afternoon. · Python stopped, and this is exactly what it said: · NameError: name 'name' is not defined on line 3 · Python does not know a box (a variable) with that name. Check that it is spelled the same as the box name further up.",
    "says": "the console after a run that did not work: Python's own words, and a line underneath in plain English",
-   "contentVersion": "2026-11-28a",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "987d9e4e30ea",
+   "chunkHash": "ce4690f77b2e",
    "px": "1452x602"
   },
   "tray": {
@@ -48,18 +48,18 @@
    "kind": "app",
    "chunkId": "training-3",
    "selector": ".chunk-host .pyrun-card",
-   "textSnippet": "Put the lines in this order. The opening line goes first, then the question. Next comes the reply that uses the answer. The finished line goes last.",
-   "contentAnchor": "Put the lines in this order. The opening line goes first, then the question. Next comes the reply that uses the answer. The finished line goes last.",
-   "cardText": "1 · 2 · Build a bot that asks your own question, then replies using the answer. · Read all six lines on the left. · Four of these lines make the bot work. Move those four into Your program. · Put the lines in this order. The opening line goes first, then the question. Next comes the reply that uses the answer. The finished line goes last. · Leave the two mistakes where they are. · Type into every gap. · Press RUN my bot, then type your answer in the reply space that appears. · Type one box name ",
+   "textSnippet": "Put the opening line first, then the question. Next comes the reply that uses the answer. The finished line goes last.",
+   "contentAnchor": "Put the opening line first, then the question. Next comes the reply that uses the answer. The finished line goes last.",
+   "cardText": "1 · 2 · Build a bot that asks your own question, then replies using the answer. · Read all six lines on the left. · Four of these lines make the bot work. Move those four into Your program. · Put the opening line first, then the question. Next comes the reply that uses the answer. The finished line goes last. · Leave the two mistakes where they are. · Type into every gap. · Press Run my bot, then type your answer in the reply space that appears. · Type one box name into both box gaps. Two lines ",
    "says": "the third training build before a line is moved: the lines shuffled, the gaps in them, and the empty program",
-   "contentVersion": "2026-11-28a",
+   "contentVersion": "2026-11-29i",
    "crop": {
     "to": ".pyt-list",
-    "keepFrac": 0.759,
+    "keepFrac": 0.754,
     "from": ".pyrun-cols",
-    "fromFrac": 0.35
+    "fromFrac": 0.338
    },
-   "chunkHash": "4e83907d9e35",
+   "chunkHash": "a64c004d0267",
    "px": "2052x1152"
   },
   "plan": {
@@ -71,9 +71,9 @@
    "contentAnchor": "Pick your own easy questions, not the film's.",
    "cardText": "YOUR BOT · Your bot: twelve minutes · Watch this first. It has no sound. · THREE JOBS · Write your own chatbot. · Your bot asks two questions. · It keeps each answer in its own box. · Its last line uses both answers. · Pick your own easy questions, not the film's. · Start writing",
    "says": "the PLAN face of Your bot: the goal, the film, and the three jobs, before anything can be typed",
-   "contentVersion": "2026-11-28a",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "85dbead50ce6",
+   "chunkHash": "300884a6bc9e",
    "px": "1692x1800"
   },
   "bench": {
@@ -81,28 +81,28 @@
    "kind": "app",
    "chunkId": "mybot",
    "selector": ".chunk-host .pye-bench",
-   "textSnippet": "Click a line to add it to your program. It goes where the flashing bar is. Change the words to your own. Do not type real names.",
-   "contentAnchor": "Click a line to add it to your program. It goes where the flashing bar is. Change the words to your own. Do not type real names.",
-   "cardText": "Write your own chatbot. · WHAT YOUR BOT HAS TO DO · 1NOT CHECKED YET · Your bot asks two questions. · 2NOT CHECKED YET · It keeps each answer in its own box. · 3NOT CHECKED YET · Its last line uses both answers. · YOUR BOT · 1 line · 1 · Not sure where to start? Press Write the shape for me. It puts in starter lines. You still write your own words. · Write the shape for me · READY-MADE LINES · Click a line to add it to your program. It goes where the flashing bar is. Change the words to your own",
+   "textSnippet": "Click a line to add it to your program, at the flashing bar. Change the words to your own. Do not type real names.",
+   "contentAnchor": "Click a line to add it to your program, at the flashing bar. Change the words to your own. Do not type real names.",
+   "cardText": "Write your own chatbot. · WHAT YOUR BOT HAS TO DO · 1NOT CHECKED YET · Your bot asks two questions. · 2NOT CHECKED YET · It keeps each answer in its own box. · 3NOT CHECKED YET · Its last line uses both answers. · YOUR BOT · 1 line · 1 · Not sure where to start? Press Write the shape for me. It puts in starter lines. You still write your own words. · Write the shape for me · READY-MADE LINES · Click a line to add it to your program, at the flashing bar. Change the words to your own. Do not type ",
    "says": "the BENCH face: the three jobs along the top, the empty typing box, and the four ready-made lines under it",
-   "contentVersion": "2026-11-28a",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "85dbead50ce6",
-   "px": "1692x2216"
+   "chunkHash": "300884a6bc9e",
+   "px": "1692x2176"
   },
   "wait": {
    "name": "wait",
    "kind": "app",
    "chunkId": "chatswap",
    "selector": ".chunk-host .pair-wait",
-   "textSnippet": "Right, this waiting's a bit awkward, and I don't like silence. I'm Fred, and I'm a chatbot, so I'm not real. What should I call you? Make a name up — don't use your real one.",
-   "contentAnchor": "Right, this waiting's a bit awkward, and I don't like silence. I'm Fred, and I'm a chatbot, so I'm not real. What should I call you? Make a name up — don't use your real one.",
-   "cardText": "Waiting for a partner. · You are in the queue. When someone else finishes their bot, you become partners. Stay on this screen. · FRED · Right, this waiting's a bit awkward, and I don't like silence. I'm Fred, and I'm a chatbot, so I'm not real. What should I call you? Make a name up — don't use your real one. · Say something back · Say it · You keep everything you have already earned. The only thing you miss is the Swap itself, and its badge. · Running out of time? Click here to leave the Swap a",
+   "textSnippet": "Right, this waiting's a bit awkward. I don't like silence. I'm Fred, a chatbot, so I'm not real. What should I call you? Make a name up — not your real one.",
+   "contentAnchor": "Right, this waiting's a bit awkward. I don't like silence. I'm Fred, a chatbot, so I'm not real. What should I call you? Make a name up — not your real one.",
+   "cardText": "Waiting for a partner. · You are in the queue. When someone else finishes their bot, you become partners. Stay on this screen. · FRED · Right, this waiting's a bit awkward. I don't like silence. I'm Fred, a chatbot, so I'm not real. What should I call you? Make a name up — not your real one. · Say something back · Say it · You keep everything you have already earned. The only thing you miss is the Swap itself, and its badge. · Running out of time? Click here to leave the Swap and carry on with t",
    "says": "the waiting card while the website finds a partner, with Fred on it",
-   "contentVersion": "2026-11-28a",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "e4a3432ccf88",
-   "px": "1372x1346"
+   "chunkHash": "4213be119a43",
+   "px": "1372x1302"
   },
   "matched": {
    "name": "matched",
@@ -111,26 +111,26 @@
    "selector": ".pair-pop .badge-pop-card",
    "textSnippet": "Do not type real names in a message, not even your own. Your teacher can read every message.",
    "contentAnchor": "Do not type real names in a message, not even your own. Your teacher can read every message.",
-   "cardText": "PARTNER FOUND · You have a partner. · Your partner is Spanner 7, on another computer. · On their screen, you are Mallet 8. · Do not type real names in a message, not even your own. Your teacher can read every message. · Test each other’s bots, then write each other a short report. · Start the Swap",
+   "cardText": "PARTNER FOUND · You have a partner. · Your partner is Pliers 2, on another computer. · On their screen, you are Hammer 5. · Do not type real names in a message, not even your own. Your teacher can read every message. · Test each other’s bots, then write each other a short report. · Start the Swap",
    "says": "the PARTNER FOUND card: her own call sign, her partner's, and the button that opens the Swap",
-   "contentVersion": "2026-11-28a",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "e4a3432ccf88",
-   "px": "912x956"
+   "chunkHash": "4213be119a43",
+   "px": "912x908"
   },
   "tester": {
    "name": "tester",
    "kind": "app",
    "chunkId": "chatswap",
    "selector": ".chunk-host .swap-test",
-   "textSnippet": "Running out of time? Click here to leave the Swap and carry on with the rest of the lesson.",
-   "contentAnchor": "Running out of time? Click here to leave the Swap and carry on with the rest of the lesson.",
-   "cardText": "THE TESTER'S SEAT · Their bot, and you are the one using it · Answer their bot honestly. When it finishes, the report button turns on. · THE CONVERSATION · THE BOT · What should I call you? · YOU · chips · THE BOT · What is the best thing to eat after school? · Your reply · Send · THE CONSOLE · Running their bot… · Write the report · Running out of time? Click here to leave the Swap and carry on with the rest of the lesson.",
+   "textSnippet": "Running out of time? Click here to leave the Swap and carry on with the lesson.",
+   "contentAnchor": "Running out of time? Click here to leave the Swap and carry on with the lesson.",
+   "cardText": "THE TESTER'S SEAT · Their bot, and you are the one using it · Answer their bot honestly. When it finishes, the report button turns on. · THE CONVERSATION · THE BOT · What should I call you? · YOU · chips · THE BOT · What is the best thing to eat after school? · Your reply · Send · THE CONSOLE · Running their bot… · Write the report · Running out of time? Click here to leave the Swap and carry on with the lesson.",
    "says": "the tester's seat: a partner's bot running on her screen, waiting for her answer",
-   "contentVersion": "2026-11-28a",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "e4a3432ccf88",
-   "px": "1372x1544"
+   "chunkHash": "4213be119a43",
+   "px": "1372x1500"
   },
   "extras": {
    "name": "extras",
@@ -141,9 +141,9 @@
    "contentAnchor": "Running out of time? Click here to carry on with the rest of the lesson.",
    "cardText": "EXTRA JOBS · The Workshop's extra jobs · These three jobs are extra. They carry no points, and nothing is saved. · Job 1 — a bot that asks about the weekend · One question, one reply, all your own words. · Job 2 — make it louder · Print one message between two lines of dashes. · Job 3 — the neater way to join words · A shortcut real Python programmers use every day. · Running out of time? Click here to carry on with the rest of the lesson.",
    "says": "the extra-jobs screen, untouched, with the button that carries her on to the rest of the lesson",
-   "contentVersion": "2026-11-28a",
+   "contentVersion": "2026-11-29i",
    "crop": null,
-   "chunkHash": "8db383ced344",
+   "chunkHash": "97ae28ac5a89",
    "px": "1572x1068"
   }
  }

@@ -25,7 +25,7 @@
      "First, a quick look around this website."
     ],
     "cta": "Show me around",
-    "help": "This card types itself out. Read it, then press the button at the bottom. The Google screens you clicked through only come the first time you sign in. Nothing here is marked.",
+    "help": "Read the words as they appear, then click Show me around. You only see the Google screens the first time you sign in. Nothing here is marked.",
     "job": "Read what today is about, then click Show me around.",
     "showMe": [
      "Read the words as they appear.",
@@ -78,7 +78,7 @@
       "confirm": "I opened my Wardrobe and saw what is in it"
      }
     ],
-    "help": "Work down the steps one at a time. Each one says exactly what to look for and what you should see when you have found it. Tick the box under a step once you have done it, and the next step appears. If you cannot find something, ask the pupil beside you where they clicked.",
+    "help": "Find what each step asks for, then click the button under that step. The next step appears. If you cannot find something, ask the pupil beside you where they clicked.",
     "job": "Find five things on this website, one step at a time.",
     "showMe": [
      "Click Start, then read the first step.",
@@ -100,20 +100,20 @@
    },
    "config": {
     "startLabel": "Open the first case",
-    "intro": "Read eight real cases from a DT room. Decide if each is IN LINE with the room rules or AGAINST them.",
+    "intro": "Read eight real cases from a DT room. Does each follow the room rules, called the Studio Code?",
     "stretchFrom": 6,
     "stretchXp": 5,
     "stretch": {
      "kicker": "EXTRA CHALLENGE · TWO HARD CASES",
      "title": "Two cases where the rules disagree with each other",
-     "text": "That is the studio code done, and you have judged all six cases.\n\nThere are two more and they are optional. They are harder in a particular way: in each one, two of the rules pull in opposite directions, and you have to decide which one comes first. There is a right answer to both, and it is worth thinking about.\n\nHave a go if you want one, or press Stop here instead and move on with the lesson. Nothing is taken off you either way.",
+     "text": "You have judged the first six Studio Code cases.\n\nTwo harder cases are left, and they are optional. In each one, two of the rules disagree. You decide which rule should come first. Both cases have a right answer.\n\nTo try them, click Give them a go. To move on, click Stop here instead. You lose nothing either way.",
      "goLabel": "Give them a go",
      "skipLabel": "Stop here instead"
     },
     "items": [
      {
       "id": "j3c-1",
-      "stem": "A pupil finishes early. She leaves her machine with her work still on the screen, goes out at the bell, and does not come back.",
+      "stem": "A pupil finishes early. She leaves her machine with her work still on the screen. She goes out at the bell and does not come back.",
       "options": [
        "Against the code — she left her machine signed in",
        "Against the code — she left her area untidy",
@@ -123,17 +123,17 @@
      },
      {
       "id": "j3c-2",
-      "stem": "A pupil notices that the mouse at her station has stopped working. She tells the teacher before she starts, and carries on at a different machine.",
+      "stem": "A pupil sees that the mouse at her machine has stopped working. She tells the teacher straight away. Then she carries on at a different machine.",
       "options": [
        "Nothing wrong here",
        "Against the code — she should have fixed it herself",
        "Against the code — she moved to a different machine",
-       "Against the code — she should have waited until the end of the lesson to say"
+       "Against the code — she should have told the teacher after the lesson"
       ]
      },
      {
       "id": "j3c-3",
-      "stem": "A pupil brings a bottle of water in from break and stands it on the desk beside the keyboard while she works. The lid is on.",
+      "stem": "A pupil brings a bottle of water in from break. She stands it beside the keyboard while she works. The lid is on.",
       "options": [
        "Against the code — no drinks near the machines, lid or no lid",
        "Against the code — she should have asked first",
@@ -153,7 +153,7 @@
      },
      {
       "id": "j3c-5",
-      "stem": "A pupil's headphones will not reach, so she unplugs the cable from the back of the machine beside hers and plugs it into her own.",
+      "stem": "A pupil's headphones will not reach her machine. She unplugs a cable from the machine beside hers. Then she plugs that cable into her machine.",
       "options": [
        "Against the code — nothing gets unplugged or moved",
        "Against the code — she should have used the machine beside hers instead",
@@ -163,7 +163,7 @@
      },
      {
       "id": "j3c-6",
-      "stem": "At the end of the lesson a pupil signs out, but leaves her chair pulled out and a sheet of notes on the desk because the bell has gone.",
+      "stem": "A pupil signs out at the end of the lesson. The bell has gone. So she leaves her chair pulled out and her notes on the desk.",
       "options": [
        "Against the code — she left her area untidy",
        "Against the code — she did not sign out",
@@ -173,26 +173,26 @@
      },
      {
       "id": "j3c-7",
-      "stem": "HARD CASE. A pupil's machine freezes halfway through the lesson. Her work is still on the screen, she is still signed in, and nothing she clicks does anything. The teacher is at the far side of the room. What should she do?",
+      "stem": "A pupil's machine freezes halfway through the lesson. Her work is on the screen, and she is still signed in. Nothing she clicks does anything. The teacher is across the room. What should she do?",
       "options": [
-       "Go and tell the teacher now, and say the machine is frozen with her still signed in",
+       "Go and tell the teacher the machine is frozen and still signed in",
        "Try the cables at the back until it starts working again",
-       "Move quietly to a free machine and say nothing, so the lesson is not held up",
+       "Move quietly to a free machine and say nothing, so nobody is held up",
        "Wait at the frozen machine until the teacher happens to come over"
       ]
      },
      {
       "id": "j3c-8",
-      "stem": "HARD CASE. A pupil sits down and finds the machine already signed in as somebody from the last class, with that pupil's work open on the screen. What should she do?",
+      "stem": "A pupil sits down at a machine. Somebody from the last class is still signed in on it. Their work is open on the screen. What should the pupil who sat down do?",
       "options": [
        "Sign that person out without reading anything, then tell the teacher",
        "Close the work and carry on as that person, so nothing is lost",
-       "Read enough of it to work out whose it is, then go and find her",
-       "Leave it exactly as it is and use it, because she did not sign it in"
+       "Read enough of the work to see whose it is, then find that person",
+       "Leave it signed in and use it, because it is someone else's account"
       ]
      }
     ],
-    "help": "Read each case, then click the answer that matches it. Each one is marked the moment you click, and you are told why. Nothing wrong here is a real answer and it is right more than once, so do not go looking for a fault in every case.",
+    "help": "Read each case, then click the answer that matches it. You are told at once if you are right, and why. Some cases have nothing wrong in them.",
     "job": "Read eight cases and decide if each one breaks a rule.",
     "showMe": [
      "Click Open the first case.",
@@ -239,7 +239,7 @@
       "id": "j3p-02",
       "stem": "A playlist holds four songs. Song 2 is deleted. What is the playlist like afterwards?",
       "options": [
-       "Three songs — and the songs that were after the gap have each moved up one place",
+       "Three songs, and songs 3 and 4 each move up one place",
        "Three songs, with an empty gap where song 2 used to be",
        "Four songs, but song 2 is silent",
        "Three songs, shuffled into a brand-new order"
@@ -301,7 +301,7 @@
      },
      {
       "id": "j3p-08",
-      "stem": "You have designed a poster page with pale grey writing on a white background. Who is most likely to struggle with it, and what would help?",
+      "stem": "You have designed a poster page with pale grey writing on a white background. Who is most likely to struggle, and what would help?",
       "options": [
        "Anyone who does not see low contrast well — darker writing would help",
        "Nobody, as long as the words are spelled correctly",
@@ -322,7 +322,7 @@
      },
      {
       "id": "j3p-10",
-      "stem": "NO RIGHT ANSWER — be honest. How do you feel about making something look professional, so that somebody else would take it seriously?",
+      "stem": "There is no right answer here, so be honest. How do you feel about making something look professional, so others take it seriously?",
       "options": [
        "I would not know where to start",
        "I can do a bit of it",
@@ -332,7 +332,7 @@
      },
      {
       "id": "j3p-11",
-      "stem": "NO RIGHT ANSWER — be honest. How do you feel about making code do what you want it to do?",
+      "stem": "There is no right answer here, so be honest. How do you feel about making code do what you want it to do?",
       "options": [
        "I would not know where to start",
        "I can do a bit of it",
@@ -342,7 +342,7 @@
      },
      {
       "id": "j3p-12",
-      "stem": "NO RIGHT ANSWER — be honest. How do you feel about working out whether something you read online is actually true?",
+      "stem": "There is no right answer here, so be honest. How do you feel about checking whether something you read online is true?",
       "options": [
        "I would not know where to start",
        "I can do a bit of it",
@@ -351,7 +351,7 @@
       ]
      }
     ],
-    "help": "Twelve quick questions, and nothing here is marked. You will not be told right or wrong, on purpose: this is a record of where you are starting from, and it is only useful if it is honest. The last three ask how you FEEL about your own work — there is no right answer to those at all, so say what is true. If you do not know one of the others, pick what seems most likely and keep going.",
+    "help": "Answer all twelve questions honestly. Nothing is marked, and you are not told right or wrong. This is a record of where you are starting from. The last three ask how you feel, so say what is true. If you are not sure, make your best guess.",
     "job": "Answer twelve questions honestly. Nothing here is marked.",
     "showMe": [
      "Click Start Portfolio Zero.",
@@ -373,7 +373,7 @@
    },
    "config": {
     "introTitle": "Your Compass",
-    "intro": "Three questions about what you ENJOY. Pick the side that sounds more like you. There is no right answer.",
+    "intro": "Answer three questions about what you enjoy. Each has two answers. Pick the one more like you.",
     "note": "Your Compass decides nothing.",
     "begin": "Ask me the three questions",
     "boardTitle": "Which one sounds more like you?",
@@ -382,7 +382,7 @@
     "settleLabel": "Settle my compass",
     "pairs": [
      {
-      "q": "Your group is making a quiz game for the school open night. Somebody has to design how it looks and how the questions are worded. Somebody has to write the code that keeps the score and picks the winner. You get first pick.",
+      "q": "Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick.",
       "design": "I would rather design how it looks and reads",
       "build": "I would rather write the code that keeps the score"
      },
@@ -393,35 +393,35 @@
      },
      {
       "q": "You have a free afternoon and a computer.",
-      "design": "I would rather tell a story with it — a video, a page, a piece of music",
-      "build": "I would rather solve a puzzle with it — a game, a program, a bit of data"
+      "design": "I would rather tell a story: a video, a page or some music",
+      "build": "I would rather solve a puzzle: a game, a program or some data"
      }
     ],
     "results": {
      "design": {
       "title": "You lean to the designing and communicating side",
-      "say": "That means the part of this work you enjoy most is making something OTHER PEOPLE will look at, read, watch or use. Designing it, laying it out, choosing how it feels, getting the message across. It is a real skill and there is a lot of it in this year.\n\nThat is the useful answer, and it is true whatever you go on to study.",
-      "route": "And if you do pick GCSE Digital Technology in January, that side of the work is the Multimedia route."
+      "say": "You most enjoy making things that other people look at, read, watch or use. You like designing them and arranging them clearly. You like making sure people understand the message. Designing and communicating is a real skill, and this year has plenty of it.\n\nIt is useful to know what you enjoy, whatever you go on to study.",
+      "route": "GCSE Digital Technology has two routes. If you pick it in January, this side is the Multimedia route."
      },
      "mixedDesign": {
       "title": "You are close to the middle, leaning slightly to designing and communicating",
-      "say": "You picked two answers on one side and one on the other, so you have not landed firmly on either. That is not you failing to decide. It is the honest answer for most people on the first day of a year, and plenty of people stay there.\n\nWhat it does tell you is which way you tipped: slightly towards making things OTHER PEOPLE look at, read, watch or use.",
-      "route": "GCSE Digital Technology has both sides in it, Multimedia and Programming, and you have until January to see which one pulls harder. You are also allowed to decide the subject is not for you."
+      "say": "You picked two answers on one side and one on the other. That puts you near the middle. It does not mean you failed to decide. Most people are near the middle at the start of the school year. Many of them stay near the middle.\n\nYou leaned slightly towards making things other people look at, read, watch or use.",
+      "route": "GCSE Digital Technology has a Multimedia route and a Programming route. You have until January to see which suits you better. You can also decide the subject is not for you."
      },
      "mixedBuild": {
       "title": "You are close to the middle, leaning slightly to building and problem-solving",
-      "say": "You picked two answers on one side and one on the other, so you have not landed firmly on either. That is not you failing to decide. It is the honest answer for most people on the first day of a year, and plenty of people stay there.\n\nWhat it does tell you is which way you tipped: slightly towards making things WORK, and finding out why they do not.",
-      "route": "GCSE Digital Technology has both sides in it, Multimedia and Programming, and you have until January to see which one pulls harder. You are also allowed to decide the subject is not for you."
+      "say": "You picked two answers on one side and one on the other. That puts you near the middle. It does not mean you failed to decide. Most people are near the middle at the start of the school year. Many of them stay near the middle.\n\nYou leaned slightly towards making things work, and finding out why they do not.",
+      "route": "GCSE Digital Technology has a Multimedia route and a Programming route. You have until January to see which suits you better. You can also decide the subject is not for you."
      },
      "build": {
       "title": "You lean to the building and problem-solving side",
-      "say": "That means the part of this work you enjoy most is making something WORK. Writing the instructions, finding out why it is not doing what you meant, getting it right in the end. It is a real skill and there is a lot of it in this year.\n\nThat is the useful answer, and it is true whatever you go on to study.",
-      "route": "And if you do pick GCSE Digital Technology in January, that side of the work is the Programming route."
+      "say": "You most enjoy making things work. You like writing instructions for a computer. You like finding out why they go wrong. You like getting it right in the end. Making things work is a real skill, and this year has plenty of it.\n\nIt is useful to know what you enjoy, whatever you go on to study.",
+      "route": "GCSE Digital Technology has two routes. If you pick it in January, this side is the Programming route."
      }
     },
     "resultNote": "Nothing is decided. You can answer differently in January.",
     "doneLabel": "Keep going",
-    "help": "Three either/or questions about what you ENJOY, not what you are good at. There is no right answer and nothing is marked. Pick one from each pair, then press the button to settle the needle. Nothing you pick here decides anything — you look at it again in January.",
+    "help": "Choose what you enjoy, not what you are good at. Pick one from each pair, then click Settle my compass. Nothing is marked or decided. You look at it again in January.",
     "designLabel": "DESIGNING AND COMMUNICATING",
     "buildLabel": "BUILDING AND PROBLEM-SOLVING",
     "job": "Pick the one you enjoy more in each of three pairs. Nothing is marked.",
@@ -451,7 +451,7 @@
     "allDoneLabel": "Finish the rest of the lesson",
     "allDoneSay": "You have done every extra job.",
     "job": "Try an extra job if you have time. You do not have to.",
-    "help": "Each job is five questions. Click an answer and you are told straight away if it is right, and why. You can stop at any time.",
+    "help": "Click an answer to see straight away if it is right, and why. Each job has five questions. You can stop at any time.",
     "showMe": [
      "Click a job in the list to open it.",
      "Click an answer, read the reason, then click Next.",
@@ -557,7 +557,7 @@
        },
        {
         "id": "x3dc-4",
-        "stem": "A game shows 'right' in green and 'wrong' in red, with no words or symbols. Who might struggle?",
+        "stem": "A game shows right answers in green and wrong answers in red. It uses no words or symbols. Who might struggle?",
         "options": [
          "Someone who is colour blind",
          "Someone using a mouse",
@@ -624,7 +624,7 @@
        },
        {
         "id": "x3fc-5",
-        "stem": "An advert says '9 out of 10 people love it!' but does not say who was asked. Why be careful?",
+        "stem": "An advert says '9 out of 10 people love it!' It does not say who was asked. Why should you be careful?",
         "options": [
          "It may be only 10 people, chosen by the seller",
          "9 out of 10 is too small to matter",
@@ -671,7 +671,7 @@
        },
        {
         "id": "x3dd-4",
-        "stem": "A survey asks 'What is your favourite sport?', but only to people leaving a football match. What is wrong?",
+        "stem": "A survey asks 'What is your favourite sport?' It only asks people leaving a football match. What is wrong with it?",
         "options": [
          "The people asked are not a fair mix",
          "The question is too short",
@@ -707,12 +707,12 @@
       "title": "Two routes, one shared start",
       "text": "Everyone starts with the same core. You choose a route in January, or neither.",
       "img": "assets/img/j3/route-map.svg",
-      "imgAlt": "A flat diagram. One wide block on the left is labelled The shared core, everybody does this. An arrow leads from it to two blocks side by side on the right: Multimedia, designing and communicating, and Programming, building and problem-solving. Underneath, a line reads: you choose in January, and you can choose neither.",
+      "imgAlt": "On the left is a wide block labelled \"The shared core, everybody does this\". An arrow leads from it to two blocks on the right. One block is labelled \"Multimedia, designing and communicating\". The other is labelled \"Programming, building and problem-solving\". Underneath, a line reads \"You choose in January, and you can choose neither\".",
       "imgCap": "The two GCSE routes.",
       "confirm": "I know where this year is heading"
      }
     ],
-    "help": "One card about where the year goes, with a picture of the two GCSE routes. Read it and press the button to move on. Nothing here is marked and nothing here is a decision.",
+    "help": "Read the card and look at the picture of the two GCSE routes. Then click I know where this year is heading. Nothing here is marked or decided.",
     "job": "Read where this year is heading.",
     "showMe": [
      "Click Start, then read the card.",
@@ -733,16 +733,16 @@
     "items": [
      {
       "id": "j3x-1",
-      "stem": "Which of these is TRUE about the two GCSE Digital Technology routes, going by what this lesson has told you?",
+      "stem": "Which of these is true about the two GCSE Digital Technology routes? Use what this lesson told you.",
       "options": [
-       "They share the same core work, and you would choose between them in January if you pick the subject at all",
+       "They share a core, and choosing one in January is optional",
        "Your Compass has already chosen one of them for you",
        "They are completely separate subjects from the very first day",
        "Everybody in this class has to pick one of the two"
       ]
      }
     ],
-    "help": "One question about the year itself, and this one IS marked. You are told whether you were right, and why, at the very end of the lesson — after the How did it go? screen.",
+    "help": "Answer one question about the year. This question is marked. You find out if you were right, and why, at the very end. The marking comes after the screen called \"How did it go?\".",
     "job": "Answer one marked question on your own.",
     "showMe": [
      "Click Ready.",
@@ -757,8 +757,8 @@
    "title": "How did it go?",
    "minutes": 3,
    "config": {
-    "alreadyFiled": "This lesson report went to your teacher the first time — looking back through it never overwrites it.",
-    "offlineSay": "Your connection is playing up, so your answers are safe on this computer and will send by themselves. That is the lesson finished.",
+    "alreadyFiled": "You have already sent this to your teacher. Nothing you click now changes what you sent.",
+    "offlineSay": "Your connection is not working right now. Your answers are safe on this computer and will send by themselves. You have finished the lesson.",
     "statements": [
      "I know what this year is building towards.",
      "I know the studio code, and I judged the cases.",
@@ -766,7 +766,7 @@
     ],
     "difficulty": true,
     "comment": true,
-    "help": "Click the button under each sentence that says how today really went, then the one that says how it felt. The comment box goes to your teacher and nobody else. Everyone finishes this screen before leaving — it is how your teacher hears from everyone, not just the loudest.",
+    "help": "Click one button under each sentence. Then click Easy, Just right or Tricky to say how today felt. Then click Send & finish. Your answers go to your teacher and nobody else. Everyone finishes this screen, so your teacher hears from everyone.",
     "job": "Tell your teacher honestly how today went.",
     "showMe": [
      "Click one button under each sentence.",

@@ -72,7 +72,7 @@
      }
     ],
     "cta": "Start the film",
-    "help": "The words on this card appear a few at a time. A small chatbot runs under the first line. Somebody typed every line the bot says. Whatever you type to it is kept as words, even a number. Read the card, then click Start the film. Nothing here is marked.",
+    "help": "Words appear a few at a time. A small chatbot runs under the first line. Somebody typed every line it says. It keeps whatever you type as words, even a number. Read the card, then click Start the film. Nothing here is marked.",
     "demoAfterLine": 1,
     "job": "Read the card and watch the chatbot, then start the film.",
     "showMe": [
@@ -90,7 +90,7 @@
    "config": {
     "src": "assets/video/j2/j2-l3-a.mp4",
     "intro": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
-    "fallback": "If the film will not play, carry on — everything it shows is on the cards that come next, in writing. Tell whoever is in the room that the film would not play.",
+    "fallback": "If the film will not play, carry on. Everything it shows is written on the next cards. Tell the teacher in the room it would not play.",
     "chapters": [
      {
       "t": 0,
@@ -105,7 +105,7 @@
       "label": "Reading the whole program"
      }
     ],
-    "help": "Press play, or click one of the three buttons underneath the film to jump to that part. Everything the film shows is written again on the cards that follow, so you do not need to come back to it. Nothing here is marked.",
+    "help": "Press play, or jump to a part with the three buttons under the film. The next cards say it all again in writing. You do not need to come back. Nothing here is marked.",
     "job": "Watch the film about how a program waits for you.",
     "showMe": [
      "Click play, or click a button under the film.",
@@ -124,14 +124,14 @@
     "title": "A bot that says hello",
     "intro": "Every chatbot does three jobs: ask, keep, reply. This one has a mistake for you to fix.",
     "beginLabel": "Pick a style",
-    "runLabel": "RUN this bot",
+    "runLabel": "Run this bot",
     "continueLabel": "Continue",
     "nextBuildLabel": "Next build",
     "matchedLabel": "IT WORKS",
     "notYetLabel": "NOT WORKING YET",
-    "matchedSay": "That is a working chatbot. It asked a question, it kept your answer, and it put your answer into its reply.",
-    "notYetSay": "Your bot is not working yet. Read the console under your program. Python's own message is there, and under it one line in plain English tells you what to look at.",
-    "blankEmptySay": "The gap in the program is empty. Type something into it, then press RUN again.",
+    "matchedSay": "That is a working chatbot. It asked a question and kept your answer. Then it put your answer into its reply.",
+    "notYetSay": "Your bot is not working yet. Read the console under your program. It shows Python's own message. The plain English line under it says what to look at.",
+    "blankEmptySay": "The gap in the program is empty. Type something into it, then press Run this bot again.",
     "progLabel": "The bot's program",
     "shapeLabel": "Show me the shape",
     "shapeKicker": "The shape",
@@ -140,16 +140,16 @@
     "shapeClose": "Back to my bot",
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Press RUN when you are ready.",
+     "idle": "Nothing has run yet. Press Run this bot when you are ready.",
      "running": "Running your program…",
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load. Wait a moment, then press RUN again."
+     "offline": "Python did not load. Wait a moment, then press Run this bot again."
     },
     "chatLabels": {
      "title": "The conversation",
-     "idle": "Nothing has been said yet. Press RUN to start the conversation.",
+     "idle": "Nothing has been said yet. Press Run this bot to start the conversation.",
      "botWho": "The bot",
      "userWho": "You",
      "replyLabel": "Your reply",
@@ -158,20 +158,20 @@
     "errorWords": {
      "name": "Python does not know a box (a variable) with that name. Check that it is spelled the same as the box name further up.",
      "type": "The + sign can only join words to words. Put the number inside speech marks.",
-     "badinput": "Python could not read that line at all. Check the speech marks come in pairs, the brackets come in pairs, and the line starts at the left with no spaces in front of it.",
+     "badinput": "Python could not read that line at all. Check that speech marks and brackets come in pairs. The line must start at the left, with no spaces in front.",
      "eof": "Something was opened on that line and never closed. Look for a bracket or a speech mark with no partner.",
      "unindent": "Every line in this program must start at the far left. Take out the spaces at the start of the line.",
-     "timelimit": "Your program ran too long, so it was stopped. Press RUN again. If it happens twice, ask for help.",
+     "timelimit": "Your program ran too long, so it was stopped. Press Run this bot again. If it happens twice, ask for help.",
      "other": "Python stopped at the line named above. Check every bracket and speech mark on it."
     },
     "sendLabel": "Send",
-    "help": "This bot has three lines and one mistake.\n\n1. Choose a style.\n2. Press RUN.\n3. Answer the bot's question in the reply space that appears.\n4. Python will stop. Read Python's own message in the console, and the line in plain English under it.\n5. Change the wrong word in the program, then press RUN again.\n\n“Show me the shape” tells you the three jobs a chatbot does. It never gives you the answer.",
+    "help": "This bot has three lines and one mistake.\n\n1. Click Pick a style, then choose one.\n2. Press Run this bot.\n3. Answer the bot's question in the reply space that appears.\n4. Python will stop. Read its message in the console, then the plain English line under it.\n5. Change the wrong word, then press Run this bot again.\n\n“Show me the shape” tells you the three jobs a chatbot does. It never gives you the answer.",
     "builds": [
      {
       "id": "t1",
       "mode": "worked",
       "goalLine": "Make this bot say hello, ask your name, and greet you by it.",
-      "brief": "Pick a style, then press RUN. One name is spelled wrong on purpose. Python stops and names it.",
+      "brief": "Pick a style, then press Run this bot. One box name is spelled wrong on purpose. Python stops and says which name it does not know.",
       "styleKicker": "Pick a style",
       "styleTitle": "Which bot do you want to fix?",
       "styleLead": "Both bots do exactly the same three jobs. They just say them differently. Pick the one you like.",
@@ -234,24 +234,24 @@
        "<box name> = input( a question )",
        "print( a reply that uses <box name> )"
       ],
-      "shapeNote": "input( ) is the new word today. It puts a question on the screen and then STOPS the program until somebody types an answer.",
+      "shapeNote": "input( ) is the new word today. It puts a question on the screen. Then it stops the program until somebody types an answer.",
       "check": {
        "kind": "clean",
        "usesReplies": true,
-       "repliesSay": "Your bot ran to the end, but it did not print the name you typed. Look at the box name on line 2 and the box name on line 3. They must be spelled exactly the same, and the one on line 3 must not be inside speech marks."
+       "repliesSay": "Your bot finished but did not print the name you typed. Compare the box names on lines 2 and 3. They must match exactly. The one on line 3 must not be in speech marks."
       },
-      "matchedSay": "It works now. The box on line 2 and the box on line 3 have the same name, so line 3 can find what you typed.",
-      "notYetSay": "It is not working yet. Read what Python said in the console, then look at the box name on line 2 and the box name on line 3."
+      "matchedSay": "It works now. The boxes on lines 2 and 3 have the same name. So line 3 can find what you typed.",
+      "notYetSay": "It is not working yet. Read what Python said in the console. Then look at the box names on lines 2 and 3."
      }
     ],
-    "waitingSay": "Your bot is waiting for your answer. Type it in The conversation, just below RUN. Then press Send.",
-    "runDiedSay": "Your program stopped before the end. Read the console to see why, then press RUN again.",
+    "waitingSay": "Your bot is waiting for your answer. Type it in The conversation, just below the Run this bot button. Then press Send.",
+    "runDiedSay": "Your program stopped before the end. Read the console to see why, then press Run this bot again.",
     "notCheckedLabel": "could not be checked",
     "job": "Run the greeting bot, find its mistake, and fix it.",
     "showMe": [
      "Click Pick a style, then choose one.",
-     "Click RUN this bot and answer its question.",
-     "Fix the wrong line in Your program, then click RUN."
+     "Click Run this bot and answer its question.",
+     "Fix the misspelled box name, then click Run this bot."
     ]
    }
   },
@@ -264,7 +264,7 @@
     "intro": "Put the four lines in order: hello, question, reply, last line. Click or drag each line across. You get one go.",
     "item": {
      "id": "j2t2-echo",
-     "prompt": "Put the lines in this order. Put the hello line first. Put the question next. Then put the reply that uses the answer. Put the final line last.",
+     "prompt": "Put the hello line first and the question next. Then put the reply that uses the answer. The final line goes last.",
      "blocks": [
       "print(\"Your answer is safe with me.\")",
       "food = input(\"What is your favourite food?\")",
@@ -272,7 +272,7 @@
       "print(\"Hello. Answer one question for me.\")"
      ]
     },
-    "doneText": "This is the order that works. The bot says hello, then asks the question. It keeps the answer in a box (a variable). Then it replies. Last, it says a final line.",
+    "doneText": "This order works. The bot says hello, then asks the question. It keeps the answer in a box (a variable). It replies, then says a final line.",
     "help": "1. Click a line in The lines. It moves into Your program.\n2. Drag lines up or down to change the order.\n3. Click Check my program when you are sure.\n\nTo undo a line, click Put this line back beside it. You can check once. Then you see the order that works.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
@@ -313,19 +313,19 @@
     "title": "Now you write the words",
     "intro": "Build two short bots. This time you type into the gaps yourself. Nothing is typed for you.",
     "beginLabel": "Open the program",
-    "runLabel": "RUN my bot",
+    "runLabel": "Run my bot",
     "howLine": "Move the right lines into **Your program**, in order. Fill every gap.",
     "trayLabel": "The lines",
     "progLabel": "Your program",
     "trayEmpty": "Every line has been moved across.",
     "progEmpty": "Nothing here yet — click or drag a line across from The lines.",
-    "lockedNote": "You can click RUN my bot once there is a line in Your program.",
-    "blankEmptySay": "One of the gaps is still empty. Type something into it, then press RUN again.",
+    "lockedNote": "You can click Run my bot once there is a line in Your program.",
+    "blankEmptySay": "One of the gaps is still empty. Type something into it, then press Run my bot again.",
     "matchedLabel": "IT WORKS",
     "notYetLabel": "NOT WORKING YET",
     "matchedSay": "That works. Your bot asked, kept the answer, and used it.",
     "notYetSay": "Your bot is not working yet. Read the console. It has a line in plain English that says what to check.",
-    "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
+    "staleSay": "You have changed the program since you last ran it. Press Run my bot again to check it.",
     "continueLabel": "Continue",
     "nextBuildLabel": "Next build",
     "shapeLabel": "Show me the shape",
@@ -337,16 +337,16 @@
     "firstTryXpCap": 8,
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Press RUN when you are ready.",
+     "idle": "Nothing has run yet. Press Run my bot when you are ready.",
      "running": "Running your program…",
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load. Wait a moment, then press RUN again."
+     "offline": "Python did not load. Wait a moment, then press Run my bot again."
     },
     "chatLabels": {
      "title": "The conversation",
-     "idle": "Nothing has been said yet. Press RUN to start the conversation.",
+     "idle": "Nothing has been said yet. Press Run my bot to start the conversation.",
      "botWho": "The bot",
      "userWho": "You",
      "replyLabel": "Your reply",
@@ -358,11 +358,11 @@
      "badinput": "Python could not read that line. Check that every speech mark and bracket has a partner. Check the spaces at the start of the line.",
      "eof": "A bracket or speech mark on that line has no partner. Add the missing one.",
      "unindent": "Every line in this program must start at the far left. Take out the spaces at the start of the line.",
-     "timelimit": "Your program ran too long, so it was stopped. Press RUN again. If it happens twice, ask for help.",
+     "timelimit": "Your program ran too long, so it was stopped. Press Run my bot again. If it happens twice, ask for help.",
      "other": "Python stopped at the line named above. Check every bracket and speech mark on it."
     },
     "sendLabel": "Send",
-    "help": "1. Click or drag the lines you need into Your program.\n2. Leave the wrong lines on the left. Some are wrong on purpose.\n3. Type into every gap.\n4. Click RUN my bot. Then answer your bot in The conversation, just below RUN, and click Send.\n\nTo undo a line, click Put this line back. Your typing is kept. Click Show me the shape to see what the program must do. It never gives the answer.",
+    "help": "1. Click or drag the lines you need into Your program.\n2. Leave the wrong lines on the left. Some are wrong on purpose.\n3. Type into every gap.\n4. Click Run my bot. Answer your bot in The conversation, just below it, and click Send.\n\nTo undo a line, click Put this line back. Your typing is kept. Click Show me the shape to see what the program must do. It never gives the answer.",
     "builds": [
      {
       "id": "t3a",
@@ -370,7 +370,7 @@
       "check": {
        "kind": "clean",
        "usesReplies": true,
-       "repliesSay": "Your bot did not print the answer you typed. Keep only the input( ) line that has gaps. Put the two wrong lines back on the left."
+       "repliesSay": "Your bot did not print your answer. Keep only the input( ) line with gaps. Put the two wrong lines back on the left."
       },
       "goalLine": "Build a bot that asks your own question, then replies using the answer.",
       "brief": "Type one box name into both box gaps. Two lines are wrong. Leave them on the left.",
@@ -429,14 +429,14 @@
       ],
       "matchedSay": "It works. You wrote the question and the reply yourself.",
       "notYetSay": "Your bot is not working yet. Read the console. If the bot asked nothing, add the input( ) line. If Python does not know a name, spell both box names the same.",
-      "runCheckedSay": "You wrote the question, so you choose the answer to type. Press RUN and read what your bot says.",
+      "runCheckedSay": "You wrote the question, so you choose the answer to type. Press Run my bot and read what your bot says.",
       "actions": [
        "Read all six lines on the left.",
        "Four of these lines make the bot work. Move those four into Your program.",
-       "Put the lines in this order. The opening line goes first, then the question. Next comes the reply that uses the answer. The finished line goes last.",
+       "Put the opening line first, then the question. Next comes the reply that uses the answer. The finished line goes last.",
        "Leave the **two mistakes** where they are.",
        "Type into every gap.",
-       "Press **RUN my bot**, then type your answer in the reply space that appears."
+       "Press **Run my bot**, then type your answer in the reply space that appears."
       ]
      },
      {
@@ -445,10 +445,10 @@
       "check": {
        "kind": "clean",
        "usesReplies": true,
-       "repliesSay": "Your bot printed the word name, not the name you typed. The Hello line with name in speech marks is wrong. Put it back on the left. Use the Hello line with a gap instead."
+       "repliesSay": "Your bot printed the word \"name\", not the name you typed. The Hello line with \"name\" in speech marks is wrong. Put it back on the left. Use the Hello line with a gap instead."
       },
-      "goalLine": "Build a bot that asks your name once and uses it TWICE.",
-      "brief": "Build the bot. Leave the two wrong lines on the left. One prints the WORD name. The other spells the box name with a capital letter.",
+      "goalLine": "Build a bot that asks your name once and uses it twice.",
+      "brief": "Build the bot. Leave the two wrong lines on the left. One prints the word \"name\". The other spells the box name with a capital letter.",
       "lines": [
        {
         "t": "name = input(\"What is your first name?\")"
@@ -494,27 +494,27 @@
       "shapeNote": "Using a box twice does not empty it. It keeps what is in it until the program ends.",
       "matchedSay": "It works. A box with a name (a variable) holds your answer. Once it is filled, you can use it again and again.",
       "notYetSay": "Your bot is not working yet. Read the console. Does it say Python does not know a name? Then check each gap uses the box name from the input( ) line.",
-      "runCheckedSay": "The reply depends on the name you type. Press RUN and read what it says.",
+      "runCheckedSay": "The reply depends on the name you type. Press Run my bot and read what it says.",
       "actions": [
        "Read all five lines on the left.",
        "Three of these lines make the bot work. Move those three into Your program.",
        "Put them in this order: ask the question once, then use the answer twice.",
        "Leave the **two mistakes** where they are.",
        "Type into both gaps.",
-       "Press **RUN my bot**, then type your answer in the reply space that appears."
+       "Press **Run my bot**, then type your answer in the reply space that appears."
       ]
      }
     ],
-    "waitingSay": "Your bot is waiting for your answer. Type it in The conversation, just below RUN. Then press Send.",
+    "waitingSay": "Your bot is waiting for your answer. Type it in The conversation, just below the Run my bot button. Then press Send.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
-    "runDiedSay": "Your program stopped before the end. Read the console to see why, then press RUN again.",
+    "runDiedSay": "Your program stopped before the end. Read the console to see why, then press Run my bot again.",
     "notCheckedLabel": "could not be checked",
     "job": "Build two bots, filling in the gaps yourself.",
     "showMe": [
      "Click Open the program.",
      "Click the lines you need. Leave the wrong ones.",
-     "Type in the gaps, then click RUN my bot."
+     "Type in the gaps, then click Run my bot."
     ]
    }
   },
@@ -535,21 +535,21 @@
     "title": "Your bot: twelve minutes",
     "introVideo": "assets/video/j2/j2-l3-b.mp4",
     "introVideoSay": "Watch this first. It has no sound.",
-    "runLabel": "RUN my bot",
+    "runLabel": "Run my bot",
     "continueLabel": "Continue",
     "checklistLabel": "What your bot has to do",
     "paletteLabel": "Ready-made lines",
-    "paletteLead": "Click a line to add it to your program. It goes where the flashing bar is. Change the words to your own. Do not type real names.",
-    "firstInsertSay": "**That line is now in your program.** Click between the speech marks and type your own words.",
+    "paletteLead": "Click a line to add it to your program, at the flashing bar. Change the words to your own. Do not type real names.",
+    "firstInsertSay": "**That line is now in your program.** Click between the speech marks. Type your own words.",
     "starterSay": "Not sure where to start? Press Write the shape for me. It puts in starter lines. You still write your own words.",
     "starterLabel": "Write the shape for me",
     "starterDoneSay": "The shape is in your program now. Change every sentence between the speech marks into your own words.",
     "emptySay": "Your program is empty. Click a ready-made line, or press Write the shape for me.",
-    "notYetLabel": "NOT EVERY JOB IS WORKING YET",
+    "notYetLabel": "NOT WORKING YET",
     "pendingLabel": "not checked yet",
     "matchedSay": "That is a working chatbot, and every word in it is yours. Somebody else in this room is about to try it.",
     "notYetSay": "Your bot is not doing every job yet. The list at the top shows which. Read the console too.",
-    "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
+    "staleSay": "You have changed the program since you last ran it. Press Run my bot again to check it.",
     "shapeLabel": "Show me the shape",
     "shapeKicker": "The shape",
     "shapeTitle": "A two-question bot",
@@ -565,16 +565,16 @@
     },
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Press RUN when you are ready.",
+     "idle": "Nothing has run yet. Press Run my bot when you are ready.",
      "running": "Running your program…",
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load. Wait a moment, then press RUN again."
+     "offline": "Python did not load. Wait a moment, then press Run my bot again."
     },
     "chatLabels": {
      "title": "The conversation",
-     "idle": "Nothing has been said yet. Press RUN to start the conversation.",
+     "idle": "Nothing has been said yet. Press Run my bot to start the conversation.",
      "botWho": "The bot",
      "userWho": "You",
      "replyLabel": "Your reply",
@@ -586,7 +586,7 @@
      "badinput": "Python could not read that line. Check that every speech mark and bracket has a partner. Check the spaces at the start of the line.",
      "eof": "A bracket or speech mark on that line has no partner. Add the missing one.",
      "unindent": "Every line in this program must start at the far left. Take out the spaces at the start of the line.",
-     "timelimit": "Your program ran too long, so it was stopped. Press RUN again. If it happens twice, ask for help.",
+     "timelimit": "Your program ran too long, so it was stopped. Press Run my bot again. If it happens twice, ask for help.",
      "other": "Python stopped at the line named above. Check every bracket and speech mark on it."
     },
     "sendLabel": "Send",
@@ -595,7 +595,7 @@
      "QQTESTTWO"
     ],
     "stopLabel": "Running out of time? Click here to carry on with the rest of the lesson.",
-    "help": "Watch the film, then press Start writing. Type your program, or click a ready-made line and change its words. Do not type real names.\n\nPick easy questions, because another pupil will answer them. Press RUN my bot and answer your bot's questions. If Python stops, read the console.",
+    "help": "Watch the film, then press Start writing. Type your program, or click a ready-made line and change its words. Do not type real names.\n\nPick easy questions, because another pupil will answer them. Press Run my bot and answer your bot's questions. If Python stops, read the console.",
     "builds": [
      {
       "id": "mybot",
@@ -617,7 +617,7 @@
         "line": "print(\"Reply here, \" + answer1 + \", more here.\")"
        },
        {
-        "label": "One line that uses BOTH answers",
+        "label": "One line that uses both answers",
         "line": "print(\"Verdict: \" + answer1 + \" and \" + answer2 + \" — that is a good pair.\")"
        }
       ],
@@ -645,13 +645,13 @@
         "id": "stores",
         "probe": "echoes",
         "label": "It keeps each answer in its own box.",
-        "nudge": "If both input( ) lines use the same box name, the second answer replaces the first. Use two names."
+        "nudge": "Do both input( ) lines use the same box name? Then the second answer replaces the first. Use two names."
        },
        {
         "id": "verdict",
         "probe": "joins",
         "label": "Its last line uses both answers.",
-        "nudge": "Look at your last print line. Both box names must be in it, with a + on each side to stick them onto the words."
+        "nudge": "Check your last print line has both box names. Each needs a + on each side to stick it onto the words."
        }
       ],
       "shape": [
@@ -660,7 +660,7 @@
        "print( a reply using <box 1> )",
        "<box 2> = input( question two )",
        "print( a reply using <box 2> )",
-       "print( a verdict using <box 1> AND <box 2> )"
+       "print( a verdict using <box 1> and <box 2> )"
       ],
       "matchedSay": "It works, and every word in it is yours. This is the bot the next screen hands to somebody else.",
       "notYetSay": "Your bot is not doing every job yet. The list at the top shows which. Read the console too.",
@@ -669,17 +669,17 @@
       "planLabel": "Three jobs"
      }
     ],
-    "waitingSay": "Your bot is waiting for your answer. Type it in The conversation, just below RUN. Then press Send.",
+    "waitingSay": "Your bot is waiting for your answer. Type it in The conversation, just below the Run my bot button. Then press Send.",
     "matchedAllLabel": "EVERY JOB IS WORKING",
     "doneLabel": "done",
     "startLabel": "Start writing",
-    "runDiedSay": "Your program stopped before the end, so the job list did not change. Read the console, then press RUN again.",
+    "runDiedSay": "Your program stopped before the end, so the job list did not change. Read the console, then press Run my bot again.",
     "notCheckedLabel": "could not be checked",
     "job": "Write a bot that asks two questions, keeps both answers, then uses both.",
     "showMe": [
      "Read the three jobs and watch the film.",
      "Click Start writing, then type your bot.",
-     "Click RUN my bot and answer it."
+     "Click Run my bot and answer it."
     ]
    }
   },
@@ -703,7 +703,7 @@
     ],
     "beginLabel": "Open the workshop door",
     "phaseCount": 4,
-    "finishLabel": "Running out of time? Click here to leave the Swap and carry on with the rest of the lesson.",
+    "finishLabel": "Running out of time? Click here to leave the Swap and carry on with the lesson.",
     "sideAfterMs": 8000,
     "handingSay": "Sending your bot across…",
     "handoffFailSay": "Your bot could not be sent. Nothing is lost. Try again in a moment.",
@@ -790,7 +790,7 @@
      "trioHoldHead": "You are one of the last three.",
      "trioHoldSay": "An odd number of pupils are left, so the last three work together. You are waiting for the third pupil.",
      "waitLongSay": "Waiting a while? Press the button below to test your own bot instead.",
-     "leaveLabel": "Running out of time? Click here to leave the Swap and carry on with the rest of the lesson.",
+     "leaveLabel": "Running out of time? Click here to leave the Swap and carry on with the lesson.",
      "leaveSay": "You keep everything you have already earned. The only thing you miss is the Swap itself, and its badge.",
      "pairKicker": "PARTNER FOUND",
      "pairTitle": "You have a partner.",
@@ -806,9 +806,9 @@
      "matchButton": "Start the Swap",
      "soloKicker": "ON YOUR OWN",
      "soloTitle": "Nobody left to swap with.",
-     "soloLine": "Nobody is free to swap with you. Test your OWN bot, then write the report yourself.",
+     "soloLine": "Nobody is free to swap with you. Test your own bot, then write the report yourself.",
      "soloButton": "Test my own bot",
-     "monitorBanner": "YOUR TEACHER CAN READ EVERY MESSAGE THAT GOES BETWEEN YOU.",
+     "monitorBanner": "Your teacher can read every message that goes between you.",
      "chatPlaceholder": "Message your partner…",
      "chatSend": "Send",
      "meWho": "You",
@@ -830,8 +830,8 @@
      "typingMs": 800,
      "replyLabel": "Say something back",
      "sendLabel": "Say it",
-     "open": "Right, this waiting's a bit awkward, and I don't like silence. I'm Fred, and I'm a chatbot, so I'm not real. What should I call you? Make a name up — don't use your real one.",
-     "nameEcho": "\"{you}\". Right, I'm going to say that a few times in my head so I remember it. {you}. {you}. Grand. That's you now.",
+     "open": "Right, this waiting's a bit awkward. I don't like silence. I'm Fred, a chatbot, so I'm not real. What should I call you? Make a name up — not your real one.",
+     "nameEcho": "\"{you}\". Right, I will say that name a few times to remember it. {you}. {you}. There. Now I know what to call you.",
      "lines": [
       "I'll be honest with you, {name}, I don't know what to do with that. I'm going to keep talking anyway.",
       "I have a handful of sentences and a lot of confidence.",
@@ -841,7 +841,7 @@
       "Am I doing chatting? I feel like I might be doing chatting."
      ],
      "echo": [
-      "\"{you}\". Wow. I'm going to think about that for the rest of my life, which is about ninety more seconds.",
+      "\"{you}\". Wow. I will think about that name for the rest of my life. My life is very short.",
       "\"{you}\", you say. Bold. I respect it. I don't understand it.",
       "Hold on — \"{you}\"? That's the best thing anybody has typed at me all day.",
       "I'm writing \"{you}\" down. On nothing. With nothing. I have no hands."
@@ -874,35 +874,35 @@
     "kicker": "Extra jobs",
     "title": "The Workshop's extra jobs",
     "intro": "These three jobs are extra. They carry no points, and nothing is saved.",
-    "reviewIntro": "**You have already finished this lesson.** These jobs still work, so you can come back and try them any time.",
+    "reviewIntro": "**You have already finished this lesson.** The extra jobs are still here. You can come back and try them any time.",
     "finishLabel": "Running out of time? Click here to carry on with the rest of the lesson.",
     "backLabel": "Back to the extra jobs",
     "doneTick": "job done",
-    "runLabel": "RUN this program",
-    "howLine": "Move the lines you need into **Your program**, fill in every gap, then press RUN.",
+    "runLabel": "Run this program",
+    "howLine": "Move the lines you need into **Your program**. Fill in every gap, then press Run this program.",
     "trayLabel": "The lines",
     "progLabel": "Your program",
     "trayEmpty": "Every line has been moved across.",
     "progEmpty": "Nothing here yet — click or drag a line across from The lines.",
-    "lockedNote": "You can click RUN this program once there is a line in Your program.",
-    "blankEmptySay": "One of the gaps is still empty. Type something into it, then press RUN again.",
+    "lockedNote": "You can click Run this program once there is a line in Your program.",
+    "blankEmptySay": "One of the gaps is still empty. Type something into it, then press Run this program again.",
     "matchedLabel": "IT WORKS",
     "notYetLabel": "NOT WORKING YET",
     "matchedSay": "That works.",
     "notYetSay": "Your program is not working yet. If this card shows the lines to print, compare them with the console. Find the first line that is different. If Python stopped, read the console.",
-    "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
+    "staleSay": "You have changed the program since you last ran it. Press Run this program again to check it.",
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Press RUN when you are ready.",
+     "idle": "Nothing has run yet. Press Run this program when you are ready.",
      "running": "Running your program…",
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load. Wait a moment, then press RUN again."
+     "offline": "Python did not load. Wait a moment, then press Run this program again."
     },
     "chatLabels": {
      "title": "The conversation",
-     "idle": "Nothing has been said yet. Press RUN to start the conversation.",
+     "idle": "Nothing has been said yet. Press Run this program to start the conversation.",
      "botWho": "The bot",
      "userWho": "You",
      "replyLabel": "Your reply",
@@ -911,14 +911,14 @@
     "errorWords": {
      "name": "Python does not know a box (a variable) with that name. Check that it is spelled the same as the box name further up.",
      "type": "The + sign can only join words to words. Put the number inside speech marks.",
-     "badinput": "Python could not read that line at all. Check the speech marks come in pairs, the brackets come in pairs, and the line starts at the left with no spaces in front of it.",
+     "badinput": "Python could not read that line at all. Check that speech marks and brackets come in pairs. The line must start at the left, with no spaces in front.",
      "eof": "Something was opened on that line and never closed. Look for a bracket or a speech mark with no partner.",
      "unindent": "Every line in this program must start at the far left. Take out the spaces at the start of the line.",
-     "timelimit": "Your program ran too long, so it was stopped. Press RUN again. If it happens twice, ask for help.",
+     "timelimit": "Your program ran too long, so it was stopped. Press Run this program again. If it happens twice, ask for help.",
      "other": "Python stopped at the line named above. Check every bracket and speech mark on it."
     },
     "sendLabel": "Send",
-    "help": "There are three extra jobs. None of them is marked or saved. Pick one, or click Running out of time? at the bottom. If you leave a job half done, it starts again next time.",
+    "help": "There are three extra jobs. None is marked or saved. Pick one, or click Running out of time? at the bottom. A job left half done starts again next time.",
     "builds": [
      {
       "id": "j2x3-fourth",
@@ -926,12 +926,12 @@
       "check": {
        "kind": "clean",
        "usesReplies": true,
-       "repliesSay": "Your bot did not print the answer you typed. The line weekend = \"your weekend\" is the mistake. It swaps your answer for other words. Put that line back on the left. Keep the line with input( )."
+       "repliesSay": "Your bot did not print your answer. The line weekend = \"your weekend\" is the mistake. It swaps your answer for other words. Put it back on the left. Keep the input( ) line."
       },
       "title": "Job 1 — a bot that asks about the weekend",
       "whiff": "One question, one reply, all your own words.",
-      "goalLine": "Build a small bot that asks one question about the weekend and replies using the answer.",
-      "brief": "These are the same three jobs as always: ask, keep the answer in a box (a variable), and reply.",
+      "goalLine": "Build a bot that asks one weekend question, then replies using the answer.",
+      "brief": "It does the same three jobs as always. It asks, keeps the answer in a box (a variable), and replies.",
       "lines": [
        {
         "t": "print(\"____\")",
@@ -984,8 +984,8 @@
         "t": "weekend = \"your weekend\""
        }
       ],
-      "matchedSay": "It works. You have done ask, keep and reply again, and this time every word in it is your own.",
-      "runCheckedSay": "You chose your bot's words, so this card cannot check them. Press RUN and read what your bot says.",
+      "matchedSay": "It works. Your bot asked a question and kept the answer. Then it replied using the answer. This time every word is your own.",
+      "runCheckedSay": "You chose your bot's words, so this card cannot check them. Press Run this program and read what your bot says.",
       "example": {
        "lead": "Here is one way your bot could talk. Somebody else wrote these words:",
        "lines": [
@@ -1038,7 +1038,7 @@
       },
       "title": "Job 3 — the neater way to join words",
       "whiff": "A shortcut real Python programmers use every day.",
-      "goalLine": "Print the same sentence twice: once the way you know, and once the neater way.",
+      "goalLine": "Print one sentence twice: the way you know, then the neater way.",
       "brief": "Here is a shorter way to put a box (a variable) inside a message. Put an f before the speech marks. Write the box name inside curly brackets { }. One of the four lines has no f, so leave it out. Build the other three.",
       "lines": [
        {
@@ -1058,21 +1058,21 @@
        "I support Down.",
        "I support Down."
       ],
-      "matchedSay": "Both lines print the same thing. The second one is called an f-string, and you will meet it again next year."
+      "matchedSay": "Both lines print the same thing. The second one is called an f-string. You will meet it again next year."
      }
     ],
-    "waitingSay": "Your bot is waiting for your answer. Type it in The conversation, just below RUN. Then press Send.",
+    "waitingSay": "Your bot is waiting for your answer. Type it in The conversation, just below the Run this program button. Then press Send.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
     "targetLead": "This is what your program should print:",
-    "runDiedSay": "Your program stopped before the end. Read the console to see why, then press RUN again.",
+    "runDiedSay": "Your program stopped before the end. Read the console to see why, then press Run this program again.",
     "notCheckedLabel": "could not be checked",
     "allDoneLabel": "All three jobs are done — carry on with the lesson",
     "allDoneSay": "**All three jobs are done.** Nothing here was marked or saved. There is nothing left to do here.",
     "job": "Try an extra job if you have time. You do not have to.",
     "showMe": [
      "Click a job in the list to open it.",
-     "Build it, then click RUN this program.",
+     "Build it, then click Run this program.",
      "To try another job, click Back to the extra jobs."
     ]
    }
@@ -1099,7 +1099,7 @@
       ]
      }
     ],
-    "help": "There is one marked question. You see if you were right at the end of the lesson. Your result shows after the part called How did it go?",
+    "help": "There is one marked question. Your result shows at the end of the lesson. You will see it after the part called “How did it go?”",
     "job": "Answer one marked question on your own.",
     "showMe": [
      "Click Ready.",
@@ -1114,8 +1114,8 @@
    "title": "How did it go?",
    "minutes": 2,
    "config": {
-    "alreadyFiled": "You have already sent this to your teacher. You can read back through it as often as you like, and nothing you click now will change what you sent.",
-    "offlineSay": "The internet has dropped out. Your answers are saved on this computer and will send on their own when it comes back. The lesson is finished.",
+    "alreadyFiled": "You have already sent this to your teacher. You can read it back as often as you like. Nothing you click now changes what you sent.",
+    "offlineSay": "The internet has dropped out. Your answers are saved on this computer. They will send themselves when it comes back. The lesson is finished.",
     "statements": [
      "I can ask a question and keep the answer.",
      "I can print a sentence with somebody's answer in it.",
@@ -1123,7 +1123,7 @@
     ],
     "difficulty": true,
     "comment": true,
-    "help": "Under each sentence, click the button that says how today really went. Then, at the bottom of the screen, click the button that says how hard the hour felt. The comment box goes to your teacher and nobody else. Everyone fills this in before they leave.",
+    "help": "Under each sentence, click the button that says how today really went. At the bottom, click the button for how hard the hour felt. The comment box goes to your teacher and nobody else. Everyone fills this in before they leave.",
     "job": "Tell your teacher honestly how today went.",
     "showMe": [
      "Click one button under each sentence.",
@@ -1134,5 +1134,5 @@
    }
   }
  ],
- "keysEnc": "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"
+ "keysEnc": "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"
 }

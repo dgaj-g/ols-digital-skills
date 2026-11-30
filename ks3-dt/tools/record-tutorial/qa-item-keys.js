@@ -47,7 +47,7 @@ const ctrl = (ok, m) => { console.log((ok ? '  CTRL  ' : '  FAIL  ') + m); if (!
 const SCORING_ENGINES = ['diagnostic', 'items', 'quiz', 'exit'];
 /* an item that declares itself unmarkable. The declaration is the pupil-facing
    sentence itself, so this cannot drift away from what she is told. */
-const isConfidence = (it) => /^\s*NO RIGHT ANSWER/i.test(String(it.stem || ''));
+const isConfidence = (it) => /^\s*(?:there is\s+)?no right answer/i.test(String(it.stem || ''));
 
 function lessons() {
   const idx = JSON.parse(fs.readFileSync(path.join(SRC, 'index.json'), 'utf8'));

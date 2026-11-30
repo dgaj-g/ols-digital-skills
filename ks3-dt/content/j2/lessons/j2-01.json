@@ -25,7 +25,7 @@
      "First, a quick look around this website."
     ],
     "cta": "Set up my workbench",
-    "help": "This card types itself out. Read it, then press the button at the bottom. The Google screens you clicked through only come the first time you sign in. Nothing here is marked.",
+    "help": "Wait for the card to finish typing, then click the button at the bottom. You only see the Google screens the first time you sign in. Nothing here is marked.",
     "job": "Read the welcome, then click Set up my workbench.",
     "showMe": [
      "Read the words as they appear.",
@@ -78,7 +78,7 @@
       "confirm": "I opened my Kit Locker and saw what is in it"
      }
     ],
-    "help": "Work down the steps one at a time. Each one says exactly what to click and what you should see when it worked. Tick the box under a step once you have done it, and the next step appears. If you cannot find something, ask the pupil beside you where they clicked.",
+    "help": "Work down the steps one at a time. Each step says what to click and what you should see. When you have done a step, click the button under it. Then the next step appears. If you cannot find something, ask the pupil beside you where they clicked.",
     "job": "Find five things on this website, one step at a time.",
     "showMe": [
      "Click Start, then read the first step.",
@@ -122,14 +122,14 @@
     "scoreAll": "You found all {total} of them.",
     "scoreSome": "You found {found} of the {total} things that break a rule. The rest are named below.",
     "begin": "Start the inspection",
-    "help": "Click a station to flag it. Click it again to take the flag off. Nothing is judged until you press File my inspection report. A wrong flag costs you nothing. After you file, each station says what was wrong, or that it was fine. If someone sits beside you, talk it over, then file your own report.",
+    "help": "Click a station to flag it. Click it again to take the flag off. Nothing is judged until you click File my inspection report. A wrong flag costs you nothing. Each station then says what was wrong, or that it was fine. If someone sits beside you, talk it over. Then file your own report.",
     "scenes": [
      {
       "tab": "SCENE 1 OF 4",
       "title": "An ICT room, straight after a lesson",
-      "lead": "The class has just left. Five stations. Some of them were put back the way the room rules ask, and some of them were not.",
+      "lead": "The class has just left. There are five stations. Some were left the way the room rules ask. Some were not.",
       "art": "assets/img/j2/inspection-1.svg",
-      "alt": "A school ICT room bench with five computer stations. One station has a drink can standing beside the keyboard. One has a screen still signed in with somebody's work open. One has headphones, papers and a memory stick left out and its chair pushed back. The other two are tidy, with their screens off and their chairs in.",
+      "alt": "A bench in a school ICT room has five computer stations. One station has a drink can standing beside the keyboard. One has a screen still signed in with somebody's work open. One has headphones, papers and a memory stick left out. Its chair is not pushed in. The other two are tidy, with their screens off and their chairs in.",
       "noneYet": "Nothing flagged yet. If you think the room is fine, you can file an empty report.",
       "fileLabel": "File my inspection report",
       "fileNote": "Filing tells you which rule each flag breaks, and shows you anything you missed. A flag on a station that is fine costs you nothing.",
@@ -155,7 +155,7 @@
         "h": 72,
         "name": "Station 2",
         "breaks": "no food or drink",
-        "rule": "This breaks the rule about food and drink. A can of fizzy drink is standing right beside the keyboard, and one knock ruins the machine underneath it."
+        "rule": "This breaks the rule about food and drink. A can of fizzy drink is right beside the keyboard. One knock could ruin the machine."
        },
        {
         "x": 40.75,
@@ -164,7 +164,7 @@
         "h": 72,
         "name": "Station 3",
         "breaks": "sign out every time",
-        "rule": "This breaks the rule about signing out. The screen is still signed in and somebody's work is open, so the next person to sit down is using her account."
+        "rule": "This breaks the rule about signing out. The screen is still signed in, with somebody's work open. Anyone who sits down next could use that person's account."
        },
        {
         "x": 60.75,
@@ -173,7 +173,7 @@
         "h": 72,
         "name": "Station 4",
         "breaks": "chair in, area tidy",
-        "rule": "This breaks the rule about leaving your area tidy. Headphones, papers and a memory stick have been left out, and the chair has not been pushed in."
+        "rule": "This breaks the rule about leaving your area tidy. Headphones, papers and a memory stick are left out. The chair has not been pushed in."
        },
        {
         "x": 80.75,
@@ -190,9 +190,9 @@
      {
       "tab": "SCENE 2 OF 4",
       "title": "The same room, a different class",
-      "lead": "Look along the row again. This class left three things behind, and one of them is not up beside the machines at all.",
+      "lead": "Look along the row again. This class left three things behind. One of them is not up beside the machines at all.",
       "art": "assets/img/j2/inspection-2.svg",
-      "alt": "A school ICT room bench with five computer stations. One station has a sports bottle of juice standing beside the keyboard. One has a lead pulled out of the back of the machine, hanging down under the bench with the plug on the end of it. One has a bag dumped on its chair, which is pushed back. The other two are tidy, with their screens off and their chairs in.",
+      "alt": "A bench in a school ICT room has five computer stations. One station has a sports bottle of juice standing beside the keyboard. One has a lead pulled out of the back of the machine. The lead hangs under the bench, with the plug on the end. One has a bag dumped on its chair. The chair is not pushed in. The other two are tidy, with their screens off and their chairs in.",
       "noneYet": "Nothing flagged yet. Remember you can file an empty report if you think the room is fine.",
       "fileLabel": "File my inspection report",
       "fileNote": "A flag on a station that is fine still costs you nothing.",
@@ -227,7 +227,7 @@
         "h": 72,
         "name": "Station 3",
         "breaks": "respect the equipment",
-        "rule": "This breaks the rule about respecting the equipment. A lead has been pulled out of the back of the machine and left hanging under the bench with the plug on the end of it. Nobody should be unplugging anything."
+        "rule": "This breaks the rule about respecting the equipment. A lead has been pulled out of the back of the machine. It is hanging under the bench with the plug on the end. Nobody should unplug anything."
        },
        {
         "x": 60.75,
@@ -236,7 +236,7 @@
         "h": 72,
         "name": "Station 4",
         "breaks": "chair in, area tidy",
-        "rule": "This breaks the rule about leaving your area tidy. A bag has been dumped on the chair, which is why the chair could not be pushed in."
+        "rule": "This breaks the rule about leaving your area tidy. The chair could not be pushed in, because a bag was dumped on it."
        },
        {
         "x": 80.75,
@@ -253,9 +253,9 @@
      {
       "tab": "SCENE 3 OF 4",
       "title": "Getting harder",
-      "lead": "Only two things are wrong in this one, and neither of them is as loud as a drink can. Take your time.",
+      "lead": "Only two things are wrong in this room. Neither is as easy to spot as a drink can. Take your time.",
       "art": "assets/img/j2/inspection-3.svg",
-      "alt": "A school ICT room bench with five computer stations. One station has three keys off its keyboard, lying beside it, with nothing on the machine to say so. One has a screen still signed in with somebody's work open. The other three are tidy, with their screens off and their chairs in.",
+      "alt": "A bench in a school ICT room has five computer stations. One station has three keys off its keyboard, lying beside it. Nothing on the machine says the fault has been reported. One has a screen still signed in with somebody's work open. The other three are tidy, with their screens off and their chairs in.",
       "noneYet": "Nothing flagged yet.",
       "fileLabel": "File my inspection report",
       "fileNote": "Take a proper look at every station before you file this one.",
@@ -281,7 +281,7 @@
         "h": 72,
         "name": "Station 2",
         "breaks": "report a fault",
-        "rule": "This breaks the rule about reporting faults. Three keys are off the keyboard and lying loose beside it, and there is nothing on the machine to say anyone has told a teacher. A fault nobody reports is a fault nobody fixes."
+        "rule": "This breaks the rule about reporting faults. Three keys are off the keyboard, lying loose beside it. Nothing on the machine says anyone has told a teacher. If nobody reports a fault, nobody fixes it."
        },
        {
         "x": 40.75,
@@ -300,7 +300,7 @@
         "h": 72,
         "name": "Station 4",
         "breaks": "sign out every time",
-        "rule": "This breaks the rule about signing out. The chair is in and the bench is clear, so it looks tidy, but the screen is still signed in with somebody's work on it."
+        "rule": "This breaks the rule about signing out. The chair is in and the bench is clear, so it looks tidy. But the screen is still signed in, with somebody's work on it."
        },
        {
         "x": 80.75,
@@ -317,9 +317,9 @@
      {
       "tab": "SCENE 4 OF 4",
       "title": "The last one, and the sneakiest",
-      "lead": "A screen that is lit is not the same thing as a screen somebody has left signed in. Read what is actually ON each screen before you decide.",
+      "lead": "Read what is actually on each screen before you decide. A screen can be switched on with nobody signed in.",
       "art": "assets/img/j2/inspection-4.svg",
-      "alt": "A school ICT room bench with five computer stations. One station is lit and showing its sign-in box, with nobody's work on it. One has a crisp packet tucked in behind the monitor. One has a screen still signed in with somebody's work open. The other two are tidy, with their screens off.",
+      "alt": "A bench in a school ICT room has five computer stations. One station is lit and shows its sign-in box. Nobody's work is on it. One has a crisp packet tucked in behind the monitor. One has a screen still signed in with somebody's work open. The other two are tidy, with their screens off.",
       "noneYet": "Nothing flagged yet.",
       "fileLabel": "File my inspection report",
       "fileNote": "A lit screen is not automatically a problem. What matters is whose work is on it.",
@@ -335,8 +335,8 @@
         "h": 72,
         "name": "Station 1",
         "breaks": null,
-        "clearSay": "This one is fine, and it is the one that catches people out. The screen is on, but look at what is on it: the sign-in box, and nobody's work. That means the last person DID sign out, and a machine being awake breaks no rule.",
-        "okSay": "Good judgement. This screen is on, but it is showing the sign-in box, which means the last person DID sign out. The machine being awake is not against any rule, and you were right to leave it."
+        "clearSay": "This one is fine, but many people flag it. The screen is on, but it only shows the sign-in box. The last person did sign out. A screen that is on breaks no rule.",
+        "okSay": "Good judgement. This screen is on, but it shows the sign-in box. So the last person did sign out. A screen that is on breaks no rule. You were right to leave it."
        },
        {
         "x": 20.75,
@@ -355,7 +355,7 @@
         "h": 72,
         "name": "Station 3",
         "breaks": "no food or drink",
-        "rule": "This breaks the rule about food and drink. A crisp packet has been pushed in behind the monitor, where somebody hoped it would not be spotted. Crumbs in a keyboard are exactly as bad as spilled juice."
+        "rule": "This breaks the rule about food and drink. A crisp packet has been hidden behind the monitor. Crumbs in a keyboard are as bad as spilled juice."
        },
        {
         "x": 60.75,
@@ -374,7 +374,7 @@
         "h": 72,
         "name": "Station 5",
         "breaks": "sign out every time",
-        "rule": "This breaks the rule about signing out. This is the one that is really still signed in: there is a name at the top and somebody's work underneath it."
+        "rule": "This breaks the rule about signing out. This screen really is still signed in. There is a name at the top and somebody's work underneath."
        }
       ]
      },
@@ -383,12 +383,12 @@
       "skipLabel": "Stop here instead",
       "tab": "EXTRA CHALLENGE · THE HARD INSPECTION",
       "title": "The Hard Inspection",
-      "lead": "The four scenes are done. This fifth one is the extra challenge and you do not have to do it. It is a harder room: everything you have already learned is in it, plus one station that LOOKS wrong and is not. Have a go if you want one, or press Stop here instead and move on with the lesson. Nothing is taken off you either way.",
+      "lead": "The four scenes are done. This fifth room is an extra challenge, and it is harder. It uses everything you have learned so far. One station looks wrong but is not. You do not have to do it. To move on with the lesson, click Stop here instead. Nothing is taken off you either way.",
       "art": "assets/img/j2/inspection-5.svg",
-      "alt": "A school ICT room bench with five computer stations. One station has a cracked screen with a REPORTED tag taped to its monitor. One has a crisp packet tucked in behind the monitor. One is completely tidy except that its screen is still signed in. One has a memory stick left lying beside its keyboard. The first station is tidy with its screen off.",
+      "alt": "A bench in a school ICT room has five computer stations. The first station is lit and shows its sign-in box. Nobody's work is on it. One has a cracked screen with a REPORTED tag taped to its monitor. One has a bottle of water half hidden behind the monitor. One is completely tidy, except that its screen is still signed in. One has a memory stick left lying beside its keyboard.",
       "noneYet": "Nothing flagged yet. Read every station before you file this one.",
       "fileLabel": "File my inspection report",
-      "fileNote": "One station here is broken AND is keeping the rules. Work out which, and why.",
+      "fileNote": "One station here is broken but is still keeping the rules. Work out which one, and why.",
       "reportTitle": "Your inspection report",
       "nextLabel": "Finish the challenge",
       "xpPerFlag": 1,
@@ -401,8 +401,8 @@
         "h": 72,
         "name": "Station 1",
         "breaks": null,
-        "clearSay": "This one is fine — and you knew why before you checked. The screen is on, but look at what is on it: the sign-in box. Nobody is signed in, and nobody's work is open. A screen at the sign-in box is a screen that has been signed out of properly.",
-        "okSay": "This one is fine — and you knew why before you checked. The screen is on, but look at what is on it: the sign-in box. Nobody is signed in, and nobody's work is open. A screen at the sign-in box is a screen that has been signed out of properly."
+        "clearSay": "This one is fine. The screen is on, but it only shows the sign-in box. So the last person signed out properly.",
+        "okSay": "You were right to leave this one. The screen is on, but it only shows the sign-in box. So the last person signed out properly."
        },
        {
         "x": 20.75,
@@ -411,8 +411,8 @@
         "h": 72,
         "name": "Station 2",
         "breaks": null,
-        "clearSay": "This is the one that looks wrong and is not. The screen really is cracked, but the rule is to REPORT a fault to your teacher, and somebody has: there is a REPORTED tag taped to the monitor. A broken machine that has been reported is a rule kept, not a rule broken.",
-        "okSay": "You were right to leave this one. The screen is cracked, but the rule is to report a fault, and somebody has: there is a REPORTED tag taped to the monitor."
+        "clearSay": "This one looks wrong but is not. The screen is cracked, but somebody has reported it to the teacher. A tag saying REPORTED is taped to the monitor. Reporting the fault keeps the rule.",
+        "okSay": "You were right to leave this one. The screen is cracked, but somebody has reported it, as the rule asks. A tag saying REPORTED is taped to the monitor."
        },
        {
         "x": 40.75,
@@ -421,7 +421,7 @@
         "h": 72,
         "name": "Station 3",
         "breaks": "no food or drink",
-        "rule": "This breaks the rule about food and drink. A bottle of water is standing right beside the machine, half hidden behind the monitor. Water and computers do not mix, and a lid is no help once the bottle is knocked over."
+        "rule": "This breaks the rule about food and drink. A bottle of water is half hidden behind the monitor. Water can ruin a computer. A lid is no help once the bottle is knocked over."
        },
        {
         "x": 60.75,
@@ -430,7 +430,7 @@
         "h": 72,
         "name": "Station 4",
         "breaks": "sign out every time",
-        "rule": "This breaks the rule about signing out. Everything else about this station is perfect, which is exactly why it is easy to walk past."
+        "rule": "This breaks the rule about signing out. Everything else about this station is perfect, so it is easy to miss."
        },
        {
         "x": 80.75,
@@ -439,7 +439,7 @@
         "h": 72,
         "name": "Station 5",
         "breaks": "chair in, area tidy",
-        "rule": "This breaks the rule about leaving your area tidy. A memory stick has been left lying beside the keyboard, and whoever owns it has walked out without it."
+        "rule": "This breaks the rule about leaving your area tidy. A memory stick has been left beside the keyboard. Whoever owns it has walked out without it."
        }
       ]
      }
@@ -477,7 +477,7 @@
     "items": [
      {
       "id": "j2s-01",
-      "stem": "A robot is told to take three steps forward, then turn left, then take two more steps forward. What would change if it turned left FIRST and then took all five steps?",
+      "stem": "A robot takes three steps forward, turns left, then takes two more steps. What would change if it turned left first, then took all five steps?",
       "options": [
        "It would end up somewhere different",
        "It would end up in exactly the same place",
@@ -488,7 +488,7 @@
      {
       "id": "j2s-02",
       "matched": true,
-      "stem": "A program keeps a score. It runs these three instructions in order: set the score to 5, add 3 to the score, then set the score to 4. What is in the score at the end?",
+      "stem": "A program keeps a score. It sets the score to 5. Then it adds 3. Then it sets the score to 4. What is the score at the end?",
       "options": [
        "4",
        "12",
@@ -499,7 +499,7 @@
      {
       "id": "j2s-03",
       "matched": true,
-      "stem": "A program says: IF the temperature is under 10, show a coat picture. OTHERWISE, show a sun picture. The temperature is 14. What does the program show?",
+      "stem": "A program says: if the temperature is under 10, show a coat picture. Otherwise, show a sun picture. The temperature is 14. What does it show?",
       "options": [
        "The sun picture",
        "The coat picture",
@@ -530,9 +530,9 @@
      {
       "id": "j2s-06",
       "matched": true,
-      "stem": "Two people draw a bar chart from the very same set of numbers. On one chart the bars all look about the same height. On the other, one bar towers over the rest. What has most likely been done to the second chart?",
+      "stem": "Two pupils draw bar charts of the same numbers. On the first, the bars look about the same height. On the second, one bar is far taller than the others. What was most likely done to the second chart?",
       "options": [
-       "Its scale starts part way up instead of at zero, so only the tops of the bars are shown",
+       "Its scale starts above zero, so only the tops of the bars show",
        "It was drawn bigger, so everything on it looks taller",
        "Its bars were put in a different order",
        "Its tallest bar was given a brighter colour"
@@ -541,7 +541,7 @@
      {
       "id": "j2s-07",
       "matched": true,
-      "stem": "Your class types every pupil's home address into one list. Two pupils live at the same house: one types 'Ardmore Road', the other types 'ardmore rd'. What problem does that cause?",
+      "stem": "Your class types every pupil's home address into one list. Two pupils live in the same house. One types 'Ardmore Road' and the other types 'ardmore rd'. What problem does that cause?",
       "options": [
        "The computer treats them as two different addresses, even though they are one house",
        "The list will not let the second pupil type anything",
@@ -551,7 +551,7 @@
      },
      {
       "id": "j2s-08",
-      "stem": "You have a list of every pupil in the school. You want the ones in J2 AND on the netball team. What do you have to do?",
+      "stem": "You have a list of every pupil in the school. You want the J2 pupils who are on the netball team. What do you have to do?",
       "options": [
        "Check both things at once, and keep only the rows where both are true",
        "Keep everyone in J2",
@@ -572,7 +572,7 @@
      },
      {
       "id": "j2s-10",
-      "stem": "You are on a website and there is a small padlock in the address bar at the top. What does it tell you?",
+      "stem": "You are on a website. There is a small padlock in the address bar at the top. What does it tell you?",
       "options": [
        "What you type is scrambled on its way to the website",
        "The website is definitely safe to trust",
@@ -582,7 +582,7 @@
      },
      {
       "id": "j2s-11",
-      "stem": "Somebody copies a whole page of your project and hands it in as their own work. Which of these is closest to the truth?",
+      "stem": "Somebody copies a whole page of your project. They hand it in as their own work. Which of these is closest to the truth?",
       "options": [
        "They have used your work without permission, and there are laws about that",
        "It is fine, because it was on a computer",
@@ -593,7 +593,7 @@
      {
       "id": "j2s-12",
       "matched": true,
-      "stem": "A web page is built from two kinds of instruction. One kind says what each part IS: a heading, a paragraph, a picture. The other kind says how it LOOKS: the colours, the sizes, the spacing. If somebody changed ONLY the second kind, what would the page do?",
+      "stem": "A web page uses two kinds of instruction. One kind says what each part is, like a heading, paragraph or picture. The other kind says how each part looks, like its colours, sizes and spacing. If only the second kind changed, what would the page do?",
       "options": [
        "It would look different, but the same words and pictures would still be there",
        "The words would change as well",
@@ -602,7 +602,7 @@
       ]
      }
     ],
-    "help": "Twelve quick questions, and nothing here is marked. You will not be told right or wrong, on purpose: this is a record of where you are starting from, and it is only useful if it is honest. Pick the answer that seems most likely and move on. If you do not know, guess and keep going.",
+    "help": "Nothing here is marked, and you are not told right or wrong. Your Snapshot records where you are starting from, so answer honestly. Pick the answer that seems most likely. If you do not know, guess and move on.",
     "job": "Answer twelve questions honestly. Nothing here is marked.",
     "showMe": [
      "Click Start my Snapshot.",
@@ -657,7 +657,7 @@
      },
      {
       "id": "j2w-4",
-      "stem": "In the last room you inspected, one screen was switched on and showing the sign-in box, with nobody's work on it. Why was that station keeping the rules?",
+      "stem": "In the last room you inspected, one screen was on. It showed the sign-in box, with nobody's work open. Why was that station keeping the rules?",
       "options": [
        "Because the last person had signed out, which is all the rule asks",
        "Because a screen that is on never breaks a rule",
@@ -669,7 +669,7 @@
       "id": "j2w-5",
       "stem": "What was the Skills Snapshot for?",
       "options": [
-       "To record what you can do now, so you can see how far you come by June",
+       "To record what you can do now, then compare at the end of the year",
        "To give you a mark for your report",
        "To decide which lessons you are allowed to do",
        "To test what you learned this hour"
@@ -686,7 +686,7 @@
       ]
      }
     ],
-    "help": "Six questions about this hour only. Each one is marked the moment you click, and you are told why. Nothing here is about anything you have not done today.",
+    "help": "There are six questions about today's lesson only. Each one is marked as soon as you click, and you are told why.",
     "job": "Answer six marked questions about this hour.",
     "showMe": [
      "Click Start.",
@@ -714,7 +714,7 @@
     "allDoneLabel": "Finish the rest of the lesson",
     "allDoneSay": "You have done every extra job.",
     "job": "Try an extra job if you have time. You do not have to.",
-    "help": "Each job is five questions. Click an answer and you are told straight away if it is right, and why. You can stop at any time.",
+    "help": "Each job has five questions. Click an answer to see straight away if it is right, and why. You can stop at any time.",
     "showMe": [
      "Click a job in the list to open it.",
      "Click an answer, read the reason, then click Next.",
@@ -825,7 +825,7 @@
        },
        {
         "id": "x2sk-5",
-        "stem": "The rule is: IF the score is greater than 10, show 'Winner', ELSE show 'Keep going'. The score is 10. What is shown?",
+        "stem": "The rule is: if the score is greater than 10, show 'Winner'. Otherwise, show 'Keep going'. The score is 10. What is shown?",
         "options": [
          "Keep going",
          "Winner",
@@ -862,7 +862,7 @@
        },
        {
         "id": "x2ss-3",
-        "stem": "A text from a number you do not know says 'Is this you in this video?' with a link. What should you do?",
+        "stem": "A text comes from a number you do not know. It says 'Is this you in this video?' and has a link. What should you do?",
         "options": [
          "Do not click it — delete it or show an adult",
          "Click it to see the video",
@@ -997,7 +997,7 @@
       ]
      }
     ],
-    "help": "One question about this website itself, and this one IS marked. You are told whether you were right, and why, at the very end of the lesson — after the How did it go? screen.",
+    "help": "Answer one marked question about this website. The last screen of the lesson tells you if you were right. It comes after the screen called “How did it go?”",
     "job": "Answer one marked question on your own.",
     "showMe": [
      "Click Ready.",
@@ -1012,8 +1012,8 @@
    "title": "How did it go?",
    "minutes": 2,
    "config": {
-    "alreadyFiled": "This lesson report went to your teacher the first time — looking back through it never overwrites it.",
-    "offlineSay": "Your connection is playing up, so your answers are safe on this computer and will send by themselves. That is the lesson finished.",
+    "alreadyFiled": "Your answers on this screen went to your teacher the first time. Looking back at them does not change what you sent.",
+    "offlineSay": "Your connection has stopped, so your answers are saved on this computer. They send by themselves when it comes back. You have finished the lesson.",
     "statements": [
      "I know my way around this website.",
      "I know the DT room rules from the inspection.",
@@ -1021,7 +1021,7 @@
     ],
     "difficulty": true,
     "comment": true,
-    "help": "Click the button under each sentence that says how today really went, then the one that says how it felt. The comment box goes to your teacher and nobody else. Everyone finishes this screen before leaving — it is how your teacher hears from everyone, not just the loudest.",
+    "help": "Under each sentence, click the button that says how today really went. Then click Easy, Just right or Tricky to say how the whole lesson felt. You can also write in the comment box. Only your teacher reads it. Everyone finishes this screen before leaving. That way your teacher hears from everyone.",
     "job": "Tell your teacher honestly how today went.",
     "showMe": [
      "Click one button under each sentence.",

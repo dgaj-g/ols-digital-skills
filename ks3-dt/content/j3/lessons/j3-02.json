@@ -34,7 +34,7 @@
      "No Python is needed to start."
     ],
     "cta": "Start the film",
-    "help": "This card types itself out. Read it, then click Start the film. Today you print a call sheet: the one page a film crew works from. Nothing on this screen is marked.",
+    "help": "Read the words as they appear, then click Start the film. Today you print a call sheet, the one page a film crew works from. Nothing here is marked.",
     "job": "Read today’s call sheet, then click Start the film.",
     "showMe": [
      "Read the words as they appear.",
@@ -50,7 +50,7 @@
    "config": {
     "src": "assets/video/j3/j3-l2.mp4",
     "intro": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
-    "fallback": "If the film will not play, carry on — every idea in it is written again on the build cards. Tell whoever is in the room that the film would not play.",
+    "fallback": "If the film will not play, tell whoever is in the room. Then carry on. Every idea in the film is explained again in the builds that come next.",
     "chapters": [
      {
       "t": 0,
@@ -69,7 +69,7 @@
       "label": "Reading an error without fear"
      }
     ],
-    "help": "Press play, or click one of the four part buttons underneath the film to jump to that part. Everything the film shows is written again on the build cards, so you do not need to come back to it. Nothing here is marked.",
+    "help": "Click play, or click one of the four part buttons under the film. Everything in the film is explained again in the builds that come next. Nothing here is marked.",
     "job": "Watch the film about your first words in Python.",
     "showMe": [
      "Click play, or click a button under the film.",
@@ -91,54 +91,54 @@
    "config": {
     "kicker": "Badge 1 — the top of the call sheet",
     "title": "Make the console say it",
-    "intro": "Make the console print The target, letter for letter.",
+    "intro": "Match The target exactly.",
     "steps": [
-     "Build it, then press RUN.",
-     "NOT YET? Find the difference."
+     "Fill Your program, then click Run my program.",
+     "NOT YET? Compare the console with The target."
     ],
     "beginLabel": "Open the call sheet",
     "targetLead": "The target — make the console print exactly this",
     "trayLabel": "The lines",
     "progLabel": "Your program",
-    "runLabel": "RUN my program",
+    "runLabel": "Run my program",
     "howLine": "**How it works:** click or drag a line into **Your program**. Python runs the top line first.",
     "trayEmpty": "Every line is in your program.",
     "progEmpty": "Nothing here yet — drag or click a line across.",
-    "lockedNote": "Move at least one line into Your program, and the RUN button will turn on.",
+    "lockedNote": "Move at least one line into Your program. Then the Run my program button turns on.",
     "matchedLabel": "MATCHED",
     "notYetLabel": "NOT YET",
     "matchedSay": "The console printed exactly what The target shows.",
-    "notYetSay": "The console did not print what The target shows. Read what the console says, under your program. Then change one thing and press RUN again.",
-    "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
-    "blankEmptySay": "One of the gaps in your lines is still empty, so there is nothing for Python to print there. Click the gap, type into it, then press RUN.",
+    "notYetSay": "The console did not print what The target shows. Read what the console says, under your program. Then change one thing and click Run my program again.",
+    "staleSay": "You have changed the program since you last ran it. Click Run my program again to check it.",
+    "blankEmptySay": "One of the gaps in your lines is still empty. Python has nothing to print there. Click the gap, type into it, then click Run my program.",
     "nextBuildLabel": "Next build",
     "continueLabel": "Continue",
     "firstTryXp": 3,
     "firstTryXpCap": 6,
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Build your program, then press RUN.",
+     "idle": "Nothing has run yet. Build your program, then click Run my program.",
      "running": "Running your program…",
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load just now. Tell your teacher, and press RUN again in a moment."
+     "offline": "Python did not load just now. Tell your teacher, then click Run my program again in a moment."
     },
     "errorWords": {
-     "name": "Python does not know that name. The speech marks are already in the line, so type only the words into the gap, with no speech marks of your own.",
-     "syntax": "Python could not read that line. The speech marks are already in the line, so type only the words into the gap, with no speech marks of your own.",
-     "type": "You have tried to join a word to a number. The + cannot join those by itself — wrap the number in str( ) and then the + can join it on.",
+     "name": "Python does not know that name. The speech marks are already in the line. Type only the words into the gap, with no speech marks of your own.",
+     "syntax": "Python could not read that line. The speech marks are already in the line. Type only the words into the gap, with no speech marks of your own.",
+     "type": "You have tried to join a word to a number. The + cannot do that. Use the line that has str( ) in it. The str( ) wraps the number so the + can join it onto words.",
      "indent": "One of the lines has spaces at the front that should not be there. Drag it back to The lines and put it in again.",
-     "value": "Python read the line, but it did not understand what was typed into the gap. Check what you typed into each gap, then press RUN.",
-     "timelimit": "Your program was still going after a few seconds, so the computer stopped it. Drag the bottom line of Your program back out to The lines, then press RUN again.",
+     "value": "Python read the line, but it did not understand what is in the gap. Check what you typed into each gap, then click Run my program.",
+     "timelimit": "Your program was still going after a few seconds, so the computer stopped it. Drag the bottom line of Your program back to The lines. Then click Run my program again.",
      "other": "Python stopped at the line named above. Read that line again, slowly."
     },
     "builds": [
      {
       "id": "j3b-title",
       "tab": "1 · Title",
-      "goalLine": "**Build 1.** Print the name of the theatre at the top of the call sheet.",
-      "brief": "print( ) is the Python word for putting something on the console. Whatever sits inside the brackets and inside the speech marks comes out exactly as you typed it.",
+      "goalLine": "**Build 1.** Print the theatre's name at the top of the call sheet.",
+      "brief": "print( ) is the Python word for putting something on the console. Words inside its brackets and speech marks come out exactly as you typed them.",
       "target": [
        "THE HARBOUR LIGHT"
       ],
@@ -163,7 +163,7 @@
       "id": "j3b-times",
       "tab": "2 · Times",
       "goalLine": "**Build 2.** Print two lines, and get them the right way round.",
-      "brief": "Python runs your lines from the top down. Two print lines make two lines on the console, in the order you put them.",
+      "brief": "Python runs your lines from the top down. Two print lines make two lines on the console. They appear in the order you put them.",
       "target": [
        "THE HARBOUR LIGHT",
        "Doors open at 7"
@@ -182,14 +182,14 @@
       ]
      }
     ],
-    "help": "The target at the top of the card is exactly what the console has to print. Drag the lines you want into Your program, type into any gap, then press RUN. The console shows exactly what your program printed — and if Python stops, it shows Python's own words with a plain-English explanation underneath. You can run as many times as you like.",
+    "help": "Drag the lines you want into Your program, and type into any gap. Then click Run my program. The console must print exactly what The target shows. If Python stops, you see Python's own words and a plain-English explanation. You can run as many times as you like.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
     "job": "Build two programs. Each must print exactly what the call sheet asks for.",
     "showMe": [
      "Click Open the call sheet.",
      "Drag the lines you need into Your program.",
-     "Type in any gap, then click RUN my program."
+     "Type in any gap, then click Run my program."
     ]
    }
   },
@@ -215,37 +215,37 @@
     "targetLead": "The target — make the console print exactly this",
     "trayLabel": "The lines",
     "progLabel": "Your program",
-    "runLabel": "RUN my program",
+    "runLabel": "Run my program",
     "howLine": "**How it works:** click or drag a line into **Your program**. Python runs the top line first. Make a box before you use it.",
     "trayEmpty": "Every line is in your program.",
     "progEmpty": "Nothing here yet — drag or click a line across.",
-    "lockedNote": "Move at least one line into Your program, and the RUN button will turn on.",
+    "lockedNote": "Move at least one line into Your program. Then the Run my program button turns on.",
     "matchedLabel": "MATCHED",
     "notYetLabel": "NOT YET",
     "matchedSay": "The console printed exactly what The target shows.",
-    "notYetSay": "The console did not print what The target shows. Read what the console says, under your program. Then change one thing and press RUN again.",
-    "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
-    "blankEmptySay": "One of the gaps in your lines is still empty, so there is nothing for Python to put there. Click the gap, type into it, then press RUN.",
+    "notYetSay": "The console did not print what The target shows. Read what the console says, under your program. Then change one thing and click Run my program again.",
+    "staleSay": "You have changed the program since you last ran it. Click Run my program again to check it.",
+    "blankEmptySay": "One of the gaps in your lines is still empty. Python has nothing to put there. Click the gap, type into it, then click Run my program.",
     "nextBuildLabel": "Next build",
     "continueLabel": "Continue",
     "firstTryXp": 3,
     "firstTryXpCap": 6,
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Build your program, then press RUN.",
+     "idle": "Nothing has run yet. Build your program, then click Run my program.",
      "running": "Running your program…",
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load just now. Tell your teacher, and press RUN again in a moment."
+     "offline": "Python did not load just now. Tell your teacher, then click Run my program again in a moment."
     },
     "errorWords": {
      "name": "Python does not know that name yet. Put the line that fills the box above the lines that use it. A number gap takes digits only, like 4.",
-     "syntax": "Python could not read that line. Check what you typed into the gap: a number gap takes digits only, like 4, and a words gap takes no speech marks.",
+     "syntax": "Python could not read that line. Check what you typed into the gap. A number gap takes digits only, like 4. A words gap takes no speech marks.",
      "type": "You have joined words to a number with +, and Python cannot do that. Use the line that wraps the number in str( ) instead.",
      "indent": "One of the lines has spaces at the front that should not be there. Drag it back to The lines and put it in again.",
-     "value": "Python read the line, but it did not understand what was typed into the gap. Check what you typed into each gap, then press RUN.",
-     "timelimit": "Your program was still going after a few seconds, so the computer stopped it. Drag the bottom line of Your program back out to The lines, then press RUN again.",
+     "value": "Python read the line, but it did not understand what is in the gap. Check what you typed into each gap, then click Run my program.",
+     "timelimit": "Your program was still going after a few seconds, so the computer stopped it. Drag the bottom line of Your program back to The lines. Then click Run my program again.",
      "other": "Python stopped at the line named above. Read that line again, slowly."
     },
     "builds": [
@@ -253,11 +253,11 @@
       "id": "j3b-venue",
       "errorWords": {
        "name": "Python does not know that name yet. Put the line that fills the box above the lines that use it.",
-       "syntax": "Python could not read that line. The speech marks are already in the line, so type only the words into the gap, with no speech marks of your own."
+       "syntax": "Python could not read that line. The speech marks are already in the line. Type only the words into the gap, with no speech marks of your own."
       },
       "tab": "3 · Venue",
-      "goalLine": "**Build 3.** Put the theatre's name in a box, and use that box in both lines.",
-      "brief": "The name has to come out exactly the same in both lines, so you type it once, into the gap in the first line. That puts it into the box called venue. In a print line, a + sticks two pieces together: the words inside the speech marks, then whatever is in the box.",
+      "goalLine": "**Build 3.** Put the theatre's name in a box (a variable). Use the box in both lines.",
+      "brief": "Type the name once, into the gap in the first line. That puts it in the box called venue (a variable). Both lines then print exactly the same name. In a print line, a + sticks two pieces together. The words in speech marks come first, then what is in the box.",
       "target": [
        "Tonight at THE HARBOUR LIGHT",
        "Thank you for coming to THE HARBOUR LIGHT"
@@ -291,12 +291,12 @@
      {
       "id": "j3b-takings",
       "tab": "4 · Money",
-      "goalLine": "**Build 4.** Make Python work out how much money the seats bring in, and print the answer in the same line as the words.",
-      "brief": "Tonight there are 60 seats and one seat costs 4 pounds. Python can do the multiplying for you: * is the multiply sign. Python will not join a number straight onto words. One of the lines already wraps the sum in str( ), and that is what lets the + stick the answer onto the words.",
+      "goalLine": "**Build 4.** Make Python work out how much money the seats bring in. Print the answer in the same line as the words.",
+      "brief": "One seat costs 4 pounds, and tonight there are 60 seats. Type those numbers into the two gaps. In Python, * is the multiply sign. Then pick the print line that has str( ) in it. Python will not join a number straight onto words. The str( ) wraps the number so the + can join it onto words.",
       "target": [
        "Money taken: 240 pounds"
       ],
-      "matchedSay": "Nobody typed 240 anywhere — Python worked it out. Change the price or the number of seats and the call sheet prints the new answer by itself.",
+      "matchedSay": "Nobody typed 240 anywhere. Python worked it out. Change the price or the number of seats. Python then prints the new answer by itself.",
       "lines": [
        {
         "t": "price = ____",
@@ -336,14 +336,14 @@
       ]
      }
     ],
-    "help": "The target at the top of the card is exactly what the console has to print. A line with = in it makes a box with a name on it (a variable); a line with print( ) puts something on the console. Drag the lines into the order you want, type into any gap, then press RUN. If Python stops, the console shows Python's own words with a plain-English explanation underneath. You can run as many times as you like.",
+    "help": "Drag the lines into the order you want, and type into any gap. Then click Run my program. The console must print exactly what The target shows. A line with = makes a box with a name on it (a variable). A line with print( ) puts something on the console. If Python stops, you see Python's own words and a plain-English explanation. You can run as many times as you like.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
     "job": "Build two more programs, keeping the theatre name in a variable.",
     "showMe": [
      "Click Open the call sheet.",
      "Drag the lines into Your program, in order.",
-     "Type in any gap, then click RUN my program."
+     "Type in any gap, then click Run my program."
     ]
    }
   },
@@ -364,29 +364,29 @@
     "targetLead": "The target — make the console print exactly this",
     "trayLabel": "The lines",
     "progLabel": "Your program",
-    "runLabel": "RUN my program",
+    "runLabel": "Run my program",
     "howLine": "**How it works:** click or drag a line into **Your program**. Python runs the top line first. Make a box before you use it.",
     "trayEmpty": "Every line is in your program.",
     "progEmpty": "Nothing here yet — drag or click a line across.",
-    "lockedNote": "Move at least one line into Your program, and the RUN button will turn on.",
-    "blankEmptySay": "One of the gaps in your lines is still empty, so there is nothing for Python to put there. Click the gap, type into it, then press RUN.",
+    "lockedNote": "Move at least one line into Your program. Then the Run my program button turns on.",
+    "blankEmptySay": "One of the gaps in your lines is still empty. Python has nothing to put there. Click the gap, type into it, then click Run my program.",
     "matchedLabel": "MATCHED",
     "notYetLabel": "NOT YET",
     "matchedSay": "The console printed exactly what The target shows.",
-    "notYetSay": "The console did not print what The target shows. Read what the console says, under your program. Then change one thing and press RUN again.",
-    "staleSay": "You have changed the program since you pressed RUN. Press RUN again to check it.",
+    "notYetSay": "The console did not print what The target shows. Read what the console says, under your program. Then change one thing and click Run my program again.",
+    "staleSay": "You have changed the program since you last ran it. Click Run my program again to check it.",
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Build your program, then press RUN.",
+     "idle": "Nothing has run yet. Build your program, then click Run my program.",
      "running": "Running your program…",
      "printedLead": "Your program printed this:",
      "nothingLead": "Your program ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load just now. Tell your teacher, and press RUN again in a moment."
+     "offline": "Python did not load just now. Tell your teacher, then click Run my program again in a moment."
     },
     "errorWords": {
      "name": "Python does not know that name yet. Put the line that fills the box above the lines that use it. A number gap takes digits only, like 4.",
-     "syntax": "Python could not read that line. Check what you typed into the gap: a number gap takes digits only, like 4, and a words gap takes no speech marks.",
+     "syntax": "Python could not read that line. Check what you typed into the gap. A number gap takes digits only, like 4. A words gap takes no speech marks.",
      "type": "You have joined words to a number with +, and Python cannot do that. Use the line that wraps the number in str( ) instead.",
      "other": "Python stopped at the line named above. Read that line again, slowly."
     },
@@ -395,8 +395,8 @@
       "id": "j3b-encore",
       "title": "The encore",
       "whiff": "Nobody tells you the price or how many seats. You decide, as long as the money comes out right.",
-      "goalLine": "**The encore.** Pick your own price and your own number of seats, as long as the money comes out right.",
-      "brief": "Tonight the house has to take 300 pounds. Nobody is telling you the price of a seat or how many seats there are — that is your decision. Pick any pair of numbers that multiply to 300, type them into the two gaps, and press RUN. The console only cares that the money comes out right, so there is more than one correct answer here.",
+      "goalLine": "**The encore.** Pick your own price and number of seats. The money must come out right.",
+      "brief": "Tonight the theatre has to take 300 pounds. Pick a seat price and a number of seats that multiply to make 300. Type them into the two gaps, then click Run my program. The console only checks the money, so more than one answer is correct.",
       "target": [
        "Money taken: 300 pounds"
       ],
@@ -436,14 +436,14 @@
      {
       "id": "j3x-price",
       "title": "The price goes up",
-      "whiff": "The price changes half way through the night, and the same line prints the money twice with two different answers.",
-      "goalLine": "**The price goes up.** Print the money twice: once at the first price, and once after it goes up.",
-      "brief": "There are 60 seats all night. The first price is 4 pounds a seat, and later the price goes up to 5. Putting a new number in a box (a variable) replaces the old one — the box holds one number at a time. So the same print line, run again after the price has changed, gives a different answer.",
+      "whiff": "The price changes half way through the night. The same line prints the money twice, with two different answers.",
+      "goalLine": "**The price goes up.** Print the money before and after the price goes up.",
+      "brief": "There are 60 seats all night. The first price is 4 pounds a seat. Later, the price goes up to 5 pounds. Putting a new number in a box (a variable) replaces the old one. So the same print line gives a different answer after the price changes.",
       "target": [
        "Money taken: 240 pounds",
        "Money taken: 300 pounds"
       ],
-      "matchedSay": "The same print line came out twice with two different answers, because the number in the box had changed in between.",
+      "matchedSay": "The same print line ran twice and gave two different answers. The number in the box changed in between.",
       "lines": [
        {
         "t": "price = 4"
@@ -469,14 +469,14 @@
       "id": "j3x-callsheet",
       "title": "The whole call sheet",
       "whiff": "Every line you built tonight goes into one program, in an order that works.",
-      "goalLine": "**The whole call sheet.** One program that prints all three lines of tonight's call sheet.",
-      "brief": "Nothing here is new: every line is one you have already built tonight. The job is getting all of them into a single program, in an order that works. One rule decides that order: a box has to be filled before a line can use what is in it.",
+      "goalLine": "**The whole call sheet.** Print all three lines with one program.",
+      "brief": "You have built every line already tonight. Put them all into one program, in an order that works. One rule decides the order. A box (a variable) must be filled before a line can use it.",
       "target": [
        "THE HARBOUR LIGHT",
        "Doors open at 7",
        "Money taken: 240 pounds"
       ],
-      "matchedSay": "That is the whole call sheet, printed by one program you put together yourself out of five lines.",
+      "matchedSay": "You printed the whole call sheet with one program. You put it together yourself out of five lines.",
       "lines": [
        {
         "t": "print(\"THE HARBOUR LIGHT\")"
@@ -502,13 +502,13 @@
       ]
      }
     ],
-    "help": "Every job on this screen is extra. They add no points, and nothing later in the year needs them. Click a job to open it, build it the way you built the four tonight, then press RUN. Two buttons are always on screen. Back to the encore sheet takes you to the list of jobs. The other one says “Nearly time up? Click here to finish the rest of the lesson.” Click that one whenever your teacher calls time, even half way through a job, and it takes you on to the rest of the hour.",
+    "help": "These jobs are extra, and they add no points. Nothing later in the year needs them. Click a job to open it. Build it the way you did the four builds tonight. Then click Run my program. Click Back to the encore sheet to see the list of jobs. When your teacher calls time, click “Nearly time up? Click here to finish the rest of the lesson.” You can do that even half way through a job.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
     "job": "Try an extra job if you have time. You do not have to.",
     "showMe": [
      "Click a job in the list to open it.",
-     "Build it, then click RUN my program.",
+     "Build it, then click Run my program.",
      "Click Back to the encore sheet for another."
     ]
    }
@@ -557,7 +557,7 @@
     "items": [
      {
       "id": "j3x2-1",
-      "stem": "Ciara has this as the first line of her call sheet program:\n`venue = \"THE HARBOUR LIGHT\"`\nOn the next line she can write venue, or she can write \"venue\". What is the difference?",
+      "stem": "Ciara starts her call sheet program with this line:\n`venue = \"THE HARBOUR LIGHT\"`\nOn the next line, she can write venue or \"venue\". What is the difference?",
       "options": [
        "venue gives you what is in the box; \"venue\" gives you those five letters",
        "There is no difference — Python treats both the same way",
@@ -566,7 +566,7 @@
       ]
      }
     ],
-    "help": "One marked question about the Python you wrote today. You are told whether you were right, and why, at the very end of the lesson — after the How did it go? screen.",
+    "help": "Answer one marked question about the Python you wrote today. Then finish the screen called \"How did it go?\". After that, you see if you were right, and why.",
     "job": "Answer one marked question on your own.",
     "showMe": [
      "Click Ready.",
@@ -590,7 +590,7 @@
     ],
     "difficulty": true,
     "comment": true,
-    "help": "Under each sentence, click the button that says how today really went. Then, at the bottom of the screen, click how hard the hour felt. The comment box goes to your teacher and nobody else. Everyone finishes this screen before leaving — it is how your teacher hears from everyone, not just the loudest.",
+    "help": "Click one button under each sentence. Then click Easy, Just right or Tricky at the bottom. Your answers go to your teacher and nobody else. Everyone finishes this screen, so your teacher hears from everyone.",
     "job": "Tell your teacher honestly how today went.",
     "showMe": [
      "Click one button under each sentence.",

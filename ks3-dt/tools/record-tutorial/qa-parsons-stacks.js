@@ -82,7 +82,7 @@ for (const [label, root] of [['source', SRC], ['packed', PACKED]]) {
     label + ': the stack sizes add up to the number of blocks (' + sum + ' of ' + ep.item.blocks.length + ') — no block can be homeless, no slot can sit empty for ever');
   check((ep.stacks || []).every(s => String(s.label || '').trim().length > 3),
     label + ': every stack is LABELLED with the job it does — an unlabelled box would just be the old single column in two pieces');
-  check(/TWO separate stacks/.test(String(ep.intro || '')),
+  check(/two separate stacks/i.test(String(ep.intro || '')),
     label + ': the intro tells her it is two separate stacks before she starts');
   if (label === 'source') { stacks = ep.stacks; item = ep.item; key = L3.keys[ep.item.id].a; }
 }
@@ -119,13 +119,13 @@ check(/ctx\.markItem\(it\.id, permIndex\(flat\(\)\)\)/.test(eng),
   'the marking flattens the boxes and calls the SAME markItem as before');
 check(/answerHtml = STACKS[\s\S]{0,700}?pa-box/.test(eng),
   'the wrong-answer reveal draws the working order in the same two boxes');
-check(/answerHtml = '<ol class="parsons-answer">'/.test(eng),
+check(/answerHtml = '<ol class="parsons-answer(' \+ PRE \+ ')?">'/.test(eng),
   'and a puzzle without stacks still gets the plain single list it always had');
 
 console.log('\n== 4. the built shell he pastes carries it too (DFM 162b) ==');
 check(/var STACKS = \(cfg\.stacks && cfg\.stacks\.length\)/.test(built), 'PathB_Index.html carries the gated two-stack renderer');
 check(/pp-box-label/.test(built) && /pa-box/.test(built), 'and both the build boxes and the answer boxes');
-check(/TWO separate stacks/.test(built), "and the pupil's own wording, in the artefact he actually pastes");
+check(/one stack of blocks for each job/i.test(built), "and the pupil's own wording, in the artefact he actually pastes");
 
 console.log('\n== 5. CONTROL: every other lesson is untouched ==');
 ['j1-01.json', 'j1-02.json', 'j1-04.json', 'j1-05.json', 'j1-sq1.json'].forEach(f => {

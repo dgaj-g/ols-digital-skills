@@ -292,6 +292,8 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .xspot{position:absolute;border:3px solid #2f9e62;border-radius:8px;box-sizing:border-box;pointer-events:none;background:rgba(47,158,98,.14)}
 .xspot.show{border-color:var(--gold);border-style:dashed;background:rgba(228,184,36,.18);animation:xpulse 1.2s ease-in-out infinite}
 .xspot.flash{animation:xflash .9s ease-out}
+.xspot.hint{border-color:transparent;background:none}
+.xspot.hint.spot{outline:none!important;border:3px dashed var(--gold);background:rgba(228,184,36,.22);animation:xpulse 1.2s ease-in-out infinite}
 .xlab{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,28,33,.88);color:#fff;font-size:13px;font-weight:700;line-height:1.2;padding:3px 7px;border-radius:6px;white-space:nowrap}
 @keyframes xpulse{50%{box-shadow:0 0 0 5px rgba(228,184,36,.35)}}
 @keyframes xflash{0%{background:rgba(47,158,98,.55)}100%{background:rgba(47,158,98,.14)}}

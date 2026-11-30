@@ -1272,6 +1272,7 @@
     App.state.lessonFiled = false;
     App.state.localKeys = null;
     $('#player').hidden = true;
+    if ($('#chunk-host')) $('#chunk-host').innerHTML = ''; // V104 (W-HUB-1): no old screen waits in the player
     $('#topbar').hidden = false;
     $('#help-beacon').hidden = false;
     ShowMe.hide();
@@ -1734,6 +1735,10 @@
       var rvB = $('#review-banner');
       if (rvB) rvB.hidden = !App.state.review;
       $('#hub').hidden = true;
+      /* V104 (W-HUB-1, live 29 Nov): opening the side quest showed J1 L6's last screen for a moment, because
+         the player kept the last lesson's screen until the saved place loaded. Empty it first. */
+      var oldHost = $('#chunk-host');
+      if (oldHost) oldHost.innerHTML = '<p class="muted" style="padding:24px 4px">Loading…</p>';
       $('#player').hidden = false;
       $('#save-chip').hidden = true; // fresh lesson: chip appears on the first save
       $('#player-num').textContent = le.side ? 'Side Quest' : 'Lesson ' + le.num;

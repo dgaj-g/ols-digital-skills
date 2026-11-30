@@ -27,9 +27,9 @@ const TWIN = {
   rewind: [/back|wind|undo|ribbons\s*=|st\.lit\s*=|rewind|fail/, 'the ribbon rolling back'],
   round: [/pill|round/, 'the round pill pulses'],
   flare: [/flare|lit|light|glow|wall|right|good|found/, 'the flare itself'],
-  tick: [/next|Next|fade|\.on\b/, 'Next fades in'],
+  tick: [/next|Next|fade|\.on\b|paint\(\)/, 'Next fades in / the picked card lights gold'],
   thud: [/wall|hit|bump|crash|stop|fail/, 'BEEP stops at the wall'],
-  chord: [/warm|lamp|found|hold|glow|lit|torch|wool|door|barn|LAMBNAME|name/, 'the torch holds and glows']
+  chord: [/warm|lamp|found|hold|glow|lit|torch|wool|door|barn|LAMBNAME|name|paint\(\)/, 'the torch holds and glows / all five cards light green']
 };
 const EXEMPT = /^(click|start|pause|unpause|setMuted|setWind|bedLevel|hum|stop|resume|mute)$/; /* wind and the bed follow the clock (§13: the snow thickens with it), drawn by the scene */
 const CALL = /\b(S2|Snd)\.([a-zA-Z]+)\s*\(/g;

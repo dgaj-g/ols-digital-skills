@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-11-27 from contentVersion 2026-11-27c.
+ * Built 2026-11-30 from contentVersion 2026-11-30a.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -1327,7 +1327,7 @@ var DECKS = {
        "Four questions, on your own.",
        "Then How did it go?"
       ],
-      "notes": "WHERE THE CLASS IS: on the extra jobs, or finishing the contest. Stop the room. Eyes front for one minute.\n\nSAY: STOP. Still in the contest? Click Leave the contest. Then click Finish the lesson. These four questions are on your own. They are marked, and you see every answer on your Live tab.\n\nWHEN TO MOVE: send them in. As they finish How did it go?, put the last slide up."
+      "notes": "WHERE THE CLASS IS: some pupils are on the extra jobs. Some are finishing the contest. Stop the room. Ask for eyes on you for one minute.\n\nSAY: \"STOP. If you are still in the contest, click Leave the contest. Then click Finish the lesson. Four questions come next. Answer them on your own. They are marked, and I see every answer on my Live tab.\"\n\nWHEN TO MOVE: tell them to start the four questions. When most pupils have finished the How did it go? screen, put the last slide up."
      }
     ]
    },
@@ -2602,7 +2602,7 @@ var DECKS = {
        "When it says type, type all the lines. Then click Run.",
        "If something goes wrong, read the yellow sentence. It tells you the fix."
       ],
-      "notes": "SAY: \"Read before you type. Nothing moves on until you click Next.\""
+      "notes": "SAY: \"Read before you type. You see the next screen only when you click Next.\""
      }
     ]
    },
@@ -3846,10 +3846,10 @@ var DECKS = {
       "heading": "Stay on the class link",
       "bullets": [
        "Keep the class link open the whole hour.",
-       "If a screen says to share one laptop, share with the person beside you and take turns.",
+       "If a screen says to share one computer, share with the person beside you and take turns.",
        "Do not close the tab; your place is saved."
       ],
-      "notes": "SAY: \"Keep the class link open the whole hour. If your screen ever says to share one laptop, share with the person beside you and take turns. Do not close the tab. Your place is saved.\"\n\nDO NOT say anything about who works with whom. The screen does it."
+      "notes": "SAY: \"Keep the class link open the whole hour. If your screen ever says to share one computer, share with the person beside you and take turns. Do not close the tab with the class link. Your place is saved.\"\n\nDO NOT say anything more about who works with whom. The screen tells pupils when to share."
      }
     ]
    },
@@ -3883,7 +3883,7 @@ var DECKS = {
        "Five questions, then How did it go.",
        "Then more faults to fix, if you want them."
       ],
-      "notes": "SAY: \"At the end there are five questions. They are marked, so answer on your own. Then everybody does How did it go?. After that, there are more faults to fix if you have time.\""
+      "notes": "SAY: \"At the end there are five questions. They are marked, so answer on your own. Then everybody does “How did it go?” After that, there are more faults to fix if you have time.\""
      }
     ]
    },
@@ -3900,7 +3900,7 @@ var DECKS = {
        "Sign out.",
        "Lesson 6 is Data and AI."
       ],
-      "notes": "SAY the sign-out line every lesson without exception. On shared C2k machines it is the single habit that matters most. Remind them to keep today a surprise for other classes."
+      "notes": "SAY: \"Sign out before you go.\" Say it every lesson, without exception. Pupils share C2k machines, so signing out matters. Remind them not to tell other classes the story from today's lesson."
      }
     ]
    }

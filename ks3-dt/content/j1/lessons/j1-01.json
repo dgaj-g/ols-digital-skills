@@ -26,7 +26,7 @@
     ],
     "video": null,
     "cta": "Start the lesson",
-    "help": "This card is only for reading. The words appear a few at a time. This year you write code, then open up a computer. You find out how photos and music are stored as numbers. You follow a message across a network, then design something of your own. You collect badges and points called XP. Only you and your teacher see them, and nobody is ranked. When the writing finishes, press Start the lesson at the bottom.",
+    "help": "This card is only for reading. This year you write code. You also open up a computer and design something of your own. Only you and your teacher see your badges and points. Wait for all the words to appear. Then click Start the lesson at the bottom.",
     "job": "Read about the year ahead, then start the lesson.",
     "showMe": [
      "Read the words as they appear.",
@@ -45,7 +45,7 @@
     "items": [
      {
       "id": "cal-1",
-      "stem": "When you click an answer to a question like this one, what do you think happens next?",
+      "stem": "You click an answer to a question like this. What do you think happens next?",
       "options": [
        "You are told straight away whether you were right, and why",
        "Nothing at all until the whole lesson is finished",
@@ -74,7 +74,7 @@
       ]
      }
     ],
-    "help": "Three practice questions so you can see how answering works. Click the answer you think is right, then watch what the website does. Nothing here is marked and nothing counts.",
+    "help": "These three practice questions show how answering works. Click the answer you think is right, then watch what the website does. Nothing here counts.",
     "job": "Try three practice questions. Nothing here counts.",
     "showMe": [
      "Click Start.",
@@ -112,11 +112,11 @@
      {
       "icon": "🚪",
       "title": "Sign out — every time",
-      "text": "Finish on any school computer? Sign out. Stay signed in, and anything anyone does looks like YOU did it.",
+      "text": "Sign out when you finish on a school computer. Otherwise the next person can use your account.",
       "confirm": "I'll sign out every time I finish"
      }
     ],
-    "itemsIntro": "Now check you have it. Nine questions on keeping your account safe and on the rules of this room. You are told the answer and the reason each time.",
+    "itemsIntro": "Now answer nine questions on keeping your account safe and on this room's rules. You are told the answer and the reason each time.",
     "items": [
      {
       "id": "b1-r5",
@@ -209,7 +209,7 @@
       ]
      }
     ],
-    "help": "First, three cards to read. Press the tick on each one. Then answer the questions and read each reason. Never write your password in a file on the computer. Staying signed in is like leaving your locker open. Stuck? Read the card again slowly, then put your hand up.",
+    "help": "Read the three cards. Click the button under each card. Then answer the questions and read each reason. Do not write your password in a file on the computer. If you are stuck, click Stuck? Show me. You can also read the card again slowly, then put your hand up.",
     "job": "Learn to keep your account safe, then answer the questions.",
     "showMe": [
      "Click Start, then read each card.",
@@ -296,7 +296,7 @@
       ]
      }
     ],
-    "help": "A light moves around the screen and stops on one part at a time — read what that part does, then press Next to move the light on. You cannot break anything. The questions at the end are about the parts the light visited.",
+    "help": "A light moves round the screen and stops on one part at a time. Read what that part does, then click Next. You cannot break anything. The questions at the end ask about the parts where the light stopped.",
     "job": "Follow the light around the screen, then answer four questions.",
     "showMe": [
      "Click Follow the light.",
@@ -377,12 +377,12 @@
     ],
     "scoreLabel": "Vault Integrity",
     "debrief": {
-     "sync": "Stop and read this. You and your partner worked on the same Vault at the same time. Working together live is called SYNCHRONOUS (SINK-ron-us).",
-     "syncLive": "Stop and read this. You were on different computers, working on the same Vault at the same time. Working together live is called SYNCHRONOUS (SINK-ron-us).",
-     "syncCatchup": "You played the solo version. In class, two pupils on two computers share one Vault live. Working together live is called SYNCHRONOUS (SINK-ron-us).",
-     "async": "Now picture a message your friend reads tomorrow. It waits until they open it. That is called ASYNCHRONOUS (ay-SINK-ron-us). It means not at the same time. Google Drive lets you work live, or at different times."
+     "sync": "Stop and read this. You and your partner worked on the same Vault at the same time. Working together live is called synchronous (SINK-ron-us).",
+     "syncLive": "Stop and read this. You worked on the same Vault at the same time, on different computers. Working together live is called synchronous (SINK-ron-us).",
+     "syncCatchup": "You played the solo version. In class, two pupils on two computers share one Vault live. Working together live is called synchronous (SINK-ron-us).",
+     "async": "Now picture sending a message that your friend reads tomorrow. You and your friend are working at different times. This is called asynchronous (ay-SINK-ron-us). It means not at the same time. Google Drive lets you work live, or at different times."
     },
-    "help": "Drag each file from the Inbox into the folder it belongs in. A classmate on another computer shares this Vault under a code name. You find out who it was when the Vault is sealed. Only one of you holds the controls at a time. The screen says whose turn it is. Agree in the message box before a file is dropped. A file that bounces back was wrong, so talk it through and try another. The website never gives the answer. If your class has an odd number, three pupils share one Vault.",
+    "help": "Drag each file from the Inbox into its folder. A classmate on another computer shares this Vault with you. Only one of you can drag at a time. The screen says whose turn it is. Agree in the message box before you drop a file. A file that bounces back went in the wrong folder. Talk it through, then try a different folder. If your class has an odd number of pupils, three share one Vault.",
     "job": "Drag each file into the folder where it belongs.",
     "showMe": [
      "Click Open the Vault.",
@@ -399,13 +399,13 @@
      "trioLead": "Your partners are {signs}, sharing one Vault.",
      "secretTrio": "Keep real names secret until the Vault is sealed. Your teacher reads every message.",
      "trioClose": "Take turns to drag the files.",
-     "monitorBanner": "YOUR TEACHER CAN READ EVERY MESSAGE IN THIS BOX.",
+     "monitorBanner": "Your teacher can read every message in this box.",
      "chatOpenSay": "The message box is open. Say hello. Your teacher can read it."
     },
     "debriefJobs": {
      "why": "Read why each file goes in its folder.",
-     "sync": "Read what SYNCHRONOUS means.",
-     "async": "Read what ASYNCHRONOUS means, then claim the badge."
+     "sync": "Read what synchronous means.",
+     "async": "Read what asynchronous means, then claim the badge."
     },
     "soloShowMe": [
      "Click Open the Vault.",
@@ -429,7 +429,7 @@
        "src": "assets/video/l1/open-a-tab.mp4",
        "label": "Show me how",
        "title": "How to open a new tab",
-       "note": "You can click between tabs at any time, and the little 'X' on the tab closes it.",
+       "note": "You can click between tabs at any time. The little 'X' on a tab closes it.",
        "close": "Back to the step"
       },
       "confirm": "I can see my Google Drive"
@@ -441,7 +441,7 @@
       "confirm": "I found the + New button"
      }
     ],
-    "help": "Nothing is built today — you are only FINDING things. Open a new tab, go to drive.google.com, find what the step asks for, then come back to this tab and press the tick. If the new tab didn't sign you in, put your hand up.",
+    "help": "Nothing is built today: you are only finding things. Go to drive.google.com in a new tab. Find what the step asks for. Then come back here and click the tick box. Not signed in there? Put your hand up.",
     "job": "Find two things in your real Google Drive.",
     "showMe": [
      "Open drive.google.com in a new tab.",
@@ -468,7 +468,7 @@
     "items": [
      {
       "id": "bl-01",
-      "stem": "Which of these is a piece of HARDWARE?",
+      "stem": "Which of these is a piece of hardware?",
       "options": [
        "Google Docs",
        "The keyboard",
@@ -480,7 +480,7 @@
       "id": "bl-02",
       "stem": "What does 'logging in' actually do?",
       "options": [
-       "Proves who you are so the computer opens YOUR account",
+       "Proves who you are so the computer opens your account",
        "Turns the computer on",
        "Connects the school to the internet",
        "Saves your work automatically"
@@ -508,7 +508,7 @@
      },
      {
       "id": "bl-05",
-      "stem": "Which of these connects a laptop to the internet WITHOUT a cable?",
+      "stem": "Which of these connects a laptop to the internet without a cable?",
       "options": [
        "Wi-Fi",
        "USB",
@@ -528,7 +528,7 @@
      },
      {
       "id": "bl-07",
-      "stem": "A website claims a famous singer is giving FREE phones to anyone who shares the page. What is the smartest first thought?",
+      "stem": "A website says a famous singer is giving free phones away. Anyone who shares the page gets one. What is the best thing to think first?",
       "options": [
        "If it sounds too good to be true, it probably is",
        "Share it fast before the phones run out",
@@ -543,7 +543,7 @@
        "Don't say — and tell a trusted adult if they keep asking",
        "Tell them — it's just being friendly",
        "Make up a different school",
-       "Ask which school THEY go to first"
+       "Ask which school they go to first"
       ]
      },
      {
@@ -558,7 +558,7 @@
      },
      {
       "id": "bl-10",
-      "stem": "Which key gives you a CAPITAL letter while you hold it down?",
+      "stem": "Which key gives you a capital letter while you hold it down?",
       "options": [
        "Shift",
        "Tab",
@@ -568,7 +568,7 @@
      },
      {
       "id": "bl-11",
-      "stem": "To COPY something you've selected, you press…",
+      "stem": "To copy something you've selected, you press…",
       "options": [
        "Ctrl + C",
        "Ctrl + V",
@@ -598,7 +598,7 @@
      },
      {
       "id": "bl-14",
-      "stem": "A friend follows your instructions EXACTLY and still gets the wrong result. The most likely reason?",
+      "stem": "A friend follows your instructions exactly and still gets the wrong result. What is the most likely reason?",
       "options": [
        "Your instructions missed a step or weren't exact enough",
        "Your friend wasn't listening properly",
@@ -608,7 +608,7 @@
      },
      {
       "id": "bl-15",
-      "stem": "What IS the internet, mainly?",
+      "stem": "What is the internet, mainly?",
       "options": [
        "Millions of computers connected together, sharing information",
        "One giant computer in America",
@@ -627,7 +627,7 @@
       ]
      }
     ],
-    "help": "Click the answer you honestly think is right. You are not told if it is right. Answer saved means your answer went in safely. Answer on your own: this is about what YOU know today. In June, you and your teacher see how far you have come.",
+    "help": "Click the answer you honestly think is right. You are not told if it is right. When you see the words Answer saved, your answer has gone in. Answer on your own. Your answers show what you know today. In June, you and your teacher can see how far you have come.",
     "job": "Answer sixteen questions on your own. Nobody is told right or wrong.",
     "showMe": [
      "Click Open my Agent File.",
@@ -713,13 +713,13 @@
      "title": "One last thing, before you go",
      "lines": [
       "Before you go — one thing everybody starting this subject needs to hear.",
-      "In your first few weeks here, some of it will feel hard. Logins will fail. Code will break. Files will hide. That is not a sign you are bad at this. It is what learning technology feels like for EVERYONE — including every pupil who sat where you are sitting, and every adult in this building.",
-      "The feeling is normal and it does not last. The people who keep going find that the thing that felt impossible in September feels easy by June.",
+      "In your first few weeks here, some of it will feel hard. Logins will fail. Code will break. Files will hide. That is not a sign you are bad at this. Learning technology feels like this for everyone. Every pupil who sat in your seat felt it. So did every adult in this building.",
+      "The feeling is normal and it does not last. If you keep going, what felt impossible in September feels easy by June.",
       "You belong in this room and you belong in this subject.",
       "See you next fortnight."
      ]
     },
-    "help": "Press Shuffle until a codename appears that you like, then press Keep this name. After that, read the five promises and sign at the bottom — signing means you agree to keep them.",
+    "help": "Click Shuffle until you like a codename, then click Keep this name. Read the five promises and sign at the bottom. Signing means you agree to keep them.",
     "job": "Choose your codename, then sign the five promises.",
     "showMe": [
      "Click Show me, then Shuffle until you like a name.",
@@ -747,7 +747,7 @@
     "allDoneLabel": "Finish the rest of the lesson",
     "allDoneSay": "You have done every extra job.",
     "job": "Try an extra job if you have time. You do not have to.",
-    "help": "Each job is five questions. Click an answer and you are told straight away if it is right, and why. You can stop at any time.",
+    "help": "Each job has five questions. Click an answer to see if it is right, and why. You can stop at any time.",
     "showMe": [
      "Click a job in the list to open it.",
      "Click an answer, read the reason, then click Next.",
@@ -885,7 +885,7 @@
        },
        {
         "id": "x1sc-2",
-        "stem": "A message says your game account will be deleted today unless you type in your password. What should you do?",
+        "stem": "A message says your game account will be deleted today. To stop it, you must type your password. What should you do?",
         "options": [
          "Do not type it, and tell an adult",
          "Type your password in quickly",
@@ -895,7 +895,7 @@
        },
        {
         "id": "x1sc-3",
-        "stem": "Someone you only know from an online game asks you to send a photo of yourself. What should you do?",
+        "stem": "Someone you only know from an online game asks for a photo of you. What should you do?",
         "options": [
          "Do not send it, and tell a trusted adult",
          "Send one, because you play together",
@@ -905,7 +905,7 @@
        },
        {
         "id": "x1sc-4",
-        "stem": "A pop-up on a website says your computer has 5 viruses and you must click to fix it. What should you do?",
+        "stem": "A pop-up on a website says your computer has 5 viruses. It says you must click to fix your computer. What should you do?",
         "options": [
          "Do not click it, and tell your teacher",
          "Click it to fix the viruses",
@@ -995,7 +995,7 @@
     "items": [
      {
       "id": "ex-1",
-      "stem": "It's Friday evening. You want to show your family the work you finished in school today. Where did it need to be saved for you to open it AT HOME?",
+      "stem": "It's Friday evening. You want to show your family the work you finished in school today. Where should you have saved it, so you can open it at home?",
       "options": [
        "In my Google Drive — it follows my login on any device, anywhere",
        "On the school computer I was using",
@@ -1004,7 +1004,7 @@
       ]
      }
     ],
-    "help": "One question about today's lesson, and this one IS marked — your teacher sees how the whole class did. Answer it on your own. Your verdict and reason arrive a little later, once the whole report is filed.",
+    "help": "This question about today's lesson is marked. Your teacher sees how the whole class did. Answer it on your own. You see the answer and its reason on the last screen.",
     "job": "Answer one marked question on your own.",
     "showMe": [
      "Click Ready.",
@@ -1027,7 +1027,7 @@
     ],
     "difficulty": true,
     "comment": true,
-    "help": "Click the chip under each sentence that says how today really went — honest answers help your teacher plan the next lesson. The comment box goes to your teacher and nobody else. Everyone finishes this screen before leaving — it is how your teacher hears from everyone, not just the loudest.",
+    "help": "Under each sentence, click the button that says how today went. Honest answers help your teacher plan the next lesson. Only your teacher reads the comment box. Everyone finishes this screen before leaving.",
     "job": "Tell your teacher honestly how today went.",
     "showMe": [
      "Click one button under each sentence.",

@@ -1,7 +1,7 @@
 {
  "lesson": "j1-05",
  "kind": "brief",
- "contentVersion": "2026-11-29g",
+ "contentVersion": "2026-11-29i",
  "shots": {
   "01-do-now.jpg": {
    "name": "01-do-now.jpg",
@@ -10,7 +10,7 @@
    "textSnippet": "Not unlocked yet — your teacher controls it",
    "contentAnchor": null,
    "says": "the Do-Now, mid-question",
-   "contentVersion": "2026-11-29g",
+   "contentVersion": "2026-11-29i",
    "chunkHash": null
   },
   "02-briefing.jpg": {
@@ -19,26 +19,26 @@
    "textSnippet": "YEAR 8 · LESSON 5 OF 17",
    "contentAnchor": "YEAR 8 · LESSON 5 OF 17",
    "says": "the briefing pupils read at the start of the hour",
-   "contentVersion": "2026-11-29g",
-   "chunkHash": "fc2fae9b63de"
+   "contentVersion": "2026-11-29i",
+   "chunkHash": "02093725bf5c"
   },
   "03-contracts.jpg": {
    "name": "03-contracts.jpg",
    "chunkId": "sign",
-   "textSnippet": "Signed the wrong one? Tear it up and re-sign before your first QA test. Re-signing gives a fresh kit. Your Scratch work stays with the old contract.",
-   "contentAnchor": "Signed the wrong one? Tear it up and re-sign before your first QA test. Re-signing gives a fresh kit. Your Scratch work stays with the old contract.",
+   "textSnippet": "Signed the wrong contract? Tear it up and sign a different one before your first QA test. You get a new kit, which is the starter game for that contract. Your Scratch work stays with the old kit.",
+   "contentAnchor": "Signed the wrong contract? Tear it up and sign a different one before your first QA test. You get a new kit, which is the starter game for that contract. Your Scratch work stays with the old kit.",
    "says": "the contracts desk, all three still open",
-   "contentVersion": "2026-11-29g",
-   "chunkHash": "cdbf7aac4051"
+   "contentVersion": "2026-11-29i",
+   "chunkHash": "c8f20d5736fc"
   },
   "04-film.jpg": {
    "name": "04-film.jpg",
    "chunkId": "masterclass",
-   "textSnippet": "This film teaches the if/else block on its own. Your blueprint shows where it goes in YOUR game.",
-   "contentAnchor": "This film teaches the if/else block on its own. Your blueprint shows where it goes in YOUR game.",
+   "textSnippet": "This film teaches only the if/else block. Next, your blueprint lists the blocks to add to your game.",
+   "contentAnchor": "This film teaches only the if/else block. Next, your blueprint lists the blocks to add to your game.",
    "says": "the masterclass film — part one plays here",
-   "contentVersion": "2026-11-29g",
-   "chunkHash": "74e8c1bf8206"
+   "contentVersion": "2026-11-29i",
+   "chunkHash": "b1d1132905f8"
   },
   "05-sprint.jpg": {
    "name": "05-sprint.jpg",
@@ -46,8 +46,8 @@
    "textSnippet": "Your kit cannot choose, count or end. Its STUDIO NOTE, a programmer's sticky-note, marks your spot.",
    "contentAnchor": "Your kit cannot choose, count or end. Its STUDIO NOTE, a programmer's sticky-note, marks your spot.",
    "says": "the Studio Desk — the kit, the blueprint and the four QA checks",
-   "contentVersion": "2026-11-29g",
-   "chunkHash": "06017d4eedfb"
+   "contentVersion": "2026-11-29i",
+   "chunkHash": "6731078bbb62"
   },
   "06-press.jpg": {
    "name": "06-press.jpg",
@@ -55,8 +55,8 @@
    "textSnippet": "Unlocks when your press pass is spent — reviews first, your V2 note second.",
    "contentAnchor": "Unlocks when your press pass is spent — reviews first, your V2 note second.",
    "says": "the marquee at Press Night",
-   "contentVersion": "2026-11-29g",
-   "chunkHash": "61c3cffb6192"
+   "contentVersion": "2026-11-29i",
+   "chunkHash": "7bd66cb9a3da"
   },
   "08-ship.jpg": {
    "name": "08-ship.jpg",
@@ -64,8 +64,8 @@
    "textSnippet": "Save your game to Drive. Then it follows you home.",
    "contentAnchor": "Save your game to Drive. Then it follows you home.",
    "says": "Ship your game — the same save-to-Drive routine as every build this term",
-   "contentVersion": "2026-11-29g",
-   "chunkHash": "9e7e47d00bde"
+   "contentVersion": "2026-11-29i",
+   "chunkHash": "d67c8d18a02e"
   },
   "09-exit.jpg": {
    "name": "09-exit.jpg",
@@ -73,7 +73,7 @@
    "textSnippet": "In an if/else block, what happens when the condition is false?",
    "contentAnchor": "In an if/else block, what happens when the condition is false?",
    "says": "an exit-check question, verdict held back until the report is filed",
-   "contentVersion": "2026-11-29g",
+   "contentVersion": "2026-11-29i",
    "chunkHash": "c33812163db6"
   }
  },
