@@ -19283,7 +19283,11 @@ window.OLS_TRANSPORT = {
           ? 'Press passes: <b>both spent</b> &#10003; &mdash; one bonus pass left'
           : 'Press passes: <b>' + Math.max(0, quota - given) + '</b> to spend';
         var mine = feed && feed.studios.filter(function (s) { return s.mine; })[0];
-        floor.querySelector('.gal-mine-card').innerHTML = mine
+        /* V113 (1 Dec live walk): before the server's first answer the floor said "Your doors are not open yet"
+           and "No other studios have opened yet" to a pupil who had just shipped. Until it answers, her card
+           stays empty and the marquee keeps "Raising the marquee\u2026". */
+        floor.querySelector('.gal-mine-card').innerHTML = !feed ? ''
+          : mine
           ? (marqueeCardHtml(mine, false) + (mine.hd ? '<p class="std-note">Your listing is hidden just now &mdash; have a word with your teacher.</p>' : ''))
           : '<p class="std-note">Your doors are not open yet &mdash; finish the Studio Desk first.</p>';
         var list = floor.querySelector('.gal-incoming-list');
@@ -19310,7 +19314,7 @@ window.OLS_TRANSPORT = {
         var grid = floor.querySelector('.gal-marquee-grid');
         var others = feed ? feed.studios.filter(function (s) { return !s.mine; }) : [];
         others.sort(function (a, b) { return (a.rn - b.rn) || String(a.gt).localeCompare(String(b.gt)); });
-        grid.innerHTML = others.length ? others.map(function (s) { return marqueeCardHtml(s, true); }).join('')
+        if (feed) grid.innerHTML = others.length ? others.map(function (s) { return marqueeCardHtml(s, true); }).join('')
           : '<p class="std-note">No other studios have opened yet &mdash; watch the marquee light up.</p>';
         grid.querySelectorAll('.gal-marquee-card.clickable').forEach(function (btn) {
           btn.onclick = function () {
