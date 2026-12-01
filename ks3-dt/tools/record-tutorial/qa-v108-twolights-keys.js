@@ -1,4 +1,4 @@
-/* KS3 DT V108 · the lighthouse (J3 L5): the 1 Dec live walk (F-J3L5-15).
+/* KS3 DT V108 · the lighthouse (J3 L5): the 1 Dec live walk (F-J3L5-15; V109 adds F-J3L5-16, the fault cards on Name).
    The click-the-line pickers take the keyboard too. A pupil who presses Tab reaches each line she can pick, the focus shows,
    and Enter or Space picks the line, both on the warm-up ("Remember: a function") and in the code box on Point.
    CONTROL=1 ROOT=<main's platform folder>: the [engine] checks must go RED.
@@ -115,6 +115,32 @@ async function tabTo(p, f, sel, n, max) {
     if (t3) { await p.keyboard.press('Enter'); await sleep(900); }
     const moved = await f.evaluate(() => SameLightDebug.state().ch.fault.step);
     check(moved !== 'point', 'Enter on the faulty line answers Point and the fault moves on (step ' + moved + ')');
+    console.log('\n3. Name: the fault cards (F-J3L5-16)');
+    if (moved === 'fix') {
+      await f.evaluate(() => { const e = document.getElementById('ed'); e.value = e.value.replace('lampp_on()', 'lamp_on()'); e.dispatchEvent(new Event('input', { bubbles: true })); });
+      await sleep(500);
+      await f.waitForFunction(() => !document.getElementById('run').disabled, { timeout: 8000 });
+      await fclick(f, '#run');
+    }
+    await f.waitForFunction(() => { const fl = SameLightDebug.state().ch.fault; return fl.step === 'name' && !fl.name; }, { timeout: 15000 });
+    await f.waitForFunction(() => document.querySelectorAll('#cards .fcard.pick').length === 3, { timeout: 8000 });
+    const cv = await f.evaluate(() => Array.prototype.map.call(document.querySelectorAll('#cards .fcard'), e => e.getAttribute('tabindex') + '/' + e.getAttribute('role')));
+    check(cv.length === 3 && cv.every(x => x === '0/button'), 'each fault card she can pick takes the focus (' + JSON.stringify(cv) + ')');
+    const kind = await f.evaluate(() => SameLightDebug.state().ch.fault.kind);
+    let tc = 0;
+    await f.evaluate(() => { document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
+    for (let i = 0; i < 40; i++) { await p.keyboard.press('Tab'); await sleep(60); const at = await f.evaluate(() => { const a = document.activeElement; return a && a.classList && a.classList.contains('fcard') ? a.getAttribute('data-card') : null; }); if (at === kind) { tc = i + 1; break; } }
+    check(tc > 0, 'Tab reaches the ' + kind + ' card (' + tc + ' presses)');
+    const cring = await f.evaluate(() => { const a = document.activeElement, c = getComputedStyle(a); return c.outlineStyle + ' ' + c.outlineWidth; });
+    check(/solid 3px/.test(cring), 'the focused card shows a ring (' + cring + ')');
+    const before = await f.evaluate(() => { const x = SameLightDebug.state(); return { fixed: x.fixedCount, coins: x.coins, id: x.ch.fault.id }; });
+    if (tc) { await p.keyboard.press('Enter'); await sleep(250); }
+    const nm = await f.evaluate((b) => { const x = SameLightDebug.state(), fl = x.ch.fault, n = fl.id === b.id ? fl.name : null; return { card: n ? n.card : null, right: n ? n.right : null, fixed: x.fixedCount, coins: x.coins, wasFixed: b.fixed, wasCoins: b.coins }; }, before);
+    check(nm.fixed === nm.wasFixed + 1 && nm.coins === nm.wasCoins + 1 && (nm.card === null || (nm.card === kind && nm.right === true)), 'Enter on the right card names the fault: fixed and coins go up by one (' + JSON.stringify(nm) + ')');
+    const cafter = await f.evaluate(() => document.querySelectorAll('#cards .fcard[tabindex]').length);
+    check(cafter === 0, 'after naming, the cards no longer take the focus (' + cafter + ')');
+    const bring = await f.evaluate(() => { const b = document.getElementById('pausebtn'); b.focus(); const c = getComputedStyle(b); return c.outlineStyle + ' ' + c.outlineWidth; });
+    check(/solid 3px/.test(bring), 'a focused button shows a clear ring too (' + bring + ')');
     check(errs.length === 0, 'no page errors (' + errs.join(' | ') + ')', 'setup');
   } catch (e) { check(false, 'crashed: ' + e.message, 'setup'); }
   await browser.close(); srv.close();
