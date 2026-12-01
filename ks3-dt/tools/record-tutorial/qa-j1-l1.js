@@ -159,6 +159,11 @@ async function driveLesson(page, H, hooks, maxTurns) {
       const vis = e => e && e.offsetParent !== null && !e.disabled;
       if (q('.badge-pop button')) return { kind: 'badge' };
       if (vis(q('.dossier-cta'))) return { kind: 'dossier-cta' };
+      /* 1 Dec 2026: the lesson now ends on a hub of optional extras (locked core, extras fill the hour).
+         The walker used to press the first button for ever and never left the extras. A pupil can finish
+         from any extra, so the walker does that as soon as "Finish the lesson" is on screen. */
+      const fin = Array.from(document.querySelectorAll('.chunk-host button')).find(x => vis(x) && (x.classList.contains('xj-finish') || /^\s*Finish the (rest of the )?lesson/.test(x.textContent || '')));
+      if (fin) return { kind: 'finish' };
       if (q('.se-card')) return { kind: 'selfeval' };
       if (q('.sim-user')) return { kind: 'sim' };
       if (q('.oath-sign') && !q('.oath-sign').disabled && !q('.oath-sign').classList.contains('signed')) return { kind: 'oath' };
@@ -188,6 +193,9 @@ async function driveLesson(page, H, hooks, maxTurns) {
     switch (st.kind) {
       case 'badge': await page.evaluate(() => document.querySelector('.badge-pop button').click()); await sleep(500); break;
       case 'dossier-cta': await page.evaluate(() => document.querySelector('.dossier-cta').click()); seen.push('briefing'); await sleep(1100); break;
+      case 'finish':
+        await page.evaluate(() => Array.from(document.querySelectorAll('.chunk-host button')).find(x => x.offsetParent !== null && !x.disabled && (x.classList.contains('xj-finish') || /^\s*Finish the (rest of the )?lesson/.test(x.textContent || ''))).click());
+        seen.push('finish'); await sleep(1200); break;
       case 'sim':
         if (hooks.usernameSim) { await hooks.usernameSim(); hooks.usernameSim = null; }
         else {

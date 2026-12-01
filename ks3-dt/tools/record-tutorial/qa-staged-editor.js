@@ -41,7 +41,9 @@ const { execFileSync } = require('child_process');
 const { chromium } = require('./node_modules/playwright');
 const CA = require('./lib/contrast-audit.js');
 
-const BASE_REF = '7d9c274';          /* V58 — the card he rejected. PINNED. */
+const BASE_REF = '98bf33d7';         /* V58 — the card he rejected. PINNED. 7d9c274 was lost in the history purge;
+                                       98bf33d7 (27 Aug, the parent of V59 4cb6f0e2) holds the same V58 card:
+                                       ALL FOUR over three jobs, the wall, navy on navy. Re-pinned 1 Dec 2026. */
 const REPO = path.resolve(__dirname, '..', '..', '..');
 const ENGINES = path.join(REPO, 'ks3-dt', 'platform', 'engines.js');
 const STYLE = path.join(REPO, 'ks3-dt', 'platform', 'style.css');
