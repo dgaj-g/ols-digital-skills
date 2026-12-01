@@ -1,0 +1,122 @@
+/* KS3 DT V108 · the lighthouse (J3 L5): the 1 Dec live walk (F-J3L5-15).
+   The click-the-line pickers take the keyboard too. A pupil who presses Tab reaches each line she can pick, the focus shows,
+   and Enter or Space picks the line, both on the warm-up ("Remember: a function") and in the code box on Point.
+   CONTROL=1 ROOT=<main's platform folder>: the [engine] checks must go RED.
+   NODE_PATH=$(npm root -g) node tools/record-tutorial/qa-v108-twolights-keys.js */
+const puppeteer = require('puppeteer');
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.resolve(process.env.ROOT || path.join(__dirname, '..', '..', 'platform'));
+const PORT = +process.env.PORT || 8797;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
+const HOST = `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;overflow:hidden">
+<iframe id="f" style="border:0;width:100vw;height:100vh;display:block"></iframe><script>
+var q = new URLSearchParams(location.search);
+document.getElementById('f').src = '/assets/twolights/hour.html?speed=' + (q.get('speed') || 10) + '#' + encodeURIComponent(JSON.stringify({ stage: q.get('stage') || 'story' }));
+window.replies = {}; window.msgs = [];
+addEventListener('message', function (e) { var m = e.data; if (!m || m.tl !== 1) return; msgs.push(m.type); if (m.type === 'stuck') replies[m.id] = m.shown; });
+var n = 0;
+window.ask = function () { var id = ++n; document.getElementById('f').contentWindow.postMessage({ tl: 1, type: 'stuck', id: id }, '*');
+  return new Promise(function (r) { var t = 0, i = setInterval(function () { if (id in replies || ++t > 20) { clearInterval(i); r(id in replies ? replies[id] : 'no answer'); } }, 50); }); };
+window.pairUp = function (p) { document.getElementById('f').contentWindow.postMessage({ tl: 1, type: 'pair', pair: p }, '*'); };
+</script></body></html>`;
+function serve() {
+  return new Promise(res => {
+    const s = http.createServer((q, r) => {
+      const u = q.url.split('?')[0];
+      if (u === '/__host.html') { r.writeHead(200, { 'Content-Type': 'text/html' }); return r.end(HOST); }
+      const f = path.join(ROOT, decodeURIComponent(u));
+      if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+      r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+    }).listen(PORT, () => res(s));
+  });
+}
+let pass = 0, fail = 0;
+const check = (c, msg, kind) => { if (c) pass++; else fail++; console.log((c ? '  ok    ' : '  FAIL  ') + '[' + (kind || 'engine') + '] ' + msg); return c; };
+async function fclick(f, sel, ms) { await f.waitForSelector(sel, { visible: true, timeout: ms || 8000 }); await f.evaluate(s => document.querySelector(s).click(), sel); await sleep(150); }
+async function open(browser, stage, errs) {
+  const p = await browser.newPage(); await p.setViewport({ width: 1366, height: 680 });
+  p.on('pageerror', e => errs.push(e.message));
+  await p.goto(`http://localhost:${PORT}/__host.html?stage=${stage}`, { waitUntil: 'load' });
+  let f = null; for (let i = 0; i < 60 && !f; i++) { f = p.frames().find(x => x.url().includes('twolights/hour.html')); if (!f) await sleep(100); }
+  await f.waitForFunction(() => window.SameLightDebug, { timeout: 10000 });
+  return { p, f };
+}
+// what beats now (the class stays on for about a second)
+const beating = f => f.evaluate(() => Array.prototype.map.call(document.querySelectorAll('.tlbeat'), e => (e.id ? '#' + e.id : '') + '.' + (e.className.baseVal == null ? e.className : '').split(' ').join('.') + ' ' + (e.getAttribute('data-act') || e.getAttribute('data-x') || '')));
+
+// press Tab until a line with data-n=n has the focus (a real keyboard walk, no focus() calls)
+async function tabTo(p, f, sel, n, max) {
+  for (let i = 0; i < (max || 25); i++) {
+    await p.keyboard.press('Tab'); await sleep(60);
+    const at = await f.evaluate(s => { const a = document.activeElement; return a && a.matches && a.matches(s) ? a.getAttribute('data-n') : null; }, sel);
+    if (at === String(n)) return i + 1;
+  }
+  return 0;
+}
+(async () => {
+  const srv = await serve();
+  const browser = await puppeteer.launch({ headless: 'shell', args: ['--no-sandbox'] });
+  const errs = [];
+  try {
+    const { p, f } = await open(browser, 'story', errs);
+    await p.setViewport({ width: 1366, height: 625 });
+    await fclick(f, 'button[data-act="horn"]'); await fclick(f, 'button[data-act="yes"]');
+    await p.evaluate(() => window.pairUp({ room: 'solo' + Math.random().toString(36).slice(2, 8), seat: 'A', mode: 'solo' }));
+    for (let i = 0; i < 80; i++) {
+      const w = await f.evaluate(() => { const tr = document.getElementById('tour'); if (tr && tr.classList.contains('show')) return 'tour';
+        const b = document.querySelector('#page.show button[data-act="pair"], #page.show button[data-act="cold"]'); if (b) { b.click(); return 'b'; } return 'wait'; });
+      if (w === 'tour') break; await sleep(400);
+    }
+    for (let i = 0; i < 8; i++) {
+      const up = await f.evaluate(() => { const tr = document.getElementById('tour'); return !!(tr && tr.classList.contains('show')); });
+      if (!up) break; await fclick(f, '#tcard button'); await sleep(100);
+    }
+    console.log('\n1. Remember: a function (the warm-up)');
+    await f.waitForSelector('#page.show .prog.ask', { timeout: 10000 });
+    const lines = await f.evaluate(() => Array.prototype.map.call(document.querySelectorAll('.prog.ask .ln'), e => e.getAttribute('tabindex') + '/' + e.getAttribute('role')));
+    check(lines.length === 4 && lines.every(x => x === '0/button'), 'each line she can pick takes the focus (' + JSON.stringify(lines) + ')');
+    // start from the frame's body, as a pupil does after clicking the page
+    await f.evaluate(() => { document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
+    const tabs = await tabTo(p, f, '.prog.ask .ln', 4);
+    check(tabs > 0, 'Tab reaches line 4 (' + tabs + ' presses)');
+    const ring = await f.evaluate(() => { const a = document.activeElement; if (!a || !a.classList.contains('ln')) return 'no focus'; const cs = getComputedStyle(a); return cs.outlineStyle + ' ' + cs.outlineWidth; });
+    check(/solid 3px/.test(ring), 'the focused line shows a ring (' + ring + ')');
+    if (tabs) { await p.keyboard.press('Enter'); await sleep(300); }
+    const pick = await f.evaluate(() => ({ pick: SameLightDebug.L.r1.pick, verdict: (document.querySelector('#page.show .verdict') || {}).textContent || '' }));
+    check(pick.pick === 4 && pick.verdict.length > 0, 'Enter on line 4 picks it and the answer shows (' + JSON.stringify(pick) + ')');
+    const after = await f.evaluate(() => document.querySelectorAll('.prog .ln[tabindex]').length);
+    check(after === 0, 'after the pick the lines no longer take the focus (' + after + ')');
+    await fclick(f, 'button[data-act="r1"]');
+    await f.waitForFunction(() => SameLightDebug.state().phase !== 'pre1', { timeout: 10000 });
+    if (await f.evaluate(() => SameLightDebug.state().phase === 'w1')) { await f.waitForSelector('#page.show button[data-act="skip"]', { timeout: 6000 }); await fclick(f, 'button[data-act="skip"]'); }
+    console.log('\n2. Point: the code box');
+    await f.waitForFunction(() => { const x = SameLightDebug.state(); return x.ch && x.ch.fault; }, { timeout: 40000 });
+    if (await f.evaluate(() => SameLightDebug.state().ch.fault.step === 'run')) {
+      await f.waitForFunction(() => !document.getElementById('card').classList.contains('show') && !document.getElementById('run').disabled, { timeout: 15000 });
+      await fclick(f, '#run');
+      await f.waitForFunction(() => SameLightDebug.state().ch.fault.step !== 'run', { timeout: 15000 });
+    }
+    await f.waitForFunction(() => SameLightDebug.state().ch.fault.step === 'point' && !document.getElementById('card').classList.contains('show'), { timeout: 20000 });
+    const vl = await f.evaluate(() => Array.prototype.map.call(document.querySelectorAll('#view .ln'), e => e.getAttribute('tabindex')));
+    check(vl.length > 0 && vl.every(x => x === '0'), 'on Point every code line takes the focus (' + vl.length + ' lines)');
+    await f.evaluate(() => { document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
+    const t2 = await tabTo(p, f, '#view .ln', 2, 40);
+    check(t2 > 0, 'Tab reaches code line 2 (' + t2 + ' presses)');
+    if (t2) { await p.keyboard.press(' '); await sleep(700); }
+    const pk = await f.evaluate(() => { const x = SameLightDebug.state(), fl = x.ch.fault; return { pick: fl.picks[SameLightDebug.seat], wrong: fl.wrongAgreed, step: fl.step }; });
+    check(pk.pick === 2 || pk.wrong === true, 'Space on line 2 points at it (solo: a wrong line is answered at once) (' + JSON.stringify(pk) + ')');
+    const kept = await f.evaluate(() => { const a = document.activeElement; return a && a.classList && a.classList.contains('ln') ? a.getAttribute('data-n') : (a ? a.tagName : 'none'); });
+    check(kept === '2', 'after the answer the focus stays on line 2, so she can Tab on (' + kept + ')');
+    const right = await f.evaluate(() => SameLightDebug.state().ch.fault.right);
+    let t3 = 0;
+    for (let i = 0; i < 12 && kept === '2'; i++) { await p.keyboard.press('Tab'); await sleep(60); const at = await f.evaluate(() => { const a = document.activeElement; return a && a.classList && a.classList.contains('ln') ? a.getAttribute('data-n') : null; }); if (at === String(right)) { t3 = i + 1; break; } }
+    check(t3 > 0, 'Tab goes on from line 2 to the faulty line ' + right + ' (' + t3 + ' presses)');
+    if (t3) { await p.keyboard.press('Enter'); await sleep(900); }
+    const moved = await f.evaluate(() => SameLightDebug.state().ch.fault.step);
+    check(moved !== 'point', 'Enter on the faulty line answers Point and the fault moves on (step ' + moved + ')');
+    check(errs.length === 0, 'no page errors (' + errs.join(' | ') + ')', 'setup');
+  } catch (e) { check(false, 'crashed: ' + e.message, 'setup'); }
+  await browser.close(); srv.close();
+  console.log('\n' + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
+})();

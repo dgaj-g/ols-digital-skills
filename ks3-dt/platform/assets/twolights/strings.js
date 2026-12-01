@@ -143,9 +143,9 @@
     'job.fix.outside': 'Python says the line with return is outside the function. Click the start of that line. Press Tab once.',
     'help.sign': 'Stuck? Press Help. It opens on both screens.',
     'help.sign.solo': 'Stuck? Press Help. It shows you what to do next.',
-    'tour.5': 'Stuck? Press Help. Either of you can, and it opens on both screens.',
+    'tour.5': 'Stuck? Press Help. It opens on both screens.', /* 1 Dec (F-J3L5-14): card 5 was 34 words with 5b */
     'tour.5.solo': 'Stuck? Press Help. It shows you what to do next.',
-    'tour.5b': 'The Fixer can press I’m stuck to tell the Reader. The Reader can press Show where to point at the problem.',
+    'tour.5b': 'Fixer: press “I’m stuck” to tell the Reader. Reader: press “Show where” to point.', /* V108 cold read, 2 rounds: button names quoted alike so neither runs on (reader a round 2 text) */
     'sig.stuck.btn': 'I’m stuck',
     'sig.where.btn': 'Show where',
     'sig.ok.btn': 'OK',

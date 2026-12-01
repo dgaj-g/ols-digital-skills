@@ -68,7 +68,7 @@
       { kicker: 'Round 4 of 4 · Against {partner}', title: 'The real names', lines: ['The box of a new PC does not say "the thinking part".', 'The five questions use the real names of the parts.'], button: 'First question' }
     ],
     film: ['Bernadette wants to add 4 and 3.', 'Memory holds the instruction: add 4 and 3.', 'The processor reads the instruction from memory.', 'The processor does it. 4 + 3 = 7.', 'The answer, 7, goes back into memory.', 'Then the processor reads the next instruction. Then it reads the one after that.', 'Every computer works like this. It does these steps millions of times every second.'],
-    filmBoard: { think: '4 + 3 = ?', mem: 'MEMORY', cpu: 'PROCESSOR', waiting: ['add 7 and 2', 'take 1 from 9', 'add 5 and 5'], current: 'add 4 and 3' },
+    filmBoard: { think: '4 + 3 = ?', mem: 'Memory', cpu: 'Processor', waiting: ['add 7 and 2', 'take 1 from 9', 'add 5 and 5'], current: 'add 4 and 3' },
     q: {
       says: '{patient} says:',
       orderLock: 'Lock in this order',
@@ -152,7 +152,7 @@
     hub: {
       kicker: 'On your own · Extra jobs',
       title: 'Six extra jobs. Do any, in any order.',
-      intro: 'When your teacher says STOP, click Finish the lesson.', /* V97: names the button; the leave-a-job line moved to help.hub */
+      intro: 'When your teacher says stop, click Finish the lesson.', /* V97: names the button; the leave-a-job line moved to help.hub. V108 (X1): no shouted STOP */
       jobs: [
         { id: 'desmond', title: 'Operate on Desmond', whiff: 'Desmond is a second patient. You take out all seven parts by yourself.' },
         { id: 'nigel', title: 'Operate on Nigel', whiff: 'Nigel is a third patient. He talks more than the other patients.' },
@@ -167,8 +167,9 @@
       done: 'Job done'
     },
     find: { ask: 'Click the {part}.', right: 'Yes. That is the {part}.', wrong: 'That is not the {part}. Try again.', done: 'You found all seven.', /* V103 (29 Nov live walk): the wrong line names the part; Show me says where it is */
-      where: { mem: 'Memory is the long stick just above the black fan.', drive: 'Storage drives are flat silver boxes, low on the right.', cpu: 'The processor is hidden under the square black fan. Click that black fan.',
-        gpu: 'The graphics card is the black card, lower left.', fan: 'The big green box on the left is a fan.', psu: 'The power supply is the labelled box at the top.', board: 'The motherboard is the big purple board everything plugs into.' } },
+      /* V108 (S1): each where line is now a Show me step: a verb first, at most 10 words */
+      where: { mem: 'Look for the long stick above the square black block.', drive: 'Look for the flat silver boxes, low on the right.', cpu: 'Look for the square black block with a fan.',
+        gpu: 'Look for the black card at the lower left.', fan: 'Look for the big green box on the left.', psu: 'Look for the box with a label, at the top.', board: 'Look for the big purple board everything plugs into.' } },
     cust: {
       says: '{customer} says:',
       question: 'Which part should the computer shop add to this customer\'s PC?',
@@ -180,36 +181,71 @@
       right: 'Yes. {why}', wrong: 'That is not the right part. Read what the customer says again.', done: 'You have helped all three customers.', next: 'Next customer'
     },
     /* the operation's own lines, cut from the live V1 lines2.js (frozen copy in tools/record-tutorial/l6v2-src) */
-    op: { together: '{p} is your partner, at another PC in this room.', together3: '{p} and {q} are your partners, at other PCs in this room.', alone: 'You work alone on {me}.', found: '{p} found {n} of the 7 jobs.' },
+    op: { together: '{p} is your partner, at another PC in this room.', together3: '{p} and {q} are your partners, at other PCs in this room.', alone: 'You work alone on {me}.', found: '{p} found {n} of the 7 jobs.',
+      /* V108 (N1): the done card counts only the jobs she found; the jobs the patient told her are said apart */
+      told1: '{me} told you one job.', toldN: '{me} told you {n} jobs.' },
     parts: { mem: 'memory', drive: 'storage drive', cpu: 'processor', gpu: 'graphics card', fan: 'fan', psu: 'power supply', board: 'motherboard' },
-    /* THE HELP LIST per screen ("Do this"): the screen's job line first, then the lines the trims moved off the card,
-       then the mode's own help. Every line is a sentence of the source, cut down only. */
+    /* THE HELP LIST per screen ("Do this"). V108 (1 Dec 2026 live walk, S1): every list is one to three steps; each
+       step starts with a verb, is at most 10 words, and names the thing to click by its words. The lists are per
+       screen AND per mode (pair, a trio, solo against Bernadette, a team at one PC) AND per question type.
+       tools/record-tutorial/l6-contest-test.js (HELP STEPS) holds every list to that rule. {btn} is the live button. */
     help: {
-      begin: ['The same question comes up on both screens.', 'Your partner cannot see your answer until you have both answered.', 'Whoever has the most points at the end is head surgeon.'],
-      beginSolo: ['You play four rounds.', 'You and Bernadette get the same question each time.', 'Whoever has the most points at the end is head surgeon.'],
-      beginTeam: ['Agree each answer together, then click it.', 'One point for each right answer.', 'Whoever has the most points at the end is head surgeon.'],
+      begin: ['Read the card.', 'Score the most points to be head surgeon.', 'Press Start round 1.'],
+      beginSolo: ['Read the card.', 'Score more points than Bernadette to win.', 'Press Start round 1.'],
+      beginTeam: ['Read the card with your partner.', 'Agree each answer, then click it.', 'Press Start round 1.'],
       rounds: [
-        ['One point for each computer you get right.'],
-        ['Windows, ChromeOS, iPadOS and Android are operating systems.', 'There are three questions. The easy ones come first.'],
-        ['The film shows memory and the processor passing the work between them.'],
-        ['You know what each part does.']
+        ['Read the card.', 'Score one point for each computer you fix.', 'Press See the first computer.'],
+        ['Read the card.', 'Remember: Windows, ChromeOS, iPadOS and Android are operating systems.', 'Press First question.'],
+        ['Read the card.', 'Press Play the film.', 'Watch memory and the processor add 4 and 3.'],
+        ['Read the card.', 'Read the real names of the parts in each question.', 'Press First question.']
       ],
-      pair: ['Answer on your own.', 'When you and your partner have answered, each screen shows the two answers.'],
-      solo: ['Answer on your own.', 'When you click, Bernadette answers too. Then you see both answers.'],
-      team: ['Agree each answer together, then click it.', 'Bernadette answers too. Then you see both answers.'],
-      more: ['You get one point for each right answer.', 'Whoever has the most points at the end is head surgeon.'],
-      away: ['Your partner is {name}.', 'You play as a team.', 'Press the button "We are together. Carry on".'],
-      leave: ['Press Leave the contest to go to the extra jobs.', 'Press Stay in the contest to go back to the contest.'],
+      film: ['Watch memory and the processor add 4 and 3.', 'Wait for the film to end.'],
+      filmSeen: ['Press On to the questions.', 'Press Watch it again to see the film again.'],
+      /* a question still open: q[type][mode] */
+      q: {
+        part: {
+          pair: ['Read what the computer says.', 'Click the part this computer needs.', 'Wait for your partner to answer too.'],
+          trio: ['Read what the computer says.', 'Click the part this computer needs.', 'Wait for the others to answer too.'],
+          solo: ['Read what the computer says.', 'Click the part this computer needs.', 'Wait while Bernadette answers too.'],
+          team: ['Read what the computer says.', 'Agree the part with your partner.', 'Click the part you agree on.']
+        },
+        mcq: {
+          pair: ['Read the question.', 'Click the answer you think is right.', 'Wait for your partner to answer too.'],
+          trio: ['Read the question.', 'Click the answer you think is right.', 'Wait for the others to answer too.'],
+          solo: ['Read the question.', 'Click the answer you think is right.', 'Wait while Bernadette answers too.'],
+          team: ['Read the question with your partner.', 'Agree on one answer.', 'Click the answer you agree on.']
+        },
+        order: {
+          pair: ['Put the four steps in the order they happen.', 'Press Move up or Move down to move a step.', 'Press Lock in this order.'],
+          trio: ['Put the four steps in the order they happen.', 'Press Move up or Move down to move a step.', 'Press Lock in this order.'],
+          solo: ['Put the four steps in the order they happen.', 'Press Move up or Move down to move a step.', 'Press Lock in this order.'],
+          team: ['Agree the order with your partner.', 'Press Move up or Move down to move a step.', 'Press Lock in this order.']
+        }
+      },
+      /* her answer is in, the others' are not: locked[mode] (a team and solo wait for Bernadette) */
+      locked: {
+        pair: ['Wait for your partner to answer.', 'Read the answers when they appear.'],
+        trio: ['Wait for the others to answer.', 'Read the answers when they appear.'],
+        solo: ['Wait for Bernadette to answer.', 'Read the answers when they appear.']
+      },
+      reveal: ['Read who was right.', 'Read why the answer is right.', 'Press {btn}.'],
+      notice: ['Read the card.', 'Press {btn}.'],
+      result: ['Read the result.', 'Press Continue.'],
+      away: ['Sit with {name} at one PC.', 'Play as one team on that PC.', 'Press the button "We are together. Carry on".'],
+      leave: ['Press Leave the contest to go to the extra jobs.', 'Press Stay in the contest to keep playing.'],
+      leaving: ['Wait. The extra jobs come next.'],
       /* the operation and the extra jobs */
-      door: ['Each part does one job.', 'Click a part to take it out.', 'Read what {me} says next.', 'Click the job that part did. It goes in {his} chart.'],
-      doorPair: 'You work on {me} together.',
-      opAway: ['Your partner is {name}.', 'Press the button "We are together. Carry on".'],
-      hub: ['Click a job to start it.', 'You can leave a job at any time. Press "Back to the extra jobs" at the top.'],
-      find: ['The screen shows the name of one part.', 'Click that part in the photo.'],
-      cust: ['Read what the customer says.', 'Click the part to add to each PC.'],
-      own: ['GB is how memory is measured.', 'More GB means more room.'],
-      ownGuess: ['Click your guess.', 'Then this PC shows the real answer.'],
-      ownRead: ['Read the real answer from this PC.']
+      door: ['Click a part to take it out.', 'Read what {me} says next.', 'Click the job that part did.'],
+      opAway: ['Go and sit with {name}.', 'Press the button "We are together. Carry on".'],
+      hub: ['Click a job to start it.', 'Do the jobs in any order.', 'Press Finish the lesson when your teacher says stop.'],
+      find: ['Read the name of the part to find.', 'Click that part in the photo.'],
+      cust: ['Read what the customer says.', 'Click the part this customer needs.'],
+      custNext: ['Read why that part is right.', 'Press {btn}.'],
+      own: ['Read the real answer from this PC.', 'Remember: more GB means the memory can hold more.', 'Press {btn}.'],
+      ownGuess: ['Click your guess.', 'Read the real answer this PC shows.'],
+      ownRead: ['Read the real answer from this PC.', 'Press {btn}.'],
+      jobDone: ['Press {btn} to choose another job.'],
+      letter: ["Read Bernadette's letter home.", 'Press {btn}.']
     },
     /* the platform's own help layer (see/hour.html), copied */
     layer: {
@@ -226,14 +262,11 @@
     'Windows is the operating system. It runs the whole PC. It starts your programs and lets each one use the parts.': 'Q8 why (contest.js): the source\'s four sentences (25 words) cannot sit beside the answer chips; cold readers r1 (27 Nov 2026), both readers failed it: "boss program" came without its real name, and "shares out the parts" was too vague to picture; cold readers r2 (27 Nov 2026), both readers failed it: "them" was unclear and "shares the PC\'s parts" too abstract (both); "boss program" read as a metaphor (reader a); the line now echoes the answer chip, runs the machine and starts your programs',
     'Press the button "We are together. Carry on".': 'the help names the fallback button by its words, never by colour (26 Nov); cold readers r1 (27 Nov 2026), both readers failed it: the button\'s own full stop split the line into two sentences, so its words now sit in quotes',
     '{partner}\'s PC has sent nothing for 30 seconds. Bernadette answers for {partner} until it does.': 'cold readers r1 (27 Nov 2026), both readers failed it: "the link" is a word she was never given; the line now says whose PC went quiet; cold readers r2 (27 Nov 2026), both readers failed it: "gone quiet" is an idiom, a PC does not talk, and "until that PC is back" left back from where open; 30 seconds is the engine\'s GONE_MS; trimmed from reader b\'s rewrite to fit the 25-word card',
-    'Your partner cannot see your answer until you have both answered.': 'cold readers r1 (27 Nov 2026), both readers failed it: "Nobody sees your answer yet" left who, and until when, open',
     'There are seven parts inside {him}. There is also one more thing in there that is not a part.': 'cold readers r1 (27 Nov 2026), both readers failed it: "Inside her are seven parts" turns the sentence round and had to be read twice; cold readers r2 (27 Nov 2026), both readers failed it: "One thing inside her is not a part" read as a riddle, and "inside her" came twice',
     '{p} is your partner, at another PC in this room.': 'cold readers r1 (27 Nov 2026), both readers failed it: "at the same table" read as a real table, but the partner sits at another PC in the room',
     '{p} and {q} are your partners, at other PCs in this room.': 'cold readers r1 (27 Nov 2026), both readers failed it: the team-of-three form of the line above, same fault',
     'Read what {me} says next.': 'cold readers r1 (27 Nov 2026), both readers failed it: "See what goes wrong" did not say where to look; the patient\'s words are the clue',
-    'Click the job that part did. It goes in {his} chart.': 'cold readers r1 (27 Nov 2026), both readers failed it: "Fill in" said she writes, but she clicks a job card and the chart fills itself',
     'You can leave a job at any time. Press "Back to the extra jobs" at the top.': 'cold readers r1 (27 Nov 2026), both readers failed it: "the Back button" is not the button\'s name, and "at any moment" is an idiom',
-    'The screen shows the name of one part.': 'cold readers r1 (27 Nov 2026), both readers failed it: "A line" is not a thing she has met; cold readers r2 (27 Nov 2026), both readers failed it: "name" read as a noun on the first pass, so the line was read twice',
     'You see a photo of a PC with its case open. The screen shows the name of one part. Click that part in the photo.': 'cold readers r1 (27 Nov 2026), both readers failed it: "an open PC" and "A line" did not say what she sees (kept the same as the lesson card); cold readers r2 (27 Nov 2026), both readers failed it: "The screen names" read as a noun pair, so the line was read twice (kept the same as the lesson card)',
     'You are a team · Against Bernadette': 'team kicker: fixes.team + the mode line (modes announce themselves)',
     'Question {k} of {total} · The answer': 'reveal kicker: the top bar\'s question count + "The answer" from rev.answer',
@@ -252,14 +285,32 @@
     'Bernadette answers for {partner} from now on.': 'V97: the partner\'s screen after she leaves; the same reason on every screen (DFM 399)',
     '{partner} has left the contest.': 'V97: the state line names the thing that changed (DFM 397)',
     'Press Leave the contest to go to the extra jobs.': 'V97: help for the confirm card, one line per button; cold readers v97-r1 (27 Nov 2026), both readers failed it: the button\'s words opened the sentence as if they were a command (was "Leave the contest takes you to the extra jobs.")',
-    'Press Stay in the contest to go back to the contest.': 'V97: help for the confirm card, one line per button; cold readers v97-r1 (27 Nov 2026), both readers failed it: same trip, and "where you were" was vague (was "Stay in the contest takes you back to where you were.")',
     'The five questions use the real names of the parts.': 'V97 dispute 3 (my call, 27 Nov 2026): the source "It uses the real names." follows a line about the box, so "It" could mean the box; the round is named instead; cold readers v97-r1 (27 Nov 2026), both readers failed it: "the real names" could mean the pupils\' real names; the line now says of the parts; the two sentences were then joined into one so the round card keeps to 25 counted words (it was 28; my call, 27 Nov 2026, same meaning as the line both v97-r2 readers passed)',
-    'When your teacher says STOP, click Finish the lesson.': 'V97 dispute 6 (my call, 27 Nov 2026): the source "The lesson stops when your teacher says STOP." never said what to press; the line names the button on the same screen',
+    'When your teacher says stop, click Finish the lesson.': 'V97 dispute 6 (my call, 27 Nov 2026): the source "The lesson stops when your teacher says STOP." never said what to press; the line names the button on the same screen; V108 (X1, 1 Dec 2026 live walk): stop is no longer shouted in capitals',
     'Sit together at one PC. Use your PC or your partner\'s PC.': 'away card + its job line: the source "Sit together at one of your two PCs." made her ask which PC and whose; build reader r1-b and v97-r1-a both failed it (27 Nov 2026); then cold readers v97-r2 (27 Nov 2026), both readers failed it again: "Use yours or a partner\'s." left out the noun twice, so the line now says PC both times (my call after the two rounds)',
     'Which part should the computer shop add to this customer\'s PC?': 'customers job: the source "Which part should the computer shop add?" did not say add to what; build reader jobs-r1-a and v97-r1-a both failed it (27 Nov 2026)',
     'You work alone on {me}.': 'door, on her own: the source "You work on {me} on your own." piles two "on"s round the name; build reader jobs-r1-a and v97-r1-a both failed it (27 Nov 2026)',
-    'Go and sit with {name}.':'the operation\'s blocked link runs both surgeons on seat A\'s PC (as V1), so seat B is sent to A by her real name: the live V1 line "Go and sit with {p}." with its second sentence dropped'
+    'Go and sit with {name}.':'the operation\'s blocked link runs both surgeons on seat A\'s PC (as V1), so seat B is sent to A by her real name: the live V1 line "Go and sit with {p}." with its second sentence dropped',
+    /* V103 (29 Nov 2026 live walk): the own-PC job became a guessing job; these lines had no entry, so STRINGS failed on main */
+    "How many things can this PC's processor do at once?": 'V103 (29 Nov 2026 live walk): she guesses each fact before she sees it; the question form of fixes.ownCores',
+    'How many gigabytes (GB) of memory does this PC have?': 'V103 (29 Nov 2026 live walk): she guesses each fact before she sees it; the question form of fixes.ownMem',
+    "How many dots wide is this PC's screen?": 'V103 (29 Nov 2026 live walk): she guesses each fact before she sees it; the question form of fixes.ownScreen',
+    'Click your guess. Then see the real answer.': 'V103 (29 Nov 2026 live walk): the guess card\'s job line names the click, then what comes after it',
+    'Guess three facts about the PC you are sitting at. Then see the real answers.': 'V103 (29 Nov 2026 live walk): the own-PC job is now a guessing job, so its line on the list of jobs says so',
+    '{me} told you one job.': 'V108 (N1, 1 Dec 2026 live walk): the done card counted the jobs the patient told her as found; they are now said on their own',
+    '{me} told you {n} jobs.': 'V108 (N1, 1 Dec 2026 live walk): the many form of the line above'
   };
+  /* V108 (1 Dec 2026 live walk, S1 and the find help): the Show me steps. Each is one to three steps, a verb first, at
+     most 10 words, and names the thing to click by its words, so few of them can be a cut of the older source lines. */
+  [
+    ['Show me steps for the begin and round cards: read, what wins, the button by its words', ['Score the most points to be head surgeon.', 'Score more points than Bernadette to win.', 'Read the card with your partner.', 'Score one point for each computer you fix.', 'Press See the first computer.', 'Remember: Windows, ChromeOS, iPadOS and Android are operating systems.', 'Read the real names of the parts in each question.']],
+    ['Show me steps for the film: what to watch, and its two buttons by their words', ['Watch memory and the processor add 4 and 3.', 'Wait for the film to end.', 'Press Watch it again to see the film again.']],
+    ['Show me steps for a question, per type (part, answer, order) and per mode (pair, three, solo, team): read, click, wait', ['Read what the computer says.', 'Wait for your partner to answer too.', 'Wait for the others to answer too.', 'Wait while Bernadette answers too.', 'Agree the part with your partner.', 'Click the part you agree on.', 'Click the answer you think is right.', 'Read the question with your partner.', 'Click the answer you agree on.', 'Put the four steps in the order they happen.', 'Press Move up or Move down to move a step.', 'Press Lock in this order.', 'Agree the order with your partner.']],
+    ['Show me steps once her answer is in, and on the answer card: who she waits for, what to read', ['Wait for your partner to answer.', 'Read the answers when they appear.', 'Read why the answer is right.']],
+    ['Show me steps for the away card and Leave the contest: where to sit, each button by its words', ['Sit with {name} at one PC.', 'Play as one team on that PC.', 'Press Stay in the contest to keep playing.', 'Wait. The extra jobs come next.']],
+    ['Show me steps for the operation and the extra jobs: the click, then the button by its words', ['Click the job that part did.', 'Do the jobs in any order.', 'Press Finish the lesson when your teacher says stop.', 'Read the name of the part to find.', 'Click the part this customer needs.', 'Read why that part is right.', 'Read the real answer from this PC.', 'Remember: more GB means the memory can hold more.', 'Read the real answer this PC shows.', 'Press {btn} to choose another job.']],
+    ['the find help says where the part is as a step that starts Look for (was a statement such as "Memory is the long stick…")', [S.find.where.mem, S.find.where.drive, S.find.where.cpu, S.find.where.gpu, S.find.where.fan, S.find.where.psu, S.find.where.board]]
+  ].forEach(function (g) { g[1].forEach(function (k) { S.REWRITES[k] = 'V108 (1 Dec 2026 live walk): ' + g[0]; }); });
   root.L6C_STRINGS = S;
   if (typeof module !== 'undefined' && module.exports) module.exports = S;
 })(typeof window !== 'undefined' ? window : globalThis);

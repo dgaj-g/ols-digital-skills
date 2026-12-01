@@ -89,7 +89,7 @@
     var S = {}; all.forEach(function (s) { S[s] = { q: 0, a: dash(N), m: zeros(N) }; });
     var mine = S[me];
     var sIn = {}; others.forEach(function (o) { sIn[o] = dash(N); });
-    var answeredAt = {}, lastSeen = {}, standEv = {};
+    var answeredAt = {}, arrivedAt = {}, lastSeen = {}, standEv = {};
     var own = {}; /* per other seat: the answers she gave herself (her snapshot's '0' flags), '-' elsewhere */
     function hasLeft(o) { return o !== 'Z' && !!S[o] && S[o].q > N; }
     function ownCh(o, i) { return own[o] ? own[o][i] : '-'; }
@@ -97,7 +97,7 @@
     function relabelLeft(o) { for (var i = 0; i < N; i++) if (ownCh(o, i) === '-' && S[o].a[i] !== '-' && S[o].m[i] !== '3') { S[o].m = setAt(S[o].m, i, '3'); standEv[o + ':' + i] = 'left'; } }
     var goneMs = opt.goneMs || GONE_MS, lateMs = opt.lateMs || LATE_MS; /* overridable ONLY by the gate controls */
     function now() { return opt.now ? opt.now() : Date.now(); }
-    others.forEach(function (o) { if (o !== 'Z') lastSeen[o] = now(); }); /* the partner was here a second ago: the operation just ended */
+    others.forEach(function (o) { if (o !== 'Z') { lastSeen[o] = now(); arrivedAt[o + ':0'] = now(); } }); /* the partner was here a second ago: the operation just ended */
     function seenNow(o) { lastSeen[o] = now(); if (lastSeen[o + ':wasGone']) { lastSeen[o + ':wasGone'] = 0; emit({ back: o }); } }
     function emit(ev) { if (opt.onChange) opt.onChange(ev || {}); }
     function snapshot() { var s = {}; others.forEach(function (o) { if (o !== 'Z' && /[^-]/.test(sIn[o])) s[o] = sIn[o]; }); return { type: 'cstate', seat: me, q: mine.q, a: mine.a, m: mine.m, s: s }; }
@@ -139,7 +139,7 @@
           if (m.a && m.a[i] !== '-' && S[o].a[i] === '-') { S[o].a = setAt(S[o].a, i, m.a[i]); S[o].m = setAt(S[o].m, i, (m.m || zeros(N))[i]); changed = true; }
         }
         if (m.a) { var ow = own[o] || dash(N); for (var k = 0; k < N; k++) if (ow[k] === '-' && m.a[k] !== '-' && (m.m || zeros(N))[k] === '0') ow = setAt(ow, k, m.a[k]); own[o] = ow; }
-        if ((m.q || 0) > S[o].q) { var wasIn = S[o].q <= N; S[o].q = m.q; changed = true; if (wasIn && m.q > N) { relabelLeft(o); emit({ left: o }); } }
+        if ((m.q || 0) > S[o].q) { var wasIn = S[o].q <= N; S[o].q = m.q; arrivedAt[o + ':' + m.q] = now(); changed = true; if (wasIn && m.q > N) { relabelLeft(o); emit({ left: o }); } }
         var sm = m.s || {};
         Object.keys(sm).forEach(function (target) {
           if (!S[target]) return;
@@ -172,9 +172,11 @@
           var gone = seen >= goneMs;
           if (gone && !lastSeen[o + ':wasGone']) { lastSeen[o + ':wasGone'] = 1; emit({ gone: o }); }
           for (var i = 0; i < N; i++) {
+            if (S[o].q === i && arrivedAt[o + ':' + i] == null) arrivedAt[o + ':' + i] = t; /* when she reached this question */
             if (mine.a[i] === '-' || S[o].a[i] !== '-') continue;
             if (gone) { putStandIn(o, i, 'gone'); continue; }
-            if (S[o].q === i && answeredAt[i] != null && t - answeredAt[i] >= lateMs) putStandIn(o, i, 'late');
+            /* F-J1L6-L1: her 90 s start when she reaches the question, not when I answered it */
+            if (S[o].q === i && answeredAt[i] != null && t - Math.max(answeredAt[i], arrivedAt[o + ':' + i]) >= lateMs) putStandIn(o, i, 'late');
           }
         });
       },

@@ -148,6 +148,36 @@ function g4(goneMs) {
   ok('G5 gone stand-in stays m = 1 (G4) while late is m = 2: the two reasons never share a flag', C.makeEngine({ seat: 'A', seats: ['A', 'B'], seed: 'g5', now: w.now }).seatState('B').m[9] === '0' && B.seatState('B').m[9] === '2');
 })();
 
+/* ---- G5b (V108, F-J1L6-L1, found on the 30 Nov live paired walk): she reads the last answer for 60 s while her
+   partner has already answered the next question. Her 90 s start when SHE reaches the question, so Bernadette does not
+   answer for her 30 s after she gets there. The control runs the same walk on V107's contest.js (commit 05f4f51b),
+   which counted from the partner's answer, and must fail. ---- */
+function v107Engine() {
+  var src = cp.execSync('git -C ' + JSON.stringify(ROOT) + ' show 05f4f51b:ks3-dt/platform/assets/l6/contest.js', { encoding: 'utf8' });
+  var Mod = require('module'), m = new Mod(path.join(L6, 'contest-v107.js')); m._compile(src, path.join(L6, 'contest-v107.js')); return m.exports;
+}
+function g5b(mod) {
+  var w = world(['A', 'B'], 'g5b', null, mod); w.make('A'); w.make('B');
+  var A = w.engines.A, B = w.engines.B;
+  if (!playBoth(w, 7)) return { ok: false, note: 'playBoth' };
+  A.answer(8, right(8)); B.answer(8, right(8)); w.flush();
+  A.next(); w.flush(); A.answer(9, right(9)); w.flush();   /* A is on 9 and has answered it */
+  w.advance(60000);                                          /* B is still reading the answer to 8 */
+  var stillMine = A.seatState('B').a[9] === '-';
+  B.next(); w.flush();                                       /* B reaches 9 now */
+  w.advance(89000);
+  var none89 = A.seatState('B').a[9] === '-' && B.seatState('B').a[9] === '-' && !A.revealed(9);
+  w.advance(1000);
+  var expect = (mod || C).standIn('g5b', 'B', 9);
+  var at90 = A.seatState('B').a[9] === expect && A.seatState('B').m[9] === '2' && B.seatState('B').a[9] === expect && B.seatState('B').m[9] === '2';
+  return { ok: stillMine && none89 && at90, note: JSON.stringify({ stillMine: stillMine, none89: none89, at90: at90 }) };
+}
+(function () {
+  var r = g5b();
+  ok('G5b late clock starts when she reaches the question: 60 s on the last answer, then none at 89 s, stand-in at 90 s on both PCs', r.ok, r.note);
+  controlMustFail('G5b V107 contest.js (clock from the partner\'s answer): the same walk', function () { return g5b(v107Engine()).ok; });
+})();
+
 /* ---- G6 ---- */
 (function () {
   var w = world(['A', 'B'], 'g6'); w.make('A'); w.make('B');
@@ -334,11 +364,12 @@ function screens(S) { /* every composed card of the contest: [name, counted text
   S.film.forEach(function (line, k) { add('film beat ' + (k + 1), [line], S.job.film, []); });
   C.Q.forEach(function (q, i) {
     var job = q.kind === 'part' ? S.job.pickPart : q.kind === 'order' ? S.job.order : S.job.pickOne;
-    add('Q' + i + ' question', q.kind === 'part' ? [q.says] : [q.ask], job, S.help.pair);
-    add('Q' + i + ' answered, waiting', (q.kind === 'part' ? [q.says] : [q.ask]).concat([S.wait.partner]), S.job.locked, S.help.pair);
+    /* V108 (S1): the help is per question type and per mode (pair, trio, solo, team), and the locked help per mode */
+    ['pair', 'trio', 'solo', 'team'].forEach(function (md) { add('Q' + i + ' question, ' + md, q.kind === 'part' ? [q.says] : [q.ask], job, S.help.q[q.kind][md]); });
+    ['pair', 'trio', 'solo'].forEach(function (md) { add('Q' + i + ' answered, waiting, ' + md, (q.kind === 'part' ? [q.says] : [q.ask]).concat([S.wait.partner]), S.job.locked, S.help.locked[md]); });
     [1, 2, 3].forEach(function (seats) {
       var chips = [S.rev.you + ': ' + S.rev.chipWrong]; for (var k = 1; k < seats; k++) chips.push(LONGNAME + ': ' + S.rev.chipWrong);
-      add('Q' + i + ' reveal, ' + seats + ' seat' + (seats > 1 ? 's' : ''), chips.concat([whyFor(i, seats)]), S.job.next.replace('{btn}', S.rev.nextRound.replace('{n}', '4')), S.help.more);
+      add('Q' + i + ' reveal, ' + seats + ' seat' + (seats > 1 ? 's' : ''), chips.concat([whyFor(i, seats)]), S.job.next.replace('{btn}', S.rev.nextRound.replace('{n}', '4')), S.help.reveal);
     });
   });
   add('notice: my stand-in, link', [S.rev.standInForMe], S.job.notice.replace('{btn}', S.rev.next), []);
@@ -347,12 +378,12 @@ function screens(S) { /* every composed card of the contest: [name, counted text
   /* the result card as contest-ui.js resultLines() builds it: a pair shows one reveal, solo shows revealSolo, a trio
      shows two reveals and its headline is a whole-sentence cut (firstSent) of winMe / draw, or the trio line */
   function firstSent(s, n) { return sentences(s).slice(0, n).map(function (x) { return x.replace(/[.!?]?$/, '.'); }).join(' '); }
-  ['winMe', 'winThem', 'draw'].forEach(function (k) { add('result pair ' + k, [S.result.title, S.result[k], S.result.reveal], S.job.result, S.help.more); });
-  ['soloWin', 'soloLose', 'soloDraw'].forEach(function (k) { add('result ' + k, [S.result.title, S.result[k], S.result.revealSolo], S.job.result, S.help.more); });
-  add('result trio, other wins', [S.result.title, S.result.trio, S.result.reveal, S.result.reveal], S.job.result, S.help.more);
-  add('result trio, I win', [S.result.title, firstSent(S.result.winMe, 2), S.result.reveal, S.result.reveal], S.job.result, S.help.more);
-  add('result trio, tie with me', [S.result.title, firstSent(S.result.draw, 2), S.result.reveal, S.result.reveal], S.job.result, S.help.more);
-  add('result trio, tie without me', [S.result.title, firstSent(S.result.draw, 1), S.result.reveal, S.result.reveal], S.job.result, S.help.more);
+  ['winMe', 'winThem', 'draw'].forEach(function (k) { add('result pair ' + k, [S.result.title, S.result[k], S.result.reveal], S.job.result, S.help.result); });
+  ['soloWin', 'soloLose', 'soloDraw'].forEach(function (k) { add('result ' + k, [S.result.title, S.result[k], S.result.revealSolo], S.job.result, S.help.result); });
+  add('result trio, other wins', [S.result.title, S.result.trio, S.result.reveal, S.result.reveal], S.job.result, S.help.result);
+  add('result trio, I win', [S.result.title, firstSent(S.result.winMe, 2), S.result.reveal, S.result.reveal], S.job.result, S.help.result);
+  add('result trio, tie with me', [S.result.title, firstSent(S.result.draw, 2), S.result.reveal, S.result.reveal], S.job.result, S.help.result);
+  add('result trio, tie without me', [S.result.title, firstSent(S.result.draw, 1), S.result.reveal, S.result.reveal], S.job.result, S.help.result);
   return out;
 }
 function wordGate(S) {
@@ -378,7 +409,10 @@ function wordGate(S) {
   ok('WORDS every contest card ≤ 25 counted words, ≤ 14 a sentence, a job line ≤ 14, help lines ≤ 14 (why cut applied)', bad.length === 0, bad.slice(0, 12).join(' | ') + (bad.length > 12 ? ' … +' + (bad.length - 12) : ''));
   controlMustFail('WORDS the begin card with every source line put back', function () { var S2 = JSON.parse(JSON.stringify(STR)); S2.begin.lines = S2.begin.lines.concat(S2.help.begin); return wordGate(S2).length === 0; });
   controlMustFail('WORDS a job line of 16 words', function () { var S2 = JSON.parse(JSON.stringify(STR)); S2.job.pickOne = 'Click the right answer and then wait for your partner to click their own answer too.'; return wordGate(S2).length === 0; });
-  var helpful = ['begin', 'beginSolo', 'beginTeam', 'pair', 'solo', 'team', 'more', 'away'].every(function (k) { return STR.help[k] && STR.help[k].length; }) && STR.help.rounds.length === 4 && STR.help.rounds.every(function (r) { return r.length; });
+  /* V108 (S1): the question help is per type (part, mcq, order) and per mode (pair, trio, solo, team) */
+  var helpful = ['begin', 'beginSolo', 'beginTeam', 'film', 'filmSeen', 'reveal', 'notice', 'result', 'away', 'leave', 'leaving'].every(function (k) { return STR.help[k] && STR.help[k].length; }) && STR.help.rounds.length === 4 && STR.help.rounds.every(function (r) { return r.length; })
+    && ['part', 'mcq', 'order'].every(function (kd) { return STR.help.q && STR.help.q[kd] && ['pair', 'trio', 'solo', 'team'].every(function (md) { return STR.help.q[kd][md] && STR.help.q[kd][md].length; }); })
+    && ['pair', 'trio', 'solo'].every(function (md) { return STR.help.locked && STR.help.locked[md] && STR.help.locked[md].length; });
   ok('WORDS every screen has a help list behind its Stuck? Show me button', helpful && STR.layer.helpBtn === 'Stuck? Show me');
 })();
 

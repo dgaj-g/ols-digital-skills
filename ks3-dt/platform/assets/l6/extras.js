@@ -80,7 +80,9 @@
   var C = window.L6C_STRINGS, LY = window.OPLAYER, PN = C.parts, V2 = ['find', 'customers', 'own'].indexOf(H.stage) !== -1;
   function jobBar(text, lines, target) { if (LY) LY.job(text, lines, target); }
   /* the job is finished: its end button (Back to the extra jobs, which ticks the job) and the bar that names it */
-  function endJob() { cont(); jobBar(C.job.intro.replace('{btn}', $('xnext').textContent), [], LY && LY.press($('xnext'))); }
+  /* V108 (S1): every Show me step names the button by its words ({btn} is the live label) */
+  function withBtn(lines, b) { return (lines || []).map(function (l) { return String(l).replace('{btn}', b); }); }
+  function endJob() { cont(); jobBar(C.job.intro.replace('{btn}', $('xnext').textContent), withBtn(C.help.jobDone, $('xnext').textContent), LY && LY.press($('xnext'))); }
   if (V2) { if (LY) LY.top(); $('xhead').hidden = true; $('xpaper').classList.add('v2', 'x-' + H.stage); }
 
   /* FIND THE PARTS IN A REAL PC: one photo, a line names one part, she clicks it in the photo. Boxes are % of the
@@ -155,7 +157,7 @@
       solved = true; b.classList.add('right');
       Array.prototype.forEach.call($('xtray').querySelectorAll('.xpart'), function (x) { if (x !== b) x.disabled = true; });
       $('xstat').className = 'xsay good'; $('xstat').textContent = K.right.replace('{why}', c.why);
-      var more = c.more ? [c.more] : [];
+      var more = withBtn(C.help.custNext, K.next);
       if (who < K.people.length - 1) {
         $('xcnext').textContent = K.next; $('xcnext').hidden = false;
         jobBar(C.job.intro.replace('{btn}', K.next), more, LY && LY.press($('xcnext')));
@@ -192,7 +194,7 @@
       $('xfact').textContent = f.t;
       if (fi < facts.length - 1) {
         $('xfnext').textContent = L2.tourNext; $('xfnext').hidden = false;
-        jobBar(C.job.intro.replace('{btn}', L2.tourNext), f.more || C.help.ownRead, LY && LY.press($('xfnext')));
+        jobBar(C.job.intro.replace('{btn}', L2.tourNext), withBtn(f.more || C.help.ownRead, L2.tourNext), LY && LY.press($('xfnext')));
       } else { $('xfnext').hidden = true; endJob(); }
     };
     var fact = function () {

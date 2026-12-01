@@ -1106,6 +1106,17 @@
       var ctx = card ? [].slice.call(card.querySelectorAll('.q-seen, .q-pre, .q-stem')).filter(function (e) {
         return e.offsetHeight && e.textContent.trim();
       })[0] : null;
+      /* V108 (1 Dec live walk, J1 L5 exit part 2): the steps say to follow the description, and the
+         ringed block was scrolled up so the help covered it. A build puzzle that asks (keep-prompt)
+         keeps its description in view, as a question does. */
+      if (!ctx && first.closest) {
+        var pk = first.closest('.parsons-card.keep-prompt');
+        var pkG = pk ? pk.querySelector('.parsons-goal') : null;
+        var pkT = pk ? pk.querySelector('.parsons-target') : null;
+        /* the line that names the description comes in with it, when it has words */
+        if (pkG && pkG.offsetHeight && pkG.textContent.trim()) ctx = pkG;
+        else if (pkT && pkT.offsetHeight) ctx = pkT;
+      }
       if (ctx) {
         var lastEl = (els && els.length) ? els[els.length - 1] : first;
         if (ctx.getBoundingClientRect().top >= wbNow() + 4 && lastEl.getBoundingClientRect().bottom <= vh - 8) return;
@@ -2127,7 +2138,15 @@
            pressing it skipped the next chunk for good. So: start saving
            immediately, and the moment the badge is dismissed put a plain
            "saving" panel up, so there is never a stale control to click. */
+        var xpBefore = Number(s.xp) || 0;
         var save = App.engineCtx(ch).saveEvent({ xp: badge.xp || 0, detail: d });
+        /* V108 (F-J1L6-B1, live walk 30 Nov): on a redo the card said "Badge
+           earned +20 XP" though the server gave no XP (its key was already
+           stored). The page cannot know that until the save answers, so the open
+           card corrects itself the moment the XP total comes back unchanged. */
+        if (Number(badge.xp || 0) > 0) save.then(function (r) {
+          if (r && r.ok && !r.queued && r.xp != null && Number(r.xp) <= xpBefore) App.badgeAlreadyHeld();
+        });
         return App.badgeCelebration(badge).then(function () {
           var host = $('#chunk-host');
           if (host) host.innerHTML = '<div class="panel-loading"><span class="panel-spinner"></span><span>Saving your badge&hellip;</span></div>';
@@ -2153,13 +2172,9 @@
          card still said "Badge earned" — so it read as though she had just won it
          again. It now says plainly that she already has it (rule 35). */
       ov.innerHTML = '<div class="badge-pop-card' + (badge.already ? ' already' : '') + '">' +
-        '<img src="' + esc(App.asset(badge.icon)) + '" alt="">' +
-        (badge.already
-          ? '<h2>You already have this badge</h2><p class="badge-pop-name">' + esc(badge.name) + '</p>' +
-            '<p class="badge-pop-already">You earned it the first time you did this lesson. Looking through it again does not change anything you have already done.</p>'
-          : '<h2>Badge earned</h2><p class="badge-pop-name">' + esc(badge.name) + '</p>') +
-        (Number(badge.xp || 0) > 0 ? '<p class="badge-pop-xp">+' + Number(badge.xp) + ' XP</p>' : '') +
+        '<img src="' + esc(App.asset(badge.icon)) + '" alt="">' + App.badgeCardWords(badge) +
         '<button class="primary-btn" type="button">' + (badge.already ? 'Keep looking' : 'Onward') + '</button></div>';
+      ov.querySelector('.badge-pop-card')._badge = badge;
       document.body.appendChild(ov);
       requestAnimationFrame(function () { ov.classList.add('show'); });
       App.armButton(ov.querySelector('button'), function () {   // DFM 104
@@ -2167,6 +2182,28 @@
         setTimeout(function () { ov.remove(); resolve(); }, 250);
       });
     });
+  };
+
+  /* The words on the badge card. One place, so the card that turns into the
+     already-held card (V108, below) shows the very same words as a re-read. */
+  App.badgeCardWords = function (badge) {
+    return (badge.already
+          ? '<h2>You already have this badge</h2><p class="badge-pop-name">' + esc(badge.name) + '</p>' +
+            '<p class="badge-pop-already">You earned it the first time you did this lesson. Looking through it again does not change anything you have already done.</p>'
+          : '<h2>Badge earned</h2><p class="badge-pop-name">' + esc(badge.name) + '</p>') +
+        (!badge.already && Number(badge.xp || 0) > 0 ? '<p class="badge-pop-xp">+' + Number(badge.xp) + ' XP</p>' : '');
+  };
+
+  /* V108 (F-J1L6-B1): the server gave no XP, so she held this badge already.
+     Turn the open "Badge earned +20 XP" card into the already-held card in place. */
+  App.badgeAlreadyHeld = function () {
+    var card = document.querySelector('.badge-pop .badge-pop-card');
+    if (!card || card.classList.contains('already')) return;
+    card.classList.add('already');
+    var btn = card.querySelector('button'), tmp = document.createElement('div');
+    tmp.innerHTML = App.badgeCardWords({ name: (card._badge && card._badge.name) || '', already: true });
+    [].slice.call(card.querySelectorAll('h2, .badge-pop-name, .badge-pop-xp')).forEach(function (n) { n.remove(); });
+    while (tmp.firstChild) card.insertBefore(tmp.firstChild, btn);
   };
 
   App.nextChunk = function () {

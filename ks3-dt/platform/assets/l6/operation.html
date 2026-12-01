@@ -20,7 +20,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 #tour{position:fixed;inset:0;z-index:40}#tour[hidden]{display:none}
 #spot{position:fixed;border-radius:12px;box-shadow:0 0 0 200vmax rgba(4,12,15,.8);outline:3px solid var(--gold);transition:left .35s,top .35s,width .35s,height .35s;pointer-events:none}
 #tourbox{position:fixed;width:min(440px,calc(100vw - 32px));box-sizing:border-box;background:var(--paper);color:#1a1a1a;border-radius:14px;padding:12px 16px 14px;box-shadow:0 12px 36px rgba(0,0,0,.55);transition:left .35s,top .35s}
-#tourstep{font-size:12px;letter-spacing:.12em;font-weight:700;color:#8a6412;text-transform:uppercase}
+#tourstep{font-size:12px;letter-spacing:.02em;font-weight:700;color:#8a6412}
 #toursay{margin:6px 0 12px;font-size:clamp(17px,1.5vw,23px);line-height:1.3;font-weight:500}#toursay b.me{color:#2b56b8}#toursay b.them{color:#b8325f}
 #tournext{font-size:17px;padding:9px 18px}
 /* main */
@@ -45,7 +45,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 #case:before{content:"";position:absolute;left:60px;right:14px;top:9px;height:5px;border-radius:4px;background:#0f1518;box-shadow:0 1px 0 #55616a}
 #case .feet{position:absolute;left:30px;right:30px;bottom:-10px;height:8px;display:flex;justify-content:space-between}
 #case .feet i{width:30px;height:8px;background:#0f1518;border-radius:0 0 4px 4px}
-#caselab{position:absolute;left:60px;right:14px;top:13px;text-align:center;font-size:12px;letter-spacing:.14em;color:#9fb0b7;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#caselab{position:absolute;left:60px;right:14px;top:13px;text-align:center;font-size:12px;letter-spacing:.02em;color:#9fb0b7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #slots{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:10px;min-height:0}
 .slot{position:relative;border:0;background:#fbf8f2;border-radius:8px;padding:0;overflow:hidden;cursor:pointer;box-shadow:inset 0 0 0 2px #0a0f12,inset 0 6px 16px rgba(0,0,0,.6);min-height:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .slot img,.slot svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5%;box-sizing:border-box;display:block;transition:transform .28s,opacity .28s;pointer-events:none}
@@ -211,7 +211,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 #wpat{display:grid;grid-template-columns:clamp(110px,12vw,190px) 1fr;gap:16px;align-items:center}
 #wface svg{width:100%;height:auto;display:block}
 #wbubble{position:relative;background:var(--paper);color:#1a1a1a;border-radius:16px;padding:10px 14px 12px;font-size:clamp(16px,1.35vw,22px);line-height:1.3;min-height:3.4em}
-#wbubble .who{display:block;font-size:.6em;letter-spacing:.1em;font-weight:700;color:#8a6412;margin-bottom:3px;text-transform:uppercase}
+#wbubble .who{display:block;font-size:.6em;letter-spacing:.02em;font-weight:700;color:#8a6412;margin-bottom:3px}
 #wbubble.stage #wsay{font-style:italic;color:#4a4f55}
 #tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:0}
 #tray.off{opacity:.4;pointer-events:none}
@@ -279,15 +279,15 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 @media (max-width:760px){.xopts{grid-template-columns:1fr}.xmatch{grid-template-columns:1fr}}
 /* V2 extra jobs: find the parts in a real PC, the right part for three customers, your own PC */
 #xpaper.v2{max-width:900px;gap:8px;padding:14px 20px}
-#xpaper.v2 .kicker{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a6412}
+#xpaper.v2 .kicker{font-size:13px;font-weight:700;letter-spacing:.02em;color:#8a6412}
 #xpaper.v2 .xsay.good{color:#1f7a4a}
 #xpaper.v2 .xask[hidden],#xpaper.v2 .kicker[hidden]{display:none}
 /* the photo keeps its 4:3 shape so the boxes (% of the photo) sit on the parts; the line asking sits beside it */
 .xfind{display:flex;gap:18px;align-items:flex-start}
 .xfside{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding-top:4px}
-.xphoto{flex:0 0 auto;position:relative;aspect-ratio:4/3;height:min(calc(100vh - var(--jbh,64px) - 124px),calc(.75 * (min(900px,100vw - 32px) - 300px)),600px);line-height:0;cursor:crosshair;border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px #d8d2c4}
+.xphoto{flex:0 0 auto;position:relative;aspect-ratio:4/3;height:min(calc(100vh - var(--jbh,64px) - var(--hpx,0px) - 124px),calc(.75 * (min(900px,100vw - 32px) - 300px)),600px);line-height:0;cursor:crosshair;border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px #d8d2c4}
 .xphoto img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
-@media (max-width:900px){.xfind{flex-direction:column;align-items:center}.xfside{align-self:stretch;padding-top:0;order:-1}.xphoto{height:min(calc(100vh - var(--jbh,64px) - 250px),calc(.75 * (100vw - 72px)))}.xfside #xnext{align-self:flex-start}}
+@media (max-width:900px){.xfind{flex-direction:column;align-items:center}.xfside{align-self:stretch;padding-top:0;order:-1}.xphoto{height:min(calc(100vh - var(--jbh,64px) - var(--hpx,0px) - 250px),calc(.75 * (100vw - 72px)))}.xfside #xnext{align-self:flex-start}}
 .xphoto.shake{animation:fshake2 .45s}
 .xspot{position:absolute;border:3px solid #2f9e62;border-radius:8px;box-sizing:border-box;pointer-events:none;background:rgba(47,158,98,.14)}
 .xspot.show{border-color:var(--gold);border-style:dashed;background:rgba(228,184,36,.18);animation:xpulse 1.2s ease-in-out infinite}
@@ -445,6 +445,9 @@ body.jb #door,body.jb #letter,body.jb #extra{bottom:var(--jbh,64px)}
 .still *{transition:none!important;animation:none!important}
 #jump{font-size:12px;color:#3f5b63;margin-top:10px}
 #jump a{color:#5f7f88;text-decoration:none;margin-left:7px}
+/* V108 (1 Dec 2026 live walk, S1): while the help strip is open, the screen below it starts below the strip, not behind
+   it (xjobs.js helpRoom sets --hpt, the strip's height, and --hpx, how far it reaches past the top bar) */
+body.hp.jb #door,body.hp.jb #letter,body.hp.jb #extra{top:var(--hpt)}
 </style></head><body>
 
 <div id="lobby" class="on">
@@ -517,6 +520,7 @@ body.jb #door,body.jb #letter,body.jb #extra{bottom:var(--jbh,64px)}
 <script src="engine2.js"></script>
 <script src="face.js"></script>
 <script src="wardengine.js"></script>
+<script src="tagspot.js"></script>
 <script src="xjobs.js"></script>
 <script src="ui2.js"></script>
 <script src="ward2.js"></script>

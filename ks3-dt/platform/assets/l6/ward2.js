@@ -137,6 +137,6 @@
     $('lreveal').textContent = rv;
     cont($('lnext'));
     /* V2: in the extra jobs the letter has the job's top bar and the help layer, like every other job */
-    if (H.extras && LY) { LY.top(); LY.job(C.job.intro.replace('{btn}', $('lnext').textContent), [C.hub.jobs.filter(function (j) { return j.id === 'letter'; }).map(function (j) { return j.whiff; })[0]], LY.press($('lnext'))); }
+    if (H.extras && LY) { LY.top(); /* V108 (S1): Show me is steps that name the button, not the job's whiff */ LY.job(C.job.intro.replace('{btn}', $('lnext').textContent), C.help.letter.map(function (l) { return l.replace('{btn}', $('lnext').textContent); }), LY.press($('lnext'))); }
   }
 })();

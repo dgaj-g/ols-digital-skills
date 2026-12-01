@@ -74,7 +74,15 @@
     function setRound(n) { if (n > S.round) { S.round = n; reset(PIDS[n % PIDS.length]); log('again', S.pid); } } /* she came back to a later patient */
     function again() { if (S.stage !== 'done') return false; S.round++; reset(PIDS[S.round % PIDS.length]); send('again'); log('again', S.pid); return true; }
     /* ---------- the bus ---------- */
+    /* V108 F-J1L6-R1: her own moves from before a reload, read back from her seat in the room (live.js, m.self) */
+    function mine(m) {
+      if (m.type === 'again') { setRound(m.round); return; }
+      if (m.round != null && m.round !== S.round) return;
+      if (m.type === 'clean') { S.fluff = 'gone'; return; }
+      if (m.type === 'seal' && S.parts[m.part]) { if (S.my.out === m.part) S.my.out = null; markSealed(m.part, seat, m.told); }
+    }
     function receive(m) {
+      if (m && m.self && m.seat === seat) { mine(m); return; }
       if (!m || m.seat === seat || S.presence[m.seat] === undefined) return;
       var pr = S.presence[m.seat]; var wasHere = pr.here; pr.here = true; pr.at = clock.now(); if (pr.state === 'away') pr.state = 'look';
       if (pr.gone) { pr.gone = false; log('back', m.seat); hello(); } /* she came back: ask for her chart again */

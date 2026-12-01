@@ -86,6 +86,15 @@
         lastBeat[s] = v;
       });
     });
+    /* V108 F-J1L6-R1 (30 Nov live walk): after a reload her OWN finds were gone, because only the other seats were
+       read back. Her own seat is read once too: what she sealed, cleaned or restarted BEFORE this page opened
+       comes back marked self (never a move made since, never a hello, pull or state). opts.self === false turns it off. */
+    if (opts.self !== false) ref.child(seat).on('child_added', function (snap) {
+      if (closed) return;
+      var v = snap.val() || {}; if (!(v.t < joined)) return;
+      var m = decode(v.j); if (!m || ['seal', 'clean', 'again'].indexOf(m.type) < 0) return;
+      m.self = true; deliver(m);
+    });
     db.ref('.info/connected').on('value', function (snap) {
       if (snap.val() === true && !connected) { connected = true; onConn.forEach(function (f) { f(); }); }
     });

@@ -384,15 +384,29 @@
     }
     return '';
   }
+  /* V108 (1 Dec 2026 live walk, S1): the help is per screen, per question type and per mode: a pair, a trio, solo
+     against Bernadette, or a team at one PC (a team waits for Bernadette, as solo does) */
+  function modeKey(locked) {
+    if (mode === 'team') return locked ? 'solo' : 'team';
+    if (E.solo) return 'solo';
+    return E.others.length > 1 ? 'trio' : 'pair';
+  }
+  function fillAll(lines, map) { return lines.map(function (l) { return fill(l, map); }); }
   function helpLines(v, ph) {
     switch (ph) {
       case 'begin': return mode === 'team' ? S.help.beginTeam : E.solo ? S.help.beginSolo : S.help.begin;
       case 'intro': return S.help.rounds[v.round.n - 1];
-      case 'film': return S.help.rounds[2];
-      case 'q': return v.revealed ? S.help.more : mode === 'team' ? S.help.team : E.solo ? S.help.solo : S.help.pair;
-      case 'result': return S.help.more;
-      case 'away': return S.help.away.map(function (l) { return fill(l, { name: partnerFirst() }); }).filter(function (l) { return !unfilled(l); });
-      case 'leave': case 'leaving': return S.help.leave;
+      case 'film': return ui.playing ? S.help.film : S.help.filmSeen;
+      case 'q':
+        var i = v.q;
+        if (v.revealed) return fillAll(S.help.reveal, { btn: nextLabel(i, v) });
+        if (v.mine.a[i] !== '-') return S.help.locked[modeKey(true)];
+        return S.help.q[C.Q[i].kind][modeKey(false)];
+      case 'notice': return fillAll(S.help.notice, { btn: S.rev.next });
+      case 'result': return S.help.result;
+      case 'away': return fillAll(S.help.away, { name: partnerFirst() || joinAnd(realOthers().map(callsign)) });
+      case 'leave': return S.help.leave;
+      case 'leaving': return S.help.leaving;
     }
     return [];
   }
@@ -408,14 +422,23 @@
     if (sig === lastHelp) return; lastHelp = sig;
     $('helpHow').textContent = how;
     $('helpText').innerHTML = items.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
+    helpRoom();
+  }
+  /* V108 (1 Dec 2026 live walk, S1): the help strip sat over the card. While it is open the screen moves down by the
+     strip's height (the strip takes the top bar's place), so it covers no question, option, picture or button. */
+  function helpRoom() {
+    var h = ui.help && !$('help').hidden ? $('help').offsetHeight : 0, pad = Math.max(0, h - $('top').offsetHeight), want = pad ? pad + 'px' : '';
+    if ($('app').style.paddingTop === want) return;
+    $('app').style.paddingTop = want;
+    if (filmShown) { placeFilm(); updateFilm(); }
   }
   function openHelp() {
     var v = E.view(); ui.help = true; lastHelp = '';
-    renderHelp(v, phaseOf(v));
     $('help').hidden = false; $('helpBtn').classList.remove('nudge');
+    renderHelp(v, phaseOf(v));
     ui.spot = true; applySpot();
   }
-  function closeHelp() { ui.help = false; $('help').hidden = true; clearSpot(); }
+  function closeHelp() { ui.help = false; $('help').hidden = true; helpRoom(); clearSpot(); }
   /* the thing to press: the first live button on the card (or the side), the whole group for a choice */
   function spotTarget() {
     var ord = document.querySelector('#card .order .block[tabindex]');
@@ -428,20 +451,28 @@
     }
     return null;
   }
-  function clearSpot() {
-    ui.spot = false;
-    Array.prototype.forEach.call(document.querySelectorAll('.spot'), function (el) { el.classList.remove('spot'); });
-    $('tag').style.display = 'none';
+  function unspot() { Array.prototype.forEach.call(document.querySelectorAll('.spot'), function (el) { el.classList.remove('spot'); el.style.outlineOffset = ''; }); }
+  function clearSpot() { ui.spot = false; unspot(); $('tag').style.display = 'none'; }
+  /* the ringed thing is on the screen: the card scrolls only as far as it needs to (never past the thing's top) */
+  function spotInView(el) {
+    var c = $('card'); if (!c.contains(el)) return;
+    var cr = c.getBoundingClientRect(), r = el.getBoundingClientRect(), foot = Math.min(cr.bottom, window.innerHeight) - 12;
+    if (r.bottom > foot) c.scrollTop += Math.ceil(Math.min(r.bottom - foot, r.top - cr.top - 12));
+    else if (r.top < cr.top + 4) c.scrollTop -= Math.ceil(cr.top + 12 - r.top);
   }
-  function applySpot() {
-    Array.prototype.forEach.call(document.querySelectorAll('.spot'), function (el) { el.classList.remove('spot'); });
+  /* V108 (1 Dec 2026 live walk, S1 + P1): the tag takes the first free place round the ring (tagspot.js); it never sits
+     on a line of words, a button, a picture, the job line or the help strip */
+  function applySpot(stay) {
+    unspot();
     var t = spotTarget(), tg = $('tag');
-    if (!t) { tg.style.display = 'none'; return; }
+    tg.style.display = 'none';
+    if (!t) return;
+    helpRoom(); if (!stay) spotInView(t.el);
     t.el.classList.add('spot');
-    if (!t.tag) { tg.style.display = 'none'; return; }
-    var r = t.el.getBoundingClientRect(), hb = ui.help ? $('help').getBoundingClientRect().bottom : 0;
-    tg.textContent = t.tag; tg.style.display = 'block';
-    tg.style.left = Math.max(8, r.left + 10) + 'px'; tg.style.top = Math.max(hb + 4, r.top - 15) + 'px';
+    var job = $('job').parentNode.getBoundingClientRect(), hr = ui.help ? $('help').getBoundingClientRect() : null;
+    var floor = Math.max($('top').getBoundingClientRect().bottom, hr ? hr.bottom : 0) + 4;
+    if (!t.tag) { window.L6TAG.ring(t.el); return; }
+    window.L6TAG.place(tg, t.el, t.tag, { floor: floor, block: hr ? [job, hr] : [job] });
   }
   /* a pupil who has not touched anything for a while: the button nudges, then the thing to press lights up */
   var idleAt = Date.now();
@@ -564,7 +595,10 @@
   });
   $('helpBtn').addEventListener('click', function (e) { e.stopPropagation(); poke(); if (ui.help) closeHelp(); else openHelp(); });
   $('helpClose').addEventListener('click', function (e) { e.stopPropagation(); closeHelp(); });
-  window.addEventListener('resize', function () { if (filmShown) { placeFilm(); updateFilm(); } if (ui.spot) applySpot(); });
+  window.addEventListener('resize', function () { helpRoom(); if (filmShown) { placeFilm(); updateFilm(); } if (ui.spot) applySpot(true); });
+  /* the tag is fixed to the window: when the card scrolls under it, it finds its place again */
+  var spotScroll = null;
+  document.addEventListener('scroll', function () { if (!ui.spot) return; clearTimeout(spotScroll); spotScroll = setTimeout(function () { applySpot(true); }, 60); }, true);
 
   $('helpBtn').textContent = S.layer.helpBtn;
   if ($('leaveBtn')) $('leaveBtn').textContent = S.top.leave;

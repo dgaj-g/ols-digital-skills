@@ -146,7 +146,7 @@
   }
   function showLine(e) {
     var quiet = e.tag === 'quiet'; var text = quiet ? E.fmt(U.quiet) : e.text;
-    $('bwho').textContent = P().name.toUpperCase(); $('say').textContent = text; $('bubble').classList.toggle('quiet', quiet); $('bubble').classList.remove('empty');
+    $('bwho').textContent = P().name; $('say').textContent = text; $('bubble').classList.toggle('quiet', quiet); $('bubble').classList.remove('empty');
     if (e.tag === 'idle') { $('instr').classList.remove('pulse'); void $('instr').offsetWidth; $('instr').classList.add('pulse'); }
     sp.lastTag = e.tag;
   }
@@ -159,7 +159,7 @@
   function showDoor() {
     door.shown = true; door.card = 1; door.t0 = clock.now(); door.timers.forEach(clearTimeout); door.timers = [];
     $('door').classList.add('on'); $('door').classList.remove('c2'); $('app').hidden = true; resetSpeech();
-    $('doorface').innerHTML = face('happy'); $('doorname').textContent = P().name; $('doorwho').textContent = P().name.toUpperCase(); $('doorsay').textContent = P().open[0];
+    $('doorface').innerHTML = face('happy'); $('doorname').textContent = P().name; $('doorwho').textContent = P().name; $('doorsay').textContent = P().open[0];
     $('doorkick').textContent = doorKick();
     var ps = $('goal').querySelectorAll('p'); ps.forEach(function (p) { p.classList.remove('on'); p.textContent = ''; }); $('begin').classList.remove('on');
     $('together').hidden = true; $('beginbtn').hidden = true; $('alonebtn').hidden = true; $('doornext').hidden = false;
@@ -180,8 +180,8 @@
   function doorJob() {
     if (!LY || !door.shown) return;
     var btn = door.card === 1 ? $('doornext') : (!$('alonebtn').hidden ? $('alonebtn') : $('beginbtn'));
+    /* V108 (S1): Show me is at most three steps (the together line is on the card itself) */
     var lines = C.help.door.map(function (l) { return E.fmt(l); });
-    if (S.others.length && !JOB) lines.push(E.fmt(C.help.doorPair));
     LY.job(C.job.intro.replace('{btn}', btn.textContent), lines, LY.press(btn));
   }
   function allHere() { return solo || turns.on || S.others.every(function (s) { return S.presence[s].here || S.presence[s].gone; }); }
@@ -208,7 +208,8 @@
      when the tour ends) the parts are brought out from under the job line; before, a short window showed none of them. */
   function showParts() { setTimeout(function () { if (!(TOUR && TOUR.active()) && !$('app').hidden) bringIn($('slots')); }, 80); }
   function bold(t) { return t.replace(/Dr \w+/g, function (m) { return '<b class="' + (m === S.me ? 'me' : 'them') + '">' + m + '</b>'; }); }
-  function teamHTML() { var o = S.others; return bold(E.fmt(U.team, { p: S.me }) + ' ' + E.fmt(o.length === 0 ? U.teamAlone : o.length === 1 ? U.teamWith : U.teamWith3, { p: L.callsigns[o[0]], q: L.callsigns[o[1]] })); }
+  /* V108 (T1): a tour step is at most 10 words; a three says it in one sentence (teamTrio), as three callsigns are 6 words */
+  function teamHTML() { var o = S.others; if (o.length > 1 && U.teamTrio) return bold(E.fmt(U.teamTrio.replace('{s}', S.me), { p: L.callsigns[o[0]], q: L.callsigns[o[1]] })); return bold(E.fmt(U.team, { p: S.me }) + ' ' + E.fmt(o.length === 0 ? U.teamAlone : o.length === 1 ? U.teamWith : U.teamWith3, { p: L.callsigns[o[0]], q: L.callsigns[o[1]] })); }
   /* ---------- the spotlight tour (DFM 322): each area lit in turn, one sentence, Next; once, reopenable ---------- */
   var TOUR = (function () {
     var KEY = 'op2.tour.seen', steps = [], i = -1, on = false;
@@ -325,8 +326,13 @@
     if (done && last.stage !== 'done') {
       $('doneh').textContent = U.done;
       /* V2 (D5): in the lesson her own count only (the names are revealed at the contest's result); taking turns, both */
-      if (H && !turns.on) $('donep').textContent = E.fmt(C.op.found, { p: 'You', n: S.counts[S.seat] });
-      else $('donep').textContent = S.seats.map(function (s) { return E.fmt(H ? C.op.found : U.found, { p: L.callsigns[s], n: S.counts[s] }); }).join(' ');
+      /* V108 (N1, 1 Dec live walk): a part the patient told her is not a job she found; found counts only hers, and the
+         told ones are said in a line of their own (S.counts still holds every part each seat sealed, for the save) */
+      var foundBy = function (s) { return S.chart.filter(function (p) { return S.parts[p].by === s && !S.parts[p].told; }).length; };
+      var toldBy = function (ss) { return S.chart.filter(function (p) { return S.parts[p].told && ss.indexOf(S.parts[p].by) !== -1; }).length; };
+      var toldLine = function (n) { return n === 0 ? '' : ' ' + E.fmt(n === 1 ? C.op.told1 : C.op.toldN, { n: n }); };
+      if (H && !turns.on) $('donep').textContent = E.fmt(C.op.found, { p: 'You', n: foundBy(S.seat) }) + toldLine(toldBy([S.seat]));
+      else $('donep').textContent = S.seats.map(function (s) { return E.fmt(H ? C.op.found : U.found, { p: L.callsigns[s], n: foundBy(s) }); }).join(' ') + toldLine(toldBy(S.seats));
       if (H) { $('donereveal').textContent = ''; $('againbtn').hidden = true; } else revealNames();
       $('donenote').textContent = S.others.length && !H ? U.revealNote : '';
       post('done', { save: { pid: S.pid, round: S.round, seats: S.seats, counts: S.counts, chart: S.chart.map(function (p) { return { part: p, by: S.parts[p].by, told: !!S.parts[p].told }; }) } });
