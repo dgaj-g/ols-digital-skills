@@ -1404,6 +1404,42 @@
     return btn;
   };
 
+  /* V111 F-PLAT-K2 (1 Dec live walk, keyboard only): a pop-up card now takes the
+     keyboard. Before, focus stayed on the page behind it, so a keyboard pupil had
+     to Tab through the hidden page to reach the card's button, and Enter or Space
+     could press a hidden step box.
+     - A pupil working by keys gets focus on the card's button at once.
+     - A pupil on the mouse is left alone (no keyboard ring appears on her card),
+       but if she then presses Tab, Enter or Space it lands on the card.
+     - Tab and Shift+Tab stay inside the card while it is up.
+     GHOST_MS still swallows a held key. */
+  App.byKeys = false;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || /^Arrow/.test(e.key)) App.byKeys = true;
+  }, true);
+  document.addEventListener('pointerdown', function () { App.byKeys = false; }, true);
+  App.holdFocus = function (ov, first) {
+    if (!ov || !first) return;
+    var a = document.activeElement;
+    if (App.byKeys || (a && a.tagName === 'IFRAME')) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+    function onKey(e) {
+      if (!document.body.contains(ov)) { document.removeEventListener('keydown', onKey, true); return; }
+      var inCard = ov.contains(document.activeElement);
+      if (e.key === 'Tab') {
+        var bs = Array.prototype.slice.call(ov.querySelectorAll('button'));
+        if (!bs.length) return;
+        e.preventDefault();
+        var i = inCard ? bs.indexOf(document.activeElement) : -1;
+        var j = i < 0 ? 0 : (i + (e.shiftKey ? bs.length - 1 : 1)) % bs.length;
+        try { bs[j].focus({ preventScroll: true }); } catch (e2) {}
+      } else if ((e.key === 'Enter' || e.key === ' ') && !inCard) {
+        e.preventDefault();
+        try { first.focus({ preventScroll: true }); } catch (e3) {}
+      }
+    }
+    document.addEventListener('keydown', onKey, true);
+  };
+
   /* ---------------- HUB ---------------- */
   function lessonState(le) {
     var lk = App.state.locks[String(le.num)];
@@ -1494,6 +1530,7 @@
     }
     App.armButton(ov.querySelector('[data-act=later]'), function () { close(false); });  // DFM 104
     App.armButton(ov.querySelector('[data-act=open]'), function () { close(true); });
+    App.holdFocus(ov, ov.querySelector('[data-act=later]'));   // V111 F-PLAT-K2: Later is the safe key, it only closes the card
   }
 
   /* ---------------- Agent Kit modal (pupil customisation) ---------------- */
@@ -2181,6 +2218,7 @@
         ov.classList.remove('show');
         setTimeout(function () { ov.remove(); resolve(); }, 250);
       });
+      App.holdFocus(ov, ov.querySelector('.badge-pop-card > button.primary-btn'));   // V111 F-PLAT-K2
     });
   };
 
@@ -2256,6 +2294,7 @@
       ov.remove();
       guardToHub();
     });
+    App.holdFocus(ov, ov.querySelector('button'));   // V111 F-PLAT-K2
   }
 
   /* Back to the hub after a lesson: the hub is shown whatever the reply (a lost

@@ -545,7 +545,8 @@
     /* 30 Nov live walk (F-J3L5-8): a job line under the name, and the help the lesson's Stuck? Show me opens, one line at a time */
     h += '<p class="line"><b>' + str('extras.' + x.id) + '</b></p><p class="line xjob">' + str('extras.job') + '</p><textarea class="xed" id="xed" spellcheck="false">' + esc(L.extra.src) + '</textarea><div class="row"><button class="btn" data-act="xrun">' + str('run') + '</button><button class="ghost" data-act="xback">' + str('extras.back') + '</button></div>';
     h += '<div class="xhelp" id="xhelp"></div><div class="con">' + extraCon(last) + '</div><div class="verdict">' + (last && last.fixed ? str('extras.fixed') : '') + '</div>';
-    if (L.pageKey !== 'x' + x.id) { setPage('x' + x.id, h); } else { var c = el.page.querySelector('.con'), v = el.page.querySelector('.verdict'); c.innerHTML = extraCon(last); v.textContent = last && last.fixed ? str('extras.fixed') : ''; }
+    /* V111 F-J3L5-18 (1 Dec live walk): after RUN the result and "Fixed" landed below the fold at 1366x625, so she saw nothing happen; bring them into view */
+    if (L.pageKey !== 'x' + x.id) { setPage('x' + x.id, h); } else { var c = el.page.querySelector('.con'), v = el.page.querySelector('.verdict'); c.innerHTML = extraCon(last); v.textContent = last && last.fixed ? str('extras.fixed') : ''; if (last) { try { (v.textContent ? v : c).scrollIntoView({ block: 'nearest' }); } catch (e) {} } }
     var hn = last && last.fixed ? 0 : (L.extra.help || 0), xh = $('xhelp');
     if (xh) { setHtml(xh, hn ? extraHelp(x).slice(0, hn).map(function (t, i) { return i === hn - 1 ? '<b class="top">' + t + '</b>' : '<span class="dim">' + t + '</span><br>'; }).join('') : ''); xh.classList.toggle('show', !!hn); }
   }
