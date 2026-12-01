@@ -267,9 +267,16 @@
       var a2 = ed.selectionStart, v2 = ed.value, before = v2.slice(v2.lastIndexOf('\n', a2 - 1) + 1, a2);
       if (before.length >= 2 && /^ +$/.test(before)) { e.preventDefault(); var cut = before.length % 4 || 4; ed.value = v2.slice(0, a2 - cut) + v2.slice(a2); ed.selectionStart = ed.selectionEnd = a2 - cut; ed.dispatchEvent(new Event('input')); return; }
     }
-    if (e.key === 'Tab') { e.preventDefault(); var s = ed.selectionStart, t = ed.selectionEnd; ed.value = ed.value.slice(0, s) + '    ' + ed.value.slice(t); ed.selectionStart = ed.selectionEnd = s + 4; ed.dispatchEvent(new Event('input')); }
+    /* 1 Dec (F-J3L5-17): the code box was a keyboard trap: every Tab typed four spaces, so a pupil on the keyboard could never reach RUN.
+       Tab still indents where she is in a line's indent once she has typed, used an arrow or clicked in the box; a Tab straight
+       through, after other text, with a selection, or with Shift, moves on as Tab does everywhere else. Escape goes straight to RUN. */
+    if (e.key !== 'Tab' && e.key !== 'Shift' && e.key !== 'Escape') ed._live = true;
+    if (e.key === 'Escape') { var go = ed.id === 'xed' ? el.page.querySelector('button[data-act="xrun"]') : el.run; if (go && !go.disabled) { e.preventDefault(); go.focus(); } return; }
+    if (e.key === 'Tab') { var s = ed.selectionStart, t = ed.selectionEnd, lead = ed.value.slice(ed.value.lastIndexOf('\n', s - 1) + 1, s); if (e.shiftKey || s !== t || !ed._live || !/^ *$/.test(lead)) return; e.preventDefault(); ed.value = ed.value.slice(0, s) + '    ' + ed.value.slice(t); ed.selectionStart = ed.selectionEnd = s + 4; ed.dispatchEvent(new Event('input')); }
   }
   el.ed.addEventListener('keydown', function (e) { codeKeys(el.ed, e); });
+  el.ed.addEventListener('focus', function () { el.ed._live = false; });   // F-J3L5-17: arriving by Tab is not editing yet
+  el.ed.addEventListener('mouseup', function () { el.ed._live = true; });  // a click puts the caret on purpose
   el.run.addEventListener('click', function () { if (!el.run.disabled) send('run', {}); });
   /* 1 Dec (F-J3L5-15): the click-the-line pickers answer Enter and Space too, so a pupil on the keyboard can pick a line */
   function lnKey(e) { var t = e.target; if (!t || !t.classList || !t.classList.contains('ln') || !t.hasAttribute('tabindex')) return; if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); t.click(); } }
@@ -554,6 +561,8 @@
     return K.map(function (k) { return esc(str(k, v)); });
   }
   el.page.addEventListener('keydown', function (e) { if (e.target && e.target.id === 'xed') codeKeys(e.target, e); });
+  el.page.addEventListener('focusin', function (e) { if (e.target && e.target.id === 'xed') e.target._live = false; });
+  el.page.addEventListener('mouseup', function (e) { if (e.target && e.target.id === 'xed') e.target._live = true; });
   el.page.addEventListener('click', function (e) {
     var b = e.target.closest('button'), ln = e.target.closest('.prog.ask .ln');
     if (ln) { L.r1.pick = +ln.getAttribute('data-n'); render(); return; }
