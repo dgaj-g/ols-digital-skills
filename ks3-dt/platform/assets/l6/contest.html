@@ -37,7 +37,7 @@ button{font:inherit;cursor:pointer}
 #side{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow:auto;min-height:0}
 /* bottom bar: what do I do now */
 /* type */
-.kicker{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.kicker{font-size:14px;letter-spacing:.02em;color:var(--gold);margin:0 0 6px}
 h1.title{font-family:"Bebas Neue","Space Grotesk",sans-serif;font-size:52px;letter-spacing:.02em;margin:0 0 14px;line-height:1;color:var(--ink)}
 h2.ask{font-size:26px;margin:0 0 14px;font-weight:600;line-height:1.25}
 .lines{margin:0 0 18px;padding:0;list-style:none;font-size:19px}
@@ -90,7 +90,7 @@ h2.ask{font-size:26px;margin:0 0 14px;font-weight:600;line-height:1.25}
 /* reveal */
 .verdict{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .chip{border-radius:12px;padding:8px 12px;border:2px solid var(--line);background:var(--slot)}
-.chip .lab{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.chip .lab{font-size:13px;letter-spacing:.02em;color:var(--mute)}
 .chip .val{font-size:17px;font-weight:600;margin-top:1px}
 .chip.me{border-color:var(--me)}.chip.them{border-color:var(--them)}
 .chip .ok{color:var(--ok)}.chip .no{color:var(--bad)}
@@ -103,7 +103,7 @@ h2.ask{font-size:26px;margin:0 0 14px;font-weight:600;line-height:1.25}
 .waitline .pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--me);margin-right:10px;animation:pulse 1.2s infinite}
 @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
 /* scoreboard */
-#side h3{margin:0 0 12px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+#side h3{margin:0 0 12px;font-size:14px;letter-spacing:.02em;color:var(--gold)}
 .srow{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .srow:first-of-type{border-top:0}
 .disc{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#10292f;background:var(--mute)}
@@ -129,7 +129,7 @@ h2.ask{font-size:26px;margin:0 0 14px;font-weight:600;line-height:1.25}
 .stage .bface svg{width:100%;height:100%}
 .stage .think{position:absolute;left:10px;top:4px;background:var(--paper);color:#1f3a44;font-family:Caveat,cursive;font-size:26px;padding:4px 12px;border-radius:14px;opacity:0;transition:opacity .4s}
 .box{border:3px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;background:var(--panel);transition:border-color .4s,box-shadow .4s;position:relative}
-.box .bl{font-family:"Bebas Neue","Space Grotesk",sans-serif;font-size:30px;letter-spacing:.05em;color:var(--mute)}
+.box .bl{font-size:24px;font-weight:700;color:var(--mute)}   /* V108 (C1): the body font, so "Memory" and "Processor" are not shown in capitals */
 .box .shelf{flex:1;display:flex;flex-direction:column;gap:6px;justify-content:center}
 .box.lit{border-color:var(--gold);box-shadow:0 0 0 3px rgba(228,184,36,.25)}
 .box.lit .bl{color:var(--gold)}
@@ -249,7 +249,7 @@ h2.ask{font-size:26px;margin:0 0 14px;font-weight:600;line-height:1.25}
   .lines li{padding:3px 0 3px 20px}
   .stage{height:160px}
   .box{padding:6px 10px}
-  .box .bl{font-size:24px;line-height:1.1}
+  .box .bl{font-size:20px;line-height:1.1}
   .box .shelf{gap:4px}
   .qslip{font-size:18px;padding:2px 8px}
   #film{padding:10px;margin:0 0 6px}
@@ -303,7 +303,7 @@ h2.ask{font-size:26px;margin:0 0 14px;font-weight:600;line-height:1.25}
   .stage{height:96px;gap:8px;grid-template-columns:60px 1fr 1fr}
   .stage .bface{width:60px;height:60px}
   .box{padding:4px 8px}
-  .box .bl{font-size:18px}
+  .box .bl{font-size:16px}
   .box .shelf{gap:3px}
   .qslip{font-size:14px;line-height:1.15;padding:0 6px}
   .caption{min-height:0;font-size:15px;padding:4px 2px 0}
@@ -344,6 +344,7 @@ h2.ask{font-size:26px;margin:0 0 14px;font-weight:600;line-height:1.25}
 <script src="face.js"></script>
 <script src="cstrings.js"></script>
 <script src="contest.js"></script>
+<script src="tagspot.js"></script>
 <script src="contest-ui.js"></script>
 </body>
 </html>

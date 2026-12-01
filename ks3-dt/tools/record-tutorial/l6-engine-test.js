@@ -43,7 +43,7 @@ gate('second wrong → told, sealed with the told tag', A.card('drive') === 'tol
 gate('told bar line', A.prompt().text === 'Bernadette told you the job. It is written on the chart.');
 gate('chart has one line credited to A', A.S.chart.length === 1 && A.S.counts.A === 1 && A.sealedCount() === 1);
 T.run(2300); gate('B’s chart gains the line in A’s name after the lag, told tag kept', Bb.S.parts.fan.status === 'sealed' && Bb.S.parts.fan.by === 'A' && Bb.S.parts.fan.told === true && Bb.S.counts.A === 1 && Bb.S.chart[0] === 'fan');
-gate('B’s strip counts it: found a job. 1 of 7', Bb.presence()[0].text === 'Dr Marmalade found a job. 1 of 7 jobs found.');
+gate('B’s strip counts it: found a job. 1 of 7', Bb.presence()[0].text === 'Dr Marmalade found a job. 1 of 7 jobs are on the chart.');
 gate('tapping a sealed part is refused', Bb.tap('fan') === 'sealed' && Bb.prompt().text === 'That one is done. Click another part.');
 
 /* 4 · right card first time */
@@ -83,7 +83,7 @@ gate('A right on drive', A.card('drive') === 'right'); T.run(2300);
 gate('A has nothing free → wait prompt and the waiting line, once', A.prompt().kind === 'wait' && A.prompt().text === 'Your partner has the last part. Watch the chart.' && A.S.said.filter(function (s) { return s.tag === 'waiting'; }).length === 1 && last(A).text === B.waiting);
 T.run(5000); gate('waiting line not repeated', A.S.said.filter(function (s) { return s.tag === 'waiting'; }).length === 1);
 gate('B wrong then right on gpu', Bb.card('fan') === 'wrong' && Bb.card('gpu') === 'right');
-gate('B done: stage done + done line', Bb.S.stage === 'done' && last(Bb).text === B.done && Bb.prompt().text === 'Chart complete. All seven jobs found.');
+gate('B done: stage done + done line', Bb.S.stage === 'done' && last(Bb).text === B.done && Bb.prompt().text === 'The chart is complete.'); /* V108 (N1): told jobs are not 'found' */
 T.run(2300);
 gate('A done after the lag, charts agree: 7 lines, counts sum 7', A.S.stage === 'done' && A.sealedCount() === 7 && A.S.counts.A + A.S.counts.B === 7 && Bb.S.counts.A === A.S.counts.A);
 gate('strip at done says finished', A.presence()[0].text === 'Dr Custard has finished.');
@@ -140,7 +140,7 @@ gate('memory out, files card → the photos were fine, she forgot what she was d
 gate('memory out, any other card → the general forgetting line', n3.r === 'wrong' && n3.text === B.no.mem['*'] && /forgetting what I was doing/.test(n3.text), n3.text);
 gate('three wrong cards, three different answers', n1.text !== n2.text && n2.text !== n3.text && n1.text !== n3.text);
 var n4 = noFor('cpu', 'mem', 23); gate('processor out, memory card → she knew what she was doing, could not think', n4.text === B.no.cpu.mem && /knew what I was doing/.test(n4.text) && /could not think/.test(n4.text), n4.text);
-var n5 = noFor('drive', 'mem', 23); gate('storage out, memory card → she knew what she was doing, photos gone', n5.text === B.no.drive.mem && /knew what I was doing/.test(n5.text) && /GONE/.test(n5.text), n5.text);
+var n5 = noFor('drive', 'mem', 23); gate('storage out, memory card → she knew what she was doing, photos gone', n5.text === B.no.drive.mem && /knew what I was doing/.test(n5.text) && /My photos were gone!/.test(n5.text), n5.text);
 var n6 = noFor('fan', 'mem', 25); gate('a flat no line (fan) still works', n6.r === 'wrong' && n6.text === B.no.fan, n6.text);
 
 /* 17 · cue words: memory lines are about forgetting what she was doing; processor lines about thinking; all twelve words or fewer */

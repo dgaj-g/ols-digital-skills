@@ -55,17 +55,16 @@
    "config": {
     "phase": "sign",
     "title": "Three contracts on the desk",
-    "intro": "Read all three, then sign one with a studio name. Each has the same brief and XP.",
-    "introSolo": "Today is a catch-up day. Read all three contracts, then sign one with a studio name. Each has the same brief and XP.",
+    "intro": "Read the three contracts. Sign one with your studio name. Each has the same brief and XP.",
+    "introSolo": "Today is a catch-up day. Read the three contracts, then sign one. Each has the same brief and XP.",
     "namePlaceholder": "e.g. Golden Otter Games",
-    "signNote": "Signed the wrong contract? Tear it up and sign a different one before your first QA test. You get a new kit, which is the starter game for that contract. Your Scratch work stays with the old kit.",
     "brief": {
-     "title": "Every contract carries the same brief",
+     "title": "One brief for every game",
      "items": [
-      "REACT — an if/else that chooses",
-      "TRACK — a variable that changes in play",
-      "END — a game that can finish",
-      "WORKS — passes all four QA tests"
+      "React: an if/else chooses",
+      "Track: a variable counts",
+      "End: the game finishes",
+      "Works: passes four tests"
      ]
     },
     "contracts": [
@@ -73,59 +72,28 @@
       "id": "catch",
       "name": "Catch It",
       "headline": "The arcade classic",
-      "pitch": "Apples fall. One bowl waits below. Miss three and it's game over.",
+      "tile": "Catch the falling apples.",
+      "pitch": "Catch apples in a bowl. You add score, lives and game over.",
       "img": "assets/img/l5/contract-catch.png",
-      "imgAlt": "The Catch It starter: an apple falling from a blue sky toward a bowl",
-      "ships": [
-       "A bowl that moves on the arrow keys",
-       "An apple that falls, lands, and falls again",
-       "Sky, ground and sounds, ready to go"
-      ],
-      "adds": [
-       "score and lives variables",
-       "The if/else: caught… or dropped?",
-       "Game over the instant lives hit zero"
-      ],
-      "theme": "Re-skin it: sushi, stars, falling socks."
+      "imgAlt": "The Catch It starter: an apple falling from a blue sky toward a bowl"
      },
      {
       "id": "maze",
       "name": "Maze Escape",
       "headline": "The escape room",
-      "pitch": "Walls bounce you back. Three stars unlock the door to freedom.",
+      "tile": "Get the beetle out.",
+      "pitch": "Steer the beetle out. You add a star count and an ending.",
       "img": "assets/img/l5/contract-maze.png",
-      "imgAlt": "The Maze Escape starter: a beetle, a maze, stars and a locked door",
-      "ships": [
-       "A beetle with full arrow-key controls",
-       "Walls that bounce you back to the start",
-       "Three stars that vanish — but nothing counts them",
-       "A door that senses you, then does nothing"
-      ],
-      "adds": [
-       "the stars counter, wired to all three stars",
-       "The if/else at the door: escape or not?",
-       "A proper ending when the door swings open"
-      ],
-      "theme": "Re-skin it: haunted house, space station, school at midnight."
+      "imgAlt": "The Maze Escape starter: a beetle, a maze, stars and a locked door"
      },
      {
       "id": "quiz",
       "name": "Quiz Master",
       "headline": "The quiz show",
-      "pitch": "A chatty host asks three questions, with two answer tiles. You write the script.",
+      "tile": "Host a quiz show.",
+      "pitch": "A host asks three questions. You write them and add a score.",
       "img": "assets/img/l5/contract-quiz.png",
-      "imgAlt": "The Quiz Master starter: a host, a chalkboard and T and F answer tiles",
-      "ships": [
-       "A host who asks three questions in a row",
-       "T and F answer tiles that already sense every click",
-       "A question flow that runs itself"
-      ],
-      "adds": [
-       "the score, displayed on stage for the audience",
-       "The if/else inside each tile: right… or wrong?",
-       "A finale that announces the final score"
-      ],
-      "theme": "The questions are yours: football, K-pop, Minecraft, Irish."
+      "imgAlt": "The Quiz Master starter: a host, a chalkboard and T and F answer tiles"
      }
     ],
     "help": "Read all three contracts. Open the one you want to build. Every contract has the same brief, QA tests and XP. Type a studio name you are proud of. Then click Sign the contract. You can tear it up and re-sign until your first QA test is recorded.",
@@ -134,7 +102,9 @@
      "backToContracts": "Back to the contracts",
      "tearIdle": "Tear it up &amp; choose again",
      "tearArm": "Click again to shred this contract",
-     "enterLabel": "Open my studio"
+     "enterLabel": "Open my studio",
+     "signLabel": "Studio name",
+     "enterBusy": "Opening your studio…"
     },
     "job": "Read all three contracts, then sign the game you want to build.",
     "showMe": [
@@ -160,10 +130,9 @@
      "contract": {
       "job": "Read this contract. Type a studio name, then sign it.",
       "showMe": [
-       "Read both lists: what the game does now, and what you add.",
-       "Type a studio name, three letters or more.",
+       "Type a studio name in the box.",
        "Click Sign the contract.",
-       "Want another game? Click Back to the contracts."
+       "Click Back to the contracts for another game."
       ],
       "ring": [
        {
@@ -199,7 +168,8 @@
        }
       ]
      }
-    }
+    },
+    "signLockedNote": "Type 3 letters or more."
    }
   },
   {
@@ -244,15 +214,15 @@
    "config": {
     "phase": "build",
     "introTitle": "The Studio Sprint",
-    "intro": "You have about 25 minutes. This work time is called a sprint.",
+    "intro": "This 25-minute work time is called a sprint.",
     "introSteps": [
-     "**THE KIT** — open your game in Scratch.",
-     "**THE BLUEPRINT** — the blocks to add, in order.",
-     "**THE QA DESK** — four tests that prove it works."
+     "Open the **kit**, your starting file.",
+     "Add the **blueprint** blocks.",
+     "Pass four **QA** (quality) tests."
     ],
-    "introSolo": "You have about 25 minutes. This work time is called a sprint.",
-    "introSoloAfter": "Today you run your own four tests.",
-    "pairNote": "When your teacher calls swap, your partner tests your game.",
+    "introSolo": "This 25-minute work time is called a sprint.",
+    "introSoloAfter": "You run the tests yourself.",
+    "pairNote": "At Press Night, your partner plays your game.",
     "qaIntro": "Try each test in Scratch. Click what really happened. A fail shows the fix.",
     "kit": {
      "intro": "Your kit cannot choose, count or end. Its STUDIO NOTE, a programmer's sticky-note, marks your spot.",
@@ -830,7 +800,7 @@
       }
      }
     },
-    "help": "Work down the desk from the top. THE KIT gives you your game. Download the kit and open the Scratch editor. Then click File, then 'Load from your computer'. Click the sprite the card names to find its STUDIO NOTE. THE BLUEPRINT lists the blocks to add, in order. Click 'Show me how' on any step for the exact clicks. THE QA DESK holds four tests. Try each one in Scratch, then click what really happened. A wrong result shows you what to fix. Change the look as much as you like. A game that looks finished may still not work. 'Ready for gallery' lights up only when all four tests are green. Fix a test you got wrong to earn a FOUND BY QA badge.",
+    "help": "Work down this screen from the top.\n1. Download the kit. The kit is the starting file of your game.\n2. Open the Scratch editor. Click File, then 'Load from your computer'.\n3. In Scratch, click the sprite the kit step names. That sprite's yellow STUDIO NOTE marks where your new blocks go.\n4. Add the blocks the blueprint lists, in order. Click 'Show me how' on any step for the exact clicks.\n5. At the QA desk, try each of the four tests in Scratch. Then click what really happened. A wrong result shows you what to fix.\nYou may change how your game looks as much as you like. A game that looks finished may still not work.\n'Ready for gallery' lights up only when all four tests are green. Fix a test you got wrong to earn a badge called FOUND BY QA.",
     "masterclassAlt": {
      "title": "The idea: sequence, then selection",
      "button": "The idea — watch the first half again",
@@ -861,10 +831,10 @@
      "betaIdle": "Out of time? Open in beta &mdash; ask your teacher first",
      "betaArm": "Click again &mdash; players will see IN BETA on your listing",
      "stretchNudge": "Write a short note. Say what you added and what it changes. Use at least 5 words.",
-     "doorsToast": "Doors open - your game is on the marquee.",
+     "doorsToast": "Doors open. Your game is on the marquee.",
      "marqueeNoAnswer": "The marquee did not answer",
      "tryAgain": "try again.",
-     "noConnection": "No connection - try again."
+     "noConnection": "No connection. Try again."
     },
     "qaLockedNote": "Tick step 1 to unlock them.",
     "zoneWhen": {
@@ -874,17 +844,16 @@
     },
     "job": "Build your game, working down the desk from the top.",
     "showMe": [
-     "Open your game in Scratch from THE KIT.",
-     "Follow THE BLUEPRINT to add the blocks.",
-     "Try each test on THE QA DESK."
+     "Open your game in Scratch from the kit.",
+     "Follow the blueprint to add the blocks.",
+     "Try each test on the QA desk."
     ],
     "stageJobs": {
      "kit": {
       "job": "Open your kit in Scratch, then tick the box.",
       "showMe": [
-       "Click Download the kit.",
-       "Click Open the Scratch editor.",
-       "Click File, then Load from your computer.",
+       "Click Download the kit, then Open the Scratch editor.",
+       "In Scratch, click File, then Load from your computer.",
        "Find the STUDIO NOTE, then tick the box."
       ],
       "ring": [
@@ -900,8 +869,7 @@
       "job": "Add the blueprint blocks, then try each test on the QA desk.",
       "showMe": [
        "Click Open the blueprint. Add its blocks in Scratch.",
-       "Click a test on the QA desk.",
-       "Try that test in your game.",
+       "Click a test, then try it in your game.",
        "Click what really happened."
       ],
       "ring": [
@@ -921,10 +889,9 @@
      "qaBeta": {
       "job": "Keep testing. If you run out of time, ask your teacher about beta.",
       "showMe": [
-       "Click a test on the QA desk.",
-       "Try that test in your game.",
+       "Click a test, then try it in your game.",
        "Click what really happened.",
-       "Beta puts an unfinished game on the class marquee. Ask your teacher before you click Open in beta."
+       "Out of time? Ask your teacher about Open in beta."
       ],
       "ring": [
        {
@@ -955,7 +922,7 @@
       "job": "Doors open. Click Head to Press Night.",
       "showMe": [
        "Click Head to Press Night, under 'Doors open'.",
-       "You can also try the Studio note card below. You do not have to."
+       "Try the card tagged Stretch below, if you like."
       ],
       "ring": [
        {
@@ -968,7 +935,6 @@
       "showMe": [
        "Do one step at a time in Scratch.",
        "Click Show me how for the exact clicks.",
-       "Match your blocks to the picture.",
        "Click Back to the desk when done."
       ],
       "ring": [
@@ -1068,9 +1034,9 @@
     },
     "code": {
      "rules": [
-      "KIND: review the game, never the maker.",
-      "SPECIFIC: name the exact moment.",
-      "HELPFUL: give a real idea for version 2."
+      "Kind: review the game, never the maker.",
+      "Specific: name the exact moment.",
+      "Helpful: give a real idea for version 2."
      ],
      "badExample": "\"it was good\" tells the studio nothing.",
      "goodExample": "\"I like the lives. I wonder: a golden apple?\"",
@@ -1082,7 +1048,7 @@
      "exhibitTip": "Keep this page open beside Scratch. Run your game full screen. Welcome players and show them the controls. Reviews of your game appear below. If your game has the IN BETA tag, show it anyway.",
      "tourTip": "First, go to 2 or 3 classmates' desks and play their games. Remember each studio name, so you can find the games. Then come back to this page. Choose those games from the marquee and write your reviews."
     },
-    "deskNote": "Play this game at its maker's desk first. Does it react, does it keep track, and does it end? Then write your review. Make it kind, specific and helpful.",
+    "deskNote": "Play this game at its maker's desk first. Then check it against the brief. Does it use an if/else to choose? Does a variable keep count? Does the game end?",
     "likePlaceholder": "name the exact bit you liked, and why it works",
     "wonderPlaceholder": "a question or idea that could make version 2 even better",
     "v2": {
@@ -1094,7 +1060,8 @@
     },
     "wrap": {
      "title": "Press Night is done",
-     "note": "Nobody gets a score or a ranking. Reviews that arrive late wait until next time you open Press Night. To keep building at home, click File in Scratch. Then click 'Save to your computer'."
+     "note": "Nobody is scored or ranked. Late reviews from classmates appear here.",
+     "stat": "The class filed {total} reviews. {studios} games were on show."
     },
     "closed": {
      "title": "Press Night has closed",
@@ -1108,13 +1075,17 @@
      "passOne": "your press pass is",
      "passBoth": "both press passes are",
      "v2Nudge": "Write what you would change and why. Use at least 6 words.",
-     "specificNudge": "Specific means at least 5 real words in each line - name the exact thing.",
+     "specificNudge": "Each review box needs at least 5 real words. Say exactly which part of the game you mean.",
      "passesSpent": "All three press passes are spent.",
-     "alreadyReviewed": "You already reviewed this studio - spread the passes around.",
-     "tooThin": "Too thin for print - name the exact thing.",
-     "ownStudio": "Nice try - you cannot review your own studio.",
-     "reviewFiled": "Review filed - signed and delivered.",
-     "noConnection": "No connection - try again."
+     "alreadyReviewed": "You already reviewed this game. Pick another one.",
+     "tooThin": "Your review is too short to file. Say exactly which part of the game you mean.",
+     "ownStudio": "You cannot review your own game.",
+     "reviewFiled": "Review filed and signed.",
+     "noConnection": "Your computer could not connect. Try again.",
+     "notFiled": "The review did not file. Try again.",
+     "filing": "Filing your review…",
+     "reviewedTag": "Reviewed ✓",
+     "reviewedDesk": "You already reviewed this game. Pick another one."
     },
     "job": "Show your game, then play and review other games.",
     "showMe": [
@@ -1132,9 +1103,8 @@
       "job": "Write one change for version 2, and why. Then file it.",
       "showMe": [
        "Look at the games on the marquee.",
-       "Write one change you would make, and why.",
-       "Use six words or more.",
-       "Click File the note & wrap up."
+       "Write one change and why, in six words or more.",
+       "Click the \"File the note & wrap up\" button."
       ],
       "ring": [
        {
@@ -1144,6 +1114,101 @@
        },
        {
         "sel": ".gal-v2-save"
+       }
+      ]
+     },
+     "floor": {
+      "job": "Show your game, then play and review other games.",
+      "showMe": [
+       "Play a classmate's game at their desk.",
+       "Click that game on the marquee.",
+       "Write your review on the page that opens."
+      ],
+      "ring": [
+       {
+        "sel": ".gal-marquee-card.clickable:not(.reviewed)",
+        "tag": "click",
+        "all": true
+       }
+      ]
+     },
+     "desk": {
+      "job": "Play this game at its maker's desk. Then write your review.",
+      "showMe": [
+       "Type the exact bit you liked.",
+       "Type one idea for version 2.",
+       "Click the \"File the review\" button."
+      ],
+      "ring": [
+       {
+        "sel": "textarea.gal-stem-input",
+        "tag": "type",
+        "test": "empty"
+       },
+       {
+        "sel": ".gal-file-btn"
+       }
+      ]
+     },
+     "deskReviewed": {
+      "job": "You reviewed this game. Click Back to the floor.",
+      "showMe": [
+       "Click Back to the floor.",
+       "Pick a game you have not reviewed."
+      ],
+      "ring": [
+       {
+        "sel": ".std-back"
+       }
+      ]
+     },
+     "deskSpent": {
+      "job": "Your press passes are spent. Click Back to the floor.",
+      "showMe": [
+       "Click Back to the floor."
+      ],
+      "ring": [
+       {
+        "sel": ".std-back"
+       }
+      ]
+     },
+     "v2": {
+      "job": "Write your version 2 note. Then click the \"File the V2 note\" button.",
+      "showMe": [
+       "Type one change for version 2, and why.",
+       "Click the \"File the V2 note\" button."
+      ],
+      "ring": [
+       {
+        "sel": "textarea.gal-v2-input",
+        "tag": "type",
+        "test": "empty"
+       },
+       {
+        "sel": ".gal-v2-save"
+       }
+      ]
+     },
+     "v2Done": {
+      "job": "Note filed. Click Wrap Press Night.",
+      "showMe": [
+       "Click Wrap Press Night."
+      ],
+      "ring": [
+       {
+        "sel": ".gal-wrap"
+       }
+      ]
+     },
+     "wrap": {
+      "job": "Press Night is done. Click Collect your press badge.",
+      "showMe": [
+       "Click Collect your press badge."
+      ],
+      "ring": [
+       {
+        "sel": ".gal-wrapcard .primary-btn"
        }
       ]
      }
@@ -1192,7 +1257,7 @@
     "foundText": "The website found **{name}** in your DT Work folder",
     "noFolderText": "Make a folder called DT Work inside your School folder. Then click Check my Drive. Stuck? Do the Files That Follow You side quest in Mission Control.",
     "skipLabel": "Carry on without shipping",
-    "skipText": "Still not working? You can carry on without shipping your game. Tell your teacher. They can look in your Drive with you.",
+    "skipText": "Still stuck? Carry on without shipping. Tell your teacher.",
     "job": "Save your game into your Google Drive, then check it.",
     "showMe": [
      "In Scratch, click File, then Save to your computer.",
@@ -1201,17 +1266,14 @@
     ],
     "missText": "Your saved game is not in DT Work yet.",
     "failStage": {
-     "job": "Still not working? Try once more, or carry on without shipping.",
+     "job": "Still not working? Click Carry on without shipping. Tell your teacher.",
      "showMe": [
-      "Check the .sb3 file is inside DT Work.",
-      "Click Check my Drive again.",
-      "Still stuck? Click Carry on without shipping.",
-      "Then tell your teacher."
+      "Click Carry on without shipping.",
+      "Tell your teacher your game did not ship."
      ],
      "ring": [
       {
-       "sel": ".af-card .rung-actions button",
-       "all": true
+       "sel": ".af-card .rung-actions .ghost-btn"
       }
      ]
     },
@@ -1219,6 +1281,18 @@
      "job": "The website found your file. Click Claim the badge.",
      "showMe": [
       "Click Claim the badge."
+     ],
+     "ring": [
+      {
+       "sel": ".af-card .rung-actions .primary-btn"
+      }
+     ]
+    },
+    "missStage": {
+     "job": "Check the steps, then click Check my Drive again.",
+     "showMe": [
+      "Drag the .sb3 file into DT Work.",
+      "Click Check my Drive again."
      ],
      "ring": [
       {
@@ -1533,7 +1607,7 @@
     "intro": "This is the last part of the exit check. Read the description of the program. Then put its five blocks in order.",
     "item": {
      "id": "ex5-p",
-     "prompt": "When the green flag is clicked, set the score to 0. Then, forever: if the sprite touches the ball, add 1 to the score. If not, wait 0.1 seconds.",
+     "prompt": "At the start, set score to 0. Forever, if touching Ball, change score by 1, else wait.",
      "blocks": [
       "else — with wait 0.1 seconds in the else part",
       "when green flag clicked",
@@ -1549,7 +1623,7 @@
     "showMe": [
      "Click Ready.",
      "Click each block in the order the description gives.",
-     "Click Check my program when you are sure."
+     "Click Check my program."
     ],
     "after": {
      "job": "Read the right order and why it works. Then click Continue.",
@@ -1557,7 +1631,13 @@
       "Read the box under your program.",
       "Click Continue."
      ]
-    }
+    },
+    "goalLine": "The description:",
+    "howLine": "",
+    "lockedNote": "Use every block.",
+    "emptyNote": "",
+    "keepPrompt": true,
+    "keepResult": true
    }
   },
   {
@@ -1581,7 +1661,16 @@
      "Click Send & finish."
     ],
     "lockedNote": "Answer each sentence and how today felt. Then you can send.",
-    "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson."
+    "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson.",
+    "partTwo": {
+     "firstHead": "Part 1: the questions",
+     "label": "Part 2: the build puzzle",
+     "rightVerdict": "Correct",
+     "wrongVerdict": "Not quite",
+     "right": "Your blocks were in the right order.",
+     "wrong": "Your blocks were not in the right order.",
+     "answerLead": "The right order:"
+    }
    }
   }
  ],

@@ -55,7 +55,7 @@ async function drag(p, sel) { const b = await p.$eval(sel, e => { const r = e.ge
   gate('bar names the exact gesture', sA.bar === 'Click a part to take it out.', sA.bar);
   await sleep(1500); await A.mouse.move(2, 2); await shot(A, '11_table_A_683'); await shot(B, '11_table_B_683'); fs.copyFileSync(path.join(SHOTS, '11_table_A_683.png'), path.join(SHOTS, 'stranger_X.png'));
   sA = await st(A); gate('strip: partner is looking at the patient', /Dr Custard is looking at Bernadette\./.test(sA.strip), sA.strip);
-  gate('chart: seven empty lines, 0 of 7', (await A.$$eval('#lines .ln .dots', l => l.length)) === 7 && /0 of 7 jobs found/.test(await A.$eval('#count', e => e.textContent)), '');
+  gate('chart: seven empty lines, 0 of 7', (await A.$$eval('#lines .ln .dots', l => l.length)) === 7 && /0 of 7 jobs on the chart/.test(await A.$eval('#count', e => e.textContent)), '');
   gate('A face is happy before any cut', sA.face === 'm-happy', sA.face);
   let ov = await over(A); gate('table 683x768: nothing off screen or clipped', ov.length === 0, ov.join(' '));
   /* ---------- 2. same screen: A pulls the processor; her own face reacts at once; B learns after the honest lag ---------- */
@@ -95,7 +95,7 @@ async function drag(p, sel) { const b = await p.$eval(sel, e => { const r = e.ge
   await sleep(2600); sA = await st(A); sB = await st(B);
   gate('after lag both charts agree: 2 of 7, fan credited to Dr Custard on A', sA.sealed === 2 && sB.sealed === 2 && sA.parts.fan === 'sealed:B' && sB.parts.cpu === 'sealed:A:told', sA.parts.fan + ' / ' + sB.parts.cpu);
   const lnA = await A.$$eval('#lines .ln .by', l => l.map(e => e.textContent + (e.classList.contains('me') ? '*' : ''))); gate('A chart credits: me starred, partner plain', lnA.join() === 'Bernadette told you this one.*,Dr Custard found this one.', lnA.join());
-  gate('B strip reports the find count', /Dr Marmalade found a job\. 2 of 7 jobs found\.|Dr Marmalade is looking at Bernadette\./.test(sB.strip), sB.strip); await shot(B, '16_two_sealed_B');
+  gate('B strip reports the find count', /Dr Marmalade found a job\. 2 of 7 jobs are on the chart\.|Dr Marmalade is looking at Bernadette\./.test(sB.strip), sB.strip); await shot(B, '16_two_sealed_B');
   /* ---------- 5. clash: both tap the graphics card within a few ms ---------- */
   await Promise.all([A.click('.slot[data-part="gpu"]'), B.click('.slot[data-part="gpu"]')]);
   const atA = await A.evaluate(() => OPUI.S.parts.gpu.at), atB = await B.evaluate(() => OPUI.S.parts.gpu.at); const gap = Math.abs(atA - atB);
@@ -129,7 +129,7 @@ async function drag(p, sel) { const b = await p.$eval(sel, e => { const r = e.ge
   gate('done on both windows', sA.stage === 'done' && sB.stage === 'done' && sA.doneOn && sB.doneOn, sA.stage + '/' + sB.stage);
   gate('done: counts named and sum to seven', /Dr Marmalade found \d of the 7 jobs\. Dr Custard found \d of the 7 jobs\./.test(sA.donep) && (sA.counts.A + sA.counts.B) === 7 && sA.counts.A === sB.counts.A, sA.donep);
   gate('done: reveal placeholder shown', /Your partner was Dr Custard/.test(sA.donereveal) && /Your partner was Dr Marmalade/.test(sB.donereveal), sA.donereveal);
-  gate('done: stage 3 lit, bar says chart complete', sA.bar === 'Chart complete. All seven jobs found.', sA.bar); await shot(A, '21_done_A_683'); await shot(B, '21_done_B_683');
+  gate('done: stage 3 lit, bar says chart complete', sA.bar === 'The chart is complete.', sA.bar); await shot(A, '21_done_A_683'); await shot(B, '21_done_B_683');
   ov = await over(A); gate('done 683x768: nothing off screen or clipped', ov.length === 0, ov.join(' '));
   await A.click('#againbtn'); await sleep(2600); sA = await st(A); sB = await st(B);
   gate('operate again: both back at the door with the next patient', sA.stage === 'door' && sB.stage === 'door' && sA.door && sB.door && sA.pid === 'desmond' && sB.pid === 'desmond' && sA.round === 1, sA.pid + '/' + sB.pid + ' r' + sA.round);
@@ -181,7 +181,7 @@ async function drag(p, sel) { const b = await p.$eval(sel, e => { const r = e.ge
   await shot(SA, '25_door_team_A');
   await SA.click('#beginbtn'); await sleep(500);
   const team = await SA.$eval('#team', e => ({ t: e.textContent, fs: parseFloat(getComputedStyle(e).fontSize), h: e.getBoundingClientRect().height }));
-  gate('team line on the table: you are X, Y works on Bernadette with you, ≥18 px', team.t === 'You are Dr Marmalade. Dr Custard works on Bernadette with you.' && team.fs >= 18 && team.h > 0, team.t + ' · ' + team.fs + 'px');
+  gate('team line on the table: you are X, Y works with you (V108 T1), ≥18 px', team.t === 'You are Dr Marmalade. Dr Custard works with you.' && team.fs >= 18 && team.h > 0, team.t + ' · ' + team.fs + 'px');
   gate('tour opens after Begin, before any tap', await SA.$eval('#tour', e => !e.hidden), '');
   const cc = await SA.$eval('.slot[data-part="cpu"]', e => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
   await SA.mouse.click(cc.x, cc.y); await sleep(300); const sT = await st(SA);
@@ -197,7 +197,7 @@ async function drag(p, sel) { const b = await p.$eval(sel, e => { const r = e.ge
   const gone = await SA.$eval('#tour', e => e.hidden); await SA.click('.slot[data-part="cpu"]'); await sleep(300); const sU = await st(SA);
   gate('after Start: tour gone and a tap takes a part out', gone && sU.myOut === 'cpu', String(sU.myOut));
   await SB.click('#doornext'); await SB.click('#beginbtn'); await sleep(400); const teamB = await SB.$eval('#team', e => e.textContent);
-  gate('partner window mirrors the team line', teamB === 'You are Dr Custard. Dr Marmalade works on Bernadette with you.', teamB);
+  gate('partner window mirrors the team line', teamB === 'You are Dr Custard. Dr Marmalade works with you.', teamB);
   await SA.goto(PAGE + `?solo=1&fast=1`); await SA.waitForSelector('#begin.on', { timeout: 20000 }); await SA.click('#doornext'); await SA.click('#beginbtn'); await sleep(400);
   gate('tour runs once: a second visit opens straight on the table', await SA.$eval('#tour', e => e.hidden), '');
   await SA.click('#touragain'); await sleep(300); gate('"Show me around again" reopens the tour', await SA.$eval('#tour', e => !e.hidden), '');

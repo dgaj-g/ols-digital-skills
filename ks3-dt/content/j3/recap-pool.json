@@ -190,7 +190,7 @@
    "lesson": "j3-03",
    "topic": "Counting a list",
    "thread": "kp-list",
-   "stem": "A list holds four titles. What does `len(playlist)` give you, and what is the LAST position in the list?",
+   "stem": "A list holds four titles. What does `len(playlist)` give you, and what is the last position in the list?",
    "options": [
     "4, and the last position is 3",
     "4, and the last position is 4",

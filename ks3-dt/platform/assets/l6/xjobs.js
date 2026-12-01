@@ -35,21 +35,35 @@
   }
   function off() { st.on = false; close(); $('jobbar').classList.remove('on'); document.body.classList.remove('jb'); }
   function openHelp() { if (!st.on) return; st.open = true; st.sig = ''; st.idleRing = false; $('help').hidden = false; $('helpBtn').classList.remove('nudge'); apply(); }
-  function close() { st.open = false; st.idleRing = false; $('help').hidden = true; unring(); }
+  function close() { st.open = false; st.idleRing = false; $('help').hidden = true; helpRoom(); unring(); }
+  /* V108 (1 Dec 2026 live walk, S1): on the real-PC job the help strip hid the top of the photo and the question.
+     While it is open the screen below moves down by the strip's height (the strip takes the top bar's place) and the
+     find job's photo shrinks to match, so the strip covers no question, picture or button. */
+  function helpRoom() {
+    var b = document.body, h = st.open && !$('help').hidden ? $('help').offsetHeight : 0;
+    var xt = b.classList.contains('x') && !$('xtop').hidden ? $('xtop').offsetHeight : 0;
+    if (h <= xt) { if (b.classList.contains('hp')) { b.classList.remove('hp'); b.style.removeProperty('--hpt'); b.style.removeProperty('--hpx'); } return; }
+    if (b.style.getPropertyValue('--hpt') !== h + 'px') { b.style.setProperty('--hpt', h + 'px'); b.style.setProperty('--hpx', (h - xt) + 'px'); }
+    b.classList.add('hp');
+  }
   function unring() {
-    Array.prototype.forEach.call(document.querySelectorAll('.spot'), function (el) { el.classList.remove('spot'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.spot'), function (el) { el.classList.remove('spot'); el.style.outlineOffset = ''; });
     $('tag').style.display = 'none';
   }
+  /* V108 (1 Dec 2026 live walk, S1 + P1): the tag takes the first free place round the ring (tagspot.js); it never sits
+     on a line of words, a button, a picture, the job line, the top bar or the help strip */
   function ring() {
     var t = st.target && st.target();
-    Array.prototype.forEach.call(document.querySelectorAll('.spot'), function (el) { if (!t || el !== t.el) el.classList.remove('spot'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.spot'), function (el) { if (!t || el !== t.el) { el.classList.remove('spot'); el.style.outlineOffset = ''; } });
     var tg = $('tag');
-    if (!t || !t.el) { tg.style.display = 'none'; return; }
+    tg.style.display = 'none';
+    if (st.open) helpRoom();
+    if (!t || !t.el) return;
     t.el.classList.add('spot');
-    if (!t.tag) { tg.style.display = 'none'; return; }
-    var r = t.el.getBoundingClientRect(), hb = st.open ? $('help').getBoundingClientRect().bottom : 0;
-    tg.textContent = t.tag; tg.style.display = 'block';
-    tg.style.left = Math.max(8, r.left + 10) + 'px'; tg.style.top = Math.max(hb + 4, r.top - 15) + 'px';
+    var hr = st.open ? $('help').getBoundingClientRect() : null, xr = !$('xtop').hidden ? $('xtop').getBoundingClientRect() : null;
+    var block = [$('jobbar').getBoundingClientRect()]; if (hr) block.push(hr); if (xr) block.push(xr);
+    if (!t.tag) { window.L6TAG.ring(t.el); return; }
+    window.L6TAG.place(tg, t.el, t.tag, { floor: Math.max(hr ? hr.bottom : 0, xr ? xr.bottom : 0) + 4, block: block });
   }
   function poke() { st.last = Date.now(); $('helpBtn').classList.remove('nudge'); if (st.idleRing && !st.open) { st.idleRing = false; unring(); } }
   function tick() {
@@ -74,7 +88,9 @@
     $('helpBtn').onclick = function () { if (st.open) close(); else openHelp(); };
     $('helpClose').onclick = close;
     ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (e) { document.addEventListener(e, poke, { passive: true, capture: true }); });
-    window.addEventListener('resize', function () { if (st.on) fitBar(); if (st.open || st.idleRing) ring(); });
+    window.addEventListener('resize', function () { if (st.on) fitBar(); if (st.open) helpRoom(); if (st.open || st.idleRing) ring(); });
+    /* the tag is fixed to the window: when the screen scrolls under it, it finds its place again */
+    var sc = null; document.addEventListener('scroll', function () { if (!(st.open || st.idleRing)) return; clearTimeout(sc); sc = setTimeout(ring, 60); }, true);
     if (window.ResizeObserver) new ResizeObserver(function () { if (st.on) fitBar(); }).observe($('jobbar'));
     setInterval(tick, 400);
   }

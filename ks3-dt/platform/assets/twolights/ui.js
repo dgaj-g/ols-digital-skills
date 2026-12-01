@@ -70,7 +70,8 @@
   function seededShuffle(arr, seed) { var a = arr.slice(), x = 0; for (var i = 0; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) >>> 0; for (var j = a.length - 1; j > 0; j--) { x = (x * 1103515245 + 12345) >>> 0; var k = x % (j + 1); var t = a[j]; a[j] = a[k]; a[k] = t; } return a; }
   function progHtml(src, opts) {
     opts = opts || {}; var ls = String(src).split('\n'), h = '';
-    ls.forEach(function (l, i) { var n = i + 1, cls = 'ln' + (opts.mark && opts.mark[n] ? ' ' + opts.mark[n] : ''); h += '<div class="n">' + n + '</div><div class="' + cls + '" data-n="' + n + '">' + (esc(l) || ' ') + '</div>'; });
+    var kb = opts.pick ? ' tabindex="0" role="button"' : ''; /* 1 Dec (F-J3L5-15): a line she can pick takes keyboard focus */
+    ls.forEach(function (l, i) { var n = i + 1, cls = 'ln' + (opts.mark && opts.mark[n] ? ' ' + opts.mark[n] : ''); h += '<div class="n">' + n + '</div><div class="' + cls + '" data-n="' + n + '"' + kb + '>' + (esc(l) || ' ') + '</div>'; });
     return h;
   }
   function conHtml(out, red) { var h = (out || []).map(function (l) { return esc(l); }).join('\n'); if (red) h += (h ? '\n' : '') + '<span class="r">' + esc(red) + '</span>'; return h; }
@@ -179,8 +180,10 @@
       if (f && f.lookout && f.lookout.answered && st.now < f.lookout.at + 3000) { mark[f.lookout.want] = 'ok'; if (!f.lookout.right) mark[f.lookout.line] = 'right'; }
       var quiet = !(f && (f.step === 'point' || (f.lookoutShown && !f.lookout.answered && isRd(f))));
       el.view.className = quiet ? 'quiet' : '';
-      var h = ''; ls.forEach(function (l, i) { var n = i + 1; h += '<div class="ln' + (mark[n] ? ' ' + mark[n] : '') + '" data-n="' + n + '">' + (esc(l) || ' ') + '</div>'; });
+      var kb = quiet ? '' : ' tabindex="0" role="button"', ae = document.activeElement, fn = ae && ae.classList && ae.classList.contains('ln') && el.view.contains(ae) ? ae.getAttribute('data-n') : null;
+      var h = ''; ls.forEach(function (l, i) { var n = i + 1; h += '<div class="ln' + (mark[n] ? ' ' + mark[n] : '') + '" data-n="' + n + '"' + kb + '>' + (esc(l) || ' ') + '</div>'; });
       setHtml(el.view, h);
+      if (fn && !quiet) { var back = el.view.querySelector('.ln[data-n="' + fn + '"]'); if (back) back.focus({ preventScroll: true }); } /* keep her place after a pick */
     }
     var canRun = f && !st.paused && !el.card.classList.contains('show') && ((f.step === 'run' && (isRd(f) || isSolo())) || (f.step === 'fix' && (isFx(f) || f.awake || isSolo())));
     el.run.disabled = !canRun;
@@ -268,6 +271,10 @@
   }
   el.ed.addEventListener('keydown', function (e) { codeKeys(el.ed, e); });
   el.run.addEventListener('click', function () { if (!el.run.disabled) send('run', {}); });
+  /* 1 Dec (F-J3L5-15): the click-the-line pickers answer Enter and Space too, so a pupil on the keyboard can pick a line */
+  function lnKey(e) { var t = e.target; if (!t || !t.classList || !t.classList.contains('ln') || !t.hasAttribute('tabindex')) return; if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); t.click(); } }
+  el.view.addEventListener('keydown', lnKey);
+  el.page.addEventListener('keydown', lnKey);
   el.view.addEventListener('click', function (e) {
     var row = e.target.closest('.ln'); if (!row) return; var n = +row.getAttribute('data-n'), f = fault(); if (!f || st.paused) return;
     if (f.step === 'point') send('point', { line: n });
@@ -451,7 +458,7 @@
   var T3A = 'def bearing():\n    print(214)\n\nb = bearing()\nradio(b)', T3B = 'def bearing():\n    return 214\n\nb = bearing()\nradio(b)';
   function pageR1() {
     var p = L.r1.pick, mark = {}; if (p != null) { mark[4] = 'ok'; if (p !== 4) mark[p] = 'right'; }
-    var h = '<h1>' + str('r1.title') + '</h1><div class="prog' + (p == null ? ' ask' : '') + '" data-ask="r1">' + progHtml(R1, { mark: mark }) + '</div><p class="line">' + str('r1.a') + '</p><p class="line">' + str('r1.b') + '</p><p class="line"><b>' + str('r1.ask') + '</b></p>';
+    var h = '<h1>' + str('r1.title') + '</h1><div class="prog' + (p == null ? ' ask' : '') + '" data-ask="r1">' + progHtml(R1, { mark: mark, pick: p == null }) + '</div><p class="line">' + str('r1.a') + '</p><p class="line">' + str('r1.b') + '</p><p class="line"><b>' + str('r1.ask') + '</b></p>';
     h += '<div class="verdict">' + (p == null ? '' : str(p === 4 ? 'r1.right' : 'r1.wrong')) + '</div>';
     if (p != null) h += '<div class="row"><button class="btn" data-act="r1">' + str('r.watch') + '</button></div>';
     setPage('r1' + p, h);

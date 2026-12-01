@@ -3905,7 +3905,8 @@
               host.innerHTML = ''; // replace the last item card - the done card must never hide below the fold
               /* 30 Nov V107 (two cold readers agree): full sentences, and the number says what it counts */
               var c = el('<div class="card recap-done"><h2>Your brain is warmed up.</h2><p class="recap-score">You got ' + res.right + ' of the ' + res.total + ' questions right.</p>' +
-                '<p>' + (res.right === res.total ? 'You remembered every answer.' : 'Anything you missed will come back at the start of a later lesson.') + '</p>' +
+                /* V108: the score line already says "5 of the 5"; only a miss needs a second line */
+                (res.right === res.total ? '' : '<p>Anything you missed will come back at the start of a later lesson.</p>') +
                 '<button class="primary-btn" type="button">Start today’s lesson</button></div>');
               host.appendChild(c);
               c.querySelector('button').onclick = function () { ctx.next(); };
@@ -4250,7 +4251,26 @@
              (DFM 176's config-gate precedent). Verified rather than assumed:
              this card IS the final surface a pupil sees - the drivecheck pass,
              the exit items and the self-eval all run before it. */
-          var title = cfg.doneTitle || (r.right === r.total ? 'Nailed it.' : 'Report filed.');
+          /* V108 (1 Dec live walk, L5-E1): with partTwo the lesson has a second exit part (the build
+             puzzle). Its result is shown too, and the top line praises only when both parts are right. */
+          var pt = cfg.partTwo || null;
+          var p2 = pt ? (App.state._exitP || (App.state.draft && App.state.draft.exitP) || null) : null;
+          var allRight = r.right === r.total && (!pt || !!(p2 && Number(p2.ok) === 1));
+          if (pt) {
+            var p2Html = '';
+            if (p2) {
+              var p2ok = Number(p2.ok) === 1;
+              p2Html = (pt.label ? '<h3 class="exit-part-head">' + esc(pt.label) + '</h3>' : '') +
+                '<div class="exit-fb ' + (p2ok ? 'good' : 'bad') + '">' +
+                '<p class="exit-fb-verdict">' + (p2ok ? '&#10003; ' + esc(pt.rightVerdict || '') : '&#10007; ' + esc(pt.wrongVerdict || '')) + '</p>' +
+                ((p2ok ? pt.right : pt.wrong) ? '<p class="exit-fb-why">' + esc(p2ok ? pt.right : pt.wrong) + '</p>' : '') +
+                (!p2ok && p2.ans && p2.ans.length ? '<p class="exit-fb-ans">' + esc(pt.answerLead || '') + '</p>' +
+                  '<ol class="parsons-answer">' + p2.ans.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ol>' : '') +
+                '</div>';
+            }
+            fbHtml = (pt.firstHead ? '<h3 class="exit-part-head">' + esc(pt.firstHead) + '</h3>' : '') + fbHtml + p2Html;
+          }
+          var title = cfg.doneTitle || (allRight ? 'Nailed it.' : 'Report filed.');
           var score = cfg.scoreLine ? '<p class="exit-score">' + esc(cfg.scoreLine.replace('{n}', r.right).replace('{total}', r.total)) + '</p>' : '';
           var done = el('<div class="card exit-done"><h2>' + esc(title) + '</h2>' + score + fbHtml +
             (cfg.closingNote ? '<p class="exit-closing-note">' + esc(cfg.closingNote) + '</p>' : '') +
@@ -4949,6 +4969,13 @@
           esc(cfg.checkLabel || 'Check my program') + '</button>' +
           '<div class="q-feedback" hidden></div></div>');
         host.appendChild(c);
+        /* V108 (1 Dec live walk, L5-W5/S2): with keepPrompt, Show me keeps the description in view
+           above the ringed block, and an empty how-to line takes no room */
+        if (cfg.keepPrompt) {
+          c.classList.add('keep-prompt');
+          var howEl = c.querySelector('.parsons-how');
+          if (howEl && !howEl.textContent.trim()) howEl.hidden = true;
+        }
         var tray = c.querySelector('.pt-list');
         var progLists = Array.prototype.slice.call(c.querySelectorAll('.pp-list'));
         var prog = progLists[0];   /* single-column mode: the one and only list */
@@ -5381,6 +5408,15 @@
                 '<button class="primary-btn" type="button">Continue</button>';
             }
             if (!ctx.review && r && r.ok) ctx.saveEvent({ detail: 'ep=' + (r.correct ? 1 : 0) });
+            /* V108 (L5-E1): with keepResult the results card can show this part too, so the
+               verdict and the right order are kept for it (and in the draft, for a reload) */
+            if (cfg.keepResult && !ctx.review && r && r.ok) {
+              var keepOrder = r.correct ? [] : permFromIndex(Number(r.correctIdx), it.blocks.length).map(function (si) { return String(it.blocks[si]); });
+              App.state._exitP = { ok: r.correct ? 1 : 0, ans: keepOrder };
+              App.state.draft = App.state.draft || {};
+              App.state.draft.exitP = App.state._exitP;
+              if (ctx.saveDraft) ctx.saveDraft(App.state.draft);
+            }
             /* V102 (29 Nov live walk, J1 L2): once marked, the job line still said to put the blocks in order */
             sayStage(cfg.after, !!ctx.catchup);
             fb.querySelector('button').onclick = function () { ctx.next(); };
@@ -9691,7 +9727,8 @@
          found path render byte-for-byte what they always did (qa-artifact-wayout). */
       skipBtn.onclick = function () { finishChunk(ctx, 'skipped=' + (lastWhy || 'unknown'), 0, false, host); };
       function wayOut() {
-        if (tries < 2) return;
+        /* V108 (1 Dec live walk, L5-H1): after a first miss the job line and Show me say what to try (content missStage) */
+        if (tries < 2) { if (cfg.missStage) sayStage(cfg.missStage, !!ctx.catchup); return; }
         box.insertAdjacentHTML('beforeend', '<p class="dc-skip-note af-skip-note">' +
           esc(cfg.skipText || 'If the check still will not run, you can carry on without it and tell your teacher in class.') + '</p>');
         skipBtn.hidden = false;
@@ -10955,7 +10992,8 @@
           return '<button class="std-contract' + (signed ? ' signed' : '') + '" data-c="' + esc(c.id) + '" type="button">' +
             (c.img ? '<img class="std-contract-shot" src="' + esc(asset(c.img)) + '" alt="' + esc(c.imgAlt || c.name) + '" loading="lazy">' : '') +
             '<b class="std-contract-name">' + esc(c.name) + '</b>' +
-            '<span class="std-contract-pitch">' + esc(c.pitch || '') + '</span>' +
+            /* V108 (1 Dec live walk, L5-W1): a tile may carry its own short line (content tile) */
+            '<span class="std-contract-pitch">' + esc(c.tile || c.pitch || '') + '</span>' +
             (signed ? '<span class="std-signed-chip">SIGNED' + (sn ? ' &middot; ' + esc(sn) : '') + '</span>' : '<span class="std-open-chip">OPEN</span>') +
             '</button>';
         }).join('');
@@ -10976,7 +11014,7 @@
         });
       }
 
-      function contractView(c) {
+      function contractView(c, keep) {
         if (!c) return;
         host.innerHTML = '';
         var mine = tpl === String(c.id);
@@ -11016,8 +11054,51 @@
           signBlock +
           '<button class="ghost-btn std-back" type="button">&larr; ' + esc(S('backToContracts', 'Back to the contracts')) + '</button></div>');
         host.appendChild(card);
+        /* V108 (1 Dec live walk, L5-W1): a contract with no kit lists drops the two empty columns,
+           and the signing label may come from content (signLabel) */
+        var kitCols = card.querySelector('.std-contract-cols');
+        if (kitCols && !ships && !adds) kitCols.remove();
+        var sigLabel = card.querySelector('.std-sig-label');
+        if (sigLabel && S('signLabel', '')) sigLabel.textContent = S('signLabel', '');
+        /* V108 (L5-S1/B1): the hero picture is drawn at a fixed size and at once, so the page never
+           grows under her pointer when it arrives; that shift moved Open my studio as she clicked */
+        var hero = card.querySelector('.std-contract-hero');
+        if (hero) {
+          hero.loading = 'eager';
+          hero.style.width = 'auto';
+          hero.style.maxWidth = '100%';
+          hero.style.height = '30vh';
+          hero.style.maxHeight = '240px';
+          hero.style.objectFit = 'contain';
+          hero.style.display = 'block';
+          hero.style.marginLeft = 'auto';
+          hero.style.marginRight = 'auto';
+        }
         card.querySelector('.std-back').onclick = function () { host.innerHTML = ''; pickView(); };
-        stStage(mine ? 'signed' : (tpl && qaStarted) ? 'locked' : 'contract', card);
+        stStage(mine ? 'signed' : (tpl && qaStarted) ? 'locked' : 'contract', keep ? null : card);
+        /* V108 (L5-S1): after signing, the page kept jumping to the top and Open my studio sat below
+           the fold. Her place is kept, then the signature and its button are brought into view. */
+        if (keep) {
+          var place = function () {
+            var sig = card.querySelector('.std-signature.done') || card.querySelector('.std-signature');
+            if (!sig || !document.body.contains(sig)) return;
+            var jw = document.getElementById('job-wrap');
+            for (var k = 0; k < 4; k++) {
+              var jr = (jw && !jw.hidden) ? jw.getBoundingClientRect() : null;
+              var room = (jr && jr.top < global.innerHeight / 2) ? jr.bottom : 0;
+              var r = sig.getBoundingClientRect();
+              var d = 0;
+              if (r.bottom > global.innerHeight - 12) d = r.bottom - global.innerHeight + 12;
+              if (r.top + (d ? -d : 0) < room + 8) d = r.top - room - 8;
+              if (Math.abs(d) < 2) return;
+              try { global.scrollBy(0, Math.round(d)); } catch (e) { return; }
+            }
+          };
+          try { global.scrollTo(0, keep.y || 0); } catch (e) {}
+          place();
+          if (hero && !hero.complete) hero.addEventListener('load', place);
+          setTimeout(place, 150);
+        }
         var input = card.querySelector('.std-sig-input');
         var signBtn = card.querySelector('.std-sign');
         var signNote = card.querySelector('.std-signature .case-locked-note');
@@ -11045,8 +11126,9 @@
             tpl = String(c.id);
             sn = input.value.trim().slice(0, 24);
             saveStudio();
+            var keepY = global.scrollY || global.pageYOffset || 0;
             host.innerHTML = '';
-            contractView(c);
+            contractView(c, { y: keepY });
           };
         }
         var tear = card.querySelector('.std-tearup');
@@ -11064,6 +11146,11 @@
         };
         var enter = card.querySelector('.std-enter');
         if (enter) enter.onclick = function () {
+          /* V108 (L5-B1): the first click is taken at once and shows it is working */
+          if (enter.disabled) return;
+          enter.disabled = true;
+          enter.setAttribute('aria-busy', 'true');
+          if (S('enterBusy', '')) enter.textContent = S('enterBusy', '');
           /* phase-stable detail: re-signing can never mint a second award */
           finishChunk(ctx, 'sign=1');
         };
@@ -11562,12 +11649,26 @@
       var seenReviews = {};    // for arrival animations + chime
       var firstPaint = true;
       var pollT = null;
+      /* V108 (1 Dec live walk, L5-R1): the games she has reviewed, kept in her draft so the marquee
+         marks them and their desk stops her before she types (the feed does not say) */
+      var rvd = (draft.rvd || []).map(String);
+      var galStage = '';
+      var stageOf = function (k) {
+        if (k === galStage) return;
+        galStage = k;
+        sayStage((cfg.stageJobs || {})[k], solo);
+      };
 
       function saveGal() {
         if (ctx.review) return;
         App.state.draft = App.state.draft || {};
         App.state.draft.gallery = { v2: v2, v2ok: v2ok ? 1 : 0 };
+        if (rvd.length) App.state.draft.gallery.rvd = rvd;
         ctx.saveEvent({ draft: App.state.draft });
+      }
+      function markReviewed(sid) {
+        sid = String(sid);
+        if (rvd.indexOf(sid) === -1) { rvd.push(sid); saveGal(); }
       }
       function chime() {
         try {
@@ -11680,7 +11781,10 @@
          in the SILENT fewest-first sort, and the teacher's lens keeps counts */
       function marqueeCardHtml(s, clickable) {
         var meta = s.mine ? ('YOUR STUDIO' + (s.b ? ' &middot; IN BETA' : '')) : (s.b ? 'IN BETA' : (s.tpl ? { catch: 'A CATCHING GAME', maze: 'A MAZE ESCAPE', quiz: 'A QUIZ SHOW' }[s.tpl] || 'ON SHOW' : 'ON SHOW'));
-        return '<' + (clickable ? 'button type="button"' : 'div') + ' class="gal-marquee-card' + (s.mine ? ' mine' : '') + (clickable ? ' clickable' : '') + '" data-sid="' + esc(s.sid) + '">' +
+        /* V108 (L5-R1): a game she has reviewed says so on the marquee (content reviewedTag) */
+        var done = !s.mine && S('reviewedTag', '') && rvd.indexOf(String(s.sid)) !== -1;
+        return '<' + (clickable ? 'button type="button"' : 'div') + ' class="gal-marquee-card' + (s.mine ? ' mine' : '') + (clickable ? ' clickable' : '') + (done ? ' reviewed' : '') + '" data-sid="' + esc(s.sid) + '">' +
+          (done ? '<span class="gal-mq-reviewed">' + esc(S('reviewedTag', '')) + '</span>' : '') +
           '<span class="gal-mq-studio">' + esc(s.sn || s.cn) + (s.sim ? ' <em class="gal-sim">simulated</em>' : '') + '</span>' +
           '<b class="gal-mq-title">' + esc(s.gt) + '</b>' +
           '<p class="gal-mq-how">' + esc(s.gh) + '</p>' +
@@ -11760,8 +11864,31 @@
             if (s) reviewDesk(s);
           };
         });
+        styleReviewed(grid);
         paintV2Zone(floor);
         if (feed) firstPaint = false; // reviews already waiting on arrival never chime
+        /* V108 (L5-J1): the floor, the open V2 note and the filed note each name their own job */
+        var sj = cfg.stageJobs || {};
+        var zk = v2ok ? 'v2Done' : (floor.querySelector('.gal-v2-input') ? 'v2' : 'floor');
+        if (sj[zk]) stageOf(zk);
+      }
+      function styleReviewed(root) {
+        [].slice.call(root.querySelectorAll('.gal-marquee-card.reviewed')).forEach(function (card) {
+          card.style.borderLeftStyle = 'solid';
+          card.style.borderLeftWidth = '6px';
+          card.style.borderLeftColor = '#1E7D4F';
+        });
+        [].slice.call(root.querySelectorAll('.gal-mq-reviewed')).forEach(function (t) {
+          t.style.display = 'inline-block';
+          t.style.alignSelf = 'flex-start';
+          t.style.background = '#1E7D4F';
+          t.style.color = '#FFFFFF';
+          t.style.borderRadius = '999px';
+          t.style.padding = '2px 10px';
+          t.style.fontSize = '13px';
+          t.style.fontWeight = '700';
+          t.style.marginBottom = '4px';
+        });
       }
 
       function paintV2Zone(floor) {
@@ -11835,9 +11962,12 @@
         host.innerHTML = '';
         var given = feed ? feed.given : 0;
         var spent = given >= 3;
+        /* V108 (L5-R1): a game she has already reviewed stops her here, before she types */
+        var seen = !spent && S('reviewedDesk', '') && rvd.indexOf(String(s.sid)) !== -1;
         var c = el('<div class="card gal-desk"><span class="intro-kicker">REVIEW DESK</span>' +
           marqueeCardHtml(s, false) +
-          (spent ? '<p class="std-note">All three press passes are spent &mdash; head back to the floor.</p>' :
+          (seen ? '<p class="std-note gal-desk-seen">' + esc(S('reviewedDesk', '')) + '</p>' :
+          spent ? '<p class="std-note">All three press passes are spent &mdash; head back to the floor.</p>' :
             '<p class="gal-desk-note">' + esc(cfg.deskNote || 'Play it at their desk first. Then write like a reviewer: kind, specific, helpful.') + '</p>' +
             '<label class="std-sig-label">' + esc(stemLike) + '</label>' +
             '<textarea class="gal-stem-input" data-stem="like" maxlength="200" placeholder="' + esc(cfg.likePlaceholder || 'name the exact bit you liked, and why it works') + '"></textarea>' +
@@ -11847,8 +11977,13 @@
             '<button class="primary-btn gal-file-btn" type="button">File the review &middot; signed</button>') +
           '<button class="ghost-btn std-back" type="button">&larr; Back to the floor</button></div>');
         host.appendChild(c);
+        styleReviewed(c);
         c.querySelector('.std-back').onclick = function () { host.innerHTML = ''; floorView(); };
+        /* V108 (L5-J1): the desk names its own job */
+        stageOf(seen ? 'deskReviewed' : spent ? 'deskSpent' : 'desk');
+        clearTop(c);
         var fileBtn = c.querySelector('.gal-file-btn');
+        var fileLabel = fileBtn ? fileBtn.innerHTML : '';
         if (fileBtn) fileBtn.onclick = function () {
           var likeTa = c.querySelector('[data-stem="like"]');
           var wonderTa = c.querySelector('[data-stem="wonder"]');
@@ -11860,26 +11995,32 @@
             return;
           }
           fileBtn.disabled = true;
+          /* V108: the file button waits on the server, so it shows it is working (content filing) */
+          fileBtn.setAttribute('aria-busy', 'true');
+          if (S('filing', '')) fileBtn.textContent = S('filing', '');
+          var unbusy = function () { fileBtn.disabled = false; fileBtn.removeAttribute('aria-busy'); fileBtn.innerHTML = fileLabel; };
           ctx.call('galleryPost', {
             lessonId: ctx.lesson.id, to: s.sid,
             like: likeTa.value.trim().slice(0, 200), wonder: wonderTa.value.trim().slice(0, 200)
           }).then(function (r) {
             if (!r || !r.ok) {
-              fileBtn.disabled = false;
+              unbusy();
+              if (r && r.error === 'already-reviewed') markReviewed(s.sid);
               var msg = {
                 'passes-spent': S('passesSpent', 'All three press passes are spent.'),
                 'already-reviewed': S('alreadyReviewed', 'You already reviewed this studio - spread the passes around.'),
                 'too-thin': S('tooThin', 'Too thin for print - name the exact thing.'),
                 'own-studio': S('ownStudio', 'Nice try - you cannot review your own studio.')
-              }[(r && r.error) || ''] || 'The review did not file - try again.';
+              }[(r && r.error) || ''] || S('notFiled', 'The review did not file - try again.');
               nudge.textContent = msg;
               return;
             }
+            markReviewed(s.sid);
             App.toast('&#128240; ' + S('reviewFiled', 'Review filed - signed and delivered.'));
             host.innerHTML = '';
             floorView();
           }).catch(function () {
-            fileBtn.disabled = false;
+            unbusy();
             nudge.textContent = S('noConnection', 'No connection - try again.');
           });
         };
@@ -11898,6 +12039,14 @@
           '<p class="intro-lead">' + esc(wrap.note || 'Nobody gets a score or a ranking. Reviews that arrive late wait until next time you open Press Night.') + '</p>' +
           '<button class="primary-btn" type="button">Collect your press badge</button></div>');
         host.appendChild(c);
+        /* V108 (L5-W4): the closing card may say its numbers more briefly (content wrap.stat,
+           with {total} and {studios}); and it names its own job (L5-J1) */
+        if (wrap.stat) {
+          c.querySelector('.gal-wrap-stat').innerHTML = esc(wrap.stat)
+            .replace('{total}', '<b>' + Number(total) + '</b>').replace('{studios}', '<b>' + Number(studios) + '</b>');
+        }
+        stageOf('wrap');
+        clearTop(c);
         c.querySelector('button').onclick = function () {
           var xp = 3 * given + (v2ok ? 1 : 0);
           var badge = Object.assign({}, ctx.chunk.badge, { xp: xp });

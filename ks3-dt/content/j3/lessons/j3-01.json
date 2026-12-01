@@ -85,7 +85,7 @@
      {
       "icon": "❓",
       "title": "Find the help button",
-      "text": "Look near the top for the words “Your job now”. Click the green “Stuck? Show me” button beside them. It shows what to do on this screen.",
+      "text": "Near the top, find “Your job now”. Click the green “Stuck? Show me” beside it. It shows what to do here.",
       "confirm": "I opened Stuck? Show me and read what it said",
       "job": "Open Stuck? Show me and read what it says.",
       "showMe": [

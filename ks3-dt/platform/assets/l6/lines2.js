@@ -17,19 +17,20 @@
     begin: 'Begin the operation',
     together: '{p} is at the same table. You work on {me} together.',
     team: 'You are {p}.',
-    teamWith: '{p} works on {me} with you.',
+    teamWith: '{p} works with you.', /* V108 (T1): the tour step 'You are X. Y works with you.' keeps to 10 words */
     teamWith3: '{p} and {q} work on {me} with you.',
     teamAlone: 'You work alone on {me}.',
     tour: [
-      { at: 'facecol', say: 'This is {me}. Watch {his} face and read what {pro} says.' },
-      { at: 'case',    say: '{His} parts are inside here. Click one to take it out.' },
-      { at: 'chart',   say: 'This is {his} chart. Every job you find is written here.' },
+      { at: 'facecol', say: 'This is {me}. Watch {his} face. Read what {pro} says.' },
+      { at: 'case',    say: '{His} parts are inside. Click one to take it out.' },
+      { at: 'chart',   say: 'This is {his} chart. Every job you find goes here.' },
       { at: 'team',    say: '' },
       { at: 'strip',   say: '', pair: true },
       { at: 'bar',     say: 'This line always tells you what to do next.' }
     ],
     tourStrip: 'This shows what {p} is doing right now.',
-    tourStrip3: 'This shows what {p} and {q} are doing right now.',
+    tourStrip3: 'This shows what {p} and {q} are doing.', /* V108 (T1): 10 words with two callsigns */
+    teamTrio: 'You are {s}, with {p} and {q}.', /* V108 (T1): the team step of a three in 10 words (three callsigns are 6) */
     tourStep: 'Step {n} of {t}',
     tourNext: 'Next',
     tourStart: 'Start',
@@ -42,7 +43,7 @@
     again: 'Not that one. Click another job card.',
     told: '{me} told you the job. It is written on the chart.',
     wait: 'Your partner has the last part. Watch the chart.',
-    done: 'Chart complete. All seven jobs found.',
+    done: 'The chart is complete.', /* V108 (N1): the line under it says who found how many, and how many {me} told */
     lost: '{p} got there first. Click another part.',
     theirs: '{p} has that one. Click another part.',
     sealed: 'That one is done. Click another part.',
@@ -54,7 +55,7 @@
     chart: '{me}’s chart',
     chartSub: 'Which part does which job? The answers go here.',
     caselab: 'Inside {me}.',
-    count: '{n} of 7 jobs found',
+    count: '{n} of 7 jobs on the chart', /* V108 (N1): the chart holds told jobs too, so it never says 7 found when she found 5 */
     emptyLine: 'Not found yet.',
     foundMe: 'You found this one.',
     foundBy: '{p} found this one.',
@@ -66,7 +67,7 @@
     reveal3: 'Your partners were {p} and {q}.',
     revealNote: 'Prototype note: in the lesson, the real name is shown here.',
     again2: 'Operate again',
-    presence: { away: '{p} is not here yet.', gone: '{p}’s PC has stopped answering. You can keep going without {p}.', look: '{p} is looking at {me}.', pull: '{p} has a part out.', seal: '{p} found a job. {n} of 7 jobs found.', done: '{p} has finished.' },
+    presence: { away: '{p} is not here yet.', gone: '{p}’s PC has stopped answering. You can keep going without {p}.', look: '{p} is looking at {me}.', pull: '{p} has a part out.', seal: '{p} found a job. {n} of 7 jobs are on the chart.', done: '{p} has finished.' },
     stages: ['1 Meet the patient', '2 The operation', '3 Chart complete'],
     lobby: { pair: 'Open my partner’s window', robot: 'Let the computer play my partner', solo: 'Work on my own', note: 'Put the two windows side by side.', lab: 'Tester’s panel. Pupils never see this. In the lesson the two pupils are paired for them.' }
   };
