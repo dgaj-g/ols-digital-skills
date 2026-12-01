@@ -6006,7 +6006,8 @@ window.OLS_TRANSPORT = {
        alone, and a film still playing keeps its line. It only happens after the screen had work on it, so a
        reading card that only ever shows Continue keeps its own words. */
     var base = null, auto = '', worked = false;
-    var ONWARD = /^(Continue|Carry on|Next|Go to|On to|Move on|Keep going|See the|See your|Back to the|Finish|Done|Return to)\b/i;
+    /* 1 Dec V112 (F-J2L4-6b): J2 L4's ready room has one way on, "Publish my room to the class adventure" */
+    var ONWARD = /^(Continue|Carry on|Next|Go to|On to|Move on|Keep going|See the|See your|Back to the|Finish|Done|Return to|Publish)\b/i;
     function btnLabel(b) { return (b.textContent || '').replace(/\s+/g, ' ').trim().replace(/^[^A-Za-z0-9]+/, '').replace(/[^A-Za-z0-9)]+$/, ''); }
     function filmOn(host) {
       return [].slice.call(host.querySelectorAll('video')).some(function (v) { return usable(v) && !v.ended && v.currentTime > 0.5; });
@@ -6066,7 +6067,7 @@ window.OLS_TRANSPORT = {
       items: [['.xj-job:not(.done)', 'choose', 1]],
       inspect: [['.insp-report .insp-next', 'press'], ['.insp-file', 'press'], ['.insp-zone', 'click', 1]],
       snap: [['.snap-done .primary-btn', 'press'], ['.snap-py', 'choose', 1, 'picked:.snap-block'], ['.snap-block', 'click', 1]],
-      pyrun: [['.pth-published-go', 'press'], ['.pyrun-verdict.is-matched .primary-btn', 'press'], ['#pyx-reply', 'type', 0, 'empty'], ['.pyx-send', 'press'],
+      pyrun: [['.pth-published-go', 'press'], ['.pth-publish-btn.primary-btn', 'press'], ['.pyrun-verdict.is-matched .primary-btn', 'press'], ['#pyx-reply', 'type', 0, 'empty'], ['.pyx-send', 'press'],
         ['.pyt-list .pyrun-line', 'line', 1], ['.pyrun-run', 'press'], ['.pyrun-job', 'click', 1]],
       chatswap: [['.swap-done', 'press'], ['.swap-go', 'press'], ['.swap-send-report', 'press'], ['.swap-report-btn', 'press']],
       relay: [['#pyx-reply', 'type', 0, 'empty'], ['.pyx-send', 'press']],

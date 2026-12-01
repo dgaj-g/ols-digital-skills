@@ -244,7 +244,9 @@ async function look(page) {
     await sleep(500);
     const dn = await page.evaluate(() => { const d = document.querySelector('.exit-done'); return d ? { h: d.querySelector('h2').textContent, t: d.textContent,
       btns: Array.from(d.querySelectorAll('button')).map(x => x.textContent.trim()) } : null; });
-    must(dn && dn.h === S.close.end, 'A9 the done card says "' + S.close.end + '" (got "' + (dn && dn.h) + '")');
+    /* V106 (30 Nov, F-J2L6 done card): the platform's done card names the way on; the hour keeps S.close.end for its own close */
+    const DONE_TITLE = 'Everything you made is saved. If there is time, click Free time.';
+    must(dn && dn.h === DONE_TITLE, 'A9 the done card says "' + DONE_TITLE + '" (got "' + (dn && dn.h) + '")');
     must(dn && dn.t.indexOf('You got 5 of the 5 questions right.') !== -1, 'A9 the done card gives her score');
     must(dn && dn.t.indexOf('[') === -1, 'A9 no raw data on the done card');
     must(dn && dn.btns.join('|') === [S.close.freeTitle, 'Finish'].join('|'), 'A9 the done card offers Free time and Finish (' + (dn && dn.btns.join(', ')) + ')');
