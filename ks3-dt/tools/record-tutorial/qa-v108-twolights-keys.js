@@ -1,4 +1,5 @@
-/* KS3 DT V108 · the lighthouse (J3 L5): the 1 Dec live walk (F-J3L5-15; V109 adds F-J3L5-16, the fault cards on Name).
+/* KS3 DT V108 · the lighthouse (J3 L5): the 1 Dec live walk (F-J3L5-15; V109 adds F-J3L5-16, the fault cards on Name;
+   V110 adds F-J3L5-17, the way out of the code box on Fix: Tab and Shift+Tab move on, Escape goes to RUN, Enter runs).
    The click-the-line pickers take the keyboard too. A pupil who presses Tab reaches each line she can pick, the focus shows,
    and Enter or Space picks the line, both on the warm-up ("Remember: a function") and in the code box on Point.
    CONTROL=1 ROOT=<main's platform folder>: the [engine] checks must go RED.
@@ -115,13 +116,49 @@ async function tabTo(p, f, sel, n, max) {
     if (t3) { await p.keyboard.press('Enter'); await sleep(900); }
     const moved = await f.evaluate(() => SameLightDebug.state().ch.fault.step);
     check(moved !== 'point', 'Enter on the faulty line answers Point and the fault moves on (step ' + moved + ')');
-    console.log('\n3. Name: the fault cards (F-J3L5-16)');
+    console.log('\n3. Fix: out of the code box by keyboard (F-J3L5-17)');
+    check(moved === 'fix', 'solo: Point leads to Fix (' + moved + ')', 'setup');
     if (moved === 'fix') {
-      await f.evaluate(() => { const e = document.getElementById('ed'); e.value = e.value.replace('lampp_on()', 'lamp_on()'); e.dispatchEvent(new Event('input', { bubbles: true })); });
+      await f.waitForFunction(() => !document.getElementById('ed').classList.contains('hide') && !document.getElementById('card').classList.contains('show'), { timeout: 8000 });
+      await f.evaluate(() => { const e = document.getElementById('ed'); e.selectionStart = e.selectionEnd = 0; document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
+      let te = 0;
+      for (let i = 0; i < 40; i++) { await p.keyboard.press('Tab'); await sleep(60); if (await f.evaluate(() => document.activeElement && document.activeElement.id === 'ed')) { te = i + 1; break; } }
+      check(te > 0, 'Tab reaches the code box (' + te + ' presses)', 'setup');
+      const w0 = await f.evaluate(() => document.getElementById('ed').value);
+      await p.keyboard.press('Tab'); await sleep(120);
+      const thru = await f.evaluate(() => ({ at: document.activeElement ? document.activeElement.id || document.activeElement.tagName : 'none', v: document.getElementById('ed').value }));
+      check(thru.at !== 'ed' && thru.v === w0, 'Tab straight through the code box, without typing, moves on and types nothing (focus ' + thru.at + ')');
+      // her fix, typed (the typing itself is the browser's; the keys under test are Tab, Shift+Tab and Escape)
+      const v0 = await f.evaluate(() => { const e = document.getElementById('ed'); e.focus(); e.value = e.value.replace('lampp_on()', 'lamp_on()'); e.dispatchEvent(new Event('input', { bubbles: true }));
+        const at = e.value.indexOf('lamp_on()\n') >= 0 ? e.value.indexOf('lamp_on()\n') + 9 : e.value.lastIndexOf('lamp_on()') + 9; e.selectionStart = e.selectionEnd = at; return e.value; });
       await sleep(500);
       await f.waitForFunction(() => !document.getElementById('run').disabled, { timeout: 8000 });
-      await fclick(f, '#run');
+      await p.keyboard.press('Tab'); await sleep(120);
+      const out = await f.evaluate(() => ({ at: document.activeElement ? document.activeElement.id || document.activeElement.tagName : 'none', v: document.getElementById('ed').value }));
+      check(out.at === 'run' && out.v === v0, 'after her typing, Tab leaves the code box for RUN and types nothing (focus ' + out.at + ', changed ' + (out.v !== v0) + ')');
+      // Tab in a line's indent still indents
+      const ind = await f.evaluate(() => { const e = document.getElementById('ed'); e.focus(); const i = e.value.indexOf('\n    ') + 1; e.selectionStart = e.selectionEnd = i - 1; return { i: i, len: e.value.length }; });
+      await p.keyboard.press('ArrowRight'); await sleep(60);   // she moves to the start of the line herself
+      await p.keyboard.press('Tab'); await sleep(120);
+      const ind2 = await f.evaluate(() => { const e = document.getElementById('ed'); return { at: document.activeElement.id, len: e.value.length, caret: e.selectionStart }; });
+      check(ind.i > 0 && ind2.at === 'ed' && ind2.len === ind.len + 4 && ind2.caret === ind.i + 4, 'Tab at the start of a line still indents it by four spaces (' + JSON.stringify(ind2) + ')');
+      await f.evaluate((v) => { const e = document.getElementById('ed'); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.selectionStart = e.selectionEnd = 0; }, v0);
+      await sleep(300);
+      await p.keyboard.down('Shift'); await p.keyboard.press('Tab'); await p.keyboard.up('Shift'); await sleep(120);
+      const back = await f.evaluate(() => ({ at: document.activeElement ? document.activeElement.id || document.activeElement.tagName : 'none', v: document.getElementById('ed').value }));
+      check(back.at !== 'ed' && back.v === v0, 'Shift+Tab leaves the code box backwards and types nothing (focus ' + back.at + ')');
+      await f.evaluate(() => { const e = document.getElementById('ed'); e.focus(); e.selectionStart = e.selectionEnd = 0; });
+      await p.keyboard.press('Escape'); await sleep(120);
+      const esc = await f.evaluate(() => document.activeElement ? document.activeElement.id || document.activeElement.tagName : 'none');
+      check(esc === 'run', 'Escape in the code box goes straight to RUN (focus ' + esc + ')');
+      const ring = await f.evaluate(() => { const b = document.getElementById('run'), c = getComputedStyle(b); return c.outlineStyle + ' ' + c.outlineWidth; });
+      check(/solid 3px/.test(ring), 'RUN shows the ring when she lands on it (' + ring + ')');
+      if (esc === 'run') { await p.keyboard.press('Enter'); await sleep(300); } else await fclick(f, '#run');
+      await f.waitForFunction(() => SameLightDebug.state().ch.fault.step !== 'fix', { timeout: 15000 }).catch(() => {});
+      const ran = await f.evaluate(() => SameLightDebug.state().ch.fault.step);
+      check(ran === 'name', 'Enter on RUN runs her fix and the fault moves to Name (step ' + ran + ')');
     }
+    console.log('\n4. Name: the fault cards (F-J3L5-16)');
     await f.waitForFunction(() => { const fl = SameLightDebug.state().ch.fault; return fl.step === 'name' && !fl.name; }, { timeout: 15000 });
     await f.waitForFunction(() => document.querySelectorAll('#cards .fcard.pick').length === 3, { timeout: 8000 });
     const cv = await f.evaluate(() => Array.prototype.map.call(document.querySelectorAll('#cards .fcard'), e => e.getAttribute('tabindex') + '/' + e.getAttribute('role')));
