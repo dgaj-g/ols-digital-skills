@@ -83,7 +83,7 @@
       var cls = 'fcard';
       if (pick) cls += ' pick';
       if (f && f.name && !f.name.skipped) { if (id === f.kind) cls += ' lit'; else if (id === f.name.card) cls += ' no'; }
-      h += '<div class="' + cls + '" data-card="' + id + '"><b>' + str('fault.' + id) + '</b><span>' + str('fault.' + id + '.line') + '</span></div>';
+      h += '<div class="' + cls + '" data-card="' + id + '"' + (pick ? ' tabindex="0" role="button"' : '') + '><b>' + str('fault.' + id) + '</b><span>' + str('fault.' + id + '.line') + '</span></div>';
     });
     return h;
   }
@@ -366,6 +366,8 @@
   el.latebtn.addEventListener('click', function () { L.late = !L.late; render(); });
   el.pausebtn.addEventListener('click', function () { send('pause', {}); });
   el.cards.addEventListener('click', function (e) { var c = e.target.closest('.fcard.pick'); if (c) send('name', { card: c.getAttribute('data-card') }); });
+  /* 1 Dec (F-J3L5-16): the fault cards on Name answer Enter and Space too, so a pupil on the keyboard can name the fault */
+  el.cards.addEventListener('keydown', function (e) { var c = e.target && e.target.closest ? e.target.closest('.fcard.pick') : null; if (c && (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar')) { e.preventDefault(); c.click(); } });
 
   /* ---------- the overlays: chapter, swap, pause, link ---------- */
   function renderCard(f) {

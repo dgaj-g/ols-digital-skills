@@ -1,7 +1,7 @@
 {
  "lesson": "j3-01",
  "kind": "brief",
- "contentVersion": "2026-11-30d",
+ "contentVersion": "2026-12-01d",
  "shots": {
   "01-briefing.png": {
    "name": "01-briefing.png",
@@ -9,7 +9,7 @@
    "textSnippet": "This year you make real things, judge them, and find what suits you.",
    "contentAnchor": "This year you make real things, judge them, and find what suits you.",
    "says": "the opening card, including what January's options actually mean",
-   "contentVersion": "2026-11-30d",
+   "contentVersion": "2026-12-01d",
    "chunkHash": "a43163ead2ee"
   },
   "02-orientation.png": {
@@ -18,8 +18,8 @@
    "textSnippet": "Find the green word Saved, top right. Your work saves by itself, on any school computer.",
    "contentAnchor": "Find the green word Saved, top right. Your work saves by itself, on any school computer.",
    "says": "an orientation step — what to look for, and the box to tick",
-   "contentVersion": "2026-11-30d",
-   "chunkHash": "bef62c9d0b31"
+   "contentVersion": "2026-12-01d",
+   "chunkHash": "93af54113ede"
   },
   "03-code-intro.png": {
    "name": "03-code-intro.png",
@@ -27,7 +27,7 @@
    "textSnippet": "Read eight real cases from a DT room. Does each follow the room rules, called the Studio Code?",
    "contentAnchor": "Read eight real cases from a DT room. Does each follow the room rules, called the Studio Code?",
    "says": "the card that opens the Studio Code and explains the judging job",
-   "contentVersion": "2026-11-30d",
+   "contentVersion": "2026-12-01d",
    "chunkHash": "56c3554ce769"
   },
   "04-case.png": {
@@ -36,7 +36,7 @@
    "textSnippet": "Against the code. The rule is to sign out every time you finish, and she has finished — she has gone. The next person to sit down is inside her account, and anything done there looks like she did it.",
    "contentAnchor": "Against the code. The rule is to sign out every time you finish, and she has finished — she has gone. The next person to sit down is inside her account, and anything done there looks like she did it.",
    "says": "a judged case: the verdict and the reason underneath it",
-   "contentVersion": "2026-11-30d",
+   "contentVersion": "2026-12-01d",
    "chunkHash": "56c3554ce769"
   },
   "05-portfolio.png": {
@@ -45,7 +45,7 @@
    "textSnippet": "A program is given these three instructions, in this order: set the total to 10, add 5 to the total, then print the total. What appears on the screen?",
    "contentAnchor": "A program is given these three instructions, in this order: set the total to 10, add 5 to the total, then print the total. What appears on the screen?",
    "says": "a Portfolio Zero question — no verdict on these, by design",
-   "contentVersion": "2026-11-30d",
+   "contentVersion": "2026-12-01d",
    "chunkHash": "3041e5e8d1bb"
   },
   "06-compass.png": {
@@ -54,7 +54,7 @@
    "textSnippet": "Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick.",
    "contentAnchor": "Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick.",
    "says": "the Compass board — three pairs, nothing picked yet",
-   "contentVersion": "2026-11-30d",
+   "contentVersion": "2026-12-01d",
    "chunkHash": "13bde1d3b6ac"
   },
   "07-exit.png": {
@@ -63,7 +63,7 @@
    "textSnippet": "Which of these is true about the two GCSE Digital Technology routes? Use what this lesson told you.",
    "contentAnchor": "Which of these is true about the two GCSE Digital Technology routes? Use what this lesson told you.",
    "says": "the marked exit question, before it is answered",
-   "contentVersion": "2026-11-30d",
+   "contentVersion": "2026-12-01d",
    "chunkHash": "12bd3c58489b"
   },
   "08-selfeval.png": {
@@ -72,7 +72,7 @@
    "textSnippet": "Answer each sentence and how today felt. Then you can send.",
    "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
    "says": "the final screen, untouched — compulsory, and the comment box comes to the teacher",
-   "contentVersion": "2026-11-30d",
+   "contentVersion": "2026-12-01d",
    "chunkHash": "00dd7ead5591"
   }
  },

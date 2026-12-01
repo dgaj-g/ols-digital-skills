@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-11-30 from contentVersion 2026-11-30a.
+ * Built 2026-12-01 from contentVersion 2026-12-01e.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -1432,7 +1432,7 @@ var DECKS = {
        "Read the welcome card together — it types itself out, so wait for the last line.",
        "Then work on your own. The screen gives you five short steps, one at a time.",
        "When a card pops up to say you have finished that part, stop and look up. That card is your badge.",
-       "If you get stuck on the way, click the green Stuck? Show me button at the bottom right, then put your hand up."
+       "If you get stuck on the way, click the green Stuck? Show me button, then put your hand up."
       ],
       "notes": "WHERE THE CLASS IS: about to open the website for the first time.\n\nSAY: \"Google Classroom first, then the Digital Technology Lesson 1 link. Nothing else.\" Wait until the room is on the welcome card before you say another word.\n\nTHEN SAY: \"We are going to read this together.\" The card types itself out, so wait for the last line, then read it aloud while pupils follow on their own screens. It also explains the Google permission screens they clicked through to get in, so nobody is left wondering what those were.\n\nTHEN SAY: \"Work through the five steps on your own. When your badge card pops up, stop and look up.\"\n\nWATCH FOR: if the link is not on Google Classroom, put the QR code from the Classes tab on the board instead. And walk the room — the pupils who need you are the ones who cannot find something on screen.\n\nWHEN TO MOVE: when the first badge cards appear, stop the whole room for the inspection."
      }
@@ -1453,7 +1453,7 @@ var DECKS = {
        "The Year map button at the top left. It takes you back to the page with all seventeen lessons on it — but do not press it yet.",
        "The padlocks on your year map. Nearly every tile has one, and that is normal: each lesson opens on the day you do it.",
        "The small green word Saved at the top right. There is no save button on this website.",
-       "The green Stuck? Show me button at the bottom right. It gives you help for the screen you are on.",
+       "The green “Stuck? Show me” button, at the right end of the “Your job now” bar. It gives you help for the screen you are on.",
        "Your own name at the top right. It opens your Kit Locker, where the new looks for your screen are kept."
       ],
       "notes": "WHERE THE CLASS IS: on the second screen of the lesson, working down five short steps.\n\nSAY: \"Seven minutes on this now saves you a term of putting your hand up. Each step tells you exactly what to look for.\"\n\nTHEN SAY, pointing at the picture: \"The steps come one at a time. You tick the box yourself once you have found the thing, and the next step then appears. There is nothing to hurry.\"\n\nWATCH FOR: the padlock step. A locked tile looks like a fault to a pupil who has never seen this website, and every tile except today's is locked. Say that one out loud yourself rather than leaving it to the screen.\n\nWHEN TO MOVE: straight on to the badge slide while they work."
@@ -2875,7 +2875,7 @@ var DECKS = {
        "Read the opening card together — it types itself out, so wait for the last line.",
        "Then work on your own. The screen gives you five short steps, one at a time.",
        "When a card pops up to say you have finished that part, stop and look up. That card is your badge.",
-       "If you get stuck on the way, click the green Stuck? Show me button at the bottom right, then put your hand up."
+       "If you get stuck on the way, click the green Stuck? Show me button, then put your hand up."
       ],
       "notes": "WHERE THE CLASS IS: about to open the website for the first time.\n\nSAY: \"Google Classroom first, then the Digital Technology Lesson 1 link. Nothing else.\" Wait until the room is on the opening card before you say another word.\n\nTHEN SAY: \"We are going to read this together.\" The card types itself out, so wait for the last line, then read it aloud while pupils follow on their own screens. It repeats the options facts in the pupils' own words and explains what those Google permission screens were for.\n\nTHEN SAY: \"Work through the five steps on your own. When your badge card pops up, stop and look up.\"\n\nWATCH FOR: if the link is not on Google Classroom, put the QR code from the Classes tab on the board instead. And walk the room — the pupils who need you are the ones who cannot find something on screen.\n\nWHEN TO MOVE: when the first badge cards appear, stop the whole room for the studio code."
      }
@@ -2896,7 +2896,7 @@ var DECKS = {
        "The Year map button at the top left. It takes you back to the page with all seventeen lessons on it — but do not press it yet.",
        "The padlocks on your year map. Nearly every tile has one, and that is normal: each lesson opens on the day the class does it.",
        "The small green word Saved at the top right. There is no save button on this website.",
-       "The green Stuck? Show me button at the bottom right. It gives you help for the screen you are on.",
+       "The green “Stuck? Show me” button, at the right end of the “Your job now” bar. It gives you help for the screen you are on.",
        "Your own name at the top right. It opens your Wardrobe, which holds the different looks your screen can wear."
       ],
       "notes": "WHERE THE CLASS IS: on the second screen of the lesson, working down five short steps.\n\nSAY: \"Seven minutes on this now saves you a term of putting your hand up. Each step tells you exactly what to look for.\"\n\nTHEN SAY, pointing at the picture: \"The steps come one at a time. You tick the box yourself once you have found the thing, and the next step then appears. There is nothing to hurry.\"\n\nWATCH FOR: the padlock step. A locked tile looks like a fault to a pupil who has never seen this website, and every tile except today's is locked. Say that one out loud yourself rather than leaving it to the screen.\n\nWHEN TO MOVE: straight on to the badge slide while they work."
