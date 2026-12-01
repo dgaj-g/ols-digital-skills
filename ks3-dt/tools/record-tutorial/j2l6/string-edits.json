@@ -580,9 +580,9 @@
   "to": {
    "text": "Ivy Rain will take a lower fee. Keep 1,200 tickets at £25. Find the highest fee in D10 that still books her.",
    "help": [
-    "Look at D12. It shows how far below zero the profit is.",
-    "Take that much off the fee in D10, then press Enter.",
-    "The profit must be above zero. If D13 still says Not yet, take one more pound off."
+    "Look at D12. It shows how far the profit is below or above zero.",
+    "If D12 is below zero, take that amount off the fee in D10. If D12 is above zero, add that amount to the fee.",
+    "Press Enter. If D13 says Not yet, take one more pound off the fee."
    ],
    "ok": "You found it. At £{v} she is booked, and £1 is left over.",
    "over": "At £{v} she is booked. Could you pay her a little more and still book her?",
@@ -594,9 +594,9 @@
   "to": {
    "text": "Put her fee back to £18,000. Keep 1,200 tickets at £25. Find the fewest T-shirts in B5 that still book her.",
    "help": [
-    "Look at D12. It shows how much money is missing.",
-    "Each T-shirt brings in £12. Work out how many more T-shirts you need.",
-    "Add them to the number in B5 and press Enter. If D13 says Not yet, add one more."
+    "Look at D12. It shows how far the profit is from zero. Each T-shirt brings in £12. How many T-shirts make up the gap in D12?",
+    "If D12 is below zero, add that many T-shirts to B5. If D12 is above zero, take that many T-shirts off B5.",
+    "Press Enter. If D13 says Not yet, add one more T-shirt."
    ],
    "ok": "You found it. Sell {v} T-shirts and she is booked.",
    "over": "With {v} T-shirts she is booked. Can fewer T-shirts still book her?",
@@ -613,5 +613,17 @@
     "If it says Not yet, change another number to fix it."
    ]
   }
+ },
+ "c1.predict": {
+  "from": "Before you change B3, what will D3 show?",
+  "to": "Guess first. After B3 becomes 1,300, what will D3 show?"
+ },
+ "c5.predict": {
+  "from": "Before you change B1, what will C4 show?",
+  "to": "Guess first. After the VAT in B1 goes up to 25%, what will C4 show?"
+ },
+ "c5.judge3.pinFirst": {
+  "from": null,
+  "to": "C3 shows the right price, but Fill down would move B1. Type the sum in C3 again with both $ signs: =B3*(1+$B$1)."
  }
 }
