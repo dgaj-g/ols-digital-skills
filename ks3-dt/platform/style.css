@@ -93,6 +93,15 @@ body::before {
     linear-gradient(170deg, var(--space-1) 0%, var(--space-0) 45%, var(--space-deep) 100%);
 }
 button { font: inherit; }
+/* V111 F-PLAT-K1 (1 Dec live walk, keyboard only): buttons showed only Chrome's thin
+   default ring, hard to see on the dark rooms. One clear keyboard ring on every button,
+   link and click-target: gold, with a dark edge either side, so it shows on the dark
+   rooms AND on white cards. A mouse click does not show it (:focus-visible). Rules
+   further down that draw their own ring (class + :focus-visible) still win. */
+button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid var(--gold-hi); outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--ink);
+}
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.01em; }
 
 /* ---- ambient layers (starfield canvas + aurora), content sits above ---- */
@@ -3254,7 +3263,7 @@ button.agent-chip:hover { border-color: var(--gold-hi); box-shadow: 0 0 0 4px rg
   border: 2px dashed rgba(255, 255, 255, 0.10); transition: border-color 0.15s ease, background 0.15s ease; }
 .insp-zone:hover .insp-zone-frame,
 .insp-zone:focus-visible .insp-zone-frame { border-color: var(--gold-hi); background: rgba(var(--gold-hi-rgb), 0.10); }
-.insp-zone:focus-visible { outline: none; }
+.insp-zone:focus-visible { outline: none; box-shadow: none; }   /* V111: its gold frame is the ring */
 /* the flag she plants: a real marker, large, with its own shadow, so a flagged
    station is unmistakable at a glance and from the back of a classroom */
 .insp-zone-flag { position: absolute; top: 8px; right: 10px; font-size: 1.5rem; line-height: 1;

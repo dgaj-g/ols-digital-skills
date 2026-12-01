@@ -89,8 +89,7 @@
       "confirm": "I opened Stuck? Show me and read what it said",
       "job": "Open Stuck? Show me and read what it says.",
       "showMe": [
-       "Find the words “Your job now” near the top.",
-       "Click the green “Stuck? Show me” button beside them.",
+       "Click the green “Stuck? Show me” beside “Your job now”.",
        "Read the steps, then click Got it.",
        "Click the button under this card."
       ]

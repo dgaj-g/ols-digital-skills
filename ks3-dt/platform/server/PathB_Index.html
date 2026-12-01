@@ -101,6 +101,15 @@ body::before {
     linear-gradient(170deg, var(--space-1) 0%, var(--space-0) 45%, var(--space-deep) 100%);
 }
 button { font: inherit; }
+/* V111 F-PLAT-K1 (1 Dec live walk, keyboard only): buttons showed only Chrome's thin
+   default ring, hard to see on the dark rooms. One clear keyboard ring on every button,
+   link and click-target: gold, with a dark edge either side, so it shows on the dark
+   rooms AND on white cards. A mouse click does not show it (:focus-visible). Rules
+   further down that draw their own ring (class + :focus-visible) still win. */
+button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid var(--gold-hi); outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--ink);
+}
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.01em; }
 
 /* ---- ambient layers (starfield canvas + aurora), content sits above ---- */
@@ -3262,7 +3271,7 @@ button.agent-chip:hover { border-color: var(--gold-hi); box-shadow: 0 0 0 4px rg
   border: 2px dashed rgba(255, 255, 255, 0.10); transition: border-color 0.15s ease, background 0.15s ease; }
 .insp-zone:hover .insp-zone-frame,
 .insp-zone:focus-visible .insp-zone-frame { border-color: var(--gold-hi); background: rgba(var(--gold-hi-rgb), 0.10); }
-.insp-zone:focus-visible { outline: none; }
+.insp-zone:focus-visible { outline: none; box-shadow: none; }   /* V111: its gold frame is the ring */
 /* the flag she plants: a real marker, large, with its own shadow, so a flagged
    station is unmistakable at a glance and from the back of a classroom */
 .insp-zone-flag { position: absolute; top: 8px; right: 10px; font-size: 1.5rem; line-height: 1;
@@ -6485,6 +6494,42 @@ window.OLS_TRANSPORT = {
     return btn;
   };
 
+  /* V111 F-PLAT-K2 (1 Dec live walk, keyboard only): a pop-up card now takes the
+     keyboard. Before, focus stayed on the page behind it, so a keyboard pupil had
+     to Tab through the hidden page to reach the card's button, and Enter or Space
+     could press a hidden step box.
+     - A pupil working by keys gets focus on the card's button at once.
+     - A pupil on the mouse is left alone (no keyboard ring appears on her card),
+       but if she then presses Tab, Enter or Space it lands on the card.
+     - Tab and Shift+Tab stay inside the card while it is up.
+     GHOST_MS still swallows a held key. */
+  App.byKeys = false;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || /^Arrow/.test(e.key)) App.byKeys = true;
+  }, true);
+  document.addEventListener('pointerdown', function () { App.byKeys = false; }, true);
+  App.holdFocus = function (ov, first) {
+    if (!ov || !first) return;
+    var a = document.activeElement;
+    if (App.byKeys || (a && a.tagName === 'IFRAME')) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+    function onKey(e) {
+      if (!document.body.contains(ov)) { document.removeEventListener('keydown', onKey, true); return; }
+      var inCard = ov.contains(document.activeElement);
+      if (e.key === 'Tab') {
+        var bs = Array.prototype.slice.call(ov.querySelectorAll('button'));
+        if (!bs.length) return;
+        e.preventDefault();
+        var i = inCard ? bs.indexOf(document.activeElement) : -1;
+        var j = i < 0 ? 0 : (i + (e.shiftKey ? bs.length - 1 : 1)) % bs.length;
+        try { bs[j].focus({ preventScroll: true }); } catch (e2) {}
+      } else if ((e.key === 'Enter' || e.key === ' ') && !inCard) {
+        e.preventDefault();
+        try { first.focus({ preventScroll: true }); } catch (e3) {}
+      }
+    }
+    document.addEventListener('keydown', onKey, true);
+  };
+
   /* ---------------- HUB ---------------- */
   function lessonState(le) {
     var lk = App.state.locks[String(le.num)];
@@ -6575,6 +6620,7 @@ window.OLS_TRANSPORT = {
     }
     App.armButton(ov.querySelector('[data-act=later]'), function () { close(false); });  // DFM 104
     App.armButton(ov.querySelector('[data-act=open]'), function () { close(true); });
+    App.holdFocus(ov, ov.querySelector('[data-act=later]'));   // V111 F-PLAT-K2: Later is the safe key, it only closes the card
   }
 
   /* ---------------- Agent Kit modal (pupil customisation) ---------------- */
@@ -7262,6 +7308,7 @@ window.OLS_TRANSPORT = {
         ov.classList.remove('show');
         setTimeout(function () { ov.remove(); resolve(); }, 250);
       });
+      App.holdFocus(ov, ov.querySelector('.badge-pop-card > button.primary-btn'));   // V111 F-PLAT-K2
     });
   };
 
@@ -7337,6 +7384,7 @@ window.OLS_TRANSPORT = {
       ov.remove();
       guardToHub();
     });
+    App.holdFocus(ov, ov.querySelector('button'));   // V111 F-PLAT-K2
   }
 
   /* Back to the hub after a lesson: the hub is shown whatever the reply (a lost
