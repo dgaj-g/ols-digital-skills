@@ -6,7 +6,7 @@
 (function (root) {
   var PARTS = ['mem', 'drive', 'cpu', 'gpu', 'fan', 'psu', 'board'];
   var BEDS = ['library', 'byrne', 'rose', 'chippy', 'office', 'kiosk'];
-  var T2C = { hello: 'h', state: 's', clean: 'c', pull: 'p', seal: 'l', again: 'a', take: 'k', fix: 'f', wstate: 'w', cstate: 'x' };
+  var T2C = { hello: 'h', state: 's', clean: 'c', pull: 'p', seal: 'l', again: 'a', take: 'k', fix: 'f', wstate: 'w', cstate: 'x', free: 'r' };
   var C2T = {}; Object.keys(T2C).forEach(function (k) { C2T[T2C[k]] = k; });
   var ST = { in: 'i', out: 'o', sealed: 's' }, TS = { i: 'in', o: 'out', s: 'sealed' };
   function b36(n) { return n == null ? '' : Math.round(n).toString(36); }
@@ -24,6 +24,7 @@
         .map(function (x) { return pi(x.part) + ST[x.status] + (x.by || '-') + (x.told ? '1' : '0') + b36(x.at); }).join(','));
     } else if (m.type === 'pull') { h.push(pi(m.part), b36(m.at)); }
     else if (m.type === 'seal') { h.push(pi(m.part), m.told ? '1' : '0'); }
+    else if (m.type === 'free') { h.push(pi(m.part), m.by || '', b36(m.at)); } /* V114 J1-A */
     else if (m.type === 'take') { h.push(BEDS.indexOf(m.bed)); }
     else if (m.type === 'fix') { h.push(BEDS.indexOf(m.bed), m.told ? '1' : '0'); }
     else if (m.type === 'wstate') { h.push((m.beds || []).map(function (b) { return BEDS.indexOf(b.bed) + (b.by || '-') + (b.done ? (b.told ? 't' : 'f') : 'o'); }).join(',')); }
@@ -48,6 +49,7 @@
       m.parts = PARTS.map(function (p) { return got[p] || { part: p, status: 'in', by: null, told: false, at: null }; });
     } else if (type === 'pull') { m.part = PARTS[+h[3]]; m.at = n36(h[4]); }
     else if (type === 'seal') { m.part = PARTS[+h[3]]; m.told = h[4] === '1'; }
+    else if (type === 'free') { m.part = PARTS[+h[3]]; m.by = h[4] || null; m.at = n36(h[5]); }
     else if (type === 'take') { m.bed = BEDS[+h[3]]; }
     else if (type === 'fix') { m.bed = BEDS[+h[3]]; m.told = h[4] === '1'; }
     else if (type === 'wstate') {

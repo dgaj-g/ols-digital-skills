@@ -452,3 +452,23 @@
 
 /* Added 26 Oct 2026 for the spec: strings the platform shows round the hour; the prototype does not render them. */
 (function (S) { Object.assign(S.common, { carryOn: 'Carry on', startAgain: 'Start again' }); })(window.S);
+
+/* V114 (3 Dec 2026, STUCK_FIXES_V114_SPEC.md J2-A to J2-E): lines that name the fix. */
+(function (S) {
+  Object.assign(S.common, {
+    selfRef: '{cell} cannot use itself in its own sum. Leave {cell} out.',
+    timesX: 'Use * for times, not x. Hold Shift and press 8.',
+    numSpace: 'Type the number with no spaces.',
+    numComma: 'Use a full stop for the decimal point, not a comma.',
+    clickThis: 'Click this'
+  });
+  Object.assign(S.c5, {
+    f1: 'Click C3. The small square sits at its bottom right corner.',
+    f2: 'Press and hold the left mouse button on the square. Drag down over C4, C5 and C6. Then let go.',
+    f3: 'Click C3, then press Fill down. It does the drag for you.'
+  });
+  Object.assign(S.c3.judge, {
+    wrongFalse: 'D13 shows FALSE. Add a comma, then "Not yet" in quote marks, before the last bracket.',
+    wrongOther: 'D13 should show Not yet. Read the card again, then check your sum.'
+  });
+})(window.S);

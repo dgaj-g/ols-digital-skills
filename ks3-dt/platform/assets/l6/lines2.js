@@ -42,7 +42,11 @@
     cardBoard: 'That one stays in. Pick the job it does.',
     again: 'Not that one. Click another job card.',
     told: '{me} told you the job. It is written on the chart.',
-    wait: 'Your partner has the last part. Watch the chart.',
+    wait: 'Your partner has the last part. If they take over a minute, it goes back in.',
+    /* V114 J1-A: a part held over a minute while she had nothing to take went back in */
+    freed: '{p} took over a minute, so the part went back in. Click it to take it out.',
+    freedMine: 'You took over a minute, so the part went back in for {p}.',
+    cardWait: '{p} is waiting for you. Pick the job for this part.',
     done: 'The chart is complete.', /* V108 (N1): the line under it says who found how many, and how many {me} told */
     lost: '{p} got there first. Click another part.',
     theirs: '{p} has that one. Click another part.',

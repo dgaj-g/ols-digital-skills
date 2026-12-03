@@ -15,10 +15,12 @@
     var seat = o.seat, seats = o.seats || ['A', 'B'], bus = o.bus, rnd = o.rnd || Math.random;
     var clock = o.clock || { now: function () { return Date.now(); } };
     var IDLE = o.idleMs != null ? o.idleMs : 40000;
+    /* V114 J1-A: a part held this long while she has nothing to take goes back in; the holder is nudged first */
+    var HOLD = o.holdMs != null ? o.holdMs : 60000, NUDGE = o.nudgeMs != null ? o.nudgeMs : 30000;
     var others = seats.filter(function (s) { return s !== seat; });
     var S = { seat: seat, seats: seats, me: L.callsigns[seat], others: others, round: 0, pid: o.pid || PIDS[0], stage: 'door',
       parts: {}, fluff: 'in', my: { out: null, wrongs: 0, outAt: 0, said2: false }, said: [], notice: null, chart: [], counts: {}, presence: {},
-      lastAct: 0, idleN: 0, waitSaid: false, log: [], hooks: [], stats: { wrong: 0, told: 0, lost: 0, taps: 0 } };
+      lastAct: 0, idleN: 0, waitSaid: false, blockedAt: null, seenOut: {}, log: [], hooks: [], stats: { wrong: 0, told: 0, lost: 0, taps: 0 } };
     seats.forEach(function (s) { S.counts[s] = 0; }); others.forEach(function (s) { S.presence[s] = { here: false, state: 'away', at: 0 }; });
     function P() { return L.patients[S.pid]; }
     function fmt(s, extra) {
@@ -33,14 +35,14 @@
     function sealedCount() { var n = 0; PARTS.forEach(function (p) { if (S.parts[p].status === 'sealed') n++; }); return n; }
     function free() { return PARTS.filter(function (p) { return S.parts[p].status === 'in'; }); }
     function reset(pid) {
-      S.pid = pid; S.stage = 'door'; S.fluff = 'in'; S.my = { out: null, wrongs: 0, outAt: 0, said2: false }; S.said = []; S.notice = null; S.chart = []; S.waitSaid = false; S.idleN = 0;
+      S.pid = pid; S.stage = 'door'; S.fluff = 'in'; S.my = { out: null, wrongs: 0, outAt: 0, said2: false }; S.said = []; S.notice = null; S.chart = []; S.waitSaid = false; S.idleN = 0; S.blockedAt = null; S.seenOut = {};
       PARTS.forEach(function (p) { S.parts[p] = { status: 'in', by: null, at: 0, told: false }; }); seats.forEach(function (s) { S.counts[s] = 0; });
       others.forEach(function (s) { if (S.presence[s].here) S.presence[s].state = 'look'; });
     }
     reset(S.pid);
     function markSealed(part, by, told) {
       var p = S.parts[part]; if (p.status === 'sealed') return false;
-      p.status = 'sealed'; p.by = by; p.told = !!told; p.sealedAt = clock.now(); S.counts[by] = (S.counts[by] || 0) + 1; S.chart.push(part); log('sealed', { part: part, by: by, told: !!told });
+      p.status = 'sealed'; delete S.seenOut[part]; p.by = by; p.told = !!told; p.sealedAt = clock.now(); S.counts[by] = (S.counts[by] || 0) + 1; S.chart.push(part); log('sealed', { part: part, by: by, told: !!told });
       if (sealedCount() === PARTS.length) { S.stage = 'done'; say(P().done, 'done'); log('done'); }
       return true;
     }
@@ -93,20 +95,27 @@
       if (m.type === 'state') {
         (m.parts || []).forEach(function (x) { var q = S.parts[x.part]; if (!q) return;
           if (x.status === 'sealed') { if (q.by === seat && S.my.out === x.part) { S.my.out = null; notice('lost', x.by); } markSealed(x.part, x.by, x.told); }
-          else if (x.status === 'out' && x.by === m.seat && q.status === 'in') { q.status = 'out'; q.by = m.seat; q.at = x.at; } });
+          else if (x.status === 'out' && x.by === m.seat && q.status === 'in') { q.status = 'out'; q.by = m.seat; q.at = x.at; S.seenOut[x.part] = clock.now(); } });
         if (m.fluff === 'gone') S.fluff = 'gone'; return;
       }
       if (m.type === 'clean') { S.fluff = 'gone'; pr.state = 'clean'; if (L.ui2.fluffThem) notice('fluffThem', m.seat); log('clean', m.seat); return; }
       if (m.type === 'pull') {
         p = S.parts[m.part]; if (!p || p.status === 'sealed') return;
         pr.state = 'pull';
-        if (p.status === 'in') { p.status = 'out'; p.by = m.seat; p.at = m.at; log('theirpull', { part: m.part, by: m.seat }); return; }
+        if (p.status === 'in') { p.status = 'out'; p.by = m.seat; p.at = m.at; S.seenOut[m.part] = clock.now(); log('theirpull', { part: m.part, by: m.seat }); return; }
         /* clash: both tapped the same part inside the lag. Earliest stamp owns it; a tie goes to the earlier seat letter. */
         if (m.at < p.at || (m.at === p.at && m.seat < p.by)) {
           if (p.by === seat) { S.my.out = null; S.stats.lost++; notice('lost', m.seat); log('lost', { part: m.part, to: m.seat }); }
+          if (p.by !== m.seat) S.seenOut[m.part] = clock.now();
           p.by = m.seat; p.at = m.at;
         }
         return;
+      }
+      if (m.type === 'free') { /* V114 J1-A: a partner put a held part back in. Stale if it is no longer out with that holder. */
+        p = S.parts[m.part]; if (!p || p.status !== 'out' || p.by !== m.by || (m.at != null && p.at !== m.at)) return; /* m.at: the very hold it freed (a replayed old free never frees a new hold) */
+        p.status = 'in'; p.by = null; p.at = 0; delete S.seenOut[m.part]; S.waitSaid = false;
+        if (S.my.out === m.part) { S.my.out = null; notice('freedMine', m.seat); }
+        log('freed', { part: m.part, by: m.by, from: m.seat }); return;
       }
       if (m.type === 'seal') {
         p = S.parts[m.part]; if (!p || p.status === 'sealed') return;
@@ -119,7 +128,7 @@
     function gone(s) {
       var pr = S.presence[s]; if (!pr || pr.gone) return [];
       pr.gone = true; pr.here = false; pr.state = 'away';
-      var freed = PARTS.filter(function (k) { var q = S.parts[k]; if (q.status !== 'out' || q.by !== s) return false; q.status = 'in'; q.by = null; q.at = 0; return true; });
+      var freed = PARTS.filter(function (k) { var q = S.parts[k]; if (q.status !== 'out' || q.by !== s) return false; q.status = 'in'; q.by = null; q.at = 0; delete S.seenOut[k]; return true; });
       if (freed.length) S.waitSaid = false;
       log('gone', { seat: s, freed: freed }); return freed;
     }
@@ -127,6 +136,16 @@
     function tick() {
       var now = clock.now(); if (S.stage !== 'op') return;
       if (S.my.out && !S.my.said2 && now - S.my.outAt >= SECOND_LINE_MS) { S.my.said2 = true; var l2 = P().pulled2 && P().pulled2[S.my.out]; if (l2) say(l2, 'pulled2'); }
+      /* V114 J1-A: nothing for her to take and a partner sits on a part: after HOLD it goes back in, on every PC */
+      var held = PARTS.filter(function (k) { var q = S.parts[k]; return q.status === 'out' && q.by && q.by !== seat; });
+      if (!S.my.out && !free().length && held.length) {
+        if (S.blockedAt == null) S.blockedAt = now;
+        held.forEach(function (k) {
+          var q = S.parts[k], by = q.by, at = q.at; if (now - Math.max(S.blockedAt, S.seenOut[k] || 0) < HOLD) return;
+          q.status = 'in'; q.by = null; q.at = 0; delete S.seenOut[k]; S.waitSaid = false;
+          send('free', { part: k, by: by, at: at }); notice('freed', by); log('free', { part: k, by: by });
+        });
+      } else S.blockedAt = null;
       if (!S.my.out) {
         if (!free().length) { if (!S.waitSaid) { S.waitSaid = true; say(P().waiting, 'waiting'); } }
         else if (now - S.lastAct >= IDLE) { say(P().idle[S.idleN % P().idle.length], 'idle'); S.idleN++; S.lastAct = now; log('idle'); }
@@ -136,7 +155,11 @@
       var U = L.ui2, now = clock.now();
       if (S.stage === 'door') return { kind: 'door', text: '' };
       if (S.stage === 'done') return { kind: 'done', text: U.done };
-      if (S.notice && now - S.notice.t < (/^fluff/.test(S.notice.key) ? 2 * NOTICE_MS : NOTICE_MS)) return { kind: S.notice.key, text: fmt(U[S.notice.key], { p: S.notice.seat ? L.callsigns[S.notice.seat] : '' }) };
+      if (S.notice && now - S.notice.t < (/^(fluff|freed)/.test(S.notice.key) ? 2 * NOTICE_MS : NOTICE_MS)) return { kind: S.notice.key, text: fmt(U[S.notice.key], { p: S.notice.seat ? L.callsigns[S.notice.seat] : '' }) };
+      if (S.my.out && now - S.my.outAt >= NUDGE && !free().length) { /* V114 J1-A: a partner here, holding nothing, waits on her */
+        var w = others.filter(function (s) { var pr = S.presence[s]; return pr.here && !pr.gone && !PARTS.some(function (k) { return S.parts[k].status === 'out' && S.parts[k].by === s; }); })[0];
+        if (w) return { kind: 'cardWait', text: fmt(U.cardWait, { p: L.callsigns[w] }) };
+      }
       if (S.my.out) return S.my.out === 'board' ? { kind: 'cardBoard', text: U.cardBoard } : { kind: 'card', text: U.card };
       if (!free().length) return { kind: 'wait', text: U.wait };
       return { kind: 'pull', text: U.pull };

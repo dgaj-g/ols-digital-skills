@@ -19,7 +19,7 @@
   function post(type, data) { if (window.parent === window) return; var m = { op: 1, type: type }; for (var k in data || {}) m[k] = data[k]; window.parent.postMessage(m, '*'); }
   var NAMES = (H && H.names) || null;
   var FAST = Q.fast === '1', PACE = FAST ? 0.3 : 1;
-  var LAG = Q.lag != null ? +Q.lag : (FAST ? 500 : 2000), IDLE = Q.idle != null ? +Q.idle : (FAST ? 12000 : 40000);
+  var LAG = Q.lag != null ? +Q.lag : (FAST ? 500 : 2000), IDLE = Q.idle != null ? +Q.idle : (FAST ? 12000 : 40000), HOLDQ = Q.hold != null ? +Q.hold : null; /* V114 J1-A: hold=ms for the gates */
   var solo = Q.solo === '1', bot = Q.bot === '1', seat = Q.seat || (solo ? 'A' : null), room = Q.room, robotMe = Q.robot === '1', AT = Q.at;
   var seats = Q.trio === '1' ? ['A', 'B', 'C'] : (solo && !bot ? ['A'] : ['A', 'B']);
   var live = false; /* true: the Firebase room (the lesson route, or the tester with fire=1) */
@@ -31,7 +31,7 @@
   function seeded(s) { s = s >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
   var rnd = Q.seed ? seeded(+Q.seed) : Math.random;
   var base = location.pathname.split('/').pop() || 'operation-test-2.html';
-  function qs(o) { var keep = ['fast', 'lag', 'idle', 'seed', 'trio', 'robot', 'still']; var out = []; for (var k in o) if (o[k] != null) out.push(k + '=' + encodeURIComponent(o[k])); keep.forEach(function (k) { if (Q[k] != null && o[k] == null) out.push(k + '=' + encodeURIComponent(Q[k])); }); return base + '?' + out.join('&'); }
+  function qs(o) { var keep = ['fast', 'lag', 'idle', 'hold', 'seed', 'trio', 'robot', 'still']; var out = []; for (var k in o) if (o[k] != null) out.push(k + '=' + encodeURIComponent(o[k])); keep.forEach(function (k) { if (Q[k] != null && o[k] == null) out.push(k + '=' + encodeURIComponent(Q[k])); }); return base + '?' + out.join('&'); }
   function words(t) { return (t || '').split(/\s+/).filter(Boolean).length; }
   function pace(t) { return (1200 + 350 * words(t)) * PACE; }
   /* V101 (fault u): in a short window the page scrolls and the job line (#bar) stays over its foot, and in the extras
@@ -97,8 +97,8 @@
     if (seat !== 'A') { $('door').classList.remove('on'); $('app').hidden = true; $('tour').hidden = true; $('away').hidden = false; awayCard(); document.title = 'ready'; return; }
     /* seat A's PC runs both surgeons, taking turns, part by part */
     var pair = ['A', 'B'], lb = OP.makeLocalBus(150, clock), ea = lb.endpoint(), eb = lb.endpoint();
-    var stage = S.stage; E = OP.makeEngine({ seat: 'A', seats: pair, bus: ea, rnd: rnd, clock: clock, idleMs: IDLE }); ea.on(E.receive);
-    EB = OP.makeEngine({ seat: 'B', seats: pair, bus: eb, rnd: rnd, clock: clock, idleMs: IDLE }); eb.on(EB.receive);
+    var stage = S.stage; E = OP.makeEngine({ seat: 'A', seats: pair, bus: ea, rnd: rnd, clock: clock, idleMs: IDLE, holdMs: 1e12, nudgeMs: 1e12 }); /* V114: one PC taking turns, so no hold release or nudge */ ea.on(E.receive);
+    EB = OP.makeEngine({ seat: 'B', seats: pair, bus: eb, rnd: rnd, clock: clock, idleMs: IDLE, holdMs: 1e12, nudgeMs: 1e12 }); eb.on(EB.receive);
     if (stage !== 'door') { E.begin(); EB.begin(); }
     S = E.S; E.hello(); EB.hello(); turns.on = true; turns.n = 0; resetSpeech(); cardsFor = null; last.chart = ''; last.strip = ''; $('team').innerHTML = teamHTML(); render();
   }
@@ -109,11 +109,11 @@
   }
   var E, EB, robot, robotB, bus;
   if (solo) {
-    bus = OP.makeLocalBus(LAG, clock); var epA = bus.endpoint(); E = OP.makeEngine({ seat: 'A', seats: seats, bus: epA, rnd: rnd, clock: clock, idleMs: IDLE }); epA.on(E.receive);
-    if (bot) { var epB = bus.endpoint(); EB = OP.makeEngine({ seat: 'B', seats: seats, bus: epB, rnd: rnd, clock: clock, idleMs: IDLE }); epB.on(EB.receive); robotB = OP.makeRobot(EB, rnd, clock, FAST ? 0.35 : 1); EB.hello(); }
+    bus = OP.makeLocalBus(LAG, clock); var epA = bus.endpoint(); E = OP.makeEngine({ seat: 'A', seats: seats, bus: epA, rnd: rnd, clock: clock, idleMs: IDLE, holdMs: HOLDQ }); epA.on(E.receive);
+    if (bot) { var epB = bus.endpoint(); EB = OP.makeEngine({ seat: 'B', seats: seats, bus: epB, rnd: rnd, clock: clock, idleMs: IDLE, holdMs: HOLDQ }); epB.on(EB.receive); robotB = OP.makeRobot(EB, rnd, clock, FAST ? 0.35 : 1); EB.hello(); }
   } else if (live) {
-    bus = openLive(); E = OP.makeEngine({ seat: seat, seats: seats, bus: bus, rnd: rnd, clock: clock, idleMs: IDLE }); bus.on(E.receive);
-  } else { bus = makeChannelBus(room, LAG); E = OP.makeEngine({ seat: seat, seats: seats, bus: bus, rnd: rnd, clock: clock, idleMs: IDLE }); bus.on(E.receive); }
+    bus = openLive(); E = OP.makeEngine({ seat: seat, seats: seats, bus: bus, rnd: rnd, clock: clock, idleMs: IDLE, holdMs: HOLDQ }); bus.on(E.receive);
+  } else { bus = makeChannelBus(room, LAG); E = OP.makeEngine({ seat: seat, seats: seats, bus: bus, rnd: rnd, clock: clock, idleMs: IDLE, holdMs: HOLDQ }); bus.on(E.receive); }
   if (robotMe) robot = OP.makeRobot(E, rnd, clock, FAST ? 0.35 : 1);
   var S = E.S, P = function () { return L.patients[S.pid]; };
   if (JOB) { E.setRound(JOB === 'desmond' ? 1 : 2); if (LY) LY.top(H.extras && H.extras.title); }
@@ -320,7 +320,7 @@
     if (!showCards) cardsFor = null;
     /* bar */
     var barText = H && S.stage === 'done' ? C.job.intro.replace('{btn}', $('nextbtn').textContent) : pr.text;
-    if (barText !== last.bar) { last.bar = barText; $('instr').textContent = barText; cls($('instr'), 'sting', /again|lost|theirs|sealed/.test(pr.kind)); }
+    if (barText !== last.bar) { last.bar = barText; $('instr').textContent = barText; cls($('instr'), 'sting', /again|lost|theirs|sealed|freed|cardWait/.test(pr.kind)); }
     /* done */
     var done = S.stage === 'done'; cls($('done'), 'on', done);
     if (done && last.stage !== 'done') {

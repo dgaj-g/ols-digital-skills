@@ -44,7 +44,9 @@ function checkStrings(list, label) {
     if (/^(id|icon|file|href|kind|code|sel)$|\.(id|icon|kind|layout|theme|bg|img)$/.test(p.split('.').pop())) return;
     n++;
     sentenceFails(s).forEach(b => must(false, label + p + ' sentence over 14 words (' + b + ')'));
-    BANNED.forEach(re => { if (re.test(s)) must(false, label + p + ' uses a banned word ' + re + ': ' + s); });
+    /* {placeholders} such as {cell} are filled with a box name (D6) before a pupil sees them: test the shown words only (V114) */
+    const shown = s.replace(/\{\w+\}/g, 'D6');
+    BANNED.forEach(re => { if (re.test(shown)) must(false, label + p + ' uses a banned word ' + re + ': ' + s); });
   });
   return n;
 }
