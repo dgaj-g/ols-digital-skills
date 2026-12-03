@@ -7,7 +7,7 @@
    and checks:
      - the hub and every lesson part: the button reads "Stuck? Show me", its words fit, it is on screen;
      - the Night Desk, the J3 L7 hour and the J1 L6 operation, contest and extra jobs (own-help-frame, V101):
-       their own green Stuck? on every screen, so it is not shown; V102: the L6 door too (it has its own job line
+       their own green Stuck? on every screen, so it is not shown (and J2 L5 The Search, search-frame, from 3 Dec 2026); V102: the L6 door too (it has its own job line
        and green Stuck? Show me: the 29 Nov live walk saw two), and every L6 page must show its own one;
      - nothing a pupil can click (in the page or inside an hour's frame) is underneath it;
      - clicking it opens the help box, named for the part she is on.
@@ -154,7 +154,7 @@ const measure = (page) => page.evaluate(() => {
               hidden++; l6parts++;
               check(!m.shown, `${tag}: the J1 L6 page (door, operation, contest or extra job) has its own Stuck? Show me, so the corner one is hidden (shown ${m.shown})`);
               check(m.ownHelp, `${tag}: the J1 L6 page shows its own green Stuck? Show me`);
-            } else if (/(nightdesk|see|own-help)-frame/.test(m.frame)) {
+            } else if (/(nightdesk|see|own-help|search)-frame/.test(m.frame)) {
               hidden++;
               check(!m.shown, `${tag}: the hour has its own Stuck? Show me, so the platform one is hidden (shown ${m.shown})`);
             } else if (m.sm) {
