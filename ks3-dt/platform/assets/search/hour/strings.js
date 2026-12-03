@@ -33,6 +33,7 @@
      Kept apart from S (window.SearchHelp) because S mirrors config.strings in content-src j2-05.json; the words gate reads both. */
   var HELP = { btn: 'Stuck? Show me', how: 'Do this', back: 'Got it', stuck: 'Still stuck? Ask the person beside you. Then put your hand up.',
     tagPress: 'Click this', tagChoose: 'Choose one', tagType: 'Type here', tagRead: 'Read this',
+    soon: 'Wait for the {next} button to appear. Then click it.',
     tour: ['Read the note.', 'Click Next on the note.'],
     readit: ['Look at the phone. A message has come in.', 'Click Read it.'],
     film: ['Read the words on the screen.', 'Click Next.'],
