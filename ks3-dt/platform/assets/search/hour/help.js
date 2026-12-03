@@ -26,11 +26,13 @@
   /* ---------- what is on screen now (STEPS.md, checked in this order) ---------- */
   function fill(arr, o) { return arr.map(function (s) { return s.replace('{next}', o.next || 'Next').replace('{who}', o.who || 'BEEP'); }); }
   function st(k, steps, t, tagw, o) { return { k: k, s: fill(steps, o || {}), t: (t || []).filter(shown), tag: tagw || H.tagPress }; }
+  /* 3 Dec live walk: Next comes 1.5 to 6 s after the words. Until it shows, the last step says to wait for it. */
+  function soon(steps) { return steps.slice(0, -1).concat([H.soon]); }
   function cardText(cardEl) { return all('.ln', cardEl).map(function (l) { return l.textContent.replace(/·/g, ' ').replace(/\s+$/, ''); }).join('\n'); }
   function state() {
     if (U.paused) return { k: 'paused', s: [], t: [] };
     var tip = $('#tourtip');
-    if (shown(tip)) { var tn = $('.next.on', tip); return st('tour', H.tour, tn ? [tn] : []); }
+    if (shown(tip)) { var tn = $('.next.on', tip); return tn ? st('tour', H.tour, [tn]) : st('tour', soon(H.tour)); }
     var ri = $('#readit'); if (shown(ri)) return st('readit', H.readit, [ri]);
     var film = $('#film');
     if (shown(film)) { var fn = $('.next', film); return on(fn) ? st('film', H.film, [fn], H.tagPress, { next: fn.textContent }) : st('wait', H.wait); }
@@ -47,7 +49,7 @@
       return st('guess', H.guess, opts, H.tagChoose);
     }
     if (opts.length) {                                         /* the quiz */
-      if ($('.opt.right', panel)) return st('quizDone', H.quizDone, nxOn ? [nx] : [], H.tagPress, { next: nxt });
+      if ($('.opt.right', panel)) return st('quizDone', nxOn ? H.quizDone : soon(H.quizDone), nxOn ? [nx] : [], H.tagPress, { next: nxt });
       return st('quiz', H.quiz, opts.filter(function (o) { return !o.classList.contains('wrong'); }), H.tagChoose);
     }
     var nb = $('.namebox', panel);
@@ -66,7 +68,7 @@
       return (have < want || same || !runOk.length) ? st('task', steps, [ta], H.tagType) : st('task', steps, runOk);
     }
     var tk = $('.talk .who', panel);
-    if (tk) return st('talk', H.talk, nxOn ? [nx] : [], H.tagPress, { who: tk.textContent, next: nxt });
+    if (tk) return st('talk', nxOn ? H.talk : soon(H.talk), nxOn ? [nx] : [], H.tagPress, { who: tk.textContent, next: nxt });
     if (nxOn) return st('read', H.read, [nx], H.tagPress, { next: nxt });
     return st('wait', H.wait);
   }
@@ -180,6 +182,8 @@
   /* ---------- the clock holds while the card is open (game code always wins) ---------- */
   var C = U.clock, held = false, o0 = { start: C.start, stop: C.stop, hide: C.hide, show: C.show };
   ['start', 'stop', 'hide', 'show'].forEach(function (k) { C[k] = function () { held = false; return o0[k].apply(C, arguments); }; });
+  /* 3 Dec live walk: after a wrong run the game starts the clock again when BEEP is back. If the card is open then, the start waits for Got it. */
+  C.start = function () { if (open && !U.paused) { held = C.on && !C.run && C.left > 0; return; } held = false; return o0.start.apply(C, arguments); };
   function hold() { if (C.run) { o0.stop.call(C); held = true; } }
   function release() { if (held) { held = false; o0.start.call(C); } }
 

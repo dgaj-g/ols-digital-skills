@@ -236,6 +236,26 @@ async function main() {
     await page.close();
   });
 
+  /* 3 Dec live walk: after a wrong run on w3 the game started the clock again while the card was open */
+  await run('clock miss', async () => {
+    const page = await open(b, S1, 'at=w3');
+    must(await advance(page, "!!document.querySelector('#panel .slot textarea:not([readonly])') && document.querySelector('#tourtip').classList.contains('hide') && U.clock.on", 40000), 'w3: the timed field task shows');
+    await page.click('#panel .slot textarea'); await page.keyboard.type('for i in range(5):\nforward(100)\nleft(60)'); await sleep(300);
+    must(await page.evaluate(() => U.clock.run), 'w3: the clock runs once she types');
+    await page.click('#panel .run'); await sleep(200);
+    await openHelp(page);
+    await page.waitForFunction(() => { const u = document.querySelector('#panel .under.warn'); return u && u.textContent.trim(); }, null, { timeout: 20000 });
+    await page.waitForFunction(() => { const t = document.querySelector('#panel .slot textarea'); return t && !t.readOnly; }, null, { timeout: 20000 });
+    await sleep(400);
+    const l0 = await page.evaluate(() => U.clock.left); await sleep(1500); const l1 = await page.evaluate(() => U.clock.left);
+    must(Math.abs(l1 - l0) < 0.05 && !(await page.evaluate(() => U.clock.run)), 'w3 wrong run: BEEP is back and the clock still holds while the card is open (' + l0.toFixed(2) + ' → ' + l1.toFixed(2) + ')');
+    await page.keyboard.press('Escape'); await sleep(600);
+    const l2 = await page.evaluate(() => U.clock.left);
+    must(await page.evaluate(() => U.clock.run) && l2 < l1, 'w3 wrong run: the clock runs again when the card closes');
+    must(!page.errs.length, 'w3: no page errors ' + page.errs.join(' | '));
+    await page.close();
+  });
+
   await run('quiz', async () => {
     const page = await open(b, S1, 'at=t8');
     must(await advance(page, "!!document.querySelector('#panel .opts .opt') && !document.querySelector('#panel .slot')", 30000), 't8: the quiz shows');
@@ -303,6 +323,29 @@ async function main() {
     must(has(s.steps, /Read what NUALA says\./), 'talk: the card says Read what NUALA says.');
     await page.screenshot({ path: path.join(SHOTS, 'talk-open.png') });
     await page.close();
+  });
+
+  /* 3 Dec live walk (second pass): Next comes 1.5 to 6 s after a talk screen or tour note shows. In that gap the card
+     said "Click Next." with no Next on screen. Until Next shows, the last step says to wait for it, and nothing is ringed. */
+  await run('soon', async () => {
+    const page = await open(b, S1, 'at=t1');
+    must(await advance(page, "!!document.querySelector('#panel .talk') && !!document.querySelector('#panel .btns .next.on') && document.querySelector('#tourtip').classList.contains('hide')", 20000, null), 'soon: the talk screen shows');
+    await page.evaluate(() => document.querySelector('#panel .btns .next').classList.remove('on'));
+    let s = await openHelp(page);
+    must(has(s.steps, /^Wait for the Next button to appear\. Then click it\.$/) && !has(s.steps, /^Click Next\.$/), 'soon: before Next shows, the talk card says Wait for the Next button to appear. Then click it. (' + s.steps.join(' / ') + ')');
+    must(s.rings.length === 0 && !s.tag, 'soon: before Next shows, nothing is ringed or tagged');
+    await page.evaluate(() => document.querySelector('#panel .btns .next').classList.add('on')); await sleep(700);
+    s = await snap(page);
+    must(has(s.steps, /^Click Next\.$/) && s.rings.length === 1 && s.tag && s.tag.text === TAGP, 'soon: when Next shows, the open card says Click Next. and rings it');
+    await closeHelp(page); await page.close();
+    const p2 = await open(b, S1, 'at=t2');
+    must(await advance(p2, "!!document.querySelector('#tourtip:not(.hide) .next.on')", 20000), 'soon: the tour note shows');
+    await p2.evaluate(() => document.querySelector('#tourtip .next').classList.remove('on'));
+    s = await openHelp(p2);
+    must(has(s.steps, /^Wait for the Next button to appear\. Then click it\.$/) && !has(s.steps, /Click Next on the note\./), 'soon: before the note\'s Next shows, the card says to wait for it (' + s.steps.join(' / ') + ')');
+    must(s.rings.length === 0 && !s.tag, 'soon: before the note\'s Next shows, nothing is ringed');
+    must(!page.errs.length && !p2.errs.length, 'soon: no page errors');
+    await p2.close();
   });
 
   await run('walls', async () => {
