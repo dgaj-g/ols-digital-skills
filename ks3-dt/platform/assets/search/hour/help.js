@@ -127,13 +127,28 @@
       return shown(e) && !isT(e) && e !== btn && !card.contains(e) && !(e.closest && e.closest('#strip'));
     }).map(box);
     function gap(p, q) { return Math.hypot(Math.max(0, p.x - (q.x + q.w), q.x - (p.x + p.w)), Math.max(0, p.y - (q.y + q.h), q.y - (p.y + p.h))); }
+    /* 3 Dec live walk: the tour note lies over the lamb picture and the panel. A spot inside the note is not blocked by
+       what the note itself covers: where they overlap, the note must be the thing on top. */
+    function under(o, r) {
+      var x0 = Math.max(r.x, o.r.x), y0 = Math.max(r.y, o.r.y), x1 = Math.min(r.x + r.w, o.r.x + o.r.w), y1 = Math.min(r.y + r.h, o.r.y + o.r.h);
+      var sr = stage.getBoundingClientRect(), k = sr.width / 1600, oEl = $(o.q);
+      return [[x0, y0], [x1, y0], [x0, y1], [x1, y1], [(x0 + x1) / 2, (y0 + y1) / 2]].every(function (p) {
+        var px = Math.min(x1 - 1, Math.max(x0 + 1, p[0])), py = Math.min(y1 - 1, Math.max(y0 + 1, p[1]));
+        var top = document.elementsFromPoint(sr.left + px * k, sr.top + py * k).filter(function (e) {
+          return e !== tag && e !== card && !card.contains(e) && rings.indexOf(e) < 0; })[0];
+        return !!top && hEl.contains(top) && !(oEl && oEl.contains(top));
+      });
+    }
     var inner = hEl ? [[cx, u.y - th - 8, 1], [cx, u.y + u.h + 8, 1], [u.x - tw - 12, cy, 1], [u.x + u.w + 12, cy, 1]] : [];
-    spots = spots.map(function (s) { return [s[0], s[1], 0]; }).concat(inner);
+    spots = spots.map(function (s) { return [s[0], s[1], 0]; });
+    /* 3 Dec live walk: on a talk screen the tag sat at the panel's far edge, a panel's width from Next.
+       A spot right beside the target, inside its box, comes first; the side of the box is the last try. */
+    spots = inner.concat(spots);
     var pick = null;
     spots.some(function (s) {
       var r = { x: Math.round(U.clamp(s[0], 4, 1596 - tw)), y: Math.round(U.clamp(s[1], 4, 848 - th)), w: tw, h: th };
       var bad = rs.some(function (t) { return hit(r, t); });
-      if (s[2]) bad = bad || !inside(r, a) || words.some(function (w) { return hit(r, w); }) || obs.some(function (o) { return o !== holder && hit(r, o.r); });
+      if (s[2]) bad = bad || !inside(r, a) || words.some(function (w) { return hit(r, w); }) || obs.some(function (o) { return o !== holder && hit(r, o.r) && !under(o, r); });
       else bad = bad || obs.some(function (o) { return hit(r, o.r); });
       /* 3 Dec live walk: "Click this" sat beside Start again while the ring was on Carry on. The thing nearest
          the tag that she could click or type in must be the thing ringed. */

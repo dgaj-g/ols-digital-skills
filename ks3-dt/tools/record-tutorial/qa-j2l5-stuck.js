@@ -130,9 +130,12 @@ async function ringCheck(page, tag, sel, word, n) {
     const d = (a, b) => Math.hypot(Math.max(0, a.left - b.right, b.left - a.right), Math.max(0, a.top - b.bottom, b.top - a.bottom));
     const cands = [...document.querySelectorAll('#stage button, #stage textarea, #stage input, #stage .opt, #readit')].filter(e => vis(e) && !e.closest('#helpcard') && e.id !== 'helpBtn' && !(e.closest('#strip'))).concat(targets);
     let best = null, bd = 1e9; cands.forEach(e => { const k = d(T, e.getBoundingClientRect()); if (k < bd) { bd = k; best = e; } });
-    return best ? { ok: targets.some(t => t === best || t.contains(best) || best.contains(t)), what: (best.textContent || best.tagName).trim().slice(0, 30) } : { ok: false, what: 'nothing' };
+    const far = Math.round(Math.min(...targets.map(t => d(T, t.getBoundingClientRect()))) / T.height * 10) / 10;
+    return best ? { ok: targets.some(t => t === best || t.contains(best) || best.contains(t)), what: (best.textContent || best.tagName).trim().slice(0, 30), far } : { ok: false, what: 'nothing', far };
   }, sel);
   must(near && near.ok, tag + ': the nearest thing to the tag is the thing ringed (nearest: ' + (near && near.what) + ')');
+  /* 3 Dec live walk: on a talk screen the tag sat a panel's width from Next. It must sit within 2 tag-heights of the thing ringed. */
+  must(near && near.far <= 2, tag + ': the tag sits beside the thing ringed (gap ' + (near && near.far) + ' tag-heights)');
   return s;
 }
 
@@ -183,6 +186,7 @@ async function main() {
     const page = await open(b, S1, 'at=t2');
     must(await advance(page, "!!document.querySelector('#tourtip:not(.hide) .next.on')", 20000), 't2: the tour note shows');
     let s = await ringCheck(page, 'tour', '#tourtip .next.on', TAGP);
+    await page.screenshot({ path: path.join(SHOTS, 'tour-open.png') });
     must(has(s.steps, /Click Next on the note\./), 'tour: the card says Click Next on the note.');
     await closeHelp(page);
     must(await advance(page, "document.querySelector('#tourtip').classList.contains('hide') && !!document.querySelector('#panel .slot textarea')", 20000), 't2: the task box shows');
@@ -291,6 +295,16 @@ async function main() {
     await page.close();
   });
 
+  /* 3 Dec live walk: on Nuala's talk screen "Click this" sat at the panel's far edge, a panel's width from Next */
+  await run('talk', async () => {
+    const page = await open(b, S1, 'at=t1');
+    must(await advance(page, "!!document.querySelector('#panel .talk') && !!document.querySelector('#panel .btns .next.on') && document.querySelector('#tourtip').classList.contains('hide')", 20000, null), 'talk: the talk screen shows');
+    const s = await ringCheck(page, 'talk', '#panel .btns .next.on', TAGP);
+    must(has(s.steps, /Read what NUALA says\./), 'talk: the card says Read what NUALA says.');
+    await page.screenshot({ path: path.join(SHOTS, 'talk-open.png') });
+    await page.close();
+  });
+
   await run('walls', async () => {
     const page = await open(b, S1, 'at=w2');
     must(await advance(page, "!!document.querySelector('#panel .slot textarea:not([readonly])') && document.querySelector('#tourtip').classList.contains('hide')", 30000), 'w2: the field task shows');
@@ -351,7 +365,11 @@ async function main() {
       const tag = 'fit ' + size.join('x');
       must(inView(s.btn, size) && !words.some(r => hits(r, s.btn)), tag + ': the button is inside the window and off the strip words');
       must(inView(s.card, size) && !hits(s.card, s.panel) && !hits(s.card, s.btn), tag + ': the card is inside the window, off the panel and the button');
-      must(s.tag && inView(s.tag.r, size) && !hits(s.tag.r, s.panel) && !hits(s.tag.r, s.card), tag + ': the tag is inside the window, off the panel and the card');
+      /* 3 Dec: the tag may now sit inside the panel, right beside the box, but never on a word, button or the box */
+      const pw = await page.evaluate(() => { const vis = e => !e.closest('.hide') && e.getBoundingClientRect().width > 0;
+        return [...document.querySelectorAll('#panel *')].filter(e => vis(e) && (/^(BUTTON|TEXTAREA|INPUT)$/.test(e.tagName) || [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())))
+          .map(e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }); });
+      must(s.tag && inView(s.tag.r, size) && !hits(s.tag.r, s.card) && !pw.some(r => hits(r, s.tag.r)), tag + ': the tag is inside the window, off the card and off every word and box in the panel');
       const over = await page.evaluate(() => { const c = document.querySelector('#helpcard'); const o = [...c.querySelectorAll('*')].filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible'); return c.scrollHeight > c.clientHeight + 1 || o.length; });
       must(!over, tag + ': nothing spills out of the card');
       await page.screenshot({ path: path.join(SHOTS, 'fit-' + size.join('x') + '.png') });
