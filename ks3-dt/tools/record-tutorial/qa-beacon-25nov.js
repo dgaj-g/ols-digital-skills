@@ -167,9 +167,13 @@ const measure = (page) => page.evaluate(() => {
               check(m.fits && m.onScreen, `${tag}: its words fit and it is on screen (${m.rect})`);
               check(!m.under.length, `${tag}: nothing she can click is under it (${m.under.join('; ')})`);
               if (w === 1366 && m.shown) {
-                await page.click('#help-beacon'); await sleep(350);
-                const hm = await page.evaluate(() => { const mo = document.getElementById('help-modal'); return { open: mo && !mo.hidden && mo.getClientRects().length > 0, title: (document.getElementById('help-title') || {}).textContent || '' }; });
-                check(hm.open && hm.title.indexOf(title) !== -1, `${tag}: clicking it opens the help for this part ("${hm.title}")`);
+                /* An hour in its own frame (The Rescue, J3 L5 Two Lights) is asked first (App.askStory): when it shows its own
+                   help (a pulse on the thing to click, a rung under her typing box) the general box rightly stays shut.
+                   3 Dec 2026: the check read the box's stale title from the last lesson and failed J3 L5 parts 1 and 4. */
+                await page.evaluate(() => { window.__qaStory = null; const a = App.askStory; if (a) App.askStory = function (cb) { return a(function (sh) { window.__qaStory = !!sh; cb(sh); }); }; });
+                await page.click('#help-beacon'); await sleep(1200);
+                const hm = await page.evaluate(() => { const mo = document.getElementById('help-modal'); return { open: mo && !mo.hidden && mo.getClientRects().length > 0, title: (document.getElementById('help-title') || {}).textContent || '', story: window.__qaStory }; });
+                check(hm.story === true ? !hm.open : (hm.open && hm.title.indexOf(title) !== -1), `${tag}: clicking it opens the help for this part (${hm.story === true ? 'the hour showed its own help, box open ' + hm.open : '"' + hm.title + '"'})`);
                 if (SHOTS && i < 2) await page.screenshot({ path: path.join(SHOTS, `${id}-p${i + 1}-help.png`) });
                 await page.evaluate(() => { const c = document.getElementById('help-close'); if (c) c.click(); }); await sleep(300);
               }
