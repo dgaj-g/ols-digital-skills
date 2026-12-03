@@ -80,7 +80,7 @@ T.run(3100);
 /* 9 · waiting only when the last free part is in the other’s hands */
 gate('B takes gpu, A takes drive: nothing free', Bb.tap('gpu') === 'out' && A.tap('drive') === 'out');
 gate('A right on drive', A.card('drive') === 'right'); T.run(2300);
-gate('A has nothing free → wait prompt and the waiting line, once', A.prompt().kind === 'wait' && A.prompt().text === 'Your partner has the last part. Watch the chart.' && A.S.said.filter(function (s) { return s.tag === 'waiting'; }).length === 1 && last(A).text === B.waiting);
+gate('A has nothing free → wait prompt and the waiting line, once', A.prompt().kind === 'wait' && A.prompt().text === 'Your partner has the last part. If they take over a minute, it goes back in.' && A.S.said.filter(function (s) { return s.tag === 'waiting'; }).length === 1 && last(A).text === B.waiting);
 T.run(5000); gate('waiting line not repeated', A.S.said.filter(function (s) { return s.tag === 'waiting'; }).length === 1);
 gate('B wrong then right on gpu', Bb.card('fan') === 'wrong' && Bb.card('gpu') === 'right');
 gate('B done: stage done + done line', Bb.S.stage === 'done' && last(Bb).text === B.done && Bb.prompt().text === 'The chart is complete.'); /* V108 (N1): told jobs are not 'found' */
@@ -130,7 +130,9 @@ gate('robot runs log their clashes honestly (count is a number)', typeof anyLost
 
 /* 15 · cards: seven, random order, the right one present */
 var cs = A3.cards(); gate('seven job cards incl. the right one, randomised', cs.length === 7 && cs.some(function (c) { return c.key === 'cpu'; }) && cs.map(function (c) { return c.key; }).join() !== OP.PARTS.join());
-gate('every ui2 bar line is twelve words or fewer', ['pull', 'card', 'cardBoard', 'again', 'told', 'wait', 'done', 'lost', 'theirs', 'sealed', 'quiet'].every(function (k) { return A3.fmt(L.ui2[k], { p: 'Dr Custard' }).split(/\s+/).length <= 12; }));
+gate('every ui2 bar line is twelve words or fewer', ['pull', 'card', 'cardBoard', 'again', 'told', 'done', 'lost', 'theirs', 'sealed', 'quiet'].every(function (k) { return A3.fmt(L.ui2[k], { p: 'Dr Custard' }).split(/\s+/).length <= 12; }));
+/* V114 J1-A: the hold lines are the spec's final words (STUCK_FIXES_V114_SPEC.md), eighteen words at most with a two-word name */
+gate('the V114 hold lines are eighteen words or fewer', ['wait', 'freed', 'freedMine', 'cardWait'].every(function (k) { return L.ui2[k] && A3.fmt(L.ui2[k], { p: 'Dr Custard' }).split(/\s+/).length <= 18; }));
 
 /* 16 · the no line answers the card she tapped (his find, 14 Oct 2026: Bernadette's memory lines read as thinking) */
 function noFor(part, job, seed) { var T = pair({ seed: seed }); var E = T.E.A; E.begin(); T.E.B.begin(); E.tap(part); var r = E.card(job); return { r: r, text: last(E).text }; }

@@ -70,7 +70,7 @@
     });
     return out;
   }
-  function toNum(v) { if (typeof v === 'number') return v; if (typeof v === 'boolean') return v ? 1 : 0; if (v === '' || v == null) return 0; if (typeof v === 'string') { var t = v.trim().replace(/^£/, '').replace(/,/g, ''); if (/^-?\d+(\.\d+)?$/.test(t)) return parseFloat(t); if (/^-?\d+(\.\d+)?%$/.test(t)) return parseFloat(t) / 100; } return E('#VALUE!'); }
+  function toNum(v) { if (typeof v === 'number') return v; if (typeof v === 'boolean') return v ? 1 : 0; if (v === '' || v == null) return 0; if (typeof v === 'string') { var t = v.trim().replace(/^£/, '').replace(/,/g, ''); if (/^-?(\d+\.?\d*|\.\d+)$/.test(t)) return parseFloat(t); if (/^-?\d+(\.\d+)?%$/.test(t)) return parseFloat(t) / 100; } return E('#VALUE!'); }
   function truthy(v) { if (isErr(v)) return v; if (typeof v === 'boolean') return v; if (typeof v === 'number') return v !== 0; if (typeof v === 'string') { var l = v.trim().toLowerCase(); if (l === 'true') return true; if (l === 'false' || l === '') return false; return E('#VALUE!'); } return false; }
   function compare(op, a, b) { if (isErr(a)) return a; if (isErr(b)) return b; var r; if (typeof a === 'number' && typeof b === 'number') r = a - b; else if ((typeof a === 'number' || a === '' || a == null) && (typeof b === 'number' || b === '' || b == null)) r = toNum(a) - toNum(b); else { var x = String(a == null ? '' : a).trim().toLowerCase(), y = String(b == null ? '' : b).trim().toLowerCase(); r = x < y ? -1 : x > y ? 1 : 0; }
     switch (op) { case '=': return r === 0; case '<>': return r !== 0; case '<': return r < 0; case '>': return r > 0; case '<=': return r <= 0; case '>=': return r >= 0; } return E('#SYNTAX'); }

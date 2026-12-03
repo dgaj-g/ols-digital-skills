@@ -7792,6 +7792,7 @@ window.OLS_TRANSPORT = {
       if (PairKit._pollT) { clearTimeout(PairKit._pollT); PairKit._pollT = null; }
       if (PairKit._chT) { clearTimeout(PairKit._chT); PairKit._chT = null; }
       if (PairKit._qT) { clearTimeout(PairKit._qT); PairKit._qT = null; }
+      if (PairKit._hintT) { clearInterval(PairKit._hintT); PairKit._hintT = null; } /* V114 J1-B */
       PairKit._handler = null; PairKit._onPoll = null; PairKit._dock = null; PairKit._onEnd = null;
       PairKit.clearPops();
     },
@@ -7858,7 +7859,7 @@ window.OLS_TRANSPORT = {
       }
       var cbNow = cb; cb = function (m) { if (!stale()) cbNow(m); };
       var began = Date.now();
-      var box = null;
+      var box = null, hintT = null;
       /* DAMIEN, 31 Jul 2026: "the girls need to be clearly shown when they actually
          do enter the vault, whether they are still waiting for someone to be matched
          with or not... very, very clear." Three states, each unmistakable and in
@@ -7876,6 +7877,8 @@ window.OLS_TRANSPORT = {
             '<p class="pw-hint" hidden></p>' +
             '<div class="pw-out"></div></div>');
           host.appendChild(box);
+          if (PairKit._hintT) clearInterval(PairKit._hintT);
+          hintT = PairKit._hintT = setInterval(longWait, 1000);
           /* THE WAY OUT IS ON THE WAITING SCREEN (spec SS C3 phase 1). A pupil at
              five-to-bell is never trapped waiting for a partner who may not
              come: leaving forfeits only the paired half, and the card says so in
@@ -7888,7 +7891,7 @@ window.OLS_TRANSPORT = {
             App.armButton(outBox.querySelector('.pw-leave'), function () {
               if (PairKit._hooks && PairKit._hooks.onWaitOver) PairKit._hooks.onWaitOver('left');
               PairKit.stop();
-              if (box) box.remove();
+              dropBox();
               cb('left');
             });
           }
@@ -7915,6 +7918,14 @@ window.OLS_TRANSPORT = {
         if (PairKit._hooks && PairKit._hooks.onWaiting) {
           PairKit._hooks.onWaiting(box.querySelector('.pw-side'), Date.now() - began, box);
         }
+        longWait();
+      }
+      /* V114 J1-B: THE LONG-WAIT LINE SHOWS EVEN WHEN EVERY CALL FAILS. waitUi runs only at the start and after a
+         good reply, so with every call failing (or one that never comes back) she sat on the radar for ever. The
+         hint block is its own function, run by a 1-second timer started with the wait card and by waitUi; the
+         timer dies with the box (dropBox) and in PairKit.stop(). Idempotent: one hint, at most one own button. */
+      function longWait() {
+        if (!box || !box.isConnected || stale()) { dropTimer(); return; }
         var hint = box.querySelector('.pw-hint');
         if (Date.now() - began > PairKit.WAIT_HINT_MS) {
           hint.hidden = false;
@@ -7935,24 +7946,26 @@ window.OLS_TRANSPORT = {
             App.armButton(box.querySelector('.pw-own'), function () {
               if (PairKit._hooks && PairKit._hooks.onWaitOver) PairKit._hooks.onWaitOver('own');
               PairKit.stop();
-              if (box) box.remove();
+              dropBox();
               cb('own');
             });
           }
         }
       }
+      function dropTimer() { if (hintT) clearInterval(hintT); if (PairKit._hintT === hintT) PairKit._hintT = null; hintT = null; }
+      function dropBox() { dropTimer(); if (box) box.remove(); }
       function poll() {
         ctx.call('pairJoin', { lessonId: ctx.lesson.id, stageIdx: stageIdx }).then(function (r) {
           if (stale()) return;
           if (!r || !r.ok) {
             // hard refusal degrades to the one-machine social mode; a wifi blip keeps listening
-            if (r && r.error && r.error !== 'transport') { if (box) box.remove(); cb('social'); return; }
+            if (r && r.error && r.error !== 'transport') { dropBox(); cb('social'); return; }
             PairKit._pollT = setTimeout(poll, 2500); return;
           }
-          if (r.state === 'off') { if (box) box.remove(); cb('social'); return; }
+          if (r.state === 'off') { dropBox(); cb('social'); return; }
           if (r.state === 'solo') {
             if (PairKit._hooks && PairKit._hooks.onWaitOver) PairKit._hooks.onWaitOver('solo');
-            if (box) box.remove();
+            dropBox();
             // The gate released her alone: she is the last one at the Vault with
             // nobody left to match. Never silent - catch-up runs keep their own
             // banner and never reach here.
@@ -7976,7 +7989,7 @@ window.OLS_TRANSPORT = {
               done: Number(r.done), rv: Number(r.rv), names: r.names || null,
               room: /^[a-z0-9]{12}$/.test(String(r.room || '')) ? String(r.room) : null
             };
-            if (box) box.remove();
+            dropBox();
             /* THE OPERATION (J1 L6) passes hooks.quiet: its door screen says who is at the table, and the
                live room carries the moves, so neither the pop-up nor the Apps Script channel is wanted. */
             if (PairKit._hooks && PairKit._hooks.quiet) { cb('paired'); return; }

@@ -298,7 +298,7 @@ function right(list) { return list.filter(function (t) { return t.w === t.g; }).
 function collect(o) {   // o: chip, m, k, need, job, help, keep, zone, mine, next
   var c = o.m[o.k], ok = inkOK() && inZone(o.zone), known = o.m.filter(function (q) { return q.ex.length; });
   return { chip: o.chip, job: f(o.job, { a: c.a, n: c.n, i: c.ex.length + 1, of: o.need }), help: f(o.help, { a: c.a, n: c.n, of: o.need }), pad: { zone: o.zone }, draw: o.draw || c.n,
-    warn: strokes.length && !inZone(o.zone) ? S.bad.out : '',
+    warn: strokes.length && !inZone(o.zone) ? S.bad.out : (strokes.length && !inkOK() && !cur ? S.tooSmall : ''),
     btns: btn('keep', o.keep || f(S.keep, { n: c.n }), !ok, 1) + btn('rub', S.rub, 0, 0, 'ghost'), side: (known.length ? guessCard(known) : '') + thumbs(o.m, o.mine === undefined ? 1 : o.mine),
     acts: { keep: function () { c.ex.push(take()); clear(); snd('flip'); if (c.ex.length >= o.need && o.next) o.next(); }, rub: clear } };
 }
@@ -306,7 +306,7 @@ function testStep(o) {  // o: chip, m, want, list, job, help, fin, nextLabel, on
   var m = o.m;
   if (!st.shown) {
     var ok = inkOK() && inZone(o.zone);
-    return { chip: o.chip, job: o.job, help: o.help, pad: { zone: o.zone }, draw: o.draw, warn: strokes.length && !inZone(o.zone) ? S.bad.out : '',
+    return { chip: o.chip, job: o.job, help: o.help, pad: { zone: o.zone }, draw: o.draw, warn: strokes.length && !inZone(o.zone) ? S.bad.out : (strokes.length && !inkOK() && !cur ? S.tooSmall : ''),
       btns: btn('fin', o.fin, !ok, 1) + btn('rub', S.rub, 0, 0, 'ghost'), side: waitCard(o.wait || S.waitPress) + (o.extra || ''),
       acts: { fin: function () { var r = now(m), t = { w: o.want, g: r.c, pc: r.pc, s: take() }; o.list.push(t); st.shown = 1; snd(t.w === t.g ? 'ding' : 'thud'); }, rub: clear } };
   }
@@ -349,7 +349,7 @@ var X = {};   // extras, filled below
 var SCREENS = {
   about: function () {
     var ok = inkOK(), A = S.about;
-    return { chip: 0, job: ok ? A.jobDone : A.job, help: ok ? A.helpDone : A.help, pad: {}, draw: 'house', btns: btn('go', A.go, !ok, 1) + btn('rub', S.rub, 0, 0, 'ghost'),
+    return { chip: 0, job: ok ? A.jobDone : A.job, help: ok ? A.helpDone : A.help, pad: {}, draw: 'house', warn: strokes.length && !ok && !cur ? S.tooSmall : '', btns: btn('go', A.go, !ok, 1) + btn('rub', S.rub, 0, 0, 'ghost'),
       side: card(S.thinks, '<div class="guess">' + (strokes.length ? A.noIdea : S.drawSomething) + '</div>' + barHtml(0) + lines(A.lines)), acts: { go: function () { st.t0 = Date.now(); go('t-teach'); }, rub: clear } };
   },
   't-teach': function () { var k = st.cls[0].ex.length < 5 ? 0 : 1; return collect({ chip: 1, m: st.cls, k: k, need: 5, job: S.teach.job, help: S.teach.help, next: function () { if (k === 1) go('t-test'); } }); },

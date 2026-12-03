@@ -625,5 +625,55 @@
  "c5.judge3.pinFirst": {
   "from": null,
   "to": "C3 shows the right price, but Fill down would move B1. Type the sum in C3 again with both $ signs: =B3*(1+$B$1)."
+ },
+ "common.selfRef": {
+  "from": null,
+  "to": "{cell} cannot use itself in its own sum. Leave {cell} out.",
+  "why": "V114 stuck fixes (STUCK_FIXES_V114_SPEC.md)"
+ },
+ "common.timesX": {
+  "from": null,
+  "to": "Use * for times, not x. Hold Shift and press 8.",
+  "why": "V114 stuck fixes (STUCK_FIXES_V114_SPEC.md)"
+ },
+ "common.numSpace": {
+  "from": null,
+  "to": "Type the number with no spaces.",
+  "why": "V114 stuck fixes (STUCK_FIXES_V114_SPEC.md)"
+ },
+ "common.numComma": {
+  "from": null,
+  "to": "Use a full stop for the decimal point, not a comma.",
+  "why": "V114 stuck fixes (STUCK_FIXES_V114_SPEC.md)"
+ },
+ "common.clickThis": {
+  "from": null,
+  "to": "Click this",
+  "why": "V114 stuck fixes (STUCK_FIXES_V114_SPEC.md)"
+ },
+ "c3.judge.wrongFalse": {
+  "from": null,
+  "to": "D13 shows FALSE. Add a comma, then \"Not yet\" in quote marks, before the last bracket.",
+  "why": "V114 stuck fixes (STUCK_FIXES_V114_SPEC.md)"
+ },
+ "c3.judge.wrongOther": {
+  "from": null,
+  "to": "D13 should show Not yet. Read the card again, then check your sum.",
+  "why": "V114 stuck fixes (STUCK_FIXES_V114_SPEC.md)"
+ },
+ "c5.f1": {
+  "from": null,
+  "to": "Click C3. The small square sits at its bottom right corner.",
+  "why": "V114 stuck fixes (STUCK_FIXES_V114_SPEC.md)"
+ },
+ "c5.f2": {
+  "from": null,
+  "to": "Press and hold the left mouse button on the square. Drag down over C4, C5 and C6. Then let go.",
+  "why": "V114 stuck fixes (STUCK_FIXES_V114_SPEC.md)"
+ },
+ "c5.f3": {
+  "from": null,
+  "to": "Click C3, then press Fill down. It does the drag for you.",
+  "why": "V114 stuck fixes (STUCK_FIXES_V114_SPEC.md)"
  }
 }
