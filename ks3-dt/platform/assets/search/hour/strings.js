@@ -28,5 +28,40 @@
     freeNotRun: 'BEEP cannot fly that. Type a for loop.',
     freeLine: 'BEEP cannot read line {n}. Check what you typed on that line.',
     finished: 'The Search is finished. Your place is saved.' };
+  /* "Stuck? Show me" (hour/help.js, 3 Dec 2026): the steps for what is on screen now. `code` shows as code.
+     {next} is the words on the button she must press; {who} is BEEP or NUALA. Each step 10 words or fewer.
+     Kept apart from S (window.SearchHelp) because S mirrors config.strings in content-src j2-05.json; the words gate reads both. */
+  var HELP = { btn: 'Stuck? Show me', how: 'Do this', back: 'Got it', stuck: 'Still stuck? Ask the person beside you. Then put your hand up.',
+    tagPress: 'Click this', tagChoose: 'Choose one', tagType: 'Type here', tagRead: 'Read this',
+    tour: ['Read the note.', 'Click Next on the note.'],
+    readit: ['Look at the phone. A message has come in.', 'Click Read it.'],
+    film: ['Read the words on the screen.', 'Click Next.'],
+    stop: ['Look at BEEP. It will never stop on its own.', 'Click Stop it.'],
+    watch: ['Watch BEEP fly your lines.', 'Wait for BEEP to stop.'],
+    guess: ["Read Dad's flight in the box.", 'Click the button that says what you think will happen.', 'Then click Run to see.'],
+    guessRun: ['Click Run to see if you were right.'],
+    quiz: ['Read the question.', 'Click the answer you think is right.', 'If it is wrong, read why. Then pick again.'],
+    quizDone: ['Read why your answer is right.', 'Click {next}.'],
+    name: ['Click in the box.', 'Type a name for the lamb.', 'Click {next}.'],
+    free: ['Pick a card. Read its goal under the cards.', 'Type a for loop in the box. Click Run.', 'Click Finish when you want to stop.'],
+    warn: ['Read the line under the box.', 'Do what it says to fix your lines.', 'Click Run again.'],
+    done: ['Read the line under the box.', 'Click {next}.'],
+    talk: ['Read what {who} says.', 'Click {next}.'],
+    read: ['Read the words on the right.', 'Click {next}.'],
+    wait: ['Watch the story.', 'Wait a moment for the next thing to do.'],
+    taskAny: ['Read the lines on the card.', 'Type them in the box.', 'Click Run.'],
+    task: {
+      t2: ['Click in the box.', 'Type `forward(10)`, then press Enter.', 'Type `look()`, then click Run.'],
+      t3: ['Type `forward(10)`, then press Enter.', 'Type `look()`, then press Enter.', 'Repeat both lines for each print. Click Run any time.'],
+      t6: ['Type `for i in range(20):` then press Enter.', 'Type `forward(10)`. The box puts the spaces in.', 'Press Enter, type `look()`, then click Run.'],
+      w2: ['Count the walls of the field on the map.', 'Type the first line. Change the ? to your count.', 'Type the other 2 lines, then click Run.'],
+      w3: ['Count the walls of the fold on the map.', 'Type the first line. Change the ? to your count.', 'Type the other 2 lines, then click Run.'],
+      w4: ['Count the walls of the field on the map.', 'Type the first line. Change the ? to your count.', 'Type the other 2 lines, then click Run.'],
+      g2: ['Type `for i in range(3):` then press Enter.', 'Type `say(i)`, then click Run.', 'Listen to BEEP count the rounds.'],
+      g3: ['Type the 3 lines from the card.', 'The box puts the spaces in for you.', 'Click Run. Watch the square grow.'],
+      h2: ["Read Dad's flight. Which number says how many rounds?", 'Change that number so BEEP lights 6 gates.', 'Click Run.'],
+      h3: ["Read Dad's flight. Which number is the turn?", 'Use the same turn as the square fields did.', 'Change it, then click Run.'],
+      h4: ['Change `while True:` to a for loop with range.', 'How many 10 metre steps make 60 metres?', 'Put that number inside `range( )`, then click Run.'] } };
   window.SearchStrings = S;
+  window.SearchHelp = HELP;
 })();

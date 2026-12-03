@@ -10,7 +10,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../../..'), HOUR = path.join(ROOT, 'ks3-dt/platform/assets/search/hour');
 const SRC = '/Users/damiengartland/Desktop/Claude Work/KS3 DT Platform/content-src';
-const S = (() => { const w = {}; new Function('window', fs.readFileSync(path.join(HOUR, 'strings.js'), 'utf8'))(w); return w.SearchStrings; })();
+const SW = (() => { const w = {}; new Function('window', fs.readFileSync(path.join(HOUR, 'strings.js'), 'utf8'))(w); return w; })(), S = SW.SearchStrings;
 const L = JSON.parse(fs.readFileSync(path.join(SRC, 'j2/lessons/j2-05.json'), 'utf8'));
 const DESIGN = ['J2_L5_SPEC_V2.md', 'prototype/proto/hour.js'].map(f => fs.readFileSync('/Users/damiengartland/Desktop/Claude Work/KS3 DT Platform/J2_L5_REDESIGN/' + f, 'utf8').replace(/\*\*|`/g, '')).join('\n');
 const R = JSON.parse(fs.readFileSync(path.join(SRC, 'j2/recap-pool.json'), 'utf8'));
@@ -19,7 +19,7 @@ function leaves(o, out, at) { if (typeof o === 'string' && /^\["/.test(o)) { try
 function lits(file) { const s = fs.readFileSync(path.join(HOUR, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''); const out = []; s.replace(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g, (m, t1, t2) => { let t = (t1 != null ? t1 : t2).replace(/\\(['"])/g, '$1').replace(/<[^>]+>/g, ' '); if (/[A-Za-z]+ [A-Za-z]+ [A-Za-z]+/.test(t)) out.push([file, t]); return m; }); return out; }
 function texts(S, L, R) {
   const recap = (Array.isArray(R) ? R : R.items).filter(x => /^r-j2-50[1-6]$/.test(x.id));
-  return [].concat(leaves(S, [], 'strings'), lits('chapters.js'), lits('free.js'), leaves(L.chunks, [], 'chunks'), leaves(L.keys, [], 'keys'), leaves(recap, [], 'recap'));
+  return [].concat(leaves(S, [], 'strings'), leaves(SW.SearchHelp || {}, [], 'help'), lits('chapters.js'), lits('free.js'), leaves(L.chunks, [], 'chunks'), leaves(L.keys, [], 'keys'), leaves(recap, [], 'recap'));
 }
 function problems(S, L, R) {
   const bad = [];
