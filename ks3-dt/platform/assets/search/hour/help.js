@@ -113,13 +113,36 @@
     var spots = [[a.x + a.w + G, cy], [a.x - tw - G, cy], [cx, a.y + a.h + G], [cx, a.y - th - G]];
     if (holder && holder.q === '#panel') spots = [[a.x - tw - G, cy]];
     else if (!holder) spots = [[cx, a.y + a.h + G], [cx, a.y - th - G], [a.x - tw - G, cy], [a.x + a.w + G, cy]];
+    /* 3 Dec live walk: the tag sat left of the panel, so "Click this" lay beside Start again while the ring was on
+       Carry on. A side spot is refused when another button lies nearer the tag than the target; the tag then goes
+       just above, below, left or right of the target, inside its box, clear of every word and button there. */
+    var hEl = holder && $(holder.q), words = [];
+    var isT = function (e) { return S.t.some(function (t) { return t === e || t.contains(e) || e.contains(t); }); };
+    if (hEl) all('*', hEl).forEach(function (e) {
+      if (!shown(e) || isT(e)) return;
+      if (/^(BUTTON|TEXTAREA|INPUT|A)$/.test(e.tagName) || e.classList.contains('opt') || [].some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); })) words.push(box(e));
+    });
+    /* everything else she could click or type in */
+    var others = all('#stage button, #stage textarea, #stage input, #stage .opt, #readit').filter(function (e) {
+      return shown(e) && !isT(e) && e !== btn && !card.contains(e) && !(e.closest && e.closest('#strip'));
+    }).map(box);
+    function gap(p, q) { return Math.hypot(Math.max(0, p.x - (q.x + q.w), q.x - (p.x + p.w)), Math.max(0, p.y - (q.y + q.h), q.y - (p.y + p.h))); }
+    var inner = hEl ? [[cx, u.y - th - 8, 1], [cx, u.y + u.h + 8, 1], [u.x - tw - 12, cy, 1], [u.x + u.w + 12, cy, 1]] : [];
+    spots = spots.map(function (s) { return [s[0], s[1], 0]; }).concat(inner);
     var pick = null;
     spots.some(function (s) {
       var r = { x: Math.round(U.clamp(s[0], 4, 1596 - tw)), y: Math.round(U.clamp(s[1], 4, 848 - th)), w: tw, h: th };
-      var bad = rs.some(function (t) { return hit(r, t); }) || obs.some(function (o) { return hit(r, o.r); });
+      var bad = rs.some(function (t) { return hit(r, t); });
+      if (s[2]) bad = bad || !inside(r, a) || words.some(function (w) { return hit(r, w); }) || obs.some(function (o) { return o !== holder && hit(r, o.r); });
+      else bad = bad || obs.some(function (o) { return hit(r, o.r); });
+      /* 3 Dec live walk: "Click this" sat beside Start again while the ring was on Carry on. The thing nearest
+         the tag that she could click or type in must be the thing ringed. */
+      var dt = Math.min.apply(0, rs.map(function (t) { return gap(r, t); }));
+      bad = bad || others.some(function (o) { return gap(r, o) <= dt; });
       if (!bad) pick = r; return !bad;
     });
-    if (!pick) pick = { x: Math.round(U.clamp(spots[0][0], 4, 1596 - tw)), y: Math.round(U.clamp(spots[0][1], 4, 848 - th)), w: tw, h: th };
+    var fb = inner.length ? inner[0] : spots[0];
+    if (!pick) pick = { x: Math.round(U.clamp(fb[0], 4, 1596 - tw)), y: Math.round(U.clamp(fb[1], 4, 848 - th)), w: tw, h: th };
     tag.style.left = pick.x + 'px'; tag.style.top = pick.y + 'px';
     return { rs: rs, tag: pick };
   }

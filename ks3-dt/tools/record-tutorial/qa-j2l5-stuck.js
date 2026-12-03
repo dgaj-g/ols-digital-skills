@@ -121,6 +121,18 @@ async function ringCheck(page, tag, sel, word, n) {
   must(s.tag && s.tag.text === word, tag + ': the tag says "' + word + '" (got ' + (s.tag && s.tag.text) + ')');
   must(s.tag && !t.some(r => hits(r, s.tag.r)) && !hits(s.tag.r, s.card), tag + ': the tag covers neither the thing ringed nor the card');
   must(!t.some(r => hits(r, s.card)) && !(s.panel && hits(s.panel, s.card)), tag + ': the card covers neither the thing ringed nor the panel');
+  /* 3 Dec live walk: "Click this" sat beside Start again while the ring was on Carry on. The thing nearest the tag
+     that she could click or type in must be one of the things ringed. */
+  const near = await page.evaluate(sel => {
+    const vis = e => e && !e.closest('.hide') && e.getBoundingClientRect().width > 0;
+    const tg = document.querySelector('#helptag'); if (!vis(tg)) return null;
+    const T = tg.getBoundingClientRect(), targets = [...document.querySelectorAll(sel)].filter(vis);
+    const d = (a, b) => Math.hypot(Math.max(0, a.left - b.right, b.left - a.right), Math.max(0, a.top - b.bottom, b.top - a.bottom));
+    const cands = [...document.querySelectorAll('#stage button, #stage textarea, #stage input, #stage .opt, #readit')].filter(e => vis(e) && !e.closest('#helpcard') && e.id !== 'helpBtn' && !(e.closest('#strip'))).concat(targets);
+    let best = null, bd = 1e9; cands.forEach(e => { const k = d(T, e.getBoundingClientRect()); if (k < bd) { bd = k; best = e; } });
+    return best ? { ok: targets.some(t => t === best || t.contains(best) || best.contains(t)), what: (best.textContent || best.tagName).trim().slice(0, 30) } : { ok: false, what: 'nothing' };
+  }, sel);
+  must(near && near.ok, tag + ': the nearest thing to the tag is the thing ringed (nearest: ' + (near && near.what) + ')');
   return s;
 }
 
@@ -257,6 +269,7 @@ async function main() {
     await closeHelp(page);
     await page.click('#panel .opts .opt'); await sleep(200);
     s = await ringCheck(page, 'guess picked', '#panel .run', TAGP);
+    await page.screenshot({ path: path.join(SHOTS, 'guess-picked.png') });
     must(has(s.steps, /Click Run to see if you were right\./), 'guess picked: the card says Click Run.');
     await closeHelp(page); await page.click('#panel .run');
     await page.waitForSelector('#panel .btns .next.on', { timeout: 20000 });
@@ -307,6 +320,16 @@ async function main() {
     await closeHelp(page);
     await page.click('#panel .namebox'); await page.keyboard.type('Snowy'); await sleep(200);
     s = await ringCheck(page, 'name typed', '#panel .btns .next.on', TAGP);
+    await page.close();
+  });
+
+  /* 3 Dec live walk: the welcome-back card has Start again beside Carry on; the tag must name Carry on */
+  await run('welcome', async () => {
+    const page = await open(b, S1, '', '{"test":1,"v":2,"step":"w2","name":"D"}');
+    must(await advance(page, "/Welcome back/.test((document.querySelector('#panel')||{}).textContent||'')", 15000), 'welcome: the welcome-back card shows');
+    const s = await ringCheck(page, 'welcome', '#panel .btns .next.on', TAGP);
+    must(has(s.steps, /Click Carry on\./), 'welcome: the card says Click Carry on.');
+    await page.screenshot({ path: path.join(SHOTS, 'welcome-open.png') });
     await page.close();
   });
 
