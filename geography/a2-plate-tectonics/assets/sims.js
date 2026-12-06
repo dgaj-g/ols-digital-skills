@@ -1732,8 +1732,12 @@
       s.querySelector('defs').insertAdjacentHTML('beforeend',
         '<linearGradient id="tm-tsu-shelf" x1="0" y1="0" x2="0" y2="1">' +
         '<stop offset="0" stop-color="#DCEBF8"/><stop offset="1" stop-color="#C6DCF1"/></linearGradient>');
-      els.shallows = svg('path', { d: 'M689,' + SEA + 'L820,' + SEA + 'L700,330L689,342Z', fill: 'url(#tm-tsu-shelf)' });
+      els.shallows = svg('g');
+      els.shallows.appendChild(svg('path', { d: 'M689,' + SEA + 'L820,' + SEA + 'L700,330L689,342Z', fill: 'url(#tm-tsu-shelf)' }));
+      /* the sea surface, drawn as a line so the sea reads clearly against the sky */
+      els.shallows.appendChild(svg('line', { x1: 689, y1: SEA, x2: 820, y2: SEA, stroke: C.navy, 'stroke-width': '2' }));
       s.appendChild(els.shallows);
+      s.appendChild(svg('line', { x1: 0, y1: SEA, x2: 690, y2: SEA, stroke: C.navy, 'stroke-width': '2' }));
 
       /* subducting oceanic plate and the overriding plate */
       s.appendChild(slab([[0, 515], [200, 525], [1000, 700], [1000, 760], [200, 575], [0, 565]], 'oceanic'));
@@ -1753,7 +1757,6 @@
       els.ship = svg('g');
       els.ship.appendChild(svg('path', { d: 'M470,192 L520,192 L512,203 L478,203 Z', fill: C.navy }));
       els.ship.appendChild(svg('rect', { x: 488, y: 180, width: 14, height: 12, fill: '#F4F6FA', stroke: C.navy, 'stroke-width': '1.4' }));
-      s.appendChild(els.ship);
 
       /* the seabed jumps */
       els.up = hidden(svg('g', { color: C.ink }));
@@ -1761,15 +1764,16 @@
       s.appendChild(els.up);
 
       /* the waves */
-      let dd = 'M-200,6';
+      /* an open path: only the wave's top is outlined, so it sits on the sea surface */
+      let dd = 'M-200,0';
       for (let x = -200; x <= 200; x += 8) dd += 'L' + x + ',' + (-13 * Math.exp(-Math.pow(x / 70, 2))).toFixed(1);
-      dd += 'L200,6Z';
       els.deepWave = hidden(svg('path', { d: dd, fill: '#BCD7F0', stroke: C.navy, 'stroke-width': '2', transform: 'translate(400,200) scale(1,1)' }));
       s.appendChild(els.deepWave);
+      s.appendChild(els.ship); /* the ship rides on top of the passing wave */
 
       els.coastWave = hidden(svg('path', {
         d: 'M-110,4 C-70,2 -40,-30 -6,-62 C10,-76 34,-74 44,-58 C30,-60 22,-50 30,-36 C40,-18 60,-4 80,4 Z',
-        fill: '#9CC3E8', stroke: C.navy, 'stroke-width': '2.4', transform: 'translate(640,200) scale(1,1)' }));
+        fill: '#9CC3E8', stroke: C.navy, 'stroke-width': '2.4', transform: 'translate(700,200) scale(1,1)' }));
       s.appendChild(els.coastWave);
 
       els.runup = hidden(svg('path', { d: 'M780,200 C800,158 846,150 880,152 C902,154 918,170 930,182 L920,200 Z',
@@ -1824,8 +1828,8 @@
         enter(tl, e) {
           tl.to([e.deepWave, e.lab2], { opacity: 0, duration: .5 });
           tl.set(e.coastWave, { opacity: 1 }, '<');
-          tl.fromTo(e.coastWave, { attr: { transform: 'translate(600,200) scale(1.8,0.2)' } },
-            { attr: { transform: 'translate(640,200) scale(1,1)' }, duration: 1.4, ease: 'power1.in' }, '<');
+          tl.fromTo(e.coastWave, { attr: { transform: 'translate(640,200) scale(1.8,0.2)' } },
+            { attr: { transform: 'translate(700,200) scale(1,1)' }, duration: 1.4, ease: 'power1.in' }, '<');
           tl.to(e.lab3, { opacity: 1, duration: .4 }, '-=.6');
         }
       },

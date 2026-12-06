@@ -674,7 +674,7 @@ window.OLS_A2PT_TOPICS.push({
             { t: 'txt', text: ' with the seabed slows the front of the wave, so the water piles up and the wave grows to as much as ' },
             { t: 'gap', answer: '30', alt: ['thirty'] },
             { t: 'txt', text: ' m. The first sign is often the sea ' },
-            { t: 'gap', answer: 'withdrawing', alt: ['retreating', 'receding', 'going out'] },
+            { t: 'gap', answer: 'withdrawing', alt: ['retreating', 'receding', 'going out', 'pulling back', 'drawing back', 'moving back', 'withdraw', 'withdraws'] },
             { t: 'txt', text: ' from the shore — the moment to move inland and uphill.' }
           ] },
 
@@ -683,8 +683,7 @@ window.OLS_A2PT_TOPICS.push({
           items: [
             'The seabed rises or falls in a large undersea earthquake',
             'A long, low wave crosses the deep ocean, unnoticed by ships',
-            'The wave slows in shallow water and builds up in height',
-            'The sea withdraws from the shore',
+            'Near the coast the wave slows and grows, and the sea withdraws from the shore',
             'The first great wave surges hundreds of metres inland',
             'Several more waves arrive, sometimes many minutes apart'
           ] },
@@ -864,9 +863,9 @@ window.OLS_A2PT_TOPICS.push({
           prompt: 'Fill each gap with the right word.',
           segments: [
             { t: 'txt', text: 'Stressed rocks along a fault ' },
-            { t: 'gap', answer: 'expand', alt: ['dilate', 'swell'] },
+            { t: 'gap', answer: 'expand', alt: ['dilate', 'swell', 'expands', 'dilates', 'swells', 'widen'] },
             { t: 'txt', text: ' as tiny ' },
-            { t: 'gap', answer: 'cracks', alt: ['crack', 'fractures', 'microcracks'] },
+            { t: 'gap', answer: 'cracks', alt: ['crack', 'fractures', 'microcracks', 'fissures', 'micro-cracks', 'microfractures'] },
             { t: 'txt', text: ' open up in them. This can release more ' },
             { t: 'gap', answer: 'radon' },
             { t: 'txt', text: ' gas, change well water levels and slow the speed of seismic waves. The theory was tested at ' },
@@ -971,8 +970,7 @@ window.OLS_A2PT_TOPICS.push({
           prompt: 'Put the Parkfield story in order.',
           items: [
             'Medium earthquakes recorded at Parkfield from 1857 to 1966',
-            'Scientists fill the area with instruments after Loma Prieta',
-            'They expect a quake within about 5 years',
+            'After Loma Prieta, scientists fill the area with instruments, expecting a quake within about 5 years',
             'They wait 15 years instead',
             'The 2004 earthquake comes with no precursors',
             'A borehole is drilled several kilometres down to the fault'
@@ -1213,7 +1211,7 @@ window.OLS_A2PT_TOPICS.push({
             '1978: a magnitude 7.4 earthquake strikes',
             '1981: stricter shin-taishin codes are introduced',
             '1995: the Kobe earthquake tests the new codes — some buildings fail',
-            'Retrofitting across Japan: deeper foundations, shock absorbers, fireproof materials',
+            'After Kobe: rebuilt homes and offices get deeper foundations, shock absorbers, fireproof materials',
             '2007: independent double-checking of new buildings after falsified safety data'
           ] },
 
