@@ -1450,3 +1450,6 @@ button.spine:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg, v
   .fc-band { grid-template-columns: 1fr; gap: 4px; }
 }
 .vf-legend .legend-key { height: 20px; }
+
+/* exam tip revealed with a marking verdict */
+.fc-verdict-box > .block { margin-top: 16px; }
