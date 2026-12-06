@@ -1132,7 +1132,13 @@
 
       els.ash = hidden(svg('ellipse', { cx: cx + 190, cy: cy - 40, rx: 300, ry: 90,
         fill: '#5B6270', opacity: '0', transform: 'rotate(-12 ' + (cx + 190) + ' ' + (cy - 40) + ')' }));
-      s.appendChild(els.ash);
+      /* the ash cloud stays on the map, never over the key */
+      const clip = svg('clipPath', { id: 'tm-hz-clip' });
+      clip.appendChild(svg('rect', { x: 0, y: 0, width: 600, height: 580 }));
+      s.appendChild(clip);
+      const ashBox = svg('g', { 'clip-path': 'url(#tm-hz-clip)' });
+      ashBox.appendChild(els.ash);
+      s.appendChild(ashBox);
 
       /* the key, one entry per zone */
       const KEY = [
