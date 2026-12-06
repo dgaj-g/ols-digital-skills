@@ -117,6 +117,9 @@ body.dragging-active, body.dragging-active * {
   outline-offset: 2px;
   border-radius: 4px;
 }
+/* headings take focus only so screen readers announce the new page; no ring for them */
+h1[tabindex="-1"]:focus { outline: none; }
+
 
 /* ============================================================
    MASTHEAD

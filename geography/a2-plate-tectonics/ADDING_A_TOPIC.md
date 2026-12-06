@@ -6,9 +6,11 @@ want next are:
 
 - **Volume II — Volcanic activity and its management** (her Booklet 2) — **built**, in
   `topics/volcanic-activity/` (ten chapters, Mount Pinatubo as the case study)
-- **Volume III — Earthquake activity and response** (her Booklet 3) — still to come
+- **Volume III — Seismic activity and its management** (her Booklet 3) — **built**, in
+  `topics/seismic-activity/` (ten chapters, Tohoku 2011 as the case study; its frontispiece
+  uses `frontis.kind: 'earthquakes'`, which draws epicentres instead of cones)
 
-Volume III slots in the same way, without touching the engine. This file is the whole recipe.
+A further volume slots in the same way, without touching the engine. This file is the whole recipe.
 
 **Chapter ids are global.** The validator loads every `topics/*/content.js` and checks that
 no chapter id is used twice across all the volumes, because routes are `#/ch/<id>`.

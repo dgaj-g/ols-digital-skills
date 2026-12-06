@@ -831,12 +831,13 @@
 
     /* Frontispiece */
     const fr = el('div', 'frontis');
-    if (topic.frontis && topic.frontis.kind === 'volcanoes') {
-      fr.appendChild(window.TM_DIAGRAMS.volcanoFrontispiece(topic.frontis.points));
+    const fk = topic.frontis && topic.frontis.kind;
+    if (fk === 'volcanoes' || fk === 'earthquakes') {
+      fr.appendChild(window.TM_DIAGRAMS.volcanoFrontispiece(topic.frontis.points, fk));
       fr.appendChild(el('span', 'frontis-cap', esc(topic.frontis.caption || '')));
       v.appendChild(fr);
       v.appendChild(window.TM_DIAGRAMS.volcanoLegend(topic.frontis.points,
-        (chId) => go('#/ch/' + chId)));
+        (chId) => go('#/ch/' + chId), fk));
     } else {
       fr.appendChild(window.TM_DIAGRAMS.frontispiece());
       fr.appendChild(el('span', 'frontis-cap', 'Simplified — plate boundaries shown schematically'));

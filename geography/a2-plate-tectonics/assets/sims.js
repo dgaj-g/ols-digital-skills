@@ -1,6 +1,6 @@
 /* ============================================================
    SimPlayer — the animated cross-sections that stand in for the
-   videos the teacher asked for. Seven staged simulations, built
+   videos the teacher asked for. Staged simulations, built
    from the process chains in her own workbook.
 
    Every scene uses the drawn-diagram colour code she teaches:
@@ -38,7 +38,7 @@
   }
 
   /* ============================================================
-     THE SEVEN SIMULATIONS
+     THE SIMULATIONS
      Stage captions are faithful to the workbook's process chains.
      ============================================================ */
 
@@ -1383,6 +1383,479 @@
           tl.to(e.d7, { opacity: 1, duration: .4 });
           tl.fromTo(e.act, { opacity: 0, scaleX: .55, transformOrigin: '0% 50%' }, { opacity: 1, scaleX: 1, duration: 1.1 });
           tl.to(e.actLab, { opacity: 1, duration: .4 });
+        }
+      }
+    ]
+  };
+  /* ============================================================
+     VOLUME III — SEISMIC ACTIVITY
+     ============================================================ */
+
+  /* ---- 11. Stress, the focus and the three waves ---- */
+  SIMS['seismic-waves'] = {
+    title: 'From the focus: P, S and L waves',
+    plate: 'p-seismic-waves',
+    /* The plate is the finished exam diagram: the focus, the epicentre and all
+       three waves, with the plate's own labels in place of the sim's. */
+    plateFrame(e) {
+      ['strain', 'arrows', 'flash', 'focusLab', 'epiLab', 'pLab', 'sLab', 'lLab']
+        .forEach((k) => e[k].setAttribute('opacity', '0'));
+    },
+    reducedFrame(e) {
+      ['strain', 'arrows', 'flash'].forEach((k) => e[k].setAttribute('opacity', '0'));
+    },
+    build() {
+      const s = scene({ label: 'A cross-section through the crust: stress builds on a locked fault and is released at the focus. P waves spread out first, S waves second, and L waves travel along the surface, shaking a building.' });
+      const els = {};
+      const FX = 378, FY = 400, SURF = 150;
+
+      s.appendChild(sky(SURF));
+      s.appendChild(svg('rect', { x: 0, y: SURF, width: 1000, height: 150, fill: '#B9916A' }));
+      s.appendChild(svg('rect', { x: 0, y: SURF + 150, width: 1000, height: 280, fill: '#9C7552' }));
+      s.appendChild(svg('line', { x1: 0, y1: SURF, x2: 1000, y2: SURF, stroke: C.contDark, 'stroke-width': '3' }));
+
+      /* the dipping fault, through the focus */
+      s.appendChild(svg('line', { x1: 250, y1: SURF, x2: 470, y2: 580, stroke: '#4A3424',
+        'stroke-width': '4', 'stroke-dasharray': '14 7' }));
+
+      /* the blocks trying to move past each other */
+      els.arrows = hidden(svg('g', { color: C.ink }));
+      els.arrows.appendChild(svg('line', { x1: 330, y1: 480, x2: 303, y2: 427, stroke: C.ink,
+        'stroke-width': '4', 'marker-end': 'url(#tm-arrow)' }));
+      els.arrows.appendChild(svg('line', { x1: 432, y1: 318, x2: 459, y2: 371, stroke: C.ink,
+        'stroke-width': '4', 'marker-end': 'url(#tm-arrow)' }));
+      s.appendChild(els.arrows);
+
+      els.strain = hidden(label(640, 250, 'STRESS BUILDS ON A LOCKED FAULT',
+        { colour: C.magma, size: 16, halo: true }));
+      s.appendChild(els.strain);
+
+      /* the waves, clipped to the ground */
+      const defs = s.querySelector('defs');
+      defs.insertAdjacentHTML('beforeend',
+        '<clipPath id="tm-sw-ground"><rect x="0" y="' + SURF + '" width="1000" height="430"/></clipPath>');
+
+      els.pWaves = hidden(svg('g', { 'clip-path': 'url(#tm-sw-ground)' }));
+      els.pInner = svg('g');
+      [100, 200, 300].forEach((r) => els.pInner.appendChild(svg('circle', { cx: FX, cy: FY, r,
+        fill: 'none', stroke: C.navy, 'stroke-width': '3.2' })));
+      els.pWaves.appendChild(els.pInner);
+      s.appendChild(els.pWaves);
+
+      els.sWaves = hidden(svg('g', { 'clip-path': 'url(#tm-sw-ground)' }));
+      els.sInner = svg('g');
+      [70, 135, 195].forEach((r) => els.sInner.appendChild(svg('circle', { cx: FX, cy: FY, r,
+        fill: 'none', stroke: C.orange, 'stroke-width': '3.6', 'stroke-dasharray': '11 8' })));
+      els.sWaves.appendChild(els.sInner);
+      s.appendChild(els.sWaves);
+
+      /* the epicentre, straight above the focus */
+      els.epi = hidden(svg('g'));
+      els.epi.appendChild(svg('line', { x1: FX, y1: FY, x2: FX, y2: SURF, stroke: C.ink,
+        'stroke-width': '2', 'stroke-dasharray': '3 5' }));
+      els.epi.appendChild(svg('circle', { cx: FX, cy: SURF, r: 8, fill: C.yellow, stroke: C.ink, 'stroke-width': '2' }));
+      s.appendChild(els.epi);
+      els.epiLab = hidden(label(FX, SURF - 22, 'EPICENTRE', { colour: C.ink, size: 15, halo: true }));
+      s.appendChild(els.epiLab);
+
+      els.flash = hidden(svg('circle', { cx: FX, cy: FY, r: 34, fill: C.yellow, opacity: '0', filter: 'url(#tm-magma-glow)' }));
+      s.appendChild(els.flash);
+      els.focus = hidden(focusDot(FX, FY, 0.1));
+      els.focus.setAttribute('r', '9');
+      s.appendChild(els.focus);
+      els.focusLab = hidden(label(FX - 22, FY + 34, 'FOCUS', { colour: '#fff', size: 15, anchor: 'end' }));
+      s.appendChild(els.focusLab);
+
+      /* surface (L) waves and the building they shake */
+      let d = '';
+      for (let x = 10; x <= 990; x += 6) {
+        const y = SURF - 9 * Math.sin((x - FX) / 60 * Math.PI * 2) * Math.max(0.25, 1 - Math.abs(x - FX) / 900);
+        d += (x === 10 ? 'M' : 'L') + x + ',' + y.toFixed(1);
+      }
+      els.lWave = hidden(svg('path', { d, fill: 'none', stroke: C.magma, 'stroke-width': '5', 'stroke-linecap': 'round' }));
+      s.appendChild(els.lWave);
+
+      els.house = svg('g');
+      els.house.appendChild(svg('rect', { x: 772, y: 66, width: 58, height: 84, fill: '#F4F6FA', stroke: C.ink, 'stroke-width': '2.4' }));
+      [[782, 78], [806, 78], [782, 104], [806, 104]].forEach((p) => els.house.appendChild(
+        svg('rect', { x: p[0], y: p[1], width: 14, height: 14, fill: '#9AB6D8', stroke: C.ink, 'stroke-width': '1.2' })));
+      els.house.appendChild(svg('rect', { x: 793, y: 128, width: 16, height: 22, fill: C.navy }));
+      s.appendChild(els.house);
+
+      els.pLab = hidden(label(690, 470, 'P WAVES — ARRIVE FIRST', { colour: C.navy, size: 15, anchor: 'start', halo: true }));
+      els.sLab = hidden(label(690, 506, 'S WAVES — ARRIVE SECOND', { colour: '#B5530E', size: 15, anchor: 'start', halo: true }));
+      els.lLab = hidden(label(560, 108, 'L WAVES — ALONG THE SURFACE', { colour: C.magma, size: 15, halo: true }));
+      s.appendChild(els.pLab); s.appendChild(els.sLab); s.appendChild(els.lLab);
+
+      els.svg = s;
+      return els;
+    },
+    stages: [
+      {
+        title: 'Stress builds on a locked fault',
+        caption: 'The rocks on either side of a fault are being pushed past each other, but ' +
+          'friction locks them together. Stress builds up in the rock, year after year.',
+        enter(tl, e) {
+          tl.to(e.arrows, { opacity: 1, duration: .5 });
+          tl.to(e.strain, { opacity: 1, duration: .5 }, '<.2');
+        }
+      },
+      {
+        title: 'The rock snaps at the focus',
+        caption: 'When the stress becomes too great, the rock breaks and slips. The point ' +
+          'underground where this happens is the focus. The point on the surface directly ' +
+          'above it is the epicentre.',
+        enter(tl, e) {
+          tl.to(e.strain, { opacity: 0, duration: .3 });
+          tl.to([e.focus, e.focusLab], { opacity: 1, duration: .3 }, '<');
+          tl.fromTo(e.flash, { opacity: .9, scale: .4, svgOrigin: '378 400' },
+            { opacity: 0, scale: 1.6, duration: .8 }, '<');
+          tl.to([e.epi, e.epiLab], { opacity: 1, duration: .5 }, '-=.3');
+        }
+      },
+      {
+        title: 'P waves arrive first',
+        caption: 'Energy spreads out from the focus as seismic waves. P waves push and pull ' +
+          'the rock in the direction they travel. They are the fastest, so they arrive first, ' +
+          'and they pass through solids, liquids and gases.',
+        enter(tl, e) {
+          tl.set(e.pWaves, { opacity: 1 });
+          tl.fromTo(e.pInner, { scale: .05, svgOrigin: '378 400' }, { scale: 1, duration: 1.6, ease: 'power1.out' });
+          tl.to(e.pLab, { opacity: 1, duration: .4 }, '-=.4');
+        }
+      },
+      {
+        title: 'S waves follow',
+        caption: 'S waves shake the rock at right angles to the way they travel. They are ' +
+          'slower, so they arrive second, and they can only pass through solids.',
+        enter(tl, e) {
+          tl.set(e.sWaves, { opacity: 1 });
+          tl.fromTo(e.sInner, { scale: .05, svgOrigin: '378 400' }, { scale: 1, duration: 1.8, ease: 'power1.out' });
+          tl.to(e.sLab, { opacity: 1, duration: .4 }, '-=.4');
+        }
+      },
+      {
+        title: 'L waves do the most damage',
+        caption: 'L waves travel along the surface. They are the slowest, at about 90% of the ' +
+          'speed of S waves, but they roll and shake the ground and do the most damage.',
+        enter(tl, e) {
+          tl.set(e.lWave, { opacity: 1 });
+          tl.fromTo(e.lWave, { scaleX: .02, svgOrigin: '378 150' }, { scaleX: 1, duration: 1.6, ease: 'none' });
+          tl.to(e.lLab, { opacity: 1, duration: .4 }, '<.3');
+          tl.to(e.house, { rotation: 4, svgOrigin: '801 150', duration: .08, repeat: 11, yoyo: true, ease: 'sine.inOut' }, '-=.6');
+        }
+      }
+    ]
+  };
+
+  /* ---- 12. Liquefaction ---- */
+  SIMS.liquefaction = {
+    title: 'Liquefaction: solid ground that flows',
+    plate: 'p-liquefaction',
+    /* The plate shows the ground while it is liquefied: grains apart, the
+       building sunk and tilted, the sand boil at the surface. */
+    plateFrame(e) {
+      ['touchLab', 'apartLab', 'solidLab'].forEach((k) => e[k].setAttribute('opacity', '0'));
+      e.grains.forEach((g, i) => g.setAttribute('transform', 'translate(' + e.spread[i][0] + ',' + e.spread[i][1] + ')'));
+      e.house.setAttribute('transform', e.tilt);
+      e.gaugeFill.setAttribute('y', '70'); e.gaugeFill.setAttribute('height', '170');
+    },
+    reducedFrame(e) {
+      ['touchLab', 'apartLab'].forEach((k) => e[k].setAttribute('opacity', '0'));
+      e.house.setAttribute('transform', e.tilt);
+    },
+    build() {
+      const s = scene({ label: 'A cross-section of a building on saturated sand, with a close-up of the grains. In the shaking the water pressure rises, the grains lose contact, the building sinks and tilts and a sand boil appears. When the shaking stops the ground is solid again, but the building stays tilted.' });
+      const els = {};
+      const SURF = 330;
+
+      s.appendChild(svg('rect', { x: 0, y: 0, width: 1000, height: 580, fill: '#EDF1F7' }));
+      s.appendChild(sky(SURF));
+
+      /* the building goes first, so the soil can cover the part that sinks */
+      els.tilt = 'translate(0,24) rotate(9 275 330)';
+      els.house = svg('g', { transform: 'translate(0,0) rotate(0 275 330)' });
+      els.house.appendChild(svg('rect', { x: 215, y: 170, width: 120, height: 190, fill: '#F4F6FA', stroke: C.ink, 'stroke-width': '2.6' }));
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+        els.house.appendChild(svg('rect', { x: 229 + c * 34, y: 184 + r * 34, width: 22, height: 20,
+          fill: '#9AB6D8', stroke: C.ink, 'stroke-width': '1.2' }));
+      }
+      els.house.appendChild(svg('rect', { x: 262, y: 316, width: 26, height: 44, fill: C.navy }));
+      els.houseShake = svg('g');
+      els.houseShake.appendChild(els.house);
+      s.appendChild(els.houseShake);
+
+      els.ground = svg('g');
+      els.ground.appendChild(svg('rect', { x: 0, y: SURF, width: 1000, height: 250, fill: '#D2B27A' }));
+      els.ground.appendChild(svg('rect', { x: 0, y: SURF + 32, width: 1000, height: 218, fill: C.oceanic, opacity: '.2' }));
+      els.ground.appendChild(svg('line', { x1: 0, y1: SURF + 32, x2: 1000, y2: SURF + 32, stroke: C.oceanicDark,
+        'stroke-width': '2', 'stroke-dasharray': '10 7' }));
+      for (let i = 0; i < 90; i++) {
+        els.ground.appendChild(svg('circle', { cx: (i * 113) % 1000, cy: SURF + 14 + ((i * 47) % 230),
+          r: 2.2, fill: '#8C6A3A', opacity: '.55' }));
+      }
+      s.appendChild(els.ground);
+      s.appendChild(svg('line', { x1: 0, y1: SURF, x2: 1000, y2: SURF, stroke: '#8C6A3A', 'stroke-width': '3' }));
+      s.appendChild(label(60, SURF + 60, 'WATER TABLE', { colour: C.oceanicDark, size: 13, anchor: 'start' }));
+      s.appendChild(label(60, 548, 'SATURATED SAND', { colour: '#6B4E22', size: 14, anchor: 'start' }));
+
+      /* the sand boil */
+      els.boil = hidden(svg('g'));
+      els.boil.appendChild(svg('path', { d: 'M440,330 Q470,304 500,330 Z', fill: '#C29A5B', stroke: '#8C6A3A', 'stroke-width': '2' }));
+      /* spray rising from the boil: strokes that start clear of the mound and end in drops,
+         so they read as water thrown up, not as an arrow pointing down */
+      [[-16, -40], [0, -50], [16, -40]].forEach((p) => {
+        els.boil.appendChild(svg('line', {
+          x1: 470 + p[0] * .3, y1: 312 + p[1] * .3, x2: 470 + p[0] * .85, y2: 312 + p[1] * .85,
+          stroke: C.oceanic, 'stroke-width': '4', 'stroke-linecap': 'round' }));
+        els.boil.appendChild(svg('circle', { cx: 470 + p[0], cy: 312 + p[1], r: 4, fill: C.oceanic }));
+      });
+      s.appendChild(els.boil);
+
+      /* the close-up of the grains */
+      const CX = 760, CY = 262, R = 140;
+      const defs = s.querySelector('defs');
+      defs.insertAdjacentHTML('beforeend',
+        '<clipPath id="tm-lq-lens"><circle cx="' + CX + '" cy="' + CY + '" r="' + R + '"/></clipPath>');
+      s.appendChild(svg('line', { x1: 640, y1: 336, x2: 430, y2: 470, stroke: C.ink, 'stroke-width': '1.8', 'stroke-dasharray': '3 5' }));
+      s.appendChild(svg('circle', { cx: 430, cy: 470, r: 14, fill: 'none', stroke: C.ink, 'stroke-width': '2' }));
+      s.appendChild(svg('circle', { cx: CX, cy: CY, r: R + 6, fill: '#fff', stroke: C.ink, 'stroke-width': '3' }));
+      const lens = svg('g', { 'clip-path': 'url(#tm-lq-lens)' });
+      lens.appendChild(svg('rect', { x: CX - R, y: CY - R, width: R * 2, height: R * 2, fill: '#A9CDEB' }));
+      els.grains = []; els.spread = [];
+      for (let j = -6; j <= 6; j++) {
+        for (let i = -6; i <= 6; i++) {
+          const x = CX + i * 30 + (j % 2 ? 15 : 0), y = CY + j * 26;
+          if (Math.hypot(x - CX, y - CY) > R + 12) continue;
+          const g = svg('circle', { cx: x, cy: y, r: 15, fill: '#D9B676', stroke: '#9C7A3C', 'stroke-width': '1.6' });
+          lens.appendChild(g);
+          els.grains.push(g);
+          const k = els.grains.length;
+          els.spread.push([((x - CX) * 0.24 + ((k * 7) % 9) - 4).toFixed(1), ((y - CY) * 0.24 + ((k * 5) % 9) - 4).toFixed(1)]);
+        }
+      }
+      s.appendChild(lens);
+
+      els.touchLab = hidden(label(CX, 100, 'GRAINS TOUCH — FRICTION HOLDS THEM', { colour: C.ink, size: 15, halo: true }));
+      els.apartLab = hidden(label(CX, 100, 'NO GRAIN-TO-GRAIN CONTACT', { colour: C.magma, size: 15, halo: true }));
+      els.solidLab = hidden(label(CX, 100, 'SOLID AGAIN — THE TILT STAYS', { colour: C.navy, size: 15, halo: true }));
+      s.appendChild(els.touchLab); s.appendChild(els.apartLab); s.appendChild(els.solidLab);
+
+      /* water-pressure gauge */
+      s.appendChild(label(36, 44, 'WATER PRESSURE', { colour: C.ink, size: 13, anchor: 'start' }));
+      s.appendChild(svg('rect', { x: 50, y: 60, width: 34, height: 190, rx: 6, fill: '#fff', stroke: C.ink, 'stroke-width': '2' }));
+      els.gaugeFill = svg('rect', { x: 55, y: 210, width: 24, height: 35, rx: 3, fill: C.oceanic });
+      s.appendChild(els.gaugeFill);
+
+      els.svg = s;
+      return els;
+    },
+    stages: [
+      {
+        title: 'Water fills the gaps between the grains',
+        caption: 'Before the earthquake, water fills the pore spaces in the sand, but the ' +
+          'grains still touch. Friction between them holds the sediment together, so it can ' +
+          'carry the weight of a building.',
+        enter(tl, e) { tl.to(e.touchLab, { opacity: 1, duration: .5 }); }
+      },
+      {
+        title: 'The shaking raises the water pressure',
+        caption: 'Seismic waves shake the ground. Loose, saturated sediment amplifies the ' +
+          'shaking, and the pressure of the water in the pore spaces rises.',
+        enter(tl, e) {
+          tl.to([e.ground, e.houseShake], { x: 7, duration: .06, repeat: 13, yoyo: true, ease: 'sine.inOut' });
+          tl.to(e.gaugeFill, { attr: { y: 70, height: 175 }, duration: .9 }, '<');
+        }
+      },
+      {
+        title: 'The grains lose contact',
+        caption: 'Water now surrounds every grain. There is no grain-to-grain contact, so ' +
+          'there is no friction to hold them, and the sediment flows like a liquid.',
+        enter(tl, e) {
+          tl.to(e.touchLab, { opacity: 0, duration: .3 });
+          tl.to(e.apartLab, { opacity: 1, duration: .4 }, '<');
+          e.grains.forEach((g, i) => {
+            tl.to(g, { attr: { transform: 'translate(' + e.spread[i][0] + ',' + e.spread[i][1] + ')' },
+              duration: .9, ease: 'power1.out' }, i ? '<' : '>');
+          });
+        }
+      },
+      {
+        title: 'Buildings sink and tilt',
+        caption: 'The ground can no longer carry the weight. Buildings sink and tilt, and ' +
+          'water and sand are forced up to the surface as sand boils.',
+        enter(tl, e) {
+          tl.to(e.house, { attr: { transform: e.tilt }, duration: 1.3, ease: 'power2.in' });
+          tl.fromTo(e.boil, { opacity: 0, scale: .3, svgOrigin: '470 330' }, { opacity: 1, scale: 1, duration: .7 }, '-=.6');
+        }
+      },
+      {
+        title: 'The shaking stops',
+        caption: 'When the shaking stops, the water pressure falls and the soil becomes ' +
+          'solid again. Whatever sank or tilted stays that way.',
+        enter(tl, e) {
+          tl.to(e.gaugeFill, { attr: { y: 210, height: 35 }, duration: .8 });
+          tl.to(e.apartLab, { opacity: 0, duration: .3 }, '<');
+          tl.to(e.solidLab, { opacity: 1, duration: .4 }, '<.2');
+          e.grains.forEach((g) => {
+            tl.to(g, { attr: { transform: 'translate(0,0)' }, duration: .8, ease: 'power1.in' }, '<');
+          });
+        }
+      }
+    ]
+  };
+
+  /* ---- 13. A tsunami, from the seabed to the shore ---- */
+  SIMS.tsunami = {
+    title: 'A tsunami: from the seabed to the shore',
+    plate: 'p-tsunami',
+    /* The plate shows the whole journey at once: the uplift, the long low
+       wave far out, the tall wave over the shelf and the way to high ground. */
+    plateFrame(e) {
+      ['lab1', 'lab2', 'lab3', 'lab4', 'lab5', 'runup'].forEach((k) => e[k].setAttribute('opacity', '0'));
+    },
+    reducedFrame(e) {
+      ['lab1', 'lab2', 'lab3', 'lab4', 'deepWave'].forEach((k) => e[k].setAttribute('opacity', '0'));
+      e.shallows.setAttribute('opacity', '1');
+    },
+    build() {
+      const s = scene({ label: 'A cross-section from the deep ocean to the coast. The edge of the overriding plate springs up and lifts the water; a long, low wave crosses the ocean, slows and grows over the shallow shelf, the sea withdraws from the shore, and the wave surges inland. People move to high ground.' });
+      const els = {};
+      const SEA = 200;
+
+      s.appendChild(svg('rect', { x: 0, y: 0, width: 1000, height: 580, fill: '#E6EDF6' }));
+      s.appendChild(sky(SEA));
+
+      /* the sea, stopping where the shallows begin */
+      s.appendChild(svg('path', { d: 'M0,' + SEA + 'L690,' + SEA + 'L690,341L560,480L200,500L200,525L0,515Z', fill: 'url(#tm-sea)' }));
+      /* the shelf water carries on the open sea's shading, so it reads as one sea */
+      s.querySelector('defs').insertAdjacentHTML('beforeend',
+        '<linearGradient id="tm-tsu-shelf" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#DCEBF8"/><stop offset="1" stop-color="#C6DCF1"/></linearGradient>');
+      els.shallows = svg('g');
+      els.shallows.appendChild(svg('path', { d: 'M689,' + SEA + 'L820,' + SEA + 'L700,330L689,342Z', fill: 'url(#tm-tsu-shelf)' }));
+      /* the sea surface, drawn as a line so the sea reads clearly against the sky */
+      els.shallows.appendChild(svg('line', { x1: 689, y1: SEA, x2: 820, y2: SEA, stroke: C.navy, 'stroke-width': '2' }));
+      s.appendChild(els.shallows);
+      s.appendChild(svg('line', { x1: 0, y1: SEA, x2: 690, y2: SEA, stroke: C.navy, 'stroke-width': '2' }));
+
+      /* subducting oceanic plate and the overriding plate */
+      s.appendChild(slab([[0, 515], [200, 525], [1000, 700], [1000, 760], [200, 575], [0, 565]], 'oceanic'));
+      s.appendChild(slab([[420, 494], [560, 480], [700, 330], [820, SEA], [900, SEA], [958, 112], [1000, 108],
+        [1000, 700], [420, 573]], 'continental'));
+      els.block = slab([[200, 500], [420, 494], [420, 573], [200, 525]], 'continental');
+      s.appendChild(els.block);
+      s.appendChild(label(90, 548, 'OCEANIC PLATE', { colour: '#fff', size: 13, anchor: 'start' }));
+
+      /* the town and the high ground */
+      [[836, 176], [866, 170]].forEach((p) => {
+        s.appendChild(svg('rect', { x: p[0], y: p[1], width: 22, height: SEA - p[1], fill: '#F4F6FA', stroke: C.ink, 'stroke-width': '1.6' }));
+        s.appendChild(svg('path', { d: 'M' + (p[0] - 3) + ',' + p[1] + 'L' + (p[0] + 11) + ',' + (p[1] - 12) + 'L' + (p[0] + 25) + ',' + p[1] + 'Z', fill: C.magma, stroke: C.ink, 'stroke-width': '1.4' }));
+      });
+
+      /* a ship far out at sea */
+      els.ship = svg('g');
+      els.ship.appendChild(svg('path', { d: 'M470,192 L520,192 L512,203 L478,203 Z', fill: C.navy }));
+      els.ship.appendChild(svg('rect', { x: 488, y: 180, width: 14, height: 12, fill: '#F4F6FA', stroke: C.navy, 'stroke-width': '1.4' }));
+
+      /* the seabed jumps */
+      els.up = hidden(svg('g', { color: C.ink }));
+      els.up.appendChild(svg('line', { x1: 310, y1: 470, x2: 310, y2: 420, stroke: C.ink, 'stroke-width': '5', 'marker-end': 'url(#tm-arrow)' }));
+      s.appendChild(els.up);
+
+      /* the waves */
+      /* an open path: only the wave's top is outlined, so it sits on the sea surface */
+      let dd = 'M-200,0';
+      for (let x = -200; x <= 200; x += 8) dd += 'L' + x + ',' + (-13 * Math.exp(-Math.pow(x / 70, 2))).toFixed(1);
+      els.deepWave = hidden(svg('path', { d: dd, fill: '#BCD7F0', stroke: C.navy, 'stroke-width': '2', transform: 'translate(400,200) scale(1,1)' }));
+      s.appendChild(els.deepWave);
+      s.appendChild(els.ship); /* the ship rides on top of the passing wave */
+
+      els.coastWave = hidden(svg('path', {
+        d: 'M-110,4 C-70,2 -40,-30 -6,-62 C10,-76 34,-74 44,-58 C30,-60 22,-50 30,-36 C40,-18 60,-4 80,4 Z',
+        fill: '#9CC3E8', stroke: C.navy, 'stroke-width': '2.4', transform: 'translate(700,200) scale(1,1)' }));
+      s.appendChild(els.coastWave);
+
+      els.runup = hidden(svg('path', { d: 'M780,200 C800,158 846,150 880,152 C902,154 918,170 930,182 L920,200 Z',
+        fill: '#9CC3E8', stroke: C.navy, 'stroke-width': '2.4', opacity: '.92' }));
+      s.appendChild(els.runup);
+
+      els.evac = svg('path', { d: 'M880,192 Q920,180 960,120', fill: 'none', stroke: '#E4A11B', 'stroke-width': '5',
+        'stroke-linecap': 'round', color: '#E4A11B', 'marker-end': 'url(#tm-arrow)' });
+      s.appendChild(els.evac);
+      s.appendChild(label(990, 92, 'HIGH GROUND', { colour: C.ink, size: 14, anchor: 'end', halo: true }));
+
+      els.lab1 = hidden(label(310, 62, 'THE SEABED SPRINGS UP AND LIFTS THE WATER', { colour: C.ink, size: 15, halo: true }));
+      els.lab2 = hidden(label(560, 120, 'UNDER 1 m HIGH, 100–700 km LONG', { colour: C.navy, size: 15, halo: true }));
+      els.lab3 = hidden(label(620, 62, 'IN SHALLOW WATER IT SLOWS AND GROWS', { colour: C.navy, size: 15, halo: true }));
+      els.lab4 = hidden(label(860, 128, 'THE SEA PULLS BACK', { colour: C.magma, size: 15, halo: true, leadTo: [770, 236], leadColour: C.magma }));
+      els.lab5 = hidden(label(700, 62, 'UP TO 30 m — GET TO HIGH GROUND', { colour: C.magma, size: 15, halo: true }));
+      ['lab1', 'lab2', 'lab3', 'lab4', 'lab5'].forEach((k) => s.appendChild(els[k]));
+
+      els.svg = s;
+      return els;
+    },
+    stages: [
+      {
+        title: 'The seabed springs up',
+        caption: 'At a destructive margin, the edge of the overriding plate is dragged down as ' +
+          'the other plate subducts. In a large earthquake it springs back up, lifting the ' +
+          'whole column of water above it.',
+        enter(tl, e) {
+          tl.fromTo(e.block, { attr: { transform: 'translate(0,16)' } }, { attr: { transform: 'translate(0,0)' }, duration: .35, ease: 'back.out(3)' });
+          tl.to([e.up, e.lab1], { opacity: 1, duration: .4 }, '<');
+          tl.set(e.deepWave, { opacity: 1 }, '<');
+          tl.fromTo(e.deepWave, { attr: { transform: 'translate(310,200) scale(1,0.1)' } },
+            { attr: { transform: 'translate(310,200) scale(1,1)' }, duration: .8 }, '<');
+        }
+      },
+      {
+        title: 'A long, low wave crosses the ocean',
+        caption: 'The waves spread out at 500–950 km per hour. In deep water the wave is often ' +
+          'less than 1 m high, with a wavelength of 100–700 km, so ships far out at sea hardly ' +
+          'notice it pass.',
+        enter(tl, e) {
+          tl.to([e.up, e.lab1], { opacity: 0, duration: .3 });
+          tl.to(e.lab2, { opacity: 1, duration: .4 }, '<');
+          tl.to(e.deepWave, { attr: { transform: 'translate(560,200) scale(1,1)' }, duration: 2, ease: 'none' }, '<');
+          tl.to(e.ship, { y: -10, duration: .5, yoyo: true, repeat: 1, ease: 'sine.inOut' }, '-=1.4');
+        }
+      },
+      {
+        title: 'It slows and grows in shallow water',
+        caption: 'As the water gets shallower, friction with the seabed slows the front of the ' +
+          'wave. The water behind catches up and piles up, and the wave can grow to 30 m.',
+        enter(tl, e) {
+          tl.to([e.deepWave, e.lab2], { opacity: 0, duration: .5 });
+          tl.set(e.coastWave, { opacity: 1 }, '<');
+          tl.fromTo(e.coastWave, { attr: { transform: 'translate(640,200) scale(1.8,0.2)' } },
+            { attr: { transform: 'translate(700,200) scale(1,1)' }, duration: 1.4, ease: 'power1.in' }, '<');
+          tl.to(e.lab3, { opacity: 1, duration: .4 }, '-=.6');
+        }
+      },
+      {
+        title: 'The sea pulls back',
+        caption: 'Often the first sign is the water withdrawing from the shore. That is the ' +
+          'moment to move to high ground: the first great wave arrives 5 to 30 minutes later.',
+        enter(tl, e) {
+          tl.to(e.lab3, { opacity: 0, duration: .3 });
+          tl.to(e.shallows, { opacity: 0, duration: 1 }, '<');
+          tl.to(e.lab4, { opacity: 1, duration: .4 }, '<.4');
+        }
+      },
+      {
+        title: 'The wave surges inland',
+        caption: 'The wave floods hundreds of metres inland, and several more may follow. ' +
+          'Do not go back after the first wave: get away from the sea and on to high ground.',
+        enter(tl, e) {
+          tl.to(e.lab4, { opacity: 0, duration: .3 });
+          tl.to(e.coastWave, { attr: { transform: 'translate(760,200) scale(1,1)' }, duration: .8, ease: 'power2.in' }, '<');
+          tl.to(e.shallows, { opacity: 1, duration: .5 }, '-=.3');
+          tl.to(e.coastWave, { opacity: 0, duration: .3 });
+          tl.set(e.runup, { opacity: .92 }, '<');
+          tl.fromTo(e.runup, { scaleX: .1, svgOrigin: '780 200' }, { scaleX: 1, duration: .9, ease: 'power1.out' }, '<');
+          tl.to(e.lab5, { opacity: 1, duration: .4 }, '<.3');
+          tl.fromTo(e.evac, { opacity: .2 }, { opacity: 1, duration: .3, repeat: 4, yoyo: true }, '<');
         }
       }
     ]
