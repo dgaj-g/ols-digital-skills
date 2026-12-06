@@ -1940,7 +1940,19 @@
       tl.seek(restAt(0));
       scrub.value = String(Math.round(tl.progress() * 1000));
       fresh = true;
+      fitCaption();
       setStage(0, true);
+      window.addEventListener('resize', fitCaption);
+    }
+
+    /* hold the caption at its tallest stage so Play and Step on never move under the pointer */
+    function fitCaption() {
+      const keep = Math.max(0, current);
+      capBox.style.minHeight = '';
+      let tallest = 0;
+      def.stages.forEach((_, i) => { setStage(i, false); tallest = Math.max(tallest, capBox.offsetHeight); });
+      if (tallest) capBox.style.minHeight = tallest + 'px';
+      setStage(keep, false);
     }
 
     let fresh = false;
