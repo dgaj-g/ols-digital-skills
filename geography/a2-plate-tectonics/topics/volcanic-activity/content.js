@@ -974,6 +974,7 @@ window.OLS_A2PT_TOPICS.push({
 
         { type: 'sequence', title: 'New Zealand\'s alert levels',
           prompt: 'Put the levels in order from 0 (lowest) to 5 (highest).',
+          startAt: 0,
           items: [
             'No volcanic unrest',
             'Minor volcanic unrest',

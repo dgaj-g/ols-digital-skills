@@ -637,6 +637,8 @@
       single: true,
       buildZones: (body) => {
         seqEl = el('div', 'seq');
+        /* a scale that starts at 0 (alert levels) numbers its slots from 0 */
+        if (typeof b.startAt === 'number') seqEl.style.counterReset = 'sq ' + (b.startAt - 1);
         items.forEach((_, i) => {
           const slot = el('div', 'seq-slot');
           slot.dataset.pos = String(i);
