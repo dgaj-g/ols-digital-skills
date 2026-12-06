@@ -800,7 +800,10 @@
         console.error('Block failed to render', b.type, i, err);
         return;
       }
-      if (node) host.appendChild(node);
+      if (node) {
+        if (node.nodeType === 1) node.dataset.bi = i; // search results jump to this block
+        host.appendChild(node);
+      }
     });
   }
 
@@ -1002,13 +1005,15 @@
   /* ---------- Search ---------- */
 
   let searchIndex = null;
+  let jumpTo = null; // block index a search result asked for, used once by the next render
   function buildSearchIndex() {
     if (searchIndex) return searchIndex;
     const idx = [];
     if (!topic) return (searchIndex = idx);
     TOPICS.forEach((tp) => tp.chapters.forEach((ch) => {
       idx.push({ ch, label: ch.title, kind: 'Chapter', text: ch.title + ' ' + (ch.subtitle || '') });
-      (ch.blocks || []).forEach((b) => {
+      (ch.blocks || []).forEach((b, bi) => {
+        const n0 = idx.length;
         /* PROMPT-SIDE TEXT ONLY — never index answers (see AUTHORING.md rule 3) */
         if (b.type === 'heading') idx.push({ ch, label: b.text, kind: 'Section', text: b.text });
         else if (b.type === 'text') idx.push({ ch, label: strip(b.html).slice(0, 90), kind: 'Notes', text: strip(b.html) });
@@ -1019,6 +1024,7 @@
         else if (b.type === 'sim') idx.push({ ch, label: b.title, kind: 'Animation', text: b.title + ' ' + (b.caption || '') });
         else if (b.type === 'diagram') idx.push({ ch, label: b.caption || b.id, kind: 'Diagram', text: (b.caption || '') });
         else if (b.type === 'examq' || b.type === 'marker') idx.push({ ch, label: strip(b.question).slice(0, 90), kind: 'Exam question', text: strip(b.question) });
+        for (let k = n0; k < idx.length; k++) idx[k].bi = bi;
       });
     }));
     return (searchIndex = idx);
@@ -1067,7 +1073,7 @@
           '<span class="hit-ch">' + (TOPICS.length > 1
             ? 'Vol ' + volNum(topicOfChapter(h.ch.id)) + ' · ' : '') +
           esc(h.ch.num + '. ' + h.ch.title) + '</span>';
-        b.addEventListener('click', () => { close(); go('#/ch/' + h.ch.id); });
+        b.addEventListener('click', () => { close(); jumpTo = h.kind === 'Chapter' ? null : h.bi; go('#/ch/' + h.ch.id); });
         results.appendChild(b);
       });
     }
@@ -1138,6 +1144,14 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
     const h1 = main.querySelector('h1');
     if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+    // a search result lands on the block it named, not the top of a long chapter
+    const target = m && jumpTo != null ? main.querySelector('[data-bi="' + jumpTo + '"]') : null;
+    jumpTo = null;
+    if (target) {
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 100, behavior: 'instant' });
+      target.classList.add('search-landed');
+      setTimeout(() => target.classList.remove('search-landed'), 2200);
+    }
   }
 
   window.addEventListener('hashchange', render);
