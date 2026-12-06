@@ -155,7 +155,7 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'Epicentre = the point on the surface directly above the focus.',
             options: [
               { text: 'The point on the surface directly above the focus', correct: true, why: 'Correct — the focus is underground; the epicentre is the surface point above it.' },
-              { text: 'The point underground where the rock breaks', why: 'That is the focus.' },
+              { text: 'The point deep underground where the rock first breaks apart', why: 'That is the focus.' },
               { text: 'The place where the most damage happens', why: 'Damage often depends on the ground and the buildings, not just distance from the epicentre.' },
               { text: 'The line of the fault on the surface', why: 'The fault is the fracture; the epicentre is a single point.' }
             ] },
@@ -166,7 +166,7 @@ window.OLS_A2PT_TOPICS.push({
               { text: 'The waves lose energy travelling up through more rock', correct: true, why: 'Yes — the deeper the focus, the less energy is left when the waves reach the surface.' },
               { text: 'Deep earthquakes only happen in empty areas', why: 'Depth has nothing to do with how many people live above.' },
               { text: 'Deep earthquakes release no S waves', why: 'All earthquakes release P, S and L waves.' },
-              { text: 'Deep earthquakes only happen at constructive margins', why: 'Deep foci are found in the Benioff zone at destructive margins.' }
+              { text: 'Deep earthquakes only ever happen at constructive margins', why: 'Deep foci are found in the Benioff zone at destructive margins.' }
             ] },
           { type: 'mcq',
             stem: 'At which kind of margin are earthquake foci found at shallow, intermediate and deep levels?',
@@ -332,7 +332,7 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'Observed impact on people and buildings, in 12 levels.',
             options: [
               { text: 'The observed impact on people and buildings', correct: true, why: 'Yes — I is barely felt; XII is total damage.' },
-              { text: 'The energy released when the rock breaks', why: 'That is the Richter scale.' },
+              { text: 'The total energy released when the rock breaks at the focus', why: 'That is the Richter scale.' },
               { text: 'How far below the surface the focus lies', why: 'Neither scale measures depth.' },
               { text: 'How fast the P waves travel through rock', why: 'Wave speed is not a scale of earthquake size.' }
             ] }
@@ -605,7 +605,7 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'The water pressure rises and the grains lose contact, so friction no longer holds them.',
             options: [
               { text: 'The water pressure rises and the grains lose contact with each other', correct: true, why: 'Correct — with no grain-to-grain contact there is no friction to hold the sediment together.' },
-              { text: 'Friction heats the grains until they melt and run like a liquid', why: 'Nothing melts. The grains are still there; they just stop touching.' },
+              { text: 'Friction heats the grains until they melt and run off like a liquid', why: 'Nothing melts. The grains are still there; they just stop touching.' },
               { text: 'The water drains away, so the dry grains crumble and slide', why: 'The opposite — the water surrounds every grain.' },
               { text: 'The shaking presses the grains more tightly against each other', why: 'Tighter grains would make the ground stronger, not weaker.' }
             ] },
@@ -755,7 +755,7 @@ window.OLS_A2PT_TOPICS.push({
               { text: 'Friction with the shallow seabed slows the front, so the water piles up', correct: true, why: 'Yes — the wavelength shortens and the height rises.' },
               { text: 'Strong onshore winds push the water higher as it nears the beach', why: 'A tsunami is driven by the earthquake, not the wind.' },
               { text: 'A second earthquake near the shore adds more water to the wave', why: 'One earthquake is enough. The shape of the seabed does the rest.' },
-              { text: 'The shallow water warms up in the sun and expands, raising the wave', why: 'Temperature plays no part.' }
+              { text: 'The shallow water warms up in the sun and expands, raising the wave higher', why: 'Temperature plays no part.' }
             ] },
           { type: 'mcq',
             stem: 'In 2004, why did so many people on Indian Ocean coasts die?',
@@ -895,7 +895,7 @@ window.OLS_A2PT_TOPICS.push({
             options: [
               { text: 'Stressed rocks expand and open microcracks, letting gas out', correct: true, why: 'Yes — that is why radon in well water, as at Kobe, was watched.' },
               { text: 'Magma rises under the fault and gives off gas as it cools', why: 'That is a volcanic warning sign, not dilation.' },
-              { text: 'The sea level falls, so gas trapped in coastal rock escapes', why: 'Sea level is not part of dilation theory.' },
+              { text: 'The sea level falls, so gas trapped in the coastal rock can escape', why: 'Sea level is not part of dilation theory.' },
               { text: 'Animals sense danger and dig, disturbing gas in the soil', why: 'Animal behaviour is one of the less scientific signs.' }
             ] },
           { type: 'mcq',
@@ -903,7 +903,7 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'It is the time between detecting a quake at sea and the shaking reaching the coast.',
             options: [
               { text: 'It only comes after the earthquake has already started at sea', correct: true, why: 'Correct — it is detection, not prediction.' },
-              { text: 'It is a long-term forecast made years before the earthquake', why: 'A minute is far too short to be a long-range forecast.' },
+              { text: 'It is a long-term forecast made many years before the earthquake', why: 'A minute is far too short to be a long-range forecast.' },
               { text: 'It is based on watching for strange animal behaviour first', why: 'It is based on instruments detecting the real earthquake.' },
               { text: 'The system only works for volcanoes, not for earthquakes', why: 'It is an earthquake warning.' }
             ] }
@@ -1142,7 +1142,7 @@ window.OLS_A2PT_TOPICS.push({
             options: [
               { text: 'It separates the building from its foundation on bearings', correct: true, why: 'Correct — rubber and lead bearings let the ground move beneath it.' },
               { text: 'It digs the foundations deeper into bedrock', why: 'Deeper foundations help on liquefiable ground, but that is not base isolation.' },
-              { text: 'It makes the building heavier so it cannot move', why: 'Heavy buildings, especially heavy roofs, are more dangerous.' },
+              { text: 'It makes the building much heavier so the shaking cannot move it', why: 'Heavy buildings, especially heavy roofs, are more dangerous.' },
               { text: 'It warns people to leave before the quake', why: 'That is preparation, not protection.' }
             ] },
           { type: 'mcq',
@@ -1356,7 +1356,7 @@ window.OLS_A2PT_TOPICS.push({
             options: [
               { text: 'The first wave estimate was 3–4 m, so they trusted the sea walls', correct: true, why: 'Yes — and power cuts meant some never heard the warning at all.' },
               { text: 'No tsunami warning was ever issued to the towns on the coast', why: 'A warning went out 3 minutes after the quake.' },
-              { text: 'The tsunami arrived on the coast before the shaking even started', why: 'The shaking came first; the waves took up to an hour.' },
+              { text: 'The tsunami arrived on the coast before the shaking had even started', why: 'The shaking came first; the waves took up to an hour.' },
               { text: 'There was no high ground anywhere near the coastal towns', why: 'Firemen were sending people to high ground.' }
             ] },
           { type: 'mcq',
@@ -1365,7 +1365,7 @@ window.OLS_A2PT_TOPICS.push({
             options: [
               { text: 'It may disrupt marine ecosystems and local fisheries', correct: true, why: 'Correct — and nearly 90% of the old walls on the north-east coast were damaged.' },
               { text: 'It is lower than the old walls it replaced', why: 'It will stand over 12 m in places.' },
-              { text: 'It only protects Tokyo and not the north-east coast', why: 'It will run for 400 km along the coast.' },
+              { text: 'It only protects Tokyo and not the towns of the north-east coast', why: 'It will run for 400 km along the coast.' },
               { text: 'No sea wall has ever protected any village in Japan', why: 'The wall at Fudai did protect its village.' }
             ] }
         ] }
