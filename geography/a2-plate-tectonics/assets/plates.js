@@ -485,13 +485,19 @@
 
     const topic = window.TM.topic();
     const chapters = topic ? topic.chapters : [];
+    const inVol = (p) => chapters.some((c) => c.id === p.chapter);
+    const volPlates = PLATES.filter(inVol);
+    head.querySelector('.contents-sub').textContent =
+      volPlates.filter((p) => Store.plateIsMastered(p.id)).length + ' of ' + volPlates.length +
+      ' plates mastered — clear the room before the exam';
+    v.appendChild(window.TM.volumeTabs('#/plates'));
     const filters = window.TM.el('div', 'plate-filters');
     let active = 'all';
     const grid = window.TM.el('div', 'plate-grid');
 
     function draw() {
       grid.innerHTML = '';
-      PLATES.filter((p) => active === 'all' || p.chapter === active).forEach((p) => {
+      volPlates.filter((p) => active === 'all' || p.chapter === active).forEach((p) => {
         const card = window.TM.el('button', 'plate-card');
         card.type = 'button';
         const thumb = window.TM.el('div', 'plate-thumb');
@@ -512,7 +518,7 @@
       });
     }
 
-    const opts = [{ id: 'all', label: 'Every plate' }].concat(
+    const opts = [{ id: 'all', label: 'Every plate in this volume' }].concat(
       chapters.filter((c) => PLATES.some((p) => p.chapter === c.id))
         .map((c) => ({ id: c.id, label: c.title })));
     opts.forEach((o) => {

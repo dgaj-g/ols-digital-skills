@@ -36,6 +36,9 @@
     markVisited(chId) { chapter(chId).visited = true; save(); },
     lastLoc() { return state.lastLoc; },
     setLoc(loc) { state.lastLoc = loc; save(); },
+    /* which volume (topic id) the reader last opened */
+    vol() { return state.vol || null; },
+    setVol(id) { state.vol = id; save(); },
 
     /* activity completion — key is `${chapterId}:${blockIndex}` */
     isDone(chId, key) { return !!chapter(chId).done[key]; },

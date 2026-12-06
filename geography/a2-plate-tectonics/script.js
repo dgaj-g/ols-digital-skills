@@ -77,10 +77,32 @@
 
   /* ---------- topic / chapter model ---------- */
 
-  const topic = TOPICS[0] || null;
+  /* Several volumes (topics) can be registered. `topic` is the volume the
+     reader is in now; chapter ids are unique across the whole atlas, so a
+     chapter link always knows which volume it belongs to. */
+  function topicById(id) { return TOPICS.find((t) => t.id === id) || null; }
+  function topicOfChapter(id) {
+    return TOPICS.find((t) => t.chapters.some((c) => c.id === id)) || null;
+  }
+  let topic = topicById(Store.vol()) ||
+    (Store.lastLoc() && topicOfChapter(Store.lastLoc())) || TOPICS[0] || null;
+  function setTopic(t) {
+    if (!t || t === topic) return;
+    topic = t;
+    Store.setVol(t.id);
+    searchIndex = null;
+  }
+  const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
+  function volNum(t) { return ROMAN[(t.num || TOPICS.indexOf(t) + 1) - 1] || String(t.num); }
+  /* Volume I keeps its original spec keys ("i", "ii"…) so saved ticks survive */
+  function specKey(sp) { return topic === TOPICS[0] ? sp.id : topic.id + ':' + sp.id; }
 
   function chapterById(id) {
-    return topic ? topic.chapters.find((c) => c.id === id) : null;
+    for (let i = 0; i < TOPICS.length; i++) {
+      const c = TOPICS[i].chapters.find((ch) => ch.id === id);
+      if (c) return c;
+    }
+    return null;
   }
   function activityKeys(ch) {
     const keys = [];
@@ -108,6 +130,26 @@
   }
   window.TM.chapterById = chapterById;
   window.TM.topic = () => topic;
+  window.TM.topics = () => TOPICS;
+  window.TM.topicOfChapter = topicOfChapter;
+  window.TM.setTopic = (id) => setTopic(topicById(id));
+  window.TM.volNum = volNum;
+  /* Volume tabs for the atlas-wide rooms (Plate Room, Folio). Hidden when
+     only one volume is registered. */
+  window.TM.volumeTabs = (route) => {
+    const row = el('div', 'vol-tabs');
+    if (TOPICS.length < 2) return row;
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'Choose a volume');
+    TOPICS.forEach((t) => {
+      const b = el('button', 'vol-tab', 'Volume ' + volNum(t) + ' · ' + esc(t.volumeName || t.title));
+      b.type = 'button';
+      b.setAttribute('aria-pressed', t === topic ? 'true' : 'false');
+      b.addEventListener('click', () => { setTopic(t); go(route); });
+      row.appendChild(b);
+    });
+    return row;
+  };
 
   function refreshChrome() {
     const fill = document.getElementById('tm-ribbon-fill');
@@ -778,20 +820,30 @@
 
     /* Frontispiece */
     const fr = el('div', 'frontis');
-    fr.appendChild(window.TM_DIAGRAMS.frontispiece());
-    fr.appendChild(el('span', 'frontis-cap', 'Simplified — plate boundaries shown schematically'));
-    v.appendChild(fr);
-    v.appendChild(window.TM_DIAGRAMS.frontispieceLegend((chId) => go('#/ch/' + chId)));
+    if (topic.frontis && topic.frontis.kind === 'volcanoes') {
+      fr.appendChild(window.TM_DIAGRAMS.volcanoFrontispiece(topic.frontis.points));
+      fr.appendChild(el('span', 'frontis-cap', esc(topic.frontis.caption || '')));
+      v.appendChild(fr);
+      v.appendChild(window.TM_DIAGRAMS.volcanoLegend(topic.frontis.points,
+        (chId) => go('#/ch/' + chId)));
+    } else {
+      fr.appendChild(window.TM_DIAGRAMS.frontispiece());
+      fr.appendChild(el('span', 'frontis-cap', 'Simplified — plate boundaries shown schematically'));
+      v.appendChild(fr);
+      v.appendChild(window.TM_DIAGRAMS.frontispieceLegend((chId) => go('#/ch/' + chId)));
+    }
 
     const head = el('div', 'contents-head');
-    head.innerHTML = '<h1 class="tm-h">' + esc(topic.title) + '</h1>' +
+    head.innerHTML = (TOPICS.length > 1
+      ? '<p class="tm-strap">Volume ' + volNum(topic) + '</p>' : '') +
+      '<h1 class="tm-h">' + esc(topic.title) + '</h1>' +
       '<p class="contents-sub">' + esc(topic.strap || '') + '</p>';
     v.appendChild(head);
 
     /* Resume */
     const last = Store.lastLoc();
     const lastCh = last && chapterById(last);
-    if (lastCh && chapterProgress(lastCh) < 1) {
+    if (lastCh && topic.chapters.indexOf(lastCh) >= 0 && chapterProgress(lastCh) < 1) {
       const r = el('div', 'resume');
       r.innerHTML = '<div><div class="resume-label">You were reading</div>' +
         '<div class="resume-title">' + esc(lastCh.num + '. ' + lastCh.title) + '</div></div>';
@@ -823,11 +875,11 @@
         btn.dataset.level = String(lvl);
         btn.title = label;
         btn.setAttribute('aria-label', label);
-        btn.setAttribute('aria-pressed', Store.specLevel(sp.id) === lvl ? 'true' : 'false');
+        btn.setAttribute('aria-pressed', Store.specLevel(specKey(sp)) === lvl ? 'true' : 'false');
         btn.addEventListener('click', () => {
-          const cur = Store.specLevel(sp.id);
+          const cur = Store.specLevel(specKey(sp));
           const next = cur === lvl ? 0 : lvl;
-          Store.setSpec(sp.id, next);
+          Store.setSpec(specKey(sp), next);
           rag.querySelectorAll('button').forEach((n) => {
             n.setAttribute('aria-pressed',
               Number(n.dataset.level) === next ? 'true' : 'false');
@@ -863,20 +915,27 @@
     });
     v.appendChild(ol);
 
-    /* Volume spines */
+    /* Volume spines — every registered volume opens; the rest are in press */
     const spines = el('div', 'spines');
     const vols = [
-      { n: 'I', name: topic.volumeName || 'Margins & Landforms', live: true },
-      { n: 'II', name: 'Volcanic Activity & Response', live: false },
-      { n: 'III', name: 'Earthquake Activity & Response', live: false }
+      { n: 'I', name: 'Margins & Landforms' },
+      { n: 'II', name: 'Volcanic Activity & its Management' },
+      { n: 'III', name: 'Earthquake Activity & its Management' }
     ];
     vols.forEach((vol, i) => {
-      const live = i < TOPICS.length;
-      const d = el('div', 'spine ' + (live ? 'spine-live' : 'spine-soon'));
+      const t = TOPICS[i] || null;
+      const here = t === topic;
+      const d = el(t ? 'button' : 'div', 'spine ' + (t ? 'spine-live' : 'spine-soon') +
+        (here ? ' spine-here' : ''));
       d.innerHTML = '<span class="spine-vol">Volume ' + vol.n + '</span>' +
-        '<span class="spine-name">' + esc(vol.name) + '</span>' +
-        '<span class="spine-state">' + (live ? 'In this atlas' : 'In press') + '</span>';
-      if (!live) d.setAttribute('aria-hidden', 'true');
+        '<span class="spine-name">' + esc((t && t.volumeName) || vol.name) + '</span>' +
+        '<span class="spine-state">' + (here ? 'You are reading this'
+          : t ? 'Open this volume →' : 'In press') + '</span>';
+      if (t) {
+        d.type = 'button';
+        if (here) d.setAttribute('aria-current', 'true');
+        d.addEventListener('click', () => go('#/vol/' + t.id));
+      } else d.setAttribute('aria-hidden', 'true');
       spines.appendChild(d);
     });
     v.appendChild(spines);
@@ -887,6 +946,7 @@
   function viewChapter(id) {
     const ch = chapterById(id);
     if (!ch) return viewContents();
+    setTopic(topicOfChapter(ch.id));
     Store.markVisited(ch.id);
     Store.setLoc(ch.id);
 
@@ -894,7 +954,8 @@
     const head = el('div', 'ch-head');
     head.innerHTML =
       '<span class="ch-bignum">' + String(ch.num).padStart(2, '0') + '</span>' +
-      '<span class="ch-titles"><p class="tm-strap">' + esc(ch.subtitle || '') + '</p>' +
+      '<span class="ch-titles"><p class="tm-strap">' +
+      (TOPICS.length > 1 ? 'Volume ' + volNum(topic) + ' · ' : '') + esc(ch.subtitle || '') + '</p>' +
       '<h1 class="tm-h">' + esc(ch.title) + '</h1>' +
       '<span class="ch-chips">' + (ch.specIds || []).map((s) =>
         '<span class="chip">Spec (' + esc(s) + ')</span>').join('') + '</span></span>' +
@@ -937,7 +998,7 @@
     if (searchIndex) return searchIndex;
     const idx = [];
     if (!topic) return (searchIndex = idx);
-    topic.chapters.forEach((ch) => {
+    TOPICS.forEach((tp) => tp.chapters.forEach((ch) => {
       idx.push({ ch, label: ch.title, kind: 'Chapter', text: ch.title + ' ' + (ch.subtitle || '') });
       (ch.blocks || []).forEach((b) => {
         /* PROMPT-SIDE TEXT ONLY — never index answers (see AUTHORING.md rule 3) */
@@ -949,9 +1010,9 @@
         else if (b.type === 'data') (b.facts || []).forEach((f) => idx.push({ ch, label: f.label, kind: 'Figure', text: f.label + ' ' + f.value + ' ' + (f.detail || '') }));
         else if (b.type === 'sim') idx.push({ ch, label: b.title, kind: 'Animation', text: b.title + ' ' + (b.caption || '') });
         else if (b.type === 'diagram') idx.push({ ch, label: b.caption || b.id, kind: 'Diagram', text: (b.caption || '') });
-        else if (b.type === 'examq') idx.push({ ch, label: strip(b.question).slice(0, 90), kind: 'Exam question', text: strip(b.question) });
+        else if (b.type === 'examq' || b.type === 'marker') idx.push({ ch, label: strip(b.question).slice(0, 90), kind: 'Exam question', text: strip(b.question) });
       });
-    });
+    }));
     return (searchIndex = idx);
   }
   function strip(html) {
@@ -995,7 +1056,9 @@
         b.type = 'button';
         b.innerHTML = '<span class="hit-kind">' + esc(h.kind) + '</span>' +
           '<span class="hit-label">' + esc(h.label) + '</span>' +
-          '<span class="hit-ch">' + esc(h.ch.num + '. ' + h.ch.title) + '</span>';
+          '<span class="hit-ch">' + (TOPICS.length > 1
+            ? 'Vol ' + volNum(topicOfChapter(h.ch.id)) + ' · ' : '') +
+          esc(h.ch.num + '. ' + h.ch.title) + '</span>';
         b.addEventListener('click', () => { close(); go('#/ch/' + h.ch.id); });
         results.appendChild(b);
       });
@@ -1042,6 +1105,10 @@
       const ch = chapterById(decodeURIComponent(m[1]));
       view = viewChapter(decodeURIComponent(m[1]));
       if (ch) title = ch.title + ' · Terra Mobilis';
+    } else if (/^#\/vol\//.test(h)) {
+      setTopic(topicById(decodeURIComponent(h.slice(6))));
+      view = viewContents();
+      title = topic.title + ' · Terra Mobilis';
     } else if (h === '#/plates') {
       view = window.TM_PLATES.gallery();
       title = 'The Plate Room · Terra Mobilis';

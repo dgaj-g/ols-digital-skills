@@ -144,8 +144,7 @@
     });
 
     /* the mechanism node — locked until the forces chapter is done */
-    const forcesCh = (window.TM.topic().chapters || [])
-      .find((c) => c.id === 'forces');
+    const forcesCh = window.TM.chapterById('forces');
     const unlocked = forcesCh
       ? Object.keys(Store._state().chapters[forcesCh.id] ? Store._state().chapters[forcesCh.id].done : {}).length > 0
         && !!Store.checkpoint(forcesCh.id)

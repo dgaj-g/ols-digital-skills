@@ -401,6 +401,27 @@ h3.tm-h { font-size: clamp(18px, 2.4vw, 22px); }
   text-transform: uppercase; margin-top: 10px;
 }
 .spine-live .spine-state { color: var(--tm-yellow); }
+button.spine {
+  font: inherit; text-align: left; cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+button.spine:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg, var(--shadow-md)); }
+.spine-here { border-left-color: var(--tm-red); }
+.spine-here .spine-state { color: #fff; opacity: .8; }
+
+/* Volume tabs (Plate Room, Folio) */
+.vol-tabs {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  margin: 0 auto 18px; max-width: var(--feature);
+}
+.vol-tabs:empty { display: none; }
+.vol-tab {
+  font-family: var(--ui); font-size: 13px; font-weight: 700; letter-spacing: .02em;
+  background: var(--tm-paper-warm); color: var(--tm-navy);
+  border: 2px solid var(--tm-navy); border-radius: var(--radius);
+  padding: 9px 16px; cursor: pointer;
+}
+.vol-tab[aria-pressed="true"] { background: var(--tm-navy); color: #fff; }
 
 /* ============================================================
    CHAPTER VIEW

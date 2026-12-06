@@ -331,6 +331,7 @@
     head.innerHTML = '<h1 class="tm-h">The Examiner\'s Folio</h1>' +
       '<p class="contents-sub">' + items.length + ' questions · ' + doneCount + ' attempted</p>';
     v.appendChild(head);
+    v.appendChild(window.TM.volumeTabs('#/folio'));
 
     if (!items.length) {
       v.appendChild(el('p', 'col', 'No exam questions are registered yet.'));
@@ -339,7 +340,7 @@
 
     const intro = el('div', 'col');
     intro.appendChild(el('p', null,
-      'Every exam question in the atlas, gathered in one place. Each one shows its ' +
+      'Every exam question in this volume, gathered in one place. Each one shows its ' +
       'tariff and where it came from. Nothing is revealed until you commit an answer.'));
     v.appendChild(intro);
 
