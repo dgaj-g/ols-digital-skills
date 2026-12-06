@@ -538,6 +538,7 @@
           const from = chip.parentElement;
           if (from && from !== tray && from !== host) from.appendChild(occupant);
           else tray.appendChild(occupant);
+          occupant.classList.remove('mark-bad'); // it has moved, so its old mark no longer applies
         }
       }
       host.appendChild(chip);
