@@ -123,9 +123,9 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'Volcanic = all the activity associated with the extrusion of magma onto the surface.',
             options: [
               { text: 'All the activity associated with the extrusion of magma onto the Earth\'s surface', correct: true, why: 'Yes — it covers everything from boulders and lava to steam and gases.' },
-              { text: 'Only the lava that flows out of a central vent', why: 'Too narrow. The term includes boulders, ash, steam and gases as well as lava.' },
-              { text: 'Any movement of the lithosphere at a plate margin', why: 'That would include earthquakes and plate movement without any magma at all.' },
-              { text: 'Magma that stays below the surface and cools', why: 'The definition is about extrusion — magma reaching the surface.' }
+              { text: 'Only the lava that flows out of a central vent during an eruption', why: 'Too narrow. The term includes boulders, ash, steam and gases as well as lava.' },
+              { text: 'Any movement of the lithosphere where two plates meet at a margin', why: 'That would include earthquakes and plate movement without any magma at all.' },
+              { text: 'Magma that stays below the Earth’s surface and cools slowly into solid igneous rock', why: 'The definition is about extrusion — magma reaching the surface.' }
             ] },
           { type: 'mcq',
             stem: 'An eruption that comes from a line of weakness rather than a single opening is called…',
@@ -273,7 +273,7 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'Viscous, silica-rich magma traps gas, which then expands.',
             options: [
               { text: 'Viscous magma traps gas, which then expands violently', correct: true, why: 'Exactly — the gas cannot escape until the pressure is released all at once.' },
-              { text: 'The magma is hotter than at constructive margins', why: 'Constructive margins extrude very hot lava; heat is not the reason.' },
+              { text: 'The magma is much hotter than the magma at constructive margins', why: 'Constructive margins extrude very hot lava; heat is not the reason.' },
               { text: 'There is more magma than at constructive margins', why: 'The opposite — 75% of volcanic material comes from constructive margins.' },
               { text: 'The plates are moving apart quickly', why: 'Plates move apart at constructive margins, where eruptions are gentle.' }
             ] },
@@ -549,9 +549,9 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'A cloud of carbon dioxide from the crater lake.',
             options: [
               { text: 'A heavier-than-air cloud of carbon dioxide', correct: true, why: 'Correct — it replaced the air in the valleys up to 23 km away.' },
-              { text: 'A lahar from the crater rim', why: 'Lahars killed at Armero, not at Lake Nyos.' },
-              { text: 'A pyroclastic flow at night', why: 'No eruption cloud of hot ash was involved; it was gas.' },
-              { text: 'A tsunami across the lake', why: 'The deaths were from poisoning, not drowning.' }
+              { text: 'A lahar pouring down from the crater rim', why: 'Lahars killed at Armero, not at Lake Nyos.' },
+              { text: 'A pyroclastic flow that swept through at night', why: 'No eruption cloud of hot ash was involved; it was gas.' },
+              { text: 'A tsunami that surged across the lake', why: 'The deaths were from poisoning, not drowning.' }
             ] },
           { type: 'mcq',
             stem: 'On the VEI, what does a score of 8 describe?',
@@ -712,7 +712,7 @@ window.OLS_A2PT_TOPICS.push({
             options: [
               { text: 'A cooler summer across Europe the following year', correct: true, why: 'Correct — a change to the climate.' },
               { text: 'Homes buried by ash so families cannot return', why: 'That is social — homelessness.' },
-              { text: 'Airlines losing money as flights are grounded', why: 'That is economic.' },
+              { text: 'Airlines losing money as flights are grounded for days', why: 'That is economic.' },
               { text: 'A government paying to resettle islanders', why: 'That is economic — as at Montserrat.' }
             ] },
           { type: 'mcq',
@@ -832,7 +832,7 @@ window.OLS_A2PT_TOPICS.push({
             options: [
               { text: 'Weathered volcanic material makes rich, fertile soil', correct: true, why: 'Yes — olives, oranges and vines give high yields.' },
               { text: 'Etna never erupts any more', why: 'Etna is Europe\'s most active volcano, with activity most years.' },
-              { text: 'The slopes are protected by earth barriers', why: 'Barriers failed at Zafferana; they are not why people settle there.' },
+              { text: 'The slopes are protected from lava flows by earth barriers', why: 'Barriers failed at Zafferana; they are not why people settle there.' },
               { text: 'Geothermal power is free on the slopes', why: 'The textbook links settlement on Etna to soils, not energy.' }
             ] },
           { type: 'mcq',
@@ -1028,7 +1028,7 @@ window.OLS_A2PT_TOPICS.push({
             options: [
               { text: 'The blast went sideways, beyond the exclusion zone', correct: true, why: 'Yes — the north flank collapsed and the blast was lateral.' },
               { text: 'There was no exclusion zone at all', why: 'A 5 km exclusion zone was set up.' },
-              { text: 'Scientists said it was not about to erupt', why: 'That happened at Nevado del Ruiz in 1985.' },
+              { text: 'Scientists told everyone it was not about to erupt at all', why: 'That happened at Nevado del Ruiz in 1985.' },
               { text: 'No monitoring equipment was in place', why: 'It was closely monitored.' }
             ] },
           { type: 'mcq',
@@ -1045,9 +1045,9 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'Explosives near the source sent the lava into a new channel.',
             options: [
               { text: 'Explosives sent the lava into a new artificial channel', correct: true, why: 'Yes — after the earth barriers had failed.' },
-              { text: 'Earth barriers stopped the flow', why: 'The barriers failed.' },
-              { text: 'Sea-water hoses cooled the lava', why: 'That was Heimaey, Iceland, in 1973.' },
-              { text: 'The flow stopped on its own', why: 'It took active intervention.' }
+              { text: 'Earth barriers built across the valley stopped the flow', why: 'The barriers failed.' },
+              { text: 'Hoses spraying sea water cooled the lava until it set', why: 'That was Heimaey, Iceland, in 1973.' },
+              { text: 'The flow stopped on its own before reaching the houses', why: 'It took active intervention.' }
             ] }
         ] }
       ]
@@ -1209,18 +1209,18 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'The magma was holding on to its gas, so the eruption would be highly explosive.',
             options: [
               { text: 'The magma was trapping its gas, so it would be highly explosive', correct: true, why: 'Yes — that is why phased evacuations were ordered.' },
-              { text: 'It meant the volcano was going back to sleep', why: 'The opposite: earthquakes were increasing at the same time.' },
-              { text: 'It showed a lahar was about to start', why: 'Lahars need water and ash; gas readings do not show them.' },
-              { text: 'It meant the instruments had broken', why: 'The readings were real and acted on.' }
+              { text: 'It meant the volcano was calming down and slowly going back to sleep', why: 'The opposite: earthquakes were increasing at the same time.' },
+              { text: 'It showed that a lahar was about to pour down the valleys', why: 'Lahars need water and ash; gas readings do not show them.' },
+              { text: 'It meant the gas instruments had broken down in the ash', why: 'The readings were real and acted on.' }
             ] },
           { type: 'mcq',
             stem: 'What made roof collapse worse than the scientists forecast?',
             teach: 'Typhoon Yunya\'s heavy rain added weight to the ash.',
             options: [
               { text: 'Typhoon rain soaking the ash and making it heavy', correct: true, why: 'Correct — Typhoon Yunya arrived at the same time.' },
-              { text: 'A lava flow reaching Olongapo', why: 'The collapses were from the weight of ash, not lava.' },
-              { text: 'An earthquake after the eruption', why: 'The sources point to rain on the ash.' },
-              { text: 'A tsunami along the coast', why: 'No tsunami is recorded for Pinatubo.' }
+              { text: 'A lava flow reaching the town of Olongapo', why: 'The collapses were from the weight of ash, not lava.' },
+              { text: 'An earthquake that shook the area after the eruption', why: 'The sources point to rain on the ash.' },
+              { text: 'A tsunami that struck along the nearby coast', why: 'No tsunami is recorded for Pinatubo.' }
             ] },
           { type: 'mcq',
             stem: 'Which was the biggest weakness of the immediate response?',
@@ -1229,7 +1229,7 @@ window.OLS_A2PT_TOPICS.push({
               { text: 'Disease spreading in overcrowded evacuation centres', correct: true, why: 'Yes — perhaps 600 of the 850 deaths.' },
               { text: 'No one was evacuated before the eruption', why: 'Tens of thousands were evacuated in phases.' },
               { text: 'The hazard map was never published', why: 'It was produced and used to guide evacuations.' },
-              { text: 'The air base refused to move its aircraft', why: 'Aircraft were moved, saving $200 million.' }
+              { text: 'The air base refused to move its aircraft or its families away', why: 'Aircraft were moved, saving $200 million.' }
             ] },
           { type: 'cloze', title: 'Pinatubo in numbers',
             teach: '10 km danger zone first; ash reached about 65 km, not 40 km; monitoring cost about $1.5 million.',
@@ -1398,9 +1398,9 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'A jökulhlaup could arrive in 90 minutes, but evacuation takes 2–4 hours.',
             options: [
               { text: 'Floods could arrive faster than people can leave', correct: true, why: 'Yes — 90 minutes against 2–4 hours.' },
-              { text: 'It has never been monitored', why: 'It has five tilt stations.' },
-              { text: 'It has no warning system at all', why: 'It has tilt stations, drills, texts and flares.' },
-              { text: 'It erupts every single year', why: 'Nine times in 500 years.' }
+              { text: 'It has never been monitored by any scientists or instruments', why: 'It has five tilt stations.' },
+              { text: 'It has no warning system of any kind at all', why: 'It has tilt stations, drills, texts and flares.' },
+              { text: 'It erupts every single year without fail', why: 'Nine times in 500 years.' }
             ] }
         ] }
       ]
