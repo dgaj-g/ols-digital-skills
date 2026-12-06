@@ -733,6 +733,9 @@
         nextBtn.addEventListener('click', () => {
           idx++;
           if (idx < total) step(); else finish();
+          // the card shrinks when the next question replaces the last one: bring its top back into view
+          const top = act.getBoundingClientRect().top;
+          if (top < 80) window.scrollTo({ top: top + window.scrollY - 90, behavior: 'smooth' });
         });
         built.wrap.querySelector('.act-foot').appendChild(nextBtn);
         nextBtn.focus();
