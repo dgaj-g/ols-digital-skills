@@ -1466,7 +1466,19 @@
       });
 
       buildControls();
+      /* open on stage 1 as it looks once drawn, not on an empty frame;
+         the first Play still runs stage 1 from the start */
+      tl.seek(restAt(0));
+      scrub.value = String(Math.round(tl.progress() * 1000));
+      fresh = true;
       setStage(0, true);
+    }
+
+    let fresh = false;
+    /* the moment a stage is fully drawn: just before the next one begins */
+    function restAt(i) {
+      const next = i + 1 < def.stages.length ? tl.labels['s' + (i + 1)] : tl.labels.end;
+      return Math.max(0, next - 0.001);
     }
 
     let playBtn, scrub, pips;
@@ -1477,7 +1489,7 @@
       playBtn.className = 'btn btn-accent sim-play';
       playBtn.innerHTML = '<span class="ic" aria-hidden="true">▶</span><span class="lbl">Play</span>';
       playBtn.addEventListener('click', () => {
-        if (tl.progress() >= 1) { tl.restart(); setPlaying(true); return; }
+        if (tl.progress() >= 1 || fresh) { fresh = false; tl.restart(); setPlaying(true); return; }
         if (playBtn.getAttribute('data-playing') === '1') { tl.pause(); setPlaying(false); }
         else { tl.play(); setPlaying(true); }
       });
@@ -1497,7 +1509,7 @@
       scrub.className = 'sim-scrub';
       scrub.setAttribute('aria-label', 'Scrub through the animation');
       scrub.addEventListener('input', () => {
-        tl.pause(); setPlaying(false);
+        tl.pause(); setPlaying(false); fresh = false;
         tl.progress(Number(scrub.value) / 1000);
       });
 
@@ -1528,7 +1540,9 @@
     function jump(i) {
       i = Math.max(0, Math.min(def.stages.length - 1, i));
       tl.pause(); setPlaying(false);
-      tl.seek('s' + i);
+      fresh = false;
+      tl.seek(restAt(i));
+      scrub.value = String(Math.round(tl.progress() * 1000));
       setStage(i, true);
     }
 
