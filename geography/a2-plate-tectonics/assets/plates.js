@@ -286,6 +286,7 @@
   /* ---------- the full-screen viewer ---------- */
 
   let openViewer = null;
+  let refreshGallery = null; // set while the Plate Room is on screen
 
   function open(plateId, mode) {
     const plate = BY_ID[plateId];
@@ -343,6 +344,8 @@
       openViewer = null;
       document.body.style.overflow = '';
       document.removeEventListener('keydown', onKey);
+      // a plate mastered in the viewer must show in the room's count and on its card at once
+      if (refreshGallery) refreshGallery();
     }
     function onKey(e) { if (e.key === 'Escape') shut(); }
     document.addEventListener('keydown', onKey);
@@ -560,9 +563,12 @@
     const chapters = topic ? topic.chapters : [];
     const inVol = (p) => chapters.some((c) => c.id === p.chapter);
     const volPlates = PLATES.filter(inVol);
-    head.querySelector('.contents-sub').textContent =
-      volPlates.filter((p) => Store.plateIsMastered(p.id)).length + ' of ' + volPlates.length +
-      ' plates mastered — clear the room before the exam';
+    const count = () => {
+      head.querySelector('.contents-sub').textContent =
+        volPlates.filter((p) => Store.plateIsMastered(p.id)).length + ' of ' + volPlates.length +
+        ' plates mastered — clear the room before the exam';
+    };
+    count();
     v.appendChild(window.TM.volumeTabs('#/plates'));
     const filters = window.TM.el('div', 'plate-filters');
     let active = 'all';
@@ -609,6 +615,7 @@
     v.appendChild(filters);
     v.appendChild(grid);
     draw();
+    refreshGallery = () => { if (document.body.contains(v)) { count(); draw(); } else refreshGallery = null; };
 
     const back = window.TM.el('div', 'ch-nav');
     const bb = window.TM.el('button', 'btn btn-ghost', 'Back to the contents');
