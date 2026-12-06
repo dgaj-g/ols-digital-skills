@@ -439,6 +439,63 @@
     }
   };
 
+  /* v1 — shield volcano against composite cone (Table 1 "Form of volcano") */
+  DIAGRAMS.v1 = {
+    title: 'Shield volcano and composite cone',
+    build: function () {
+      const s = svg('svg', { viewBox: '0 0 1000 580', class: 'tm-scene',
+        role: 'img', 'aria-label': 'Two volcanoes in cross-section. On the left, a wide, low, gently sloping shield volcano built of lava only. On the right, a steeper, more localised composite cone built of layers of lava and ash, with an acid lava dome and a column of gas and finer fragments.' });
+      s.appendChild(svg('rect', { x: 0, y: 0, width: 1000, height: 580, fill: '#F7F9FC' }));
+      s.appendChild(svg('rect', { x: 0, y: 430, width: 1000, height: 150, fill: '#CDB79E' }));
+      s.appendChild(svg('line', { x1: 500, y1: 40, x2: 500, y2: 560, stroke: '#C9D3E0',
+        'stroke-width': '2', 'stroke-dasharray': '6 6' }));
+      s.appendChild(label(250, 44, 'CONSTRUCTIVE MARGINS AND HOT SPOTS', { size: 13, colour: '#5A6B85' }));
+      s.appendChild(label(750, 44, 'DESTRUCTIVE MARGINS', { size: 13, colour: '#5A6B85' }));
+
+      /* shield: wide, low, lava only — thin basalt flows */
+      const sx = 250;
+      s.appendChild(svg('path', { d: 'M30,430 C120,410 190,350 ' + (sx - 14) + ',336 L' + (sx + 14) +
+        ',336 C310,350 380,410 470,430 z', fill: '#4A4A4F', stroke: '#2B2B30', 'stroke-width': '2' }));
+      [[60, 424, 440, 424, 372], [96, 412, 404, 412, 360], [138, 394, 362, 394, 350]].forEach(([x1, y1, x2, y2, py]) => {
+        s.appendChild(svg('path', { d: 'M' + x1 + ',' + y1 + ' Q' + sx + ',' + (py - 34) + ' ' + x2 + ',' + y2,
+          fill: 'none', stroke: '#6E6E75', 'stroke-width': '2' }));
+      });
+      s.appendChild(svg('rect', { x: sx - 7, y: 336, width: 14, height: 160, fill: C.magma }));
+      s.appendChild(svg('ellipse', { cx: sx, cy: 512, rx: 90, ry: 30, fill: C.magma, filter: 'url(#tm-soft)' }));
+      s.appendChild(svg('path', { d: 'M' + (sx + 20) + ',340 C330,352 368,392 420,420', fill: 'none',
+        stroke: C.orange, 'stroke-width': '5', 'stroke-linecap': 'round' }));
+
+      /* composite: steep, layered lava and ash, dome in the crater */
+      const cx = 750, top = 196;
+      const bands = ['#7A5133', '#9AA0A8', '#8C5E3C', '#B3B8BF', '#7A5133', '#9AA0A8'];
+      bands.forEach((col, i) => {
+        const inset = i * 26;
+        s.appendChild(svg('path', {
+          d: 'M' + (560 + inset) + ',430 L' + (cx - 26) + ',' + (top + 4) + ' L' + (cx + 26) + ',' +
+            (top + 4) + ' L' + (940 - inset) + ',430 z',
+          fill: col, stroke: '#4A3A2C', 'stroke-width': '1.2'
+        }));
+      });
+      s.appendChild(svg('rect', { x: cx - 8, y: top + 10, width: 16, height: 330, fill: C.magma }));
+      s.appendChild(svg('ellipse', { cx, cy: 512, rx: 80, ry: 28, fill: C.magma, filter: 'url(#tm-soft)' }));
+      s.appendChild(svg('path', { d: 'M' + (cx - 24) + ',' + (top + 6) + ' Q' + cx + ',' + (top - 30) + ' ' +
+        (cx + 24) + ',' + (top + 6) + ' z', fill: '#5B3A26', stroke: '#3B2416', 'stroke-width': '2' }));
+      s.appendChild(svg('path', { d: 'M' + (cx - 10) + ',' + (top - 20) + ' C' + (cx - 40) + ',' + (top - 60) + ' ' +
+        (cx + 10) + ',' + (top - 70) + ' ' + (cx - 10) + ',' + (top - 96) + ' C' + (cx + 34) + ',' + (top - 96) + ' ' +
+        (cx + 50) + ',' + (top - 60) + ' ' + (cx + 10) + ',' + (top - 20) + 'z', fill: '#8A9099', opacity: '.85' }));
+
+      return { svg: s, labels: [
+        { id: 'lavaonly', text: 'Lava only', x: 110, y: 300, anchor: 'middle', lead: [180, 386] },
+        { id: 'gentle', text: 'Gently sloping, covers a large area', x: 330, y: 280, anchor: 'middle', lead: [380, 405] },
+        { id: 'chamber1', text: 'Magma chamber', x: 120, y: 540, anchor: 'middle', lead: [180, 512] },
+        { id: 'dome', text: 'Acid lava dome', x: 610, y: 170, anchor: 'middle', lead: [cx - 18, top - 4] },
+        { id: 'column', text: 'Column of gas and finer fragments', x: 800, y: 84, anchor: 'middle', lead: [cx + 14, top - 70] },
+        { id: 'layers', text: 'Layers of lava/ash', x: 900, y: 250, anchor: 'middle', lead: [850, 345] },
+        { id: 'steep', text: 'Steeper and more localised', x: 600, y: 270, anchor: 'middle', lead: [652, 330] }
+      ] };
+    }
+  };
+
   /* ============================================================
      VOLUME II FRONTISPIECE — the same vendored world map, plate
      margins dimmed, with the atlas's named volcanoes plotted.

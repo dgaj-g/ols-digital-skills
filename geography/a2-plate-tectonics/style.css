@@ -435,7 +435,8 @@ button.spine:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg, v
   font-family: 'Anton', var(--ui); font-size: clamp(44px, 9vw, 78px);
   color: var(--tm-line); line-height: .82; letter-spacing: -0.01em;
 }
-.ch-titles h1 { margin: 0; }
+.ch-titles { min-width: 0; }
+.ch-titles h1 { margin: 0; overflow-wrap: break-word; hyphens: auto; }
 .ch-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
 .chip {
   font-family: var(--ui); font-size: 10.5px; font-weight: 700;

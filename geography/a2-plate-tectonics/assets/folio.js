@@ -247,7 +247,7 @@
     if (b.intro) wrap.appendChild(el('p', 'fc-note', rich(b.intro)));
 
     const script = el('div', 'fc-script');
-    script.innerHTML = '<span class="fc-script-label">A real pupil\'s answer</span>' +
+    script.innerHTML = '<span class="fc-script-label">' + esc(b.scriptLabel || 'A real pupil\'s answer') + '</span>' +
       '<div class="fc-script-body">' + rich(b.answer) + '</div>';
     if (b.teacherNote) {
       script.appendChild(el('p', 'fc-teacher-ink', b.teacherNote));
@@ -300,7 +300,9 @@
       out.innerHTML =
         '<div class="fc-verdict' + (agreed ? ' agreed' : '') + '">' +
         '<span class="fc-verdict-label">' +
-        (agreed ? 'You marked it the same way' : 'Our marking differs from yours') +
+        (v.by === 'examiner'
+          ? (agreed ? 'You marked it the same way as the examiner' : 'The examiner marked it differently')
+          : (agreed ? 'You marked it the same way' : 'Our marking differs from yours')) +
         '</span>' +
         '<p class="fc-verdict-line"><strong>' + esc(v.band) + ' — ' + esc(v.mark) +
         ' out of ' + esc(b.marks) + '</strong>' +
