@@ -75,7 +75,8 @@
         const c = el('button', 'fc-starter', esc(p));
         c.type = 'button';
         c.addEventListener('click', () => {
-          ta.value = (ta.value ? ta.value.replace(/\s*$/, '\n\n') : '') + p + ' ';
+          // the chip's trailing '…' only says 'carry on': it is not part of the pupil's sentence
+          ta.value = (ta.value ? ta.value.replace(/\s*$/, '\n\n') : '') + p.replace(/\s*(…|\.\.\.)$/, '') + ' ';
           ta.focus();
           ta.selectionStart = ta.selectionEnd = ta.value.length;
           saveDraft();
