@@ -238,9 +238,9 @@ window.OLS_A2PT_TOPICS.push({
         { type: 'sequence', title: 'Who arrives first?',
           prompt: 'A seismometer 300 km from the focus records the waves. Put them in the order they arrive.',
           items: [
-            'P waves — the fastest, through any material',
-            'S waves — slower, through solids only',
-            'L waves — the slowest, along the surface'
+            'P waves — squeeze and stretch the rock',
+            'S waves — shake the rock at right angles',
+            'L waves — roll along the surface'
           ] },
 
         { type: 'match', title: 'Two kinds of surface wave',
