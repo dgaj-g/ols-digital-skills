@@ -54,7 +54,7 @@
   function makeDraggable(chip, opts) {
     chip.style.touchAction = 'none';
     const ptr = { id: null, sx: 0, sy: 0, moved: false, lastX: 0, lastY: 0, cx: 0, cy: 0 };
-    let raf = null;
+    let raf = null, holder = null;
     let hovered = null;
 
     function clearHover() {
@@ -70,6 +70,7 @@
       document.body.classList.remove('dragging-active');
     }
     function unstyle() {
+      if (holder) { holder.remove(); holder = null; }
       chip.classList.remove('dragging');
       chip.style.position = ''; chip.style.left = ''; chip.style.top = '';
       chip.style.width = ''; chip.style.margin = ''; chip.style.zIndex = '';
@@ -91,6 +92,17 @@
         if (Math.hypot(e.clientX - ptr.sx, e.clientY - ptr.sy) < 6) return;
         ptr.moved = true;
         const r = chip.getBoundingClientRect();
+        /* Keep the chip's space while it is lifted. Without this the card it
+           came from shrinks at once, the boxes below move up under the
+           pointer, and the pupil drops into the wrong box. */
+        holder = document.createElement('span');
+        holder.className = 'drag-holder';
+        holder.setAttribute('aria-hidden', 'true');
+        const cs = getComputedStyle(chip);
+        holder.style.cssText = 'display:' + (cs.display === 'inline' ? 'inline-block' : cs.display) +
+          ';visibility:hidden;pointer-events:none;flex:none;box-sizing:border-box;width:' + r.width +
+          'px;height:' + r.height + 'px;margin:' + cs.margin;
+        chip.parentNode.insertBefore(holder, chip);
         chip.style.position = 'fixed';
         chip.style.left = r.left + 'px'; chip.style.top = r.top + 'px';
         chip.style.width = r.width + 'px'; chip.style.margin = '0'; chip.style.zIndex = '1000';
