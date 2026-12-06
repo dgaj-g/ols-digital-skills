@@ -311,6 +311,8 @@
         '<div class="fc-verdict-body">' + rich(v.commentary) + '</div>' +
         (v.caveat ? '<p class="fc-caveat">' + rich(v.caveat) + '</p>' : '') +
         '</div>';
+      // advice that names the mark stays hidden until the pupil has given theirs
+      if (v.tip) out.appendChild(window.TM.callout({ type: 'callout', genre: 'examtip', title: v.tip.title, html: v.tip.html }));
       Store.markDone(ctx.ch.id, ctx.key);
       window.TM.refreshChrome();
       announce('Verdict revealed.');

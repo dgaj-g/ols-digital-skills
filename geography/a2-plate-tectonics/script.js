@@ -202,6 +202,7 @@
     w.appendChild(c);
     return w;
   };
+  window.TM.callout = (b) => renderers.callout(b);
 
   renderers.keyterms = (b) => {
     const w = el('div', 'block');

@@ -591,7 +591,7 @@ window.OLS_A2PT_TOPICS.push({
           html: '<p>Statement (ii) splits every hazard and every benefit into ' +
           '<strong>socio-economic</strong> (people, communities, jobs, money) and ' +
           '<strong>environmental</strong> (landscape, ecosystems, climate). The 2018 examiner ' +
-          'said a 14/18 answer would have scored higher by using those two terms directly. ' +
+          'said a good answer would have scored higher by using those two terms directly. ' +
           'Use them as your paragraph headings.</p>' },
 
         { type: 'heading', text: 'Socio-economic hazards' },
@@ -1412,7 +1412,7 @@ window.OLS_A2PT_TOPICS.push({
     {
       id: 'volcanic-exam', num: 10,
       title: 'The Exam Room',
-      subtitle: 'Real questions, a real Level 3 answer, and two to write yourself',
+      subtitle: 'Real questions, two real answers to mark, and two to write yourself',
       specIds: ['ii', 'iii'],
       blocks: [
         { type: 'text', html:
@@ -1453,15 +1453,14 @@ window.OLS_A2PT_TOPICS.push({
             caveat: 'The level names are the examiner\'s; the short descriptions on the three ' +
               'buttons are our summary of what the comments reward, because no mark ranges are ' +
               'printed in your sources. One figure to check: the answer says 400,000 homes in ' +
-              'Reykjavik, while your textbook says over 50,000 — the answer is left exactly as written.'
+              'Reykjavik, while your textbook says over 50,000 — the answer is left exactly as written.',
+            tip: { title: 'How to turn 14 into 18',
+              html: '<p>Take the examiner\'s two hints. Label every impact as <strong>socio-economic</strong> ' +
+                'or <strong>environmental</strong> in so many words, and <strong>discuss</strong> ' +
+                'throughout — weigh hazards against benefits as you go, not just in two closing ' +
+                'sentences.</p>' }
           }
         },
-
-        { type: 'callout', genre: 'examtip', title: 'How to turn 14 into 18',
-          html: '<p>Take the examiner\'s two hints. Label every impact as <strong>socio-economic</strong> ' +
-          'or <strong>environmental</strong> in so many words, and <strong>discuss</strong> ' +
-          'throughout — weigh hazards against benefits as you go, not just in two closing ' +
-          'sentences.</p>' },
 
         { type: 'marker',
           qid: 'm-volc-pinatubo',
