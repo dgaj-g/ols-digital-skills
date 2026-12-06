@@ -439,7 +439,91 @@
     }
   };
 
+  /* ============================================================
+     VOLUME II FRONTISPIECE — the same vendored world map, plate
+     margins dimmed, with the atlas's named volcanoes plotted.
+     Each point: { name, place, lon, lat, chapter, dx, dy, anchor }
+     ============================================================ */
+  function volcanoFrontispiece(points) {
+    const vb = { x: 0, y: 60, w: W.w, h: 1230 };
+    const s = svg('svg', {
+      viewBox: [vb.x, vb.y, vb.w, vb.h].join(' '),
+      role: 'img',
+      'aria-label': 'A simplified world map of plate margins with the volcanoes named in ' +
+        'this volume marked on it. Most sit on destructive margins around the Pacific.'
+    });
+    const defs = svg('defs');
+    defs.innerHTML =
+      '<linearGradient id="tm-vf-sea" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#1D3F73"/><stop offset="1" stop-color="#12294F"/></linearGradient>' +
+      '<filter id="tm-vf-glow" x="-80%" y="-80%" width="260%" height="260%">' +
+      '<feGaussianBlur stdDeviation="6" result="b"/>' +
+      '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+    s.appendChild(defs);
+    s.appendChild(svg('rect', { x: 0, y: 0, width: W.w, height: W.h, fill: 'url(#tm-vf-sea)' }));
+    s.appendChild(svg('path', {
+      d: W.land, fill: '#2E5A96', stroke: '#2E5A96',
+      'stroke-width': '2.5', 'stroke-linejoin': 'round', opacity: '0.92'
+    }));
+    BOUNDARIES.forEach((b) => {
+      const d = 'M' + b.pts.map((p) => W.lon2x(p[0]).toFixed(0) + ',' + W.lat2y(p[1]).toFixed(0)).join('L');
+      s.appendChild(svg('path', {
+        d, fill: 'none', stroke: b.type === 'constructive' ? '#E1462C' : '#8FB3DE',
+        'stroke-width': b.type === 'destructive' ? '6' : '4', opacity: '0.45',
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        'stroke-dasharray': b.type === 'destructive' ? '' : (b.type === 'constructive' ? '' : '10 8')
+      }));
+    });
+    const marks = svg('g');
+    (points || []).forEach((p) => {
+      const x = W.lon2x(p.lon), y = W.lat2y(p.lat);
+      const g = svg('g', { class: 'vf-pt' });
+      g.appendChild(svg('path', {
+        d: 'M' + x + ',' + (y - 22) + 'L' + (x + 19) + ',' + (y + 12) + 'L' + (x - 19) + ',' + (y + 12) + 'Z',
+        fill: '#E1462C', stroke: '#FFC845', 'stroke-width': '3', filter: 'url(#tm-vf-glow)'
+      }));
+      const t = svg('text', {
+        x: x + (p.dx || 0), y: y + (p.dy == null ? -32 : p.dy),
+        'text-anchor': p.anchor || 'middle', fill: '#FFC845',
+        'font-family': 'Anton, sans-serif', 'font-size': '27', 'letter-spacing': '1.2',
+        stroke: '#12294F', 'stroke-width': '6', 'paint-order': 'stroke'
+      });
+      t.textContent = p.name.toUpperCase();
+      g.appendChild(t);
+      const title = svg('title');
+      title.textContent = p.name + (p.place ? ' — ' + p.place : '');
+      g.appendChild(title);
+      marks.appendChild(g);
+    });
+    s.appendChild(marks);
+    if (window.gsap && !window.TM.prefersReduced()) {
+      const tl = window.gsap.from(marks.children, {
+        opacity: 0, y: -18, duration: 0.5, stagger: 0.06, ease: 'back.out(2)'
+      });
+      window.TM.onLeave(() => tl.kill());
+    }
+    return s;
+  }
+
+  function volcanoLegend(points, onPick) {
+    const ul = document.createElement('ul');
+    ul.className = 'frontis-legend vf-legend';
+    (points || []).forEach((p) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<svg class="legend-key" viewBox="0 0 26 20" aria-hidden="true">' +
+        '<path d="M13 2 24 18H2Z" fill="#E1462C" stroke="#E4A11B" stroke-width="1.5"/></svg>' +
+        '<span><strong>' + window.TM.esc(p.name) + '</strong>' +
+        (p.place ? ' · ' + window.TM.esc(p.place) : '') + '</span>';
+      b.addEventListener('click', () => onPick(p.chapter));
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
   window.TM_DIAGRAMS = {
-    frontispiece, frontispieceLegend, DIAGRAMS, BOUNDARY, C
+    frontispiece, frontispieceLegend, volcanoFrontispiece, volcanoLegend, DIAGRAMS, BOUNDARY, C
   };
 })();
