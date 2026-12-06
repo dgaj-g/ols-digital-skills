@@ -975,9 +975,9 @@ window.OLS_A2PT_TOPICS.push({
           stem: 'A collision margin has violent earthquakes but no volcanic activity. Why not?',
           options: [
             { text: 'There is no subduction, so no new magma is generated to reach the surface', correct: true, why: 'Exactly. Once the continents meet, subduction ceases — and with it the supply of magma.' },
-            { text: 'The mountains are too high for magma to reach the surface', why: 'Height is not the obstacle; the absence of subduction and magma generation is.' },
-            { text: 'The continental crust is too thin to hold a magma chamber', why: 'Continental crust here is unusually <em>thick</em>, not thin — but that is not the reason either.' },
-            { text: 'The plates are moving too slowly for friction to melt rock', why: 'Friction is not the source of magma at any margin in this topic.' }
+            { text: 'The fold mountains are far too high for any rising magma to reach the surface', why: 'Height is not the obstacle; the absence of subduction and magma generation is.' },
+            { text: 'The continental crust there is too thin to hold a magma chamber below it', why: 'Continental crust here is unusually <em>thick</em>, not thin — but that is not the reason either.' },
+            { text: 'The plates are moving far too slowly for friction to melt the rock at depth', why: 'Friction is not the source of magma at any margin in this topic.' }
           ] },
 
         { type: 'examq',
