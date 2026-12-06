@@ -796,11 +796,11 @@ button.spine:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg, v
 }
 .match-def { font-size: 15.5px; }
 .match-zone {
-  border: 1.5px dashed var(--tm-line); border-radius: 999px;
+  border: 1.5px dashed var(--tm-line); border-radius: 12px;
   min-height: 44px; display: grid; place-items: center; padding: 4px;
   background: var(--tm-paper-warm);
 }
-.match-zone .chip-d { box-shadow: none; }
+.match-zone .chip-d { box-shadow: none; width: 100%; text-align: left; border-radius: var(--radius-sm); }
 @media (max-width: 620px) {
   .match-row { grid-template-columns: 1fr; }
 }
