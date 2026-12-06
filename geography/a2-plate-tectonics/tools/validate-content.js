@@ -46,7 +46,7 @@ const diagSrc = fs.readFileSync(path.join(ROOT, 'assets/diagrams.js'), 'utf8');
 const SIM_IDS = new Set();
 simSrc.replace(/SIMS(?:\.|\[')([a-zA-Z0-9-]+)'?\]?\s*=\s*\{/g, (_, id) => SIM_IDS.add(id));
 const DIAGRAM_IDS = new Set();
-diagSrc.replace(/DIAGRAMS\.([a-zA-Z0-9]+)\s*=\s*\{/g, (_, id) => DIAGRAM_IDS.add(id));
+diagSrc.replace(/DIAGRAMS(?:\.|\[')([a-zA-Z0-9-]+)'?\]?\s*=\s*\{/g, (_, id) => DIAGRAM_IDS.add(id));
 const PLATE_REFS = new Set();
 plateSrc.replace(/from:\s*'(sim|diagram)',\s*ref:\s*'([a-zA-Z0-9-]+)'/g, (_, k, r) => PLATE_REFS.add(r));
 

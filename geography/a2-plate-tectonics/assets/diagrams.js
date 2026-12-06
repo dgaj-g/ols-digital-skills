@@ -496,18 +496,95 @@
     }
   };
 
+  /* seismic-gap — the San Andreas Fault before and after Loma Prieta, 1989
+     (Volume III, Chapter 7). Simplified strip, distances from San Francisco. */
+  DIAGRAMS['seismic-gap'] = {
+    title: 'Seismic gaps on the San Andreas Fault',
+    build: function () {
+      const s = svg('svg', { viewBox: '0 0 1000 580', class: 'tm-scene', role: 'img',
+        'aria-label': 'Two strips along the San Andreas Fault, from San Francisco to 350 km south-east. Before 1989, twenty years of small earthquakes leave three quiet sections: near San Francisco, in the Santa Cruz Mountains and near Parkfield. After 1989, the Loma Prieta earthquake and its aftershocks fill the Santa Cruz gap; the San Francisco and Parkfield gaps remain.' });
+      const X = (km) => 80 + km * 2.4;
+      const GAPS = [[0, 50], [75, 130], [270, 310]];
+      s.appendChild(svg('rect', { x: 0, y: 0, width: 1000, height: 580, fill: '#F7F9FC' }));
+
+      /* a fixed scatter: the same 'random' dots on every load */
+      const rnd = (n) => { const v = Math.sin(n * 12.9898 + 4.1414) * 43758.5453; return v - Math.floor(v); };
+      function strip(top, title, after) {
+        s.appendChild(label(80, top - 16, title, { size: 14, colour: '#5A6B85', anchor: 'start' }));
+        s.appendChild(svg('rect', { x: X(0), y: top, width: X(350) - X(0), height: 110, fill: '#E9DCC4', stroke: '#B3A283', 'stroke-width': '1.6' }));
+        GAPS.forEach((g, i) => {
+          if (after && i === 1) return;
+          s.appendChild(svg('rect', { x: X(g[0]), y: top, width: X(g[1]) - X(g[0]), height: 110,
+            fill: '#FFE9A8', stroke: '#E4A11B', 'stroke-width': '2', 'stroke-dasharray': '7 5' }));
+        });
+        s.appendChild(svg('line', { x1: X(0), y1: top + 55, x2: X(350), y2: top + 55, stroke: '#4A3424', 'stroke-width': '4' }));
+        /* twenty years of small earthquakes, outside the gaps */
+        for (let k = 0; k < 170; k++) {
+          const km = rnd(k) * 350;
+          if (GAPS.some((g) => km > g[0] - 2 && km < g[1] + 2)) continue;
+          s.appendChild(svg('circle', { cx: X(km), cy: top + 14 + rnd(k + 500) * 82, r: 3.6, fill: C.navy, opacity: '.7' }));
+        }
+        if (after) {
+          /* aftershocks scattered through the old gap */
+          for (let k = 0; k < 46; k++) {
+            const km = 78 + rnd(k + 900) * 49;
+            s.appendChild(svg('circle', { cx: X(km), cy: top + 14 + rnd(k + 1400) * 82, r: 3.8, fill: C.magma, opacity: '.85' }));
+          }
+          const sx = X(100), sy = top + 55;
+          let d = '';
+          for (let i = 0; i < 10; i++) {
+            const r = i % 2 ? 7 : 17, a = -Math.PI / 2 + i * Math.PI / 5;
+            d += (i ? 'L' : 'M') + (sx + r * Math.cos(a)).toFixed(1) + ',' + (sy + r * Math.sin(a)).toFixed(1);
+          }
+          s.appendChild(svg('path', { d: d + 'Z', fill: C.yellow, stroke: C.magma, 'stroke-width': '2.4' }));
+        }
+      }
+      strip(60, 'BEFORE 1989 — TWENTY YEARS OF RECORDED EARTHQUAKES', false);
+      strip(290, 'AFTER 1989 — THE LOMA PRIETA EARTHQUAKE AND ITS AFTERSHOCKS', true);
+
+      /* key */
+      s.appendChild(svg('rect', { x: 640, y: 20, width: 22, height: 14, fill: '#FFE9A8', stroke: '#E4A11B', 'stroke-width': '1.6' }));
+      s.appendChild(label(668, 32, 'Seismic gap', { size: 13, colour: C.ink, anchor: 'start', weight: '600' }));
+      s.appendChild(svg('circle', { cx: 764, cy: 27, r: 4, fill: C.navy }));
+      s.appendChild(label(774, 32, 'Earthquake', { size: 13, colour: C.ink, anchor: 'start', weight: '600' }));
+      s.appendChild(svg('circle', { cx: 868, cy: 27, r: 4, fill: C.magma }));
+      s.appendChild(label(878, 32, 'Aftershock', { size: 13, colour: C.ink, anchor: 'start', weight: '600' }));
+
+      /* distance axis */
+      s.appendChild(svg('line', { x1: X(0), y1: 432, x2: X(350), y2: 432, stroke: C.ink, 'stroke-width': '2' }));
+      for (let km = 0; km <= 350; km += 50) {
+        s.appendChild(svg('line', { x1: X(km), y1: 432, x2: X(km), y2: 440, stroke: C.ink, 'stroke-width': '2' }));
+        s.appendChild(label(X(km), 458, String(km), { size: 13, colour: C.ink, weight: '600' }));
+      }
+      s.appendChild(label(500, 486, 'Distance south-east along the fault from San Francisco (km)', { size: 13, colour: '#5A6B85', weight: '600' }));
+
+      return { svg: s, labels: [
+        { id: 'sf', text: 'San Francisco gap', x: 140, y: 222, anchor: 'middle', lead: [140, 330] },
+        { id: 'sc', text: 'Santa Cruz gap', x: 330, y: 222, anchor: 'middle', lead: [330, 112] },
+        { id: 'pk', text: 'Parkfield gap', x: 776, y: 222, anchor: 'middle', lead: [776, 112] },
+        { id: 'lp', text: 'Filled by Loma Prieta, 1989', x: 330, y: 540, anchor: 'middle', lead: [330, 372] }
+      ] };
+    }
+  };
+
   /* ============================================================
      VOLUME II FRONTISPIECE — the same vendored world map, plate
      margins dimmed, with the atlas's named volcanoes plotted.
      Each point: { name, place, lon, lat, chapter, dx, dy, anchor }
      ============================================================ */
-  function volcanoFrontispiece(points) {
+  /* kind 'volcanoes' (Volume II) draws a red cone; kind 'earthquakes'
+     (Volume III) draws an epicentre: a gold dot inside two rings. */
+  function volcanoFrontispiece(points, kind) {
+    const quakes = kind === 'earthquakes';
     const vb = { x: 0, y: 60, w: W.w, h: 1230 };
     const s = svg('svg', {
       viewBox: [vb.x, vb.y, vb.w, vb.h].join(' '),
       role: 'img',
-      'aria-label': 'A simplified world map of plate margins with the volcanoes named in ' +
-        'this volume marked on it. Most sit on destructive margins around the Pacific.'
+      'aria-label': quakes
+        ? 'A simplified world map of plate margins with the earthquakes named in this volume ' +
+          'marked on it. Most sit on plate margins around the Pacific.'
+        : 'A simplified world map of plate margins with the volcanoes named in ' +
+          'this volume marked on it. Most sit on destructive margins around the Pacific.'
     });
     const defs = svg('defs');
     defs.innerHTML =
@@ -535,10 +612,16 @@
     (points || []).forEach((p) => {
       const x = W.lon2x(p.lon), y = W.lat2y(p.lat);
       const g = svg('g', { class: 'vf-pt' });
-      g.appendChild(svg('path', {
-        d: 'M' + x + ',' + (y - 22) + 'L' + (x + 19) + ',' + (y + 12) + 'L' + (x - 19) + ',' + (y + 12) + 'Z',
-        fill: '#E1462C', stroke: '#FFC845', 'stroke-width': '3', filter: 'url(#tm-vf-glow)'
-      }));
+      if (quakes) {
+        g.appendChild(svg('circle', { cx: x, cy: y, r: 24, fill: 'none', stroke: '#FFC845', 'stroke-width': '3', opacity: '0.55' }));
+        g.appendChild(svg('circle', { cx: x, cy: y, r: 15, fill: 'none', stroke: '#FFC845', 'stroke-width': '3.5', opacity: '0.85' }));
+        g.appendChild(svg('circle', { cx: x, cy: y, r: 7, fill: '#E1462C', stroke: '#FFC845', 'stroke-width': '2.5', filter: 'url(#tm-vf-glow)' }));
+      } else {
+        g.appendChild(svg('path', {
+          d: 'M' + x + ',' + (y - 22) + 'L' + (x + 19) + ',' + (y + 12) + 'L' + (x - 19) + ',' + (y + 12) + 'Z',
+          fill: '#E1462C', stroke: '#FFC845', 'stroke-width': '3', filter: 'url(#tm-vf-glow)'
+        }));
+      }
       const t = svg('text', {
         x: x + (p.dx || 0), y: y + (p.dy == null ? -32 : p.dy),
         'text-anchor': p.anchor || 'middle', fill: '#FFC845',
@@ -562,7 +645,11 @@
     return s;
   }
 
-  function volcanoLegend(points, onPick) {
+  function volcanoLegend(points, onPick, kind) {
+    const key = kind === 'earthquakes'
+      ? '<circle cx="13" cy="10" r="8" fill="none" stroke="#E4A11B" stroke-width="1.5"/>' +
+        '<circle cx="13" cy="10" r="3.5" fill="#E1462C"/>'
+      : '<path d="M13 2 24 18H2Z" fill="#E1462C" stroke="#E4A11B" stroke-width="1.5"/>';
     const ul = document.createElement('ul');
     ul.className = 'frontis-legend vf-legend';
     (points || []).forEach((p) => {
@@ -570,7 +657,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.innerHTML = '<svg class="legend-key" viewBox="0 0 26 20" aria-hidden="true">' +
-        '<path d="M13 2 24 18H2Z" fill="#E1462C" stroke="#E4A11B" stroke-width="1.5"/></svg>' +
+        key + '</svg>' +
         '<span><strong>' + window.TM.esc(p.name) + '</strong>' +
         (p.place ? ' · ' + window.TM.esc(p.place) : '') + '</span>';
       b.addEventListener('click', () => onPick(p.chapter));

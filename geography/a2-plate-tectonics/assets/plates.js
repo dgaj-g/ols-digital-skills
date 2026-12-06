@@ -150,7 +150,43 @@
         { text: 'Ash fall that happened — about 65 km', x: 640, y: 490, to: [413, 371], anchor: 'start' }
       ],
       caption: 'The evacuation zones widened in three steps before the eruption on 15 June. ' +
-        'The ash reached further than the hazard map predicted.' }
+        'The ash reached further than the hazard map predicted.' },
+    { id: 'p-seismic-waves', title: 'The focus, the epicentre and the three waves', chapter: 'seismic-waves',
+      from: 'sim', ref: 'seismic-waves',
+      labels: [
+        { text: 'Fault', x: 140, y: 300, to: [298, 244] },
+        { text: 'Focus — where the rock breaks', x: 170, y: 520, to: [372, 404] },
+        { text: 'Epicentre', x: 170, y: 80, to: [372, 148] },
+        { text: 'P waves — arrive first', x: 830, y: 300, to: [668, 322] },
+        { text: 'S waves — solids only', x: 800, y: 520, to: [542, 495] },
+        { text: 'L waves — most damage', x: 560, y: 60, to: [600, 150] }
+      ],
+      caption: 'P waves arrive first, S waves second and L waves last. The L waves travel along ' +
+        'the surface and do the most damage.' },
+    { id: 'p-liquefaction', title: 'Liquefaction', chapter: 'liquefaction',
+      from: 'sim', ref: 'liquefaction',
+      labels: [
+        { text: 'Building sinks and tilts', x: 410, y: 140, to: [322, 204] },
+        { text: 'Sand boil', x: 520, y: 250, to: [470, 316] },
+        { text: 'Grains lose contact', x: 760, y: 92, to: [790, 228] },
+        { text: 'Water fills the pore spaces', x: 760, y: 446, to: [760, 386] }
+      ],
+      caption: 'The shaking raises the water pressure until the grains lose contact and the ' +
+        'ground flows. When it stops, the ground is solid again, but the tilt stays.' },
+    { id: 'p-tsunami', title: 'How a tsunami builds', chapter: 'tsunamis',
+      from: 'sim', ref: 'tsunami',
+      labels: [
+        { text: 'Seabed springs up', x: 150, y: 430, to: [310, 450] },
+        { text: 'Long, low wave in deep water', x: 400, y: 110, to: [400, 190] },
+        { text: 'Wave slows and grows over the shelf', x: 600, y: 50, to: [640, 140] },
+        { text: 'Coastal town', x: 850, y: 280, to: [850, 192] }
+      ],
+      caption: 'In deep water the wave is long and low; over the shallow shelf it slows and ' +
+        'grows. The sea pulling back is the warning to head for high ground.' },
+    { id: 'p-seismic-gap', title: 'Seismic gaps on the San Andreas Fault', chapter: 'seismic-gap',
+      from: 'diagram', ref: 'seismic-gap',
+      caption: 'Three quiet sections before 1989. Loma Prieta filled the Santa Cruz gap; the ' +
+        'San Francisco gap remains. Simplified from your textbook.' }
   ];
 
   const BY_ID = {};
