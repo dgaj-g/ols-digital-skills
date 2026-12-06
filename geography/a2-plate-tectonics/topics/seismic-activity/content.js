@@ -332,9 +332,9 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'Observed impact on people and buildings, in 12 levels.',
             options: [
               { text: 'The observed impact on people and buildings', correct: true, why: 'Yes — I is barely felt; XII is total damage.' },
-              { text: 'The energy released at the focus', why: 'That is the Richter scale.' },
-              { text: 'The depth of the focus', why: 'Neither scale measures depth.' },
-              { text: 'The speed of the P waves', why: 'Wave speed is not a scale of earthquake size.' }
+              { text: 'The energy released when the rock breaks', why: 'That is the Richter scale.' },
+              { text: 'How far below the surface the focus lies', why: 'Neither scale measures depth.' },
+              { text: 'How fast the P waves travel through rock', why: 'Wave speed is not a scale of earthquake size.' }
             ] }
         ] }
       ]
@@ -468,9 +468,9 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'One floor fails and the floors above fall flat onto each other.',
             options: [
               { text: 'One floor fails and the floors above collapse flat onto it', correct: true, why: 'Correct — often an open ground floor used for shops gives way first.' },
-              { text: 'A building sinks into liquefied ground', why: 'That is liquefaction (Chapter 4).' },
-              { text: 'A roof slides off in the shaking', why: 'Heavy roofs are a danger, but pancaking is the collapse of floor onto floor.' },
-              { text: 'The ground rises in a cliff-like step', why: 'That is ground deformation.' }
+              { text: 'A building tilts and sinks into ground that has liquefied', why: 'That is liquefaction (Chapter 4).' },
+              { text: 'The roof slides off as the walls sway from side to side', why: 'Heavy roofs are a danger, but pancaking is the collapse of floor onto floor.' },
+              { text: 'The ground along the fault rises in a sudden cliff-like step', why: 'That is ground deformation.' }
             ] },
           { type: 'mcq',
             stem: 'Why are buildings braced with triangles better at surviving shaking?',
@@ -605,18 +605,18 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'The water pressure rises and the grains lose contact, so friction no longer holds them.',
             options: [
               { text: 'The water pressure rises and the grains lose contact with each other', correct: true, why: 'Correct — with no grain-to-grain contact there is no friction to hold the sediment together.' },
-              { text: 'The grains melt in the heat of the earthquake', why: 'Nothing melts. The grains are still there; they just stop touching.' },
-              { text: 'The water drains away and the grains crumble', why: 'The opposite — the water surrounds every grain.' },
-              { text: 'The grains are pressed more tightly together', why: 'Tighter grains would make the ground stronger, not weaker.' }
+              { text: 'Friction heats the grains until they melt and run like a liquid', why: 'Nothing melts. The grains are still there; they just stop touching.' },
+              { text: 'The water drains away, so the dry grains crumble and slide', why: 'The opposite — the water surrounds every grain.' },
+              { text: 'The shaking presses the grains more tightly against each other', why: 'Tighter grains would make the ground stronger, not weaker.' }
             ] },
           { type: 'mcq',
             stem: 'Why was Kobe’s container port so badly hit in 1995?',
             teach: 'It was built on two reclaimed islands of loose infill, which liquefied.',
             options: [
               { text: 'It stood on reclaimed islands of loose, water-filled infill', correct: true, why: 'Yes — the infill liquefied and settled sideways, and the port was unusable for months.' },
-              { text: 'A tsunami washed the port away', why: 'Your sources give liquefaction as the cause at the port.' },
-              { text: 'It was built on solid bedrock that cracked', why: 'Bedrock is the safest ground. The port was on reclaimed land.' },
-              { text: 'Fires spread from the city centre', why: 'Your sources give liquefaction of the reclaimed land as the cause.' }
+              { text: 'A tsunami from the earthquake swept over the port and its cranes', why: 'Your sources give liquefaction as the cause at the port.' },
+              { text: 'It was built on solid bedrock, which cracked apart along the fault', why: 'Bedrock is the safest ground. The port was on reclaimed land.' },
+              { text: 'Fires spread down to it from the burning wooden houses in the city', why: 'Your sources give liquefaction of the reclaimed land as the cause.' }
             ] }
         ] }
       ]
@@ -744,27 +744,27 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'In deep water it is often under 1 m high, with a wavelength of 100–700 km.',
             options: [
               { text: 'It is often under 1 m high, with a very long wavelength', correct: true, why: 'Correct — the rise is so gentle and spread out that a ship barely feels it.' },
-              { text: 'It travels too slowly to be felt', why: 'It travels at 500–950 km/h.' },
-              { text: 'It only forms once it reaches the coast', why: 'It forms at the earthquake and crosses the ocean; it only grows tall near the coast.' },
-              { text: 'Ships are too heavy to be lifted', why: 'Ships do rise and fall — just too gently to notice.' }
+              { text: 'It travels too slowly for the ship to feel any movement', why: 'It travels at 500–950 km/h.' },
+              { text: 'The wave only forms once it reaches shallow coastal water', why: 'It forms at the earthquake and crosses the ocean; it only grows tall near the coast.' },
+              { text: 'Large ships are far too heavy for the wave to lift them', why: 'Ships do rise and fall — just too gently to notice.' }
             ] },
           { type: 'mcq',
             stem: 'What makes a tsunami grow taller as it reaches the coast?',
             teach: 'Friction with the shallower seabed slows the wave front, so the water piles up.',
             options: [
               { text: 'Friction with the shallow seabed slows the front, so the water piles up', correct: true, why: 'Yes — the wavelength shortens and the height rises.' },
-              { text: 'Strong onshore winds push it higher', why: 'A tsunami is driven by the earthquake, not the wind.' },
-              { text: 'A second earthquake happens near the shore', why: 'One earthquake is enough. The shape of the seabed does the rest.' },
-              { text: 'The water warms up and expands', why: 'Temperature plays no part.' }
+              { text: 'Strong onshore winds push the water higher as it nears the beach', why: 'A tsunami is driven by the earthquake, not the wind.' },
+              { text: 'A second earthquake near the shore adds more water to the wave', why: 'One earthquake is enough. The shape of the seabed does the rest.' },
+              { text: 'The shallow water warms up in the sun and expands, raising the wave', why: 'Temperature plays no part.' }
             ] },
           { type: 'mcq',
             stem: 'In 2004, why did so many people on Indian Ocean coasts die?',
             teach: 'The Indian Ocean had no warning system, and many people had no experience of tsunamis.',
             options: [
               { text: 'There was no warning system, and many had no experience of tsunamis', correct: true, why: 'Correct — the Pacific had a warning system based in Honolulu; the Indian Ocean did not.' },
-              { text: 'The earthquake itself flattened every building', why: 'Your textbook says the tsunami, not the shaking, was the main cause of death.' },
-              { text: 'The wave arrived before the earthquake was felt', why: 'The earthquake came first; the wave took minutes to hours to arrive.' },
-              { text: 'The coasts had too many seawalls', why: 'Seawalls were not the problem.' }
+              { text: 'The earthquake itself flattened every building along the coasts', why: 'Your textbook says the tsunami, not the shaking, was the main cause of death.' },
+              { text: 'The wave arrived on every coast before the earthquake could be felt', why: 'The earthquake came first; the wave took minutes to hours to arrive.' },
+              { text: 'The coasts had so many seawalls that the water was trapped behind them', why: 'Seawalls were not the problem.' }
             ] }
         ] }
       ]
@@ -885,27 +885,27 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'Something that happens before an event and signals that it is coming.',
             options: [
               { text: 'A sign that happens before an earthquake and signals it is coming', correct: true, why: 'Correct — like the classroom steps that tell you a test is coming.' },
-              { text: 'A small earthquake that follows a big one', why: 'That is an aftershock.' },
-              { text: 'The point on the surface above the focus', why: 'That is the epicentre.' },
-              { text: 'An instrument that measures shaking', why: 'That is a seismometer.' }
+              { text: 'A smaller earthquake that follows a big one, often for weeks after', why: 'That is an aftershock.' },
+              { text: 'The point on the surface directly above where the rock breaks', why: 'That is the epicentre.' },
+              { text: 'An instrument on the ground that records how strongly it shakes', why: 'That is a seismometer.' }
             ] },
           { type: 'mcq',
             stem: 'According to dilation theory, why might radon gas levels change before an earthquake?',
             teach: 'Stressed rocks expand and microcracks open, which can let more gas escape.',
             options: [
               { text: 'Stressed rocks expand and open microcracks, letting gas out', correct: true, why: 'Yes — that is why radon in well water, as at Kobe, was watched.' },
-              { text: 'Magma rises and gives off gas', why: 'That is a volcanic warning sign, not dilation.' },
-              { text: 'The sea level falls', why: 'Sea level is not part of dilation theory.' },
-              { text: 'Animals disturb the soil', why: 'Animal behaviour is one of the less scientific signs.' }
+              { text: 'Magma rises under the fault and gives off gas as it cools', why: 'That is a volcanic warning sign, not dilation.' },
+              { text: 'The sea level falls, so gas trapped in coastal rock escapes', why: 'Sea level is not part of dilation theory.' },
+              { text: 'Animals sense danger and dig, disturbing gas in the soil', why: 'Animal behaviour is one of the less scientific signs.' }
             ] },
           { type: 'mcq',
             stem: 'Why is the minute of warning Japan expects for Tokyo not really a prediction?',
             teach: 'It is the time between detecting a quake at sea and the shaking reaching the coast.',
             options: [
               { text: 'It only comes after the earthquake has already started at sea', correct: true, why: 'Correct — it is detection, not prediction.' },
-              { text: 'It is a forecast made years in advance', why: 'A minute is far too short to be a long-range forecast.' },
-              { text: 'It is based on animal behaviour', why: 'It is based on instruments detecting the real earthquake.' },
-              { text: 'It only works for volcanoes', why: 'It is an earthquake warning.' }
+              { text: 'It is a long-term forecast made years before the earthquake', why: 'A minute is far too short to be a long-range forecast.' },
+              { text: 'It is based on watching for strange animal behaviour first', why: 'It is based on instruments detecting the real earthquake.' },
+              { text: 'The system only works for volcanoes, not for earthquakes', why: 'It is an earthquake warning.' }
             ] }
         ] }
       ]
@@ -1024,9 +1024,9 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'The quiet section may be stronger, or nearby movement may have relieved its strain.',
             options: [
               { text: 'The quiet section may be stronger than the sections around it', correct: true, why: 'Yes — so it may not be the next to move.' },
-              { text: 'Faults never move twice in the same place', why: 'Parkfield shows sections of a fault do move again and again.' },
-              { text: 'It can only be used under the sea', why: 'Loma Prieta and Parkfield are on land.' },
-              { text: 'It needs radon gas measurements', why: 'That is dilation theory.' }
+              { text: 'Faults never move twice in exactly the same place along their length', why: 'Parkfield shows sections of a fault do move again and again.' },
+              { text: 'It can only be used for faults that lie under the sea', why: 'Loma Prieta and Parkfield are on land.' },
+              { text: 'It only works where radon gas levels are measured as well', why: 'That is dilation theory.' }
             ] }
         ] }
       ]
@@ -1355,18 +1355,18 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'The first estimate of the wave was too low, and power cuts stopped the warnings reaching some.',
             options: [
               { text: 'The first wave estimate was 3–4 m, so they trusted the sea walls', correct: true, why: 'Yes — and power cuts meant some never heard the warning at all.' },
-              { text: 'No tsunami warning was ever issued', why: 'A warning went out 3 minutes after the quake.' },
-              { text: 'The tsunami arrived before the shaking', why: 'The shaking came first; the waves took up to an hour.' },
-              { text: 'There was no high ground nearby', why: 'Firemen were sending people to high ground.' }
+              { text: 'No tsunami warning was ever issued to the towns on the coast', why: 'A warning went out 3 minutes after the quake.' },
+              { text: 'The tsunami arrived on the coast before the shaking even started', why: 'The shaking came first; the waves took up to an hour.' },
+              { text: 'There was no high ground anywhere near the coastal towns', why: 'Firemen were sending people to high ground.' }
             ] },
           { type: 'mcq',
             stem: 'Which is a criticism of Japan’s new $6.8 billion sea wall?',
             teach: 'Its effectiveness is doubted, and it may harm marine ecosystems and fisheries.',
             options: [
               { text: 'It may disrupt marine ecosystems and local fisheries', correct: true, why: 'Correct — and nearly 90% of the old walls on the north-east coast were damaged.' },
-              { text: 'It is lower than the old walls', why: 'It will stand over 12 m in places.' },
-              { text: 'It only protects Tokyo', why: 'It will run for 400 km along the coast.' },
-              { text: 'No wall has ever protected a village', why: 'The wall at Fudai did protect its village.' }
+              { text: 'It is lower than the old walls it replaced', why: 'It will stand over 12 m in places.' },
+              { text: 'It only protects Tokyo and not the north-east coast', why: 'It will run for 400 km along the coast.' },
+              { text: 'No sea wall has ever protected any village in Japan', why: 'The wall at Fudai did protect its village.' }
             ] }
         ] }
       ]
