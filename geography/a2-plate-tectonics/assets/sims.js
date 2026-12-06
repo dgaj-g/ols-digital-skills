@@ -151,7 +151,10 @@
           'the reversed field.',
         enter(tl, e) {
           tl.add(() => {
-            e.compass.querySelectorAll('text').forEach((t) => { t.textContent = 'MAGNETIC FIELD: REVERSED'; });
+            e.compass.querySelectorAll('text').forEach((t) => {
+              if (window.TM_FIT) window.TM_FIT.retext(t, 'MAGNETIC FIELD: REVERSED');
+              else t.textContent = 'MAGNETIC FIELD: REVERSED';
+            });
           });
           tl.add(() => addStripe(e, 0, 'reversed'));
           tl.add(() => spread(e, 66));
@@ -401,14 +404,14 @@
       els.arrowR = hidden(motionArrow(950, 106, -1, 70));
       s.appendChild(els.arrowL); s.appendChild(els.arrowR);
 
-      els.slabPull = hidden(label(700, 470, 'SLAB PULL', { colour: '#fff', size: 14, halo: false }));
+      els.slabPull = hidden(label(700, 470, 'SLAB PULL', { colour: '#fff', size: 14, halo: false, phone: { dx: -170, dy: 30 } }));
       s.appendChild(els.slabPull);
 
       els.hydration = hidden(svg('g'));
       els.hydration.appendChild(svg('line', { x1: 0, y1: 372, x2: 1000, y2: 372,
         stroke: '#fff', 'stroke-width': '1.8', 'stroke-dasharray': '7 6', opacity: '.85' }));
       els.hydration.appendChild(label(150, 364, '80 km — hydration melting begins',
-        { colour: '#fff', size: 13, anchor: 'start' }));
+        { colour: '#fff', size: 13, anchor: 'start', phone: { dx: -130 } }));
       s.appendChild(els.hydration);
 
       els.magma = hidden(svg('g'));
@@ -431,7 +434,7 @@
       s.appendChild(els.foci);
 
       els.assim = hidden(label(760, 552, '600–700 km — the slab is fully assimilated',
-        { colour: '#fff', size: 13 }));
+        { colour: '#fff', size: 13, phone: { dx: 60, w: 420 } }));
       s.appendChild(els.assim);
 
       els.svg = s;
@@ -517,7 +520,7 @@
 
       els.arrowL = hidden(motionArrow(230, 200, 1, 72));
       s.appendChild(els.arrowL);
-      els.slabPull = hidden(label(720, 470, 'SLAB PULL', { colour: '#fff', size: 14 }));
+      els.slabPull = hidden(label(720, 470, 'SLAB PULL', { colour: '#fff', size: 14, phone: { dx: 50, dy: 36 } }));
       s.appendChild(els.slabPull);
 
       els.folds = hidden(svg('path', {
@@ -530,7 +533,7 @@
       els.hydration.appendChild(svg('line', { x1: 0, y1: 380, x2: 1000, y2: 380,
         stroke: '#fff', 'stroke-width': '1.8', 'stroke-dasharray': '7 6', opacity: '.85' }));
       els.hydration.appendChild(label(150, 372, '80 km — hydration melting begins',
-        { colour: '#fff', size: 13, anchor: 'start' }));
+        { colour: '#fff', size: 13, anchor: 'start', phone: { dx: -130 } }));
       s.appendChild(els.hydration);
 
       els.magma = hidden(svg('g'));
@@ -906,8 +909,9 @@
       });
       s.appendChild(els.cells);
 
-      els.decay = hidden(label(500, 552, 'Heat from the radioactive decay of elements deep inside the Earth',
-        { colour: '#fff', size: 14 }));
+      /* sits under the left-hand convection cell, clear of the slab pull words on the right */
+      els.decay = hidden(label(290, 552, 'Heat from the radioactive decay of elements deep inside the Earth',
+        { colour: '#fff', size: 14, phone: { dx: 30, w: 560 } }));
       s.appendChild(els.decay);
 
       els.ridgePush = hidden(svg('g'));
@@ -918,7 +922,7 @@
       els.slabPull = hidden(svg('g'));
       els.slabPull.appendChild(magmaArrow(940, 400, 950, 520, 14));
       els.slabPull.appendChild(label(860, 552, 'SLAB PULL — the most important force',
-        { colour: '#fff', size: 15, anchor: 'end' }));
+        { colour: '#fff', size: 15, anchor: 'end', phone: { dx: 90, w: 300 } }));
       s.appendChild(els.slabPull);
 
       els.svg = s;
@@ -1012,12 +1016,12 @@
       els.arrow = hidden(motionArrow(560, 40, -1, 150));
       s.appendChild(els.arrow);
       els.arrowLabel = hidden(label(580, 46, 'The Pacific Plate moves north-west',
-        { colour: C.ink, size: 14, anchor: 'start', halo: true }));
+        { colour: C.ink, size: 14, anchor: 'start', halo: true, phone: { dy: 10 } }));
       s.appendChild(els.arrowLabel);
 
       els.ages = hidden(svg('g'));
       els.ages.appendChild(label(170, 92, 'Oldest — inactive', { colour: C.ink, size: 14, halo: true }));
-      els.ages.appendChild(label(650, 70, 'Youngest — active', { colour: C.magma, size: 14, halo: true }));
+      els.ages.appendChild(label(650, 70, 'Youngest — active', { colour: C.magma, size: 14, halo: true, phone: { dx: 200, dy: 70 } }));
       s.appendChild(els.ages);
 
       els.svg = s;
@@ -1095,7 +1099,7 @@
       els.z4lab = hidden(svg('g'));
       els.z4lab.appendChild(svg('line', { x1: 34, y1: 40, x2: 34, y2: 150, stroke: C.ink, 'stroke-width': '2',
         'marker-start': 'url(#tm-arrow)', 'marker-end': 'url(#tm-arrow)', color: C.ink }));
-      els.z4lab.appendChild(label(48, 100, 'Many km', { size: 14, anchor: 'start' }));
+      els.z4lab.appendChild(label(48, 100, 'Many km', { size: 14, anchor: 'start', phone: { dy: -44 } }));
       s.appendChild(els.z4lab);
 
       els.z3 = hidden(svg('circle', { cx, cy, r: 250, fill: C.yellow, stroke: '#D9A21B', 'stroke-width': '2' }));
@@ -1148,7 +1152,7 @@
         ['#D9DEE6', 'Distant — many km', ['Ash falls, earthquakes,', 'upper atmosphere impacts']]
       ];
       KEY.forEach(([col, head, lines], i) => {
-        const g = hidden(svg('g'));
+        const g = hidden(svg('g', { 'data-ph-flow': 'y:key' }));
         const y = 70 + i * 128;
         g.appendChild(svg('rect', { x: 628, y: y - 18, width: 26, height: 26, rx: 4, fill: col,
           stroke: C.ink, 'stroke-width': '1.4' }));
@@ -1265,7 +1269,7 @@
       els.r18lab = hidden(label(cx, cy - 18 * k - 8, '18 km', { size: 13, colour: '#B25E10', halo: true }));
       els.r60lab = hidden(label(cx, cy - 60 * k - 8, '60 km', { size: 13, colour: C.navy, halo: true }));
       els.predLab = hidden(label(cx + 40 * k, cy + 26 * k + 28, 'Predicted ash ~40 km', { size: 13, halo: true }));
-      els.actLab = hidden(label(cx + 65 * k - 6, cy - 26 * k - 10, 'Actual ash ~65 km', { size: 13, colour: '#3D434E', halo: true }));
+      els.actLab = hidden(label(cx + 65 * k - 6, cy - 26 * k - 10, 'Actual ash ~65 km', { size: 13, colour: '#3D434E', halo: true, phone: { dx: -24 } }));
       ['r10lab', 'r18lab', 'r60lab', 'predLab', 'actLab'].forEach((n) => s.appendChild(els[n]));
 
       /* north arrow + scale bar */
@@ -1277,7 +1281,7 @@
       /* the dated panel */
       s.appendChild(svg('rect', { x: 600, y: 24, width: 376, height: 532, rx: 14, fill: '#fff',
         stroke: '#C9D3E0', 'stroke-width': '1.5' }));
-      s.appendChild(label(620, 58, 'LUZON, THE PHILIPPINES · 1991', { size: 13, anchor: 'start', colour: '#5A6B85' }));
+      s.appendChild(label(620, 58, 'LUZON, THE PHILIPPINES · 1991', { size: 13, anchor: 'start', colour: '#5A6B85', phone: { dy: 22 } }));
       const DATES = [
         ['2 April', ['Steam seen from the side', 'of the volcano', 'PHIVOLCS: 10 km danger zone']],
         ['April – May', ['USGS: 40–150 earthquakes', 'a day', 'Sulphur dioxide rising']],
@@ -1482,9 +1486,9 @@
       els.house.appendChild(svg('rect', { x: 793, y: 128, width: 16, height: 22, fill: C.navy }));
       s.appendChild(els.house);
 
-      els.pLab = hidden(label(690, 470, 'P WAVES — ARRIVE FIRST', { colour: C.navy, size: 15, anchor: 'start', halo: true }));
-      els.sLab = hidden(label(690, 506, 'S WAVES — ARRIVE SECOND', { colour: '#B5530E', size: 15, anchor: 'start', halo: true }));
-      els.lLab = hidden(label(560, 108, 'L WAVES — ALONG THE SURFACE', { colour: C.magma, size: 15, halo: true }));
+      els.pLab = hidden(label(690, 470, 'P WAVES — ARRIVE FIRST', { colour: C.navy, size: 15, anchor: 'start', halo: true, phone: { dx: -150, dy: -6, w: 480 } }));
+      els.sLab = hidden(label(690, 506, 'S WAVES — ARRIVE SECOND', { colour: '#B5530E', size: 15, anchor: 'start', halo: true, phone: { dx: -150, dy: 6, w: 480 } }));
+      els.lLab = hidden(label(560, 108, 'L WAVES — ALONG THE SURFACE', { colour: C.magma, size: 15, halo: true, phone: { dx: 40, w: 300 } }));
       s.appendChild(els.pLab); s.appendChild(els.sLab); s.appendChild(els.lLab);
 
       els.svg = s;
@@ -1788,8 +1792,8 @@
       els.lab1 = hidden(label(310, 62, 'THE SEABED SPRINGS UP AND LIFTS THE WATER', { colour: C.ink, size: 15, halo: true }));
       els.lab2 = hidden(label(560, 120, 'UNDER 1 m HIGH, 100–700 km LONG', { colour: C.navy, size: 15, halo: true }));
       els.lab3 = hidden(label(620, 62, 'IN SHALLOW WATER IT SLOWS AND GROWS', { colour: C.navy, size: 15, halo: true }));
-      els.lab4 = hidden(label(860, 128, 'THE SEA PULLS BACK', { colour: C.magma, size: 15, halo: true, leadTo: [770, 236], leadColour: C.magma }));
-      els.lab5 = hidden(label(700, 62, 'UP TO 30 m — GET TO HIGH GROUND', { colour: C.magma, size: 15, halo: true }));
+      els.lab4 = hidden(label(860, 128, 'THE SEA PULLS BACK', { colour: C.magma, size: 15, halo: true, leadTo: [770, 236], leadColour: C.magma, phone: { dx: -240, dy: -18 } }));
+      els.lab5 = hidden(label(700, 62, 'UP TO 30 m — GET TO HIGH GROUND', { colour: C.magma, size: 15, halo: true, phone: { dx: -90 } }));
       ['lab1', 'lab2', 'lab3', 'lab4', 'lab5'].forEach((k) => s.appendChild(els[k]));
 
       els.svg = s;

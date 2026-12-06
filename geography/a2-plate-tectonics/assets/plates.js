@@ -203,7 +203,7 @@
       if (!def) return { svg: null, labels: [] };
       const out = def.build();
       return { svg: out.svg, labels: (out.labels || []).map((l) => ({
-        text: l.text, x: l.x, y: l.y, to: l.lead, anchor: l.anchor
+        text: l.text, x: l.x, y: l.y, to: l.lead, anchor: l.anchor, phone: l.phone
       })) };
     }
     const def = window.TM_SIMS.SIMS[plate.ref];
@@ -277,7 +277,7 @@
     labels.forEach((l) => {
       g.appendChild(S.label(l.x, l.y, l.text, {
         leadTo: l.to, halo: true, size: board ? 17 : 15, anchor: l.anchor,
-        colour: '#12294F', leadColour: '#12294F'
+        colour: '#12294F', leadColour: '#12294F', phone: l.phone
       }));
     });
     svgEl.appendChild(g);
@@ -417,7 +417,7 @@
     const dots = S.svg('g', { class: 'plate-dots' });
     labels.forEach((l, i) => {
       const pt = l.to || [l.x, l.y];
-      const g = S.svg('g', { class: 'pdot', 'data-i': String(i) });
+      const g = S.svg('g', { class: 'pdot', 'data-i': String(i), 'data-fit': 'no' });
       g.appendChild(S.svg('circle', { cx: pt[0], cy: pt[1], r: '22', fill: 'rgba(26,58,107,.06)' }));
       g.appendChild(S.svg('circle', {
         cx: pt[0], cy: pt[1], r: '14', fill: '#fff',
