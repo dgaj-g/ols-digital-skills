@@ -113,13 +113,50 @@
         { text: 'Mid-ocean ridge', x: 500, y: 140, to: [500, 224] }
       ],
       caption: 'The traditional view (convection) and the modern view (ridge push and slab ' +
-        'pull) sit on one diagram.' }
+        'pull) sit on one diagram.' },
+    { id: 'p-shield-composite', title: 'Shield volcano and composite cone', chapter: 'margin-volcanoes',
+      from: 'diagram', ref: 'v1',
+      caption: 'Runny basaltic lava flows a long way, so shields are gentle and wide. Viscous ' +
+        'lava does not flow far, so composite cones are steeper and more localised.' },
+    { id: 'p-hotspot', title: 'A hot spot island chain', chapter: 'hot-spots',
+      from: 'sim', ref: 'hotspot',
+      labels: [
+        { text: 'Static mantle plume', x: 850, y: 520, to: [700, 500] },
+        { text: 'Decompression melting', x: 850, y: 400, to: [664, 320] },
+        { text: 'Active volcano over the hot spot', x: 830, y: 120, to: [690, 150] },
+        { text: 'Oldest island — inactive', x: 170, y: 64, to: [170, 152] },
+        { text: 'Plate movement', x: 760, y: 46, to: [570, 40] },
+        { text: 'Oceanic lithosphere', x: 300, y: 350, to: [300, 276] }
+      ],
+      caption: 'The plume stays still while the Pacific Plate moves north-west over it, so the ' +
+        'islands get older away from the hot spot.' },
+    { id: 'p-hazard-zones', title: 'Hazard zones around a volcano (plan view)', chapter: 'eruptions-materials',
+      from: 'sim', ref: 'hazard-zones',
+      labels: [
+        { text: 'Crater — lava lake, explosion', x: 640, y: 110, to: [312, 284], anchor: 'start' },
+        { text: 'Adjacent zone — to 5 km', x: 640, y: 220, to: [360, 260], anchor: 'start' },
+        { text: 'Intermediate zone — lahars', x: 640, y: 330, to: [500, 330], anchor: 'start' },
+        { text: 'Distant zone — earthquakes', x: 640, y: 460, to: [570, 540], anchor: 'start' }
+      ],
+      caption: 'The four zones of the textbook diagram. Ash falls reach three of the four zones.' },
+    { id: 'p-pinatubo', title: 'Mt Pinatubo, 1991 (to scale)', chapter: 'pinatubo',
+      from: 'sim', ref: 'pinatubo',
+      labels: [
+        { text: 'Mt Pinatubo', x: 640, y: 330, to: [262, 284], anchor: 'start' },
+        { text: '10 km danger zone', x: 640, y: 260, to: [262, 263], anchor: 'start' },
+        { text: '18 km evacuation zone', x: 640, y: 190, to: [262, 236], anchor: 'start' },
+        { text: '60 km evacuation zone', x: 640, y: 120, to: [412, 162], anchor: 'start' },
+        { text: 'Ash fall predicted — about 40 km', x: 640, y: 410, to: [369, 338], anchor: 'start' },
+        { text: 'Ash fall that happened — about 65 km', x: 640, y: 490, to: [413, 371], anchor: 'start' }
+      ],
+      caption: 'The evacuation zones widened in three steps before the eruption on 15 June. ' +
+        'The ash reached further than the hazard map predicted.' }
   ];
 
   const BY_ID = {};
   PLATES.forEach((p, i) => { p.num = i + 1; BY_ID[p.id] = p; });
 
-  const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+  const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
   function roman(n) { return ROMAN[n] || String(n); }
 
   /* ---------- build the plate's SVG at its final frame ---------- */
@@ -213,6 +250,7 @@
   /* ---------- the full-screen viewer ---------- */
 
   let openViewer = null;
+  let refreshGallery = null; // set while the Plate Room is on screen
 
   function open(plateId, mode) {
     const plate = BY_ID[plateId];
@@ -270,6 +308,8 @@
       openViewer = null;
       document.body.style.overflow = '';
       document.removeEventListener('keydown', onKey);
+      // a plate mastered in the viewer must show in the room's count and on its card at once
+      if (refreshGallery) refreshGallery();
     }
     function onKey(e) { if (e.key === 'Escape') shut(); }
     document.addEventListener('keydown', onKey);
@@ -485,13 +525,22 @@
 
     const topic = window.TM.topic();
     const chapters = topic ? topic.chapters : [];
+    const inVol = (p) => chapters.some((c) => c.id === p.chapter);
+    const volPlates = PLATES.filter(inVol);
+    const count = () => {
+      head.querySelector('.contents-sub').textContent =
+        volPlates.filter((p) => Store.plateIsMastered(p.id)).length + ' of ' + volPlates.length +
+        ' plates mastered — clear the room before the exam';
+    };
+    count();
+    v.appendChild(window.TM.volumeTabs('#/plates'));
     const filters = window.TM.el('div', 'plate-filters');
     let active = 'all';
     const grid = window.TM.el('div', 'plate-grid');
 
     function draw() {
       grid.innerHTML = '';
-      PLATES.filter((p) => active === 'all' || p.chapter === active).forEach((p) => {
+      volPlates.filter((p) => active === 'all' || p.chapter === active).forEach((p) => {
         const card = window.TM.el('button', 'plate-card');
         card.type = 'button';
         const thumb = window.TM.el('div', 'plate-thumb');
@@ -512,7 +561,7 @@
       });
     }
 
-    const opts = [{ id: 'all', label: 'Every plate' }].concat(
+    const opts = [{ id: 'all', label: 'Every plate in this volume' }].concat(
       chapters.filter((c) => PLATES.some((p) => p.chapter === c.id))
         .map((c) => ({ id: c.id, label: c.title })));
     opts.forEach((o) => {
@@ -530,6 +579,7 @@
     v.appendChild(filters);
     v.appendChild(grid);
     draw();
+    refreshGallery = () => { if (document.body.contains(v)) { count(); draw(); } else refreshGallery = null; };
 
     const back = window.TM.el('div', 'ch-nav');
     const bb = window.TM.el('button', 'btn btn-ghost', 'Back to the contents');

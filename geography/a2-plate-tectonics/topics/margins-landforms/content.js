@@ -229,7 +229,7 @@ window.OLS_A2PT_TOPICS.push({
             { t: 'txt', text: ' ' },
             { t: 'gap', answer: 'Wegener', show: 1 },
             { t: 'txt', text: ' suggested the continents had formed one land mass called ' },
-            { t: 'gap', answer: 'Pangaea', show: 1 },
+            { t: 'gap', answer: 'Pangaea', show: 1, alt: ['Pangea'] },
             { t: 'txt', text: '. Reassembled further south, the glacial striations of ' },
             { t: 'gap', answer: 'Gondwana', show: 1 },
             { t: 'txt', text: ' align to show one ice sheet.' }
@@ -274,16 +274,16 @@ window.OLS_A2PT_TOPICS.push({
               { text: 'They are not subject to the same erosion as the coasts', correct: true, why: 'Correct — coastlines are worn back, so the true edge of a continent is its shelf edge.' },
               { text: 'They are made of denser rock', why: 'Density is not the reason. It is about erosion.' },
               { text: 'They were mapped more accurately', why: 'Bathymetric contours did reveal them, but the fit is better because of erosion, not measurement.' },
-              { text: 'They have been pushed together by ridge push', why: 'Ridge push acts at ocean ridges and is unrelated to the shape of the shelves.' }
+              { text: 'They have been pushed back together by ridge push from the ocean', why: 'Ridge push acts at ocean ridges and is unrelated to the shape of the shelves.' }
             ] },
           { type: 'mcq',
             stem: 'What does the alignment of Carboniferous glacial striations across five landmasses show?',
             teach: 'Reassembled as Gondwana, they show one ice sheet spreading from a centre.',
             options: [
               { text: 'One unified ice sheet spread outwards from a central point over a joined land mass', correct: true, why: 'Exactly — the striations only line up once the continents are reassembled as Gondwana.' },
-              { text: 'Each continent had its own separate ice sheet', why: 'If that were so, the striation directions would not align into one radial pattern.' },
-              { text: 'The Earth was entirely frozen in the Carboniferous', why: 'The evidence points to those landmasses being near the South Pole, not to a global freeze.' },
-              { text: 'Glaciers can form in tropical latitudes', why: 'The opposite — the deposits are in the tropics now because the land has since moved.' }
+              { text: 'Each continent had its own separate ice sheet, and each one moved in its own direction', why: 'If that were so, the striation directions would not align into one radial pattern.' },
+              { text: 'The whole Earth was frozen over from pole to pole in the Carboniferous', why: 'The evidence points to those landmasses being near the South Pole, not to a global freeze.' },
+              { text: 'Glaciers can form at tropical latitudes without the continents moving', why: 'The opposite — the deposits are in the tropics now because the land has since moved.' }
             ] },
           { type: 'cloze', title: 'The gap in the argument',
             prompt: 'One word completes the weakness of all this evidence.',
@@ -537,18 +537,18 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'That new crust at ridges must be balanced by destruction at subduction zones.',
             options: [
               { text: 'That old crust is destroyed at subduction zones, balancing the new crust made at ridges', correct: true, why: 'Correct — this is what makes spreading a closed system rather than an expanding Earth.' },
-              { text: 'That the continents were once joined as Pangaea', why: 'That was Wegener, in 1915.' },
-              { text: 'That the Earth\'s magnetic field reverses', why: 'The reversals were established by palaeomagnetic surveys, not by Hess.' },
-              { text: 'That the tides push the continents apart', why: 'That was Wegener\'s incorrect suggestion for a mechanism.' }
+              { text: 'That the continents were once joined together in a supercontinent, Pangaea', why: 'That was Wegener, in 1915.' },
+              { text: 'That the Earth\'s magnetic field reverses every few hundred thousand years', why: 'The reversals were established by palaeomagnetic surveys, not by Hess.' },
+              { text: 'That the pull of the tides and the spin of the Earth push the continents apart over time', why: 'That was Wegener\'s incorrect suggestion for a mechanism.' }
             ] },
           { type: 'mcq',
             stem: 'Why is a transform fault called a transform fault?',
             teach: 'The pulling-apart motion at the ridge is transformed into side-by-side motion.',
             options: [
               { text: 'The pulling-apart motion along the ridge is transformed into strike-slip motion along the fault', correct: true, why: 'Exactly — hence neither gap nor overlap is produced.' },
-              { text: 'The rock is transformed into a different type by heat', why: 'That would be metamorphism, which is a different idea entirely.' },
-              { text: 'The plate transforms from oceanic into continental', why: 'Plates do not change type at a fault.' },
-              { text: 'The fault transforms the direction of the magnetic field', why: 'Faults have no effect on the magnetic field.' }
+              { text: 'The rock along the fault is transformed into a different type by heat and pressure', why: 'That would be metamorphism, which is a different idea entirely.' },
+              { text: 'The plate slowly transforms from oceanic into continental crust as it moves sideways along the fault', why: 'Plates do not change type at a fault.' },
+              { text: 'The fault transforms the direction of the magnetic field recorded in the rocks', why: 'Faults have no effect on the magnetic field.' }
             ] },
           { type: 'cloze', title: 'The missing piece',
             prompt: 'Complete the sentence.',
@@ -660,9 +660,9 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'The radioactive decay of elements deep inside the Earth.',
             options: [
               { text: 'The radioactive decay of elements deep in the Earth\'s interior', correct: true, why: 'Correct — this is the ultimate energy source.' },
-              { text: 'Heat absorbed from the Sun', why: 'Solar heating affects the atmosphere and surface, not the asthenosphere.' },
-              { text: 'Friction between the plates at their margins', why: 'Friction matters at conservative margins, but it does not power the convection cells.' },
-              { text: 'Tidal energy from the Moon', why: 'This is essentially Wegener\'s mistake — far too weak.' }
+              { text: 'Heat from the Sun absorbed by the rocks at the surface', why: 'Solar heating affects the atmosphere and surface, not the asthenosphere.' },
+              { text: 'Friction between the plates as they grind past at their margins', why: 'Friction matters at conservative margins, but it does not power the convection cells.' },
+              { text: 'Tidal energy from the Moon pulling on the Earth’s interior', why: 'This is essentially Wegener\'s mistake — far too weak.' }
             ] }
         ] }
       ]
@@ -770,9 +770,9 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'Upwelling mantle material reduces the pressure on partially molten rock.',
             options: [
               { text: 'Upwelling mantle material reduces the pressure on partially molten rock', correct: true, why: 'Correct — less pressure means the already partially molten rock melts further.' },
-              { text: 'Sea water lowers the melting point of the lithosphere', why: 'That is hydration melting, which happens at destructive margins.' },
-              { text: 'Friction between the two plates generates heat', why: 'Friction matters at conservative margins, not here — these plates are moving apart.' },
-              { text: 'The slab sinks deep enough to reach hotter rock', why: 'That is subduction melting at a destructive margin.' }
+              { text: 'Sea water seeps down through cracks and lowers the melting point of the lithosphere', why: 'That is hydration melting, which happens at destructive margins.' },
+              { text: 'Friction between the two plates as they separate generates heat', why: 'Friction matters at conservative margins, not here — these plates are moving apart.' },
+              { text: 'The slab sinks deep enough into the mantle to reach hotter rock', why: 'That is subduction melting at a destructive margin.' }
             ] },
           { type: 'mcq',
             stem: 'Which rock type forms the pillow lavas at a mid-ocean ridge?',
@@ -910,25 +910,25 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'It lowers the melting point — hydration melting from 80 km rather than 200 km.',
             options: [
               { text: 'It lowers the melting point of the lithosphere, so melting begins at 80 km rather than 200 km', correct: true, why: 'Correct — and it reduces the viscosity of the melt, helping it flow.' },
-              { text: 'It cools the descending plate so it sinks faster', why: 'The plate is already cool and dense; the water\'s role is chemical, not thermal.' },
-              { text: 'It causes decompression melting', why: 'Decompression melting happens where pressure is released at a constructive margin.' },
-              { text: 'It lubricates the boundary so no earthquakes occur', why: 'Destructive margins have plenty of earthquakes — the Benioff Zone.' }
+              { text: 'It cools the descending plate, so it becomes denser and sinks more quickly', why: 'The plate is already cool and dense; the water\'s role is chemical, not thermal.' },
+              { text: 'It causes decompression melting as the plate is pushed down into the mantle', why: 'Decompression melting happens where pressure is released at a constructive margin.' },
+              { text: 'It lubricates the boundary between the two plates, so no earthquakes can ever occur at that kind of margin', why: 'Destructive margins have plenty of earthquakes — the Benioff Zone.' }
             ] },
           { type: 'mcq',
             stem: 'What is the Benioff Zone?',
             teach: 'The sloping plane of earthquake foci that deepens away from the trench.',
             options: [
               { text: 'A sloping plane of shallow, intermediate and deep earthquakes along the subducting plate', correct: true, why: 'Right — shallow near the trench, deeper with distance away from it.' },
-              { text: 'The depth at which hydration melting begins', why: 'That is 80 km — a depth, not a plane of earthquake foci.' },
-              { text: 'The line of volcanoes above a subduction zone', why: 'That is the island arc or volcanic chain, not the Benioff Zone.' },
-              { text: 'The boundary between the crust and the mantle', why: 'That is the Moho discontinuity.' }
+              { text: 'The depth below the surface at which hydration melting begins in the slab', why: 'That is 80 km — a depth, not a plane of earthquake foci.' },
+              { text: 'The curved line of volcanoes that forms on the surface, parallel to the trench, above a subduction zone', why: 'That is the island arc or volcanic chain, not the Benioff Zone.' },
+              { text: 'The boundary between the crust and the mantle, found beneath every plate', why: 'That is the Moho discontinuity.' }
             ] },
           { type: 'mcq',
             stem: 'Which plate subducts, and why?',
             teach: 'The denser plate — oceanic lithosphere is denser than continental.',
             options: [
               { text: 'The denser plate, because oceanic lithosphere is denser than continental', correct: true, why: 'Correct. Never write that the "lighter" plate goes under.' },
-              { text: 'The lighter plate, because it is pushed beneath the heavier one', why: 'This is the classic error. Density drives subduction, and the denser plate goes down.' },
+              { text: 'The lighter plate, because it is pushed down beneath the weight of the heavier one', why: 'This is the classic error. Density drives subduction, and the denser plate goes down.' },
               { text: 'Whichever plate is moving faster', why: 'Speed does not determine which subducts — relative density does.' },
               { text: 'Whichever plate is older, regardless of type', why: 'Age contributes to density, but the rule to state is that the denser plate subducts.' }
             ] }
@@ -975,9 +975,9 @@ window.OLS_A2PT_TOPICS.push({
           stem: 'A collision margin has violent earthquakes but no volcanic activity. Why not?',
           options: [
             { text: 'There is no subduction, so no new magma is generated to reach the surface', correct: true, why: 'Exactly. Once the continents meet, subduction ceases — and with it the supply of magma.' },
-            { text: 'The mountains are too high for magma to reach the surface', why: 'Height is not the obstacle; the absence of subduction and magma generation is.' },
-            { text: 'The continental crust is too thin to hold a magma chamber', why: 'Continental crust here is unusually <em>thick</em>, not thin — but that is not the reason either.' },
-            { text: 'The plates are moving too slowly for friction to melt rock', why: 'Friction is not the source of magma at any margin in this topic.' }
+            { text: 'The fold mountains are far too high for any rising magma to reach the surface', why: 'Height is not the obstacle; the absence of subduction and magma generation is.' },
+            { text: 'The continental crust there is too thin to hold a magma chamber below it', why: 'Continental crust here is unusually <em>thick</em>, not thin — but that is not the reason either.' },
+            { text: 'The plates are moving far too slowly for friction to melt the rock at depth', why: 'Friction is not the source of magma at any margin in this topic.' }
           ] },
 
         { type: 'examq',
@@ -1017,18 +1017,18 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'It detaches, sinks into the asthenosphere and is fully assimilated.',
             options: [
               { text: 'It detaches, sinks into the asthenosphere and is assimilated, so subduction stops', correct: true, why: 'Correct — and that is why the margin stops behaving destructively.' },
-              { text: 'It is pushed upwards to form the fold mountains', why: 'It is the seafloor <em>sediment</em> that buckles upwards, not the oceanic slab itself.' },
-              { text: 'It remains locked between the two plates', why: 'It becomes detached from the continents above and continues downwards.' },
-              { text: 'It melts and erupts as volcanoes along the range', why: 'There is no volcanic activity at a collision margin.' }
+              { text: 'It is pushed upwards and folded to form the highest peaks of the mountains', why: 'It is the seafloor <em>sediment</em> that buckles upwards, not the oceanic slab itself.' },
+              { text: 'It remains locked between the two plates, deep below the mountain range', why: 'It becomes detached from the continents above and continues downwards.' },
+              { text: 'It melts and the magma rises to erupt as a line of volcanoes along the mountain range', why: 'There is no volcanic activity at a collision margin.' }
             ] },
           { type: 'cloze', title: 'Why the continents cannot subduct',
             prompt: 'One word.',
             teach: 'Continental lithosphere is too buoyant to subduct.',
             segments: [
               { t: 'txt', text: 'The continental lithosphere is too ' },
-              { t: 'gap', answer: 'buoyant' },
+              { t: 'gap', answer: 'buoyant', alt: ['light', 'less dense', 'low density'] },
               { t: 'txt', text: ' to subduct, so instead the plates are ' },
-              { t: 'gap', answer: 'compressed' },
+              { t: 'gap', answer: 'compressed', alt: ['crushed', 'squeezed', 'pushed together', 'folded', 'buckled'] },
               { t: 'txt', text: '.' }
             ] }
         ] }
@@ -1154,16 +1154,16 @@ window.OLS_A2PT_TOPICS.push({
               { text: 'Both north-west, but at different speeds', correct: true, why: 'Correct — it is the difference in speed, not opposite directions, that builds the strain here.' },
               { text: 'Directly towards each other', why: 'That would be a destructive or collision margin.' },
               { text: 'Directly away from each other', why: 'That would be a constructive margin.' },
-              { text: 'In opposite directions along the fault', why: 'Plates at a conservative margin <em>can</em> move in opposite directions, but at the San Andreas they both move north-west.' }
+              { text: 'In exactly opposite directions along the fault', why: 'Plates at a conservative margin <em>can</em> move in opposite directions, but at the San Andreas they both move north-west.' }
             ] },
           { type: 'mcq',
             stem: 'Why does a zig-zag pattern of transform faults develop along a ridge?',
             teach: 'The margin fractures perpendicular to itself rather than twisting into an S shape.',
             options: [
               { text: 'The margin fractures perpendicular to itself rather than twisting into an "S" shape', correct: true, why: 'Right — the fractures bisect the constructive margin, giving the zig-zag.' },
-              { text: 'Earthquakes shatter the ridge into separate blocks', why: 'The pattern comes from how the margin accommodates curvature, not from earthquake damage.' },
-              { text: 'Magma erupts unevenly along the ridge crest', why: 'Uneven eruption does not produce the systematic offsetting seen at transform faults.' },
-              { text: 'The two plates are moving at right angles to each other', why: 'At a transform fault the plates slip laterally past one another.' }
+              { text: 'Earthquakes shatter the ridge into separate blocks that drift apart', why: 'The pattern comes from how the margin accommodates curvature, not from earthquake damage.' },
+              { text: 'Magma erupts unevenly along the ridge crest, building it out of line', why: 'Uneven eruption does not produce the systematic offsetting seen at transform faults.' },
+              { text: 'The two plates on either side are moving at right angles to each other along the ridge', why: 'At a transform fault the plates slip laterally past one another.' }
             ] },
           { type: 'cloze', title: 'Why nothing erupts here',
             prompt: 'Complete the reason there are no volcanoes.',

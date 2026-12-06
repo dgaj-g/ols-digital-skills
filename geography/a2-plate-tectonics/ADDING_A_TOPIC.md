@@ -4,10 +4,14 @@ This atlas is a **platform**, not a one-off page. Volume I covers *Plate Tectoni
 Margins and Landforms* (the teacher's Booklet 1 of 3). The two volumes she is expected to
 want next are:
 
-- **Volume II — Volcanic activity and response** (her Booklet 2)
-- **Volume III — Earthquake activity and response** (her Booklet 3)
+- **Volume II — Volcanic activity and its management** (her Booklet 2) — **built**, in
+  `topics/volcanic-activity/` (ten chapters, Mount Pinatubo as the case study)
+- **Volume III — Earthquake activity and response** (her Booklet 3) — still to come
 
-Both slot in without touching the engine. This file is the whole recipe.
+Volume III slots in the same way, without touching the engine. This file is the whole recipe.
+
+**Chapter ids are global.** The validator loads every `topics/*/content.js` and checks that
+no chapter id is used twice across all the volumes, because routes are `#/ch/<id>`.
 
 ---
 
@@ -102,6 +106,12 @@ Three things to get right, because they have all bitten this build already:
   a plate is one finished diagram. If your sim closes an ocean or releases a strain, the
   plate needs to be told which state to settle on — and it should hide any in-scene caption
   that the plate's own labels duplicate.
+- **Give it a `reducedFrame` if its stages replace one another.** With reduced motion on,
+  the player shows one static frame with every element revealed. If your stages swap one
+  panel for the next (a dated timeline, say), `reducedFrame(els)` hides the ones the single
+  frame should drop. The Pinatubo sim is the worked example.
+- **A `fromTo` tween draws its from-state at once.** Start any element you reveal with
+  `fromTo` at `opacity: 0`, or it shows before its stage.
 
 **A new plate** — add an entry to `PLATES` in `assets/plates.js`:
 

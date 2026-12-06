@@ -959,6 +959,435 @@
   };
 
   /* ============================================================
+     VOLUME II — VOLCANIC ACTIVITY
+     ============================================================ */
+
+  /* ---- 8. Hot spot chain (Hawaii) ---- */
+  SIMS.hotspot = {
+    title: 'A hot spot builds an island chain',
+    plate: 'p-hotspot',
+    /* the plate labels the plume, the melting and the chain itself */
+    plateFrame(e) {
+      [e.plumeLabel, e.decompLabel, e.arrowLabel, e.ages].forEach((n) => n.setAttribute('opacity', '0'));
+    },
+    build() {
+      const s = scene({ label: 'An animation of a hot spot: a static mantle plume under the moving Pacific Plate builds a linear chain of volcanic islands that get older towards the north-west.' });
+      const els = {};
+      s.appendChild(sky(150));
+      s.appendChild(sea(0, 150, 1000, 90));
+      s.appendChild(svg('line', { x1: 0, y1: 150, x2: 1000, y2: 150, stroke: '#7FA9D6', 'stroke-width': '3' }));
+      s.appendChild(label(20, 172, 'Sea level', { colour: '#4F7FB3', size: 13, anchor: 'start' }));
+      s.appendChild(asthenosphere(300));
+      s.appendChild(slab([[0, 240], [1000, 240], [1000, 300], [0, 300]], 'oceanic'));
+
+      els.plume = hidden(svg('path', {
+        d: 'M585,580 C600,470 622,390 628,300 L672,300 C678,390 700,470 715,580 z',
+        fill: C.magma, opacity: '0', filter: 'url(#tm-magma-glow)'
+      }));
+      s.appendChild(els.plume);
+      els.plumeLabel = hidden(label(760, 520, 'Static mantle plume', { colour: '#fff', size: 15, anchor: 'start' }));
+      s.appendChild(els.plumeLabel);
+      els.decompLabel = hidden(label(760, 360, 'Decompression melting', { colour: '#fff', size: 14, anchor: 'start' }));
+      s.appendChild(els.decompLabel);
+
+      /* everything the plate carries: tick marks and the islands */
+      els.chain = svg('g');
+      const ticks = svg('g');
+      for (let x = -640; x <= 1640; x += 80) {
+        ticks.appendChild(svg('line', { x1: x, y1: 256, x2: x, y2: 284,
+          stroke: C.oceanicDark, 'stroke-width': '2', opacity: '.55' }));
+      }
+      els.chain.appendChild(ticks);
+      [[170, 104, 66], [330, 124, 72], [490, 142, 78], [650, 156, 84]].forEach(([x, h, w], i) => {
+        const v = volcano(x, 241, h, w, '#4A5F44');
+        v.setAttribute('opacity', '0');
+        els['isl' + i] = v;
+        els.chain.appendChild(v);
+      });
+      s.appendChild(els.chain);
+
+      els.conduit = hidden(magmaArrow(650, 330, 650, 150, 10));
+      s.appendChild(els.conduit);
+
+      els.arrow = hidden(motionArrow(560, 40, -1, 150));
+      s.appendChild(els.arrow);
+      els.arrowLabel = hidden(label(580, 46, 'The Pacific Plate moves north-west',
+        { colour: C.ink, size: 14, anchor: 'start', halo: true }));
+      s.appendChild(els.arrowLabel);
+
+      els.ages = hidden(svg('g'));
+      els.ages.appendChild(label(170, 92, 'Oldest — inactive', { colour: C.ink, size: 14, halo: true }));
+      els.ages.appendChild(label(650, 70, 'Youngest — active', { colour: C.magma, size: 14, halo: true }));
+      s.appendChild(els.ages);
+
+      els.svg = s;
+      return els;
+    },
+    stages: [
+      {
+        title: 'A static plume',
+        caption: 'A mantle plume — a column of hot material — rises beneath the Pacific Plate, ' +
+          'far from any plate margin. The plume is static: it stays in the same place.',
+        enter(tl, e) {
+          tl.fromTo(e.chain, { x: 480 }, { x: 480, duration: 0.01 });
+          tl.to([e.plume, e.plumeLabel], { opacity: 1, duration: .7 });
+        }
+      },
+      {
+        title: 'Decompression melting builds a volcano',
+        caption: 'As the plume rises the pressure falls, so the rock undergoes decompression ' +
+          'melting. Magma breaks through the plate and builds a volcano on the sea floor, ' +
+          'which grows into an island.',
+        enter(tl, e) {
+          tl.to([e.decompLabel, e.conduit], { opacity: 1, duration: .5 });
+          tl.fromTo(e.isl0, { opacity: 0, scaleY: 0, transformOrigin: '50% 100%' }, { opacity: 1, scaleY: 1, duration: .9 });
+        }
+      },
+      {
+        title: 'The plate carries it away',
+        caption: 'The Pacific Plate moves from south-east to north-west, carrying the island off ' +
+          'the plume. Cut off from its supply, the volcano becomes inactive — and a new one ' +
+          'forms over the plume.',
+        enter(tl, e) {
+          tl.to(e.arrow, { opacity: 1, duration: .4 });
+          tl.to(e.arrowLabel, { opacity: 1, duration: .4 }, '<');
+          tl.to(e.chain, { x: 320, duration: 1.4, ease: 'none' });
+          tl.fromTo(e.isl1, { opacity: 0, scaleY: 0, transformOrigin: '50% 100%' }, { opacity: 1, scaleY: 1, duration: .9 });
+        }
+      },
+      {
+        title: 'Again and again',
+        caption: 'The process repeats. Each island is carried north-west in turn, and each time ' +
+          'a new volcano grows over the static plume.',
+        enter(tl, e) {
+          tl.to(e.chain, { x: 160, duration: 1.2, ease: 'none' });
+          tl.fromTo(e.isl2, { opacity: 0, scaleY: 0, transformOrigin: '50% 100%' }, { opacity: 1, scaleY: 1, duration: .8 });
+          tl.to(e.chain, { x: 0, duration: 1.2, ease: 'none' });
+          tl.fromTo(e.isl3, { opacity: 0, scaleY: 0, transformOrigin: '50% 100%' }, { opacity: 1, scaleY: 1, duration: .8 });
+        }
+      },
+      {
+        title: 'A linear chain',
+        caption: 'The result is a linear chain of islands. Only the south-east island, over the ' +
+          'plume, is active, and the islands get older towards the north-west. In the Hawaiian ' +
+          'chain the active end is Big Island, where Kilauea erupts.',
+        enter(tl, e) { tl.to(e.ages, { opacity: 1, duration: .6 }); }
+      }
+    ]
+  };
+
+  /* ---- 9. Hazard zones (textbook Fig A36) — PLAN VIEW ---- */
+  SIMS['hazard-zones'] = {
+    title: 'How far each hazard reaches',
+    plate: 'p-hazard-zones',
+    /* the key would answer the plate's labels, so the plate drops it */
+    plateFrame(e) {
+      [e.key1, e.key2, e.key3, e.key4, e.ash].forEach((n) => n.setAttribute('opacity', '0'));
+    },
+    build() {
+      const s = scene({ label: 'A plan view of the four hazard zones around an erupting volcano: the crater, the adjacent zone to 5 km, the intermediate zone up to 20 km, and the distant zone many kilometres away.' });
+      const els = {};
+      const cx = 300, cy = 296;
+      s.appendChild(svg('rect', { x: 0, y: 0, width: 1000, height: 580, fill: '#F4F6FA' }));
+
+      els.z4 = hidden(svg('rect', { x: 0, y: 0, width: 600, height: 580, fill: '#D9DEE6' }));
+      s.appendChild(els.z4);
+      els.z4lab = hidden(svg('g'));
+      els.z4lab.appendChild(svg('line', { x1: 34, y1: 40, x2: 34, y2: 150, stroke: C.ink, 'stroke-width': '2',
+        'marker-start': 'url(#tm-arrow)', 'marker-end': 'url(#tm-arrow)', color: C.ink }));
+      els.z4lab.appendChild(label(48, 100, 'Many km', { size: 14, anchor: 'start' }));
+      s.appendChild(els.z4lab);
+
+      els.z3 = hidden(svg('circle', { cx, cy, r: 250, fill: C.yellow, stroke: '#D9A21B', 'stroke-width': '2' }));
+      s.appendChild(els.z3);
+      els.channels = hidden(svg('g'));
+      [[-160, 120], [175, 140], [-30, -235], [210, -120], [-210, -60]].forEach(([dx, dy]) => {
+        els.channels.appendChild(svg('path', {
+          d: 'M' + (cx + dx * 0.36) + ',' + (cy + dy * 0.36) + ' Q' + (cx + dx * 0.7 + 14) + ',' +
+            (cy + dy * 0.7 - 10) + ' ' + (cx + dx) + ',' + (cy + dy),
+          fill: 'none', stroke: C.orange, 'stroke-width': '4', 'stroke-linecap': 'round', opacity: '.8'
+        }));
+      });
+      s.appendChild(els.channels);
+
+      els.z2 = hidden(svg('circle', { cx, cy, r: 92, fill: C.orange, stroke: '#C9651A', 'stroke-width': '2' }));
+      s.appendChild(els.z2);
+      els.z1 = hidden(svg('circle', { cx, cy, r: 26, fill: C.magma, stroke: '#9E2A17', 'stroke-width': '2' }));
+      s.appendChild(els.z1);
+
+      els.dims = hidden(svg('g'));
+      els.dims.appendChild(svg('line', { x1: cx, y1: cy, x2: cx - 92, y2: cy, stroke: C.ink, 'stroke-width': '2',
+        'marker-end': 'url(#tm-arrow)', color: C.ink }));
+      els.dims.appendChild(label(cx - 50, cy - 10, '5 km', { size: 13, halo: true }));
+      els.dims.appendChild(svg('line', { x1: cx - 92, y1: cy + 30, x2: cx - 250, y2: cy + 30, stroke: C.ink,
+        'stroke-width': '2', 'marker-end': 'url(#tm-arrow)', color: C.ink }));
+      els.dims.appendChild(label(cx - 170, cy + 22, 'Up to 20 km', { size: 13, halo: true }));
+      s.appendChild(els.dims);
+
+      [[1, cx, cy + 6], [2, cx + 56, cy + 6], [3, cx + 170, cy + 6], [4, cx + 278, cy - 200]].forEach(([n, x, y]) => {
+        const t = hidden(label(x, y, String(n), { colour: n === 1 ? '#fff' : C.ink, size: 18 }));
+        els['n' + n] = t;
+        s.appendChild(t);
+      });
+
+      els.ash = hidden(svg('ellipse', { cx: cx + 190, cy: cy - 40, rx: 300, ry: 90,
+        fill: '#5B6270', opacity: '0', transform: 'rotate(-12 ' + (cx + 190) + ' ' + (cy - 40) + ')' }));
+      /* the ash cloud stays on the map, never over the key */
+      const clip = svg('clipPath', { id: 'tm-hz-clip' });
+      clip.appendChild(svg('rect', { x: 0, y: 0, width: 600, height: 580 }));
+      s.appendChild(clip);
+      const ashBox = svg('g', { 'clip-path': 'url(#tm-hz-clip)' });
+      ashBox.appendChild(els.ash);
+      s.appendChild(ashBox);
+
+      /* the key, one entry per zone */
+      const KEY = [
+        [C.magma, 'Crater', ['Lava lake, explosion']],
+        [C.orange, 'Adjacent — to 5 km', ['Explosion, lava flows, ash falls,', 'fire, volcanic bombs, pyroclastic flows']],
+        [C.yellow, 'Intermediate — up to 20 km', ['Volcanic mud flows (lahars),', 'ash falls, nuée ardente']],
+        ['#D9DEE6', 'Distant — many km', ['Ash falls, earthquakes,', 'upper atmosphere impacts']]
+      ];
+      KEY.forEach(([col, head, lines], i) => {
+        const g = hidden(svg('g'));
+        const y = 70 + i * 128;
+        g.appendChild(svg('rect', { x: 628, y: y - 18, width: 26, height: 26, rx: 4, fill: col,
+          stroke: C.ink, 'stroke-width': '1.4' }));
+        g.appendChild(label(666, y + 2, (i + 1) + '  ' + head, { size: 16, anchor: 'start' }));
+        lines.forEach((ln, j) => g.appendChild(label(666, y + 30 + j * 22, ln,
+          { size: 14, anchor: 'start', weight: '500' })));
+        els['key' + (i + 1)] = g;
+        s.appendChild(g);
+      });
+
+      els.svg = s;
+      return els;
+    },
+    stages: [
+      {
+        title: 'Zone 1: the crater',
+        caption: 'At the crater itself the hazards are the lava lake and the explosion.',
+        enter(tl, e) { tl.to([e.z1, e.n1, e.key1], { opacity: 1, duration: .6 }); }
+      },
+      {
+        title: 'Zone 2: adjacent, to 5 km',
+        caption: 'Within about 5 km: explosion, lava flows, ash falls, fire, volcanic bombs and ' +
+          'pyroclastic flows. Some hazards, including lava flows, are confined to this immediate area.',
+        enter(tl, e) {
+          tl.fromTo(e.z2, { opacity: 0, scale: 0, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .7 });
+          tl.to([e.n2, e.key2], { opacity: 1, duration: .5 });
+        }
+      },
+      {
+        title: 'Zone 3: intermediate, up to 20 km',
+        caption: 'Up to 20 km: volcanic mud flows (lahars), ash falls and nuée ardente. Lahars ' +
+          'follow valleys and may travel many kilometres from the source.',
+        enter(tl, e) {
+          tl.fromTo(e.z3, { opacity: 0, scale: 0, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .8 });
+          tl.to([e.channels, e.dims, e.n3, e.key3], { opacity: 1, duration: .5 });
+        }
+      },
+      {
+        title: 'Zone 4: distant, many km',
+        caption: 'Many kilometres away: ash falls, earthquakes and impacts on the upper atmosphere.',
+        enter(tl, e) { tl.to([e.z4, e.z4lab, e.n4, e.key4], { opacity: 1, duration: .7 }); }
+      },
+      {
+        title: 'Ash reaches furthest',
+        caption: 'Ash falls appear in three of the four zones. Carried by the wind, they can ' +
+          'settle over hundreds of square kilometres or enter the upper troposphere and circle the globe.',
+        enter(tl, e) {
+          tl.fromTo(e.ash, { opacity: 0, scaleX: .2, transformOrigin: '0% 50%' },
+            { opacity: .38, scaleX: 1, duration: 1.2 });
+        }
+      }
+    ]
+  };
+
+  /* ---- 10. Mt Pinatubo, 1991 — PLAN VIEW, distances to scale ---- */
+  SIMS.pinatubo = {
+    title: 'Mt Pinatubo, 1991: ten weeks to the eruption',
+    plate: 'p-pinatubo',
+    /* the plate shows the zones and both ash footprints; the dated panel and
+       the eruption cloud belong to the story, not the exam diagram */
+    plateFrame(e) {
+      ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'quakes', 'so2', 'steam', 'cloud',
+        'r10lab', 'r18lab', 'r60lab', 'predLab', 'actLab'].forEach((k) => e[k].setAttribute('opacity', '0'));
+    },
+    /* with reduced motion, one frame: the zones, both ash footprints and the last date */
+    reducedFrame(e) {
+      ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'quakes', 'so2', 'steam', 'cloud']
+        .forEach((k) => e[k].setAttribute('opacity', '0'));
+    },
+    build() {
+      const s = scene({ label: 'A map of the zones around Mt Pinatubo in 1991, drawn to scale: the 10 km danger zone, the 18 km and 60 km evacuation zones, and the ash fall predicted about 40 km east compared with the ash that reached about 65 km.' });
+      const els = {};
+      const cx = 262, cy = 296, k = 3.35;          /* k = pixels per kilometre */
+      s.appendChild(svg('rect', { x: 0, y: 0, width: 1000, height: 580, fill: '#EEF2E6' }));
+
+      function ring(km, col, dash) {
+        return hidden(svg('circle', { cx, cy, r: km * k, fill: col, 'fill-opacity': '.18',
+          stroke: col, 'stroke-width': '2.4', 'stroke-dasharray': dash || 'none' }));
+      }
+      els.r60 = ring(60, C.navy, '8 6');
+      els.r18 = ring(18, C.orange);
+      els.r10 = ring(10, C.magma);
+
+      /* ash footprints: west edge ~15 km behind the vent, east edge at 40 / 65 km */
+      els.act = hidden(svg('ellipse', { cx: cx + 25 * k, cy, rx: 40 * k, ry: 26 * k,
+        fill: '#5B6270', 'fill-opacity': '.42', stroke: '#3D434E', 'stroke-width': '2' }));
+      els.pred = hidden(svg('ellipse', { cx: cx + 12.5 * k, cy, rx: 27.5 * k, ry: 18 * k,
+        fill: 'none', stroke: C.ink, 'stroke-width': '2.6', 'stroke-dasharray': '10 7' }));
+      s.appendChild(els.r60); s.appendChild(els.act); s.appendChild(els.r18);
+      s.appendChild(els.r10); s.appendChild(els.pred);
+
+      s.appendChild(volcano(cx, cy + 12, 24, 20, '#6B5644'));
+      els.steam = hidden(svg('g'));
+      [[-6, 0], [4, -12], [-2, -26]].forEach(([dx, dy]) => {
+        els.steam.appendChild(svg('circle', { cx: cx + dx, cy: cy - 18 + dy, r: 7, fill: '#fff',
+          stroke: '#B8C2CC', 'stroke-width': '1.2' }));
+      });
+      s.appendChild(els.steam);
+      els.cloud = hidden(svg('path', {
+        d: 'M' + (cx - 10) + ',' + (cy - 14) + ' C' + (cx - 40) + ',' + (cy - 90) + ' ' + (cx + 60) + ',' +
+          (cy - 120) + ' ' + (cx + 20) + ',' + (cy - 160) + ' C' + (cx + 90) + ',' + (cy - 170) + ' ' +
+          (cx + 120) + ',' + (cy - 110) + ' ' + (cx + 10) + ',' + (cy - 14) + 'z',
+        fill: '#4E5560', opacity: '0'
+      }));
+      s.appendChild(els.cloud);
+
+      els.quakes = hidden(svg('g'));
+      [[-9, 6], [7, -4], [12, 10], [-4, -11], [3, 14], [-13, -2], [10, -12], [-7, 15]].forEach(([dx, dy]) => {
+        els.quakes.appendChild(focusDot(cx + dx, cy + dy, .5));
+      });
+      s.appendChild(els.quakes);
+
+      els.r10lab = hidden(label(cx, cy - 10 * k - 8, '10 km', { size: 13, colour: C.magma, halo: true }));
+      els.r18lab = hidden(label(cx, cy - 18 * k - 8, '18 km', { size: 13, colour: '#B25E10', halo: true }));
+      els.r60lab = hidden(label(cx, cy - 60 * k - 8, '60 km', { size: 13, colour: C.navy, halo: true }));
+      els.predLab = hidden(label(cx + 40 * k, cy + 26 * k + 28, 'Predicted ash ~40 km', { size: 13, halo: true }));
+      els.actLab = hidden(label(cx + 65 * k - 6, cy - 26 * k - 10, 'Actual ash ~65 km', { size: 13, colour: '#3D434E', halo: true }));
+      ['r10lab', 'r18lab', 'r60lab', 'predLab', 'actLab'].forEach((n) => s.appendChild(els[n]));
+
+      /* north arrow + scale bar */
+      s.appendChild(label(36, 44, 'N', { size: 16 }));
+      s.appendChild(svg('path', { d: 'M36,52 L28,78 L36,72 L44,78 z', fill: C.ink }));
+      s.appendChild(svg('line', { x1: 30, y1: 548, x2: 30 + 20 * k, y2: 548, stroke: C.ink, 'stroke-width': '4' }));
+      s.appendChild(label(30 + 10 * k, 538, '20 km', { size: 12 }));
+
+      /* the dated panel */
+      s.appendChild(svg('rect', { x: 600, y: 24, width: 376, height: 532, rx: 14, fill: '#fff',
+        stroke: '#C9D3E0', 'stroke-width': '1.5' }));
+      s.appendChild(label(620, 58, 'LUZON, THE PHILIPPINES · 1991', { size: 13, anchor: 'start', colour: '#5A6B85' }));
+      const DATES = [
+        ['2 April', ['Steam seen from the side', 'of the volcano', 'PHIVOLCS: 10 km danger zone']],
+        ['April – May', ['USGS: 40–150 earthquakes', 'a day', 'Sulphur dioxide rising']],
+        ['3 June', ['20,000 people evacuated', 'from within 10 km']],
+        ['7 June', ['120,000 people evacuated', 'from within 18 km']],
+        ['10 June', ['Clark Air Base (14,000)', 'and 300,000 more, from', 'Angeles or within 60 km']],
+        ['15 June', ['The main eruption', 'Debris cloud over 30 km high']],
+        ['After', ['Ash reached about 65 km,', 'not the 40 km predicted', 'Typhoon rain made it heavy']]
+      ];
+      DATES.forEach(([d, lines], i) => {
+        const g = hidden(svg('g'));
+        g.appendChild(label(620, 120, d, { size: 34, anchor: 'start', colour: C.navy, weight: '800' }));
+        lines.forEach((ln, j) => g.appendChild(label(620, 170 + j * 28, ln,
+          { size: 18, anchor: 'start', weight: '600' })));
+        els['d' + (i + 1)] = g;
+        s.appendChild(g);
+      });
+
+      els.so2 = hidden(svg('g'));
+      els.so2.appendChild(label(620, 300, 'SO₂ tonnes per day', { size: 14, anchor: 'start', colour: '#5A6B85' }));
+      els.so2.appendChild(svg('rect', { x: 620, y: 312, width: 330, height: 26, rx: 6, fill: '#EEF2F7' }));
+      els.so2bar = svg('rect', { x: 620, y: 312, width: 330, height: 26, rx: 6, fill: C.orange });
+      els.so2.appendChild(els.so2bar);
+      els.so2.appendChild(label(624, 362, '500', { size: 13, anchor: 'start' }));
+      els.so2.appendChild(label(950, 362, '5,000', { size: 13, anchor: 'end' }));
+      s.appendChild(els.so2);
+
+      els.svg = s;
+      return els;
+    },
+    stages: [
+      {
+        title: '2 April: steam',
+        caption: 'After centuries of dormancy, steam emissions were seen from the side of the ' +
+          'volcano on 2 April 1991. PHIVOLCS scientists began monitoring on site and declared a ' +
+          '10 km danger zone.',
+        enter(tl, e) {
+          tl.to([e.steam, e.d1], { opacity: 1, duration: .5 });
+          tl.to([e.r10, e.r10lab], { opacity: 1, duration: .6 });
+        }
+      },
+      {
+        title: 'Monitoring',
+        caption: 'A USGS team arrived with seismometers and tiltmeters and recorded 40–150 ' +
+          'earthquakes a day. Daily flights with correlation spectrometers found sulphur dioxide ' +
+          'rising from 500 to 5,000 tonnes a day in five weeks.',
+        enter(tl, e) {
+          tl.to(e.d1, { opacity: 0, duration: .3 });
+          tl.to([e.d2, e.quakes, e.so2], { opacity: 1, duration: .4 });
+          tl.fromTo(e.so2bar, { attr: { width: 33 } }, { attr: { width: 330 }, duration: 1.4 });
+        }
+      },
+      {
+        title: '3 June: the first evacuation',
+        caption: 'Earthquakes increased while sulphur dioxide fell slightly — the magma was ' +
+          'holding on to its gas, so the eruption would be highly explosive. On 3 June, 20,000 ' +
+          'people living within 10 km were evacuated.',
+        enter(tl, e) {
+          tl.to([e.d2, e.so2], { opacity: 0, duration: .3 });
+          tl.to(e.d3, { opacity: 1, duration: .4 });
+          tl.fromTo(e.r10, { attr: { 'fill-opacity': .18 } }, { attr: { 'fill-opacity': .5 }, duration: .5, yoyo: true, repeat: 1 });
+        }
+      },
+      {
+        title: '7 June: 18 km',
+        caption: 'By 7 June a further 120,000 people within 18 km had been evacuated.',
+        enter(tl, e) {
+          tl.to(e.d3, { opacity: 0, duration: .3 });
+          tl.to(e.d4, { opacity: 1, duration: .4 });
+          tl.fromTo(e.r18, { opacity: 0, scale: .55, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .7 });
+          tl.to(e.r18lab, { opacity: 1, duration: .4 });
+        }
+      },
+      {
+        title: '10 June: 60 km',
+        caption: 'On 10 June the US air base, with 14,000 people, and a further 300,000 people ' +
+          'from Angeles or within 60 km were evacuated.',
+        enter(tl, e) {
+          tl.to(e.d4, { opacity: 0, duration: .3 });
+          tl.to(e.d5, { opacity: 1, duration: .4 });
+          tl.fromTo(e.r60, { opacity: 0, scale: .3, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .9 });
+          tl.to(e.r60lab, { opacity: 1, duration: .4 });
+        }
+      },
+      {
+        title: '15 June: the eruption',
+        caption: 'The main eruption came on 15 June. The hazard map had predicted ash falling ' +
+          'about 40 km to the east.',
+        enter(tl, e) {
+          tl.to([e.d5, e.steam, e.quakes], { opacity: 0, duration: .3 });
+          tl.to(e.d6, { opacity: 1, duration: .4 });
+          tl.fromTo(e.cloud, { opacity: 0, scale: .2, transformOrigin: '10% 95%' }, { opacity: .85, scale: 1, duration: 1 });
+          tl.to([e.pred, e.predLab], { opacity: 1, duration: .6 });
+        }
+      },
+      {
+        title: 'Further than predicted',
+        caption: 'Every area on the hazard map was affected — but the ash travelled about 65 km ' +
+          'in places, well beyond the 40 km predicted. Typhoon Yunya\'s rain then added weight ' +
+          'to the ash, collapsing more roofs than forecast.',
+        enter(tl, e) {
+          tl.to([e.d6, e.cloud], { opacity: 0, duration: .3 });
+          tl.to(e.d7, { opacity: 1, duration: .4 });
+          tl.fromTo(e.act, { opacity: 0, scaleX: .55, transformOrigin: '0% 50%' }, { opacity: 1, scaleX: 1, duration: 1.1 });
+          tl.to(e.actLab, { opacity: 1, duration: .4 });
+        }
+      }
+    ]
+  };
+  /* ============================================================
      THE PLAYER
      ============================================================ */
 
@@ -1006,6 +1435,9 @@
             n.setAttribute('opacity', '1');
           }
         });
+        /* a sim whose stages replace one another (a dated panel) names what
+           the single static frame should drop */
+        if (def.reducedFrame) def.reducedFrame(els);
         const ol = document.createElement('ol');
         ol.className = 'sim-stagelist';
         def.stages.forEach((st) => {
@@ -1040,7 +1472,30 @@
       });
 
       buildControls();
+      /* open on stage 1 as it looks once drawn, not on an empty frame;
+         the first Play still runs stage 1 from the start */
+      tl.seek(restAt(0));
+      scrub.value = String(Math.round(tl.progress() * 1000));
+      fresh = true;
       setStage(0, true);
+      window.addEventListener('resize', fitCaption);
+    }
+
+    /* hold the caption at its tallest stage so Play and Step on never move under the pointer */
+    function fitCaption() {
+      const keep = Math.max(0, current);
+      capBox.style.minHeight = '';
+      let tallest = 0;
+      def.stages.forEach((_, i) => { setStage(i, false); tallest = Math.max(tallest, capBox.offsetHeight); });
+      if (tallest) capBox.style.minHeight = tallest + 'px';
+      setStage(keep, false);
+    }
+
+    let fresh = false;
+    /* the moment a stage is fully drawn: just before the next one begins */
+    function restAt(i) {
+      const next = i + 1 < def.stages.length ? tl.labels['s' + (i + 1)] : tl.labels.end;
+      return Math.max(0, next - 0.001);
     }
 
     let playBtn, scrub, pips;
@@ -1051,7 +1506,7 @@
       playBtn.className = 'btn btn-accent sim-play';
       playBtn.innerHTML = '<span class="ic" aria-hidden="true">▶</span><span class="lbl">Play</span>';
       playBtn.addEventListener('click', () => {
-        if (tl.progress() >= 1) { tl.restart(); setPlaying(true); return; }
+        if (tl.progress() >= 1 || fresh) { fresh = false; tl.restart(); setPlaying(true); return; }
         if (playBtn.getAttribute('data-playing') === '1') { tl.pause(); setPlaying(false); }
         else { tl.play(); setPlaying(true); }
       });
@@ -1071,7 +1526,7 @@
       scrub.className = 'sim-scrub';
       scrub.setAttribute('aria-label', 'Scrub through the animation');
       scrub.addEventListener('input', () => {
-        tl.pause(); setPlaying(false);
+        tl.pause(); setPlaying(false); fresh = false;
         tl.progress(Number(scrub.value) / 1000);
       });
 
@@ -1102,7 +1557,9 @@
     function jump(i) {
       i = Math.max(0, Math.min(def.stages.length - 1, i));
       tl.pause(); setPlaying(false);
-      tl.seek('s' + i);
+      fresh = false;
+      tl.seek(restAt(i));
+      scrub.value = String(Math.round(tl.progress() * 1000));
       setStage(i, true);
     }
 
@@ -1129,13 +1586,15 @@
     build();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
+        /* measured here, once the animation is on the page and laid out */
+        if (en.isIntersecting && tl && playBtn && !capBox.style.minHeight) fitCaption();
         if (!en.isIntersecting && tl && playBtn && playBtn.getAttribute('data-playing') === '1') {
           tl.pause(); setPlaying(false);
         }
       });
     }, { rootMargin: '150px' });
     io.observe(wrap);
-    window.TM.onLeave(() => { io.disconnect(); if (tl) tl.kill(); });
+    window.TM.onLeave(() => { io.disconnect(); window.removeEventListener('resize', fitCaption); if (tl) tl.kill(); });
 
     if (caption) {
       const c = document.createElement('p');

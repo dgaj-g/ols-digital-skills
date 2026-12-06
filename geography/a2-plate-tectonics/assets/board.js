@@ -128,7 +128,7 @@
       '<span class="board-kind">Feature</span>' +
       '<h3 class="board-title">The case for the moving Earth</h3>' +
       '<p class="board-sub">Eight exhibits, two claims — and the question that took ' +
-      'another forty years to answer. Tap an exhibit to examine it.</p>';
+      'another forty years to answer. Click an exhibit to examine it.</p>';
     wrap.appendChild(head);
 
     const stage = el('div', 'board-stage');
@@ -144,8 +144,7 @@
     });
 
     /* the mechanism node — locked until the forces chapter is done */
-    const forcesCh = (window.TM.topic().chapters || [])
-      .find((c) => c.id === 'forces');
+    const forcesCh = window.TM.chapterById('forces');
     const unlocked = forcesCh
       ? Object.keys(Store._state().chapters[forcesCh.id] ? Store._state().chapters[forcesCh.id].done : {}).length > 0
         && !!Store.checkpoint(forcesCh.id)
@@ -181,7 +180,7 @@
     /* detail panel */
     const panel = el('div', 'board-panel');
     panel.setAttribute('aria-live', 'polite');
-    panel.innerHTML = '<p class="bp-empty">Tap any exhibit above to see what it shows, ' +
+    panel.innerHTML = '<p class="bp-empty">Click any exhibit above to see what it shows, ' +
       'what it proves, and where its limits are.</p>';
     wrap.appendChild(panel);
 

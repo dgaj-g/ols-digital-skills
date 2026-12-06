@@ -72,6 +72,25 @@
       pts: [[6,45],[12,46],[17,46]] }
   ];
 
+  /* A boundary that crosses the date line (the Aleutian Trench) is drawn as
+     two pieces: one runs off the right edge, the other comes in from the left.
+     Joining the points straight would draw a line across the whole map. */
+  function boundaryPath(pts) {
+    const xy = (lon, lat) => W.lon2x(lon).toFixed(0) + ',' + W.lat2y(lat).toFixed(0);
+    let d = 'M' + xy(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      if (Math.abs(b[0] - a[0]) > 180) {
+        const edge = a[0] > 0 ? 180 : -180;
+        const bl = b[0] + (edge > 0 ? 360 : -360);
+        const lat = a[1] + (b[1] - a[1]) * (edge - a[0]) / (bl - a[0]);
+        d += 'L' + xy(edge, lat) + 'M' + xy(-edge, lat);
+      }
+      d += 'L' + xy(b[0], b[1]);
+    }
+    return d;
+  }
+
   const PLATE_LABELS = [
     { name: 'PACIFIC PLATE', lon: -150, lat: -5, size: 30 },
     { name: 'NORTH AMERICAN', lon: -100, lat: 48, size: 26 },
@@ -123,7 +142,7 @@
     /* Boundaries */
     const ridgeGroup = svg('g', { id: 'tm-fr-ridges' });
     BOUNDARIES.forEach((b) => {
-      const d = 'M' + b.pts.map((p) => W.lon2x(p[0]).toFixed(0) + ',' + W.lat2y(p[1]).toFixed(0)).join('L');
+      const d = boundaryPath(b.pts);
       const col = BOUNDARY[b.type].colour;
       const g = svg('g', { class: 'fr-b', 'data-type': b.type, 'data-chapter': b.chapter });
 
@@ -439,7 +458,152 @@
     }
   };
 
+  /* v1 — shield volcano against composite cone (Table 1 "Form of volcano") */
+  DIAGRAMS.v1 = {
+    title: 'Shield volcano and composite cone',
+    build: function () {
+      const s = svg('svg', { viewBox: '0 0 1000 580', class: 'tm-scene',
+        role: 'img', 'aria-label': 'Two volcanoes in cross-section. On the left, a wide, low, gently sloping shield volcano built of lava only. On the right, a steeper, more localised composite cone built of layers of lava and ash, with an acid lava dome and a column of gas and finer fragments.' });
+      s.appendChild(svg('rect', { x: 0, y: 0, width: 1000, height: 580, fill: '#F7F9FC' }));
+      s.appendChild(svg('rect', { x: 0, y: 430, width: 1000, height: 150, fill: '#CDB79E' }));
+      s.appendChild(svg('line', { x1: 500, y1: 40, x2: 500, y2: 560, stroke: '#C9D3E0',
+        'stroke-width': '2', 'stroke-dasharray': '6 6' }));
+      s.appendChild(label(250, 44, 'CONSTRUCTIVE MARGINS AND HOT SPOTS', { size: 13, colour: '#5A6B85' }));
+      s.appendChild(label(750, 44, 'DESTRUCTIVE MARGINS', { size: 13, colour: '#5A6B85' }));
+
+      /* shield: wide, low, lava only — thin basalt flows */
+      const sx = 250;
+      s.appendChild(svg('path', { d: 'M30,430 C120,410 190,350 ' + (sx - 14) + ',336 L' + (sx + 14) +
+        ',336 C310,350 380,410 470,430 z', fill: '#4A4A4F', stroke: '#2B2B30', 'stroke-width': '2' }));
+      [[60, 424, 440, 424, 372], [96, 412, 404, 412, 360], [138, 394, 362, 394, 350]].forEach(([x1, y1, x2, y2, py]) => {
+        s.appendChild(svg('path', { d: 'M' + x1 + ',' + y1 + ' Q' + sx + ',' + (py - 34) + ' ' + x2 + ',' + y2,
+          fill: 'none', stroke: '#6E6E75', 'stroke-width': '2' }));
+      });
+      s.appendChild(svg('rect', { x: sx - 7, y: 336, width: 14, height: 160, fill: C.magma }));
+      s.appendChild(svg('ellipse', { cx: sx, cy: 512, rx: 90, ry: 30, fill: C.magma, filter: 'url(#tm-soft)' }));
+      s.appendChild(svg('path', { d: 'M' + (sx + 20) + ',340 C330,352 368,392 420,420', fill: 'none',
+        stroke: C.orange, 'stroke-width': '5', 'stroke-linecap': 'round' }));
+
+      /* composite: steep, layered lava and ash, dome in the crater */
+      const cx = 750, top = 196;
+      /* layers lie along the slopes, one on top of another: each layer is the
+         cone outline moved down, so its edges run parallel to the surface */
+      const bands = ['#7A5133', '#A9AEB5', '#8C5E3C', '#BEC3C9', '#7A5133', '#A9AEB5', '#8C5E3C', '#BEC3C9'];
+      const run = (cx - 26 - 560) / (430 - (top + 4));
+      bands.forEach((col, i) => {
+        const dy = i * 24, ty = top + 4 + dy;
+        const half = 26 + (430 - ty) * run;
+        s.appendChild(svg('path', {
+          d: 'M' + (cx - half).toFixed(1) + ',430 L' + (cx - 26) + ',' + ty + ' L' + (cx + 26) + ',' + ty +
+            ' L' + (cx + half).toFixed(1) + ',430 z',
+          fill: col, stroke: '#4A3A2C', 'stroke-width': '1.2'
+        }));
+      });
+      s.appendChild(svg('rect', { x: cx - 8, y: top + 10, width: 16, height: 330, fill: C.magma }));
+      s.appendChild(svg('ellipse', { cx, cy: 512, rx: 80, ry: 28, fill: C.magma, filter: 'url(#tm-soft)' }));
+      s.appendChild(svg('path', { d: 'M' + (cx - 24) + ',' + (top + 6) + ' Q' + cx + ',' + (top - 30) + ' ' +
+        (cx + 24) + ',' + (top + 6) + ' z', fill: '#5B3A26', stroke: '#3B2416', 'stroke-width': '2' }));
+      s.appendChild(svg('path', { d: 'M' + (cx - 10) + ',' + (top - 20) + ' C' + (cx - 40) + ',' + (top - 60) + ' ' +
+        (cx + 10) + ',' + (top - 70) + ' ' + (cx - 10) + ',' + (top - 96) + ' C' + (cx + 34) + ',' + (top - 96) + ' ' +
+        (cx + 50) + ',' + (top - 60) + ' ' + (cx + 10) + ',' + (top - 20) + 'z', fill: '#8A9099', opacity: '.85' }));
+
+      return { svg: s, labels: [
+        { id: 'lavaonly', text: 'Lava only', x: 110, y: 300, anchor: 'middle', lead: [180, 386] },
+        { id: 'gentle', text: 'Gently sloping, covers a large area', x: 330, y: 280, anchor: 'middle', lead: [380, 405] },
+        { id: 'chamber1', text: 'Magma chamber', x: 120, y: 540, anchor: 'middle', lead: [180, 512] },
+        { id: 'dome', text: 'Acid lava dome', x: 610, y: 170, anchor: 'middle', lead: [cx - 18, top - 4] },
+        { id: 'column', text: 'Column of gas and finer fragments', x: 800, y: 84, anchor: 'middle', lead: [cx + 14, top - 70] },
+        { id: 'layers', text: 'Layers of lava/ash', x: 900, y: 250, anchor: 'middle', lead: [850, 345] },
+        { id: 'steep', text: 'Steeper and more localised', x: 600, y: 270, anchor: 'middle', lead: [652, 330] }
+      ] };
+    }
+  };
+
+  /* ============================================================
+     VOLUME II FRONTISPIECE — the same vendored world map, plate
+     margins dimmed, with the atlas's named volcanoes plotted.
+     Each point: { name, place, lon, lat, chapter, dx, dy, anchor }
+     ============================================================ */
+  function volcanoFrontispiece(points) {
+    const vb = { x: 0, y: 60, w: W.w, h: 1230 };
+    const s = svg('svg', {
+      viewBox: [vb.x, vb.y, vb.w, vb.h].join(' '),
+      role: 'img',
+      'aria-label': 'A simplified world map of plate margins with the volcanoes named in ' +
+        'this volume marked on it. Most sit on destructive margins around the Pacific.'
+    });
+    const defs = svg('defs');
+    defs.innerHTML =
+      '<linearGradient id="tm-vf-sea" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#1D3F73"/><stop offset="1" stop-color="#12294F"/></linearGradient>' +
+      '<filter id="tm-vf-glow" x="-80%" y="-80%" width="260%" height="260%">' +
+      '<feGaussianBlur stdDeviation="6" result="b"/>' +
+      '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+    s.appendChild(defs);
+    s.appendChild(svg('rect', { x: 0, y: 0, width: W.w, height: W.h, fill: 'url(#tm-vf-sea)' }));
+    s.appendChild(svg('path', {
+      d: W.land, fill: '#2E5A96', stroke: '#2E5A96',
+      'stroke-width': '2.5', 'stroke-linejoin': 'round', opacity: '0.92'
+    }));
+    BOUNDARIES.forEach((b) => {
+      const d = boundaryPath(b.pts);
+      s.appendChild(svg('path', {
+        d, fill: 'none', stroke: b.type === 'constructive' ? '#E1462C' : '#8FB3DE',
+        'stroke-width': b.type === 'destructive' ? '6' : '4', opacity: '0.45',
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        'stroke-dasharray': b.type === 'destructive' ? '' : (b.type === 'constructive' ? '' : '10 8')
+      }));
+    });
+    const marks = svg('g');
+    (points || []).forEach((p) => {
+      const x = W.lon2x(p.lon), y = W.lat2y(p.lat);
+      const g = svg('g', { class: 'vf-pt' });
+      g.appendChild(svg('path', {
+        d: 'M' + x + ',' + (y - 22) + 'L' + (x + 19) + ',' + (y + 12) + 'L' + (x - 19) + ',' + (y + 12) + 'Z',
+        fill: '#E1462C', stroke: '#FFC845', 'stroke-width': '3', filter: 'url(#tm-vf-glow)'
+      }));
+      const t = svg('text', {
+        x: x + (p.dx || 0), y: y + (p.dy == null ? -32 : p.dy),
+        'text-anchor': p.anchor || 'middle', fill: '#FFC845',
+        'font-family': 'Anton, sans-serif', 'font-size': '27', 'letter-spacing': '1.2',
+        stroke: '#12294F', 'stroke-width': '6', 'paint-order': 'stroke'
+      });
+      t.textContent = p.name.toUpperCase();
+      g.appendChild(t);
+      const title = svg('title');
+      title.textContent = p.name + (p.place ? ' — ' + p.place : '');
+      g.appendChild(title);
+      marks.appendChild(g);
+    });
+    s.appendChild(marks);
+    if (window.gsap && !window.TM.prefersReduced()) {
+      const tl = window.gsap.from(marks.children, {
+        opacity: 0, y: -18, duration: 0.5, stagger: 0.06, ease: 'back.out(2)'
+      });
+      window.TM.onLeave(() => tl.kill());
+    }
+    return s;
+  }
+
+  function volcanoLegend(points, onPick) {
+    const ul = document.createElement('ul');
+    ul.className = 'frontis-legend vf-legend';
+    (points || []).forEach((p) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<svg class="legend-key" viewBox="0 0 26 20" aria-hidden="true">' +
+        '<path d="M13 2 24 18H2Z" fill="#E1462C" stroke="#E4A11B" stroke-width="1.5"/></svg>' +
+        '<span><strong>' + window.TM.esc(p.name) + '</strong>' +
+        (p.place ? ' · ' + window.TM.esc(p.place) : '') + '</span>';
+      b.addEventListener('click', () => onPick(p.chapter));
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
   window.TM_DIAGRAMS = {
-    frontispiece, frontispieceLegend, DIAGRAMS, BOUNDARY, C
+    frontispiece, frontispieceLegend, volcanoFrontispiece, volcanoLegend, DIAGRAMS, BOUNDARY, C
   };
 })();

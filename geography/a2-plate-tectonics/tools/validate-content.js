@@ -32,7 +32,11 @@ function load(rel) {
   try { vm.runInContext(src, sandbox, { filename: rel }); }
   catch (e) { err(`${rel} failed to parse/run: ${e.message}`); }
 }
-load('topics/margins-landforms/content.js');
+/* every topic folder, so ids are checked across the whole atlas */
+fs.readdirSync(path.join(ROOT, 'topics')).sort().forEach((d) => {
+  const rel = 'topics/' + d + '/content.js';
+  if (fs.existsSync(path.join(ROOT, rel))) load(rel);
+});
 
 /* sim + plate ids, read as text so we do not need a DOM to run them */
 const simSrc = fs.readFileSync(path.join(ROOT, 'assets/sims.js'), 'utf8');
@@ -69,6 +73,7 @@ const STOP = new Set(('the a an and or of to in at on is are was were be been it
 /* ---------- walk ---------- */
 
 const qids = new Set();
+const chIds = new Set();   /* chapter ids are route keys: unique across volumes */
 let stats = { chapters: 0, blocks: 0, assessed: 0, sims: 0, examq: 0 };
 
 topics.forEach((topic) => {
@@ -76,7 +81,6 @@ topics.forEach((topic) => {
   if (!Array.isArray(topic.spec) || !topic.spec.length) err('Topic has no spec statements');
   const specIds = new Set((topic.spec || []).map((s) => s.id));
 
-  const chIds = new Set();
   (topic.chapters || []).forEach((ch) => {
     stats.chapters++;
     const where = `ch ${ch.num} (${ch.id})`;

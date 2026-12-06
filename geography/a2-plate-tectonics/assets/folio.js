@@ -69,13 +69,14 @@
       desk.appendChild(sum);
       const inner = el('div', 'fc-desk-body');
       inner.appendChild(el('p', 'fc-desk-hint',
-        'Tap a starter to drop it into your answer below.'));
+        'Click a starter to drop it into your answer below.'));
       const chips = el('div', 'fc-starters');
       b.plan.forEach((p) => {
         const c = el('button', 'fc-starter', esc(p));
         c.type = 'button';
         c.addEventListener('click', () => {
-          ta.value = (ta.value ? ta.value.replace(/\s*$/, '\n\n') : '') + p + ' ';
+          // the chip's trailing '…' only says 'carry on': it is not part of the pupil's sentence
+          ta.value = (ta.value ? ta.value.replace(/\s*$/, '\n\n') : '') + p.replace(/\s*(…|\.\.\.)$/, '') + ' ';
           ta.focus();
           ta.selectionStart = ta.selectionEnd = ta.value.length;
           saveDraft();
@@ -247,7 +248,7 @@
     if (b.intro) wrap.appendChild(el('p', 'fc-note', rich(b.intro)));
 
     const script = el('div', 'fc-script');
-    script.innerHTML = '<span class="fc-script-label">A real pupil\'s answer</span>' +
+    script.innerHTML = '<span class="fc-script-label">' + esc(b.scriptLabel || 'A real pupil\'s answer') + '</span>' +
       '<div class="fc-script-body">' + rich(b.answer) + '</div>';
     if (b.teacherNote) {
       script.appendChild(el('p', 'fc-teacher-ink', b.teacherNote));
@@ -300,7 +301,9 @@
       out.innerHTML =
         '<div class="fc-verdict' + (agreed ? ' agreed' : '') + '">' +
         '<span class="fc-verdict-label">' +
-        (agreed ? 'You marked it the same way' : 'Our marking differs from yours') +
+        (v.by === 'examiner'
+          ? (agreed ? 'You marked it the same way as the examiner' : 'The examiner marked it differently')
+          : (agreed ? 'You marked it the same way' : 'Our marking differs from yours')) +
         '</span>' +
         '<p class="fc-verdict-line"><strong>' + esc(v.band) + ' — ' + esc(v.mark) +
         ' out of ' + esc(b.marks) + '</strong>' +
@@ -309,6 +312,8 @@
         '<div class="fc-verdict-body">' + rich(v.commentary) + '</div>' +
         (v.caveat ? '<p class="fc-caveat">' + rich(v.caveat) + '</p>' : '') +
         '</div>';
+      // advice that names the mark stays hidden until the pupil has given theirs
+      if (v.tip) out.appendChild(window.TM.callout({ type: 'callout', genre: 'examtip', title: v.tip.title, html: v.tip.html }));
       Store.markDone(ctx.ch.id, ctx.key);
       window.TM.refreshChrome();
       announce('Verdict revealed.');
@@ -331,6 +336,7 @@
     head.innerHTML = '<h1 class="tm-h">The Examiner\'s Folio</h1>' +
       '<p class="contents-sub">' + items.length + ' questions · ' + doneCount + ' attempted</p>';
     v.appendChild(head);
+    v.appendChild(window.TM.volumeTabs('#/folio'));
 
     if (!items.length) {
       v.appendChild(el('p', 'col', 'No exam questions are registered yet.'));
@@ -339,7 +345,7 @@
 
     const intro = el('div', 'col');
     intro.appendChild(el('p', null,
-      'Every exam question in the atlas, gathered in one place. Each one shows its ' +
+      'Every exam question in this volume, gathered in one place. Each one shows its ' +
       'tariff and where it came from. Nothing is revealed until you commit an answer.'));
     v.appendChild(intro);
 
@@ -406,7 +412,7 @@
     const head = el('div', 'contents-head');
     head.innerHTML = '<h1 class="tm-h">Your Data Bank</h1>' +
       '<p class="contents-sub">' + facts.length + ' figure' + (facts.length === 1 ? '' : 's') +
-      ' collected — tap a card to turn it over</p>';
+      ' collected — click a card to turn it over</p>';
     v.appendChild(head);
 
     if (!facts.length) {
@@ -434,7 +440,7 @@
         '<span class="bank-face bank-front">' +
         '<span class="bank-q">' + esc(f.label) + '</span>' +
         '<span class="bank-ch">' + esc(f.chapter || '') + '</span>' +
-        '<span class="bank-hint">tap to turn over</span></span>' +
+        '<span class="bank-hint">click to turn over</span></span>' +
         '<span class="bank-face bank-back">' +
         '<span class="bank-a">' + esc(f.value) +
         (f.unit ? '<span class="unit">' + esc(f.unit) + '</span>' : '') + '</span>' +
