@@ -248,15 +248,15 @@ window.OLS_A2PT_TOPICS.push({
           prompt: 'Fill each gap.',
           segments: [
             { t: 'txt', text: 'At constructive margins, melting is caused by ' },
-            { t: 'gap', answer: 'decompression' },
+            { t: 'gap', answer: 'decompression', alt: ['decompression melting', 'pressure release', 'a drop in pressure', 'lower pressure'] },
             { t: 'txt', text: '. The magma is ' },
             { t: 'gap', answer: 'basaltic', alt: ['basalt'] },
             { t: 'txt', text: ', so gas escapes and eruptions are rarely explosive. On the ocean floor it cools rapidly into ' },
             { t: 'gap', answer: 'pillow' },
             { t: 'txt', text: ' lavas. At destructive margins the magma is very ' },
-            { t: 'gap', answer: 'viscous' },
+            { t: 'gap', answer: 'viscous', alt: ['thick', 'sticky'] },
             { t: 'txt', text: ' and builds steep ' },
-            { t: 'gap', answer: 'composite' },
+            { t: 'gap', answer: 'composite', alt: ['strato', 'stratovolcanoes', 'composite cones'] },
             { t: 'txt', text: ' volcanoes.' }
           ] },
 
@@ -398,7 +398,7 @@ window.OLS_A2PT_TOPICS.push({
               { t: 'txt', text: ' rises under the Pacific Plate, which moves towards the ' },
               { t: 'gap', answer: 'north-west', alt: ['northwest', 'north west', 'NW'] },
               { t: 'txt', text: '. The islands form a ' },
-              { t: 'gap', answer: 'linear' },
+              { t: 'gap', answer: 'linear', alt: ['line', 'straight', 'chain'] },
               { t: 'txt', text: ' chain.' }
             ] }
         ] }
@@ -849,9 +849,9 @@ window.OLS_A2PT_TOPICS.push({
             prompt: 'Fill each gap.',
             segments: [
               { t: 'txt', text: 'The largest geothermal plant, The ' },
-              { t: 'gap', answer: 'Geysers' },
+              { t: 'gap', answer: 'Geysers', alt: ['Geyser'] },
               { t: 'txt', text: ' in California, generates 1,000 MW. Over 50,000 homes in ' },
-              { t: 'gap', answer: 'Reykjavik' },
+              { t: 'gap', answer: 'Reykjavik', alt: ['Reykjavík'] },
               { t: 'txt', text: ' are heated by water at 87°C.' }
             ] }
         ] }
@@ -1236,7 +1236,7 @@ window.OLS_A2PT_TOPICS.push({
             prompt: 'Fill each gap.',
             segments: [
               { t: 'txt', text: 'On 3 June, 20,000 people within ' },
-              { t: 'gap', answer: '10', show: 0 },
+              { t: 'gap', answer: '10', show: 0, alt: ['ten'] },
               { t: 'txt', text: ' km were evacuated. The map predicted ash about 40 km east, but it reached about ' },
               { t: 'gap', answer: '65', show: 0 },
               { t: 'txt', text: ' km. Monitoring cost only about $' },
