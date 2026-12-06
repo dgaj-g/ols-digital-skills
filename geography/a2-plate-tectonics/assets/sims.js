@@ -1471,7 +1471,6 @@
       tl.seek(restAt(0));
       scrub.value = String(Math.round(tl.progress() * 1000));
       fresh = true;
-      fitCaption();
       setStage(0, true);
       window.addEventListener('resize', fitCaption);
     }
@@ -1581,13 +1580,15 @@
     build();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
+        /* measured here, once the animation is on the page and laid out */
+        if (en.isIntersecting && tl && playBtn && !capBox.style.minHeight) fitCaption();
         if (!en.isIntersecting && tl && playBtn && playBtn.getAttribute('data-playing') === '1') {
           tl.pause(); setPlaying(false);
         }
       });
     }, { rootMargin: '150px' });
     io.observe(wrap);
-    window.TM.onLeave(() => { io.disconnect(); if (tl) tl.kill(); });
+    window.TM.onLeave(() => { io.disconnect(); window.removeEventListener('resize', fitCaption); if (tl) tl.kill(); });
 
     if (caption) {
       const c = document.createElement('p');
