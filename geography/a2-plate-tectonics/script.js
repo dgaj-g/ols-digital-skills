@@ -1018,7 +1018,7 @@
         if (b.type === 'heading') idx.push({ ch, label: b.text, kind: 'Section', text: b.text });
         else if (b.type === 'text') idx.push({ ch, label: strip(b.html).slice(0, 90), kind: 'Notes', text: strip(b.html) });
         else if (b.type === 'steps') idx.push({ ch, label: strip((b.items || []).join(' ')).slice(0, 90), kind: 'Process', text: strip((b.items || []).join(' ')) });
-        else if (b.type === 'callout') idx.push({ ch, label: b.title || GENRE_LABEL[b.genre] || 'Note', kind: GENRE_LABEL[b.genre] || 'Note', text: (b.title || '') + ' ' + strip(b.html) + ' ' + (b.place || '') });
+        else if (b.type === 'callout') idx.push({ ch, label: b.title || b.place || GENRE_LABEL[b.genre] || 'Note', kind: GENRE_LABEL[b.genre] || 'Note', text: (b.title || '') + ' ' + strip(b.html) + ' ' + (b.place || '') });
         else if (b.type === 'keyterms') (b.terms || []).forEach((t) => idx.push({ ch, label: t.term, kind: 'Key term', text: t.term + ' ' + strip(t.def) }));
         else if (b.type === 'data') (b.facts || []).forEach((f) => idx.push({ ch, label: f.label, kind: 'Figure', text: f.label + ' ' + f.value + ' ' + (f.detail || '') }));
         else if (b.type === 'sim') idx.push({ ch, label: b.title, kind: 'Animation', text: b.title + ' ' + (b.caption || '') });
