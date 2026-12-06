@@ -425,6 +425,7 @@ button.spine:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg, v
   padding: 9px 16px; cursor: pointer;
 }
 .vol-tab[aria-pressed="true"] { background: var(--tm-navy); color: #fff; }
+.vol-tabs-top { margin: 16px auto 14px; }
 
 /* ============================================================
    CHAPTER VIEW
