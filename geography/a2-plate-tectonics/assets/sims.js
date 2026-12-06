@@ -998,7 +998,7 @@
           stroke: C.oceanicDark, 'stroke-width': '2', opacity: '.55' }));
       }
       els.chain.appendChild(ticks);
-      [[170, 128, 72], [330, 138, 76], [490, 146, 80], [650, 156, 84]].forEach(([x, h, w], i) => {
+      [[170, 104, 66], [330, 124, 72], [490, 142, 78], [650, 156, 84]].forEach(([x, h, w], i) => {
         const v = volcano(x, 241, h, w, '#4A5F44');
         v.setAttribute('opacity', '0');
         els['isl' + i] = v;
