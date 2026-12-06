@@ -343,6 +343,12 @@
   function label(x, y, text, opts) {
     opts = opts || {};
     const g = svg('g', { class: 'tm-label' });
+    if (opts.phone) {  /* phone hints for assets/phonelabels.js */
+      if (opts.phone.dx) g.dataset.phDx = opts.phone.dx;
+      if (opts.phone.dy) g.dataset.phDy = opts.phone.dy;
+      if (opts.phone.w) g.dataset.phW = opts.phone.w;
+      if (opts.phone.txt) g.dataset.phTxt = opts.phone.txt;
+    }
     if (opts.leadTo) {
       g.appendChild(svg('line', {
         x1: x, y1: y + 4, x2: opts.leadTo[0], y2: opts.leadTo[1],
@@ -443,13 +449,13 @@
       /* oceanic slab (thin) + continental slab (thick, standing above sea level) */
       s.appendChild(slab([[0, 206], [470, 206], [470, 250], [0, 250]], 'oceanic'));
       s.appendChild(slab([[470, 206], [524, 122], [884, 104], [1000, 136], [1000, 250], [470, 250]], 'continental'));
-      s.appendChild(label(232, 234, 'OCEANIC LITHOSPHERE', { colour: '#fff', size: 14 }));
+      s.appendChild(label(232, 234, 'OCEANIC LITHOSPHERE', { colour: '#fff', size: 14, phone: { dy: 8 } }));
       s.appendChild(label(748, 196, 'CONTINENTAL LITHOSPHERE', { colour: '#fff', size: 14 }));
-      s.appendChild(label(500, 336, 'ASTHENOSPHERE', { colour: '#fff', size: 21 }));
+      s.appendChild(label(500, 336, 'ASTHENOSPHERE', { colour: '#fff', size: 21, phone: { dy: -26 } }));
       s.appendChild(label(500, 366, 'semi-molten — partially melted rock that can flow,',
-        { colour: 'rgba(255,255,255,.92)', size: 14, weight: '600' }));
+        { colour: 'rgba(255,255,255,.92)', size: 14, weight: '600', phone: { dy: -26 } }));
       s.appendChild(label(500, 388, 'which is what allows the rigid plates above it to move',
-        { colour: 'rgba(255,255,255,.92)', size: 14, weight: '600' }));
+        { colour: 'rgba(255,255,255,.92)', size: 14, weight: '600', phone: { dy: -26 } }));
       return { svg: s, labels: [
         { id: 'ocean', text: 'Oceanic lithosphere — thinner, denser', x: 176, y: 62, lead: [232, 216] },
         { id: 'cont', text: 'Continental lithosphere — thicker, less dense', x: 748, y: 62, lead: [760, 150] },
@@ -509,12 +515,12 @@
 
       return { svg: s, labels: [
         { id: 'lavaonly', text: 'Lava only', x: 110, y: 300, anchor: 'middle', lead: [180, 386] },
-        { id: 'gentle', text: 'Gently sloping, covers a large area', x: 330, y: 280, anchor: 'middle', lead: [380, 405] },
+        { id: 'gentle', text: 'Gently sloping, covers a large area', x: 330, y: 280, anchor: 'middle', lead: [380, 405], phone: { w: 220 } },
         { id: 'chamber1', text: 'Magma chamber', x: 120, y: 540, anchor: 'middle', lead: [180, 512] },
         { id: 'dome', text: 'Acid lava dome', x: 610, y: 170, anchor: 'middle', lead: [cx - 18, top - 4] },
-        { id: 'column', text: 'Column of gas and finer fragments', x: 800, y: 84, anchor: 'middle', lead: [cx + 14, top - 70] },
+        { id: 'column', text: 'Column of gas and finer fragments', x: 800, y: 84, anchor: 'middle', lead: [cx + 14, top - 70], phone: { dx: 110, dy: 60, w: 220 } },
         { id: 'layers', text: 'Layers of lava/ash', x: 900, y: 250, anchor: 'middle', lead: [850, 345] },
-        { id: 'steep', text: 'Steeper and more localised', x: 600, y: 270, anchor: 'middle', lead: [652, 330] }
+        { id: 'steep', text: 'Steeper and more localised', x: 600, y: 270, anchor: 'middle', lead: [652, 330], phone: { dx: -25, w: 260 } }
       ] };
     }
   };
@@ -533,7 +539,7 @@
       /* a fixed scatter: the same 'random' dots on every load */
       const rnd = (n) => { const v = Math.sin(n * 12.9898 + 4.1414) * 43758.5453; return v - Math.floor(v); };
       function strip(top, title, after) {
-        s.appendChild(label(80, top - 16, title, { size: 14, colour: '#5A6B85', anchor: 'start' }));
+        s.appendChild(label(80, top - 16, title.text, { size: 14, colour: '#5A6B85', anchor: 'start', phone: title.phone }));
         s.appendChild(svg('rect', { x: X(0), y: top, width: X(350) - X(0), height: 110, fill: '#E9DCC4', stroke: '#B3A283', 'stroke-width': '1.6' }));
         GAPS.forEach((g, i) => {
           if (after && i === 1) return;
@@ -562,16 +568,20 @@
           s.appendChild(svg('path', { d: d + 'Z', fill: C.yellow, stroke: C.magma, 'stroke-width': '2.4' }));
         }
       }
-      strip(60, 'BEFORE 1989 — TWENTY YEARS OF RECORDED EARTHQUAKES', false);
-      strip(290, 'AFTER 1989 — THE LOMA PRIETA EARTHQUAKE AND ITS AFTERSHOCKS', true);
+      /* on a phone the headings are shortened so the bigger words fit beside the key */
+      strip(60, { text: 'BEFORE 1989 — TWENTY YEARS OF RECORDED EARTHQUAKES', phone: { txt: 'BEFORE 1989' } }, false);
+      strip(290, { text: 'AFTER 1989 — THE LOMA PRIETA EARTHQUAKE AND ITS AFTERSHOCKS',
+        phone: { txt: 'AFTER 1989 — LOMA PRIETA AND ITS AFTERSHOCKS', w: 900 } }, true);
 
       /* key */
-      s.appendChild(svg('rect', { x: 640, y: 20, width: 22, height: 14, fill: '#FFE9A8', stroke: '#E4A11B', 'stroke-width': '1.6' }));
-      s.appendChild(label(668, 32, 'Seismic gap', { size: 13, colour: C.ink, anchor: 'start', weight: '600' }));
-      s.appendChild(svg('circle', { cx: 764, cy: 27, r: 4, fill: C.navy }));
-      s.appendChild(label(774, 32, 'Earthquake', { size: 13, colour: C.ink, anchor: 'start', weight: '600' }));
-      s.appendChild(svg('circle', { cx: 868, cy: 27, r: 4, fill: C.magma }));
-      s.appendChild(label(878, 32, 'Aftershock', { size: 13, colour: C.ink, anchor: 'start', weight: '600' }));
+      /* (each key entry is its own group, so a phone can pack the bigger words in a row) */
+      const keyItem = (kids) => { const g = svg('g', { 'data-ph-flow': 'x:key' }); kids.forEach((k) => g.appendChild(k)); s.appendChild(g); };
+      keyItem([svg('rect', { x: 640, y: 20, width: 22, height: 14, fill: '#FFE9A8', stroke: '#E4A11B', 'stroke-width': '1.6' }),
+        label(668, 32, 'Seismic gap', { size: 13, colour: C.ink, anchor: 'start', weight: '600' })]);
+      keyItem([svg('circle', { cx: 764, cy: 27, r: 4, fill: C.navy }),
+        label(774, 32, 'Earthquake', { size: 13, colour: C.ink, anchor: 'start', weight: '600' })]);
+      keyItem([svg('circle', { cx: 868, cy: 27, r: 4, fill: C.magma }),
+        label(878, 32, 'Aftershock', { size: 13, colour: C.ink, anchor: 'start', weight: '600' })]);
 
       /* distance axis */
       s.appendChild(svg('line', { x1: X(0), y1: 432, x2: X(350), y2: 432, stroke: C.ink, 'stroke-width': '2' }));
@@ -579,11 +589,12 @@
         s.appendChild(svg('line', { x1: X(km), y1: 432, x2: X(km), y2: 440, stroke: C.ink, 'stroke-width': '2' }));
         s.appendChild(label(X(km), 458, String(km), { size: 13, colour: C.ink, weight: '600' }));
       }
-      s.appendChild(label(500, 486, 'Distance south-east along the fault from San Francisco (km)', { size: 13, colour: '#5A6B85', weight: '600' }));
+      s.appendChild(label(500, 486, 'Distance south-east along the fault from San Francisco (km)',
+        { size: 13, colour: '#5A6B85', weight: '600', phone: { w: 980, dy: 8 } }));
 
       return { svg: s, labels: [
-        { id: 'sf', text: 'San Francisco gap', x: 140, y: 222, anchor: 'middle', lead: [140, 330] },
-        { id: 'sc', text: 'Santa Cruz gap', x: 330, y: 222, anchor: 'middle', lead: [330, 112] },
+        { id: 'sf', text: 'San Francisco gap', x: 140, y: 222, anchor: 'middle', lead: [140, 330], phone: { w: 210, dy: 8 } },
+        { id: 'sc', text: 'Santa Cruz gap', x: 330, y: 222, anchor: 'middle', lead: [330, 112], phone: { w: 180, dy: 8 } },
         { id: 'pk', text: 'Parkfield gap', x: 776, y: 222, anchor: 'middle', lead: [776, 112] },
         { id: 'lp', text: 'Filled by Loma Prieta, 1989', x: 330, y: 540, anchor: 'middle', lead: [330, 372] }
       ] };
