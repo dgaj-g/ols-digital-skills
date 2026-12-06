@@ -982,7 +982,7 @@ button.spine:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg, v
 .sim-stage { background: #F7F9FC; position: relative; }
 .sim-stage svg, .tm-scene { display: block; width: 100%; height: auto; }
 /* the picture, its caption and Play must fit on one screen of a short laptop */
-.sim-stage svg { max-height: max(300px, calc(100vh - 300px)); margin: 0 auto; }
+.sim-stage svg { width: min(100%, max(520px, calc((100vh - 320px) * 1.7241))); margin: 0 auto; }
 .sim-caption {
   padding: 15px 18px; border-top: 1px solid var(--tm-line-soft);
   background: var(--tm-card);
