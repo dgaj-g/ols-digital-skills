@@ -502,7 +502,8 @@
 
     const chips = cfg.items.map((item) => {
       const chip = el('div', 'chip-d');
-      chip.textContent = item.text;
+      // keep number ranges and units on one line: '3–4 m' never splits as '3–' / '4 m'
+      chip.textContent = item.text.replace(/(\d)–(\d)/g, '$1–\u2060$2').replace(/(\d) (m|km|cm|mm|s|min|kg)\b/g, '$1\u00a0$2');
       chip.__item = item;
       chip.__home = tray;
       return chip;
