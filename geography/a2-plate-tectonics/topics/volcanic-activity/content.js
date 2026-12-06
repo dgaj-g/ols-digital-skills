@@ -817,7 +817,7 @@ window.OLS_A2PT_TOPICS.push({
             { text: 'Vineyards on the slopes of Etna', col: 'Socio-economic' },
             { text: 'Tallest grass ever known after Katmai', col: 'Environmental' },
             { text: 'Unique plants and animals on new volcanic islands', col: 'Environmental' },
-            { text: 'Surtsey as a site to study ecological succession', col: 'Environmental' }
+            { text: 'New bare land on Surtsey, colonised by plants from scratch', col: 'Environmental' }
           ] },
 
         { type: 'callout', genre: 'examtip', title: 'Some benefits are both',
