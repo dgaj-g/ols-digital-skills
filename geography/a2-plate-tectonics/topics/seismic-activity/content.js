@@ -485,7 +485,7 @@ window.OLS_A2PT_TOPICS.push({
             stem: 'Why did fires destroy 500 blocks of San Francisco in 1906?',
             teach: 'The shaking broke the water mains, so the fires could not be put out.',
             options: [
-              { text: 'The earthquake broke the water mains', correct: true, why: 'Correct — the fires burned for three days.' },
+              { text: 'The earthquake broke the water mains', correct: true, why: 'Correct — with the mains broken, the fire fighters had no water, so the fires burned for three days.' },
               { text: 'A tsunami spread burning oil', why: 'Your sources give broken water mains as the reason.' },
               { text: 'Lava flowed into the city', why: 'There is no volcano — this is a conservative margin.' },
               { text: 'The fire service had been warned too late', why: 'The problem was water, not warning.' }
