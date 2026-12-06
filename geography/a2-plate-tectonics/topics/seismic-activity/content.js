@@ -874,8 +874,8 @@ window.OLS_A2PT_TOPICS.push({
           ] },
 
         { type: 'callout', genre: 'examtip', title: 'Say what is measured',
-          html: '<p>The examiner’s biggest criticism of the 6/9 answer in the Exam Room was that it never ' +
-          'said dilation causes <strong>measurable changes</strong> — gas, water levels, electrical ' +
+          html: '<p>The examiner whose comments you will read in the Exam Room looks for one thing on ' +
+          'dilation: say that it causes <strong>measurable changes</strong> — gas, water levels, electrical ' +
           'conductivity. Those changes are the whole point: they are what would be used to predict.</p>' },
 
         { type: 'checkpoint', title: 'Checkpoint — prediction', items: [
@@ -1376,7 +1376,7 @@ window.OLS_A2PT_TOPICS.push({
     {
       id: 'seismic-exam', num: 10,
       title: 'The Exam Room',
-      subtitle: 'A real 6/9 answer to mark, and four questions to write yourself',
+      subtitle: 'A real answer to mark, and four questions to write yourself',
       specIds: ['i', 'ii', 'iii'],
       blocks: [
         { type: 'text', html:
@@ -1419,16 +1419,15 @@ window.OLS_A2PT_TOPICS.push({
             caveat: 'The level names and the Level 2 wording are the examiner\'s; the short ' +
               'descriptions of Levels 1 and 3 are our summary of what the comments reward, because ' +
               'no full mark ranges are printed in your sources. Two slips in the answer are left as ' +
-              'written: the 5-year wait and 2004 earthquake belong to Parkfield, not Loma Prieta.'
+              'written: the 5-year wait and 2004 earthquake belong to Parkfield, not Loma Prieta.',
+            tip: { title: 'How to turn 6 into 9',
+              html: '<p>Take the examiner\'s three hints. Put both theories <strong>at the plate margin</strong>, ' +
+                'with stress building because it has not been released. Say what dilation ' +
+                '<strong>changes that can be measured</strong> — radon gas, well water levels, electrical ' +
+                'conductivity, wave speed. And develop the example properly: Loma Prieta filling the Santa ' +
+                'Cruz gap (Chapter 7), the Kobe well (Chapter 6), or Parkfield\'s 15-year wait.</p>' }
           }
         },
-
-        { type: 'callout', genre: 'examtip', title: 'How to turn 6 into 9',
-          html: '<p>Take the examiner\'s three hints. Put both theories <strong>at the plate margin</strong>, ' +
-          'with stress building because it has not been released. Say what dilation ' +
-          '<strong>changes that can be measured</strong> — radon gas, well water levels, electrical ' +
-          'conductivity, wave speed. And develop the example properly: Loma Prieta filling the Santa ' +
-          'Cruz gap (Chapter 7), the Kobe well (Chapter 6), or Parkfield\'s 15-year wait.</p>' },
 
         { type: 'examq',
           qid: 'q-seis-waves7',
