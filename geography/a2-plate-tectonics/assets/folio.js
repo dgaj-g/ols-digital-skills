@@ -69,7 +69,7 @@
       desk.appendChild(sum);
       const inner = el('div', 'fc-desk-body');
       inner.appendChild(el('p', 'fc-desk-hint',
-        'Tap a starter to drop it into your answer below.'));
+        'Click a starter to drop it into your answer below.'));
       const chips = el('div', 'fc-starters');
       b.plan.forEach((p) => {
         const c = el('button', 'fc-starter', esc(p));
@@ -409,7 +409,7 @@
     const head = el('div', 'contents-head');
     head.innerHTML = '<h1 class="tm-h">Your Data Bank</h1>' +
       '<p class="contents-sub">' + facts.length + ' figure' + (facts.length === 1 ? '' : 's') +
-      ' collected — tap a card to turn it over</p>';
+      ' collected — click a card to turn it over</p>';
     v.appendChild(head);
 
     if (!facts.length) {
@@ -437,7 +437,7 @@
         '<span class="bank-face bank-front">' +
         '<span class="bank-q">' + esc(f.label) + '</span>' +
         '<span class="bank-ch">' + esc(f.chapter || '') + '</span>' +
-        '<span class="bank-hint">tap to turn over</span></span>' +
+        '<span class="bank-hint">click to turn over</span></span>' +
         '<span class="bank-face bank-back">' +
         '<span class="bank-a">' + esc(f.value) +
         (f.unit ? '<span class="unit">' + esc(f.unit) + '</span>' : '') + '</span>' +
