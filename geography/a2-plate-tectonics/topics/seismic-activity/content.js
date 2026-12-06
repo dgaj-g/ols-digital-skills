@@ -66,7 +66,7 @@ window.OLS_A2PT_TOPICS.push({
           'volume is about the moment the rock itself gives way — the waves that spread out, ' +
           'what they do to the ground and to buildings, whether anyone can say when the next ' +
           'one will come, and how one country, Japan, prepares and responds.</p>' +
-          '<p>Earthquakes kill up to <strong>10,000 people a year</strong>. Apart from tropical ' +
+          '<p>On average, earthquakes kill about <strong>10,000 people a year</strong>. Apart from tropical ' +
           'cyclones, floods and droughts, they cause more death and destruction than any other ' +
           'natural hazard — and they can change a landscape in seconds.</p>' },
 
@@ -96,7 +96,7 @@ window.OLS_A2PT_TOPICS.push({
           'small earthquakes are a warning sign of an eruption.</li></ul>' },
 
         { type: 'data', facts: [
-          { value: '10,000', label: 'Deaths from earthquakes in a year, at most', detail: 'Textbook figure.' },
+          { value: '10,000', label: 'Deaths from earthquakes in an average year', detail: 'Textbook figure; a single great quake can kill far more.' },
           { value: '95', unit: '%', label: 'Earthquakes that happen at plate boundaries' },
           { value: '75', unit: '%', label: 'Earthquakes with a shallow focus, under 70 km', detail: 'Shallow quakes do the most damage.' }
         ] },
@@ -117,7 +117,7 @@ window.OLS_A2PT_TOPICS.push({
           prompt: 'Sort each focus depth into its group.',
           columns: ['Shallow', 'Intermediate', 'Deep'],
           items: [
-            { text: 'A focus 24 km below the sea bed (Tohoku, 2011)', col: 'Shallow' },
+            { text: 'A focus 24 km down (Tohoku, 2011)', col: 'Shallow' },
             { text: 'A focus 10 km below a conservative margin', col: 'Shallow' },
             { text: 'A focus 150 km down the subducting plate', col: 'Intermediate' },
             { text: 'A focus 280 km down', col: 'Intermediate' },
@@ -143,9 +143,9 @@ window.OLS_A2PT_TOPICS.push({
             { t: 'txt', text: '. The point underground where this happens is the ' },
             { t: 'gap', answer: 'focus' },
             { t: 'txt', text: ', and the point on the surface above it is the ' },
-            { t: 'gap', answer: 'epicentre' },
+            { t: 'gap', answer: 'epicentre', alt: ['epicenter'] },
             { t: 'txt', text: '. About 95% of earthquakes occur at plate ' },
-            { t: 'gap', answer: 'boundaries' },
+            { t: 'gap', answer: 'boundaries', alt: ['boundary', 'margins', 'margin'] },
             { t: 'txt', text: '.' }
           ] },
 
@@ -454,11 +454,11 @@ window.OLS_A2PT_TOPICS.push({
             { t: 'txt', text: ' sent rock and ice down onto the town of ' },
             { t: 'gap', answer: 'Yungay' },
             { t: 'txt', text: '. Shaking can break ' },
-            { t: 'gap', answer: 'dams' },
+            { t: 'gap', answer: 'dams', alt: ['dam'] },
             { t: 'txt', text: ' and levées, causing floods. In San Francisco in 1906, fires burned for three days because the water ' },
             { t: 'gap', answer: 'mains' },
             { t: 'txt', text: ' were broken. The Great ' },
-            { t: 'gap', answer: 'Kanto' },
+            { t: 'gap', answer: 'Kanto', alt: ['Great Kanto', 'Kantō'] },
             { t: 'txt', text: ' earthquake of 1923 killed over 140,000 people.' }
           ] },
 
@@ -674,7 +674,7 @@ window.OLS_A2PT_TOPICS.push({
             { t: 'txt', text: ' with the seabed slows the front of the wave, so the water piles up and the wave grows to as much as ' },
             { t: 'gap', answer: '30' },
             { t: 'txt', text: ' m. The first sign is often the sea ' },
-            { t: 'gap', answer: 'withdrawing' },
+            { t: 'gap', answer: 'withdrawing', alt: ['retreating', 'receding', 'going out'] },
             { t: 'txt', text: ' from the shore — the moment to move inland and uphill.' }
           ] },
 
@@ -864,9 +864,9 @@ window.OLS_A2PT_TOPICS.push({
           prompt: 'Fill each gap with the right word.',
           segments: [
             { t: 'txt', text: 'Stressed rocks along a fault ' },
-            { t: 'gap', answer: 'expand' },
+            { t: 'gap', answer: 'expand', alt: ['dilate', 'swell'] },
             { t: 'txt', text: ' as tiny ' },
-            { t: 'gap', answer: 'cracks' },
+            { t: 'gap', answer: 'cracks', alt: ['crack', 'fractures', 'microcracks'] },
             { t: 'txt', text: ' open up in them. This can release more ' },
             { t: 'gap', answer: 'radon' },
             { t: 'txt', text: ' gas, change well water levels and slow the speed of seismic waves. The theory was tested at ' },
@@ -1324,11 +1324,11 @@ window.OLS_A2PT_TOPICS.push({
           prompt: 'Fill each gap to complete the judgement from your revision book.',
           segments: [
             { t: 'txt', text: 'The building ' },
-            { t: 'gap', answer: 'codes' },
+            { t: 'gap', answer: 'codes', alt: ['code', 'regulations'] },
             { t: 'txt', text: ' undoubtedly reduced the death toll, and damage from shaking and liquefaction was minimal. But despite the investment in sea ' },
-            { t: 'gap', answer: 'walls' },
+            { t: 'gap', answer: 'walls', alt: ['wall', 'sea walls', 'seawalls'] },
             { t: 'txt', text: ', flawed ' },
-            { t: 'gap', answer: 'warnings' },
+            { t: 'gap', answer: 'warnings', alt: ['warning'] },
             { t: 'txt', text: ' meant the tsunami had a devastating impact: ' },
             { t: 'gap', answer: '94.5' },
             { t: 'txt', text: '% of the deaths were caused by it.' }
