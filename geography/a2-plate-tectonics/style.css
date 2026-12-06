@@ -763,7 +763,7 @@ button.spine:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg, v
 .tray-label {
   width: 100%; font-family: var(--ui); font-size: 10px; font-weight: 800;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--tm-muted);
-  margin-bottom: 2px;
+  margin-bottom: 2px; user-select: none; -webkit-user-select: none;
 }
 .chip-d {
   font-family: var(--ui); font-size: 14px; font-weight: 600;
