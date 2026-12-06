@@ -124,7 +124,7 @@
         { text: 'Static mantle plume', x: 850, y: 520, to: [700, 500] },
         { text: 'Decompression melting', x: 850, y: 400, to: [664, 320] },
         { text: 'Active volcano over the hot spot', x: 830, y: 120, to: [690, 150] },
-        { text: 'Oldest island — inactive', x: 170, y: 64, to: [170, 118] },
+        { text: 'Oldest island — inactive', x: 170, y: 64, to: [170, 152] },
         { text: 'Plate movement', x: 760, y: 46, to: [570, 40] },
         { text: 'Oceanic lithosphere', x: 300, y: 350, to: [300, 276] }
       ],
