@@ -72,6 +72,25 @@
       pts: [[6,45],[12,46],[17,46]] }
   ];
 
+  /* A boundary that crosses the date line (the Aleutian Trench) is drawn as
+     two pieces: one runs off the right edge, the other comes in from the left.
+     Joining the points straight would draw a line across the whole map. */
+  function boundaryPath(pts) {
+    const xy = (lon, lat) => W.lon2x(lon).toFixed(0) + ',' + W.lat2y(lat).toFixed(0);
+    let d = 'M' + xy(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      if (Math.abs(b[0] - a[0]) > 180) {
+        const edge = a[0] > 0 ? 180 : -180;
+        const bl = b[0] + (edge > 0 ? 360 : -360);
+        const lat = a[1] + (b[1] - a[1]) * (edge - a[0]) / (bl - a[0]);
+        d += 'L' + xy(edge, lat) + 'M' + xy(-edge, lat);
+      }
+      d += 'L' + xy(b[0], b[1]);
+    }
+    return d;
+  }
+
   const PLATE_LABELS = [
     { name: 'PACIFIC PLATE', lon: -150, lat: -5, size: 30 },
     { name: 'NORTH AMERICAN', lon: -100, lat: 48, size: 26 },
@@ -123,7 +142,7 @@
     /* Boundaries */
     const ridgeGroup = svg('g', { id: 'tm-fr-ridges' });
     BOUNDARIES.forEach((b) => {
-      const d = 'M' + b.pts.map((p) => W.lon2x(p[0]).toFixed(0) + ',' + W.lat2y(p[1]).toFixed(0)).join('L');
+      const d = boundaryPath(b.pts);
       const col = BOUNDARY[b.type].colour;
       const g = svg('g', { class: 'fr-b', 'data-type': b.type, 'data-chapter': b.chapter });
 
@@ -523,7 +542,7 @@
       'stroke-width': '2.5', 'stroke-linejoin': 'round', opacity: '0.92'
     }));
     BOUNDARIES.forEach((b) => {
-      const d = 'M' + b.pts.map((p) => W.lon2x(p[0]).toFixed(0) + ',' + W.lat2y(p[1]).toFixed(0)).join('L');
+      const d = boundaryPath(b.pts);
       s.appendChild(svg('path', {
         d, fill: 'none', stroke: b.type === 'constructive' ? '#E1462C' : '#8FB3DE',
         'stroke-width': b.type === 'destructive' ? '6' : '4', opacity: '0.45',
