@@ -486,12 +486,16 @@
 
       /* composite: steep, layered lava and ash, dome in the crater */
       const cx = 750, top = 196;
-      const bands = ['#7A5133', '#9AA0A8', '#8C5E3C', '#B3B8BF', '#7A5133', '#9AA0A8'];
+      /* layers lie along the slopes, one on top of another: each layer is the
+         cone outline moved down, so its edges run parallel to the surface */
+      const bands = ['#7A5133', '#A9AEB5', '#8C5E3C', '#BEC3C9', '#7A5133', '#A9AEB5', '#8C5E3C', '#BEC3C9'];
+      const run = (cx - 26 - 560) / (430 - (top + 4));
       bands.forEach((col, i) => {
-        const inset = i * 26;
+        const dy = i * 24, ty = top + 4 + dy;
+        const half = 26 + (430 - ty) * run;
         s.appendChild(svg('path', {
-          d: 'M' + (560 + inset) + ',430 L' + (cx - 26) + ',' + (top + 4) + ' L' + (cx + 26) + ',' +
-            (top + 4) + ' L' + (940 - inset) + ',430 z',
+          d: 'M' + (cx - half).toFixed(1) + ',430 L' + (cx - 26) + ',' + ty + ' L' + (cx + 26) + ',' + ty +
+            ' L' + (cx + half).toFixed(1) + ',430 z',
           fill: col, stroke: '#4A3A2C', 'stroke-width': '1.2'
         }));
       });
