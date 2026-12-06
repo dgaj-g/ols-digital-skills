@@ -1483,7 +1483,7 @@
       s.appendChild(els.house);
 
       els.pLab = hidden(label(690, 470, 'P WAVES — ARRIVE FIRST', { colour: C.navy, size: 15, anchor: 'start', halo: true }));
-      els.sLab = hidden(label(515, 548, 'S WAVES — ARRIVE SECOND', { colour: '#B5530E', size: 15, anchor: 'start', halo: true }));
+      els.sLab = hidden(label(690, 506, 'S WAVES — ARRIVE SECOND', { colour: '#B5530E', size: 15, anchor: 'start', halo: true }));
       els.lLab = hidden(label(560, 108, 'L WAVES — ALONG THE SURFACE', { colour: C.magma, size: 15, halo: true }));
       s.appendChild(els.pLab); s.appendChild(els.sLab); s.appendChild(els.lLab);
 
