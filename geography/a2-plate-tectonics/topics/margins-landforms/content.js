@@ -229,7 +229,7 @@ window.OLS_A2PT_TOPICS.push({
             { t: 'txt', text: ' ' },
             { t: 'gap', answer: 'Wegener', show: 1 },
             { t: 'txt', text: ' suggested the continents had formed one land mass called ' },
-            { t: 'gap', answer: 'Pangaea', show: 1 },
+            { t: 'gap', answer: 'Pangaea', show: 1, alt: ['Pangea'] },
             { t: 'txt', text: '. Reassembled further south, the glacial striations of ' },
             { t: 'gap', answer: 'Gondwana', show: 1 },
             { t: 'txt', text: ' align to show one ice sheet.' }
@@ -1026,9 +1026,9 @@ window.OLS_A2PT_TOPICS.push({
             teach: 'Continental lithosphere is too buoyant to subduct.',
             segments: [
               { t: 'txt', text: 'The continental lithosphere is too ' },
-              { t: 'gap', answer: 'buoyant' },
+              { t: 'gap', answer: 'buoyant', alt: ['light', 'less dense', 'low density'] },
               { t: 'txt', text: ' to subduct, so instead the plates are ' },
-              { t: 'gap', answer: 'compressed' },
+              { t: 'gap', answer: 'compressed', alt: ['crushed', 'squeezed', 'pushed together', 'folded', 'buckled'] },
               { t: 'txt', text: '.' }
             ] }
         ] }
