@@ -1453,3 +1453,6 @@ button.spine:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg, v
 
 /* exam tip revealed with a marking verdict */
 .fc-verdict-box > .block { margin-top: 16px; }
+
+/* the block a search result jumped to glows briefly so the pupil sees where she landed */
+.search-landed { outline: 3px solid var(--tm-orange); outline-offset: 6px; border-radius: 6px; transition: outline-color 0.6s; }
