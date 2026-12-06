@@ -134,8 +134,9 @@
   window.TM.topicOfChapter = topicOfChapter;
   window.TM.setTopic = (id) => setTopic(topicById(id));
   window.TM.volNum = volNum;
-  /* Volume tabs for the atlas-wide rooms (Plate Room, Folio). Hidden when
-     only one volume is registered. */
+  /* Volume tabs for the atlas-wide rooms (Plate Room, Folio) and the top of
+     the contents page. Hidden when only one volume is registered. `route` is
+     a hash, or a function of the chosen volume that returns one. */
   window.TM.volumeTabs = (route) => {
     const row = el('div', 'vol-tabs');
     if (TOPICS.length < 2) return row;
@@ -145,7 +146,10 @@
       const b = el('button', 'vol-tab', 'Volume ' + volNum(t) + ' · ' + esc(t.volumeName || t.title));
       b.type = 'button';
       b.setAttribute('aria-pressed', t === topic ? 'true' : 'false');
-      b.addEventListener('click', () => { setTopic(t); go(route); });
+      b.addEventListener('click', () => {
+        setTopic(t);
+        go(typeof route === 'function' ? route(t) : route);
+      });
       row.appendChild(b);
     });
     return row;
@@ -828,6 +832,12 @@
 
   function viewContents() {
     const v = el('div', 'view');
+
+    /* Volume picker first, so a phone shows every volume on its first screen
+       (the spines at the foot sit below all the chapters) */
+    const picker = window.TM.volumeTabs((t) => '#/vol/' + t.id);
+    picker.classList.add('vol-tabs-top');
+    v.appendChild(picker);
 
     /* Frontispiece */
     const fr = el('div', 'frontis');
