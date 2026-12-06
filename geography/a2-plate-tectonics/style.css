@@ -659,7 +659,7 @@ button.spine:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg, v
 .act {
   background: var(--tm-card); border: 1px solid var(--tm-line);
   border-radius: var(--radius); box-shadow: var(--shadow-sm);
-  overflow: hidden;
+  overflow: clip; /* not hidden: hidden makes .act a scroll box and the sticky tray stops sticking */
 }
 .act-head {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
