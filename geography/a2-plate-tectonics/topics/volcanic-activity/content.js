@@ -250,7 +250,7 @@ window.OLS_A2PT_TOPICS.push({
             { t: 'txt', text: 'At constructive margins, melting is caused by ' },
             { t: 'gap', answer: 'decompression' },
             { t: 'txt', text: '. The magma is ' },
-            { t: 'gap', answer: 'basaltic' },
+            { t: 'gap', answer: 'basaltic', alt: ['basalt'] },
             { t: 'txt', text: ', so gas escapes and eruptions are rarely explosive. On the ocean floor it cools rapidly into ' },
             { t: 'gap', answer: 'pillow' },
             { t: 'txt', text: ' lavas. At destructive margins the magma is very ' },
