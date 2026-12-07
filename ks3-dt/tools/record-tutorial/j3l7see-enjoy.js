@@ -13,7 +13,7 @@ const URL_NEW = argOf('--url', 'http://localhost:8137/ks3-dt/platform/assets/see
 const URL_OLD = argOf('--base', 'http://localhost:8138/ks3-dt/platform/assets/see/hour.html');
 const ROOT_OLD = argOf('--baseRoot', path.join(process.env.HOME, 'Sites/ols-wt-j3l7base'));
 const People = require(path.join(ROOT, 'ks3-dt/platform/assets/see/see/people.js')).SeePeople;
-const SIZES = [[1366, 768], [1024, 768], [1280, 720], [1920, 1080]], BAR = 141;
+const SIZES = (process.env.SIZES ? JSON.parse(process.env.SIZES) : [[1366, 768], [1024, 768], [1280, 720], [1920, 1080]]), BAR = 141;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let browser, NEWSAVE = null;
 
@@ -113,7 +113,7 @@ async function pageChecks(url) {
   const card = await f.evaluate(() => ({ figs: document.querySelectorAll('.cpics figure').length, cat: (document.querySelector('.cpics .cat') || {}).textContent || '', pair: App.st().pair }));
   const cpics = await inked(f, '.cpics canvas'); NEWSAVE = await f.evaluate(() => App.pack());
   let fits = true;
-  for (const [W, H] of SIZES) { await p.setViewport({ width: W, height: H - BAR }); await sleep(200); const m = await f.evaluate(() => { const c = document.querySelector('.cpics'); const r = c ? c.getBoundingClientRect() : null; return { sh: document.documentElement.scrollHeight, ih: innerHeight, sw: document.documentElement.scrollWidth, iw: innerWidth, vis: !!r && r.bottom <= innerHeight && r.top >= 0 }; }); if (m.sh > m.ih + 1 || m.sw > m.iw + 1 || !m.vis) fits = false; }
+  for (const [W, H] of SIZES) { await p.setViewport({ width: W, height: H - BAR }); await sleep(200); const m = await f.evaluate(() => { const c = document.querySelector('.cpics'); const r = c ? c.getBoundingClientRect() : null; return { sh: document.documentElement.scrollHeight, ih: innerHeight, sw: document.documentElement.scrollWidth, iw: innerWidth, vis: !!r && r.bottom <= innerHeight && r.top >= 0, px: Math.min(...[...document.querySelectorAll('.cpics canvas')].map(x => x.getBoundingClientRect().width)) }; }); if (process.env.DBG) console.log('  fit', W, H, JSON.stringify(m)); if (process.env.SHOTDIR && m.px) await p.screenshot({ path: path.join(process.env.SHOTDIR, 'card-' + W + 'x' + H + '.png') }); if (m.sh > m.ih + 1 || m.sw > m.iw + 1 || !m.vis || !(m.px >= 60)) fits = false; }
   await p.setViewport({ width: 1366, height: 768 - BAR });
   if (process.env.DBG) console.log('  card', JSON.stringify(card), JSON.stringify(cpics), fits, JSON.stringify(await info(f)).slice(0,200));
   o.cardPictures = card.figs >= 3 && cpics.length >= 3 && cpics.every(n => n > 40);
@@ -164,7 +164,7 @@ async function oldSaveChecks(urlOld, urlNew) {
     firstScreen: 'A · the first screen alone: draw, read "No idea", Go to the Do now (saves, then leaves)', opensAtChooser: 'A · the lesson opens on the chooser, not the drawing again',
     chooserPictures: 'B · six to eight things, each a drawn picture', chooserGreys: 'B · after a pick, only partners that pass stay lit (no cat-like thing offered)',
     herWords: 'B · her two things name every screen (no sun, no fish)', threeEach: 'C · three teaching drawings of each', fourTests: 'C · four tests, three of each saved',
-    cardPictures: 'D · the kept card shows her drawings and the cat, drawn from saved strokes', cardCat: 'D · the cat carries its wrong answer and how sure', cardFits: 'D · the card fits at 1366x768, 1024x768, 1280x720, 1920x1080 with no scroll',
+    cardPictures: 'D · the kept card shows her drawings and the cat, drawn from saved strokes', cardCat: 'D · the cat carries its wrong answer and how sure', cardFits: 'D · the card fits at 1366x768, 1024x768, 1280x720, 1920x1080 with no scroll, every picture at least 60 px',
     enjoyLine: 'E · the end screen has "Did you enjoy today?"', enjoySent: 'E · her enjoy answer leaves with the end answers', noErrors: 'no page errors'
   };
   console.log('THIS BUILD (must pass):');
