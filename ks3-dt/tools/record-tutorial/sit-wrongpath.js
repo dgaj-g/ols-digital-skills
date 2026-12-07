@@ -445,6 +445,7 @@ const LANDMARKS = {
   ],
   /* J3 Lesson 7 TEACH IT TO SEE (13 Nov 2026): stood on by j3l7see-save.js */
   'j3-7': [
+    ['her first drawing, before the Do-Now', '#pad', 'see-first'],
     ['the Do-Now', '.q-opt', '_recap'],
     ['the Your job now line', '#job', 'see'],
     ['the green Stuck? Show me button', '#helpBtn', 'see'],

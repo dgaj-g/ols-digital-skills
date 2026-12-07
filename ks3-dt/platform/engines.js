@@ -12835,6 +12835,8 @@
       var who = 0, id = String(s.email || s.name || 'me');
       for (var i = 0; i < id.length; i++) who = (who * 31 + id.charCodeAt(i)) >>> 0;
       var place = { who: who.toString(36), words: cfg.words || {} };
+      /* V116: the short draw-first chunk before the Do-Now opens the same page in its first-screen-only mode */
+      if (cfg.first) place.first = 1;
       if (draft.see) place.saved = JSON.parse(JSON.stringify(draft.see));
       /* 30 Nov live walk (F-J3L7-1): after a teacher's Start again the frame's own copy on this computer is old - send the reset time so the page drops it */
       var rst = Number((s.resets || {})[String((ctx.lessonEntry || {}).num)] || 0);
@@ -12863,7 +12865,9 @@
         } else if (m.type === 'end' && !ctx.review && !filed) {
           filed = true;
           var felt = [].concat(m.felt || []).slice(0, 3).map(function (v) { v = Number(v); return v >= 0 && v <= 2 ? String(v) : '0'; });
-          App.submitExit({ answers: [].concat(m.answers || []).slice(0, 5).map(Number), selfEval: { conf: felt.join(''), diff: '', comment: '' } }, function () {});
+          /* V116: "Did you enjoy today?" goes in the self-check's second field as e0 / e1 / e2 (no server change; staff count it, never by name) */
+          var joy = Number(m.enjoy), diff = joy >= 0 && joy <= 2 && m.enjoy !== null && m.enjoy !== undefined ? 'e' + joy : '';
+          App.submitExit({ answers: [].concat(m.answers || []).slice(0, 5).map(Number), selfEval: { conf: felt.join(''), diff: diff, comment: '' } }, function () {});
         } else if (m.type === 'done') {
           window.removeEventListener('message', onMsg);
           ctx.next();

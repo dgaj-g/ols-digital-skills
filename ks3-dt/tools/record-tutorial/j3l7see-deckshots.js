@@ -34,8 +34,13 @@ async function openLesson(page, keepRecap) {
   const tile = await page.evaluate(() => { const t = Array.from(document.querySelectorAll('.tile')).find(e => /Teach It To See/i.test(e.textContent)); if (t) t.click(); return !!t; });
   await sleep(2500);
   const first = await chunkNow(page);
-  if (keepRecap && first === '_recap') { await page.evaluate(() => { const b = Array.from(document.querySelectorAll('#chunk-host button')).find(x => /Warm up/.test(x.textContent)); if (b) b.click(); }); await sleep(900); }
-  if (first !== 'see') { await page.evaluate(() => { const s = App.state; s.chunkIdx = s.chunks.findIndex(c => c.id === 'see'); App.remountChunk(); }); await sleep(1500); }
+  if (keepRecap && first === 'see-first') {   /* V116: her first drawing comes before the Do-Now */
+    const h0 = await page.waitForSelector('#chunk-host iframe.see-frame', { timeout: 15000 }), f0 = await h0.contentFrame();
+    await f0.waitForFunction(() => window.App && App.info && document.getElementById('pad'), null, { timeout: 15000 });
+    await draw(page, f0, People(7).house()); await sleep(400); await f0.evaluate(() => { const b = document.querySelector('[data-act=go]'); if (b) b.click(); }); await sleep(1500);
+  }
+  if (keepRecap && await chunkNow(page) === '_recap') { await page.evaluate(() => { const b = Array.from(document.querySelectorAll('#chunk-host button')).find(x => /Warm up/.test(x.textContent)); if (b) b.click(); }); await sleep(900); }
+  if (await chunkNow(page) !== 'see') { await page.evaluate(() => { const s = App.state; s.chunkIdx = s.chunks.findIndex(c => c.id === 'see'); App.remountChunk(); }); await sleep(1500); }
   const h = await page.waitForSelector('#chunk-host iframe.see-frame', { timeout: 15000 }), fr = await h.contentFrame();
   await fr.waitForFunction(() => window.App && App.info && document.getElementById('job').textContent.length > 5, null, { timeout: 15000 });
   return { tile, first, fr };
@@ -53,7 +58,7 @@ const chunk = lesson.chunks.find(c => c.id === 'see'), chunkHash = crypto.create
 const contentVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'index.json'), 'utf8')).contentVersion;
 /* name -> the screen it must be, judged from the page's own state */
 const WANT = {
-  'see-teach': (i, s) => i.scr === 't-teach' && i.draw === 'sun' && s.cls[0].ex.length === 3 && i.inked,
+  'see-teach': (i, s) => i.scr === 't-teach' && i.draw === 'umbrella' && s.cls[0].ex.length === 2 && i.inked,
   'see-fool': (i) => i.scr === 'f-1' && !!i.shown,
   'see-sure': (i) => i.scr === 's-line',
   'see-more': (i) => i.scr === 'x-menu'
@@ -68,6 +73,7 @@ const WANT = {
   for (let k = 0; k < 900 && Object.keys(shots).length < 4; k++) {
     let [i, s] = await state();
     if (i.play) { await sleep(120); continue; }
+    if (i.scr === 'p-pick') { await clk(fr, '.thing[data-arg=umbrella]'); await clk(fr, '.thing[data-arg=rocket]'); await clk(fr, '[data-act=go]'); await sleep(300); continue; }
     if (i.scr === 'f-who') { await clk(fr, '[data-act=n]'); await sleep(200); continue; }
     if (i.pad && i.draw && !i.shown && !i.inked) { const P = People(seedN++); let d = i.draw; if (d === 'own') d = 'cat'; const q = d === 'half' ? P.sun().concat(P.fish()) : P[d](); await draw(page, fr, i.zone ? P.into(q, i.zone) : q); await sleep(250); [i, s] = await state(); }
     for (const name of Object.keys(WANT)) {
