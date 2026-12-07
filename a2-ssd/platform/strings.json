@@ -81,6 +81,7 @@
   "map.progress": "{n} of {of} parts · {first} / {marks} so far",
   "map.done": "Done · first {first} / {marks}",
   "map.doneBest": "Done · first {first} / {marks} · best {best} / {marks}",
+  "map.backHome": "Back to the topics",
   "map.foot": "Papers still to be opened stay on the list so you can see what is coming.",
   "paper.scenario": "Scenario",
   "paper.designs": "Table designs",

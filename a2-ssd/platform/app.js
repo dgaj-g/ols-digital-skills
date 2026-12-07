@@ -243,6 +243,8 @@
 
   // ---------- page frame ----------
   function header(crumbs, help) {
+    // every topic screen's bar starts with the home link (7 Dec 2026: SQL screens had no way back to the topics)
+    if (crumbs && crumbs.length && crumbs[0].go !== '#home') crumbs = [{ t: T('cw.crumbHome'), go: '#home' }].concat(crumbs);
     const left = crumbs ? '<span class="crumb">' + crumbs.map((x) => (x.go ? '<a data-go="' + h(x.go) + '" href="' + h(x.go) + '">' + h(x.t) + '</a>' : h(x.t))).join(' › ') + '</span>'
       : '<span class="title">' + h(T('app.title')) + '</span><span class="school">' + h(T('app.school')) + '</span>';
     return '<header class="bar">' + left + (ME.cls ? '<span class="who">' + h(REC.n || ME.name) + ' · ' + h(ME.cls) + '</span>' : '') + (help ? '<button class="helpbtn" data-help aria-expanded="false">' + h(window.A2CONTENT.norm.text.HELP.button) + '</button>' : '') + '</header>';
@@ -348,7 +350,7 @@
       return '<li class="' + (can ? 'open' : 'locked') + '"' + (can ? ' data-go="#paper/' + id + '" tabindex="0" role="link"' : '') + '><span><b>' + h(paperTitle(p)) + '</b>' +
         (!can ? '<br><span class="note">' + h(T('map.lockedSub')) + '</span>' : '') + '</span><span>' + h(T('map.marks', { n: p.marks })) + '</span><span>' + h(T('map.parts', { n: p.parts.length })) + '</span>' + pill + '</li>';
     }).join('');
-    frame([{ t: T('map.crumb') }], '<h1>' + h(T('map.title')) + '</h1><p class="sub">' + h(T('map.sub')) + '</p><ul class="papers">' + rows + '</ul><p class="note">' + h(T('map.foot')) + '</p>');
+    frame([{ t: T('map.crumb') }], '<h1>' + h(T('map.title')) + '</h1><p class="sub">' + h(T('map.sub')) + '</p><ul class="papers">' + rows + '</ul><p class="note">' + h(T('map.foot')) + '</p><div class="row" style="margin-top:14px"><button class="btn sec" data-go="#home">' + h(T('map.backHome')) + '</button></div>');
   }
 
   // ---------- paper ----------
