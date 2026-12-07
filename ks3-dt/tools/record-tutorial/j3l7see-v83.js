@@ -58,7 +58,7 @@ const bareNumber = s => (s.match(/\d+(?!\s*(points?|checks?|mistakes?|%))\b/g) |
 async function speed(fault) {
   const p = await lib.fresh(1366, 768), o = {};
   await openExtra(p, 'speed');
-  if (fault) await p.evaluate(() => { SeeStrings.speed.hit = ''; });
+  if (fault) await p.evaluate(() => { [SeeStrings, S].forEach(o => { o.speed.hit = ''; }); });  // V116: S is her-words copy of SeeStrings
   // the hold is short in the robot's quick mode; stretch it so the robot can look during it
   await p.evaluate(() => { const T = window.setTimeout; window.setTimeout = (f, d, ...a) => T(f, d === 150 ? 2500 : d, ...a); });
   await lib.click(p, '[data-act=go]');
@@ -88,11 +88,11 @@ async function golf(fault) {
 }
 
 /* 5 */
-async function third(fault) {
+async function third(fault, base) {
   const p = await lib.fresh(1366, 768), o = {};
   await openExtra(p, 'third');
-  if (fault) await p.evaluate(() => { SeeStrings.third.sumAll = SeeStrings.third.sumLines; });
-  for (let k = 0; k < 60 && !/It got \d+ of 6/.test(await txt(p, '#stage .big')); k++) await step(p, 51 + k);
+  if (fault) await p.evaluate(() => { [SeeStrings, S].forEach(o => { o.third.sumAll = o.third.sumLines; }); });
+  for (let k = 0; k < 60 && !/It got \d+ of 6/.test(await txt(p, '#stage .big')); k++) await step(p, (base || 51) + k);
   o.big = await txt(p, '#stage .big');
   o.says = await p.evaluate(() => [...document.querySelectorAll('#stage .say')].map(e => e.textContent).join(' | '));
   o.errs = p._errs; await p.close(); return o;
@@ -111,7 +111,11 @@ async function third(fault) {
   J.must(s.after && s.after.t === '' && s.after.n === 0 && !s.after.rub && s.drawsAgain, 'then the box clears and she can draw the next one (' + JSON.stringify(s.after) + ')');
   const g = await golf(false);
   J.must(/Drawings used: \d+ of \d+\./.test(g.status), 'Drawing golf: the count says how many she may use — "' + g.status + '"');
-  const t = await third(false), six = /It got 6 of 6/.test(t.big);
+  // V116: her two things now have fewer drawings, so not every pupil gets 6 of 6; try pupils until one does (at most 8)
+  let t, tries = 0, six = false, T6;
+  for (const b of [51, 151, 251, 351, 451, 551, 651, 751]) { t = await third(false, b); tries++; if (/It got 6 of 6/.test(t.big)) { six = true; break; } }
+  T6 = [51, 151, 251, 351, 451, 551, 651, 751][tries - 1];
+  console.log('  (A third thing: 6 of 6 reached by pupil ' + tries + ' of 8 tried)');
   J.must(six, 'A third thing: this pupil gets 6 of 6 (' + t.big + ')');
   J.must(six && t.says.includes('every one right') && !t.says.includes('more ways to be wrong'), 'at 6 of 6 the line says it got every one right (' + t.says + ')');
   const errs = [].concat(m.errs, c.errs, s.errs, g.errs, t.errs);
@@ -120,6 +124,6 @@ async function third(fault) {
   const k2 = await checks(true); J.control(k2.lines.map(bareNumber).flat().length > 0, 'the old "Checked: 7." sentence');
   const k3 = await speed(true); J.control(!(k3.hit && /^Right!/.test(k3.warn.t)), 'the "Right!" line blanked');
   const k4 = await golf(true); J.control(!/ of \d+\./.test(k4.status), 'the old count without its limit');
-  const k5 = await third(true); J.control(!k5.says.includes('every one right'), 'the old 6-of-6 line');
+  const k5 = await third(true, T6); J.control(!k5.says.includes('every one right'), 'the old 6-of-6 line');
   await J.end();
 })();

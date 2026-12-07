@@ -1953,7 +1953,9 @@
         }
         var done = (App.state.review || !App.state.draft) ? [] : (App.state.draft.done || []);
         var idx = 0;
-        while (idx < App.state.chunks.length - 1 && done.indexOf(App.state.chunks[idx].id) !== -1) idx++;
+        /* V116 (J3 L7): a chunk set to come before the Do-Now counts as done once the Do-Now is, so work begun before it existed never repeats the Do-Now */
+        var recapDone = done.indexOf('_recap') !== -1;
+        while (idx < App.state.chunks.length - 1 && (done.indexOf(App.state.chunks[idx].id) !== -1 || (recapDone && App.state.chunks[idx].config && App.state.chunks[idx].config.beforeRecap))) idx++;
         App.state.chunkIdx = idx;
         /* 26 Nov live walk: J2/J3 L1 step 3 sends her to the green Saved word. On a resume her place
            came back from her saved record, so everything so far IS saved: show it now, not on her next save. */
@@ -1968,12 +1970,16 @@
   };
 
   function buildChunks(lesson, catchup, review) {
-    var chunks = [];
+    var chunks = [], body = lesson.chunks || [];
     if (catchup) {
       chunks.push({ id: '_catchup', engine: 'catchupintro', title: 'You missed this one', minutes: 1, config: {} });
     }
     // review = a re-read of a completed lesson: no Do-Now (it would re-record
     // live retrieval data against the pupil's spacing history)
+    /* V116 (J3 L7 Teach It To See): a lesson can put one short chunk before its Do-Now (config.beforeRecap).
+       A re-read leaves it out, as it leaves out the Do-Now. Every other lesson has none, so nothing else moves. */
+    body.forEach(function (c) { if (c.config && c.config.beforeRecap && !review) chunks.push(c); });
+    body = body.filter(function (c) { return !(c.config && c.config.beforeRecap); });
     if (Number(lesson.num) > 1 && !review) {
       /* The Do-Now is built here rather than authored per lesson, so its round
          "?" help is carried here too (review finding S-2: every lesson's help
@@ -1984,7 +1990,7 @@
         soloTitle: 'First, a quick warm-up'
       } });
     }
-    return chunks.concat(lesson.chunks || []);
+    return chunks.concat(body);
   }
 
   function loadDraftThen(done) {

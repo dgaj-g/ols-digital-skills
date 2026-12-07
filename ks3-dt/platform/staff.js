@@ -1046,6 +1046,8 @@
             f.stretch = { title: String(cfg.stretch.title || 'the stretch challenge') };
           }
           if (ch.engine === 'parsons') f.parsons = { title: String(cfg.title || ch.title || 'Build puzzle') };
+          /* V116 (J3 L7): "Did you enjoy today?" is shown to staff as COUNTS ONLY, never against a name */
+          if (ch.engine === 'see' && cfg.enjoy) f.enjoy = true;
           /* DFM 191b: the lesson's MAIN activity earns its own column. Detected
              from content, never from a lesson number, so lessons 6+ inherit it
              the day they are written (DFM 156b). */
@@ -1569,6 +1571,11 @@
       if (st === 2) fin++; else if (st === 1) started++;
     });
     var notStarted = joined - fin - started;
+    /* V116: the enjoy answer rides after the bar of the self-check as e0 / e1 / e2 (engines.js, Engines.see). Counts only. */
+    var enjoy = [0, 0, 0];
+    if (feat.enjoy) rows.forEach(function (r) { var m = /\|e([012])$/.exec(String((((r.L || {})[num]) || [])[4] || '')); if (m) enjoy[Number(m[1])]++; });
+    var enjoyPill = feat.enjoy ? '<span class="pill none" title="Counts only. No names are shown.">Enjoyed today: ' +
+      (enjoy[0] + enjoy[1] + enjoy[2] ? enjoy[2] + ' yes &middot; ' + enjoy[1] + ' a bit &middot; ' + enjoy[0] + ' no' : 'no answers yet') + '</span>' : '';
     var anyRecord = rows.some(function (r) { return !!(r.L || {})[num]; });
 
     /* DFM 156(c): stuck pupils are found across every delivered lesson, so
@@ -1711,6 +1718,7 @@
         '<span class="pill none">' + started + ' started</span>' +
         '<span class="pill none">' + notStarted + ' not started</span>' +
         (voiceCount ? '<span class="pill voice">' + voiceCount + (voiceCount === 1 ? ' says' : ' say') + ' not yet</span>' : '') +
+        enjoyPill +
       '</div>' +
       elseStrip +
       (joined && !anyRecord ? '<p class="pl-note">No pupil has started this lesson yet.</p>' : '') +

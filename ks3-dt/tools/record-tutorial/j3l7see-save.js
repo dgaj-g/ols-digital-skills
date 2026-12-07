@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* J3 L7 TEACH IT TO SEE · gate: the lesson ON THE PLATFORM (served, with its dev server).
- *   - Lesson 7's card opens on the platform's Do-Now, then the whole hour in one frame
+ *   - Lesson 7's card opens on her first drawing (V116), then the platform's Do-Now, then the whole hour in one frame
  *   - the frame is the size every page gate assumes: its top is lib BAR at all four screen sizes
  *   - what she makes is saved to her lesson draft (under 8000 characters; the size is printed)
  *   - a reopened lesson says welcome back and restores her computer's examples, her card and her finished extra
@@ -41,12 +41,20 @@ async function openLesson(page, keepRecap) {
   await page.evaluate(() => { const b = document.querySelector('.intro-skip'); if (b) b.click(); }); await sleep(600);
   const tile = await page.evaluate(() => { const t = Array.from(document.querySelectorAll('.tile')).find(e => /Teach It To See/i.test(e.textContent)); if (t) t.click(); return !!t; });
   await sleep(2500);
-  const first = await chunkNow(page);
-  if (keepRecap && first === '_recap') { await page.evaluate(() => { const b = Array.from(document.querySelectorAll('#chunk-host button')).find(x => /Warm up/.test(x.textContent)); if (b) b.click(); }); await sleep(900); await look(page); }
-  if (first !== 'see') { await page.evaluate(() => { const s = App.state; s.chunkIdx = s.chunks.findIndex(c => c.id === 'see'); App.remountChunk(); }); await sleep(1500); }
+  const first = await chunkNow(page); let afterFirst = null;
+  if (keepRecap && first === 'see-first') {   /* V116: her first drawing comes before the Do-Now; draw, then Go to the Do now */
+    const h0 = await page.waitForSelector('#chunk-host iframe.see-frame', { timeout: 15000 }), f0 = await h0.contentFrame();
+    await f0.waitForFunction(() => window.App && App.info && document.getElementById('pad'), null, { timeout: 15000 }); await look(page);
+    const bx = await (await f0.$('#pad')).boundingBox();
+    await page.mouse.move(bx.x + bx.width * .3, bx.y + bx.height * .3); await page.mouse.down(); await page.mouse.move(bx.x + bx.width * .7, bx.y + bx.height * .5, { steps: 8 }); await page.mouse.move(bx.x + bx.width * .4, bx.y + bx.height * .75, { steps: 8 }); await page.mouse.up();
+    await sleep(400); await f0.evaluate(() => { const b = document.querySelector('[data-act=go]'); if (b) b.click(); }); await sleep(1500);
+    afterFirst = await chunkNow(page);
+  }
+  if (keepRecap && await chunkNow(page) === '_recap') { await page.evaluate(() => { const b = Array.from(document.querySelectorAll('#chunk-host button')).find(x => /Warm up/.test(x.textContent)); if (b) b.click(); }); await sleep(900); await look(page); }
+  if (await chunkNow(page) !== 'see') { await page.evaluate(() => { const s = App.state; s.chunkIdx = s.chunks.findIndex(c => c.id === 'see'); App.remountChunk(); }); await sleep(1500); }
   const h = await page.waitForSelector('#chunk-host iframe.see-frame', { timeout: 15000 }), fr = await h.contentFrame();
   await fr.waitForFunction(() => window.App && App.info && document.getElementById('job').textContent.length > 5, null, { timeout: 15000 });
-  return { tile, first, fr };
+  return { tile, first, afterFirst, fr };
 }
 const chunkNow = page => page.evaluate(() => { const s = App.state; return s.chunks && s.chunks[s.chunkIdx] ? s.chunks[s.chunkIdx].id : null; });
 const info = fr => fr.evaluate(() => App.info()), st = fr => fr.evaluate(() => JSON.parse(JSON.stringify(App.st())));
@@ -100,7 +108,8 @@ const recOf = page => page.evaluate(([email, cls]) => { const db = JSON.parse(lo
     await page.goto(URL, { waitUntil: 'domcontentloaded' }); await sleep(2000); await seed(page);
     let o = await openLesson(page, true), fr = o.fr;
     must(o.tile, 'Lesson 7 is on her lesson screen as Teach It To See');
-    must(o.first === '_recap', 'it opens on the platform\'s Do-Now');
+    must(o.first === 'see-first', 'it opens on her first drawing, before the Do-Now');
+    must(o.afterFirst === '_recap', 'Go to the Do now leads to the platform\'s Do-Now');
     must(await chunkNow(page) === 'see', 'after the Do-Now the whole hour is one step, in its frame');
     must(!(await page.evaluate(VISIBLE, '#chunk-host .rescue-loading')), 'no loading line is left on screen once the page is in');
     const xpStart = await page.evaluate(() => App.state.xp);

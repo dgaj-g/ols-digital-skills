@@ -70,6 +70,15 @@ canvas[data-pv].big { width:112px; height:112px; border-radius:12px; margin-bott
 .th.chk { opacity:.4; border-color:var(--dim); border-style:dashed; } .th.bad { border-color:var(--red); }
 .pick { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:10px 0; }
 .pick button { background:var(--panel2); color:var(--chalk); } .pick button.on { background:var(--amber); color:#111; }
+/* V116: the chooser's pictures, and her drawings on the model card */
+.pick.things { gap:12px; margin:6px 0 12px; }
+.thing { display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 10px 6px; border:3px solid transparent; border-radius:14px; }
+.thing canvas { width:96px; height:96px; border-radius:10px; display:block; }
+.thing b { font-size:18px; font-weight:900; } .pick .thing.on { border-color:#fff; } .thing:disabled { opacity:.25; }
+.cpics { display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; margin:6px 0 4px; }
+.cpics figure { margin:0; text-align:center; font-size:14px; font-weight:800; color:#3a4a50; max-width:180px; line-height:1.25; }
+.cpics canvas { width:80px; height:80px; border:2px solid #d5dcd9; border-radius:10px; display:block; margin:0 auto 3px; background:#fbfbfb; }
+.cpics .cat b { display:block; color:#14242b; } .cpics figure.cat { max-width:220px; }
 .mk { display:inline-block; font-weight:800; font-size:16px; padding:5px 12px; border-radius:12px; border:3px solid transparent; background:var(--panel2); color:var(--chalk); } .mk.good { border-color:var(--green); background:#12382f; } .mk.bad { border-color:var(--red); background:#3a1c20; } .mk.off { opacity:.45; }
 .lab { font-size:19px; font-weight:800; }
 .legend { color:var(--dim); font-size:15px; font-weight:700; display:flex; gap:20px; flex-wrap:wrap; margin-top:8px; }
@@ -121,7 +130,7 @@ body.short .side { min-width:300px; } body.short .card { padding:8px 14px; margi
 body.short .guess { font-size:24px; margin:0; } body.short .bar { height:12px; margin:4px 0 2px; }
 body.short #stage { max-width:1240px; } body.short .say { font-size:17px; margin:3px 0; line-height:1.3; } body.short .big { font-size:24px; margin-bottom:4px; } body.short .stem { font-size:20px; margin-bottom:8px; }
 body.short .row { margin-top:8px; } body.short .opts { gap:6px; } body.short .opt { padding:8px 16px; font-size:17px; }
-body.short .mcard { max-width:none; padding:10px 20px; } body.short .mcard .nm { font-size:24px; margin-bottom:2px; } body.short .mcard .opts { grid-template-columns:repeat(3, 1fr); } body.short .pick { margin:5px 0; }
+body.short .mcard { max-width:none; padding:10px 20px; } body.short .mcard .cpics { float:right; margin:0 0 4px 18px; } body.short .mcard::after { content:''; display:block; clear:both; } body.short .mcard .nm { font-size:24px; margin-bottom:2px; } body.short .mcard .opts { grid-template-columns:repeat(3, 1fr); } body.short .pick { margin:5px 0; } body.short .thing canvas { width:70px; height:70px; } body.short .thing { padding:5px 8px 4px; } body.short .cpics canvas { width:70px; height:70px; } body.short .cpics { gap:12px; margin:2px 0; } body.short .cpics figure { font-size:13px; }
 body.short .tiles { grid-template-columns:repeat(5, 1fr); gap:8px; } body.short .tile { padding:6px 10px; } body.short .tile strong { font-size:17px; } body.short .tile small { margin-top:2px; }
 body.short #help { padding:4px 16px; } body.short #help .kicker { font-size:15px; margin-bottom:2px; } body.short #helpText { font-size:16px; gap:4px 22px; } body.short #helpStuck { font-size:13px; margin-top:2px; }
 body.short canvas[data-pv].big { width:80px; height:80px; } body.short .mrow { display:flex; gap:20px; align-items:flex-start; } body.short .mrow > div { flex:1; }
@@ -132,7 +141,7 @@ body.short .thumbs.chk { gap:3px; margin-top:6px; } body.short .thumbs.chk .th {
 body.squeeze .card { padding:8px 14px; margin-bottom:8px; } body.squeeze .guess { font-size:24px; margin:0; } body.squeeze .bar { height:12px; margin:4px 0 2px; }
 body.squeeze .say { font-size:17px; margin:3px 0; line-height:1.3; } body.squeeze .big { font-size:24px; margin-bottom:4px; } body.squeeze .stem { font-size:21px; margin-bottom:10px; }
 body.squeeze .mcard { padding:12px 20px; } body.squeeze .mcard .nm { font-size:24px; margin-bottom:2px; } body.squeeze .opts { gap:6px; } body.squeeze .opt { padding:8px 16px; font-size:17px; }
-body.squeeze .pick { margin:6px 0; gap:8px; } body.squeeze .pick button { padding:8px 16px; font-size:17px; } body.squeeze input[type=text] { padding:6px 12px; font-size:18px; }
+body.squeeze .pick { margin:6px 0; gap:8px; } body.squeeze .thing canvas { width:76px; height:76px; } body.squeeze .cpics canvas { width:62px; height:62px; } body.squeeze .pick button { padding:8px 16px; font-size:17px; } body.squeeze input[type=text] { padding:6px 12px; font-size:18px; }
 body.squeeze .row { margin-top:8px; } body.squeeze .thumbs { min-height:36px; } body.squeeze canvas[data-pv] { width:36px; height:36px; } body.squeeze canvas[data-pv].big { width:80px; height:80px; }
 body.squeeze .th canvas, body.squeeze .th img { width:54px; height:54px; } body.squeeze #side .thumbs.four { min-height:30px; } body.squeeze #side .thumbs.four canvas[data-pv] { width:30px; height:30px; } body.squeeze .tile { padding:6px 12px; } body.squeeze .tiles { gap:8px; } body.squeeze .feltrow { margin:6px 0; }
 </style>
@@ -164,7 +173,7 @@ body.squeeze .th canvas, body.squeeze .th img { width:54px; height:54px; } body.
 <script src="see/store.js"></script>
 <script src="see/sound.js"></script>
 <script>
-var S = SeeStrings, E = SeeEngine, P = SeePeople, Store = SeeStore;
+var S0 = SeeStrings, S = S0, E = SeeEngine, P = SeePeople, Store = SeeStore;
 /* The platform puts her place after the # as JSON. Test flags (new, fast, late, idle) come after the # or in ?f= . */
 var PLACE = null, QS = new URLSearchParams(location.search), FLAG = QS.get('f') || '';
 try { var H0 = decodeURIComponent(location.hash.slice(1)); if (H0.charAt(0) === '{') PLACE = JSON.parse(H0); else FLAG += H0; } catch (e) {}
@@ -172,11 +181,19 @@ var FRAMED = !!PLACE && window.parent !== window, SPEED = Math.max(1, +(QS.get('
 var W = Object.assign({ minsLeft: '{m} minutes left', pause: 'Pause', paused: 'The lesson is paused.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you made is still here.' }, PLACE && PLACE.words || {});
 var KEY = 'see-j3l7-' + (PLACE && PLACE.who || 'me');
 function post(type, extra) { if (FRAMED) try { window.parent.postMessage(Object.assign({ see: 1, type: type }, extra || {}), '*'); } catch (e) {} }
+/* V116 (changes B and C): she chooses her two things; only pairs that pass the engine gate at NEED of each are offered (j3l7see-pairs.js reads these three lines) */
+var NEED = 3, THINGS = ['sun', 'fish', 'boat', 'car', 'umbrella', 'rocket'];
+var PAIRS = [['sun', 'fish'], ['boat', 'car'], ['sun', 'umbrella'], ['fish', 'umbrella'], ['boat', 'umbrella'], ['car', 'umbrella'], ['umbrella', 'rocket']];
+var FIRST = !!(PLACE && PLACE.first);
 var FAST = /fast/.test(FLAG), T1 = [1, 0, 0, 1, 0], F1 = [0, 1, 0, 1, 0, 1], F2 = [0, 1, 1, 0], T3 = [2, 0, 1, 2, 0, 1];
 var STR1 = [['sun', 'a'], ['fish', 'a'], ['sun', 'b'], ['fish', 'b'], ['sun', 'c'], ['fish', 'c']], STR2 = [['sun', 'a'], ['fish', 'a'], ['fish', 'b'], ['sun', 'c']];
 var TOP = [20, 20, 190, 190], BOT = [210, 210, 190, 190], LINES = [60, 70, 80, 90, 95];
-function two() { return [{ n: 'sun', pl: 'suns', a: 'a sun', ex: [] }, { n: 'fish', pl: 'fish', a: 'a fish', ex: [] }]; }
-function fresh() { return { rev: 0, scr: 'about', shown: 0, cls: two(), t1: [], f1: [], f2: [], odd: [], who: null, line: 0, name: '', gap: -1, kept: 0, x: {}, dn: { i: 0, pick: -1, right: 0 }, eq: { i: 0, pick: -1, right: 0 }, felt: [-1, -1, -1], fin: 0, ret: null, retShown: 0, t0: Date.now() }; }
+function two(p) { return (p || ['sun', 'fish']).map(function (k) { var t = S0.things[k]; return { k: k, n: t.n, pl: t.pl, a: t.a, ex: [] }; }); }
+function pk(k) { var p = st && st.pair || ['sun', 'fish']; return k === 'sun' ? p[0] : k === 'fish' ? p[1] : k; }
+function nTests() { return st.need >= 5 ? 5 : 4; }
+function applyWords() { var p = st.pair || ['sun', 'fish'], a = S0.things[p[0]], b = S0.things[p[1]], t = { A: a.n, As: a.pl, Aa: a.a, B: b.n, Bs: b.pl, Ba: b.a, Bt: b.turn || '', Bk: b.chk || '' };
+  S = (function sub(o) { if (typeof o === 'string') return o.replace(/\{(As|Aa|A|Bs|Ba|Bt|Bk|B)\}/g, function (_, k) { return t[k]; }); if (Array.isArray(o)) return o.map(sub); if (o && typeof o === 'object') { var r = {}; for (var k in o) r[k] = sub(o[k]); return r; } return o; })(S0); }
+function fresh() { return { rev: 0, scr: 'about', shown: 0, cls: two(), t1: [], f1: [], f2: [], odd: [], who: null, line: 0, name: '', gap: -1, kept: 0, x: {}, dn: { i: 0, pick: -1, right: 0 }, eq: { i: 0, pick: -1, right: 0 }, felt: [-1, -1, -1, -1], fin: 0, ret: null, retShown: 0, t0: Date.now(), pair: null, need: NEED, pk: null, dr: {} }; }
 var st = null, WELCOME = false, PAUSED = false, LIMIT = 7600, lastPack = 0;
 try { if (!/new/.test(FLAG)) st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 /* 30 Nov live walk (F-J3L7-1): a copy started before the teacher's Start again is thrown away */
@@ -184,8 +201,16 @@ if (st && PLACE && PLACE.reset && (st.t0 || 0) < PLACE.reset) st = null;
 /* the platform's copy wins when it is newer (another computer, or this one was cleared) */
 if (PLACE && PLACE.saved && (!st || (PLACE.saved.rev || 0) > (st.rev || 0))) { try { st = unpack(PLACE.saved); } catch (e) {} }
 if (st && st.scr === 'donow') st.scr = 'about';
-if (st && st.scr !== 'about') WELCOME = true;
 if (!st) st = fresh();
+/* a save from before V116 has no pair: it was suns and fish, five of each, unless she had not started */
+if (!st.pair) { if (st.scr === 'about' || st.scr === 'p-pick') { st.need = NEED; } else { st.pair = ['sun', 'fish']; st.need = 5; } }
+if (!st.need) st.need = 5;
+while ((st.felt || (st.felt = [])).length < 4) st.felt.push(-1);
+if (!st.dr) st.dr = {};
+if (st.scr !== 'about' && st.scr !== 'p-pick') st.tm = 1;
+var FIRST_GONE = 0;
+if (st.scr !== 'about' && st.scr !== 'p-pick' && !FIRST) WELCOME = true;
+applyWords();
 /* The platform keeps a small save. Every kept drawing goes in once, as the 28 x 28 numbers the learner uses.
    Extras keep only "done" and the best score. If it is still too big, the oldest test pictures go first, then the oldest examples. */
 function pack(limit) {
@@ -205,7 +230,7 @@ function pack(limit) {
   return o;
 }
 function unpack(o) {
-  var s = fresh(), two0 = two(), objs = (o.pics || []).map(function (t) { return t ? { r: t } : null; });
+  var s = fresh(), two0 = two(o.pair), objs = (o.pics || []).map(function (t) { return t ? { r: t } : null; });
   Object.keys(o).forEach(function (k) { if (k !== 'pics' && k !== 'v') s[k] = o[k]; });
   s.cls = two0.map(function (c, i) { c.ex = (o.cls[i] || []).map(function (n) { return objs[n]; }).filter(Boolean); return c; });
   ['t1', 'f1', 'f2', 'odd'].forEach(function (k) { s[k] = (o[k] || []).map(function (a) { return { w: a[0], g: a[1], pc: a[2], s: objs[a[3]] || { r: '4' } }; }); });
@@ -349,16 +374,39 @@ var X = {};   // extras, filled below
 var SCREENS = {
   about: function () {
     var ok = inkOK(), A = S.about;
-    return { chip: 0, job: ok ? A.jobDone : A.job, help: ok ? A.helpDone : A.help, pad: {}, draw: 'house', warn: strokes.length && !ok && !cur ? S.tooSmall : '', btns: btn('go', A.go, !ok, 1) + btn('rub', S.rub, 0, 0, 'ghost'),
-      side: card(S.thinks, '<div class="guess">' + (strokes.length ? A.noIdea : S.drawSomething) + '</div>' + barHtml(0) + lines(A.lines)), acts: { go: function () { st.t0 = Date.now(); go('t-teach'); }, rub: clear } };
+    return { chip: 0, job: ok ? (FIRST ? A.jobFirst : A.jobDone) : A.job, help: ok ? (FIRST ? A.helpFirst : A.helpDone) : A.help, pad: {}, draw: 'house', warn: strokes.length && !ok && !cur ? S.tooSmall : '', btns: btn('go', FIRST ? A.goFirst : A.go, !ok, 1) + btn('rub', S.rub, 0, 0, 'ghost'),
+      side: card(S.thinks, '<div class="guess">' + (strokes.length ? A.noIdea : S.drawSomething) + '</div>' + barHtml(0) + lines(A.lines)),
+      acts: { go: function () { go('p-pick'); if (FIRST) { save(); if (saveT) clearTimeout(saveT); sendSave(); FIRST_GONE = 1; post('done'); } }, rub: clear } };
   },
-  't-teach': function () { var k = st.cls[0].ex.length < 5 ? 0 : 1; return collect({ chip: 1, m: st.cls, k: k, need: 5, job: S.teach.job, help: S.teach.help, next: function () { if (k === 1) go('t-test'); } }); },
+  'p-pick': function () {
+    var K = S.pick, sel = st.pk || [], a = sel[0], b = sel[1], n = sel.length, firstFree = null;
+    if (!st.tm && !FIRST) { st.t0 = Date.now(); st.tm = 1; }
+    var h = '<div class="pick things">' + THINGS.map(function (k) {
+      var on = sel.indexOf(k) >= 0, dis = n && !on && !okPair(a, k), want = 0;
+      if (!n && k === THINGS[0]) want = 1;
+      if (n === 1 && !on && !dis && firstFree === null) { firstFree = k; want = 1; }
+      return '<button class="thing' + (on ? ' on' : '') + '" data-act="th" data-arg="' + k + '"' + (dis ? ' disabled' : '') + (want ? ' data-want="1"' : '') + '>' + dv(simp(P(3)[k]()), 'tp') + '<b>' + esc(S.things[k].n) + '</b></button>';
+    }).join('') + '</div>';
+    h += '<p class="say">' + (n === 2 ? esc(f(K.chosen, { a: S.things[a].a, b: S.things[b].a })) : K.line) + '</p><div class="row">' + btn('go', K.go, n < 2, n === 2 ? 1 : 0) + '</div>';
+    return { chip: 1, job: n === 2 ? K.job2 : n ? K.job1 : K.job, help: K.help[n], stage: h,
+      acts: { th: function (k) { var s2 = (st.pk || []).slice(), i = s2.indexOf(k); if (i >= 0) s2.splice(i, 1); else if (!s2.length || okPair(s2[0], k)) { if (s2.length < 2) s2.push(k); else s2[1] = k; } st.pk = s2; snd('tick'); },
+        go: function () { var p = PAIRS.filter(function (q) { return okPair(q[0], q[1]) && sel.indexOf(q[0]) >= 0 && sel.indexOf(q[1]) >= 0; })[0];
+          if (!st.pair || st.pair.join() !== p.join()) { st.pair = p.slice(); st.cls = two(p); st.dr = {}; st.need = NEED; }
+          applyWords(); snd('flip'); go('t-teach'); } } };
+  },
+  't-teach': function () {
+    var k = st.cls[0].ex.length < st.need ? 0 : 1;
+    ['a', 'b'].forEach(function (q, i) { var e = st.cls[i].ex[0]; if (!st.dr[q] && Array.isArray(e)) st.dr[q] = simp(e); });
+    var s = collect({ chip: 1, m: st.cls, k: k, need: st.need, job: S.teach.job, help: S.teach.help, next: function () { if (k === 1) go('t-test'); } });
+    if (!st.t1.length) { s.btns += btn('again', S.pick.again, 0, 0, 'ghost sm'); s.acts.again = function () { st.pk = st.pair ? st.pair.slice() : null; go('p-pick'); }; }
+    return s;
+  },
   't-test': function () {
-    var i = st.t1.length - (st.shown ? 1 : 0), w = T1[i];
-    return testStep({ chip: 1, m: st.cls, want: w, list: st.t1, draw: st.cls[w].n, job: f(S.teach.testJob, { a: st.cls[w].a, i: i + 1, of: 5 }), help: f(S.teach.testHelp, { a: st.cls[w].a }), fin: f(S.finished, { n: st.cls[w].n }),
-      nextLabel: i < 4 ? S.teach.nextTest : S.next, onNext: function () { if (st.t1.length >= 5) go('t-sum'); } });
+    var i = st.t1.length - (st.shown ? 1 : 0), w = T1[i], nt = nTests();
+    return testStep({ chip: 1, m: st.cls, want: w, list: st.t1, draw: st.cls[w].k, job: f(S.teach.testJob, { a: st.cls[w].a, i: i + 1, of: nt }), help: f(S.teach.testHelp, { a: st.cls[w].a }), fin: f(S.finished, { n: st.cls[w].n }),
+      nextLabel: i < nt - 1 ? S.teach.nextTest : S.next, onNext: function () { if (st.t1.length >= nt) go('t-sum'); } });
   },
-  't-sum': function () { return { chip: 1, job: S.teach.sumJob, help: S.teach.sumHelp, stage: '<p class="big">' + f(S.teach.sum, { r: right(st.t1), of: 5 }) + '</p>' + lines(S.teach.sumLines) + '<div class="gwrap">' + ghosts(st.cls) + '</div><div class="row">' + btn('go', S.teach.go, 0, 1) + '</div>', acts: { go: function () { go('f-who'); } } }; },
+  't-sum': function () { return { chip: 1, job: S.teach.sumJob, help: S.teach.sumHelp, stage: '<p class="big">' + f(S.teach.sum, { r: right(st.t1), of: st.t1.length }) + '</p>' + lines(S.teach.sumLines) + '<div class="gwrap">' + ghosts(st.cls) + '</div><div class="row">' + btn('go', S.teach.go, 0, 1) + '</div>', acts: { go: function () { go('f-who'); } } }; },
   'f-who': function () { return { chip: 2, job: S.fool.whoJob, help: S.fool.whoHelp, spot: '#stage .row', stage: lines(S.fool.whoLines) + '<div class="row">' + btn('n', S.fool.whoN, 0, 0) + btn('s', S.fool.whoS, 0, 1, 'ghost') + '</div>', acts: { n: function () { st.who = 'n'; go('f-1'); }, s: function () { st.who = 's'; go('f-1'); } } }; },
   'f-1': function () { return foolStep(st.f1, F1, STR1, 100, function () { if (st.f1.length >= 6) go('f-s1'); }); },
   'f-s1': function () {
@@ -371,7 +419,7 @@ var SCREENS = {
     var r1 = right(st.f1), r2 = right(st.f2), upp = r2 / 4 > r1 / 6 || r2 === 4;
     return { chip: 2, job: S.fool.s2Job, help: S.fool.s2Help, stage: '<p class="big">' + f(S.fool.s2, { p1: Math.round(r1 / 6 * 100), p2: Math.round(r2 / 4 * 100) }) + '</p>' + lines(upp ? S.fool.s2Up : S.fool.s2Same) + '<div class="gwrap">' + ghosts(st.cls) + '</div><div class="row">' + btn('go', S.fool.go, 0, 1) + '</div>', acts: { go: function () { go('s-cat'); } } };
   },
-  's-cat': function () { return oddStep({ job: S.sure.catJob, jobDone: S.sure.catDoneJob, help: S.sure.catHelp, fin: S.sure.finCat, draw: 'cat', lines: S.sure.catLines, low: S.sure.catLow, nextLabel: S.sure.nextAny, onNext: function () { go('s-any'); } }); },
+  's-cat': function () { var o0 = st.odd[0]; if (o0 && !st.dr.cat && Array.isArray(o0.s)) st.dr.cat = simp(o0.s); return oddStep({ job: S.sure.catJob, jobDone: S.sure.catDoneJob, help: S.sure.catHelp, fin: S.sure.finCat, draw: 'cat', lines: S.sure.catLines, low: S.sure.catLow, nextLabel: S.sure.nextAny, onNext: function () { go('s-any'); } }); },
   's-any': function () { return oddStep({ job: S.sure.anyJob, jobDone: S.sure.anyDoneJob, help: S.sure.anyHelp, fin: S.sure.finAny, draw: 'house', lines: S.sure.anyLines, low: S.sure.anyLow, nextLabel: S.sure.toLine, onNext: function () { go('s-line'); } }); },
   's-line': function () {
     var p = pool().slice().sort(function (a, b) { return a.pc - b.pc; }), L = st.line, chk = 0, past = 0;
@@ -399,28 +447,42 @@ var SCREENS = {
   'e-q': function () { return quiz(S.end.qs, st.eq, S.end, 6, S.end.toFelt, function () { go('e-felt'); }); },
   'e-felt': function () {
     var all = st.felt.every(function (v) { return v >= 0; });
-    return { chip: 6, job: S.end.feltJob, help: S.end.feltHelp, stage: S.end.felt.map(function (l, i) { return '<div class="feltrow"><p class="say">' + l + '</p><div class="pick" style="margin:0">' + S.end.feltOpts.map(function (o, j) { return '<button class="sm' + (st.felt[i] === j ? ' on' : '') + '" data-act="felt" data-arg="' + i + '-' + j + '"' + (j === 2 && st.felt[i] < 0 && st.felt.indexOf(-1) === i ? ' data-want="1"' : '') + '>' + o + '</button>'; }).join('') + '</div></div>'; }).join('') + '<div class="row">' + btn('go', S.end.finish, !all, all ? 1 : 0) + '</div>',
-      acts: { felt: function (a) { var q = a.split('-'); st.felt[+q[0]] = +q[1]; }, go: function () { if (!st.fin) post('end', { answers: S.end.qs.map(function (_, i) { var a = (st.eq.ans || [])[i]; return a == null ? -1 : a; }), felt: st.felt.slice() }); st.fin = 1; snd('fanfare'); go('e-done'); } } };
+    return { chip: 6, job: S.end.feltJob, help: S.end.feltHelp, stage: S.end.felt.concat([S.end.enjoy]).map(function (l, i) { return '<div class="feltrow"><p class="say">' + l + '</p><div class="pick" style="margin:0">' + (i === 3 ? S.end.enjoyOpts : S.end.feltOpts).map(function (o, j) { return '<button class="sm' + (st.felt[i] === j ? ' on' : '') + '" data-act="felt" data-arg="' + i + '-' + j + '"' + (j === 2 && st.felt[i] < 0 && st.felt.indexOf(-1) === i ? ' data-want="1"' : '') + '>' + o + '</button>'; }).join('') + '</div></div>'; }).join('') + '<div class="row">' + btn('go', S.end.finish, !all, all ? 1 : 0) + '</div>',
+      acts: { felt: function (a) { var q = a.split('-'); st.felt[+q[0]] = +q[1]; }, go: function () { if (!st.fin) post('end', { answers: S.end.qs.map(function (_, i) { var a = (st.eq.ans || [])[i]; return a == null ? -1 : a; }), felt: st.felt.slice(0, 3), enjoy: st.felt[3] }); st.fin = 1; snd('fanfare'); go('e-done'); } } };
   },
   'e-done': function () {
     var back = backDest() === 'x-menu' ? S.end.backX : S.end.backC;
-    return { chip: 6, job: f(S.end.doneJob, { b: back }), help: S.end.doneHelp, stage: '<p class="big">' + S.end.doneLines[0] + '</p>' + lines(S.end.doneLines.slice(1)) + '<p class="say">' + f(S.end.score, { r: st.eq.right, of: 5 }) + '</p>' + (st.kept ? cardView() : '') + '<div class="row">' + btn('back', back, 0, 0, 'ghost') + '</div>',
+    return { chip: 6, job: f(S.end.doneJob, { b: back }), help: S.end.doneHelp, stage: '<p class="big">' + S.end.doneLines[0] + '</p>' + lines(S.end.doneLines.slice(1)) + '<p class="say">' + f(S.end.score, { r: st.eq.right, of: S.end.qs.length }) + '</p>' + (st.kept ? cardView() : '') + '<div class="row">' + btn('back', back, 0, 0, 'ghost') + '</div>',
       acts: { back: goBack } };
   }
 };
 function missedPl() { var ks = [0, 1].filter(function (k) { return st.f1.some(function (t) { return t.w === k && t.g !== t.w; }); }); return (ks.length ? ks : [0]).map(function (k) { return st.cls[k].pl; }).join(' and '); }
 function foolStep(list, order, str, seed, onNext) {
-  var i = list.length - (st.shown ? 1 : 0), w = order[i], F = S.fool, o = { chip: 2, m: st.cls, want: w, list: list, draw: st.cls[w].n, nextLabel: i < order.length - 1 ? F.nextD : S.next, onNext: onNext };
+  var i = list.length - (st.shown ? 1 : 0), w = order[i], F = S.fool, o = { chip: 2, m: st.cls, want: w, list: list, draw: st.cls[w].k, nextLabel: i < order.length - 1 ? F.nextD : S.next, onNext: onNext };
   if (list === st.f2 && i === 0) o.wait = F.learned;
   if (st.who === 'n') { o.job = f(F.nJob, { a: st.cls[w].a, i: i + 1, of: order.length }); o.help = F.nHelp; o.fin = f(S.finished, { n: st.cls[w].n }); return testStep(o); }
-  o.job = f(F.sJob, { a: st.cls[w].a, i: i + 1, of: order.length }); o.help = F.sHelp; o.kind = str[i][0]; o.style = str[i][1]; o.seed = seed + i; o.draw = null;
+  o.job = f(F.sJob, { a: st.cls[w].a, i: i + 1, of: order.length }); o.help = F.sHelp; o.kind = pk(str[i][0]); o.style = str[i][1]; o.seed = seed + i; o.draw = null;
   return strangerStep(o);
 }
 function cardLines() {
   var p = pool(), C = S.card;
   return '<p class="say">' + f(C.taught, { s: st.cls[0].ex.length, f: st.cls[1].ex.length }) + '</p><p class="say">' + f(C.tested, { of: p.length, r: right(p) }) + '</p><p class="say">' + f(C.line, { l: st.line }) + '</p>';
 }
-function cardView() { return '<div class="mcard" style="margin-top:16px"><h2 class="kicker">' + S.card.head + '</h2><p class="nm">' + esc(st.name) + '</p>' + cardLines() + '<p class="say"><b>' + S.card.gapLabel + ':</b> ' + S.card.gaps[st.gap] + '</p></div>'; }
+function cardView() { return '<div class="mcard" style="margin-top:16px"><h2 class="kicker">' + S.card.head + '</h2><p class="nm">' + esc(st.name) + '</p>' + cardPics() + cardLines() + '<p class="say"><b>' + S.card.gapLabel + ':</b> ' + S.card.gaps[st.gap] + '</p></div>'; }
+/* V116 (change D): her own first drawing of each thing, and the cat with what it wrongly said. Kept as a few strokes; a save from before V116 shows the small picture instead */
+function cardPics() {
+  var C = S.card, o = st.odd[0], h = '<div class="cpics">';
+  st.cls.forEach(function (c, i) { var d = st.dr[i ? 'b' : 'a'], e = c.ex[0]; if (!d && !e) return; h += '<figure>' + (d ? dv(d, 'cp') : pv(vecOf(e), 'cp')) + '<figcaption>' + esc(f(C.yourThing, { n: c.n })) + '</figcaption></figure>'; });
+  if (o) h += '<figure class="cat">' + (st.dr.cat ? dv(st.dr.cat, 'cp') : pv(vecOf(o.s), 'cp')) + '<figcaption><b>' + esc(C.yourCat) + '</b> ' + esc(f(C.catSaid, { n: st.cls[o.g] ? st.cls[o.g].n : '', pc: o.pc })).replace('. ', '. <br>') + '</figcaption></figure>';
+  return h + '</div>';
+}
+function okPair(x, y) { return PAIRS.some(function (p) { return (p[0] === x && p[1] === y) || (p[0] === y && p[1] === x); }); }
+/* a drawing kept small: at most 64 points, on a 105 x 105 grid (a quarter of the pad) */
+function simp(dr) { var all = 0; dr.forEach(function (s) { all += s.length; }); var step = Math.max(1, Math.ceil(all / 64));
+  return dr.map(function (s) { var o = []; s.forEach(function (p, i) { if (i % step === 0 || i === s.length - 1) o.push([Math.round(p[0] / 4), Math.round(p[1] / 4)]); }); return o; }); }
+function dv(d, cls) { PV.push({ dr: d }); return '<canvas width="105" height="105" data-pv="' + (PV.length - 1) + '" class="' + (cls || '') + '"></canvas>'; }
+function paintDr(cv, d) { var x = cv.getContext('2d'); x.fillStyle = '#fbfbfb'; x.fillRect(0, 0, 105, 105); x.lineWidth = 3; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#14242b';
+  d.forEach(function (s) { x.beginPath(); s.forEach(function (p, i) { if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }); if (s.length === 1) x.lineTo(s[0][0] + .1, s[0][1]); x.stroke(); }); }
 function backRow(want) { return '<div class="row">' + btn('menu', S.menu.back, 0, want ? 1 : 0, want ? '' : 'ghost') + '</div>'; }
 function withMenu(s) { var has = /data-act="menu"/; if (s.pad) { if (!has.test(s.btns || '')) s.btns = (s.btns || '') + btn('menu', S.menu.back, 0, 0, 'ghost sm'); } else if (!has.test(s.stage || '')) s.stage = (s.stage || '') + backRow(0); s.acts = s.acts || {}; s.acts.menu = toMenu; return s; }
 function toMenu() { if (sp) { clearInterval(sp.t); sp = null; } go('x-menu'); }
@@ -574,17 +636,32 @@ function trickChecks(i, r) {
     [n > 0 && b[0] < 40 && b[1] < 40 && b[2] > 380 && b[3] > 380, ps[0] >= .6],
     [n > 0 && inZone(Z7) && ink >= 60, n > 0 && ps[0] < .6],
     [n > 0 && inZone(Z8) && ink >= 60, n > 0 && ps[1] < .6],
-    [n > 0 && h > 1.4 * w && ink >= 60, n > 0 && ps[1] < .6]
+    [n > 0 && turned(b, w, h) && ink >= 60, n > 0 && ps[1] < .6]
   ][i];
+}
+/* card 9: her second thing turned. A wide thing stood up, a tall thing laid down, an umbrella upside down (its wide part at the bottom) */
+function turned(b, w, h) {
+  var how = S0.things[pk('fish')].how;
+  if (how === 'wide') return w > 1.4 * h;
+  if (how === 'flip') { var t = [1e9, -1e9], u = [1e9, -1e9], y1 = b[1] + h * .3, y2 = b[3] - h * .3;
+    strokes.forEach(function (s) { s.forEach(function (p) { if (p[1] <= y1) { t[0] = Math.min(t[0], p[0]); t[1] = Math.max(t[1], p[0]); } if (p[1] >= y2) { u[0] = Math.min(u[0], p[0]); u[1] = Math.max(u[1], p[0]); } }); });
+    return u[1] - u[0] > 1.5 * Math.max(10, t[1] - t[0]); }
+  return h > 1.4 * w;
 }
 function trickDemo(i, Q) {
   if (i === 0 && st.cls && st.cls[0].ex.length) { var m = sets(st.cls), best = null, bp = -1; st.cls[0].ex.forEach(function (e) { if (!Array.isArray(e) || !Array.isArray(e[0])) return; var p = E.classify(vecOf(e), m).ps[0]; if (p > bp) { bp = p; best = e; } }); if (best) return JSON.parse(JSON.stringify(best)); }   /* her own surest sun (a saved one keeps only its picture, so then a fresh sun) */
-  if (i === 0) return Q.sun(); if (i === 1) return Q.fish(); if (i === 2) return Q.sun('b'); if (i === 3) return Q.fish().slice(0, 2);
-  if (i === 4) { var pts = [], out = []; Q.sun().forEach(function (s) { pts = pts.concat(s); }); var step = Math.max(1, Math.floor(pts.length / 40)); for (var j = 0; j < pts.length; j += step) out.push([[pts[j][0], pts[j][1]], [pts[j][0] + 4, pts[j][1]]]); return out; }
-  if (i === 5) { var d = Q.sun(), f2 = d.reduce(function (a, s) { return a.concat(s); }, []), xs = f2.map(function (q) { return q[0]; }), ys = f2.map(function (q) { return q[1]; }), x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys), sx = 390 / (Math.max.apply(null, xs) - x0), sy = 390 / (Math.max.apply(null, ys) - y0);
+  var A = pk('sun'), B = pk('fish');
+  if (i === 0) return Q[A](); if (i === 1) return Q[B](); if (i === 2) return A === 'sun' ? Q.sun('b') : oneLine(Q[A]()); if (i === 3) return Q[B]().slice(0, 2);
+  if (i === 4) { var pts = [], out = []; Q[A]().forEach(function (s) { pts = pts.concat(s); }); var step = Math.max(1, Math.floor(pts.length / 40)); for (var j = 0; j < pts.length; j += step) out.push([[pts[j][0], pts[j][1]], [pts[j][0] + 4, pts[j][1]]]); return out; }
+  if (i === 5) { var d = Q[A](), f2 = d.reduce(function (a, s) { return a.concat(s); }, []), xs = f2.map(function (q) { return q[0]; }), ys = f2.map(function (q) { return q[1]; }), x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys), sx = 390 / (Math.max.apply(null, xs) - x0), sy = 390 / (Math.max.apply(null, ys) - y0);
     return d.map(function (s) { return s.map(function (q) { return [15 + (q[0] - x0) * sx, 15 + (q[1] - y0) * sy]; }); }); }
-  if (i === 6) return Q.into(Q.sun(), Z7); if (i === 7) return Q.into(Q.fish(), Z8); return Q.fish('b');
+  if (i === 6) return Q.into(Q[A](), Z7); if (i === 7) return Q.into(Q[B](), Z8);
+  if (B === 'fish') return Q.fish('b');
+  var how = S0.things[B].how;
+  return Q[B]().map(function (s) { return s.map(function (p) { return how === 'flip' ? [p[0], 420 - p[1]] : [420 - p[1], p[0]]; }); });
 }
+/* card 3 shown in one line: the strokes joined end to end */
+function oneLine(d) { return [d.reduce(function (a, s) { return a.concat(s); }, [])]; }
 X.tricks = { open: function () { var o = st.x.tricks || {}; st.x.tricks = { i: 0, kept: 0, best: o.best || 0, done: o.done }; } };
 SCREENS['x-tricks'] = function () {
   var x = st.x.tricks, T = S.tricks, s;
@@ -592,7 +669,7 @@ SCREENS['x-tricks'] = function () {
     acts: { again: function () { x.i = 0; x.kept = 0; } } };
   else {
     var i = x.i, c = T.cards[i], r = now(st.cls), ck = trickChecks(i, r), ok = !!r && ck.every(Boolean), next = function () { x.i++; clear(); if (x.i >= T.cards.length) { x.best = Math.max(x.best || 0, x.kept); x.done = 1; snd('fanfare'); } };
-    s = { chip: 5, job: c.t, help: T.help, pad: { zone: i === 6 ? Z7 : i === 7 ? Z8 : null }, draw: i === 1 || i === 3 || i >= 7 ? 'fish' : 'sun', demo: function (Q) { return trickDemo(i, Q); }, padDone: function () { return ok; },
+    s = { chip: 5, job: c.t, help: T.help, pad: { zone: i === 6 ? Z7 : i === 7 ? Z8 : null }, draw: pk(i === 1 || i === 3 || i >= 7 ? 'fish' : 'sun'), demo: function (Q) { return trickDemo(i, Q); }, padDone: function () { return ok; },
       btns: btn('keep', T.keep, !ok, ok ? 1 : 0) + btn('skip', T.skip, 0, 0, 'ghost') + btn('rub', S.rub, 0, 0, 'ghost'),
       side: card(f(T.card, { i: i + 1, of: T.cards.length }), c.c.map(function (l, j) { return '<p class="say tk' + (ck[j] ? ' ok' : '') + '">' + (ck[j] ? '✓ ' : '✗ ') + esc(l) + '</p>'; }).join('')) +
         card(S.thinks, r ? '<div class="guess">' + esc(f(S.itThinks, { n: st.cls[r.c].n })) + '</div>' + barHtml(r.pc) + '<p class="say">' + f(T.pcSure, { pc: r.pc }) + '</p>' : '<div class="guess">' + S.drawSomething + '</div>' + barHtml(0)),
@@ -609,7 +686,7 @@ SCREENS['x-mind'] = function () {
   if (x.i >= of) s = { chip: 5, job: M.endJob, help: M.endHelp, stage: '<p class="big">' + f(M.end, { s: x.s, of: of * 2 }) + '</p><p class="say">' + f(M.best, { b: x.best, of: of * 2 }) + '</p>' + lines(M.lines) + '<div class="row">' + btn('again', M.again, 0, 0) + btn('menu', S.menu.back, 0, 1, 'ghost') + '</div>',
     acts: { again: function () { x.i = 0; x.s = 0; x.a = -1; x.b = -1; x.sh = 0; } } };
   else {
-    var it = MIND[x.i], sv = stranger(7000 + x.i, it[0], it[1]), head = f(M.round, { i: x.i + 1, of: of }), more = x.i < of - 1;
+    var it = MIND[x.i], sv = stranger(7000 + x.i, pk(it[0]), it[1]), head = f(M.round, { i: x.i + 1, of: of }), more = x.i < of - 1;
     if (!x.sh) {
       var both = x.a >= 0 && x.b >= 0;
       s = { chip: 5, job: M.job, help: M.help, stage: card(head, '<div class="mrow">' + pv(vecOf(sv), 'big') + '<div>' +
@@ -630,12 +707,12 @@ SCREENS['x-mind'] = function () {
 /* --- Messy piles: someone sorted a stranger's drawings badly; find the ones in the wrong pile --- */
 var ROUNDS = [[12, 2, []], [16, 3, ['cat']], [20, 4, ['star']], [24, 5, ['cat', 'house']], [28, 6, ['star', 'cat', 'house']], [28, 7, ['house']], [28, 8, ['cat', 'star', 'house']], [28, 8, ['cat', 'house']]], MCACHE = {}, MESSY_MAX = ROUNDS.reduce(function (a, r) { return a + r[1]; }, 0);
 function messyLay(r, g) {
-  var key = r + '-' + g; if (MCACHE[key]) return MCACHE[key];
+  var key = r + '-' + g + '-' + pk('sun') + pk('fish'); if (MCACHE[key]) return MCACHE[key];
   var R = ROUNDS[r], rnd = rng(8000 + r * 97 + g * 13), STY = ['', 'a', 'b', 'c'], items = [], piles = [[], []], i;
-  for (i = 0; i < R[0]; i++) items.push({ id: i, pile: i % 2, kind: i % 2 ? 'fish' : 'sun', st: STY[Math.floor(rnd() * 4)], bad: 0 });
+  for (i = 0; i < R[0]; i++) items.push({ id: i, pile: i % 2, kind: pk(i % 2 ? 'fish' : 'sun'), st: STY[Math.floor(rnd() * 4)], bad: 0 });
   for (i = 0; i < R[1]; i++) {
     var free = items.filter(function (t) { return t.pile === i % 2 && !t.bad; }), t = free[Math.floor(rnd() * free.length)];
-    t.bad = 1; if (i < R[2].length) { t.kind = R[2][i]; t.st = ''; } else t.kind = t.pile ? 'sun' : 'fish';
+    t.bad = 1; if (i < R[2].length) { t.kind = R[2][i]; t.st = ''; } else t.kind = pk(t.pile ? 'sun' : 'fish');
   }
   items.forEach(function (t) { t.s = stranger(8000 + r * 100 + g * 1000 + t.id, t.kind, t.st); piles[t.pile].push(t); });
   piles.forEach(function (p) { rshuffle(p, rnd); });
@@ -667,7 +744,7 @@ SCREENS['x-messy'] = function () {
 
 /* --- Who checks?: choose the sureness line under which a person checks; a mistake and a check each cost points --- */
 var CHK = [['sun', 'a'], ['fish', 'b'], ['cat'], ['sun', 'c'], ['fish'], ['star'], ['sun', 'b'], ['fish', 'c'], ['sun'], ['fish', 'a'], ['star', 'b'], ['cat', 'a'], ['sun', 'c'], ['fish'], ['house'], ['sun', 'a']], CHK_L = [0].concat(LINES);
-function chkItems() { return CHK.map(function (q, i) { var sv = stranger(6000 + i, q[0], q[1]), r = E.classify(vecOf(sv), sets(st.cls)); return { s: sv, g: r.c, pc: Math.round(r.p * 100), w: q[0] === 'sun' ? 0 : q[0] === 'fish' ? 1 : -1 }; }); }
+function chkItems() { return CHK.map(function (q, i) { var sv = stranger(6000 + i, pk(q[0]), q[1]), r = E.classify(vecOf(sv), sets(st.cls)); return { s: sv, g: r.c, pc: Math.round(r.p * 100), w: q[0] === 'sun' ? 0 : q[0] === 'fish' ? 1 : -1 }; }); }
 function chkCost(items, L, J) { var c = 0, m = 0; items.forEach(function (t) { if (L && t.pc < L) c++; else if (t.g !== t.w) m++; }); return { c: c, m: m, k: c * J.chk + m * J.miss }; }
 X.checks = { open: function () { var o = st.x.checks || {}; st.x.checks = { j: 0, sh: 0, pick: -1, good: 0, best: o.best || 0, done: o.done }; } };
 SCREENS['x-checks'] = function () {
@@ -696,7 +773,7 @@ SCREENS['x-checks'] = function () {
 
 /* ---------- render ---------- */
 function late() { return /late/.test(FLAG) || elapsedMin() > 50; }
-function mins() { $('mins').textContent = f(W.minsLeft, { m: Math.max(0, Math.ceil(60 - elapsedMin())) }); }
+function mins() { $('mins').hidden = FIRST; $('mins').textContent = f(W.minsLeft, { m: Math.max(0, Math.ceil(60 - elapsedMin())) }); }
 function veil() { var on = WELCOME || PAUSED; $('veil').hidden = !on; if (on) { $('veilSay').textContent = WELCOME ? W.welcome : W.paused; $('veilBtn').textContent = W.carryOn; } }
 function render() {
   PV = []; CUR_M = null;
@@ -711,7 +788,7 @@ function render() {
   $('draw').hidden = !CUR.pad; $('stage').hidden = !!CUR.pad;
   if (CUR.pad) { $('btns').innerHTML = CUR.btns || ''; $('side').innerHTML = CUR.side || ''; $('warn').textContent = CUR.warn || ''; $('warn').classList.toggle('ok', !!CUR.warnOk); pad.className = CUR.pad.lock ? 'lock' : ''; $('stage').innerHTML = ''; }
   else { $('stage').innerHTML = CUR.stage; $('btns').innerHTML = ''; $('side').innerHTML = ''; }
-  document.querySelectorAll('canvas[data-pv]').forEach(function (c) { paint(c, PV[+c.getAttribute('data-pv')]); });
+  document.querySelectorAll('canvas[data-pv]').forEach(function (c) { var v = PV[+c.getAttribute('data-pv')]; if (v && v.dr) paintDr(c, v.dr); else paint(c, v); });
   $('helpHow').textContent = S.jobLead + CUR.job; $('helpText').innerHTML = [].concat(CUR.help).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join(''); $('helpStuck').textContent = S.helpStuck; $('helpClose').textContent = S.helpBack;
   fit(); redraw(); spot();
 }
@@ -866,6 +943,7 @@ $('endBtn').onclick = function () {
   if (!/^e-/.test(st.scr)) { st.ret = st.scr; st.retShown = st.shown; st.retS = take(); }
   go(st.fin ? 'e-done' : st.eq.done ? 'e-felt' : 'e-q'); save(); render();
 };
+if (FIRST && st.scr !== 'about') { FIRST_GONE = 1; setTimeout(function () { post('done'); }, 30); }
 window.App = { pack: pack, unpack: unpack, packSize: function () { return JSON.stringify(pack()).length; }, veil: function () { return WELCOME ? 'welcome' : PAUSED ? 'paused' : ''; }, flush: function () { if (saveT) clearTimeout(saveT); sendSave(); return lastPack; }, info: function () { return { scr: st.scr, draw: CUR.draw || null, zone: CUR.pad && CUR.pad.zone || null, play: play, shown: st.shown, job: CUR.job, help: CUR.help, pad: !!CUR.pad, helpOpen: helpOpen, demoRuns: demoRuns, demoOn: demoOn, ghost: !!ghost, nudge: nudge, spot: (document.querySelector('.spot') || {}).id || (document.querySelector('.spot') || {}).className || null, tag: $('tag').style.display === 'block' ? $('tag').textContent : null, style: CUR.drawStyle || null, scan: CUR.scan || 0, pic: !!CUR.demo }; }, help: help, demoPic: function (seed) { return CUR.demo ? CUR.demo(P(seed)) : null; }, messyBad: function () { var x = st.x.messy; if (!x || x.r >= ROUNDS.length) return []; var o = []; messyLay(x.r, x.games).forEach(function (p) { p.forEach(function (t) { if (t.bad) o.push(t.id); }); }); return o; }, snap: function () { return JSON.stringify(st) + '|' + JSON.stringify(strokes); }, st: function () { return st; } };
 render();
 </script>

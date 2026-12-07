@@ -7045,7 +7045,9 @@ window.OLS_TRANSPORT = {
         }
         var done = (App.state.review || !App.state.draft) ? [] : (App.state.draft.done || []);
         var idx = 0;
-        while (idx < App.state.chunks.length - 1 && done.indexOf(App.state.chunks[idx].id) !== -1) idx++;
+        /* V116 (J3 L7): a chunk set to come before the Do-Now counts as done once the Do-Now is, so work begun before it existed never repeats the Do-Now */
+        var recapDone = done.indexOf('_recap') !== -1;
+        while (idx < App.state.chunks.length - 1 && (done.indexOf(App.state.chunks[idx].id) !== -1 || (recapDone && App.state.chunks[idx].config && App.state.chunks[idx].config.beforeRecap))) idx++;
         App.state.chunkIdx = idx;
         /* 26 Nov live walk: J2/J3 L1 step 3 sends her to the green Saved word. On a resume her place
            came back from her saved record, so everything so far IS saved: show it now, not on her next save. */
@@ -7060,12 +7062,16 @@ window.OLS_TRANSPORT = {
   };
 
   function buildChunks(lesson, catchup, review) {
-    var chunks = [];
+    var chunks = [], body = lesson.chunks || [];
     if (catchup) {
       chunks.push({ id: '_catchup', engine: 'catchupintro', title: 'You missed this one', minutes: 1, config: {} });
     }
     // review = a re-read of a completed lesson: no Do-Now (it would re-record
     // live retrieval data against the pupil's spacing history)
+    /* V116 (J3 L7 Teach It To See): a lesson can put one short chunk before its Do-Now (config.beforeRecap).
+       A re-read leaves it out, as it leaves out the Do-Now. Every other lesson has none, so nothing else moves. */
+    body.forEach(function (c) { if (c.config && c.config.beforeRecap && !review) chunks.push(c); });
+    body = body.filter(function (c) { return !(c.config && c.config.beforeRecap); });
     if (Number(lesson.num) > 1 && !review) {
       /* The Do-Now is built here rather than authored per lesson, so its round
          "?" help is carried here too (review finding S-2: every lesson's help
@@ -7076,7 +7082,7 @@ window.OLS_TRANSPORT = {
         soloTitle: 'First, a quick warm-up'
       } });
     }
-    return chunks.concat(lesson.chunks || []);
+    return chunks.concat(body);
   }
 
   function loadDraftThen(done) {
@@ -20291,6 +20297,8 @@ window.OLS_TRANSPORT = {
       var who = 0, id = String(s.email || s.name || 'me');
       for (var i = 0; i < id.length; i++) who = (who * 31 + id.charCodeAt(i)) >>> 0;
       var place = { who: who.toString(36), words: cfg.words || {} };
+      /* V116: the short draw-first chunk before the Do-Now opens the same page in its first-screen-only mode */
+      if (cfg.first) place.first = 1;
       if (draft.see) place.saved = JSON.parse(JSON.stringify(draft.see));
       /* 30 Nov live walk (F-J3L7-1): after a teacher's Start again the frame's own copy on this computer is old - send the reset time so the page drops it */
       var rst = Number((s.resets || {})[String((ctx.lessonEntry || {}).num)] || 0);
@@ -20319,7 +20327,9 @@ window.OLS_TRANSPORT = {
         } else if (m.type === 'end' && !ctx.review && !filed) {
           filed = true;
           var felt = [].concat(m.felt || []).slice(0, 3).map(function (v) { v = Number(v); return v >= 0 && v <= 2 ? String(v) : '0'; });
-          App.submitExit({ answers: [].concat(m.answers || []).slice(0, 5).map(Number), selfEval: { conf: felt.join(''), diff: '', comment: '' } }, function () {});
+          /* V116: "Did you enjoy today?" goes in the self-check's second field as e0 / e1 / e2 (no server change; staff count it, never by name) */
+          var joy = Number(m.enjoy), diff = joy >= 0 && joy <= 2 && m.enjoy !== null && m.enjoy !== undefined ? 'e' + joy : '';
+          App.submitExit({ answers: [].concat(m.answers || []).slice(0, 5).map(Number), selfEval: { conf: felt.join(''), diff: diff, comment: '' } }, function () {});
         } else if (m.type === 'done') {
           window.removeEventListener('message', onMsg);
           ctx.next();
@@ -21381,6 +21391,8 @@ window.OLS_TRANSPORT = {
             f.stretch = { title: String(cfg.stretch.title || 'the stretch challenge') };
           }
           if (ch.engine === 'parsons') f.parsons = { title: String(cfg.title || ch.title || 'Build puzzle') };
+          /* V116 (J3 L7): "Did you enjoy today?" is shown to staff as COUNTS ONLY, never against a name */
+          if (ch.engine === 'see' && cfg.enjoy) f.enjoy = true;
           /* DFM 191b: the lesson's MAIN activity earns its own column. Detected
              from content, never from a lesson number, so lessons 6+ inherit it
              the day they are written (DFM 156b). */
@@ -21904,6 +21916,11 @@ window.OLS_TRANSPORT = {
       if (st === 2) fin++; else if (st === 1) started++;
     });
     var notStarted = joined - fin - started;
+    /* V116: the enjoy answer rides after the bar of the self-check as e0 / e1 / e2 (engines.js, Engines.see). Counts only. */
+    var enjoy = [0, 0, 0];
+    if (feat.enjoy) rows.forEach(function (r) { var m = /\|e([012])$/.exec(String((((r.L || {})[num]) || [])[4] || '')); if (m) enjoy[Number(m[1])]++; });
+    var enjoyPill = feat.enjoy ? '<span class="pill none" title="Counts only. No names are shown.">Enjoyed today: ' +
+      (enjoy[0] + enjoy[1] + enjoy[2] ? enjoy[2] + ' yes &middot; ' + enjoy[1] + ' a bit &middot; ' + enjoy[0] + ' no' : 'no answers yet') + '</span>' : '';
     var anyRecord = rows.some(function (r) { return !!(r.L || {})[num]; });
 
     /* DFM 156(c): stuck pupils are found across every delivered lesson, so
@@ -22046,6 +22063,7 @@ window.OLS_TRANSPORT = {
         '<span class="pill none">' + started + ' started</span>' +
         '<span class="pill none">' + notStarted + ' not started</span>' +
         (voiceCount ? '<span class="pill voice">' + voiceCount + (voiceCount === 1 ? ' says' : ' say') + ' not yet</span>' : '') +
+        enjoyPill +
       '</div>' +
       elseStrip +
       (joined && !anyRecord ? '<p class="pl-note">No pupil has started this lesson yet.</p>' : '') +

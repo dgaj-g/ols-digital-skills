@@ -28,7 +28,8 @@ async function click(p, sel) {
 }
 async function draw(p, strokes) {
   // the drawing box shrinks to fit a short frame, so the robot draws at the size the box really is
-  const box = await (await p.$('#pad')).boundingBox(), k = (box.width - 8) / 420, X = v => box.x + 4 + (v - 4) * k, Y = v => box.y + 4 + (v - 4) * k;
+  const el = await p.$('#pad'), box = el && await el.boundingBox(); if (!box) return;   // 7 Dec: the pad can go between screens (the speed round's clock)
+  const k = (box.width - 8) / 420, X = v => box.x + 4 + (v - 4) * k, Y = v => box.y + 4 + (v - 4) * k;
   for (const s of strokes) {
     await p.mouse.move(X(s[0][0]), Y(s[0][1])); await p.mouse.down();
     for (const q of s.slice(1)) await p.mouse.move(X(q[0]), Y(q[1]));
@@ -42,7 +43,8 @@ async function picFor(p, i, sd, ownPick) {
   if (i.pic) return p.evaluate(s => App.demoPic(s), sd);
   const P = People(sd); let d = i.draw, s;
   if (d === 'own') d = ownPick ? ownPick(i.job) : /cat/.test(i.job) ? 'cat' : 'house';
-  s = d === 'half' ? P.sun().concat(P.fish()) : P[d](i.style || undefined);
+  const pr = await p.evaluate(() => App.st().pair || ['sun', 'fish']);   // V116: half and half is half of HER two things
+  s = d === 'half' ? P[pr[0]]().concat(P[pr[1]]()) : P[d](i.style || undefined);
   return i.zone ? P.into(s, i.zone) : s;
 }
 /* what a pupil does on an extra before she presses on: marks the wrong drawings in Messy piles; skips a trick card she could not do */
@@ -104,7 +106,7 @@ function helpCheck() {
 }
 function subTag() {
   const s = App.st();
-  return [s.scr, s.shown, s.cls[0].ex.length + s.cls[1].ex.length < 10 ? (s.cls[0].ex.length < 5 ? 'sun' : 'fish') : '', document.querySelector('#stage:not([hidden])') ? 'stage' : 'pad', s.line ? 'L' : '', (s.eq && s.eq.pick >= 0) ? 'picked' : '', s.name ? 'named' : '', s.gap >= 0 ? 'gap' : '', (s.felt || []).join('') === '222' ? 'felt' : '', document.getElementById('job').textContent.replace(/Your job now: /, '').replace(/\d+/g, '').slice(0, 26)].join('|');
+  return [s.scr, s.shown, s.cls[0].ex.length + s.cls[1].ex.length < 2 * (s.need || 5) ? (s.cls[0].ex.length < (s.need || 5) ? 'sun' : 'fish') : '', document.querySelector('#stage:not([hidden])') ? 'stage' : 'pad', s.line ? 'L' : '', (s.eq && s.eq.pick >= 0) ? 'picked' : '', s.name ? 'named' : '', s.gap >= 0 ? 'gap' : '', (s.felt || []).join('') === '222' ? 'felt' : '', document.getElementById('job').textContent.replace(/Your job now: /, '').replace(/\d+/g, '').slice(0, 26)].join('|');
 }
 
 async function walk(o) {
@@ -119,6 +121,7 @@ async function walk(o) {
     if (seen[tag]) return; seen[tag] = 1; n++;
     if (o.fault) await p.evaluate(o.fault);
     const m = await p.evaluate(measure); m.help = await p.evaluate(helpCheck);
+    if (o.text) m.text = await p.evaluate(() => { const v = e => e && e.offsetParent !== null ? e.innerText.replace(/\n{2,}/g, '\n').trim() : ''; return { job: v(document.getElementById('job')), stage: v(document.getElementById('stage')), side: v(document.getElementById('side')), draw: v(document.getElementById('draw')), help: App.info().help }; });
     const name = String(n).padStart(2, '0') + '-' + tag.replace(/[^a-z0-9-]/gi, '_').slice(0, 70) + '.png';
     if (o.shots !== false) await p.screenshot({ path: path.join(out, name) });
     report.push(Object.assign({ tag, name }, m));
@@ -140,6 +143,7 @@ async function walk(o) {
     if (i.pad && i.draw && !i.shown) { await snap((await p.evaluate(subTag)) + '|empty'); await draw(p, await pic(i)); }
     await snap(await p.evaluate(subTag));
     if (i.scr === 'f-who') { await click(p, '[data-act=' + WHO + ']'); continue; }
+    if (i.scr === 'p-pick' && o.pair) { const on = await p.evaluate(() => [...document.querySelectorAll('.thing.on')].map(b => b.getAttribute('data-arg'))); const nx = o.pair.find(t => on.indexOf(t) === -1); if (nx) { await click(p, '.thing[data-arg=' + nx + ']'); continue; } }
     if (i.scr === 'e-done') { ended = true; break; }
     if (await extraStep(p, i)) continue;
     if (!(await click(p, '#draw [data-want], #stage [data-want], #side [data-want]')) && !(await click(p, '[data-want]'))) { if (!(await click(p, '[data-act=menu]'))) { report.push({ tag: 'STUCK ' + i.scr }); break; } }
@@ -161,7 +165,7 @@ async function until(p, scr, who) {
     const i = await info(p); if (i.scr === scr) return true;
     if (i.play) { await sleep(60); continue; }
     if (i.scr === 'f-who') { await click(p, '[data-act=' + (who || 's') + ']'); continue; }
-    if (i.pad && i.draw && !i.shown) { const P = People(seed++); let d = i.draw; if (d === 'own') d = 'cat'; const s = d === 'half' ? P.sun().concat(P.fish()) : P[d](); await draw(p, i.zone ? P.into(s, i.zone) : s); }
+    if (i.pad && i.draw && !i.shown) { const P = People(seed++); let d = i.draw; if (d === 'own') d = 'cat'; const pr = await p.evaluate(() => App.st().pair || ['sun', 'fish']); const s = d === 'half' ? P[pr[0]]().concat(P[pr[1]]()) : P[d](); await draw(p, i.zone ? P.into(s, i.zone) : s); }
     if (!(await click(p, '#draw [data-want], #stage [data-want], #side [data-want]'))) { if (!(await click(p, '[data-act=menu]'))) return false; }
   }
   return false;

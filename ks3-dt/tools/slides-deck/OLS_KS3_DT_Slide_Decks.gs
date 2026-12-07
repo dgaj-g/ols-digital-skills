@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-01 from contentVersion 2026-12-01e.
+ * Built 2026-12-07 from contentVersion 2026-12-07a.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -4069,7 +4069,7 @@ var DECKS = {
       "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
       "heading": "Teach It To See",
       "sub": "Today you teach your computer to know your drawings. Then you find out how it goes wrong.",
-      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens on five warm-up questions from earlier lessons. The questions mark themselves. Take the register while the class answers them.\n\nSAY: read the two sentences on the slide aloud. Then check that every pupil is sitting beside a partner."
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens on one drawing of anything, and the computer says it has no idea. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: read the two sentences on the slide aloud. Then check that every pupil is sitting beside a partner."
      },
      {
       "kind": "objectives",
@@ -4094,12 +4094,13 @@ var DECKS = {
       "bg": "section",
       "heading": "Part 1 · Teach it",
       "bullets": [
-       "Draw five suns in the white box. Then draw five fish.",
-       "Your computer learns from your ten drawings.",
-       "Then you test it with five new drawings.",
+       "Choose two things to teach your computer.",
+       "Draw three of each in the white box.",
+       "Your computer learns from your six drawings.",
+       "Then you test it with four new drawings.",
        "If you are stuck, press the green button that says Stuck? Show me."
       ],
-      "notes": "WHERE THE CLASS IS: the warm-up questions are finished and the first drawing screen is open.\n\nSAY: draw quickly. The drawings do not need to be good. Press the yellow button after each one.",
+      "notes": "WHERE THE CLASS IS: the warm-up questions are finished and the screen to choose two things is open.\n\nSAY: choose any two things. Draw quickly. The drawings do not need to be good. Press the yellow button after each one.",
       "shot": "see-teach"
      },
      {
@@ -4127,7 +4128,7 @@ var DECKS = {
        "Read how sure it is.",
        "Then you choose when a person must check its answer."
       ],
-      "notes": "WHERE THE CLASS IS: back in their own seats after the swap.\n\nSAY: your computer only knows suns and fish. Draw a cat and see what happens.\n\nAFTER THIS PART: each pupil names the computer, picks its weak spot and keeps a card about it. The card is used again in Lessons 8 and 9.",
+      "notes": "WHERE THE CLASS IS: back in their own seats after the swap.\n\nSAY: your computer only knows your two things. Draw a cat and see what happens.\n\nAFTER THIS PART: each pupil names the computer, picks its weak spot and keeps a card about it. The card is used again in Lessons 8 and 9.",
       "shot": "see-sure"
      }
     ]
@@ -4141,7 +4142,7 @@ var DECKS = {
       "bg": "section",
       "heading": "More to try",
       "bullets": [
-       "You have your card. Now there are five extra activities.",
+       "You have your card. Now there are ten extra activities.",
        "They are optional. You can do them in any order.",
        "You can leave an activity at any time."
       ],
@@ -4154,7 +4155,7 @@ var DECKS = {
       "heading": "Three questions for the room",
       "bullets": [
        "Why did your computer get your partner’s drawings wrong?",
-       "Why did your computer call a cat a sun or a fish?",
+       "Why did your computer call a cat one of your two things?",
        "When should a person check a computer’s answer?"
       ],
       "notes": "WHEN: about fifteen minutes before the bell. Ask the class to stop and look up.\n\nSAY: ask each question on the slide in turn. Take two or three answers to each question. Do not give the answers yourself. The end questions ask about the same ideas."
@@ -4173,7 +4174,7 @@ var DECKS = {
       "bullets": [
        "Press Go to the end questions now. The button is at the top of every screen.",
        "Your drawings are saved. You lose nothing.",
-       "Answer the five questions. Then say how the lesson went.",
+       "Answer the five questions. Then say how the lesson went and if you enjoyed it.",
        "Press Finish. You have nothing to hand in."
       ],
       "notes": "WHEN: ten minutes before the bell.\n\nSAY: press Go to the end questions now, even if you are in the middle of a drawing. Your drawing is saved."
