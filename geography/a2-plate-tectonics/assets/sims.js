@@ -105,7 +105,7 @@
         els.ages.appendChild(svg('line', {
           x1: x, y1: 364, x2: x, y2: 376, stroke: '#fff', 'stroke-width': '2', opacity: '.85'
         }));
-        els.ages.appendChild(label(x, 392, t, { colour: '#fff', size: 12 }));
+        els.ages.appendChild(label(x, 392, t, { colour: '#fff', size: 15 }));
       });
       s.appendChild(els.ages);
 
@@ -404,7 +404,7 @@
       els.arrowR = hidden(motionArrow(950, 106, -1, 70));
       s.appendChild(els.arrowL); s.appendChild(els.arrowR);
 
-      els.slabPull = hidden(label(700, 470, 'SLAB PULL', { colour: '#fff', size: 14, halo: false, phone: { dx: -170, dy: 30 } }));
+      els.slabPull = hidden(label(745, 470, 'SLAB PULL', { colour: '#fff', size: 14, halo: false, phone: { dx: -215, dy: 30 } }));
       s.appendChild(els.slabPull);
 
       els.hydration = hidden(svg('g'));
@@ -520,7 +520,7 @@
 
       els.arrowL = hidden(motionArrow(230, 200, 1, 72));
       s.appendChild(els.arrowL);
-      els.slabPull = hidden(label(720, 470, 'SLAB PULL', { colour: '#fff', size: 14, phone: { dx: 50, dy: 36 } }));
+      els.slabPull = hidden(label(755, 470, 'SLAB PULL', { colour: '#fff', size: 14, phone: { dx: 15, dy: 36 } }));
       s.appendChild(els.slabPull);
 
       els.folds = hidden(svg('path', {
@@ -909,7 +909,8 @@
       });
       s.appendChild(els.cells);
 
-      /* sits under the left-hand convection cell, clear of the slab pull words on the right */
+      /* sits under the left-hand convection cell; the slab pull words sit a line higher on the right,
+         so the two never read as one sentence */
       els.decay = hidden(label(290, 552, 'Heat from the radioactive decay of elements deep inside the Earth',
         { colour: '#fff', size: 14, phone: { dx: 30, w: 560 } }));
       s.appendChild(els.decay);
@@ -921,8 +922,8 @@
 
       els.slabPull = hidden(svg('g'));
       els.slabPull.appendChild(magmaArrow(940, 400, 950, 520, 14));
-      els.slabPull.appendChild(label(860, 552, 'SLAB PULL — the most important force',
-        { colour: '#fff', size: 15, anchor: 'end', phone: { dx: 90, w: 300 } }));
+      els.slabPull.appendChild(label(860, 520, 'SLAB PULL — the most important force',
+        { colour: '#fff', size: 15, anchor: 'end', phone: { dx: 90, dy: 32, w: 300 } }));
       s.appendChild(els.slabPull);
 
       els.svg = s;
@@ -1276,7 +1277,7 @@
       s.appendChild(label(36, 44, 'N', { size: 16 }));
       s.appendChild(svg('path', { d: 'M36,52 L28,78 L36,72 L44,78 z', fill: C.ink }));
       s.appendChild(svg('line', { x1: 30, y1: 548, x2: 30 + 20 * k, y2: 548, stroke: C.ink, 'stroke-width': '4' }));
-      s.appendChild(label(30 + 10 * k, 538, '20 km', { size: 12 }));
+      s.appendChild(label(30 + 10 * k, 538, '20 km', { size: 15 }));
 
       /* the dated panel */
       s.appendChild(svg('rect', { x: 600, y: 24, width: 376, height: 532, rx: 14, fill: '#fff',
