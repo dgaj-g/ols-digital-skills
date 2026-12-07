@@ -1,24 +1,25 @@
 /* Phone labels — keeps diagram words readable on a phone.
    Every picture is drawn 1000 units wide. On a phone it shows about 360 px wide, so a
-   15-unit label would be about 5 px tall. When a picture is drawn narrow on a phone,
-   this lifts every word to at least FLOOR_PX on screen, wraps long labels onto two
-   lines, and keeps each label inside the picture. On a laptop or desktop nothing
-   changes: the originals are kept and put back whenever the picture is wide again.
+   15-unit label would be about 5 px tall. Whenever a picture is drawn narrow (a phone,
+   or a laptop with a short screen), this lifts every word to at least FLOOR_PX on
+   screen, wraps long labels onto two lines, and keeps each label inside the picture.
+   Wide pictures are untouched: the originals are put back whenever it is wide again.
    A label can carry phone hints (data-ph-dx, data-ph-dy, data-ph-w) set by
    TM_SCENE.label(..., { phone: { dx, dy, w } }). */
 (function () {
   'use strict';
-  const FLOOR_PX = 10;          // smallest word on a phone screen, in CSS px
-  const NARROW_PX = 600;        // pictures narrower than this may be phone pictures
+  const FLOOR_PX = 10;          // smallest word on screen, in CSS px
+  /* Pictures narrower than this get fitted on ANY device: phones, and laptops whose short
+     screens shrink the animations to fit the window height (a 1366x768 laptop in Chrome
+     shows them about 530-580 px wide). */
+  const NARROW_PX = 600;
+  /* Between NARROW_PX and this, words are only lifted to FLOOR_PX: nothing moves or wraps
+     (a 1920 laptop at 125% scaling shows the animations about 720 px wide). */
+  const MID_PX = 780;
   const WRAP_SHARE = 0.46;      // a label line may use this share of the picture width
   const PAD_PX = 3;             // gap kept between a label and the picture edge
   const LINE = 1.12;            // line height, in ems
   const NS = 'http://www.w3.org/2000/svg';
-  const coarse = window.matchMedia ? window.matchMedia('(hover: none) and (pointer: coarse)') : null;
-
-  function isPhone() {
-    return window.innerWidth < 700 || !!(coarse && coarse.matches);
-  }
 
   /* ---------- keep and restore the originals ---------- */
   function keep(t) {
@@ -235,11 +236,21 @@
     });
     const vb = svg.viewBox && svg.viewBox.baseVal;
     const w = svg.getBoundingClientRect().width;
-    const on = !!(vb && vb.width && w && w < NARROW_PX && isPhone());
+    const on = !!(vb && vb.width && w && w < NARROW_PX);
     const scale = on ? w / vb.width : 1;
     const floor = FLOOR_PX / scale;
     const pad = PAD_PX / scale;
-    if (!on) { flows(svg, vb, pad, 0, false); return; }
+    if (!on) {
+      flows(svg, vb, pad, 0, false);
+      if (vb && vb.width && w && w < MID_PX) {
+        const lift = FLOOR_PX / (w / vb.width);
+        us.forEach((u) => {
+          const fs = parseFloat(u.main.getAttribute('font-size') || getComputedStyle(u.main).fontSize) || 15;
+          if (fs < lift) u.texts.forEach((t) => { t.dataset.fitOn = '1'; t.setAttribute('font-size', lift.toFixed(1)); });
+        });
+      }
+      return;
+    }
     flows(svg, vb, pad, 0, false);
     us.forEach((u) => {
       u.orig = parseFloat(u.main.getAttribute('font-size') || getComputedStyle(u.main).fontSize) || 15;
