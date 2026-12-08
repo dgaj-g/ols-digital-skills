@@ -5,7 +5,7 @@ Margins and Landforms* (the teacher's Booklet 1 of 3). The two volumes she is ex
 want next are:
 
 - **Volume II — Volcanic activity and its management** (her Booklet 2) — **built**, in
-  `topics/volcanic-activity/` (ten chapters, Mount Pinatubo as the case study)
+  `topics/volcanic-activity/` (nine chapters, Mount Pinatubo as the case study)
 - **Volume III — Seismic activity and its management** (her Booklet 3) — **built**, in
   `topics/seismic-activity/` (ten chapters, Tohoku 2011 as the case study; its frontispiece
   uses `frontis.kind: 'earthquakes'`, which draws epicentres instead of cones)
