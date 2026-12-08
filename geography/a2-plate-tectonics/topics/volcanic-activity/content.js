@@ -36,7 +36,6 @@ window.OLS_A2PT_TOPICS.push({
       { name: 'Kilauea', place: 'Hawaii', lon: -155.29, lat: 19.41, chapter: 'hot-spots' },
       { name: 'Montserrat', place: 'Caribbean, 1995–97', lon: -62.18, lat: 16.72, chapter: 'volcanic-hazards', dx: 28, dy: 10, anchor: 'start' },
       { name: 'Nevado del Ruiz', place: 'Colombia, 1985', lon: -75.32, lat: 4.89, chapter: 'volcanic-hazards', dx: -26, dy: 34, anchor: 'end' },
-      { name: 'Eyjafjallajökull', place: 'Iceland, 2010', lon: -19.62, lat: 63.63, chapter: 'iceland-2010', dx: -26, dy: -26, anchor: 'end' },
       { name: "Giant's Causeway", place: 'Northern Ireland', lon: -6.51, lat: 55.24, chapter: 'volcanic-basics', dx: -26, dy: 34, anchor: 'end' },
       { name: 'Etna', place: 'Sicily', lon: 15.0, lat: 37.75, chapter: 'volcanic-benefits', dx: 0, dy: 44 },
       { name: 'Vesuvius', place: 'Italy', lon: 14.43, lat: 40.82, chapter: 'volcanic-benefits', dx: 26, dy: -26, anchor: 'start' },
@@ -434,7 +433,7 @@ window.OLS_A2PT_TOPICS.push({
 
         { type: 'data', facts: [
           { value: '0', label: 'VEI — a non-explosive eruption' },
-          { value: '4', label: 'VEI — a cataclysmic event', detail: 'Eyjafjallajökull\'s central vent reached 4 in April 2010.' },
+          { value: '4', label: 'VEI — a cataclysmic event' },
           { value: '8', label: 'VEI — a mega-colossal eruption', detail: 'Very rare — the Yellowstone supervolcano event of two million years ago.' }
         ] },
 
@@ -559,7 +558,7 @@ window.OLS_A2PT_TOPICS.push({
             options: [
               { text: 'A very rare mega-colossal eruption', correct: true, why: 'Yes — such as the Yellowstone supervolcano event.' },
               { text: 'A non-explosive eruption', why: 'That is 0 on the index.' },
-              { text: 'A cataclysmic event like Eyjafjallajökull', why: 'Cataclysmic is 4 — Eyjafjallajökull reached 4 in 2010.' },
+              { text: 'A cataclysmic event', why: 'Cataclysmic is 4 on the index.' },
               { text: 'The usual eruption of a shield volcano', why: 'Shield volcanoes are rarely explosive and score low.' }
             ] },
           { type: 'cloze', title: 'Mud and fire',
@@ -618,8 +617,7 @@ window.OLS_A2PT_TOPICS.push({
           'factories, roads, bridges, farms. Lahars, ash falls and jökulhlaups spread the ' +
           'destruction much wider. Damage to farmland, forestry or tourist amenity can take ' +
           'decades of restoration. The 1980 blast at Mt St Helens flattened several million trees ' +
-          'over <strong>600 km²</strong>. In 2010 fine ash from Eyjafjallajökull spread over Europe, ' +
-          'grounding planes and causing significant economic losses.</p>' },
+          'over <strong>600 km²</strong>.</p>' },
 
         { type: 'callout', genre: 'place', place: 'Montserrat, 1995–1997',
           html: '<p>The Soufrière Hills volcano left most of this British dependency in the ' +
@@ -1248,169 +1246,10 @@ window.OLS_A2PT_TOPICS.push({
     },
 
     /* ======================================================
-       9 — CASE STUDY: EYJAFJALLAJÖKULL, ICELAND, 2010
+       9 — EXAM ROOM
        ====================================================== */
     {
-      id: 'iceland-2010', num: 9,
-      title: 'Case Study: Eyjafjallajökull, Iceland, 2010',
-      subtitle: 'A rich country that has chosen to live with its volcanoes',
-      specIds: ['iii'],
-      blocks: [
-        { type: 'callout', genre: 'speclink', title: 'A second country to compare',
-          html: '<p>Your textbook uses Iceland as its case study for statement (iii). Learn it ' +
-          'alongside Pinatubo: the contrast between a poorer, densely peopled country and a ' +
-          'rich, thinly peopled one is exactly what lifts an evaluation into the top level.</p>' },
-
-        { type: 'text', html:
-          '<p>Iceland sits on the Mid-Atlantic Ridge, a constructive margin, above a hot spot. ' +
-          'Recent events include <strong>Eyjafjallajökull</strong> (2010), Grimsvötn (2011) and ' +
-          'Holuhraun (2013–14), with Katla and Krafla still restless. Only ' +
-          '<strong>333,000</strong> people live there — about the same as Belfast — most of them ' +
-          'around the capital; elsewhere there are fewer than 2 people per km². Iceland has ' +
-          'learned the hard way: the Laki eruption of 1783 killed over 9,300 people, about one in ' +
-          'four of the population.</p>' },
-
-        { type: 'callout', genre: 'keypoint', title: 'Iceland\'s choice: live with the hazards',
-          html: '<p>Of the four options in Chapter 7, doing nothing is unrealistic, protection is ' +
-          'unlikely at the scale of Iceland\'s volcanoes, and avoidance has limited relevance on ' +
-          'an island built by volcanoes. So option 4 — <strong>living with the hazards</strong>, ' +
-          'with social and economic life built around both the threats and the opportunities — ' +
-          'is the logical choice.</p>' },
-
-        { type: 'heading', text: 'Preparation: monitoring' },
-        { type: 'text', html:
-          '<p>Since independence in 1944 Iceland has monitored its own volcanoes. The ' +
-          '<strong>Icelandic Volcanological Institute</strong> (University of Iceland) works ' +
-          'with the <strong>Icelandic Meteorological Office</strong>. Since the early 1990s a ' +
-          'network of 30–40 seismographs, locally made and mostly run by local people, has ' +
-          'covered the island — though only a few could be read remotely from Reykjavik.</p>' },
-
-        { type: 'heading', text: 'The 2010 eruption' },
-        { type: 'text', html:
-          '<p>Eyjafjöll is a 1,666 m peak beneath a 150 m-thick ice sheet, dormant for almost ' +
-          '200 years. In March 2010 small vents and a 500 m fissure opened. In April a central ' +
-          'vent erupted at <strong>VEI 4</strong>: magma meeting ice exploded into fine ash that ' +
-          'rose 11,000 m. The acidic ash cut soil fertility and made water undrinkable, and ' +
-          '<strong>jökulhlaups</strong> destroyed 20 farms and sections of Route 1, the ring road.</p>' },
-
-        { type: 'heading', text: 'The immediate response' },
-        { type: 'text', html:
-          '<p>In April, 700 people were evacuated by Civil Protection and Emergency Management ' +
-          'with fire and ambulance crews, some by helicopter; most were home within two days. ' +
-          'Four sections of embanked highway were <strong>deliberately removed</strong> so ' +
-          'meltwater could pass — far cheaper than losing the bridges. An ash emergency was ' +
-          'declared on 14 April; people were warned by text and given face masks. Little ash fell ' +
-          'on Reykjavik, and local flights resumed almost at once.</p>' },
-
-        { type: 'heading', text: 'The wider impacts' },
-        { type: 'text', html:
-          '<p>Ash rose over 10 km into the westerlies and the jet stream and drifted over Europe. ' +
-          'Ash is dangerous to aircraft — it cuts visibility, scratches windscreens and can stop ' +
-          'engines — so European airspace closed.</p>' },
-        { type: 'data', facts: [
-          { value: '6 days', label: 'Flights grounded across Europe' },
-          { value: '95,000', label: 'Flights cancelled', detail: 'Millions of passengers stranded.' },
-          { value: '$200M', label: 'Lost by airlines each day' },
-          { value: '$3M', label: 'Lost each day by the cut-flower trade' }
-        ] },
-        { type: 'text', html:
-          '<p>At home, harvests fell for two years and some farmers went bankrupt; greenhouses ' +
-          'were lost and food had to be imported; south-coast fishing ports closed; tourism dipped; ' +
-          'national debt rose and Iceland endured a three-year recession.</p>' },
-
-        { type: 'classify', title: 'Local or international?',
-          prompt: 'Sort each impact by where it was felt.',
-          columns: ['In Iceland', 'Beyond Iceland'],
-          items: [
-            { text: '20 farms destroyed by jökulhlaups', col: 'In Iceland' },
-            { text: 'Harvests reduced for two years', col: 'In Iceland' },
-            { text: 'South-coast fishing ports closed', col: 'In Iceland' },
-            { text: '95,000 flights cancelled', col: 'Beyond Iceland' },
-            { text: 'Millions of passengers stranded', col: 'Beyond Iceland' },
-            { text: 'Cut-flower trade losing $3M a day', col: 'Beyond Iceland' }
-          ] },
-
-        { type: 'heading', text: 'The long-term response' },
-        { type: 'text', html:
-          '<p>The EU-funded <strong>FutureVolc</strong> project — three years, 26 member states ' +
-          '— added gas detectors, GPS, heat sensors and seismometers. In 2016 a three-day ' +
-          'exercise rehearsed a Katla eruption; the Scientific Advisory Board (the Met Office, the ' +
-          'University of Iceland and Civil Protection) tested ash sampling and real-time data ' +
-          'streaming, and the weaknesses it found became FutureVolc\'s focus.</p>' },
-
-        { type: 'callout', genre: 'place', place: 'Katla',
-          html: '<p>Katla has erupted nine times in 500 years, at intervals of 13 to 102 years, ' +
-          'from a 10 km-wide caldera under the ice — and it is about 100 years since the last. ' +
-          'A jökulhlaup could reach the lowlands in 90 minutes, yet evacuation takes 2–4 hours. ' +
-          'So Katla has five tilt stations; an annual Information Day on 18 October (the date of ' +
-          'the 1918 eruption); drills in workplaces and schools; warnings by radio, text and ' +
-          'flares; evacuation centres on higher ground; and printed advice for residents.</p>' },
-
-        { type: 'heading', text: 'Evaluation' },
-        { type: 'text', html:
-          '<p>Two people were missing, believed drowned — but no one in Iceland has died from ' +
-          'direct volcanic activity in over 100 years. The reasons: remoteness, low population ' +
-          'density, monitoring, experience, wealth, an educated workforce and strong communities. ' +
-          'Grimsvötn in 2011 was larger but predicted accurately, with earlier evacuation and ' +
-          'better-planned road breaching. The economy recovered; the ash is improving the soil; ' +
-          'tourism reached record levels; Route 1 was rebuilt and upgraded within months of both ' +
-          'events; and the EU investment keeps the monitoring well equipped.</p>' },
-
-        { type: 'classify', title: 'Pinatubo or Eyjafjallajökull?',
-          prompt: 'Sort each point to the case study it belongs to.',
-          columns: ['Pinatubo 1991', 'Eyjafjallajökull 2010'],
-          items: [
-            { text: 'About 1 million people lived nearby', col: 'Pinatubo 1991' },
-            { text: 'Disease in shelters killed more than the eruption', col: 'Pinatubo 1991' },
-            { text: 'A typhoon made the ash heavier', col: 'Pinatubo 1991' },
-            { text: 'Fewer than 2 people per km² outside the capital', col: 'Eyjafjallajökull 2010' },
-            { text: 'Roads breached on purpose to save bridges', col: 'Eyjafjallajökull 2010' },
-            { text: 'Most evacuees home within two days', col: 'Eyjafjallajökull 2010' }
-          ] },
-
-        { type: 'callout', genre: 'examtip', title: 'Use the contrast',
-          html: '<p>Name one case study in the question, but a sentence of comparison shows ' +
-          'judgement: "Iceland\'s evacuees were home in two days, while Pinatubo\'s shelters ' +
-          'became the deadliest part of the disaster." Wealth, population density and experience ' +
-          'explain most of the difference.</p>' },
-
-        { type: 'checkpoint', title: 'Checkpoint — Iceland', items: [
-          { type: 'mcq',
-            stem: 'Why were four sections of embanked highway removed on purpose in 2010?',
-            teach: 'To let meltwater through — cheaper than losing the bridges.',
-            options: [
-              { text: 'To let floodwater pass and save the bridges', correct: true, why: 'Yes — a cheap sacrifice to protect costly bridges.' },
-              { text: 'To stop tourists driving towards the eruption', why: 'The sources give flooding, not tourists, as the reason.' },
-              { text: 'To make room for evacuation helicopters', why: 'Helicopters did not need the road removed.' },
-              { text: 'Because the lava had already melted them', why: 'They were removed deliberately, before the floods.' }
-            ] },
-          { type: 'mcq',
-            stem: 'Why did European airspace close?',
-            teach: 'Fine ash in the jet stream threatens aircraft visibility, windscreens and engines.',
-            options: [
-              { text: 'Fine ash can stop jet engines', correct: true, why: 'Correct — it also cuts visibility and scratches windscreens.' },
-              { text: 'Toxic gas reached ground level across Europe', why: 'It was the ash high in the atmosphere that mattered.' },
-              { text: 'Lava destroyed Iceland\'s main airport', why: 'Local flights in Iceland resumed almost at once.' },
-              { text: 'The eruption caused a tsunami', why: 'There was no tsunami.' }
-            ] },
-          { type: 'mcq',
-            stem: 'Why does Katla worry planners more than most volcanoes?',
-            teach: 'A jökulhlaup could arrive in 90 minutes, but evacuation takes 2–4 hours.',
-            options: [
-              { text: 'Floods could arrive faster than people can leave', correct: true, why: 'Yes — 90 minutes against 2–4 hours.' },
-              { text: 'It has never been monitored by any scientists or instruments', why: 'It has five tilt stations.' },
-              { text: 'It has no warning system of any kind at all', why: 'It has tilt stations, drills, texts and flares.' },
-              { text: 'It erupts every single year without fail', why: 'Nine times in 500 years.' }
-            ] }
-        ] }
-      ]
-    },
-
-    /* ======================================================
-       10 — EXAM ROOM
-       ====================================================== */
-    {
-      id: 'volcanic-exam', num: 10,
+      id: 'volcanic-exam', num: 9,
       title: 'The Exam Room',
       subtitle: 'Real questions, two real answers to mark, and two to write yourself',
       specIds: ['ii', 'iii'],
