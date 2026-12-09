@@ -1047,7 +1047,7 @@
           }
           if (ch.engine === 'parsons') f.parsons = { title: String(cfg.title || ch.title || 'Build puzzle') };
           /* V116 (J3 L7): "Did you enjoy today?" is shown to staff as COUNTS ONLY, never against a name */
-          if (ch.engine === 'see' && cfg.enjoy) f.enjoy = true;
+          if ((ch.engine === 'see' || ch.engine === 'hour') && cfg.enjoy) f.enjoy = true;
           /* DFM 191b: the lesson's MAIN activity earns its own column. Detected
              from content, never from a lesson number, so lessons 6+ inherit it
              the day they are written (DFM 156b). */

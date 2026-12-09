@@ -1,0 +1,3429 @@
+[
+ {
+  "tag": "hook||0|",
+  "name": "001-hook__0_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click the switch.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this switch",
+   "steps": [
+    "Find the switch with the ring round it.",
+    "Click it."
+   ]
+  }
+ },
+ {
+  "tag": "hook||1|",
+  "name": "002-hook__1_.png",
+  "bad": [],
+  "words": 23,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the two lines.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "about|||",
+  "name": "003-about___.png",
+  "bad": [],
+  "words": 25,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Click Start.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the two lines.",
+    "Click Start."
+   ]
+  }
+ },
+ {
+  "tag": "ready|||",
+  "name": "004-ready___.png",
+  "bad": [],
+  "words": 23,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Start the clock.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Start the clock."
+   ]
+  }
+ },
+ {
+  "tag": "door|0-0-find|0-0-0|",
+  "name": "005-door_0-0-find_0-0-0_.png",
+  "bad": [],
+  "words": 17,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Find every pattern these two switches can make.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click a switch",
+   "steps": [
+    "Click a switch. Its lamp goes on or off.",
+    "Make a pattern that is not in your list.",
+    "The faint lamps show one you have not made."
+   ]
+  }
+ },
+ {
+  "tag": "door|0-0-find|0-0-1|",
+  "name": "006-door_0-0-find_0-0-1_.png",
+  "bad": [],
+  "words": 7,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|0-1-ask|0-1-0a|",
+  "name": "007-door_0-1-ask_0-1-0a_.png",
+  "bad": [],
+  "words": 15,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Answer the question.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Read the question at the top.",
+    "Click the answer you think is right."
+   ]
+  }
+ },
+ {
+  "tag": "door|0-1-ask|0-1-0b|",
+  "name": "008-door_0-1-ask_0-1-0b_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the answers. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the answers.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|0-2-find|0-2-0|",
+  "name": "009-door_0-2-find_0-2-0_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Find every pattern these three switches can make.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click a switch",
+   "steps": [
+    "Click a switch. Its lamp goes on or off.",
+    "Make a pattern that is not in your list.",
+    "The faint lamps show one you have not made."
+   ]
+  }
+ },
+ {
+  "tag": "door|0-2-find|0-2-1|",
+  "name": "010-door_0-2-find_0-2-1_.png",
+  "bad": [],
+  "words": 7,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|0-3-ask|0-3-0a|",
+  "name": "011-door_0-3-ask_0-3-0a_.png",
+  "bad": [],
+  "words": 15,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Answer the question.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Read the question at the top.",
+    "Click the answer you think is right."
+   ]
+  }
+ },
+ {
+  "tag": "door|0-3-ask|0-3-0b|",
+  "name": "012-door_0-3-ask_0-3-0b_.png",
+  "bad": [],
+  "words": 11,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the answers. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the answers.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|0-4-open|0-4-|",
+  "name": "013-door_0-4-open_0-4-_.png",
+  "bad": [],
+  "words": 19,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Go to Door 2.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the lines.",
+    "Click Go to Door 2."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-0-learn|1-0-0|",
+  "name": "014-door_1-0-learn_1-0-0_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Turn on one lamp at a time. Find what each lamp is worth.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click a switch",
+   "steps": [
+    "Turn every lamp off.",
+    "Turn on one lamp. Read the total.",
+    "Do the same for each lamp."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-0-learn|1-0-1|",
+  "name": "015-door_1-0-learn_1-0-1_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-1-ask|1-1-0a|",
+  "name": "016-door_1-1-ask_1-1-0a_.png",
+  "bad": [],
+  "words": 17,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Answer the question.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Read the question at the top.",
+    "Click the answer you think is right."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-1-ask|1-1-0b|",
+  "name": "017-door_1-1-ask_1-1-0b_.png",
+  "bad": [],
+  "words": 13,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the answers. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the answers.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-2-make|1-2-0|",
+  "name": "018-door_1-2-make_1-2-0_.png",
+  "bad": [],
+  "words": 17,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps add up to 6. Then try the lock.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Click switches to turn lamps on.",
+    "Watch the total until it says 6.",
+    "Click Try the lock."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-2-make|1-2-1|",
+  "name": "019-door_1-2-make_1-2-1_.png",
+  "bad": [],
+  "words": 8,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-3-make|1-3-0|",
+  "name": "020-door_1-3-make_1-3-0_.png",
+  "bad": [],
+  "words": 17,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps add up to 11. Then try the lock.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Click switches to turn lamps on.",
+    "Watch the total until it says 11.",
+    "Click Try the lock."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-3-make|1-3-1|",
+  "name": "021-door_1-3-make_1-3-1_.png",
+  "bad": [],
+  "words": 9,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-4-make|1-4-0|",
+  "name": "022-door_1-4-make_1-4-0_.png",
+  "bad": [],
+  "words": 23,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps add up to 26. Then try the lock.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Start with the biggest lamp that fits in 26.",
+    "Add smaller lamps until you reach 26.",
+    "Your lamps add up to 0 now."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-4-make|1-4-1|",
+  "name": "023-door_1-4-make_1-4-1_.png",
+  "bad": [],
+  "words": 9,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-5-make|1-5-0|",
+  "name": "024-door_1-5-make_1-5-0_.png",
+  "bad": [],
+  "words": 23,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps add up to 27. Then try the lock.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Start with the biggest lamp that fits in 27.",
+    "Add smaller lamps until you reach 27.",
+    "Your lamps add up to 0 now."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-5-make|1-5-1|",
+  "name": "025-door_1-5-make_1-5-1_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-6-make|1-6-0|",
+  "name": "026-door_1-6-make_1-6-0_.png",
+  "bad": [],
+  "words": 18,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps add up to 15. Then try the lock.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "The lamps are worth 16, 8, 4, 2 and 1.",
+    "Start with the biggest lamp that fits in 15.",
+    "Your lamps add up to 0 now."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-6-make|1-6-1|",
+  "name": "027-door_1-6-make_1-6-1_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-7-read|1-7-0|",
+  "name": "028-door_1-7-read_1-7-0_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Work out the number these lamps make. Type it in.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Type here",
+   "steps": [
+    "Find the lamps that are on.",
+    "Add up their numbers.",
+    "Type the total. Click Try the lock."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-7-read|1-7-1|",
+  "name": "029-door_1-7-read_1-7-1_.png",
+  "bad": [],
+  "words": 8,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-8-read|1-8-0|",
+  "name": "030-door_1-8-read_1-8-0_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Work out the number these lamps make. Type it in.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Type here",
+   "steps": [
+    "Find the lamps that are on.",
+    "Add up their numbers.",
+    "Type the total. Click Try the lock."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-8-read|1-8-1|",
+  "name": "031-door_1-8-read_1-8-1_.png",
+  "bad": [],
+  "words": 9,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-9-read|1-9-0|",
+  "name": "032-door_1-9-read_1-9-0_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Work out the number these lamps make. Type it in.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Type here",
+   "steps": [
+    "Find the lamps that are on.",
+    "Add up their numbers.",
+    "Type the total. Click Try the lock."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-9-read|1-9-1|",
+  "name": "033-door_1-9-read_1-9-1_.png",
+  "bad": [],
+  "words": 12,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|1-10-open|1-10-|",
+  "name": "034-door_1-10-open_1-10-_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Go to Door 3.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the lines.",
+    "Click Go to Door 3."
+   ]
+  }
+ },
+ {
+  "tag": "door|2-0-ask|2-0-0a|",
+  "name": "035-door_2-0-ask_2-0-0a_.png",
+  "bad": [],
+  "words": 23,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Answer the question.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Four lamps make 16 patterns.",
+    "Each extra lamp doubles the patterns.",
+    "Click the smallest number that covers 26 letters."
+   ]
+  }
+ },
+ {
+  "tag": "door|2-0-ask|2-0-0b|",
+  "name": "036-door_2-0-ask_2-0-0b_.png",
+  "bad": [],
+  "words": 16,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the answers. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the answers.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|2-1-crack|2-1-0|",
+  "name": "037-door_2-1-crack_2-1-0_.png",
+  "bad": [],
+  "words": 25,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Work out the secret word. Then try the lock.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Start here",
+   "steps": [
+    "Add up the lamps in one group.",
+    "Find that number in the alphabet below.",
+    "Type its letter in the box under the lamps."
+   ]
+  }
+ },
+ {
+  "tag": "door|2-1-crack|2-1-1|",
+  "name": "038-door_2-1-crack_2-1-1_.png",
+  "bad": [],
+  "words": 7,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|2-2-crack|2-2-0|",
+  "name": "039-door_2-2-crack_2-2-0_.png",
+  "bad": [],
+  "words": 13,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Work out the secret word. Then try the lock.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Start here",
+   "steps": [
+    "Add up the lamps in one group.",
+    "Find that number in the alphabet below.",
+    "Type its letter in the box under the lamps."
+   ]
+  }
+ },
+ {
+  "tag": "door|2-2-crack|2-2-1|",
+  "name": "040-door_2-2-crack_2-2-1_.png",
+  "bad": [],
+  "words": 7,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|2-3-spell|2-3-0|",
+  "name": "041-door_2-3-spell_2-3-0_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps spell OUT. Then try the lock.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Find the letter's number in the alphabet below.",
+    "Turn on lamps that add up to that number.",
+    "Do this for every letter. Then try the lock."
+   ]
+  }
+ },
+ {
+  "tag": "door|2-3-spell|2-3-1|",
+  "name": "042-door_2-3-spell_2-3-1_.png",
+  "bad": [],
+  "words": 7,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|2-4-open|2-4-|",
+  "name": "043-door_2-4-open_2-4-_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Go to Door 4.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the lines.",
+    "Click Go to Door 4."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-0-ask|3-0-0a|",
+  "name": "044-door_3-0-ask_3-0-0a_.png",
+  "bad": [],
+  "words": 17,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Answer the question.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Read the question at the top.",
+    "Click the answer you think is right."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-0-ask|3-0-0b|",
+  "name": "045-door_3-0-ask_3-0-0b_.png",
+  "bad": [],
+  "words": 15,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the answers. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the answers.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-1-make|3-1-0|",
+  "name": "046-door_3-1-make_3-1-0_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps add up to 100. Then try the lock.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Start with the biggest lamp that fits in 100.",
+    "Add smaller lamps until you reach 100.",
+    "Your lamps add up to 0 now."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-1-make|3-1-1|",
+  "name": "047-door_3-1-make_3-1-1_.png",
+  "bad": [],
+  "words": 9,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-2-make|3-2-0|",
+  "name": "048-door_3-2-make_3-2-0_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps add up to 200. Then try the lock.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Start with the biggest lamp that fits in 200.",
+    "Add smaller lamps until you reach 200.",
+    "Your lamps add up to 0 now."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-2-make|3-2-1|",
+  "name": "049-door_3-2-make_3-2-1_.png",
+  "bad": [],
+  "words": 9,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-3-max|3-3-0|",
+  "name": "050-door_3-3-max_3-3-0_.png",
+  "bad": [],
+  "words": 23,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Turn on every lamp. Find the biggest number this lock can make.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Click every switch that is off.",
+    "Read the total when all eight lamps are on."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-3-max|3-3-1|",
+  "name": "051-door_3-3-max_3-3-1_.png",
+  "bad": [],
+  "words": 16,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the two lines under the lock. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the two lines under the lock.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-4-dial|3-4-0|",
+  "name": "052-door_3-4-dial_3-4-0_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the dial. Click the number the needle is on.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Watch where the needle rests.",
+    "Click the number nearest to it."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-4-dial|3-4-1|",
+  "name": "053-door_3-4-dial_3-4-1_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the dial. Click the number the needle is on.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Watch where the needle rests.",
+    "Click the number nearest to it."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-4-dial|3-4-2|",
+  "name": "054-door_3-4-dial_3-4-2_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the dial. Click the number the needle is on.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Watch where the needle rests.",
+    "Click the number nearest to it."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-4-dial|3-4-3|",
+  "name": "055-door_3-4-dial_3-4-3_.png",
+  "bad": [],
+  "words": 23,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read your three readings. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read your three readings.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-5-lamps|3-5-0|",
+  "name": "056-door_3-5-lamps_3-5-0_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the lamps. Click the number they make.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Find the lamps that are on.",
+    "Add up their numbers.",
+    "Click the total."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-5-lamps|3-5-1|",
+  "name": "057-door_3-5-lamps_3-5-1_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the lamps. Click the number they make.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Find the lamps that are on.",
+    "Add up their numbers.",
+    "Click the total."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-5-lamps|3-5-2|",
+  "name": "058-door_3-5-lamps_3-5-2_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the lamps. Click the number they make.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Find the lamps that are on.",
+    "Add up their numbers.",
+    "Click the total."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-5-lamps|3-5-3|",
+  "name": "059-door_3-5-lamps_3-5-3_.png",
+  "bad": [],
+  "words": 19,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read your three readings. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read your three readings.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-6-ask|3-6-0a|",
+  "name": "060-door_3-6-ask_3-6-0a_.png",
+  "bad": [],
+  "words": 11,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Answer the question.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Read the question at the top.",
+    "Click the answer you think is right."
+   ]
+  }
+ },
+ {
+  "tag": "door|3-6-ask|3-6-0b|",
+  "name": "061-door_3-6-ask_3-6-0b_.png",
+  "bad": [],
+  "words": 16,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the answers. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the answers.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "out|||",
+  "name": "062-out___.png",
+  "bad": [],
+  "words": 23,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read your result. Then see what else you can try.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read your result.",
+    "Click See more to try."
+   ]
+  }
+ },
+ {
+  "tag": "x-menu|||",
+  "name": "063-x-menu___.png",
+  "bad": [],
+  "words": 4,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Choose something to try.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Click any box to open it.",
+    "You can come back to this list at any time."
+   ]
+  }
+ },
+ {
+  "tag": "x-menu|10",
+  "name": "064-x-menu_10.png",
+  "bad": [],
+  "words": 4,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Choose something to try.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Click any box to open it.",
+    "You can come back to this list at any time."
+   ]
+  }
+ },
+ {
+  "tag": "x-set|||",
+  "name": "065-x-set___.png",
+  "bad": [],
+  "words": 18,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Choose a word. Do not let the person beside you see.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Click one word.",
+    "Or click Nobody is beside me."
+   ]
+  }
+ },
+ {
+  "tag": "x-set||10|",
+  "name": "066-x-set__10_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Work out the secret word. Then try the lock.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "(ring only)",
+   "steps": [
+    "Add up the lamps in one group.",
+    "Find that number in the alphabet below.",
+    "Type its letter in the box under the lamps."
+   ]
+  }
+ },
+ {
+  "tag": "x-set||11|",
+  "name": "067-x-set__11_.png",
+  "bad": [],
+  "words": 5,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Set another word or go back to the list.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Set another word to go again.",
+    "Or click Back to the list."
+   ]
+  }
+ },
+ {
+  "tag": "x-menu|9",
+  "name": "068-x-menu_9.png",
+  "bad": [],
+  "words": 4,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Choose something to try.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Click any box to open it.",
+    "You can come back to this list at any time."
+   ]
+  }
+ },
+ {
+  "tag": "x-speed|||",
+  "name": "069-x-speed___.png",
+  "bad": [],
+  "words": 19,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click Start when you are ready.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Start."
+   ]
+  }
+ },
+ {
+  "tag": "x-speed||run|",
+  "name": "070-x-speed__run_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps add up to the number.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Click switches until the lamps add up to the number.",
+    "The lock opens by itself."
+   ]
+  }
+ },
+ {
+  "tag": "x-menu|8",
+  "name": "071-x-menu_8.png",
+  "bad": [],
+  "words": 4,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Choose something to try.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Click any box to open it.",
+    "You can come back to this list at any time."
+   ]
+  }
+ },
+ {
+  "tag": "x-pic||00|",
+  "name": "072-x-pic__00_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Set each row of lamps to the number beside it.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "(ring only)",
+   "steps": [
+    "Read the number beside a row.",
+    "Turn on lamps in that row to make it.",
+    "The numbers along the top show each lamp's worth."
+   ]
+  }
+ },
+ {
+  "tag": "x-pic||01|",
+  "name": "073-x-pic__01_.png",
+  "bad": [],
+  "words": 9,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Look at your picture. Then try another or go back.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Try another picture.",
+    "Or click Back to the list."
+   ]
+  }
+ },
+ {
+  "tag": "x-menu|7",
+  "name": "074-x-menu_7.png",
+  "bad": [],
+  "words": 4,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Choose something to try.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Click any box to open it.",
+    "You can come back to this list at any time."
+   ]
+  }
+ },
+ {
+  "tag": "x-colour||00|",
+  "name": "075-x-colour__00_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make your colour match the one on the left.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Click the switches. Watch your colour change.",
+    "More red lamps on means more red.",
+    "Make it the same as the colour on the left."
+   ]
+  }
+ },
+ {
+  "tag": "x-colour||01|",
+  "name": "076-x-colour__01_.png",
+  "bad": [],
+  "words": 1,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Then click Next colour.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Next colour."
+   ]
+  }
+ },
+ {
+  "tag": "x-colour||10|",
+  "name": "077-x-colour__10_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make your colour match the one on the left.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Click the switches. Watch your colour change.",
+    "More red lamps on means more red.",
+    "Make it the same as the colour on the left."
+   ]
+  }
+ },
+ {
+  "tag": "x-colour||11|",
+  "name": "078-x-colour__11_.png",
+  "bad": [],
+  "words": 1,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Then click Next colour.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Next colour."
+   ]
+  }
+ },
+ {
+  "tag": "x-colour||20|",
+  "name": "079-x-colour__20_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make your colour match the one on the left.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Click the switches. Watch your colour change.",
+    "More red lamps on means more red.",
+    "Make it the same as the colour on the left."
+   ]
+  }
+ },
+ {
+  "tag": "x-colour||21|",
+  "name": "080-x-colour__21_.png",
+  "bad": [],
+  "words": 1,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Then click Next colour.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Next colour."
+   ]
+  }
+ },
+ {
+  "tag": "x-colour||30|",
+  "name": "081-x-colour__30_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make your colour match the one on the left.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Click the switches. Watch your colour change.",
+    "More red lamps on means more red.",
+    "Make it the same as the colour on the left."
+   ]
+  }
+ },
+ {
+  "tag": "x-colour||31|",
+  "name": "082-x-colour__31_.png",
+  "bad": [],
+  "words": 1,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Then click Next colour.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Next colour."
+   ]
+  }
+ },
+ {
+  "tag": "x-colour||40|",
+  "name": "083-x-colour__40_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make your colour match the one on the left.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click the switches",
+   "steps": [
+    "Click the switches. Watch your colour change.",
+    "More red lamps on means more red.",
+    "Make it the same as the colour on the left."
+   ]
+  }
+ },
+ {
+  "tag": "x-colour||41|",
+  "name": "084-x-colour__41_.png",
+  "bad": [],
+  "words": 1,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Then click Next colour.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Next colour."
+   ]
+  }
+ },
+ {
+  "tag": "x-colour|||",
+  "name": "085-x-colour___.png",
+  "bad": [],
+  "words": 21,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Then play again or go back.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Play again.",
+    "Or click Back to the list."
+   ]
+  }
+ },
+ {
+  "tag": "x-menu|6",
+  "name": "086-x-menu_6.png",
+  "bad": [],
+  "words": 4,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Choose something to try.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Click any box to open it.",
+    "You can come back to this list at any time."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||00|",
+  "name": "087-x-big__00_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click the row of lamps that makes the bigger number.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click a row",
+   "steps": [
+    "Find the lamp furthest to the left in each row.",
+    "A lamp further left is worth more.",
+    "Click the row you think is bigger."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||01|",
+  "name": "088-x-big__01_.png",
+  "bad": [],
+  "words": 6,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next round.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next round."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||10|",
+  "name": "089-x-big__10_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click the row of lamps that makes the bigger number.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click a row",
+   "steps": [
+    "Find the lamp furthest to the left in each row.",
+    "A lamp further left is worth more.",
+    "Click the row you think is bigger."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||11|",
+  "name": "090-x-big__11_.png",
+  "bad": [],
+  "words": 6,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next round.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next round."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||20|",
+  "name": "091-x-big__20_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click the row of lamps that makes the bigger number.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click a row",
+   "steps": [
+    "Find the lamp furthest to the left in each row.",
+    "A lamp further left is worth more.",
+    "Click the row you think is bigger."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||21|",
+  "name": "092-x-big__21_.png",
+  "bad": [],
+  "words": 6,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next round.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next round."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||30|",
+  "name": "093-x-big__30_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click the row of lamps that makes the bigger number.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click a row",
+   "steps": [
+    "Find the lamp furthest to the left in each row.",
+    "A lamp further left is worth more.",
+    "Click the row you think is bigger."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||31|",
+  "name": "094-x-big__31_.png",
+  "bad": [],
+  "words": 6,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next round.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next round."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||40|",
+  "name": "095-x-big__40_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click the row of lamps that makes the bigger number.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click a row",
+   "steps": [
+    "Find the lamp furthest to the left in each row.",
+    "A lamp further left is worth more.",
+    "Click the row you think is bigger."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||41|",
+  "name": "096-x-big__41_.png",
+  "bad": [],
+  "words": 6,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next round.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next round."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||50|",
+  "name": "097-x-big__50_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click the row of lamps that makes the bigger number.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click a row",
+   "steps": [
+    "Find the lamp furthest to the left in each row.",
+    "A lamp further left is worth more.",
+    "Click the row you think is bigger."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||51|",
+  "name": "098-x-big__51_.png",
+  "bad": [],
+  "words": 6,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next round.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next round."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||60|",
+  "name": "099-x-big__60_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click the row of lamps that makes the bigger number.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click a row",
+   "steps": [
+    "Find the lamp furthest to the left in each row.",
+    "A lamp further left is worth more.",
+    "Click the row you think is bigger."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||61|",
+  "name": "100-x-big__61_.png",
+  "bad": [],
+  "words": 6,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next round.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next round."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||70|",
+  "name": "101-x-big__70_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click the row of lamps that makes the bigger number.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click a row",
+   "steps": [
+    "Find the lamp furthest to the left in each row.",
+    "A lamp further left is worth more.",
+    "Click the row you think is bigger."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||71|",
+  "name": "102-x-big__71_.png",
+  "bad": [],
+  "words": 6,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next round.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next round."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||80|",
+  "name": "103-x-big__80_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click the row of lamps that makes the bigger number.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click a row",
+   "steps": [
+    "Find the lamp furthest to the left in each row.",
+    "A lamp further left is worth more.",
+    "Click the row you think is bigger."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||81|",
+  "name": "104-x-big__81_.png",
+  "bad": [],
+  "words": 6,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next round.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next round."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||90|",
+  "name": "105-x-big__90_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click the row of lamps that makes the bigger number.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click a row",
+   "steps": [
+    "Find the lamp furthest to the left in each row.",
+    "A lamp further left is worth more.",
+    "Click the row you think is bigger."
+   ]
+  }
+ },
+ {
+  "tag": "x-big||91|",
+  "name": "106-x-big__91_.png",
+  "bad": [],
+  "words": 6,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click See my score.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click See my score."
+   ]
+  }
+ },
+ {
+  "tag": "x-big|||",
+  "name": "107-x-big___.png",
+  "bad": [],
+  "words": 21,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read your score. Then play again or go back.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Play again to beat your score.",
+    "Or click Back to the list."
+   ]
+  }
+ },
+ {
+  "tag": "x-menu|5",
+  "name": "108-x-menu_5.png",
+  "bad": [],
+  "words": 4,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Choose something to try.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Click any box to open it.",
+    "You can come back to this list at any time."
+   ]
+  }
+ },
+ {
+  "tag": "x-name|||",
+  "name": "109-x-name___.png",
+  "bad": [],
+  "words": 15,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Type a word of up to ten letters.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Type here",
+   "steps": [
+    "Click in the box.",
+    "Type any word. Watch the lamps."
+   ]
+  }
+ },
+ {
+  "tag": "x-menu|4",
+  "name": "110-x-menu_4.png",
+  "bad": [],
+  "words": 4,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Choose something to try.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Click any box to open it.",
+    "You can come back to this list at any time."
+   ]
+  }
+ },
+ {
+  "tag": "x-riddle||00|",
+  "name": "111-x-riddle__00_.png",
+  "bad": [],
+  "words": 19,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Type a letter under every group of lamps. Then click Check.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "(ring only)",
+   "steps": [
+    "Add up the lamps in one group.",
+    "Find that number in the alphabet below.",
+    "Type its letter under that group. Do every group."
+   ]
+  }
+ },
+ {
+  "tag": "x-riddle||01|",
+  "name": "112-x-riddle__01_.png",
+  "bad": [],
+  "words": 5,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next riddle.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next riddle."
+   ]
+  }
+ },
+ {
+  "tag": "x-riddle||10|",
+  "name": "113-x-riddle__10_.png",
+  "bad": [],
+  "words": 17,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Type a letter under every group of lamps. Then click Check.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "(ring only)",
+   "steps": [
+    "Add up the lamps in one group.",
+    "Find that number in the alphabet below.",
+    "Type its letter under that group. Do every group."
+   ]
+  }
+ },
+ {
+  "tag": "x-riddle||11|",
+  "name": "114-x-riddle__11_.png",
+  "bad": [],
+  "words": 5,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next riddle.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next riddle."
+   ]
+  }
+ },
+ {
+  "tag": "x-riddle||20|",
+  "name": "115-x-riddle__20_.png",
+  "bad": [],
+  "words": 18,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Type a letter under every group of lamps. Then click Check.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "(ring only)",
+   "steps": [
+    "Add up the lamps in one group.",
+    "Find that number in the alphabet below.",
+    "Type its letter under that group. Do every group."
+   ]
+  }
+ },
+ {
+  "tag": "x-riddle||21|",
+  "name": "116-x-riddle__21_.png",
+  "bad": [],
+  "words": 5,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next riddle.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next riddle."
+   ]
+  }
+ },
+ {
+  "tag": "x-riddle||30|",
+  "name": "117-x-riddle__30_.png",
+  "bad": [],
+  "words": 17,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Type a letter under every group of lamps. Then click Check.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "(ring only)",
+   "steps": [
+    "Add up the lamps in one group.",
+    "Find that number in the alphabet below.",
+    "Type its letter under that group. Do every group."
+   ]
+  }
+ },
+ {
+  "tag": "x-riddle||31|",
+  "name": "118-x-riddle__31_.png",
+  "bad": [],
+  "words": 5,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Done.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Done."
+   ]
+  }
+ },
+ {
+  "tag": "x-riddle|||",
+  "name": "119-x-riddle___.png",
+  "bad": [],
+  "words": 19,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Then play again or go back.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Play again.",
+    "Or click Back to the list."
+   ]
+  }
+ },
+ {
+  "tag": "x-menu|3",
+  "name": "120-x-menu_3.png",
+  "bad": [],
+  "words": 4,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Choose something to try.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Click any box to open it.",
+    "You can come back to this list at any time."
+   ]
+  }
+ },
+ {
+  "tag": "x-draw||0|",
+  "name": "121-x-draw__0_.png",
+  "bad": [],
+  "words": 25,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click squares to draw your own picture.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click squares",
+   "steps": [
+    "Click a square to turn it on.",
+    "Click it again to turn it off.",
+    "Watch the number beside that row change."
+   ]
+  }
+ },
+ {
+  "tag": "x-draw||1|",
+  "name": "122-x-draw__1_.png",
+  "bad": [],
+  "words": 25,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click squares to draw your own picture.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "(ring only)",
+   "steps": [
+    "Click a square to turn it on.",
+    "Click it again to turn it off.",
+    "Watch the number beside that row change."
+   ]
+  }
+ },
+ {
+  "tag": "x-menu|2",
+  "name": "123-x-menu_2.png",
+  "bad": [],
+  "words": 4,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Choose something to try.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Click any box to open it.",
+    "You can come back to this list at any time."
+   ]
+  }
+ },
+ {
+  "tag": "x-double||00|",
+  "name": "124-x-double__00_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Work out the new number. Type it, then click Check.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Type here",
+   "steps": [
+    "Add up the lamps to find the number now.",
+    "Each lamp will be worth twice as much.",
+    "Type the new number. Click Check."
+   ]
+  }
+ },
+ {
+  "tag": "x-double||01|",
+  "name": "125-x-double__01_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next round.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next round."
+   ]
+  }
+ },
+ {
+  "tag": "x-double||10|",
+  "name": "126-x-double__10_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Work out the new number. Type it, then click Check.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Type here",
+   "steps": [
+    "Add up the lamps to find the number now.",
+    "Each lamp will be worth twice as much.",
+    "Type the new number. Click Check."
+   ]
+  }
+ },
+ {
+  "tag": "x-double||11|",
+  "name": "127-x-double__11_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next round.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next round."
+   ]
+  }
+ },
+ {
+  "tag": "x-double||20|",
+  "name": "128-x-double__20_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Work out the new number. Type it, then click Check.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Type here",
+   "steps": [
+    "Add up the lamps to find the number now.",
+    "Each lamp will be worth twice as much.",
+    "Type the new number. Click Check."
+   ]
+  }
+ },
+ {
+  "tag": "x-double||21|",
+  "name": "129-x-double__21_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next round.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next round."
+   ]
+  }
+ },
+ {
+  "tag": "x-double||30|",
+  "name": "130-x-double__30_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Work out the new number. Type it, then click Check.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Type here",
+   "steps": [
+    "Add up the lamps to find the number now.",
+    "Each lamp will be worth twice as much.",
+    "Type the new number. Click Check."
+   ]
+  }
+ },
+ {
+  "tag": "x-double||31|",
+  "name": "131-x-double__31_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next round.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next round."
+   ]
+  }
+ },
+ {
+  "tag": "x-double||40|",
+  "name": "132-x-double__40_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Work out the new number. Type it, then click Check.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Type here",
+   "steps": [
+    "Add up the lamps to find the number now.",
+    "Each lamp will be worth twice as much.",
+    "Type the new number. Click Check."
+   ]
+  }
+ },
+ {
+  "tag": "x-double||41|",
+  "name": "133-x-double__41_.png",
+  "bad": [],
+  "words": 10,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Done.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Done."
+   ]
+  }
+ },
+ {
+  "tag": "x-double|||",
+  "name": "134-x-double___.png",
+  "bad": [],
+  "words": 17,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Then play again or go back.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Play again.",
+    "Or click Back to the list."
+   ]
+  }
+ },
+ {
+  "tag": "x-menu|1",
+  "name": "135-x-menu_1.png",
+  "bad": [],
+  "words": 4,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Choose something to try.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Click any box to open it.",
+    "You can come back to this list at any time."
+   ]
+  }
+ },
+ {
+  "tag": "x-flip||00|",
+  "name": "136-x-flip__00_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps add up to 12.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "(ring only)",
+   "steps": [
+    "Each switch flips the lamps beside it too.",
+    "Click the switch with the ring round it.",
+    "The ring moves on. Click each switch it marks."
+   ]
+  }
+ },
+ {
+  "tag": "x-flip||01|",
+  "name": "137-x-flip__01_.png",
+  "bad": [],
+  "words": 9,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next puzzle.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next puzzle."
+   ]
+  }
+ },
+ {
+  "tag": "x-flip||10|",
+  "name": "138-x-flip__10_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps add up to 9.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "(ring only)",
+   "steps": [
+    "Each switch flips the lamps beside it too.",
+    "Click the switch with the ring round it.",
+    "The ring moves on. Click each switch it marks."
+   ]
+  }
+ },
+ {
+  "tag": "x-flip||11|",
+  "name": "139-x-flip__11_.png",
+  "bad": [],
+  "words": 9,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next puzzle.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next puzzle."
+   ]
+  }
+ },
+ {
+  "tag": "x-flip||20|",
+  "name": "140-x-flip__20_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps add up to 10.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "(ring only)",
+   "steps": [
+    "Each switch flips the lamps beside it too.",
+    "Click the switch with the ring round it.",
+    "The ring moves on. Click each switch it marks."
+   ]
+  }
+ },
+ {
+  "tag": "x-flip||21|",
+  "name": "141-x-flip__21_.png",
+  "bad": [],
+  "words": 9,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next puzzle.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next puzzle."
+   ]
+  }
+ },
+ {
+  "tag": "x-flip||30|",
+  "name": "142-x-flip__30_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps add up to 21.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Each switch flips the lamps beside it too.",
+    "Click the switch with the ring round it.",
+    "The ring moves on. Click each switch it marks."
+   ]
+  }
+ },
+ {
+  "tag": "x-flip||31|",
+  "name": "143-x-flip__31_.png",
+  "bad": [],
+  "words": 9,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Next puzzle.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Next puzzle."
+   ]
+  }
+ },
+ {
+  "tag": "x-flip||40|",
+  "name": "144-x-flip__40_.png",
+  "bad": [],
+  "words": 22,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Make the lamps add up to 45.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "(ring only)",
+   "steps": [
+    "Each switch flips the lamps beside it too.",
+    "Click the switch with the ring round it.",
+    "The ring moves on. Click each switch it marks."
+   ]
+  }
+ },
+ {
+  "tag": "x-flip||41|",
+  "name": "145-x-flip__41_.png",
+  "bad": [],
+  "words": 9,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the lamps. Then click Done.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the lamps.",
+    "Click Done."
+   ]
+  }
+ },
+ {
+  "tag": "x-flip|||",
+  "name": "146-x-flip___.png",
+  "bad": [],
+  "words": 13,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read this. Then play again or go back.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Click Play again.",
+    "Or click Back to the list."
+   ]
+  }
+ },
+ {
+  "tag": "x-menu|all-done",
+  "name": "147-x-menu_all-done.png",
+  "bad": [],
+  "words": 4,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Choose something to try.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Click any box to open it.",
+    "You can come back to this list at any time."
+   ]
+  }
+ },
+ {
+  "tag": "e-q||0a|",
+  "name": "148-e-q__0a_.png",
+  "bad": [],
+  "words": 9,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Answer five questions about today.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Read the question at the top.",
+    "Click the answer you think is right."
+   ]
+  }
+ },
+ {
+  "tag": "e-q||0b|",
+  "name": "149-e-q__0b_.png",
+  "bad": [],
+  "words": 1,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the answers. Then click Next question.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the answers.",
+    "Click Next question."
+   ]
+  }
+ },
+ {
+  "tag": "e-q||1a|",
+  "name": "150-e-q__1a_.png",
+  "bad": [],
+  "words": 12,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Answer five questions about today.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Read the question at the top.",
+    "Click the answer you think is right."
+   ]
+  }
+ },
+ {
+  "tag": "e-q||1b|",
+  "name": "151-e-q__1b_.png",
+  "bad": [],
+  "words": 1,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the answers. Then click Next question.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the answers.",
+    "Click Next question."
+   ]
+  }
+ },
+ {
+  "tag": "e-q||2a|",
+  "name": "152-e-q__2a_.png",
+  "bad": [],
+  "words": 19,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Answer five questions about today.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Read the question at the top.",
+    "Click the answer you think is right."
+   ]
+  }
+ },
+ {
+  "tag": "e-q||2b|",
+  "name": "153-e-q__2b_.png",
+  "bad": [],
+  "words": 1,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the answers. Then click Next question.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the answers.",
+    "Click Next question."
+   ]
+  }
+ },
+ {
+  "tag": "e-q||3a|",
+  "name": "154-e-q__3a_.png",
+  "bad": [],
+  "words": 11,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Answer five questions about today.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Read the question at the top.",
+    "Click the answer you think is right."
+   ]
+  }
+ },
+ {
+  "tag": "e-q||3b|",
+  "name": "155-e-q__3b_.png",
+  "bad": [],
+  "words": 1,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the answers. Then click Next question.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the answers.",
+    "Click Next question."
+   ]
+  }
+ },
+ {
+  "tag": "e-q||4a|",
+  "name": "156-e-q__4a_.png",
+  "bad": [],
+  "words": 20,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Answer five questions about today.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Read the question at the top.",
+    "Click the answer you think is right."
+   ]
+  }
+ },
+ {
+  "tag": "e-q||4b|",
+  "name": "157-e-q__4b_.png",
+  "bad": [],
+  "words": 1,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read the line under the answers. Then click Next.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Read the line under the answers.",
+    "Click Next."
+   ]
+  }
+ },
+ {
+  "tag": "e-felt|||",
+  "name": "158-e-felt___.png",
+  "bad": [],
+  "words": 9,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Click one answer on each line. Then click Finish.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "(ring only)",
+   "steps": [
+    "Click one answer on each line.",
+    "Click Finish."
+   ]
+  }
+ },
+ {
+  "tag": "e-done|||",
+  "name": "159-e-done___.png",
+  "bad": [],
+  "words": 23,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read your result. Then try something more.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "You are done. Everything is saved.",
+    "Click See more to try."
+   ]
+  }
+ },
+ {
+  "tag": "late|jumped",
+  "name": "160-late_jumped.png",
+  "bad": [],
+  "words": 9,
+  "quiz": true,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Answer five questions about today.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Choose one",
+   "steps": [
+    "Read the question at the top.",
+    "Click the answer you think is right."
+   ]
+  }
+ },
+ {
+  "tag": "late|e-done",
+  "name": "161-late_e-done.png",
+  "bad": [],
+  "words": 26,
+  "quiz": false,
+  "long": [],
+  "helpOK": true,
+  "clip": [],
+  "job": "Your job now: Read your result. Then go back to where you were.",
+  "scrollH": 520,
+  "hOver": false,
+  "help": {
+   "bad": [],
+   "tag": "Click this",
+   "steps": [
+    "Your answers are saved.",
+    "Click Back to where I was."
+   ]
+  }
+ }
+]
