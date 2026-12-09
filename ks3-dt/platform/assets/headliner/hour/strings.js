@@ -331,7 +331,7 @@
   "prepare": [
     {
       "title": "Nothing to print",
-      "text": "Each pupil needs the link, signed in with the school account, and headphones if they have them. The deck is optional."
+      "text": "Each pupil needs the link, signed in with the school account, and headphones if they have them. Put the slide deck on the board before the class starts."
     },
     {
       "title": "Do not give away the story",

@@ -179,7 +179,7 @@ window.S.brief = {
   "prepare": [
     {
       "title": "Nothing to print",
-      "text": "Each pupil needs the lesson link and their school account to sign in. Headphones help, if pupils have them. The slide deck for the board is optional."
+      "text": "Each pupil needs the lesson link and their school account to sign in. Headphones help, if pupils have them. Put the slide deck on the board before the class starts."
     },
     {
       "title": "Do not give away the story",
