@@ -55,7 +55,7 @@ const puppeteer = require('puppeteer'), path = require('path'), fs = require('fs
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k + '=')); return m ? m.slice(k.length + 3) : d; };
 const ROOT = path.resolve(__dirname, '../../..'), KS3 = path.join(ROOT, 'ks3-dt'), PORT = +arg('port', 8879);
 const CONTROL = process.env.CONTROL === '1', ONLY = arg('only', ''), CONTROL_REF = process.env.CONTROL_REF || 'origin/main';
-const FRAME = new Set(['operation', 'rescue', 'twolights', 'search', 'headliner', 'nightdesk', 'see']);
+const FRAME = new Set(['operation', 'rescue', 'twolights', 'search', 'headliner', 'nightdesk', 'see', 'hour']);
 const EXEMPT = new Set(['operation']); /* J1 L6 V2 (V95) replaces this hour; its build gate holds it */
 const MAXW = 25, MAXS = 14;
 const sleep = ms => new Promise(r => setTimeout(r, ms));

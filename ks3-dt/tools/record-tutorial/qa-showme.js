@@ -20,7 +20,7 @@ const ROOT = path.resolve(__dirname, '../../..'), KS3 = path.join(ROOT, 'ks3-dt'
 let SAW_STRIP = false;   /* did this lesson draw a job line? (CONTROL repair, 26 Nov) */
 const CONTROL = process.env.CONTROL === '1', ONLY = arg('only', '');
 const REPORT = process.env.REPORT ? [] : null;   // REPORT=file.json: what each part rings, for a human look
-const FRAME = new Set(['operation', 'rescue', 'twolights', 'search', 'headliner', 'nightdesk', 'see']);
+const FRAME = new Set(['operation', 'rescue', 'twolights', 'search', 'headliner', 'nightdesk', 'see', 'hour']);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const words = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 let PASS = 0; const FAILS = []; let ENGINE_FAILS = 0, ENGINE_ALL = 0;

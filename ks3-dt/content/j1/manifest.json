@@ -124,9 +124,10 @@
    "tagline": "Everything is 1s and 0s. Everything.",
    "block": "b3",
    "icon": "🔢",
-   "status": "soon",
+   "status": "ready",
    "coverSuitability": "ok",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j1/lessons/j1-07.json"
   },
   {
    "id": "j1-08",

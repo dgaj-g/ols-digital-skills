@@ -12877,4 +12877,52 @@
     }
   };
 
+  /* V117 (J1 L7): one engine for every lesson page built on the kit shell (assets/<name>/hour.html).
+     Same talk as the see engine, with three changes: the page comes from config.page (no default),
+     her place is kept in draft[config.key], and a message counts only when it says { hour: 1, lesson: config.lesson }. */
+  Engines.hour = {
+    mount: function (host, chunk, ctx) {
+      var cfg = chunk.config || {}, s = App.state, key = cfg.key;
+      var draft = s.draft = s.draft || {};
+      var who = 0, id = String(s.email || s.name || 'me');
+      for (var i = 0; i < id.length; i++) who = (who * 31 + id.charCodeAt(i)) >>> 0;
+      var place = { who: who.toString(36), words: cfg.words || {} };
+      if (cfg.first) place.first = 1;
+      if (draft[key]) place.saved = JSON.parse(JSON.stringify(draft[key]));
+      var rst = Number((s.resets || {})[String((ctx.lessonEntry || {}).num)] || 0);
+      if (rst) place.reset = 1767225600000 + rst * 60000;
+      var wrap = el('<div class="rescue-wrap"><p class="rescue-loading">' + esc(cfg.loading || '') + '</p>' +
+        '<iframe class="rescue-frame see-frame" title="' + esc(chunk.title || 'The lesson') + '" allow="autoplay"></iframe></div>');
+      host.appendChild(wrap);
+      function fit() {
+        if (!wrap.isConnected) { window.removeEventListener('resize', fit); return; }
+        rescueTop(wrap);
+      }
+      fit(); window.addEventListener('resize', fit);
+      var frame = wrap.querySelector('iframe');
+      frame.addEventListener('load', function () { var l = wrap.querySelector('.rescue-loading'); if (l) l.remove(); });
+      var speed = +(new URLSearchParams(location.search).get('speed') || 0), q = speed > 1 && (s.staff || /^localhost$|^127\./.test(location.hostname)) ? '?speed=' + speed : '';
+      frame.src = App.asset(cfg.page) + q + '#' + encodeURIComponent(JSON.stringify(place));
+      var filed = false;
+      function onMsg(e) {
+        if (!frame.isConnected) { window.removeEventListener('message', onMsg); return; }
+        var m = e.data;
+        if (e.source !== frame.contentWindow || !m || m.hour !== 1 || m.lesson !== cfg.lesson) return;
+        if (m.type === 'save' && m.save && !ctx.review) {
+          draft[key] = m.save;
+          ctx.saveEvent({ draft: draft });
+        } else if (m.type === 'end' && !ctx.review && !filed) {
+          filed = true;
+          var felt = [].concat(m.felt || []).slice(0, 3).map(function (v) { v = Number(v); return v >= 0 && v <= 2 ? String(v) : '0'; });
+          var joy = Number(m.enjoy), diff = joy >= 0 && joy <= 2 && m.enjoy !== null && m.enjoy !== undefined ? 'e' + joy : '';
+          App.submitExit({ answers: [].concat(m.answers || []).slice(0, 5).map(Number), selfEval: { conf: felt.join(''), diff: diff, comment: '' } }, function () {});
+        } else if (m.type === 'done') {
+          window.removeEventListener('message', onMsg);
+          ctx.next();
+        }
+      }
+      window.addEventListener('message', onMsg);
+    }
+  };
+
 })(window);
