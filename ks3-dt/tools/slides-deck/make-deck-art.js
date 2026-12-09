@@ -278,6 +278,16 @@ const THEMES = {
     ground: '#0A1C21', panel: '#10292F', accent: '#4FE3B8', accent2: '#E4B824',
     text: '#FFFFFF', dim: '#B9D0D2',
     motif: 'theatre'          /* a heart-monitor trace + the round theatre lamp */
+  },
+  /* J1 LESSON 7 — SWITCHES & SECRETS. The pupil side is a dark room of lamps,
+     each one a bit, on or off. The board wears the same room in the deck's own
+     lamp-room colours, and the micro:bit's grid of lights is that room's
+     motif already: a separate entry so the art sits under this lesson's path. */
+  'j1-07': {
+    name: 'The Lamp Room',
+    ground: '#0B1A1F', panel: '#12272E', accent: '#F2B544', accent2: '#4FE3B8',
+    text: '#FFFFFF', dim: '#B9CDD2',
+    motif: 'led-grid'         /* a grid of lamps, some lit + circuit traces */
   }
 };
 
