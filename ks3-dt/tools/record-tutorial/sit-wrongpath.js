@@ -409,6 +409,21 @@ const LANDMARKS = {
     ['the exit check', '.q-opt, .exit-q', 'c8'],
     ['the closing screen', '.se-row, .se-card, .se-submit', 'c9']
   ],
+  /* J1 Lesson 7 Switches & Secrets (V117): the hour page in its frame; walked by j1l7-save.js */
+  '7': [
+    ['the Do-Now', '.q-opt', '_recap'],
+    ['the switch in the dark', '.sw-one', 'hour-first'],
+    ['What today is about', '.kicker', 'hour-first'],
+    ['the Your job now line', '#job', 'hour'],
+    ['the green Stuck? Show me button', '#helpBtn', 'hour'],
+    ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
+    ['the help, open, with its pointer on a control', '#help li, .spot', 'hour'],
+    ['the clock', '#swClock', 'hour'],
+    ['the welcome back screen', '#veil #veilBtn', 'hour'],
+    ['the way to the end questions, on every screen', '#endBtn', 'hour'],
+    ['Back to where I was', '[data-act="back"]', 'hour'],
+    ['the extras, each one refusable', '#stage .tile[data-arg]', 'hour']
+  ],
   'j2-5': [
     ['the hour in its frame', '#hour', 'search'],
     ['the tour, pointing at each part of the screen', '#tourCard #tourText', 'search'],

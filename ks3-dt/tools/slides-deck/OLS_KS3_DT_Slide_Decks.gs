@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-09 from contentVersion 2026-12-07b.
+ * Built 2026-12-09 from contentVersion 2026-12-09a.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -1415,11 +1415,11 @@ var DECKS = {
       "bg": "section",
       "heading": "Door 1 · Switches make patterns",
       "bullets": [
-       "Two switches make four patterns.",
-       "Each extra switch doubles the patterns.",
+       "Each switch is on or off.",
+       "A pattern is one way to set all the switches.",
        "One switch, on or off, is called a bit."
       ],
-      "notes": "WHERE THE CLASS IS: the clock has started and pupils are at the first door.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: three switches make eight patterns. How many will four make?"
+      "notes": "WHERE THE CLASS IS: the clock has started and pupils are at the first door.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: try every way the switches can go. Count the patterns as you find them."
      },
      {
       "kind": "bullets",
@@ -1438,8 +1438,8 @@ var DECKS = {
       "heading": "Door 3 · Lamps are letters",
       "bullets": [
        "Give each letter a number. A is 1, Z is 26.",
-       "Five lamps make 32 patterns.",
-       "That covers all 26 letters."
+       "Read the lamps as a number.",
+       "Then find the letter with that number."
       ],
       "notes": "WHERE THE CLASS IS: pupils who have opened Door 2.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: the same lamps can mean a number or a letter. Turn the lamps into a number, then find its letter."
      },
@@ -1450,9 +1450,9 @@ var DECKS = {
       "bullets": [
        "Eight lamps are one byte.",
        "One byte holds a number from 0 to 255.",
-       "On and off are hard to mix up. Ten numbers on a dial are not."
+       "Send a number down a crackly wire and see what arrives."
       ],
-      "notes": "WHERE THE CLASS IS: pupils who have opened Door 3.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: on a bad wire, on and off still look different. The numbers on a dial get mixed up."
+      "notes": "WHERE THE CLASS IS: pupils who have opened Door 3.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: try the crackly wire on your screen. Watch which way of sending a number gets through."
      }
     ]
    },

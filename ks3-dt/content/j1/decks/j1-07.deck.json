@@ -1,0 +1,146 @@
+{
+ "id": "j1-07.deck",
+ "lesson": "j1-07",
+ "driveFileId": "1Xiuj_Smddw4MV9ZzQnBUyZ_nMcBhZjWIaKQxwPCurJQ",
+ "year": "j1",
+ "theme": {
+  "id": "lamp-room",
+  "name": "The Lamp Room",
+  "ground": "#0B1A1F",
+  "panel": "#12272E",
+  "accent": "#F2B544",
+  "accent2": "#4FE3B8",
+  "text": "#FFFFFF",
+  "dim": "#B9CDD2",
+  "display": "Space Grotesk",
+  "body": "Inter"
+ },
+ "deckName": "KS3 DT · J1 Lesson 7 — Switches & Secrets (Teacher Deck)",
+ "sections": [
+  {
+   "id": "opening",
+   "chunk": "hour-first",
+   "slides": [
+    {
+     "kind": "title",
+     "bg": "title",
+     "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+     "heading": "Switches & Secrets",
+     "sub": "Everything is 1s and 0s. Everything.",
+     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens in the dark with one switch to click. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Today: how a computer stores numbers and words",
+     "bullets": [
+      "A computer is full of tiny switches.",
+      "Each switch is on or off.",
+      "One switch is a bit. Eight switches make a byte."
+     ],
+     "notes": "WHEN: once most of the class has clicked the switch.\n\nSAY: read the three lines aloud. Do not explain them now. The four doors teach them one at a time."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "How the hour runs",
+     "bullets": [
+      "Click one switch on your screen, then answer five warm-up questions.",
+      "Open four locked doors before the 35-minute clock runs out.",
+      "Then try more activities, in any order.",
+      "Last, answer five end questions."
+     ],
+     "notes": "WHEN: before the clock starts.\n\nSAY: a wrong try at a lock costs 15 seconds. If the clock runs out, you lose nothing and you keep going. Stuck? Click Stuck? Show me. It shows you what to do."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Door 1 · Switches make patterns",
+     "bullets": [
+      "Each switch is on or off.",
+      "A pattern is one way to set all the switches.",
+      "One switch, on or off, is called a bit."
+     ],
+     "notes": "WHERE THE CLASS IS: the clock has started and pupils are at the first door.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: try every way the switches can go. Count the patterns as you find them."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Door 2 · Lamps are numbers",
+     "bullets": [
+      "Each lamp is worth a number: 16, 8, 4, 2, 1.",
+      "Add the lamps that are on.",
+      "On, off, on, off, on is 16 + 4 + 1 = 21."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils who have opened Door 1.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: each lamp is worth double the lamp on its right. Add only the lamps that are on."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Door 3 · Lamps are letters",
+     "bullets": [
+      "Give each letter a number. A is 1, Z is 26.",
+      "Read the lamps as a number.",
+      "Then find the letter with that number."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils who have opened Door 2.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: the same lamps can mean a number or a letter. Turn the lamps into a number, then find its letter."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Door 4 · One byte",
+     "bullets": [
+      "Eight lamps are one byte.",
+      "One byte holds a number from 0 to 255.",
+      "Send a number down a crackly wire and see what arrives."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils who have opened Door 3.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: try the crackly wire on your screen. Watch which way of sending a number gets through."
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "More to try",
+     "bullets": [
+      "Set a secret · Speed locks",
+      "Hidden picture · Colours are numbers",
+      "Bigger or smaller · Your word in lamps",
+      "Riddles in lamps · Draw in bytes",
+      "Double it · Tangled switches",
+      "Choose any, in any order. You can go to the end questions at any time."
+     ],
+     "notes": "WHERE THE CLASS IS: the fastest pupils are out of the four doors. Leave this slide up while the rest of the class finishes.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nTHE TEN: Set a secret: lock a word in lamps for the person beside you. Speed locks: open as many locks as you can in 60 seconds. Hidden picture: set eight rows of lamps and a picture appears. Colours are numbers: mix a colour with six switches. Bigger or smaller: two rows of lamps, click the bigger number. Your word in lamps: type a word and see it as bits. Riddles in lamps: four riddles, each answer hidden in lamps. Draw in bytes: draw a picture and see its eight numbers. Double it: the lamps move one place, work out the new number. Tangled switches: five puzzles where each switch flips more than one lamp."
+    }
+   ]
+  },
+  {
+   "id": "closer",
+   "chunk": "exit",
+   "slides": [
+    {
+     "kind": "closer",
+     "bg": "closer",
+     "heading": "Before the bell",
+     "sub": "See you in a fortnight.",
+     "bullets": [
+      "Click Go to the end questions now. It is at the top of every screen.",
+      "Answer the five questions. Then say how it went and if you enjoyed it.",
+      "Everything you did is saved."
+     ],
+     "notes": "WHEN: five minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: ask one pupil what a bit is, and one pupil what a byte is."
+    }
+   ]
+  }
+ ]
+}
