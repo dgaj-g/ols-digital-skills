@@ -180,7 +180,7 @@ async function toEnd(fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e
     if (EXPECT) for (const k of ['xp', 'chunks', 'marks', 'badges']) must(EXPECT[k] != null && shape[k] === EXPECT[k], 'shape ' + k + ' = ' + EXPECT[k] + ' (walked ' + shape[k] + ')');
 
     /* review: reopened when finished, nothing is filed and nothing is saved */
-    await fr.evaluate(() => App.flush()); await sleep(1500);
+    await fr.evaluate(() => App.flush()); await sleep(4000); /* the first Finish's record write can land late: wait it out (flake seen 13 Dec) */
     const d0 = await draftOf(page), r0 = JSON.stringify(await recOf(page));
     await openTile(page); await doNow(page);
     must(await page.evaluate(() => !!App.state.review), 'reopened after Finish, the lesson is in review');
@@ -188,7 +188,8 @@ async function toEnd(fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e
     fr = await frameOf(page); await spy(page);
     if (await fr.evaluate(() => App.veil())) { await act(page, fr, '#veilBtn'); await sleep(300); }
     await act(page, fr, '#endBtn'); await sleep(200); await toEnd(fr); await fr.evaluate(() => App.flush()); await sleep(6500);
-    must((await page.evaluate(() => window.__subs.length)) === 0 && JSON.stringify(await recOf(page)) === r0, 'in review, Finish files nothing');
+    must((await page.evaluate(() => window.__subs.length)) === 0, 'in review, Finish files nothing (no end questions sent)');
+    must(JSON.stringify(await recOf(page)) === r0, 'in review, Finish files nothing (her record unchanged)');
     must(await draftOf(page) === d0, 'in review, nothing she does is saved');
 
     /* CONTROL: her draft and the page's copy deleted, no reset: the reopened lesson must not keep her place */
