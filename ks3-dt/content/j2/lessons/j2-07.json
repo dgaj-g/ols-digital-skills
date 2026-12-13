@@ -1,0 +1,104 @@
+{
+ "id": "j2-07",
+ "num": 7,
+ "year": "j2",
+ "title": "Chart Crimes",
+ "tagline": "You learn how a chart can tell the truth, and how one can mislead you.",
+ "mode": "taught",
+ "type": "story-hour",
+ "durationMin": 60,
+ "objectives": [
+  "Spot the ways a chart can trick people.",
+  "Choose a bar, line or pie chart to suit the numbers.",
+  "Make a chart that tells the truth."
+ ],
+ "exit": {
+  "items": [
+   {
+    "id": "j2x7-1",
+    "stem": "The scale on a bar chart starts at 460, not at 0. What does that do?",
+    "options": [
+     "It makes small gaps look big",
+     "It makes the numbers wrong",
+     "It makes the bars easier to count",
+     "It does nothing to the chart"
+    ]
+   },
+   {
+    "id": "j2x7-2",
+    "stem": "You want to show how a crowd changed hour by hour. Which chart fits best?",
+    "options": [
+     "A line chart",
+     "A pie chart",
+     "Two circles of different sizes",
+     "One bar for the whole day"
+    ]
+   },
+   {
+    "id": "j2x7-3",
+    "stem": "What does a pie chart show best?",
+    "options": [
+     "Parts of one whole",
+     "Change over time",
+     "Very large numbers",
+     "Two lists side by side"
+    ]
+   },
+   {
+    "id": "j2x7-4",
+    "stem": "A chart shows only the last three days of ticket sales. What should you ask?",
+    "options": [
+     "What do the other days show?",
+     "Why is the line not straight?",
+     "Should it be a pie chart?",
+     "Are three days too many?"
+    ]
+   },
+   {
+    "id": "j2x7-5",
+    "stem": "A bar chart shows 50 cups of tea on Saturday and 55 on Sunday. Its scale starts at 0. Is it fair?",
+    "options": [
+     "Yes. The scale starts at 0 and it is labelled.",
+     "No. The bars are nearly the same height.",
+     "No. The scale should start at 50.",
+     "No. A chart needs more than two bars."
+    ]
+   }
+  ]
+ },
+ "_provenance": "Chart Crimes (NEXT3_DESIGN_9DEC/J2_L7/SPEC.md, design complete 9 Dec 2026; the hour is J2_L7/hour.html ported to assets/charts/hour.html). Written by J2_L7/build/write_j2_07.js.",
+ "chunks": [
+  {
+   "id": "hour-first",
+   "engine": "hour",
+   "title": "One chart",
+   "minutes": 2,
+   "config": {
+    "page": "assets/charts/hour.html",
+    "key": "charts",
+    "lesson": "j2-07",
+    "first": 1,
+    "beforeRecap": true,
+    "loading": "Opening the lesson."
+   }
+  },
+  {
+   "id": "hour",
+   "engine": "hour",
+   "title": "Chart Crimes",
+   "minutes": 53,
+   "config": {
+    "page": "assets/charts/hour.html",
+    "key": "charts",
+    "lesson": "j2-07",
+    "loading": "Opening the lesson.",
+    "stretch": {
+     "extras": 10,
+     "refusable": true
+    },
+    "enjoy": 1
+   }
+  }
+ ],
+ "keysEnc": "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"
+}
