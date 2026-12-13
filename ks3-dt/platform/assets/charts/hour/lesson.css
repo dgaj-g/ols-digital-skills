@@ -1,0 +1,146 @@
+/* J2 Lesson 7, Chart Crimes: the lesson's own styles. Loads after shell.css. Every class starts ch- */
+:root { --chh:300px; --paper:#fbf8f1; --ink:#14262d; }
+
+/* two columns: the chart on its paper card, and what she does about it */
+.ch-two { display:grid; grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr); gap:22px; align-items:start; }
+.ch-two.ch-low { grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); }
+.ch-two.ch-wide { grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); }
+.ch-l, .ch-r { min-width:0; }
+.ch-r > .lab:first-child, .ch-r > .kicker:first-child { margin-top:0; }
+.ch-r .lab { margin:8px 0 0; }
+.ch-r .pick { margin:6px 0 4px; }
+
+.ch-paper { background:var(--paper); color:var(--ink); border-radius:12px; padding:10px 14px 8px; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+.ch-strap { font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#5b6b70; border-bottom:2px solid var(--ink); padding-bottom:3px; margin-bottom:5px; }
+.ch-head { font-size:23px; font-weight:900; line-height:1.15; margin:0 0 4px; color:var(--ink); min-height:1.15em; overflow-wrap:anywhere; }
+.ch-chart { min-height:var(--chh); display:flex; align-items:center; justify-content:center; }
+.ch-svg { display:block; width:100%; height:var(--chh); }
+.ch-bar { transition:height .08s, y .08s; }
+.ch-empty { color:#5b6b70; font-size:18px; font-weight:700; text-align:center; margin:0; padding:0 20px; }
+#chMsg { min-height:0; }
+#chMsg .say { margin:8px 0 0; }
+
+/* the real numbers: one strip, names over numbers */
+.ch-table { background:var(--panel); border-radius:12px; padding:7px 12px 8px; margin:0 0 10px; overflow-x:auto; }
+.ch-cap { font-size:14px; font-weight:800; color:var(--amber); letter-spacing:.03em; margin-bottom:3px; }
+.ch-table table { border-collapse:collapse; width:100%; }
+.ch-table th { font-size:14px; font-weight:700; color:var(--dim); text-align:center; padding:1px 6px; white-space:nowrap; }
+.ch-table td { font-size:18px; font-weight:800; color:var(--chalk); text-align:center; padding:1px 6px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.ch-table th + th, .ch-table td + td { border-left:1px solid var(--panel2); }
+
+/* sliders */
+.ch-slide { display:flex; align-items:center; gap:14px; margin:4px 0 2px; }
+.ch-slide input[type=range] { flex:1; min-width:0; height:30px; margin:0; accent-color:#e0862a; cursor:pointer; }
+.ch-r .ch-slide input[type=range] { accent-color:var(--amber); }
+.ch-slide input[type=range]:focus-visible { outline:3px solid #1d6f8c; outline-offset:2px; border-radius:8px; }
+.ch-r .ch-slide input[type=range]:focus-visible { outline-color:#fff; }
+.ch-at { font-size:17px; font-weight:800; white-space:nowrap; min-width:190px; text-align:right; font-variant-numeric:tabular-nums; }
+.ch-at:empty { display:none; }
+.ch-gauge { font-weight:800; color:var(--amber); font-variant-numeric:tabular-nums; }
+
+/* choices */
+.ch-tricks { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.ch-tricks button { text-align:left; font-size:16px; padding:9px 12px; font-weight:700; }
+.ch-hours { gap:8px; }
+.ch-hours button { padding:9px 12px; font-size:17px; font-variant-numeric:tabular-nums; }
+.ch-hours button.off { background:transparent; border:2px dashed var(--dim); color:var(--dim); text-decoration:line-through; padding:7px 10px; opacity:1; }
+.ch-hours button.on:disabled { opacity:.75; }
+.ch-opts { flex-direction:column; align-items:stretch; }
+.ch-opts button { text-align:left; font-weight:700; }
+.ch-ans button { font-size:22px; padding:16px 30px; }
+.ch-tabs { display:flex; gap:4px; flex-wrap:wrap; border-bottom:2px solid var(--panel2); margin-bottom:2px; }
+.ch-tab { background:transparent; color:var(--dim); border-radius:10px 10px 0 0; padding:8px 12px; font-size:16px; border:2px solid transparent; border-bottom:0; }
+.ch-tab.on { background:var(--panel2); color:var(--chalk); }
+.ch-tab.done::after { content:' ✓'; color:var(--green); }
+.ch-type { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ch-type .lab { margin:0; }
+.ch-type input[type=text] { width:110px; text-align:center; }
+
+/* records: what she got, what the readers said */
+.ch-rows { display:grid; gap:8px; max-width:900px; }
+.ch-row { display:grid; grid-template-columns:auto minmax(0, 1fr) auto; gap:14px; align-items:center; background:var(--panel); border-radius:12px; padding:9px 16px; font-size:18px; }
+.ch-row strong { color:var(--amber); white-space:nowrap; }
+.ch-row span { color:var(--chalk); }
+.ch-row em { font-style:normal; font-weight:800; white-space:nowrap; }
+.ch-row em.ok { color:var(--green); } .ch-row em.no { color:var(--amber); }
+.ch-rep .ch-row { grid-template-columns:128px minmax(0, 1fr) 22px; padding:8px 14px; font-size:17px; gap:10px; }
+.ch-rep .ch-row em { font-size:20px; text-align:center; }
+.ch-wait { color:var(--dim) !important; font-style:italic; }
+
+/* the three rules */
+.ch-rules { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+.ch-rule { margin:0; text-align:center; }
+.ch-mini { width:150px; height:100px; background:var(--paper); border-radius:10px; display:block; margin:0 auto 8px; }
+
+/* More to try */
+.ch-hud { display:flex; justify-content:space-between; gap:12px; font-size:20px; font-weight:800; margin-bottom:8px; font-variant-numeric:tabular-nums; }
+.ch-hud span:last-child { color:var(--amber); }
+.ch-stretchbox { display:inline-block; max-width:100%; }
+.ch-stretchbox .ch-chart { min-height:270px; min-width:440px; align-items:flex-end; justify-content:flex-start; }
+.ch-stretch { display:block; background:#fff; border:1px solid #d6cfbf; }
+.ch-own { display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); gap:6px 8px; margin-bottom:6px; }
+.ch-own label { grid-column:1 / -1; font-size:15px; font-weight:800; color:var(--dim); }
+.ch-own input[type=text] { width:100%; box-sizing:border-box; font-size:18px; padding:7px 10px; }
+.ch-own #chT { grid-column:1 / -1; }
+.ch-hide { visibility:hidden; }
+.ch-pic { max-width:440px; margin:0 0 10px; --chh:240px; }
+.ch-pic .ch-head { font-size:18px; }
+
+/* smaller windows */
+body.tight { --chh:250px; }
+body.tight .ch-head { font-size:21px; }
+body.short { --chh:232px; }
+body.short .ch-paper { padding:6px 12px 5px; }
+body.short .ch-strap { font-size:11px; padding-bottom:2px; margin-bottom:3px; }
+body.short .ch-head { font-size:19px; margin-bottom:2px; }
+body.short .ch-table { padding:4px 10px 5px; margin-bottom:6px; }
+body.short .ch-table td { font-size:16px; } body.short .ch-table th, body.short .ch-cap { font-size:13px; }
+body.short .ch-r .lab { font-size:17px; margin-top:4px; }
+body.short .ch-r .pick { margin:4px 0 2px; gap:6px; }
+body.short .pick button { padding:8px 16px; font-size:17px; }
+body.short .ch-tricks button { padding:6px 10px; font-size:15px; }
+body.short .ch-hours button { padding:6px 10px; font-size:16px; } body.short .ch-hours button.off { padding:4px 8px; }
+body.short .ch-tab { padding:5px 10px; font-size:15px; }
+body.short .ch-row { padding:5px 14px; font-size:16px; } body.short .ch-rows { gap:5px; }
+body.short .ch-rep .ch-row { padding:4px 12px; font-size:15px; }
+body.short .ch-mini { width:120px; height:80px; margin-bottom:4px; }
+body.short .ch-slide input[type=range] { height:24px; }
+body.short .ch-at { font-size:16px; }
+body.short .ch-stretchbox .ch-chart { min-height:262px; }
+body.short .ch-own input[type=text] { font-size:16px; padding:4px 8px; } body.short .ch-own { gap:4px 8px; }
+body.short .ch-pic { --chh:200px; margin-bottom:6px; }
+body.short .ch-ans button { font-size:20px; padding:12px 26px; }
+body.short #chMsg .say { margin-top:5px; }
+body.ch-s { --chh:190px; }
+body.ch-s .ch-head { font-size:17px; }
+body.ch-s .ch-tricks button { font-size:14px; padding:5px 9px; }
+body.ch-xs { --chh:150px; }
+body.ch-xs .ch-strap { display:none; }
+body.stack .ch-rules { gap:8px; }
+.ch-r .ch-many th { font-size:13px; padding:1px 3px; } .ch-r .ch-many td { font-size:16px; padding:1px 3px; }
+@media (max-width:1100px) {
+  .ch-two { gap:16px; }
+  .ch-at { min-width:0; font-size:15px; }
+  .ch-table th, .ch-table td { padding:1px 4px; }
+  .ch-table th { font-size:13px; } .ch-table td { font-size:16px; }
+  .ch-r .ch-many { padding-left:6px; padding-right:6px; }
+  .ch-r .ch-many th { font-size:11.5px; padding:1px 2px; } .ch-r .ch-many td { font-size:14.5px; padding:1px 2px; }
+}
+/* a big window: bigger charts, so the screen is not mostly empty */
+@media (min-width:1500px) and (min-height:860px) {
+  main { max-width:1480px; }
+  body { --chh:440px; }
+  .ch-pic { --chh:340px; }
+  .ch-two { gap:30px; }
+  .ch-head { font-size:26px; }
+}
+
+/* a question with a chart: the chart sits beside the answers, so the page stays one window high */
+#stage:has(> .ch-pic) { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr); column-gap:22px; align-items:start; }
+#stage:has(> .ch-pic) > * { grid-column:2; }
+#stage:has(> .ch-pic) > .kicker, #stage:has(> .ch-pic) > .stem { grid-column:1 / -1; }
+#stage:has(> .ch-pic) > .ch-pic { grid-column:1; grid-row-end:span 6; max-width:none; margin:0; }
+body.ch-s .ch-pic { --chh:160px; } body.ch-xs .ch-pic { --chh:124px; }
+
+/* the real numbers under a chart, inside its card (Name the trick) */
+.ch-under { margin:4px 0 0; font-size:13px; font-weight:800; color:var(--ink); line-height:1.25; }

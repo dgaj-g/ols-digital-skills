@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-09 from contentVersion 2026-12-09a.
+ * Built 2026-12-13 from contentVersion 2026-12-13a.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -2941,6 +2941,154 @@ var DECKS = {
    }
   ]
  },
+ "j2-07": {
+  "id": "j2-07.deck",
+  "lesson": "j2-07",
+  "driveFileId": "1hAYXTd5vNyNL21vA730dsSP_f17L_crmKaALq9Zb7DA",
+  "year": "j2",
+  "theme": {
+   "id": "workshop-slate",
+   "name": "The Workshop",
+   "ground": "#1E2630",
+   "panel": "#2B3644",
+   "accent": "#FFC15E",
+   "accent2": "#5FD6B4",
+   "text": "#FFFFFF",
+   "dim": "#C9D4E2",
+   "display": "Bitter",
+   "body": "Inter"
+  },
+  "deckName": "KS3 DT · J2 Lesson 7 — Chart Crimes (Teacher Deck)",
+  "sections": [
+   {
+    "id": "opening",
+    "chunk": "hour-first",
+    "slides": [
+     {
+      "kind": "title",
+      "bg": "title",
+      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+      "heading": "Chart Crimes",
+      "sub": "You learn how a chart can tell the truth, and how one can mislead you.",
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with one chart and a slider to drag. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Today: how a chart can trick you, and how to make an honest one",
+      "bullets": [
+       "A chart can use true numbers and still mislead.",
+       "You learn three tricks to look for.",
+       "You learn three kinds of chart and what each one is for."
+      ],
+      "notes": "WHEN: once most of the class has dragged the slider on the first chart.\n\nSAY: read the three lines aloud. Do not explain them now. The four parts teach them one at a time."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "How the hour runs",
+      "bullets": [
+       "Two minutes on one chart, then five warm-up questions.",
+       "Work through four parts in order. Nothing is timed.",
+       "Then try more activities, in any order.",
+       "Last, answer five end questions."
+      ],
+      "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: nothing in the four parts is timed, and a wrong answer loses you nothing. If an answer is wrong, the screen says so and you try again. If you are stuck, click Stuck? Show me. It shows you what to do."
+     }
+    ]
+   },
+   {
+    "id": "parts",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Spot the trick",
+      "bullets": [
+       "Look at where the scale starts.",
+       "Count what is on the chart against the table.",
+       "Check the shapes are the right size."
+      ],
+      "notes": "WHERE THE CLASS IS: the warm-up questions are done and pupils are judging four newsletter charts.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: check each chart against its table of real numbers. Some charts may be fair."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Make it lie",
+      "bullets": [
+       "A scale that does not start at 0 makes a small gap look big.",
+       "Two bars show 70 and 80. The scale starts at 60.",
+       "The 80 bar looks twice as tall.",
+       "From 0, the two bars are nearly level.",
+       "Hiding some hours on a line chart can change the story."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Spot the trick.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: the numbers on the chart are true. Only the picture is false. That is how a chart lies."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Pick the chart",
+      "bullets": [
+       "Bar: separate things.",
+       "Line: change over time.",
+       "Pie: parts of one whole."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Make it lie.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: ask what the numbers are before you choose. Separate things, change over time, or parts of one whole?"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Make it honest",
+      "bullets": [
+       "An honest chart is the right kind of chart.",
+       "Its scale starts at 0.",
+       "Its title says what it shows, and a label runs up the side.",
+       "Every number is in."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Pick the chart are building their own chart.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: four readers look at your chart. Read what confused them, change your chart and send it again."
+     }
+    ]
+   },
+   {
+    "id": "more",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "More to try",
+      "bullets": [
+       "Spot it fast · Fix the chart · Pie trouble",
+       "Stretch it · Read the scale · Your own chart",
+       "Name the trick · The right headline",
+       "Read the chart · What is missing?",
+       "Choose any, in any order. You can go to the end questions at any time."
+      ],
+      "notes": "WHERE THE CLASS IS: the fastest pupils have finished Make it honest. Leave this slide up while the rest of the class finishes the four parts.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nTHE TEN: Spot it fast: Fair or not fair? Judge charts for 90 seconds. Fix the chart: Three charts that trick people. Put each one right. Pie trouble: A pie chart that adds up to too much. Stretch it: Make one line look steep, then flat. Read the scale: Work out how big the gap really is. Your own chart: Type your own numbers. Draw a fair chart. Name the trick: Six more charts. Say what is wrong with each one. The right headline: Five fair charts. Choose the headline each one backs up. Read the chart: Find numbers on a chart. Type your answers. What is missing?: Four charts. Each one has left something out."
+     }
+    ]
+   },
+   {
+    "id": "closer",
+    "chunk": "exit",
+    "slides": [
+     {
+      "kind": "closer",
+      "bg": "closer",
+      "heading": "Before the bell",
+      "sub": "See you in a fortnight.",
+      "bullets": [
+       "Click Go to the end questions now. It is at the top of every screen.",
+       "Answer the five questions. Then say how it went and if you enjoyed it.",
+       "Everything you did is saved."
+      ],
+      "notes": "WHEN: five minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: when the end questions are done, ask one pupil where they have seen a chart this week. Ask another what they will check first on the next chart they see."
+     }
+    ]
+   }
+  ]
+ },
  "j3-01": {
   "id": "j3-01.deck",
   "lesson": "j3-01",
@@ -4996,6 +5144,7 @@ function createJ2Lesson3Deck() { return createDeck_('j2-03'); }
 function createJ2Lesson4Deck() { return createDeck_('j2-04'); }
 function createJ2Lesson5Deck() { return createDeck_('j2-05'); }
 function createJ2Lesson6Deck() { return createDeck_('j2-06'); }
+function createJ2Lesson7Deck() { return createDeck_('j2-07'); }
 function createJ3Lesson1Deck() { return createDeck_('j3-01'); }
 function createJ3Lesson2Deck() { return createDeck_('j3-02'); }
 function createJ3Lesson3Deck() { return createDeck_('j3-03'); }
@@ -5017,6 +5166,7 @@ function rebuildJ2Lesson3Deck() { return rebuildDeck_('j2-03'); }
 function rebuildJ2Lesson4Deck() { return rebuildDeck_('j2-04'); }
 function rebuildJ2Lesson5Deck() { return rebuildDeck_('j2-05'); }
 function rebuildJ2Lesson6Deck() { return rebuildDeck_('j2-06'); }
+function rebuildJ2Lesson7Deck() { return rebuildDeck_('j2-07'); }
 function rebuildJ3Lesson1Deck() { return rebuildDeck_('j3-01'); }
 function rebuildJ3Lesson2Deck() { return rebuildDeck_('j3-02'); }
 function rebuildJ3Lesson3Deck() { return rebuildDeck_('j3-03'); }
@@ -5118,6 +5268,7 @@ function exportJ2Lesson3Proofs() { return exportDeckProofs_('j2-03'); }
 function exportJ2Lesson4Proofs() { return exportDeckProofs_('j2-04'); }
 function exportJ2Lesson5Proofs() { return exportDeckProofs_('j2-05'); }
 function exportJ2Lesson6Proofs() { return exportDeckProofs_('j2-06'); }
+function exportJ2Lesson7Proofs() { return exportDeckProofs_('j2-07'); }
 function exportJ3Lesson1Proofs() { return exportDeckProofs_('j3-01'); }
 function exportJ3Lesson2Proofs() { return exportDeckProofs_('j3-02'); }
 function exportJ3Lesson3Proofs() { return exportDeckProofs_('j3-03'); }

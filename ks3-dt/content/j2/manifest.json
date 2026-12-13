@@ -118,9 +118,10 @@
    "tagline": "You learn how a chart can tell the truth, and how one can mislead you.",
    "block": "b3",
    "icon": "📉",
-   "status": "soon",
+   "status": "ready",
    "coverSuitability": "ok",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j2/lessons/j2-07.json"
   },
   {
    "id": "j2-08",
