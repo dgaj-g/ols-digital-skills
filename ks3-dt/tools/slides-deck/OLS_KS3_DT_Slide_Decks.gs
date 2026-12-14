@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-13 from contentVersion 2026-12-13a.
+ * Built 2026-12-14 from contentVersion 2026-12-13a.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -4476,6 +4476,153 @@ var DECKS = {
     ]
    }
   ]
+ },
+ "j3-08": {
+  "id": "j3-08.deck",
+  "lesson": "j3-08",
+  "driveFileId": "1g7GUCHDY5Rh0v6xdlIjjmC_InbW2o0SCEqdf5jGNm6A",
+  "year": "j3",
+  "theme": {
+   "id": "control-room",
+   "name": "The Control Room",
+   "ground": "#08090F",
+   "panel": "#14161F",
+   "accent": "#5AA9FF",
+   "accent2": "#FF6EC7",
+   "text": "#FFFFFF",
+   "dim": "#B9C2D6",
+   "display": "IBM Plex Mono",
+   "body": "Inter"
+  },
+  "deckName": "KS3 DT · J3 Lesson 8 — The Intern (Teacher Deck)",
+  "sections": [
+   {
+    "id": "opening",
+    "chunk": "hour-first",
+    "slides": [
+     {
+      "kind": "title",
+      "bg": "title",
+      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+      "heading": "The Intern",
+      "sub": "Today you use AI to help you write code, and learn where it cannot be trusted.",
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a café till the Intern wrote, and one button: Ship it. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Today: AI writes code fast. You check it.",
+      "bullets": [
+       "AI code can look right, sound sure and still be wrong.",
+       "A test is the way to find out.",
+       "You decide what ships."
+      ],
+      "notes": "WHEN: once most of the class has clicked Ship it and seen the customer complain.\n\nSAY: read the three lines aloud. Do not explain them now. The four parts teach them one at a time."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "How the hour runs",
+      "bullets": [
+       "Two minutes on screen, then five warm-up questions.",
+       "Work through four parts in order.",
+       "Then try more activities, in any order.",
+       "Last, answer five end questions."
+      ],
+      "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: nothing in the four parts can be failed. If a test fails or an answer is wrong, the screen says so and you try again. The last part's clock is part of the story: it never stops you. If you are stuck, click Stuck? Show me. It shows you what to do."
+     }
+    ]
+   },
+   {
+    "id": "parts",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Test it",
+      "bullets": [
+       "A test calls the code with values where you already know the answer.",
+       "total(2, 5) should give 7.",
+       "If the code gives something else, the test fails."
+      ],
+      "notes": "WHERE THE CLASS IS: the warm-up questions are done and pupils are running three tests on the café till.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: you know the right answer before you run the code. The test shows whether the code agrees."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "The inbox",
+      "bullets": [
+       "AI code can turn out four ways.",
+       "A red line: it made something up.",
+       "Every test fails: it did the wrong job.",
+       "Some tests fail: one small slip.",
+       "Every test passes."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Test it are testing four pieces of code from the Intern.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: run the tests on each piece and record what you saw. Not every piece is broken."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Your own test",
+      "bullets": [
+       "One passing test proves very little.",
+       "total(2, 2) gives 4 whether the code adds or multiplies.",
+       "Test with values the AI did not try."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished The inbox are writing a test of their own.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: the Intern ran one test and it passed. Choose a value that would catch it out."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Your call",
+      "bullets": [
+       "Test first.",
+       "Then ship it, mend it or send it back.",
+       "Shipping broken code costs the most."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Your own test are running a working day of three tickets.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: every choice costs time on the clock. The clock is part of the story: it never stops you, and you can try the day again."
+     }
+    ]
+   },
+   {
+    "id": "more",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "More to try",
+      "bullets": [
+       "Quick review · Mend it · Made up or real?",
+       "Ask it better · Break it · What will it print?",
+       "Beat the Intern · It sounds sure",
+       "Keep it out · Find the line",
+       "Choose any, in any order. You can go to the end questions at any time."
+      ],
+      "notes": "WHERE THE CLASS IS: the fastest pupils have finished Your call. Leave this slide up while the rest of the class finishes the four parts.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nTHE TEN: Quick review: Does the code do the job? Judge fast for 90 seconds. Mend it: Three broken lines. Type each one right. Made up or real?: Eight list tools. The Intern invented four of them. Ask it better: Choose the request that gets better code. Break it: Find three numbers that make the code fail. What will it print?: Read the code. Say what appears. Beat the Intern: Write the line yourself. The tests judge you. It sounds sure: Guess from its message. Then run the tests. Keep it out: What should never be pasted into an AI tool? Find the line: Longer code. Click the one line that is wrong."
+     }
+    ]
+   },
+   {
+    "id": "closer",
+    "chunk": "exit",
+    "slides": [
+     {
+      "kind": "closer",
+      "bg": "closer",
+      "heading": "Before the bell",
+      "sub": "See you in a fortnight.",
+      "bullets": [
+       "Click Go to the end questions now. It is at the top of every screen.",
+       "Answer the five questions. Then say how it went and if you enjoyed it.",
+       "Everything you did is saved."
+      ],
+      "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: when the end questions are done, ask one pupil where they might use AI to help with code. Ask another what they will do before they trust what it writes."
+     }
+    ]
+   }
+  ]
  }
 };
 var CONSENT = {
@@ -5152,6 +5299,7 @@ function createJ3Lesson4Deck() { return createDeck_('j3-04'); }
 function createJ3Lesson5Deck() { return createDeck_('j3-05'); }
 function createJ3Lesson6Deck() { return createDeck_('j3-06'); }
 function createJ3Lesson7Deck() { return createDeck_('j3-07'); }
+function createJ3Lesson8Deck() { return createDeck_('j3-08'); }
 
 function rebuildLesson1Deck() { return rebuildDeck_('j1-01'); }
 function rebuildLesson2Deck() { return rebuildDeck_('j1-02'); }
@@ -5174,6 +5322,7 @@ function rebuildJ3Lesson4Deck() { return rebuildDeck_('j3-04'); }
 function rebuildJ3Lesson5Deck() { return rebuildDeck_('j3-05'); }
 function rebuildJ3Lesson6Deck() { return rebuildDeck_('j3-06'); }
 function rebuildJ3Lesson7Deck() { return rebuildDeck_('j3-07'); }
+function rebuildJ3Lesson8Deck() { return rebuildDeck_('j3-08'); }
 
 /* ===================== the proofs (DFM 225b, standing) ====================
    A deck is never handed over on the strength of the code that built it. Slide
@@ -5276,6 +5425,7 @@ function exportJ3Lesson4Proofs() { return exportDeckProofs_('j3-04'); }
 function exportJ3Lesson5Proofs() { return exportDeckProofs_('j3-05'); }
 function exportJ3Lesson6Proofs() { return exportDeckProofs_('j3-06'); }
 function exportJ3Lesson7Proofs() { return exportDeckProofs_('j3-07'); }
+function exportJ3Lesson8Proofs() { return exportDeckProofs_('j3-08'); }
 
 /* EVERY PROOF SET IN ONE RUN, and the list is DERIVED from the deck data rather
    than typed. It used to be a hardcoded array of five, which was true on the day

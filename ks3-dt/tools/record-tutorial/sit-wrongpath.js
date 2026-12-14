@@ -111,6 +111,7 @@ const TILE = {
   'j3-6': /Lesson\s*6(?!\d)/i,
   'j3-7': /Lesson\s*7(?!\d)/i,
   'j2-7': /Lesson\s*7(?!\d)/i,
+  'j3-8': /Lesson\s*8(?!\d)/i,
   'j3-4': /Lesson\s*4(?!\d)/i
 };   /* the tile reads "Lesson 5Game Studio" — no space, so \b never fires */
 
@@ -472,6 +473,24 @@ const LANDMARKS = {
     ['the help, open, with its pointer on a control', '#help li, .spot', 'hour'],
     ['a newsletter chart beside its real numbers', '.ch-paper .ch-chart', 'hour'],
     ['the four readers on her own chart', '.ch-rep', 'hour'],
+    ['the welcome back screen', '#veil #veilBtn', 'hour'],
+    ['the way to the end questions, on every screen', '#endBtn', 'hour'],
+    ['Back to where I was', '[data-act="back"]', 'hour'],
+    ['the extras, each one refusable', '#stage .tile[data-arg]', 'hour']
+  ],
+  /* J3 Lesson 8 THE INTERN (V119, 14 Dec 2026): the hour page in its frame; stood on by j3l8-save.js */
+  'j3-8': [
+    ['the Do-Now', '.q-opt', '_recap'],
+    ['the cafe till the Intern wrote, with its Ship it button', '.in-code', 'hour-first'],
+    ['a customer charged at the till', '.in-till', 'hour-first'],
+    ['What today is about', '.kicker', 'hour-first'],
+    ['the Your job now line', '#job', 'hour'],
+    ['the green Stuck? Show me button', '#helpBtn', 'hour'],
+    ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
+    ['the help, open, with its pointer on a control', '#help li, .spot', 'hour'],
+    ['the test cards beside the code', '.in-cards .in-card', 'hour'],
+    ['the line she types to mend the code', '#inLine', 'hour'],
+    ['the inbox of four tickets', '.in-inbox .tile', 'hour'],
     ['the welcome back screen', '#veil #veilBtn', 'hour'],
     ['the way to the end questions, on every screen', '#endBtn', 'hour'],
     ['Back to where I was', '[data-act="back"]', 'hour'],
