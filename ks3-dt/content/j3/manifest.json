@@ -129,9 +129,10 @@
    "tagline": "You use AI to help you write code, and learn where it cannot be trusted.",
    "block": "b3",
    "icon": "🤖",
-   "status": "soon",
+   "status": "ready",
    "coverSuitability": "ok",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j3/lessons/j3-08.json"
   },
   {
    "id": "j3-09",
