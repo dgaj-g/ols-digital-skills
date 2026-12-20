@@ -306,6 +306,15 @@ const THEMES = {
     ground: '#0B1A1F', panel: '#12272E', accent: '#F2B544', accent2: '#4FE3B8',
     text: '#FFFFFF', dim: '#B9CDD2',
     motif: 'led-grid'         /* a grid of lamps, some lit + circuit traces */
+  },
+  /* J1 LESSON 8 — PIXEL FACTORY. The pupil page wears the same dark ground as
+     the Lamp Room, and a picture is a grid of squares: the lit grid is the
+     pixel grid. Same colours, its own entry so the art sits under this path. */
+  'j1-08': {
+    name: 'The Pixel Factory',
+    ground: '#0B1A1F', panel: '#12272E', accent: '#F2B544', accent2: '#4FE3B8',
+    text: '#FFFFFF', dim: '#B9CDD2',
+    motif: 'led-grid'
   }
 };
 
