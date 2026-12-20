@@ -1,0 +1,60 @@
+{
+ "lesson": "j1-08",
+ "shots": {
+  "pixels-paint": {
+   "name": "pixels-paint",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "paint",
+   "textSnippet": "Your job now: Paint rows 6, 7 and 8 from the number sheet.",
+   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Paint rows 6, 7 and 8 from the number sheet. Stuck? Show me The number sheet Row 1 0 0 0 0 0 0 0 0 Row 2 0 2 2 0 0 2 2 0 Row 3 2 3 1 2 2 3 1 2 Row 4 2 2 2 2 2 2 2 2 Row 5 2 2 2 2 2 2 2 2 Row 6 2 1 2 2 2 2 1 2 Row 7 0 2 1 1 1 1 2 0 Row 8 0 0 2 3 3 2 0 0 The picture What each number means 0 Green 1 Black 2 Orange 3 White Check",
+   "chunkHash": "301883b4bd36",
+   "contentVersion": "2026-12-14a"
+  },
+  "pixels-fewer": {
+   "name": "pixels-fewer",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "look",
+   "textSnippet": "Your job now: Drag the slider left to 20 squares across.",
+   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Drag the slider left to 20 squares across. Stuck? Show me This is the full photograph. Squares across 320 squares across: 102,400 pixels",
+   "chunkHash": "301883b4bd36",
+   "contentVersion": "2026-12-14a"
+  },
+  "pixels-colours": {
+   "name": "pixels-colours",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "depth",
+   "textSnippet": "Your job now: Drag the slider left to 1 bit for each pixel.",
+   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Drag the slider left to 1 bit for each pixel. Stuck? Show me Each pixel here can be one of millions of colours. Bits for each pixel 24 bits for each pixel: over 16 million colours",
+   "chunkHash": "301883b4bd36",
+   "contentVersion": "2026-12-14a"
+  },
+  "pixels-job": {
+   "name": "pixels-job",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "job",
+   "textSnippet": "Your job now: Set both sliders. Then click Send it.",
+   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Set both sliders. Then click Send it. Stuck? Show me File size: 307,200 bytes (about 307 KB) Limit: 2,000 bytes ORDER 1 OF 3 An app icon The customer needs: The phone shows this icon 40 pixels across. It needs 16 colours. The limit is 2,000 bytes. Squares across 320 squares across: 102,400 pixels Bits for each pixel 24 bits for each pixel: over 16 million colours Send it",
+   "chunkHash": "301883b4bd36",
+   "contentVersion": "2026-12-14a"
+  },
+  "pixels-more": {
+   "name": "pixels-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Choose something to try.",
+   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Go to the end questions Your job now: Choose something to try. Stuck? Show me Beat the clock Paint a picture from its numbers in 60 seconds. Secret pictures Three pictures hidden in rows of 0 and 1. Colour mixer Mix red, green and blue light to match a colour. Hit the size Make a file of an exact size. Then find another way. Fix the picture One pixel is wrong. Find it and put it right. Draw your own Paint your own picture. Watch its numbers grow. Bits and colours Climb from 1 bit to 8 bits. Double every time. Stretch it Make two pictures bigger. Only one stays sharp. How many pixels? Five sums about pixels, bits and bytes. Which settings? Six jobs. Choose the settings that fit each one.",
+   "chunkHash": "301883b4bd36",
+   "contentVersion": "2026-12-14a"
+  }
+ }
+}
