@@ -1,0 +1,151 @@
+{
+ "id": "j1-08.deck",
+ "lesson": "j1-08",
+ "driveFileId": "1zjZ6TfiV9e63wj3h7zMlWmL-S7MfSCqLE99u8aOVaD0",
+ "year": "j1",
+ "theme": {
+  "id": "pixel-factory",
+  "name": "The Pixel Factory",
+  "ground": "#0B1A1F",
+  "panel": "#12272E",
+  "accent": "#F2B544",
+  "accent2": "#4FE3B8",
+  "text": "#FFFFFF",
+  "dim": "#B9CDD2",
+  "display": "Space Grotesk",
+  "body": "Inter"
+ },
+ "deckName": "KS3 DT · J1 Lesson 8 — Pixel Factory (Teacher Deck)",
+ "sections": [
+  {
+   "id": "opening",
+   "chunk": "hour-first",
+   "slides": [
+    {
+     "kind": "title",
+     "bg": "title",
+     "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+     "heading": "Pixel Factory",
+     "sub": "Images are numbers wearing make-up.",
+     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a blurred photograph. Pupils click Sharper until they can name it. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Today: how a computer stores a picture",
+     "bullets": [
+      "A picture on a screen is a grid of small squares.",
+      "Each square is a pixel.",
+      "Each pixel is stored as a number."
+     ],
+     "notes": "WHEN: once most of the class has named the mystery picture.\n\nSAY: read the three lines aloud. Do not explain them now. The four parts teach them one at a time."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "How the hour runs",
+     "bullets": [
+      "Name the mystery picture, then answer five warm-up questions.",
+      "Work through the four parts in order.",
+      "Then try more activities, in any order.",
+      "Last, answer five end questions."
+     ],
+     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: nothing is timed. A few screens ask for a sum, and you may use paper. If you are stuck, click Stuck? Show me. It shows you what to do."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Part 1 · Paint by numbers",
+     "bullets": [
+      "Each pixel has one number.",
+      "The number says which colour.",
+      "A key says what each number means."
+     ],
+     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are at the first part.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: click a colour first. Find its number in the sheet. Then click the same squares in the picture.",
+     "shot": "pixels-paint"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Part 2 · Fewer squares",
+     "bullets": [
+      "Pixels across × pixels down = pixels altogether.",
+      "A picture 5 pixels across and 4 pixels down has 5 × 4 = 20 pixels.",
+      "The number of pixels is the resolution."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils who have finished Paint by numbers.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: move the slider and watch the picture. Fewer pixels show less detail. To count the pixels, multiply across by down.",
+     "shot": "pixels-fewer"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Part 3 · Colours",
+     "bullets": [
+      "More bits for each pixel, more colours.",
+      "1 bit gives 2 colours. 2 bits give 4 colours. 3 bits give 8 colours.",
+      "The bits for each pixel are the colour depth."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils who have finished Fewer squares.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: move the slider and watch the colours drop away. Each extra bit doubles the number of colours.",
+     "shot": "pixels-colours"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Part 4 · Right for the job",
+     "bullets": [
+      "A small file opens fast.",
+      "A sharp picture needs more pixels.",
+      "Each job needs its own settings."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils who have finished Colours.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: read what each customer needs. Set both sliders, then click Send it. A wrong file comes back with the reason.",
+     "shot": "pixels-job"
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "More to try",
+     "bullets": [
+      "Beat the clock · Secret pictures",
+      "Colour mixer · Hit the size",
+      "Fix the picture · Draw your own",
+      "Bits and colours · Stretch it",
+      "How many pixels? · Which settings?",
+      "Choose any, in any order. You can go to the end questions at any time."
+     ],
+     "notes": "WHERE THE CLASS IS: the fastest pupils have finished the four parts. Leave this slide up while the rest of the class finishes.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nTHE TEN: Beat the clock: Paint a picture from its numbers in 60 seconds. Secret pictures: Three pictures hidden in rows of 0 and 1. Colour mixer: Mix red, green and blue light to match a colour. Hit the size: Make a file of an exact size. Then find another way. Fix the picture: One pixel is wrong. Find it and put it right. Draw your own: Paint your own picture. Watch its numbers grow. Bits and colours: Climb from 1 bit to 8 bits. Double every time. Stretch it: Make two pictures bigger. Only one stays sharp. How many pixels?: Five sums about pixels, bits and bytes. Which settings?: Six jobs. Choose the settings that fit each one.",
+     "shot": "pixels-more"
+    }
+   ]
+  },
+  {
+   "id": "closer",
+   "chunk": "exit",
+   "slides": [
+    {
+     "kind": "closer",
+     "bg": "closer",
+     "heading": "Before the bell",
+     "sub": "See you in a fortnight.",
+     "bullets": [
+      "Click Go to the end questions now. It is at the top of the screen.",
+      "Answer the five questions. Then say how it went and if you enjoyed it.",
+      "Everything you did is saved."
+     ],
+     "notes": "WHEN: five minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: ask one pupil what a pixel is. Ask another pupil what happens to the file when a picture has more pixels."
+    }
+   ]
+  }
+ ]
+}

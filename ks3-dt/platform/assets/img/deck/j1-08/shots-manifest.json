@@ -10,7 +10,8 @@
    "textSnippet": "Your job now: Paint rows 6, 7 and 8 from the number sheet.",
    "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Paint rows 6, 7 and 8 from the number sheet. Stuck? Show me The number sheet Row 1 0 0 0 0 0 0 0 0 Row 2 0 2 2 0 0 2 2 0 Row 3 2 3 1 2 2 3 1 2 Row 4 2 2 2 2 2 2 2 2 Row 5 2 2 2 2 2 2 2 2 Row 6 2 1 2 2 2 2 1 2 Row 7 0 2 1 1 1 1 2 0 Row 8 0 0 2 3 3 2 0 0 The picture What each number means 0 Green 1 Black 2 Orange 3 White Check",
    "chunkHash": "301883b4bd36",
-   "contentVersion": "2026-12-14a"
+   "contentVersion": "2026-12-14a",
+   "px": "2048x864"
   },
   "pixels-fewer": {
    "name": "pixels-fewer",
@@ -21,7 +22,8 @@
    "textSnippet": "Your job now: Drag the slider left to 20 squares across.",
    "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Drag the slider left to 20 squares across. Stuck? Show me This is the full photograph. Squares across 320 squares across: 102,400 pixels",
    "chunkHash": "301883b4bd36",
-   "contentVersion": "2026-12-14a"
+   "contentVersion": "2026-12-14a",
+   "px": "2048x880"
   },
   "pixels-colours": {
    "name": "pixels-colours",
@@ -32,7 +34,8 @@
    "textSnippet": "Your job now: Drag the slider left to 1 bit for each pixel.",
    "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Drag the slider left to 1 bit for each pixel. Stuck? Show me Each pixel here can be one of millions of colours. Bits for each pixel 24 bits for each pixel: over 16 million colours",
    "chunkHash": "301883b4bd36",
-   "contentVersion": "2026-12-14a"
+   "contentVersion": "2026-12-14a",
+   "px": "2048x880"
   },
   "pixels-job": {
    "name": "pixels-job",
@@ -43,7 +46,8 @@
    "textSnippet": "Your job now: Read the note. Then click First order.",
    "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Read the note. Then click First order. Stuck? Show me THE PIXEL FACTORY Three customers want this photograph. Each one needs different settings. Send each customer a picture that fits. First order",
    "chunkHash": "301883b4bd36",
-   "contentVersion": "2026-12-14a"
+   "contentVersion": "2026-12-14a",
+   "px": "2048x748"
   },
   "pixels-more": {
    "name": "pixels-more",
@@ -54,7 +58,8 @@
    "textSnippet": "Your job now: Choose something to try.",
    "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Go to the end questions Your job now: Choose something to try. Stuck? Show me Beat the clock Paint a picture from its numbers in 60 seconds. Secret pictures Three pictures hidden in rows of 0 and 1. Colour mixer Mix red, green and blue light to match a colour. Hit the size Make a file of an exact size. Then find another way. Fix the picture One pixel is wrong. Find it and put it right. Draw your own Paint your own picture. Watch its numbers grow. Bits and colours Climb from 1 bit to 8 bits. Double every time. Stretch it Make two pictures bigger. Only one stays sharp. How many pixels? Five sums about pixels, bits and bytes. Which settings? Six jobs. Choose the settings that fit each one.",
    "chunkHash": "301883b4bd36",
-   "contentVersion": "2026-12-14a"
+   "contentVersion": "2026-12-14a",
+   "px": "2048x1058"
   }
  }
 }

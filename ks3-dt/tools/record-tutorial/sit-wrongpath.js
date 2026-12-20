@@ -428,6 +428,21 @@ const LANDMARKS = {
     ['Back to where I was', '[data-act="back"]', 'hour'],
     ['the extras, each one refusable', '#stage .tile[data-arg]', 'hour']
   ],
+  /* J1 Lesson 8 Pixel Factory (V120): the hour page in its frame; walked by j1l8-save.js */
+  '8': [
+    ['the Do-Now', '.q-opt', '_recap'],
+    ['the mystery picture, with Sharper', '#pxSharp', 'hour-first'],
+    ['the Today card', '.kicker', 'hour-first'],
+    ['the Your job now line', '#job', 'hour'],
+    ['the green Stuck? Show me button', '#helpBtn', 'hour'],
+    ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
+    ['the help, open, with its pointer on a control', '#help li, .spot', 'hour'],
+    ['the grid of squares she paints', '#pxGrid', 'hour'],
+    ['the welcome back screen', '#veil #veilBtn', 'hour'],
+    ['the way to the end questions, on every screen', '#endBtn', 'hour'],
+    ['Back to where I was', '[data-act="back"]', 'hour'],
+    ['the extras, each one refusable', '#stage .tile[data-arg]', 'hour']
+  ],
   'j2-5': [
     ['the hour in its frame', '#hour', 'search'],
     ['the tour, pointing at each part of the screen', '#tourCard #tourText', 'search'],

@@ -54,6 +54,14 @@ const CHROME_PINS = {
     'see-sure': { must: [/a person checks when it is under/i, /keep this line/i], says: 'Part 3, the line under which a person checks' },
     'see-more': { must: [/choose any activity/i, /the speed round/i, /the bad teacher/i], says: 'the five extra activities' }
   },
+  /* J1 L8 Pixel Factory (V120): one hour page in a frame, like J3 L7, so each picture is pinned to its own screen's words. */
+  'j1-08': {
+    'pixels-paint': { must: [/your job now: paint rows 6, 7 and 8/i, /the number sheet/i, /what each number means/i, /stuck\? show me/i], says: 'Part 1, the number sheet beside the half-painted picture' },
+    'pixels-fewer': { must: [/drag the slider left to 20 squares across/i, /squares across/i], says: 'Part 2, the photograph with its squares-across slider' },
+    'pixels-colours': { must: [/drag the slider left to 1 bit for each pixel/i, /bits for each pixel/i], says: 'Part 3, the photograph with its bits-for-each-pixel slider' },
+    'pixels-job': { must: [/three customers want this photograph/i, /each one needs different settings/i, /first order/i], says: 'Part 4, the note before the first order (no order shown)' },
+    'pixels-more': { must: [/choose something to try/i, /beat the clock/i, /which settings\?/i], says: 'the ten things to try' }
+  },
   'j1-01': {
     codename: {
       must: [/your codename/i, /shuffle/i, /keep this name/i],
