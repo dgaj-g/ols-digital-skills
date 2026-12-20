@@ -39,9 +39,9 @@
    "kind": "app",
    "chunkId": "hour",
    "selector": "#chunk-host iframe.see-frame",
-   "screen": "job",
-   "textSnippet": "Your job now: Set both sliders. Then click Send it.",
-   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Set both sliders. Then click Send it. Stuck? Show me File size: 307,200 bytes (about 307 KB) Limit: 2,000 bytes ORDER 1 OF 3 An app icon The customer needs: The phone shows this icon 40 pixels across. It needs 16 colours. The limit is 2,000 bytes. Squares across 320 squares across: 102,400 pixels Bits for each pixel 24 bits for each pixel: over 16 million colours Send it",
+   "screen": "brief",
+   "textSnippet": "Your job now: Read the note. Then click First order.",
+   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Read the note. Then click First order. Stuck? Show me THE PIXEL FACTORY Three customers want this photograph. Each one needs different settings. Send each customer a picture that fits. First order",
    "chunkHash": "301883b4bd36",
    "contentVersion": "2026-12-14a"
   },
