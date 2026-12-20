@@ -1499,7 +1499,7 @@ var DECKS = {
  "j1-08": {
   "id": "j1-08.deck",
   "lesson": "j1-08",
-  "driveFileId": null,
+  "driveFileId": "1zjZ6TfiV9e63wj3h7zMlWmL-S7MfSCqLE99u8aOVaD0",
   "year": "j1",
   "theme": {
    "id": "pixel-factory",
