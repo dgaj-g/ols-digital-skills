@@ -10,7 +10,8 @@
    "textSnippet": "Your job now: Draw an umbrella in the white box. This is umbrella 3 of 3.",
    "cardText": "Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions 60 minutes left Pause Your job now: Draw an umbrella in the white box. This is umbrella 3 of 3. Stuck? Show me Keep this umbrella Rub it out Choose different things WHAT YOUR COMPUTER THINKS It thinks: umbrella It is 100 % sure. YOUR UMBRELLAS: 2 YOUR ROCKETS: 0",
    "chunkHash": "e334c0e94bcb",
-   "contentVersion": "2026-12-07a"
+   "contentVersion": "2026-12-07a",
+   "px": "2049x1152"
   },
   "see-fool": {
    "name": "see-fool",
@@ -21,7 +22,8 @@
    "textSnippet": "Your job now: Read its answer. Then press the yellow button.",
    "cardText": "Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions 60 minutes left Pause Your job now: Read its answer. Then press the yellow button. Stuck? Show me Next drawing WHAT YOUR COMPUTER THINKS Your computer said umbrella. It is 100 % sure. Right.",
    "chunkHash": "e334c0e94bcb",
-   "contentVersion": "2026-12-07a"
+   "contentVersion": "2026-12-07a",
+   "px": "2049x1152"
   },
   "see-sure": {
    "name": "see-sure",
@@ -32,7 +34,8 @@
    "textSnippet": "Your job now: Press a number to choose when a person checks.",
    "cardText": "Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions 60 minutes left Pause Your job now: Press a number to choose when a person checks. Stuck? Show me A person checks when it is under: 60 % 70 % 80 % 90 % 95 % 84 % ✗ 99 % ✗ 100 % ✓ 100 % ✓ 100 % ✓ 100 % ✓ 100 % ✓ 100 % ✓ 100 % ✓ 100 % ✓ 100 % ✓ 100 % ✓ 100 % ✓ 100 % ✓ 100 % ✓ 100 % ✓ A person checks this one Wrong, and nobody checks Press a number to set the line. Keep this line",
    "chunkHash": "e334c0e94bcb",
-   "contentVersion": "2026-12-07a"
+   "contentVersion": "2026-12-07a",
+   "px": "2049x1152"
   },
   "see-more": {
    "name": "see-more",
@@ -43,7 +46,8 @@
    "textSnippet": "Your job now: Choose any activity.",
    "cardText": "Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions 60 minutes left Pause Go to the end questions Your job now: Choose any activity. Stuck? Show me A third thing Teach it a star, then a house. Does it still know an umbrella? About 9 minutes Drawing golf Teach a new computer in as few drawings as you can. About 28 minutes Trick shots Nine trick cards. Keep as many as you can. About 4 minutes The speed round Ninety seconds. How many can it get right? About 2 minutes Read its mind Guess what it will say before it says it. About 12 minutes Half and half Draw one picture it cannot decide on. About 3 minutes Messy piles Someone sorted drawings badly. Find the mistakes. About 9 minutes Who checks? Choose when a person should check its answers. About 2 minutes The bad teacher Teach a new one badly, on purpose. See what it learns. About 4 minutes · Harder Any two things Type any two words. Teach a new computer to tell them apart. About 5 minutes",
    "chunkHash": "e334c0e94bcb",
-   "contentVersion": "2026-12-07a"
+   "contentVersion": "2026-12-07a",
+   "px": "2049x1152"
   }
  }
 }

@@ -1,0 +1,149 @@
+/* J1 Lesson 8, Pixel Factory: the lesson's own styles. Loads after shell.css. Every class starts px- */
+body { --cell:38px; --pic:400px; --zw:288px; }
+/* two columns: the picture, and what she does about it */
+.px-two { display:grid; grid-template-columns:minmax(0, auto) minmax(0, 1fr); gap:26px; align-items:start; }
+.px-two.px-rung { grid-template-columns:minmax(220px, auto) minmax(0, 1fr); }
+.px-l, .px-r { min-width:0; }
+.px-r > .lab:first-child, .px-r > .kicker:first-child, .px-r > .say:first-child, .px-r > .big:first-child, .px-r > .stem:first-child { margin-top:0; }
+.px-r .lab { margin:8px 0 4px; }
+#pxMsg { min-height:0; }
+#pxMsg .say { margin:8px 0 0; }
+.px-name { font-size:26px; font-weight:900; margin:2px 0 4px; color:var(--chalk); }
+.px-cap { text-align:center; margin:6px 0 0 !important; font-variant-numeric:tabular-nums; }
+.px-credit { font-size:12px; color:var(--dim); margin:6px 0 0; max-width:var(--pic); }
+
+/* the photograph: a canvas of a few squares, shown big so every square can be seen */
+.px-pic { display:block; width:var(--pic); height:var(--pic); image-rendering:pixelated; background:var(--panel); border-radius:6px; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+.px-pic.px-soft { image-rendering:auto; }
+.px-frame { position:relative; width:var(--pic); }
+.px-frame.px-lines::after { content:''; position:absolute; inset:0; pointer-events:none; border-radius:6px;
+  background-image:linear-gradient(to right, rgba(255,255,255,.55) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.55) 1px, transparent 1px);
+  background-size:calc(100% / var(--n)) calc(100% / var(--n)); }
+.px-size { font-size:21px; font-weight:900; margin:8px 0 2px; color:var(--green); font-variant-numeric:tabular-nums; max-width:var(--pic); }
+.px-size.px-over { color:var(--red); }
+.px-lim { margin:0 !important; max-width:var(--pic); }
+.px-needs { font-size:19px; line-height:1.35; margin:4px 0 8px; } .px-needs b { color:var(--amber); }
+
+/* a picture made of numbers: the sheet and the grid use the same squares, so the rows line up */
+.px-pair { display:flex; gap:22px; align-items:flex-start; }
+.px-pair .lab { margin:0 0 6px; }
+.px-sheet { display:grid; grid-template-columns:auto repeat(var(--n), var(--cell)); gap:2px; align-items:center; font-variant-numeric:tabular-nums; }
+.px-rl { font-size:14px; font-weight:700; color:var(--dim); padding-right:8px; white-space:nowrap; height:var(--cell); line-height:var(--cell); }
+.px-d { width:var(--cell); height:var(--cell); line-height:var(--cell); text-align:center; font-size:calc(var(--cell) * .56); font-weight:800; background:var(--panel); border-radius:4px; color:var(--chalk); }
+.px-d.px-hi { background:var(--panel2); color:var(--amber); }
+.px-grid { display:grid; grid-template-columns:repeat(var(--n), var(--cell)); gap:2px; user-select:none; -webkit-user-select:none; background:#3f5c68; outline:2px solid #3f5c68; width:max-content; }
+.px-c { display:block; box-sizing:border-box; width:var(--cell); height:var(--cell); min-width:0; padding:0; margin:0; border:0; border-radius:3px; background:var(--panel2); box-shadow:none;
+  font-size:calc(var(--cell) * .56); font-weight:900; line-height:var(--cell); text-align:center; color:#fff; text-shadow:0 0 3px #000, 0 0 3px #000; }
+button.px-c { cursor:pointer; transition:none; }
+button.px-c:hover { filter:brightness(1.15); transform:none; }
+button.px-c:focus-visible { outline:3px solid #fff; outline-offset:-3px; }
+.px-c.px-e { background:var(--panel); box-shadow:inset 0 0 0 1px #3a5661; }
+button.px-c.px-e:hover { background:var(--panel2); }
+.px-c.px-m { outline:3px solid var(--red); outline-offset:-3px; }
+.px-grid.px-sm { --cell:30px; }
+.px-grid.px-g12, .px-p12 .px-sheet { --cell:27px; }
+.px-key { display:flex; flex-wrap:wrap; gap:6px 16px; margin:0 0 6px; }
+.px-k { display:inline-flex; align-items:center; gap:7px; font-size:17px; font-weight:700; }
+.px-k i, .px-pal button i { display:inline-block; width:22px; height:22px; border-radius:5px; border:2px solid rgba(255,255,255,.55); flex:none; }
+.px-k b, .px-pal button b { font-weight:900; color:var(--amber); font-variant-numeric:tabular-nums; }
+.px-pal { display:grid; grid-template-columns:1fr 1fr; gap:8px; max-width:420px; }
+.px-pal button { display:flex; align-items:center; gap:9px; text-align:left; padding:10px 14px; font-size:18px; }
+.px-pal button.on b { color:var(--ground); }
+.px-pal.px-pal8 button { padding:7px 12px; font-size:17px; }
+.px-names { display:grid; grid-template-columns:1fr 1fr; gap:8px; max-width:520px; }
+.px-names button { text-align:left; font-size:17px; padding:10px 14px; font-weight:700; }
+.px-opts { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; max-width:520px; }
+.px-opts button { font-size:22px; padding:14px 6px; font-variant-numeric:tabular-nums; }
+
+/* sliders: the name and the value on one line, the slider under them */
+.px-slide { margin:8px 0 4px; max-width:560px; }
+.px-sl { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.px-sl .lab { margin:0 !important; }
+.px-at { font-size:17px; font-weight:800; color:var(--amber); font-variant-numeric:tabular-nums; text-align:right; }
+.px-slide input[type=range] { display:block; width:100%; height:30px; margin:2px 0 0; accent-color:var(--amber); cursor:pointer; }
+.px-slide input[type=range]:focus-visible { outline:3px solid #fff; outline-offset:2px; border-radius:8px; }
+#pxSliders { border-radius:10px; max-width:560px; }
+
+/* a typed answer */
+.px-type { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:6px; }
+.px-type .lab { margin:0; }
+.px-type input[type=text] { width:150px; text-align:center; font-variant-numeric:tabular-nums; }
+
+/* the ladder of bits and colours */
+.px-ladder { border-collapse:collapse; background:var(--panel); border-radius:12px; overflow:hidden; font-variant-numeric:tabular-nums; }
+.px-ladder th { font-size:15px; font-weight:800; color:var(--amber); padding:8px 18px; text-align:center; }
+.px-ladder td { font-size:22px; font-weight:800; padding:6px 18px; text-align:center; border-top:1px solid var(--panel2); }
+.px-ladder td + td, .px-ladder th + th { border-left:1px solid var(--panel2); }
+.px-rungs td { font-size:19px; padding:5px 16px; }
+
+/* More to try */
+.px-left { font-size:26px; font-weight:900; color:var(--amber); margin:0 0 6px; font-variant-numeric:tabular-nums; }
+.px-sw2 { display:flex; gap:18px; }
+.px-sw2 figure, .px-zoom figure, .px-qpic figure { margin:0; text-align:center; }
+.px-sw2 figcaption, .px-zoom figcaption, .px-qpic figcaption { font-size:16px; font-weight:800; color:var(--dim); margin-top:6px; }
+.px-sw { width:170px; height:170px; border-radius:14px; border:3px solid rgba(255,255,255,.5); }
+.px-zoom { display:flex; gap:18px; }
+.px-win { width:var(--zw); height:var(--zw); background:#fff; border-radius:10px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.px-bmp { width:calc(var(--zw) / 8.25); height:calc(var(--zw) / 8.25); display:grid; grid-template-columns:repeat(var(--n), 1fr); grid-template-rows:repeat(var(--n), 1fr); transform:scale(var(--z)); flex:none; }
+.px-bmp i { background:#fff; } .px-bmp i.on { background:#14181A; }
+.px-vec { width:calc(var(--zw) / 8.25); height:calc(var(--zw) / 8.25); border-radius:50%; background:#14181A; transform:scale(var(--z)); flex:none; }
+.px-qpic { display:flex; gap:14px; --pic:200px; margin:0 0 10px; }
+
+/* a question with a picture: the picture sits beside the answers, so the page stays one window high */
+#stage:has(> .px-qpic) { display:grid; grid-template-columns:auto minmax(0, 1fr); column-gap:24px; align-items:start; }
+#stage:has(> .px-qpic) > * { grid-column:2; }
+#stage:has(> .px-qpic) > .kicker, #stage:has(> .px-qpic) > .stem { grid-column:1 / -1; }
+#stage:has(> .px-qpic) > .px-qpic { grid-column:1; grid-row-end:span 6; margin:0; }
+
+/* smaller windows */
+body.tight { --cell:32px; --pic:330px; --zw:230px; }
+body.short { --cell:26px; --pic:236px; --zw:190px; }
+body.short .px-grid.px-sm { --cell:24px; }
+body.short .px-grid.px-g12, body.short .px-p12 .px-sheet { --cell:19px; }
+body.short .px-qpic { --pic:150px; }
+body.short .px-rl { font-size:12px; padding-right:5px; }
+body.short .px-pal button { padding:6px 12px; font-size:16px; }
+body.short .px-pal.px-pal8 button { padding:4px 10px; font-size:15px; }
+body.short .px-names button { padding:6px 12px; font-size:16px; }
+body.short .px-opts button { padding:9px 6px; font-size:20px; }
+body.short .px-slide { margin:4px 0 2px; }
+body.short .px-slide input[type=range] { height:22px; }
+body.short .px-at { font-size:16px; }
+body.short .px-name { font-size:21px; margin:0 0 2px; }
+body.short .px-needs { font-size:17px; margin:2px 0 4px; }
+body.short .px-size { font-size:18px; margin-top:4px; }
+body.short .px-ladder td { font-size:18px; padding:3px 14px; } body.short .px-ladder th { padding:4px 14px; font-size:14px; }
+body.short .px-rungs td { font-size:16px; padding:2px 12px; }
+body.short .px-sw { width:120px; height:120px; }
+body.short .px-left { font-size:22px; margin-bottom:2px; }
+body.short .px-r .lab { margin:4px 0 3px; }
+body.short #pxMsg .say { margin-top:5px; }
+body.short .px-k { font-size:15px; } body.short .px-k i, body.short .px-pal button i { width:18px; height:18px; }
+body.short .px-credit { font-size:11px; margin-top:3px; }
+@media (max-width:1100px) {
+  body:not(.short) { --cell:27px; --pic:270px; --zw:200px; }
+  .px-two { gap:16px; }
+  .px-pair { gap:12px; }
+  .px-rl { font-size:12px; padding-right:4px; }
+  .px-grid.px-g12, .px-p12 .px-sheet { --cell:20px; }
+  .px-at { font-size:15px; }
+  .px-sw { width:130px; height:130px; }
+}
+/* a big window: bigger pictures, so the screen is not mostly empty */
+@media (min-width:1500px) and (min-height:860px) {
+  main { max-width:1480px; }
+  body { --cell:50px; --pic:520px; --zw:380px; }
+  .px-two { gap:40px; }
+  .px-grid.px-sm { --cell:44px; }
+  .px-grid.px-g12, .px-p12 .px-sheet { --cell:38px; }
+  .px-qpic { --pic:300px; }
+  .px-sw { width:230px; height:230px; }
+  .px-pal { max-width:520px; }
+}
+/* the shell found the page too tall: shrink the pictures, in two steps */
+body.px-s { --cell:23px; --pic:200px; --zw:170px; }
+body.px-s .px-grid.px-g12, body.px-s .px-p12 .px-sheet { --cell:17px; }
+body.px-s .px-qpic { --pic:140px; }
+body.px-xs { --cell:20px; --pic:160px; --zw:150px; }
+body.px-xs .px-grid.px-g12, body.px-xs .px-p12 .px-sheet { --cell:15px; }
+body.px-xs .px-credit { display:none; }

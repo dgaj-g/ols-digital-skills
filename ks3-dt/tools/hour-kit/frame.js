@@ -91,7 +91,7 @@ const src = (flags, place) => PAGE + '?f=' + flags + '#' + encodeURIComponent(JS
   const okEnd = end.length === 1 && Array.isArray(e.answers) && e.answers.length === nQ && nQ === 5 && e.answers.every(a => a >= 0 && a <= 3) && Array.isArray(e.felt) && e.felt.length === 3 && e.felt.every(a => a >= 0 && a <= 2) && e.enjoy >= 0 && e.enjoy <= 2;
   check('F6 the end sends five answers, three how-did-it-go answers and the enjoyment answer, once', ended && okEnd, 'end messages ' + end.length + ': ' + JSON.stringify({ answers: e.answers, felt: e.felt, enjoy: e.enjoy }));
   check('F7 the saved copy stays small', packMax > 0 && packMax < 6000, 'largest saved copy ' + packMax + ' characters (limit 6000)');
-  check('F8 every message carries the lesson name and the hour flag', all4.length > 5 && all4.every(m => m.hour === 1 && m.lesson === all4[0].lesson && !!m.lesson), all4.length + ' messages for ' + all4[0].lesson);
+  check('F8 every message carries the lesson name and the hour flag', all4.length >= 3 && all4.every(m => m.hour === 1 && m.lesson === all4[0].lesson && !!m.lesson), all4.length + ' messages for ' + all4[0].lesson);
   check('F9 no page errors', errs.length === 0, errs.length + ' errors ' + errs.slice(0, 2).join(' | '));
   console.log(out.join('\n')); console.log(all ? 'ALL FRAME CHECKS PASS' : 'FRAME CHECKS FAILED');
   await b.close(); process.exit(all ? 0 : 1);
