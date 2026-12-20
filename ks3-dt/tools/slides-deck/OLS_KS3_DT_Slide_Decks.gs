@@ -1544,7 +1544,7 @@ var DECKS = {
       "heading": "How the hour runs",
       "bullets": [
        "Name the mystery picture, then answer five warm-up questions.",
-       "Work through four parts: Paint by numbers, Fewer squares, Colours and Right for the job.",
+       "Work through the four parts in order.",
        "Then try more activities, in any order.",
        "Last, answer five end questions."
       ],
@@ -1586,7 +1586,7 @@ var DECKS = {
       "heading": "Part 3 · Colours",
       "bullets": [
        "More bits for each pixel, more colours.",
-       "1 bit gives 2 colours. 2 bits give 4 colours. 3 bits give 8 colours.",
+       "1 bit gives 2 colours. 2 bits give 4 colours. 3 bits give 8 colours.",
        "The bits for each pixel are the colour depth."
       ],
       "notes": "WHERE THE CLASS IS: pupils who have finished Fewer squares.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: move the slider and watch the colours drop away. Each extra bit doubles the number of colours.",
