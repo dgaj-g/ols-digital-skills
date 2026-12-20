@@ -1574,7 +1574,7 @@ var DECKS = {
       "heading": "Part 2 · Fewer squares",
       "bullets": [
        "Pixels across × pixels down = pixels altogether.",
-       "A picture 5 pixels across and 4 pixels down has 5 × 4 = 20 pixels.",
+       "A picture 5 pixels across and 4 pixels down has 5 × 4 = 20 pixels.",
        "The number of pixels is the resolution."
       ],
       "notes": "WHERE THE CLASS IS: pupils who have finished Paint by numbers.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: move the slider and watch the picture. Fewer pixels show less detail. To count the pixels, multiply across by down.",
@@ -1586,7 +1586,7 @@ var DECKS = {
       "heading": "Part 3 · Colours",
       "bullets": [
        "More bits for each pixel, more colours.",
-       "1 bit gives 2 colours. 2 bits give 4 colours. 3 bits give 8 colours.",
+       "1 bit gives 2 colours. 2 bits give 4 colours. 3 bits give 8 colours.",
        "The bits for each pixel are the colour depth."
       ],
       "notes": "WHERE THE CLASS IS: pupils who have finished Fewer squares.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: move the slider and watch the colours drop away. Each extra bit doubles the number of colours.",
