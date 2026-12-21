@@ -222,6 +222,15 @@ const THEMES = {
     text: '#FFFFFF', dim: '#C9D4E2',
     motif: 'workshop'
   },
+  /* J2 LESSON 8 — THE BAKE SALE MYSTERY. The J2 workshop-slate theme again,
+     the same as Lessons 6 and 7: a separate entry only so the art sits under
+     this lesson's own path. */
+  'j2-08': {
+    name: 'The Workshop',
+    ground: '#1E2630', panel: '#2B3644', accent: '#FFC15E', accent2: '#5FD6B4',
+    text: '#FFFFFF', dim: '#C9D4E2',
+    motif: 'workshop'
+  },
   'j3-03': {
     name: 'The Control Room',
     ground: '#08090F', panel: '#14161F', accent: '#5AA9FF', accent2: '#FF6EC7',

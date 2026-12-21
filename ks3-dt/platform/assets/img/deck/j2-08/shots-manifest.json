@@ -1,0 +1,65 @@
+{
+ "lesson": "j2-08",
+ "shots": {
+  "bakesale-break": {
+   "name": "bakesale-break",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "faults",
+   "textSnippet": "Your job now: Click the four cells that do not match row 1.",
+   "cardText": "The Bake Sale Mystery Start Break the sheet Build the tables Link the tables Test it More to try End questions 60 minutes of the lesson left Pause Your job now: Click the four cells that do not match row 1. Stuck? Show me The bake sale sheet Row Pupil name Form Cake Price How many 1 Sarah Murphy 9B Cupcake £1.50 10 3 S. Murphy 9B Cupcake £1.60 8 6 Sarah M. 9C Cupcake £1.50 6 These three rows are all Sarah Murphy. Faults found: 0 of 4 What the faults did ? ? ?",
+   "chunkHash": "da302837dcad",
+   "contentVersion": "2026-12-21b",
+   "px": "1150x384"
+  },
+  "bakesale-build": {
+   "name": "bakesale-build",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "build",
+   "textSnippet": "Your job now: Click a heading. Then click the table it belongs in.",
+   "cardText": "The Bake Sale Mystery Start Break the sheet Build the tables Link the tables Test it More to try End questions 60 minutes of the lesson left Pause Your job now: Click a heading. Then click the table it belongs in. Stuck? Show me One sheet is doing three jobs. Split it your way. Pupil name Form Cake Price How many Pupils No headings yet Cakes No headings yet Orders No headings yet Build it",
+   "chunkHash": "da302837dcad",
+   "contentVersion": "2026-12-21b",
+   "px": "2048x868"
+  },
+  "bakesale-link": {
+   "name": "bakesale-link",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "link",
+   "textSnippet": "Your job now: Click a pupil number and a cake number. Then click Save order.",
+   "cardText": "The Bake Sale Mystery Start Break the sheet Build the tables Link the tables Test it More to try End questions 60 minutes of the lesson left Pause Your job now: Click a pupil number and a cake number. Then click Save order. Stuck? Show me Pupils Pupil number Pupil name Form 1 Sarah Murphy 9B 2 Jack Byrne 9A 3 Aoife Kelly 9C 4 Sam Murphy 9A 5 Jack Byrne 9C Cakes Cake number Cake Price 1 Cupcake £1.50 2 Brownie £1.20 3 Flapjack £1.00 Orders Order number Pupil number Cake number How many 1 1 1 10 2 2 2 4 3 1 1 8 4 3 1 3 5 4 3 5 6 1 1 6 7 2 1 2 8 ? ? 4 9 ? ? 2 Orders 1 to 7 are linked already. The note for order 8 Aoife Kelly wants 4 brownies. Pupil number 1 2 3 4 5 Cake number 1 2 3 Save order",
+   "chunkHash": "da302837dcad",
+   "contentVersion": "2026-12-21b",
+   "px": "1056x496"
+  },
+  "bakesale-test": {
+   "name": "bakesale-test",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "old",
+   "textSnippet": "Your job now: Change each cupcake price to £1.75. Then click Done.",
+   "cardText": "The Bake Sale Mystery Start Break the sheet Build the tables Link the tables Test it More to try End questions 60 minutes of the lesson left Pause Your job now: Change each cupcake price to £1.75. Then click Done. Stuck? Show me The old sheet Row Pupil name Form Cake Price How many 1 Sarah Murphy 9B Cupcake £1.50 10 2 Jack Byrne 9A Brownie £1.20 4 3 S. Murphy 9B Cupcake £1.60 8 4 Aoife Kelly 9C Cupcake £1.50 3 5 Sam Murphy 9A Flapjack £1.00 5 6 Sarah M. 9C Cupcake £1.50 6 7 Jack Byrne 9A Cupcake £1.50 2 8 Aoife Kelly 9C Brownie £1.20 4 Cupcakes go up to £1.75. Cells changed: 0 Done",
+   "chunkHash": "da302837dcad",
+   "contentVersion": "2026-12-21b",
+   "px": "1150x300"
+  },
+  "bakesale-more": {
+   "name": "bakesale-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Choose something to try.",
+   "cardText": "The Bake Sale Mystery Start Break the sheet Build the tables Link the tables Test it More to try End questions 60 minutes of the lesson left Pause Go to the end questions Your job now: Choose something to try. Stuck? Show me Field, record or table? Name the bright part of a table. Six rounds. Find the key Three new tables. Find the key field in each. Sort the library Split a library sheet into three tables. Change it once Count the cells that change. Old sheet or new tables? Follow the link Answer five questions by following the numbers. Same pupil? Eight pairs of orders. Same pupil or not? Add an order Three new orders arrive. Add them the right way. Bad keys Test five fields. Could each one be the key field? Festival helpers Find three wrong cells. A new sheet every time. Your own table Design a table and choose its key field.",
+   "chunkHash": "da302837dcad",
+   "contentVersion": "2026-12-21b",
+   "px": "2048x1014"
+  }
+ }
+}
