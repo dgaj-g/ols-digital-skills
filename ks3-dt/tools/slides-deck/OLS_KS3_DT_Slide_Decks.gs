@@ -3243,7 +3243,7 @@ var DECKS = {
  "j2-08": {
   "id": "j2-08.deck",
   "lesson": "j2-08",
-  "driveFileId": null,
+  "driveFileId": "10kio3jMZGyWJqz_TUERr--VNySrG1ATzM-zTsz1ZBE4",
   "year": "j2",
   "theme": {
    "id": "workshop-slate",
