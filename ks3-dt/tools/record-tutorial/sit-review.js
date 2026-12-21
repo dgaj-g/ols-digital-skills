@@ -220,6 +220,7 @@ const EXPECT = {
   'j3-6': { xp: 22, chunks: 5, marks: 22, badges: 1 },          // measured by j3l6-platform.js, 26 Oct 2026 (Do-Now, the night desk, five questions, close, free; the hour itself by j3l6-walk.js)
   'j3-7': { xp: 10, chunks: 3, marks: 10, badges: 0 },          // measured by j3l7see-save.js, V116: first drawing, Do-Now, then the whole hour in one page
   'j2-7': { xp: 10, chunks: 3, marks: 10, badges: 0 },          // measured by j2l7-save.js, V118: the slider chart + What today is about, Do-Now, then the whole hour in one page
+  'j2-8': { xp: 10, chunks: 3, marks: 10, badges: 0 },          // measured by j2l8-save.js: the order sheet + Today, Do-Now, then the whole hour in one page
   'j3-8': { xp: 10, chunks: 3, marks: 10, badges: 0 },          // measured by j3l8-save.js, V119: the cafe till + What today is about, Do-Now, then the whole hour in one page
   '8': { xp: 10, chunks: 3, marks: 10, badges: 0 },            // measured by j1l8-save.js, V121: the mystery picture + What today is about, Do-Now, then the whole hour in one page
   '7': { xp: 10, chunks: 3, marks: 10, badges: 0 },            // measured by j1l7-save.js, V117: the switch + What today is about, Do-Now, then the whole hour in one page

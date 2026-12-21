@@ -1,0 +1,207 @@
+/* J2 Lesson 8, The Bake Sale Mystery: the lesson's own styles. Loads after shell.css. Every class starts bk- */
+body { --tf:17px; --py:6px; --px:12px; }
+/* two columns: the tables, and what she does about them */
+.bk-two { display:grid; grid-template-columns:minmax(0, auto) minmax(0, 1fr); gap:26px; align-items:start; }
+.bk-l, .bk-r { min-width:0; }
+.bk-r > .lab:first-child, .bk-r > .kicker:first-child, .bk-r > .say:first-child, .bk-r > .big:first-child, .bk-r > .stem:first-child, .bk-r > .bk-old:first-child { margin-top:0; }
+.bk-l > .lab:first-child, .bk-tab > .lab, .bk-lists .lab { margin:0 0 4px; font-size:16px; color:var(--dim); }
+.bk-r .lab { margin:8px 0 4px; }
+#bkMsg { min-height:0; }
+#bkMsg .say { margin:8px 0 0; }
+.bk-count { color:var(--amber); font-variant-numeric:tabular-nums; }
+.bk-dim { color:var(--dim); }
+
+/* a table */
+.bk-t { border-collapse:collapse; background:var(--panel); border-radius:10px; overflow:hidden; font-variant-numeric:tabular-nums; font-size:var(--tf); }
+.bk-t th { font-size:calc(var(--tf) - 3px); font-weight:800; color:var(--amber); padding:var(--py) var(--px); text-align:left; line-height:1.15; vertical-align:bottom; white-space:nowrap; }
+.bk-t td { padding:var(--py) var(--px); border-top:1px solid var(--panel2); line-height:1.3; white-space:nowrap; font-weight:700; }
+.bk-t td + td, .bk-t th + th { border-left:1px solid var(--panel2); }
+.bk-t td.bk-n { color:var(--dim); text-align:center; font-weight:800; }
+.bk-t tr[data-act] { cursor:pointer; }
+.bk-t tr[data-act]:hover td { background:var(--panel2); }
+.bk-t tr.bk-on td { background:rgba(242,181,68,.32); }
+.bk-t tr.bk-onr td { background:rgba(61,214,163,.22); }
+.bk-t .bk-hc { background:rgba(242,181,68,.32); }
+.bk-t tr.bk-onr td.bk-hc { background:rgba(150,200,120,.32); }
+.bk-t td.bk-hi { background:var(--amber); color:#111; font-weight:900; }
+.bk-t td.bk-ok { color:var(--green); font-weight:900; background:rgba(61,214,163,.14); }
+.bk-t td.bk-q { color:var(--amber); font-weight:900; text-align:center; }
+.bk-t tr.bk-gone td { color:var(--dim); text-decoration:line-through; opacity:.45; }
+.bk-t tr.bk-mark td { background:rgba(255,92,92,.20); }
+.bk-t tr.bk-mark td:first-child { box-shadow:inset 5px 0 0 var(--red); }
+.bk-t tr.bk-dots td { color:var(--dim); text-align:center; padding-top:0; padding-bottom:0; }
+.bk-t.bk-all { outline:3px solid var(--amber); outline-offset:-3px; }
+.bk-t.bk-all td, .bk-t.bk-all th { background:rgba(242,181,68,.2); }
+.bk-t td:has(> button), .bk-t th:has(> button) { padding:0; }
+/* a cell she can click: it fills its cell and looks like the cell */
+button.bk-c, button.bk-hb { display:block; width:100%; box-sizing:border-box; margin:0; border:0; border-radius:0; background:transparent; color:var(--chalk); box-shadow:none;
+  font:inherit; font-weight:700; text-align:left; padding:var(--py) var(--px); white-space:nowrap; cursor:pointer; transition:none; line-height:1.3; }
+button.bk-hb { color:var(--amber); font-weight:800; line-height:1.15; text-decoration:underline; text-underline-offset:3px; }
+button.bk-c:hover:not(:disabled), button.bk-hb:hover { background:var(--panel2); transform:none; filter:none; }
+button.bk-c:focus-visible, button.bk-hb:focus-visible { outline:3px solid #fff; outline-offset:-3px; }
+button.bk-c:disabled { opacity:1; }
+button.bk-c.bk-ok { color:var(--green); font-weight:900; background:rgba(61,214,163,.14); }
+button.bk-c.bk-mark { outline:3px dashed var(--red); outline-offset:-3px; }
+button.bk-c.bk-sel { background:var(--amber); color:#111; }
+button.bk-c.bk-rb { text-align:center; color:var(--amber); font-weight:900; text-decoration:underline; text-underline-offset:3px; }
+
+/* the three linked tables: Pupils above Cakes, Orders beside them */
+.bk-three { display:flex; gap:16px; align-items:flex-start; }
+.bk-col { display:flex; flex-direction:column; gap:10px; }
+.bk-tab { min-width:0; }
+.bk-tab[data-act] { cursor:pointer; }
+.bk-lists { display:flex; gap:14px; align-items:flex-start; }
+
+/* the two meanings, side by side */
+.bk-cards { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:4px; }
+.bk-cards .card { margin:0; }
+.card.bk-g .kicker { color:var(--green); }
+
+/* headings to sort, and the three tables they go into */
+.bk-heads button { font-size:17px; }
+.bk-boxes { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; max-width:860px; border-radius:14px; }
+.bk-box { display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-height:118px; text-align:left; background:var(--panel); color:var(--chalk); border:2px dashed #4a6672; border-radius:14px; padding:10px 14px; font-size:17px; font-weight:700; box-shadow:none; }
+button.bk-box:hover { border-color:var(--amber); background:var(--panel2); transform:none; }
+.bk-box strong { font-size:19px; font-weight:900; color:var(--amber); }
+.bk-box span { background:var(--panel2); border-radius:8px; padding:2px 10px; }
+.bk-box em { font-style:normal; color:var(--dim); font-weight:600; }
+div.bk-box { border-style:solid; }
+
+/* numbers to choose from, and choices one under the other */
+.bk-nums button { min-width:54px; font-size:21px; padding:10px 14px; font-variant-numeric:tabular-nums; }
+.bk-colpick { flex-direction:column; align-items:stretch; max-width:520px; }
+.bk-colpick button { text-align:left; }
+.bk-old { font-size:19px; font-weight:800; margin:0 0 6px; background:var(--panel); border-left:5px solid var(--amber); border-radius:8px; padding:8px 12px; }
+.bk-note { background:#F4F1EA; color:#1b2a30; border-radius:6px; padding:8px 14px; margin:0 0 8px; max-width:460px; box-shadow:0 4px 12px rgba(0,0,0,.3); transform:rotate(-.6deg); }
+.bk-note .lab { margin:0 !important; font-size:14px; color:#5b6a70; }
+.bk-note p { margin:2px 0 0; font-size:19px; font-weight:800; }
+.bk-pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:640px; }
+.bk-pair .card { margin:0; }
+.bk-pair .lab { margin:0; font-size:16px; }
+.bk-pair .lab:first-child { color:var(--dim); }
+.bk-name { font-size:26px; font-weight:900; margin:2px 0 4px; }
+
+/* a typed answer */
+.bk-type { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:6px; }
+.bk-type .lab { margin:0; }
+.bk-type input[type=text] { width:150px; text-align:center; font-variant-numeric:tabular-nums; }
+
+/* a question with a table: the table sits beside the answers, so the page stays one window high */
+.bk-qpic { margin:0 0 10px; }
+#stage:has(> .bk-qpic) { display:grid; grid-template-columns:auto minmax(0, 1fr); column-gap:24px; align-items:start; }
+#stage:has(> .bk-qpic) > * { grid-column:2; }
+#stage:has(> .bk-qpic) > .kicker, #stage:has(> .bk-qpic) > .stem { grid-column:1 / -1; }
+#stage:has(> .bk-qpic) > .bk-qpic { grid-column:1; grid-row-end:span 6; margin:0; }
+
+/* smaller windows */
+body.tight { --tf:16px; --py:4px; --px:10px; }
+body.tight .bk-box { min-height:96px; padding:8px 12px; }
+body.short { --tf:16px; --py:3px; --px:10px; }
+body.short .bk-col { display:contents; }                 /* a low window: the three tables stand in one row */
+body.short .bk-three { gap:12px; }
+body.short .bk-l > .lab:first-child, body.short .bk-tab > .lab, body.short .bk-lists .lab { font-size:14px; margin-bottom:2px; }
+body.short .bk-r .lab { margin:4px 0 3px; }
+body.short #bkMsg .say { margin-top:5px; }
+body.short .bk-box { min-height:0; padding:6px 12px; font-size:15px; gap:3px; } body.short .bk-box strong { font-size:17px; }
+body.short .bk-nums button { padding:6px 12px; font-size:19px; min-width:48px; }
+body.short .bk-old { font-size:17px; padding:5px 10px; margin-bottom:4px; }
+body.short .bk-note { padding:5px 12px; margin-bottom:5px; } body.short .bk-note p { font-size:17px; }
+body.short .bk-name { font-size:21px; margin:0 0 2px; }
+body.short .bk-cards { gap:10px; }
+@media (max-width:1100px) {
+  body:not(.short) { --tf:15px; --px:8px; }
+  .bk-two { gap:16px; }
+  .bk-three { gap:10px; }
+  .bk-boxes { gap:8px; }
+}
+/* a big window: bigger tables, so the screen is not mostly empty */
+@media (min-width:1500px) and (min-height:860px) {
+  main { max-width:1480px; }
+  body { --tf:21px; --py:9px; --px:16px; }
+  .bk-two { gap:40px; }
+  .bk-three { gap:24px; }
+  .bk-box { min-height:150px; font-size:19px; }
+}
+/* the shell found the page too tall: shrink the tables, in two steps */
+body.bk-s { --tf:14px; --py:1px; --px:7px; }
+body.bk-s .bk-box { min-height:0; padding:5px 10px; }
+body.bk-s .bk-note { transform:none; }
+body.bk-xs { --tf:13px; --py:0px; --px:6px; }
+body.bk-xs .bk-t th { font-size:11px; }
+
+/* ---------- the fun fix, 21 Dec: break the sheet, sort the cards, build the tables, link by number ---------- */
+/* what the three faults did to Sarah: each one appears as she finds its fault */
+.bk-dids { display:flex; flex-direction:column; gap:5px; margin:0 0 6px; }
+.bk-did { background:var(--panel); border-left:5px solid #4a6672; border-radius:8px; padding:5px 12px; font-weight:800; color:var(--dim); font-size:17px; }
+.bk-did.on { border-left-color:var(--red); color:var(--chalk); }
+/* the two meanings, then four pairs of cells to judge */
+.bk-defs { display:grid; grid-template-columns:1fr 1fr; gap:6px 22px; margin:0 0 8px; max-width:1040px; }
+.bk-defs .say { margin:0; font-size:18px; }
+.bk-pcs { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin:0 0 4px; }
+.bk-pc { background:var(--panel); border:2px solid #35505b; border-radius:14px; padding:8px 12px 10px; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.bk-pc > .lab { margin:0; font-size:15px; color:var(--amber); font-weight:800; }
+.bk-pc.bk-good { border-color:var(--green); }
+.bk-pc.bk-bad { border-color:var(--red); }
+.bk-pcells { display:flex; flex-direction:column; gap:4px; }
+.bk-pcells span { display:flex; align-items:baseline; gap:10px; background:var(--panel2); border-radius:8px; padding:4px 10px; font-weight:800; font-size:19px; font-variant-numeric:tabular-nums; }
+.bk-pcells em { font-style:normal; font-weight:700; font-size:14px; color:var(--dim); min-width:44px; }
+.bk-kind { flex-direction:column; align-items:stretch; gap:6px; margin:0; }
+.bk-kind button { font-size:16px; padding:7px 10px; text-align:center; }
+.bk-kindok { margin:0; font-weight:900; color:var(--green); font-size:17px; }
+.bk-pc .say { margin:0; font-size:15px; line-height:1.3; }
+/* her three tables: a heading she has picked goes into the table she clicks */
+.bk-tbx { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; max-width:900px; border-radius:14px; }
+.bk-tb { display:flex; flex-direction:column; align-items:stretch; gap:6px; min-height:132px; background:var(--panel); border:2px dashed #4a6672; border-radius:14px; padding:8px 10px 10px; cursor:pointer; min-width:0; }
+.bk-tb:hover { border-color:var(--amber); }
+button.bk-boxb { font-size:18px; font-weight:900; padding:7px 10px; background:var(--panel2); color:var(--amber); border:2px solid var(--amber); box-shadow:none; }
+button.bk-boxb:hover:not(:disabled) { background:var(--amber); color:#111; }
+.bk-in { flex-direction:column; align-items:stretch; gap:5px; margin:0; }
+.bk-in button { font-size:16px; padding:6px 10px; text-align:left; }
+.bk-tb em { font-style:normal; color:var(--dim); font-weight:600; font-size:15px; padding:0 4px; }
+/* the tables her choice built, from the real rows */
+.bk-built { flex-wrap:wrap; }
+.bk-t td.bk-badc { color:#fff; font-weight:900; background:rgba(255,92,92,.34); }
+.bk-none { margin:0; color:var(--dim); font-weight:700; background:var(--panel); border-radius:10px; padding:10px 14px; }
+/* a new order: a pupil number and a cake number */
+.bk-pks { display:flex; gap:22px; flex-wrap:wrap; margin:2px 0 4px; }
+.bk-pk > .lab { margin:0 0 3px !important; }
+.bk-pk .pick { margin:0; }
+.bk-now { margin:6px 0 2px; font-size:18px; font-weight:800; background:var(--panel); border-left:5px solid var(--amber); border-radius:8px; padding:6px 12px; }
+/* every bill, before and after the one click */
+.bk-bills { margin-top:8px; }
+body.tight .bk-tb { min-height:110px; }
+body.short .bk-dids { gap:3px; margin-bottom:4px; } body.short .bk-did { padding:2px 10px; font-size:15px; }
+body.short .bk-defs { margin-bottom:5px; } body.short .bk-defs .say { font-size:16px; }
+body.short .bk-pcs { gap:10px; } body.short .bk-pc { padding:5px 10px 7px; gap:4px; }
+body.short .bk-pcells { gap:3px; } body.short .bk-pcells span { font-size:17px; padding:2px 10px; } body.short .bk-pcells em { font-size:13px; }
+body.short .bk-kind { flex-direction:row; } body.short .bk-kind button { flex:1; font-size:14px; padding:5px 6px; }
+body.short .bk-pc .say { font-size:14px; } body.short .bk-kindok { font-size:15px; }
+body.short .bk-tb { min-height:0; padding:5px 8px 7px; gap:4px; } body.short button.bk-boxb { font-size:16px; padding:5px 8px; }
+body.short .bk-in { flex-direction:row; flex-wrap:wrap; } body.short .bk-in button { font-size:14px; padding:4px 8px; }
+body.short .bk-now { font-size:16px; padding:4px 10px; margin:4px 0 0; } body.short .bk-pks { gap:16px; margin:0 0 2px; }
+body.short .bk-bills { margin-top:4px; }
+@media (max-width:1100px) {
+  .bk-pcs { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+  .bk-pcells { flex-direction:row; gap:6px; } .bk-pcells span { flex:1; font-size:17px; }
+  .bk-kind { flex-direction:row; } .bk-kind button { flex:1; }
+  .bk-defs .say { font-size:16px; }
+  .bk-tbx { gap:8px; }
+}
+@media (min-width:1500px) and (min-height:860px) {
+  .bk-pcells span { font-size:23px; padding:8px 14px; } .bk-kind button { font-size:19px; padding:10px 12px; } .bk-pc { padding:12px 16px 14px; gap:10px; }
+  .bk-defs .say { font-size:21px; } .bk-tb { min-height:170px; } .bk-in button, .bk-tb em { font-size:19px; } .bk-did { font-size:20px; padding:8px 14px; } .bk-now { font-size:21px; }
+}
+body.bk-s .bk-pc { padding:4px 8px 6px; } body.bk-s .bk-did { padding:1px 10px; font-size:14px; } body.bk-s .bk-tb { min-height:0; }
+
+/* ---------- inside the platform on a 520-high window the lesson gets 379 px: every button must still be on the screen ---------- */
+/* the stage names stay on one line beside the end questions button */
+body.short .steps { gap:4px; } body.short .chip { padding:3px 7px; }
+/* only when a screen is still too tall */
+body.bk-xs main { padding-top:4px; padding-bottom:2px; }
+body.bk-xs .kicker { margin-bottom:1px; font-size:13px; } body.bk-xs .stem { font-size:18px; margin-bottom:4px; }
+body.bk-xs .say { font-size:15px; line-height:1.25; margin:1px 0; } body.bk-xs .big { font-size:20px; margin-bottom:2px; } body.bk-xs .lab { font-size:16px; }
+body.bk-xs .row { margin-top:4px; } body.bk-xs .row button { padding:7px 18px; font-size:16px; }
+body.bk-xs .opts { grid-template-columns:1fr 1fr; gap:5px 8px; } body.bk-xs .opt { padding:5px 12px; font-size:16px; }
+body.bk-xs .tiles { grid-template-columns:repeat(5, 1fr); gap:6px; } body.bk-xs .tile { padding:4px 10px; font-size:14px; line-height:1.2; } body.bk-xs .tile strong { font-size:16px; margin-bottom:0; } body.bk-xs .tile small { margin-top:1px; font-size:13px; }
+body.bk-xs .card { padding:4px 12px; margin:3px 0 4px; } body.bk-xs .pick { margin:3px 0; } body.bk-xs .pick button { padding:5px 14px; font-size:16px; }
+body.bk-xs .bk-kind button { font-size:13px; padding:5px 3px; white-space:nowrap; }

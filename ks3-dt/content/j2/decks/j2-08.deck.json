@@ -1,0 +1,151 @@
+{
+ "id": "j2-08.deck",
+ "lesson": "j2-08",
+ "driveFileId": "10kio3jMZGyWJqz_TUERr--VNySrG1ATzM-zTsz1ZBE4",
+ "year": "j2",
+ "theme": {
+  "id": "workshop-slate",
+  "name": "The Workshop",
+  "ground": "#1E2630",
+  "panel": "#2B3644",
+  "accent": "#FFC15E",
+  "accent2": "#5FD6B4",
+  "text": "#FFFFFF",
+  "dim": "#C9D4E2",
+  "display": "Bitter",
+  "body": "Inter"
+ },
+ "deckName": "KS3 DT · J2 Lesson 8 — The Bake Sale Mystery (Teacher Deck)",
+ "sections": [
+  {
+   "id": "opening",
+   "chunk": "hour-first",
+   "slides": [
+    {
+     "kind": "title",
+     "bg": "title",
+     "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+     "heading": "The Bake Sale Mystery",
+     "sub": "You sort messy information into a database that makes sense.",
+     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a bake sale sheet and some missing cupcakes. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Today: why one big sheet goes wrong",
+     "bullets": [
+      "The same fact gets typed again and again.",
+      "Soon the copies stop agreeing.",
+      "A database stores each fact once."
+     ],
+     "notes": "WHEN: once most of the class has found the missing cupcakes.\n\nSAY: read the three lines aloud. Do not explain them now. The four parts teach them one at a time."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "How the hour runs",
+     "bullets": [
+      "Find the missing cupcakes, then answer five warm-up questions.",
+      "Work through the four parts in order.",
+      "Then try more activities, in any order.",
+      "Last, answer five end questions."
+     ],
+     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: nothing is timed. One screen asks you to work out a bill, and you may use paper. If you are stuck, click Stuck? Show me. It shows you what to do."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Part 1 · Break the sheet",
+     "bullets": [
+      "Redundant data is the same fact stored more than once.",
+      "Inconsistent data is copies of one fact that do not agree.",
+      "A club sheet has one phone number in three rows. One copy is different."
+     ],
+     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are at the first part.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: compare each row with the bright row at the top. Click a cell that does not match it. The club sheet on this slide is a different example.\n\nTHE PICTURE: there are four faults to find but three question marks, because two of the faults are the same kind.",
+     "shot": "bakesale-break"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Part 2 · Build the tables",
+     "bullets": [
+      "Make one table for each kind of thing.",
+      "A club sheet splits into two tables: Members and Clubs.",
+      "The phone number goes in Members. The room goes in Clubs."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils who have finished Break the sheet.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: click a heading, then click the table it belongs in. Split the sheet your own way first. The screen builds your tables, and you can change them. The club sheet on this slide is a different example.",
+     "shot": "bakesale-build"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Part 3 · Link the tables",
+     "bullets": [
+      "A key field is different in every record.",
+      "In a club, member number 7 is one member only.",
+      "Other tables store that number, not the name."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils who have finished Build the tables.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: a note on your screen gives a name and a cake. Click the number for that pupil and the number for that cake. You can find both numbers in the tables. Then click Save order. The club on this slide is a different example.",
+     "shot": "bakesale-link"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Part 4 · Test it",
+     "bullets": [
+      "Store a fact once. Change it once.",
+      "A club member gets a new phone number.",
+      "Change it in the Members table and it is right everywhere."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils who have finished Link the tables.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: first work out the bill. You may use paper. Then change a price and see what happens. The club on this slide is a different example.",
+     "shot": "bakesale-test"
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "More to try",
+     "bullets": [
+      "Field, record or table? · Find the key",
+      "Sort the library · Change it once",
+      "Follow the link · Same pupil?",
+      "Add an order · Bad keys",
+      "Festival helpers · Your own table",
+      "Choose any, in any order. You can go to the end questions at any time."
+     ],
+     "notes": "WHERE THE CLASS IS: the fastest pupils have finished the four parts. Leave this slide up while the rest of the class finishes.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nTHE TEN: Field, record or table: Name the bright part of a table. Six rounds. Find the key: Three new tables. Find the key field in each. Sort the library: Split a library sheet into three tables. Change it once: Count the cells that change. Old sheet or new tables? Follow the link: Answer five questions by following the numbers. Same pupil: Eight pairs of orders. Same pupil or not? Add an order: Three new orders arrive. Add them the right way. Bad keys: Test five fields. Could each one be the key field? Festival helpers: Find three wrong cells. A new sheet every time. Your own table: Design a table and choose its key field.",
+     "shot": "bakesale-more"
+    }
+   ]
+  },
+  {
+   "id": "closer",
+   "chunk": "exit",
+   "slides": [
+    {
+     "kind": "closer",
+     "bg": "closer",
+     "heading": "Before the bell",
+     "sub": "See you in a fortnight.",
+     "bullets": [
+      "Click Go to the end questions now. It is at the top of the screen.",
+      "Answer the five questions. Then say how it went and if you enjoyed it.",
+      "Everything you did is saved."
+     ],
+     "notes": "WHEN: five minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: when the end questions are done, ask one pupil what redundant data is. Ask another pupil what a key field is for."
+    }
+   ]
+  }
+ ]
+}
