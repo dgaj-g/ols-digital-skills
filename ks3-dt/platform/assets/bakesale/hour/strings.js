@@ -306,7 +306,9 @@
       job0: 'Click a topic for your table.', help0: ['Read the three topics.', 'Click the one you like.'],
       say1: 'Choose the fields for your table.', job1: 'Click at least three fields. Then click Done choosing.',
       help1: ['Click a field to add it to your table.', 'Click it again to take it out.', 'Click Done choosing when you have three or more.'],
-      doneBtn: 'Done choosing', change: 'Change my fields', tableLab: 'Your table',
+      job1b: 'Add a field that never repeats. Then click Done choosing.',
+  help1b: ['Every field you chose has a repeat.', 'A number given to each one never repeats.', 'Add it, then click Done choosing.'],
+  doneBtn: 'Done choosing', change: 'Change my fields', tableLab: 'Your table',
       job2: 'Click the heading that should be the key field.', help2: ['A key field never repeats.', 'Look down each column for a repeat.', 'No field fits? Click Change my fields.'],
       no: 'Not that one. Two rows say {v}.', noAdd: 'Add a field that never repeats.', yes: 'Yes. Every {w} is different.',
       end: 'Your table works. Its key field finds one record.'

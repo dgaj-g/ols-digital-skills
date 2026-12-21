@@ -41,14 +41,14 @@
   function mark(t, cls) { return { h: esc(t), cls: cls }; }
   function tbl(id, heads, rows, o) {
     o = o || {};
-    var h = '<table class="bk-t' + (o.cls ? ' ' + o.cls : '') + '"' + (id ? ' id="' + id + '"' : '') + '><tr>' + heads.map(function (t, c) {
+    var h = '<table class="bk-t words' + (o.cls ? ' ' + o.cls : '') + '"' + (id ? ' id="' + id + '"' : '') + '><tr>' + heads.map(function (t, c) {
       var w = o.wrap ? esc(t).replace(' ', '<br>') : esc(t);
-      return '<th' + (o.hiCol === c ? ' class="bk-hc"' : '') + '>' + (o.headAct ? '<button class="bk-hb" data-act="' + o.headAct + '" data-arg="' + c + '">' + w + '</button>' : w) + '</th>';
+      return '<th class="' + (o.hiCol === c ? 'bk-hc ' : '') + 'solid">' + (o.headAct ? '<button class="bk-hb" data-act="' + o.headAct + '" data-arg="' + c + '">' + w + '</button>' : w) + '</th>';
     }).join('') + '</tr>';
     rows.forEach(function (r) {
       h += '<tr' + (r.cls ? ' class="' + r.cls + '"' : '') + (r.act ? ' data-act="' + r.act + '" data-arg="' + r.arg + '"' : '') + '>' + r.cells.map(function (c, ci) {
-        var own = c && c.h != null, cc = ((o.hiCol === ci ? 'bk-hc ' : '') + (own && c.cls ? c.cls : '')).trim();
-        return '<td' + (cc ? ' class="' + cc + '"' : '') + '>' + (own ? c.h : esc(c)) + '</td>';
+        var own = c && c.h != null, cc = ((o.hiCol === ci ? 'bk-hc ' : '') + (own && c.cls ? c.cls + ' ' : '') + 'solid');
+        return '<td class="' + cc + '">' + (own ? c.h : esc(c)) + '</td>';
       }).join('') + '</tr>';
     });
     return h + '</table>';
@@ -170,7 +170,7 @@
       var left = sheet({ rows: SARAH, live: !fin, row: function (r) { return { cls: r === SARAH[0] ? 'bk-on' : '' }; },
         cell: function (r, c, ci, t) { var k = r + ',' + ci, got = has(a.got, k); return fin ? (got ? mark(t, 'bk-ok') : null) : cb('cell', k, t, got ? 'bk-ok' : a.mk === k ? 'bk-mark' : '', got); } });
       var count = lab(f(F.countAt, { n: a.got.length }), 'bk-count'), kinds = a.got.map(function (k) { return COLS[+k.split(',')[1]]; });
-      var did = lab(F.didLab) + '<div class="bk-dids">' + [['name', F.didName], ['price', F.didPrice], ['form', F.didForm]].map(function (d) { var on = has(kinds, d[0]); return '<span class="bk-did' + (on ? ' on' : '') + '">' + (on ? esc(d[1]) : '?') + '</span>'; }).join('') + '</div>';
+      var did = lab(F.didLab) + '<div class="bk-dids">' + [['name', F.didName], ['price', F.didPrice], ['form', F.didForm]].map(function (d) { var on = has(kinds, d[0]); return '<span class="solid bk-did' + (on ? ' on' : '') + '">' + (on ? esc(d[1]) : '?') + '</span>'; }).join('') + '</div>';
       if (fin) return { chip: 1, job: R.job, help: R.help, state: 'k', stage: two(left, big(F.bigEnd, 'new') + say(F.sayEnd, 'new') + count + did + row(btn('next', S.next, 0, 1))), acts: nextOnly('breakit'), auto: autoNext };
       var good = /^(name|price|form)$/.test(a.m), m = { name: F.yesName, price: F.yesPrice, form: F.yesForm, same: F.same, many: F.many, row1: F.row1 }[a.m];
       var more = good ? '' : a.mk ? F.marked : a.miss >= 2 ? f(F.hint, { c: S.heads[+nf.split(',')[1]] }) : '';
@@ -215,7 +215,7 @@
       var T = S.sort, a = st.so, R = readOn(S.next), kindOf = function (i) { return E.sortKind(D.sortPairs[i]); };
       var cards = P.sort.map(function (i) {
         var pr = D.sortPairs[i], wrongNow = has(a.bad, i) && !has(a.chg, i), lock = a.ok || (a.n > 0 && !has(a.bad, i));
-        var cells = [pr[0], pr[1]].map(function (r) { return '<span><em>' + esc(S.rowNo + ' ' + r) + '</em>' + esc(E.cell(r, pr[2])) + '</span>'; }).join('');
+        var cells = [pr[0], pr[1]].map(function (r) { return '<span class="solid"><em>' + esc(S.rowNo + ' ' + r) + '</em>' + esc(E.cell(r, pr[2])) + '</span>'; }).join('');
         var picks = lock ? '<p class="bk-kindok">' + esc(a.pick[i] === 'R' ? T.r : T.i) + '</p>'
           : '<div class="pick bk-kind" id="bkK' + i + '">' + [['R', T.r], ['I', T.i]].map(function (o) { return '<button data-act="kind" data-arg="' + i + ':' + o[0] + '"' + (a.pick[i] === o[0] ? ' class="on"' : '') + '>' + esc(o[1]) + '</button>'; }).join('') + '</div>';
         var why = wrongNow && a.bad.length < 3 ? say(a.pick[i] === 'R' ? T.whyI : T.whyR, 'new verdict no') : '';
@@ -606,20 +606,21 @@
       if (x.ph) return endScr(T.end, 'own', say(f(T.yes, { w: O.word })));
       if (x.s === 0) return { chip: 5, job: T.job0, help: T.help0, state: 'w0',
         stage: pickOf('bkPick', D.own.map(function (o, k) { return '<button data-act="topic" data-arg="' + k + '">' + esc(o.topic) + '</button>'; }), 'bk-colpick') + backRow(), spot: '#bkPick', spotTag: S.tagChoose,
-        acts: { topic: function (k) { x.k = +k; x.s = 1; x.sel = []; snd('tick'); }, back: back }, auto: function () { return ['[data-act="topic"][data-arg="0"]']; } };
-      var enough = x.sel.length >= 3;
-      if (x.s === 1) return { chip: 5, job: T.job1, help: T.help1, state: 'w1-' + x.sel.join(''),
-        stage: say(T.say1) + pickOf('bkPick', O.fields.map(function (w, i) { return '<button data-act="field" data-arg="' + i + '"' + (has(x.sel, i) ? ' class="on"' : '') + '>' + esc(w) + '</button>'; })) + backRow('<button id="bkDone" data-act="done"' + (enough ? ' data-want="1"' : ' disabled') + '>' + esc(T.doneBtn) + '</button>'),
-        spot: enough ? null : '#bkPick', spotTag: S.tagChoose,
+        acts: { topic: function (k) { x.k = +k; x.s = 1; x.sel = []; x.redo = 0; snd('tick'); }, back: back }, auto: function () { return ['[data-act="topic"][data-arg="0"]']; } };
+      var enough = x.sel.length >= 3, uq = function (cs) { return E.uniqueCols(O.rows.map(function (r) { return cs.map(function (c) { return r[c]; }); })).length > 0; }, stuck = x.redo && !uq(x.sel), want = enough && !stuck;
+      /* she came back from a table with no key field: help now sends her to add one, not round the same loop */
+      if (x.s === 1) return { chip: 5, job: stuck ? T.job1b : T.job1, help: stuck ? T.help1b : T.help1, state: 'w1-' + x.sel.join('') + (stuck ? 'r' : ''),
+        stage: say(T.say1) + pickOf('bkPick', O.fields.map(function (w, i) { return '<button data-act="field" data-arg="' + i + '"' + (has(x.sel, i) ? ' class="on"' : '') + '>' + esc(w) + '</button>'; })) + backRow('<button id="bkDone" data-act="done"' + (want ? ' data-want="1"' : enough ? '' : ' disabled') + '>' + esc(T.doneBtn) + '</button>'),
+        spot: want ? null : '#bkPick', spotTag: S.tagChoose,
         acts: { field: function (i) { i = +i; if (has(x.sel, i)) x.sel = x.sel.filter(function (v) { return v !== i; }); else { x.sel.push(i); x.sel.sort(function (p, q) { return p - q; }); } snd('tick'); },
           done: function () { x.s = 2; x.bad = -1; }, back: back },
-        auto: function () { var i = !has(x.sel, 0) ? 0 : enough ? -1 : O.fields.map(function (w, k) { return k; }).filter(function (k) { return !has(x.sel, k); })[0]; return i < 0 ? ['#bkDone'] : ['[data-act="field"][data-arg="' + i + '"]']; } };
+        auto: function () { var i = !has(x.sel, 0) ? 0 : want ? -1 : stuck ? O.fields.map(function (w, k) { return k; }).filter(function (k) { return !has(x.sel, k) && uq([k]); })[0] : enough ? -1 : O.fields.map(function (w, k) { return k; }).filter(function (k) { return !has(x.sel, k); })[0]; return i < 0 ? ['#bkDone'] : ['[data-act="field"][data-arg="' + i + '"]']; } };
       var data = O.rows.map(function (r) { return x.sel.map(function (c) { return r[c]; }); }), good = E.uniqueCols(data), pr = x.bad >= 0 ? E.sharedPair(data, x.bad) : null;
       var rows = data.map(function (r, ri) { return { cells: r.map(function (v, c) { return pr && c === x.bad && has(pr, ri) ? mark(v, 'bk-hi') : v; }) }; });
       var m = pr ? say(f(T.no, { v: data[pr[0]][x.bad] }), 'new verdict no') + (good.length ? '' : say(T.noAdd, 'new')) : '';
       return { chip: 5, job: T.job2, help: T.help2, state: 'w2-' + x.bad,
-        stage: two(lab(T.tableLab) + tbl('bkKey', x.sel.map(function (c) { return O.fields[c]; }), rows, { headAct: 'head' }), msg(m) + backRow(btn('change', T.change, 1))), spot: '#bkKey', spotTag: S.tagHead,
-        acts: { head: function (c) { c = +c; if (E.sharedPair(data, c)) { x.bad = c; snd('thud'); } else finish(x); }, change: function () { x.s = 1; x.bad = -1; }, back: back },
+        stage: two(lab(T.tableLab) + tbl('bkKey', x.sel.map(function (c) { return O.fields[c]; }), rows, { headAct: 'head' }), msg(m) + backRow(btn('change', T.change, 1))), spot: x.bad >= 0 && !good.length ? '[data-act="change"]' : '#bkKey', spotTag: x.bad >= 0 && !good.length ? S.tagPress : S.tagHead,
+        acts: { head: function (c) { c = +c; if (E.sharedPair(data, c)) { x.bad = c; snd('thud'); } else finish(x); }, change: function () { x.redo = !good.length; x.s = 1; x.bad = -1; }, back: back },
         auto: function () { return good.length ? ['[data-act="head"][data-arg="' + good[0] + '"]'] : ['[data-act="change"]']; } };
     }
   };
