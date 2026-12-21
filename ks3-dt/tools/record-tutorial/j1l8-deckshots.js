@@ -97,6 +97,9 @@ const WANT = {
   'pixels-job': s => s.scr === 'job' && s.j === 0 && !s.jok && !s.jr && !s.jt,   /* order 1 as it opens: the sliders have not been moved */
   'pixels-more': s => s.scr === 'x-menu'
 };
+/* No slide shows a question the pupils will meet (both cold readers, 21 Dec 2026), so two pictures are part of their screen:
+   the stopped machine without its order, and the two sliders without the customer's order. */
+const CROP = { 'pixels-fewer': ['#pxPhoto', '#pxPix'], 'pixels-job': ['.px-slide', '[data-act="send"]'] };
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await puppeteer.launch({ headless: 'shell' }), page = await b.newPage(); await page.setViewport({ width: 1024, height: 768, deviceScaleFactor: 2 });
@@ -112,7 +115,13 @@ const WANT = {
     const box = await (await page.$('#chunk-host iframe.see-frame')).boundingBox();
     const low = await fr.evaluate(() => { let b = 0; for (const e of document.body.querySelectorAll('*')) { if (e.children.length && !/BUTTON/.test(e.tagName)) continue; const q = e.getBoundingClientRect(); if (q.width > 1 && q.height > 1) b = Math.max(b, q.bottom); } return b; });
     await page.evaluate(() => { for (const e of document.querySelectorAll('body *')) if (!e.children.length && /^\s*PREVIEW/.test(e.textContent)) e.style.visibility = 'hidden'; });
-    await page.screenshot({ path: file, clip: { x: box.x, y: box.y, width: box.width, height: Math.min(low + 18, 768 - box.y) } });
+    let clip = { x: box.x, y: box.y, width: box.width, height: Math.min(low + 18, 768 - box.y) };
+    if (CROP[name]) {
+      const q = await fr.evaluate(sel => { const all = sel.map(x => [...document.querySelectorAll(x)]); if (all.some(a => !a.length)) return null; const rs = all.flat().map(e => e.getBoundingClientRect()); return { l: Math.min(...rs.map(r => r.left)), t: Math.min(...rs.map(r => r.top)), r: Math.max(...rs.map(r => r.right)), b: Math.max(...rs.map(r => r.bottom)) }; }, CROP[name]);
+      if (!q) throw new Error(name + ': a part of the picture is not on the screen');
+      clip = { x: box.x + q.l - 14, y: box.y + q.t - 5, width: q.r - q.l + 28, height: q.b - q.t + 19 };
+    }
+    await page.screenshot({ path: file, clip });
     const t = await state(); if (!WANT[name](t)) throw new Error(name + ': the screen changed under the shutter');
     const card = (await fr.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ').trim();
     shots[name] = { name, kind: 'app', chunkId: 'hour', selector: '#chunk-host iframe.see-frame', screen: t.scr, textSnippet: (await fr.evaluate(() => document.getElementById('job').innerText)).replace(/\s+/g, ' ').trim(), cardText: card, chunkHash, contentVersion };

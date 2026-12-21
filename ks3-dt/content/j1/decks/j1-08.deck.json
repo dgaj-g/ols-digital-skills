@@ -76,7 +76,7 @@
      "heading": "Part 2 · Fewer squares",
      "bullets": [
       "Pixels across × pixels down = pixels altogether.",
-      "A picture 5 pixels across and 4 pixels down has 5 × 4 = 20 pixels.",
+      "5 pixels across and 4 down makes 5 × 4 = 20 pixels.",
       "The number of pixels is the resolution."
      ],
      "notes": "WHERE THE CLASS IS: pupils who have finished Paint by numbers.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: click a size and watch the machine paint it. If the machine runs out of pixels, click a smaller size.",
