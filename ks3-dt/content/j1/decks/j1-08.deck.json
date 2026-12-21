@@ -67,7 +67,7 @@
       "The number says which colour.",
       "A key says what each number means."
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are at the first part.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: click a colour first. Find its number in the sheet. Then click the same squares in the picture.",
+     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are at the first part.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: click a number on the sheet to change it. Watch the picture change. Then click Check.",
      "shot": "pixels-paint"
     },
     {
@@ -76,10 +76,10 @@
      "heading": "Part 2 · Fewer squares",
      "bullets": [
       "Pixels across × pixels down = pixels altogether.",
-      "A picture 5 pixels across and 4 pixels down has 5 × 4 = 20 pixels.",
+      "5 pixels across and 4 down makes 5 × 4 = 20 pixels.",
       "The number of pixels is the resolution."
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Paint by numbers.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: move the slider and watch the picture. Fewer pixels show less detail. To count the pixels, multiply across by down.",
+     "notes": "WHERE THE CLASS IS: pupils who have finished Paint by numbers.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: click a size and watch the machine paint it. If the machine runs out of pixels, click a smaller size.",
      "shot": "pixels-fewer"
     },
     {
@@ -88,10 +88,10 @@
      "heading": "Part 3 · Colours",
      "bullets": [
       "More bits for each pixel, more colours.",
-      "1 bit gives 2 colours. 2 bits give 4 colours. 3 bits give 8 colours.",
+      "1 bit gives 2 colours. 2 bits give 4 colours.",
       "The bits for each pixel are the colour depth."
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Fewer squares.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: move the slider and watch the colours drop away. Each extra bit doubles the number of colours.",
+     "notes": "WHERE THE CLASS IS: pupils who have finished Fewer squares.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: click the switches to find every pattern. Each new pattern unlocks a colour.",
      "shot": "pixels-colours"
     },
     {
@@ -103,7 +103,7 @@
       "A sharp picture needs more pixels.",
       "Each job needs its own settings."
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Colours.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: read what each customer needs. Set both sliders, then click Send it. A wrong file comes back with the reason.",
+     "notes": "WHERE THE CLASS IS: pupils who have finished Colours.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: read what each customer needs. Set both sliders, then click Send it. A wrong file comes back with the reason and costs a star.",
      "shot": "pixels-job"
     }
    ]

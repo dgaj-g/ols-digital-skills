@@ -91,12 +91,15 @@ const chunkHash = crypto.createHash('md5').update(JSON.stringify(photoPart(chunk
 const contentVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'index.json'), 'utf8')).contentVersion;
 /* name -> the screen it must be, judged from the page's own state */
 const WANT = {
-  'pixels-paint': s => s.scr === 'paint' && !s.pok && s.pc >= 0 && (s.g.slice(40).match(/[^.]/g) || []).length >= 6 && !s.pm.length,
-  'pixels-fewer': s => s.scr === 'look' && s.sh === 1,
-  'pixels-colours': s => s.scr === 'depth' && s.sh === 1,
-  'pixels-job': s => s.scr === 'brief',   /* the Part 4 note, not an order: both cold readers failed the picture that showed order 1 in full */
+  'pixels-paint': s => s.scr === 'trick' && s.tr.i === 0 && !s.tr.ok && !s.tr.res && s.moved === 1,   /* one number changed, so the sheet and the picture both show it; the wink is not made */
+  'pixels-fewer': s => s.scr === 'budget' && s.b.i === 1 && s.b.res === 'out' && s.b.rows > 0,   /* the machine stopped part way: the right size is not shown */
+  'pixels-colours': s => s.scr === 'paints' && s.p.i === 1 && Object.keys(s.p.found).length === 4,
+  'pixels-job': s => s.scr === 'job' && s.j === 0 && !s.jok && !s.jr && !s.jt && s.ja[0] === 3,   /* order 1 with nothing sent, Squares across at 160. Not at 80, where it opens: '80 squares across: 6,400 pixels' answers a question in Part 2 */
   'pixels-more': s => s.scr === 'x-menu'
 };
+/* No slide shows a question the pupils will meet (both cold readers, 21 Dec 2026), so two pictures are part of their screen:
+   the stopped machine without its order, and the two sliders without the customer's order. */
+const CROP = { 'pixels-fewer': ['#pxPhoto', '#pxPix'], 'pixels-job': ['.px-slide', '[data-act="send"]'] };
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await puppeteer.launch({ headless: 'shell' }), page = await b.newPage(); await page.setViewport({ width: 1024, height: 768, deviceScaleFactor: 2 });
@@ -106,30 +109,38 @@ const WANT = {
   await doNow(page); fr = await frameOf(page);
   const shots = {};
   const shoot = async name => {
+    await fr.evaluate(() => document.activeElement && document.activeElement.blur());   /* no keyboard ring round the slider */
     await page.mouse.move(700, 40); await sleep(1000);
     for (let w = 0; w < 40 && await page.evaluate(() => /Saving/.test(document.body.innerText)); w++) await sleep(250);   /* the header's Saving pill off the board */
     const file = path.join(OUT, 'shot-' + name + '.png'); 
     const box = await (await page.$('#chunk-host iframe.see-frame')).boundingBox();
     const low = await fr.evaluate(() => { let b = 0; for (const e of document.body.querySelectorAll('*')) { if (e.children.length && !/BUTTON/.test(e.tagName)) continue; const q = e.getBoundingClientRect(); if (q.width > 1 && q.height > 1) b = Math.max(b, q.bottom); } return b; });
     await page.evaluate(() => { for (const e of document.querySelectorAll('body *')) if (!e.children.length && /^\s*PREVIEW/.test(e.textContent)) e.style.visibility = 'hidden'; });
-    await page.screenshot({ path: file, clip: { x: box.x, y: box.y, width: box.width, height: Math.min(low + 18, 768 - box.y) } });
-    const t = await st(fr); t.sh = 1; if (!WANT[name](t)) throw new Error(name + ': the screen changed under the shutter');
+    let clip = { x: box.x, y: box.y, width: box.width, height: Math.min(low + 18, 768 - box.y) };
+    if (CROP[name]) {
+      const q = await fr.evaluate(sel => { const all = sel.map(x => [...document.querySelectorAll(x)]); if (all.some(a => !a.length)) return null; const rs = all.flat().map(e => e.getBoundingClientRect()); return { l: Math.min(...rs.map(r => r.left)), t: Math.min(...rs.map(r => r.top)), r: Math.max(...rs.map(r => r.right)), b: Math.max(...rs.map(r => r.bottom)) }; }, CROP[name]);
+      if (!q) throw new Error(name + ': a part of the picture is not on the screen');
+      clip = { x: box.x + q.l - 14, y: box.y + q.t - 5, width: q.r - q.l + 28, height: q.b - q.t + 19 };
+    }
+    await page.screenshot({ path: file, clip });
+    const t = await state(); if (!WANT[name](t)) throw new Error(name + ': the screen changed under the shutter');
     const card = (await fr.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ').trim();
     shots[name] = { name, kind: 'app', chunkId: 'hour', selector: '#chunk-host iframe.see-frame', screen: t.scr, textSnippet: (await fr.evaluate(() => document.getElementById('job').innerText)).replace(/\s+/g, ' ').trim(), cardText: card, chunkHash, contentVersion };
     console.log('  took ' + name + ' on ' + t.scr + ' · ' + card.slice(0, 260));
   };
-  const nudge = async (sel, n) => { const e = await fr.$(sel); await fr.evaluate(x => x.focus(), e); for (let j = 0; j < n; j++) { await page.keyboard.press('ArrowLeft'); await sleep(60); } };
+  let g0 = '';
+  const state = async () => { const t = await st(fr); if (t.tr) { if (t.scr === 'trick' && !g0) g0 = t.tr.g; t.moved = t.tr.g.split('').filter((c, k) => c !== g0[k]).length; } return t; };
   for (let k = 0; k < 2000 && Object.keys(shots).length < 5; k++) {
-    const s = await st(fr), i = await info(fr);
+    const s = await state(), i = await info(fr);
     if (i.busy) { await sleep(120); continue; }
-    if (s.scr === 'paint' && !shots['pixels-paint'] && WANT['pixels-paint'](s)) await shoot('pixels-paint');
-    if (s.scr === 'look' && !shots['pixels-fewer']) { await shoot('pixels-fewer'); }   /* untouched: its line says "This is the full photograph.", true only at the start */
-    if (s.scr === 'depth' && !shots['pixels-colours']) { await shoot('pixels-colours'); }
-    if (WANT['pixels-job'](s) && !shots['pixels-job']) await shoot('pixels-job');
-    if (s.scr === 'x-menu' && !shots['pixels-more']) { await shoot('pixels-more'); break; }
+    for (const n of Object.keys(WANT)) if (!shots[n] && WANT[n](s)) await shoot(n);
+    if (s.scr === 'x-menu') break;
+    if (s.scr === 'job' && s.j === 0 && !shots['pixels-job']) { await act(page, fr, { slide: '#pxA', to: 3 }); await sleep(300); continue; }
+    if (s.scr === 'budget' && s.b.i === 1 && !s.b.res && !shots['pixels-fewer']) { await act(page, fr, '#pxTags [data-arg="2"]'); await sleep(400); continue; }   /* 80 across on 1,600 pixels: a quarter of the picture, then it runs out */
     const steps = await fr.evaluate(() => App.auto());
     if (!steps.length) { await sleep(120); continue; }
-    await act(page, fr, steps[0]); await sleep(s.scr === 'paint' ? 120 : 60);
+    for (const x of shots['pixels-paint'] ? steps : steps.slice(0, 1)) { await act(page, fr, x).catch(() => 0); await sleep(20); }   /* one step at a time until the first picture is taken */
+    await sleep(40);
   }
   await b.close();
   const missing = Object.keys(WANT).filter(n => !shots[n]);
