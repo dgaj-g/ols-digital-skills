@@ -94,7 +94,7 @@ const WANT = {
   'pixels-paint': s => s.scr === 'trick' && s.tr.i === 0 && !s.tr.ok && !s.tr.res && s.moved === 1,   /* one number changed, so the sheet and the picture both show it; the wink is not made */
   'pixels-fewer': s => s.scr === 'budget' && s.b.i === 1 && s.b.res === 'out' && s.b.rows > 0,   /* the machine stopped part way: the right size is not shown */
   'pixels-colours': s => s.scr === 'paints' && s.p.i === 1 && Object.keys(s.p.found).length === 4,
-  'pixels-job': s => s.scr === 'job' && s.j === 0 && !s.jok && !s.jr && !s.jt,   /* order 1 as it opens: the sliders have not been moved */
+  'pixels-job': s => s.scr === 'job' && s.j === 0 && !s.jok && !s.jr && !s.jt && s.ja[0] === 3,   /* order 1 with nothing sent, Squares across at 160. Not at 80, where it opens: '80 squares across: 6,400 pixels' answers a question in Part 2 */
   'pixels-more': s => s.scr === 'x-menu'
 };
 /* No slide shows a question the pupils will meet (both cold readers, 21 Dec 2026), so two pictures are part of their screen:
@@ -109,6 +109,7 @@ const CROP = { 'pixels-fewer': ['#pxPhoto', '#pxPix'], 'pixels-job': ['.px-slide
   await doNow(page); fr = await frameOf(page);
   const shots = {};
   const shoot = async name => {
+    await fr.evaluate(() => document.activeElement && document.activeElement.blur());   /* no keyboard ring round the slider */
     await page.mouse.move(700, 40); await sleep(1000);
     for (let w = 0; w < 40 && await page.evaluate(() => /Saving/.test(document.body.innerText)); w++) await sleep(250);   /* the header's Saving pill off the board */
     const file = path.join(OUT, 'shot-' + name + '.png'); 
@@ -134,6 +135,7 @@ const CROP = { 'pixels-fewer': ['#pxPhoto', '#pxPix'], 'pixels-job': ['.px-slide
     if (i.busy) { await sleep(120); continue; }
     for (const n of Object.keys(WANT)) if (!shots[n] && WANT[n](s)) await shoot(n);
     if (s.scr === 'x-menu') break;
+    if (s.scr === 'job' && s.j === 0 && !shots['pixels-job']) { await act(page, fr, { slide: '#pxA', to: 3 }); await sleep(300); continue; }
     if (s.scr === 'budget' && s.b.i === 1 && !s.b.res && !shots['pixels-fewer']) { await act(page, fr, '#pxTags [data-arg="2"]'); await sleep(400); continue; }   /* 80 across on 1,600 pixels: a quarter of the picture, then it runs out */
     const steps = await fr.evaluate(() => App.auto());
     if (!steps.length) { await sleep(120); continue; }

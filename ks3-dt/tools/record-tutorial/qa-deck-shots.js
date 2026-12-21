@@ -59,7 +59,7 @@ const CHROME_PINS = {
     'pixels-paint': { must: [/make the toad wink/i, /the number sheet/i, /what each number means/i, /stuck\? show me/i], says: 'Part 1, the wink trick: the number sheet beside the picture, before Check' },
     'pixels-fewer': { must: [/the machine ran out/i, /rows painted/i, /order 2 of 4/i], says: 'Part 2, an order the machine could not finish' },
     'pixels-colours': { must: [/colours unlocked: 4 of 4/i, /two bits are two switches/i], says: 'Part 3, two switches with all four colours unlocked' },
-    'pixels-job': { must: [/order 1 of 3/i, /a phone icon/i, /set both sliders/i, /limit: 2,000 bytes/i], says: 'Part 4, the first order with its two sliders untouched' },
+    'pixels-job': { must: [/order 1 of 3/i, /a phone icon/i, /set both sliders/i, /limit: 2,000 bytes/i], says: 'Part 4, the two sliders, with nothing sent yet' },
     'pixels-more': { must: [/choose something to try/i, /beat the clock/i, /which settings\?/i], says: 'the ten things to try' }
   },
   'j1-01': {
