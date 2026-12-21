@@ -3309,7 +3309,7 @@ var DECKS = {
        "Inconsistent data is copies of one fact that do not agree.",
        "A club sheet has one phone number in three rows. One copy is different."
       ],
-      "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are at the first part.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: compare each row with the bright row at the top. Click a cell that does not match it. The club sheet on this slide is a different example.",
+      "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are at the first part.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: compare each row with the bright row at the top. Click a cell that does not match it. The club sheet on this slide is a different example.\n\nTHE PICTURE: there are four faults to find but three question marks, because two of the faults are the same kind.",
       "shot": "bakesale-break"
      },
      {
@@ -3321,7 +3321,7 @@ var DECKS = {
        "A club sheet splits into two tables: Members and Clubs.",
        "The phone number goes in Members. The room goes in Clubs."
       ],
-      "notes": "WHERE THE CLASS IS: pupils who have finished Break the sheet.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: click a heading, then click the table it belongs in. Split the sheet your own way first. The screen builds your tables, and you can change them.",
+      "notes": "WHERE THE CLASS IS: pupils who have finished Break the sheet.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: click a heading, then click the table it belongs in. Split the sheet your own way first. The screen builds your tables, and you can change them. The club sheet on this slide is a different example.",
       "shot": "bakesale-build"
      },
      {
@@ -3330,10 +3330,10 @@ var DECKS = {
       "heading": "Part 3 · Link the tables",
       "bullets": [
        "A key field is different in every record.",
-       "Member number 7 is one member only.",
+       "In a club, member number 7 is one member only.",
        "Other tables store that number, not the name."
       ],
-      "notes": "WHERE THE CLASS IS: pupils who have finished Build the tables.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: read the name on the note. Find that name in its table and read the number beside it. Then click that number.",
+      "notes": "WHERE THE CLASS IS: pupils who have finished Build the tables.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: read the name on the note. Find that name in its table and read the number beside it. Then click that number. The club on this slide is a different example.",
       "shot": "bakesale-link"
      },
      {
@@ -3345,7 +3345,7 @@ var DECKS = {
        "A club member gets a new phone number.",
        "Change it in the Members table and it is right everywhere."
       ],
-      "notes": "WHERE THE CLASS IS: pupils who have finished Link the tables.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: first work out the bill. You may use paper. Then change a price and see what happens.",
+      "notes": "WHERE THE CLASS IS: pupils who have finished Link the tables.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: first work out the bill. You may use paper. Then change a price and see what happens. The club on this slide is a different example.",
       "shot": "bakesale-test"
      }
     ]

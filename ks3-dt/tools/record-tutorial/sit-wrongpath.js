@@ -111,6 +111,7 @@ const TILE = {
   'j3-6': /Lesson\s*6(?!\d)/i,
   'j3-7': /Lesson\s*7(?!\d)/i,
   'j2-7': /Lesson\s*7(?!\d)/i,
+  'j2-8': /Lesson\s*8(?!\d)/i,
   'j3-8': /Lesson\s*8(?!\d)/i,
   'j3-4': /Lesson\s*4(?!\d)/i
 };   /* the tile reads "Lesson 5Game Studio" — no space, so \b never fires */
@@ -500,6 +501,24 @@ const LANDMARKS = {
     ['the welcome back screen', '#veil #veilBtn', 'hour'],
     ['the way to the end questions, on every screen', '#endBtn', 'hour'],
     ['Back to where I was', '[data-act="back"]', 'hour'],
+    ['the extras, each one refusable', '#stage .tile[data-arg]', 'hour']
+  ],
+  /* J2 Lesson 8 THE BAKE SALE MYSTERY (21 Dec 2026): the hour page in its frame; stood on by j2l8-save.js */
+  'j2-8': [
+    ['the Do-Now', '.q-opt', '_recap'],
+    ['the order sheet with its count', '#bkSheet', 'hour-first'],
+    ['Today', '.kicker', 'hour-first'],
+    ['the Your job now line', '#job', 'hour'],
+    ['the green Stuck? Show me button', '#helpBtn', 'hour'],
+    ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
+    ['the help, open, with its pointer on a control', '#help li, .spot', 'hour'],
+    ['the faulty cells on the order sheet', '#bkSheet [data-act="cell"]', 'hour'],
+    ['the sheet asked for Jack\'s form', '[data-act="ask"]', 'hour'],
+    ['the five headings for her tables', '[data-act="head"]', 'hour'],
+    ['an order saved by its two numbers', '[data-act="save"]', 'hour'],
+    ['the welcome back screen', '#veil #veilBtn', 'hour'],
+    ['the way to the end questions, on every screen', '#endBtn', 'hour'],
+    ['Back, from an extra', '[data-act="back"]', 'hour'],
     ['the extras, each one refusable', '#stage .tile[data-arg]', 'hour']
   ],
   /* J3 Lesson 8 THE INTERN (V119, 14 Dec 2026): the hour page in its frame; stood on by j3l8-save.js */
