@@ -214,3 +214,17 @@ body.short .px-pot { font-size:15px; padding:3px 8px; } body.short .px-rack { ma
 body.short .px-tags, body.squeeze .px-tags { gap:6px; margin:2px 0 4px; }
 body.short .px-tags button, body.squeeze .px-tags button { padding:7px 13px; font-size:18px; }
 body.short .px-tags button span, body.squeeze .px-tags button span { font-size:14px; }
+
+/* ---------- inside the platform on a 520-high window the lesson gets 379 px: every button must still be on the screen ---------- */
+/* the switches: the patterns found sit beside the switches, not under them */
+body.short .px-sws { float:left; margin:2px 24px 30px 0; } body.short .px-sws .px-sw { height:56px; } body.short .px-rack { margin:14px 0 4px; } body.short .px-sws ~ #pxMsg { clear:both; }
+/* four answers in two columns */
+body.short .opts { grid-template-columns:1fr 1fr; }
+body.short .px-job .px-l { min-width:236px; }
+/* only when a screen is still too tall */
+body.px-xs .kicker { margin-bottom:1px; } body.px-xs .say { font-size:16px; line-height:1.25; margin:1px 0; } body.px-xs .lab { font-size:17px; }
+body.px-xs .card { padding:4px 12px; margin:3px 0 4px; } body.px-xs .row { margin-top:4px; } body.px-xs .row button { padding:8px 18px; font-size:17px; }
+body.px-xs .px-tc { width:118px; text-align:center; } body.px-xs .px-tc .px-pic { display:block; margin:0 auto; }
+body.px-xs #stage { padding-top:4px; padding-bottom:2px; } body.px-xs .px-stars { float:right; margin:-20px 24px 0 0; } body.px-xs .px-name { font-size:19px; } body.px-xs .px-needs { margin:0 0 2px; } body.px-xs .px-slide { margin:0; }
+body.px-xs .px-pal.px-pal8 { gap:5px 8px; } body.px-xs .px-pal.px-pal8 button { padding:2px 10px; }
+body.px-xs #pxMsg:has(.px-stars) { max-width:560px; } body.px-xs .px-stars { margin-right:0; }
