@@ -54,12 +54,12 @@ const CHROME_PINS = {
     'see-sure': { must: [/a person checks when it is under/i, /keep this line/i], says: 'Part 3, the line under which a person checks' },
     'see-more': { must: [/choose any activity/i, /the speed round/i, /the bad teacher/i], says: 'the five extra activities' }
   },
-  /* J1 L8 Pixel Factory (V120): one hour page in a frame, like J3 L7, so each picture is pinned to its own screen's words. */
+  /* J1 L8 Pixel Factory (V121): one hour page in a frame, like J3 L7, so each picture is pinned to its own screen's words. */
   'j1-08': {
-    'pixels-paint': { must: [/your job now: paint rows 6, 7 and 8/i, /the number sheet/i, /what each number means/i, /stuck\? show me/i], says: 'Part 1, the number sheet beside the half-painted picture' },
-    'pixels-fewer': { must: [/drag the slider left to 20 squares across/i, /squares across/i], says: 'Part 2, the photograph with its squares-across slider' },
-    'pixels-colours': { must: [/drag the slider left to 1 bit for each pixel/i, /bits for each pixel/i], says: 'Part 3, the photograph with its bits-for-each-pixel slider' },
-    'pixels-job': { must: [/three customers want this photograph/i, /each one needs different settings/i, /first order/i], says: 'Part 4, the note before the first order (no order shown)' },
+    'pixels-paint': { must: [/make the toad wink/i, /the number sheet/i, /what each number means/i, /stuck\? show me/i], says: 'Part 1, the wink trick: the number sheet beside the picture, before Check' },
+    'pixels-fewer': { must: [/the machine ran out/i, /rows painted/i, /order 2 of 4/i], says: 'Part 2, an order the machine could not finish' },
+    'pixels-colours': { must: [/colours unlocked: 4 of 4/i, /two bits are two switches/i], says: 'Part 3, two switches with all four colours unlocked' },
+    'pixels-job': { must: [/order 1 of 3/i, /a phone icon/i, /set both sliders/i, /limit: 2,000 bytes/i], says: 'Part 4, the first order with its two sliders untouched' },
     'pixels-more': { must: [/choose something to try/i, /beat the clock/i, /which settings\?/i], says: 'the ten things to try' }
   },
   'j1-01': {

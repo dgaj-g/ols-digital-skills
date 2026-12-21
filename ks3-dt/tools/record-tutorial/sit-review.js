@@ -221,7 +221,7 @@ const EXPECT = {
   'j3-7': { xp: 10, chunks: 3, marks: 10, badges: 0 },          // measured by j3l7see-save.js, V116: first drawing, Do-Now, then the whole hour in one page
   'j2-7': { xp: 10, chunks: 3, marks: 10, badges: 0 },          // measured by j2l7-save.js, V118: the slider chart + What today is about, Do-Now, then the whole hour in one page
   'j3-8': { xp: 10, chunks: 3, marks: 10, badges: 0 },          // measured by j3l8-save.js, V119: the cafe till + What today is about, Do-Now, then the whole hour in one page
-  '8': { xp: 10, chunks: 3, marks: 10, badges: 0 },            // measured by j1l8-save.js, V120: the mystery picture + What today is about, Do-Now, then the whole hour in one page
+  '8': { xp: 10, chunks: 3, marks: 10, badges: 0 },            // measured by j1l8-save.js, V121: the mystery picture + What today is about, Do-Now, then the whole hour in one page
   '7': { xp: 10, chunks: 3, marks: 10, badges: 0 },            // measured by j1l7-save.js, V117: the switch + What today is about, Do-Now, then the whole hour in one page
   'j3-5': { xp: 49, chunks: 5, marks: 49, badges: 3 },          // Same Light V2, measured by qa-l5-paired.js, 1 Nov 2026 (both seats 49 XP, three badges)
   'j3-4': { xp: 65, chunks: 12, presses: 45, marks: 14, badges: 3 },

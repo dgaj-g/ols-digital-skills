@@ -2,27 +2,31 @@
 /* J1 L8 PIXEL FACTORY · gate: the lesson ON THE PLATFORM (served, with its dev server). SPEC §10 (the served lesson).
  *   - Lesson 8's card opens on the mystery picture and the "Today" card, then the platform's Do-Now, then the hour at Paint by numbers
  *   - the frame is the size every page gate assumes, at four screen sizes, and the first screen fits it
- *   - a reload in the middle of Paint by numbers keeps her painted squares (the platform's save alone: the page's own copy is wiped)
+ *   - a reload in the middle of the wink trick keeps the numbers she changed (the platform's save alone: the page's own copy is wiped)
+ *   - a reload in Right for the job, after a picture was sent back, keeps her stars, her order and her sliders
+ *   - OLD SAVES: a real save from every screen of the first version (V120, j1l8-v120-saves.json) opens at the start of the same part,
+ *     with her extras and end answers kept; also when she was in the end questions and goes back. CONTROL: a screen name no version had.
  *   - two extras opened, one refused (Back to where I was); Go to the end questions clicked from inside an extra
  *   - Finish files the end questions ONCE (submitExit called once, five answers); a second Finish files nothing
  *   - reopened after it is finished (review), going to the end files nothing and saves nothing
  *   - a staff "Start again" on Lesson 8 starts her clean: no record, no welcome back, at the mystery picture
  *   - every LANDMARKS['8'] (sit-wrongpath.js) is stood on; the shape equals EXPECT['8'] (sit-review.js)
  * CONTROL: with her draft and the page's copy deleted (no reset), the reopened lesson must NOT keep her place.
- *   export NODE_PATH=$(npm root -g); node ks3-dt/tools/record-tutorial/j1l8-save.js [--base http://localhost:8147] */
+ *   export NODE_PATH=$(npm root -g); node ks3-dt/tools/record-tutorial/j1l8-save.js [--base http://localhost:8147] [--only main|old] (both run side by side) */
 'use strict';
 const puppeteer = require('puppeteer');
 const path = require('path'), fs = require('fs');
 const args = process.argv.slice(2), argOf = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[i + 1]; };
 const BASE = argOf('--base', 'http://localhost:8147'), CLASS = 'Demo-8A', EMAIL = 'cara.devlin@demo';
 const URL = BASE + '/ks3-dt/platform/index.html?class=' + CLASS + '&as=cara';
-const LIBBAR = +(/const BAR = \+argOf\('--bar', (\d+)\)/.exec(fs.readFileSync(path.join(__dirname, 'j3l7see-lib.js'), 'utf8')) || [])[1];
+const ONLY = argOf('--only', ''), LIBBAR = +(/const BAR = \+argOf\('--bar', (\d+)\)/.exec(fs.readFileSync(path.join(__dirname, 'j3l7see-lib.js'), 'utf8')) || [])[1];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let checks = 0; const FAILS = [];
 const must = (ok, what) => { checks++; console.log((ok ? '  PASS ' : '  FAIL ') + what); if (!ok) FAILS.push(what); return ok; };
 const control = (failed, what) => { checks++; console.log((failed ? '  PASS CONTROL (it failed, as it must): ' : '  FAIL CONTROL DID NOT FAIL: ') + what); if (!failed) FAILS.push('control: ' + what); };
 
 async function seed(page, keepL7) {
+  await page.waitForFunction(([email, cls]) => { const d = JSON.parse(localStorage.getItem('ks3dt-dev') || 'null'); return d && d.pupils && d.pupils[cls + ':' + email]; }, { timeout: 20000 }, [EMAIL, CLASS]);
   await page.evaluate(([email, cls, keep]) => {
     const db = JSON.parse(localStorage.getItem('ks3dt-dev')), now = Math.floor((Date.now() - 1767225600000) / 60000), kk = cls + ':' + email;
     db.locks = db.locks || {}; db.locks[cls] = db.locks[cls] || {};
@@ -46,6 +50,7 @@ async function frameOf(page) {
 async function openTile(page) {
   await page.goto(URL, { waitUntil: 'domcontentloaded' }); await sleep(2200);
   await page.evaluate(() => { const b = document.querySelector('.intro-skip'); if (b) b.click(); }); await sleep(600);
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('.tile')).some(e => /Pixel Factory/i.test(e.textContent)), { timeout: 15000 }).catch(() => 0);
   const tile = await page.evaluate(() => { const t = Array.from(document.querySelectorAll('.tile')).find(e => /Pixel Factory/i.test(e.textContent)); if (t) t.click(); return !!t; });
   await sleep(2500); return tile;
 }
@@ -116,9 +121,25 @@ const wipeLocal = page => page.evaluate(() => { const k = Object.keys(localStora
 const recOf = page => page.evaluate(([email, cls]) => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), r = db.pupils[cls + ':' + email]; return r && r.L && r.L['8'] || null; }, [EMAIL, CLASS]);
 const draftOf = page => page.evaluate(email => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), up = (db.userProps || {})[email]; return JSON.stringify(up && up.draft ? Object.keys(up.draft).filter(k => /:8:/.test(k)).map(k => [k, up.draft[k]]) : []); }, EMAIL);
 const spy = page => page.evaluate(() => { window.__subs = []; const o = App.submitExit; App.submitExit = function (a) { window.__subs.push(JSON.parse(JSON.stringify(a))); return o.apply(this, arguments); }; });
+/* wait until the platform itself holds what is on her screen now (it saves on a timer of its own) */
+async function saved(page, fr) {
+  const rev = (await st(fr)).rev;
+  for (let k = 0; k < 120; k++) { if (k % 10 === 0) await fr.evaluate(() => App.flush()); await sleep(200); const d = JSON.parse(await draftOf(page)); if (d.length && d[0][1].pixels && d[0][1].pixels.rev >= rev) return true; }
+  return false;
+}
+/* Send it, then wait for the customer's answer (the button is busy while the file goes) */
+async function sendIt(page, fr) {
+  const n = (await st(fr)).sends; await act(page, fr, '[data-act="send"]');
+  for (let k = 0; k < 60; k++) { await sleep(150); const s = await st(fr); if (s.sends > n && (s.jr || s.jok)) return; }
+}
+/* another computer: the page's own copy is wiped, and the lesson is opened again from her lesson screen */
+async function reopen(page) {
+  await away(page); const n = await wipeLocal(page); await openTile(page); await doNow(page); if (await chunkNow(page) === 'hour-first') { await sleep(1500); await doNow(page); }
+  return n;
+}
 async function toEnd(fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e-done'; k++) { const s = await fr.evaluate(() => App.auto()); for (const x of s) await fr.evaluate(sel => { const e = document.querySelector(sel); if (e && !e.disabled) e.click(); }, typeof x === 'string' ? x : x.type || x.slide); await sleep(120); } return (await info(fr)).scr; }
 
-(async () => {
+async function main() {
   const b = await puppeteer.launch({ headless: 'shell' }), page = await b.newPage(); await page.setViewport({ width: 1366, height: 768 });
   const errs = []; page.on('pageerror', e => errs.push(String(e)));
   try {
@@ -145,20 +166,30 @@ async function toEnd(fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e
     await page.setViewport({ width: 1366, height: 768 }); await sleep(400);
     await look(page); await fr.evaluate(() => App.help(true)); await sleep(200); await look(page); await fr.evaluate(() => App.help(false));
 
-    /* Paint by numbers: the machine paints, she paints part of the last three rows, and a reload keeps her squares */
-    must(await drive(page, fr, i => i.scr === 'paint'), 'the robot pupil watches the machine paint and reaches her own three rows');
-    for (let k = 0; k < 9; k++) { const ps = await fr.evaluate(() => App.auto()); if (ps.length) await act(page, fr, ps[0]); await sleep(120); }
-    const mid = await st(fr), painted = (mid.g.slice(40).match(/[^.]/g) || []).length;
-    if (!painted) console.log('  (debug) ' + JSON.stringify(mid).slice(0, 300) + ' auto ' + JSON.stringify(await fr.evaluate(() => App.auto())).slice(0, 200));
-    must(mid.scr === 'paint' && painted >= 4 && painted < 24, 'she has painted ' + painted + ' of the 24 squares in the last three rows');
-    await fr.evaluate(() => App.flush()); await sleep(2500); await away(page); must(await wipeLocal(page) > 0, 'the page\'s own copy on this computer is wiped first (another computer)');
-    await openTile(page); await doNow(page); if (await chunkNow(page) === 'hour-first') { await sleep(1500); await doNow(page); }
+    /* the wink trick: she changes one number of the eye, not both, and a reload keeps it */
+    must(await drive(page, fr, i => i.scr === 'trick'), 'the robot pupil watches the machine paint and reaches the first trick');
+    const g0 = (await st(fr)).tr.g, one = await fr.evaluate(() => App.auto()); await act(page, fr, one[0]); await sleep(200);
+    const mid = await st(fr), changed = mid.tr.g.split('').filter((c, k) => c !== g0[k]).length;
+    must(mid.scr === 'trick' && mid.tr.i === 0 && changed === 1 && !mid.tr.ok, 'make the toad wink: she has changed ' + changed + ' number, and the trick is not done');
+    must(await saved(page, fr), 'the platform holds that change');
+    must(await reopen(page) > 0, 'the page\'s own copy on this computer is wiped first (another computer)');
     must(await chunkNow(page) === 'hour', 'reopened, she goes straight to the hour (no mystery picture, no second Do-Now)');
     fr = await frameOf(page);
     must(await fr.evaluate(() => App.veil()) === 'welcome', 'reopened, the lesson says welcome back from the platform\'s save alone'); await look(page);
     await act(page, fr, '#veilBtn'); await sleep(300);
     const back = await st(fr);
-    must(back.scr === 'paint' && back.g === mid.g, 'she is back in Paint by numbers with the same squares painted');
+    must(back.scr === 'trick' && back.tr.i === 0 && back.tr.g === mid.tr.g, 'she is back in the wink trick with the same number changed');
+
+    /* Right for the job: a picture sent back on order 1, won, then one sent back on order 2; a reload keeps all of it */
+    must(await drive(page, fr, i => i.scr === 'job'), 'the robot pupil finishes the tricks, Fewer squares and Colours, and reaches Right for the job');
+    await sendIt(page, fr); const sent1 = await st(fr);
+    must(sent1.jr === 1 && sent1.jt === 1 && !sent1.jok, 'order 1 sent with the sliders as they were: the customer sends it back');
+    must(await drive(page, fr, async i => i.scr === 'job' && (await st(fr)).j === 1), 'she puts it right and reaches order 2');
+    await sendIt(page, fr); const jm = await st(fr);
+    must(jm.j === 1 && jm.jt === 1 && jm.stars[0] > 0 && jm.stars[0] < 3, 'order 1 earned ' + jm.stars[0] + ' stars (one lost), and order 2 was sent back once');
+    must(await saved(page, fr) && await reopen(page) > 0, 'the platform holds it, and the page\'s own copy is wiped');
+    fr = await frameOf(page); await act(page, fr, '#veilBtn'); await sleep(300); const jb = await st(fr);
+    must(['scr', 'j', 'jt', 'jr', 'ja', 'stars', 'sends'].every(k => JSON.stringify(jb[k]) === JSON.stringify(jm[k])), 'back in order 2 with her stars, her sliders and her tries kept (' + JSON.stringify(jb.stars) + ')');
 
     /* the rest of the four parts, then two extras, then the end from inside the second */
     must(await drive(page, fr, i => i.scr === 'x-menu'), 'the robot pupil finishes the four parts and reaches More to try'); await look(page);
@@ -205,7 +236,7 @@ async function toEnd(fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e
     /* CONTROL: her draft and the page's copy deleted, no reset: the reopened lesson must not keep her place */
     await away(page); await seed(page); await wipeLocal(page); await openTile(page);
     const cf = await frameOf(page);
-    control((await info(cf)).scr !== 'paint' && await cf.evaluate(() => App.veil()) !== 'welcome', 'her save deleted: no welcome back, and she is not back in Paint by numbers (' + (await info(cf)).scr + ')');
+    control((await info(cf)).scr !== 'trick' && await cf.evaluate(() => App.veil()) !== 'welcome', 'her save deleted: no welcome back, and she is not back in the wink trick (' + (await info(cf)).scr + ')');
 
     /* a staff Start again on Lesson 8 starts her clean */
     await seed(page, true);
@@ -226,6 +257,53 @@ async function toEnd(fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e
   } catch (e) { must(false, 'the walk stopped: ' + e.message.split('\n')[0]); }
   must(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.join(' | ').slice(0, 300) : ''));
   await b.close();
+}
+
+/* OLD SAVES. Each one is put on the platform as the platform stored it, then the lesson is opened from her lesson screen. */
+const OLD = JSON.parse(fs.readFileSync(path.join(__dirname, 'j1l8-v120-saves.json'), 'utf8'));
+const PART = { run: 'run', paint: 'trick', bits: 'trick', look: 'budget', count: 'budget', double: 'budget', detail: 'budget', depth: 'paints', ladder: 'paints', size: 'paints', brief: 'job', 'job-0': 'job', 'job-1': 'job', 'job-2': 'job', out: 'out', 'x-menu': 'x-menu', extra: 'x-secret', end: 'e-q' };
+const atStart = s => ({ trick: s.tr && s.tr.i === 0, budget: s.b && s.b.i === 0, paints: s.p && s.p.i === 0, job: s.j === 0 && !s.jok && !s.jt })[s.scr] !== false;
+async function openOld(b, save) {
+  const cx = await b.createBrowserContext(), page = await cx.newPage(); await page.setViewport({ width: 1366, height: 768 });
+  const errs = []; page.on('pageerror', e => errs.push(String(e)));
+  await page.goto(URL, { waitUntil: 'domcontentloaded' }); await sleep(1500); await seed(page); await wipeLocal(page);
+  await page.evaluate(([email, cls, key, draft, rec]) => {
+    const db = JSON.parse(localStorage.getItem('ks3dt-dev')); db.userProps = db.userProps || {}; const up = db.userProps[email] = db.userProps[email] || {}; up.draft = up.draft || {};
+    up.draft[key] = draft; const r = db.pupils[cls + ':' + email]; r.L['8'] = rec; r.L['2'][2] = 'sit2=1;bj1-b2=1'; localStorage.setItem('ks3dt-dev', JSON.stringify(db));
+  }, [EMAIL, CLASS, OLD.key, { pixels: save, done: OLD.done, t: OLD.t }, OLD.rec]);
+  const others = () => page.evaluate(([email, cls]) => { const L = Object.assign({}, JSON.parse(localStorage.getItem('ks3dt-dev')).pupils[cls + ':' + email].L); delete L['8']; return JSON.stringify(L); }, [EMAIL, CLASS]);
+  const before = await others(); await openTile(page);
+  const chunk = await chunkNow(page), fr = await frameOf(page), veil = await fr.evaluate(() => App.veil());
+  if (veil) { await act(page, fr, '#veilBtn'); await sleep(300); }
+  return { cx, page, fr, errs, chunk, veil, s: await st(fr), kept: before === await others(), shown: await fr.evaluate(() => ({ stage: document.getElementById('stage').innerText.trim().length, job: document.getElementById('job').innerText.trim().length })) };
+}
+async function old() {
+  const b = await puppeteer.launch({ headless: 'shell' }), todo = [];
+  for (const k of Object.keys(PART)) todo.push(async () => {
+    const sv = OLD.saves[k]; if (!must(!!sv, 'old save ' + k + ' is in the file')) return;
+    const o = await openOld(b, sv), s = o.s;
+    must(o.chunk === 'hour' && s.scr === PART[k] && atStart(s) && s.hok === sv.hok && (k === 'run' || o.veil === 'welcome'), 'old save ' + k + ': opens in ' + PART[k] + ', at its start (' + o.chunk + ' ' + s.scr + ')');
+    must(o.shown.stage > 15 && o.shown.job > 10 && o.kept, 'old save ' + k + ': the screen has its words and its job line, and her other lessons and badges are untouched');
+    if (k === 'extra' || k === 'end') must(!!s.x.secret && s.x.secret.g === sv.x.secret.g, 'old save ' + k + ': what she did in the extra is kept');
+    if (k === 'end') must(s.eq.i === sv.eq.i && JSON.stringify(s.eq.ans) === JSON.stringify(sv.eq.ans) && s.eq.right === sv.eq.right, 'old save end: her end answers are kept');
+    /* and it can be worked: the next step moves something, with no error */
+    const r0 = s.rev; if (k !== 'x-menu') for (let n = 0; n < 60 && (await st(o.fr)).rev === r0; n++) { const a = await o.fr.evaluate(() => App.auto()); for (const x of a) await act(o.page, o.fr, x).catch(() => 0); await sleep(120); }
+    must((k === 'x-menu' || (await st(o.fr)).rev > r0) && !o.errs.length, 'old save ' + k + ': the next step works, no page errors' + (o.errs.length ? ' ' + o.errs[0] : ''));
+    await o.cx.close();
+  });
+  /* in the end questions when the lesson changed: Back to where I was must lead to the same part, not to a screen that is gone */
+  for (const [k, part] of [['paint', 'trick'], ['double', 'budget'], ['depth', 'paints'], ['brief', 'job'], ['job-1', 'job']]) todo.push(async () => {
+    const o = await openOld(b, Object.assign(JSON.parse(JSON.stringify(OLD.saves[k])), { scr: 'e-q', ret: OLD.saves[k].scr }));
+    await act(o.page, o.fr, '#endBtn'); await sleep(300); const s = await st(o.fr);
+    must(o.s.scr === 'e-q' && s.scr === part && atStart(s) && !o.errs.length, 'old save, in the end questions from ' + k + ': Back to where I was opens ' + part + ' at its start (' + s.scr + ')'); await o.cx.close();
+  });
+  todo.push(async () => { const o = await openOld(b, Object.assign({}, OLD.saves.paint, { scr: 'nosuch' })); control(o.s.scr !== 'trick', 'a save at a screen no version had does not open in the wink trick (' + o.s.scr + ')'); await o.cx.close(); });
+  await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { while (todo.length) { const t = todo.shift(); try { await t(); } catch (e) { must(false, 'an old save stopped the walk: ' + e.message.split('\n')[0]); } } }));
+  await b.close();
+}
+
+(async () => {
+  await Promise.all([ONLY === 'old' ? 0 : main(), ONLY === 'main' ? 0 : old()]);
   console.log(FAILS.length ? 'j1l8-save: FAILED (' + FAILS.length + ' of ' + checks + ')\n  ' + FAILS.join('\n  ') : 'j1l8-save: ALL ' + checks + ' CHECKS PASS');
   process.exit(FAILS.length ? 1 : 0);
 })();

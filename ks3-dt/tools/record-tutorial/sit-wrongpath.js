@@ -428,7 +428,7 @@ const LANDMARKS = {
     ['Back to where I was', '[data-act="back"]', 'hour'],
     ['the extras, each one refusable', '#stage .tile[data-arg]', 'hour']
   ],
-  /* J1 Lesson 8 Pixel Factory (V120): the hour page in its frame; walked by j1l8-save.js */
+  /* J1 Lesson 8 Pixel Factory (V121): the hour page in its frame; walked by j1l8-save.js */
   '8': [
     ['the Do-Now', '.q-opt', '_recap'],
     ['the mystery picture, with Sharper', '#pxSharp', 'hour-first'],
@@ -437,7 +437,16 @@ const LANDMARKS = {
     ['the green Stuck? Show me button', '#helpBtn', 'hour'],
     ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
     ['the help, open, with its pointer on a control', '#help li, .spot', 'hour'],
-    ['the grid of squares she paints', '#pxGrid', 'hour'],
+    ['the number sheet, whose numbers she changes', '#pxSheet [data-arg]', 'hour'],
+    ['the picture made of squares', '#pxGrid', 'hour'],
+    ['the key, and the colours to choose from', '#pxKey', 'hour'],
+    ['the sizes to click, in Fewer squares', '#pxTags [data-arg]', 'hour'],
+    ['the photograph the machine paints', '#pxPhoto', 'hour'],
+    ['the switches that unlock colours', '#pxSws', 'hour'],
+    ['the bet on how many colours', '#pxBet', 'hour'],
+    ['which file is bigger', '#pxWeigh', 'hour'],
+    ['the two sliders of an order', '#pxSliders', 'hour'],
+    ['the stars an order earned', '.px-stars', 'hour'],
     ['the welcome back screen', '#veil #veilBtn', 'hour'],
     ['the way to the end questions, on every screen', '#endBtn', 'hour'],
     ['Back to where I was', '[data-act="back"]', 'hour'],
