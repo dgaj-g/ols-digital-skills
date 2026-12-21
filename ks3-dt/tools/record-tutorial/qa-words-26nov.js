@@ -202,7 +202,7 @@ const screenText = (page, inFrame) => page.evaluate(([inFrame, BENCH]) => {
     /* the rally console's own chrome */ '.rally-timer-head,.rally-timer-face,.rally-round-label,.rally-locked-tag,.rally-total-row,' +
     /* bench lists, held apart below */ BENCH.map(b => b[0]).join(',');
   /* inside a frame hour: its own chrome (strip, clock, kicker, job line, grid, tabs) and anything a full-screen card covers */
-  const FRAME_SKIP = '.strip,#strip,#stripbox,#hstrip,.rail,.steps,.mins,#clock,.kick,.k,.kicker,.job,#job,.dock,table.grid,.tabs,.barlab';
+  const FRAME_SKIP = '.strip,#strip,#stripbox,#hstrip,.rail,.steps,.mins,#clock,.kick,.k,.kicker,.job,#job,.dock,table.grid,table.bk-t,.tabs,.barlab';
   const covered = e => { if (!inFrame) return false; const r = e.getBoundingClientRect(), d = e.ownerDocument; const x = r.left + r.width / 2, y = r.top + r.height / 2;
     const top = d.elementFromPoint(x, y); return !!top && top !== e && !e.contains(top) && !top.contains(e); };
   const blocks = new Map();
