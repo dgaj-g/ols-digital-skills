@@ -6,11 +6,11 @@
    "kind": "app",
    "chunkId": "hour",
    "selector": "#chunk-host iframe.see-frame",
-   "screen": "paint",
-   "textSnippet": "Your job now: Paint rows 6, 7 and 8 from the number sheet.",
-   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Paint rows 6, 7 and 8 from the number sheet. Stuck? Show me The number sheet Row 1 0 0 0 0 0 0 0 0 Row 2 0 2 2 0 0 2 2 0 Row 3 2 3 1 2 2 3 1 2 Row 4 2 2 2 2 2 2 2 2 Row 5 2 2 2 2 2 2 2 2 Row 6 2 1 2 2 2 2 1 2 Row 7 0 2 1 1 1 1 2 0 Row 8 0 0 2 3 3 2 0 0 The picture What each number means 0 Green 1 Black 2 Orange 3 White Check",
+   "screen": "trick",
+   "textSnippet": "Your job now: Click Check when one eye is shut.",
+   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Click Check when one eye is shut. Stuck? Show me The number sheet Row 1 0 0 0 0 0 0 0 0 Row 2 0 2 2 0 0 2 2 0 Row 3 2 0 1 2 2 3 1 2 Row 4 2 2 2 2 2 2 2 2 Row 5 2 2 2 2 2 2 2 2 Row 6 2 1 2 2 2 2 1 2 Row 7 0 2 1 1 1 1 2 0 Row 8 0 0 2 3 3 2 0 0 The picture TRICK 1 OF 2 Make the toad wink. Change numbers on the sheet to shut one eye. What each number means 0 Green 1 Black 2 Orange 3 White Check Start again",
    "chunkHash": "301883b4bd36",
-   "contentVersion": "2026-12-14a",
+   "contentVersion": "2026-12-20a",
    "px": "2048x864"
   },
   "pixels-fewer": {
@@ -18,36 +18,36 @@
    "kind": "app",
    "chunkId": "hour",
    "selector": "#chunk-host iframe.see-frame",
-   "screen": "look",
-   "textSnippet": "Your job now: Drag the slider left to 20 squares across.",
-   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Drag the slider left to 20 squares across. Stuck? Show me This is the full photograph. Squares across 320 squares across: 102,400 pixels",
+   "screen": "budget",
+   "textSnippet": "Your job now: Click a smaller size.",
+   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Click a smaller size. Stuck? Show me Rows painted: 20 of 80 ORDER 2 OF 4 The machine has 1,600 pixels. Pick the sharpest toad it can finish. Squares across × squares down 20 × 20 400 pixels 40 × 40 ? pixels 80 × 80 6,400 pixels 160 × 160 ? pixels 320 × 320 ? pixels The machine ran out. 80 across needs 80 × 80 = 6,400 pixels. You had 1,600.",
    "chunkHash": "301883b4bd36",
-   "contentVersion": "2026-12-14a",
-   "px": "2048x880"
+   "contentVersion": "2026-12-20a",
+   "px": "2048x952"
   },
   "pixels-colours": {
    "name": "pixels-colours",
    "kind": "app",
    "chunkId": "hour",
    "selector": "#chunk-host iframe.see-frame",
-   "screen": "depth",
-   "textSnippet": "Your job now: Drag the slider left to 1 bit for each pixel.",
-   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Drag the slider left to 1 bit for each pixel. Stuck? Show me Each pixel here can be one of millions of colours. Bits for each pixel 24 bits for each pixel: over 16 million colours",
+   "screen": "paints",
+   "textSnippet": "Your job now: Read the new line. Then click Add a switch.",
+   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Read the new line. Then click Add a switch. Stuck? Show me COLOURS UNLOCKED: 4 OF 4 Two bits are two switches. Find every pattern to paint the toad. Switches 1 0 00 01 10 11 2 bits give 4 patterns, so 4 colours. Add a switch",
    "chunkHash": "301883b4bd36",
-   "contentVersion": "2026-12-14a",
-   "px": "2048x880"
+   "contentVersion": "2026-12-20a",
+   "px": "2048x1180"
   },
   "pixels-job": {
    "name": "pixels-job",
    "kind": "app",
    "chunkId": "hour",
    "selector": "#chunk-host iframe.see-frame",
-   "screen": "brief",
-   "textSnippet": "Your job now: Read the note. Then click First order.",
-   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Read the note. Then click First order. Stuck? Show me THE PIXEL FACTORY Three customers want this photograph. Each one needs different settings. Send each customer a picture that fits. First order",
+   "screen": "job",
+   "textSnippet": "Your job now: Set both sliders. Then click Send it.",
+   "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Your job now: Set both sliders. Then click Send it. Stuck? Show me File size: 19,200 bytes (about 19 KB) Limit: 2,000 bytes ORDER 1 OF 3 A phone icon The customer needs: The icon needs 16 colours. Send the sharpest toad under 2,000 bytes. Squares across 80 squares across: 6,400 pixels Bits for each pixel 24 bits for each pixel Send it",
    "chunkHash": "301883b4bd36",
-   "contentVersion": "2026-12-14a",
-   "px": "2048x748"
+   "contentVersion": "2026-12-20a",
+   "px": "2048x1064"
   },
   "pixels-more": {
    "name": "pixels-more",
@@ -58,7 +58,7 @@
    "textSnippet": "Your job now: Choose something to try.",
    "cardText": "Pixel Factory Start Paint by numbers Fewer squares Colours Right for the job More to try End questions 60 minutes of the lesson left Pause Go to the end questions Your job now: Choose something to try. Stuck? Show me Beat the clock Paint a picture from its numbers in 60 seconds. Secret pictures Three pictures hidden in rows of 0 and 1. Colour mixer Mix red, green and blue light to match a colour. Hit the size Make a file of an exact size. Then find another way. Fix the picture One pixel is wrong. Find it and put it right. Draw your own Paint your own picture. Watch its numbers grow. Bits and colours Climb from 1 bit to 8 bits. Double every time. Stretch it Make two pictures bigger. Only one stays sharp. How many pixels? Five sums about pixels, bits and bytes. Which settings? Six jobs. Choose the settings that fit each one.",
    "chunkHash": "301883b4bd36",
-   "contentVersion": "2026-12-14a",
+   "contentVersion": "2026-12-20a",
    "px": "2048x1058"
   }
  }
