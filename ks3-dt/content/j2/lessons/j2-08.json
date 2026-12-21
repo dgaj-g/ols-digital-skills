@@ -1,0 +1,104 @@
+{
+ "id": "j2-08",
+ "num": 8,
+ "year": "j2",
+ "title": "The Bake Sale Mystery",
+ "tagline": "You sort messy information into a database that makes sense.",
+ "mode": "taught",
+ "type": "story-hour",
+ "durationMin": 60,
+ "objectives": [
+  "Spot redundant data and inconsistent data in a sheet.",
+  "Split one sheet into linked tables.",
+  "Say what a key field is for."
+ ],
+ "exit": {
+  "items": [
+   {
+    "id": "j2x8-1",
+    "stem": "A club sheet repeats one phone number in five rows. What is that called?",
+    "options": [
+     "Redundant data",
+     "A key field",
+     "A record",
+     "A linked table"
+    ]
+   },
+   {
+    "id": "j2x8-2",
+    "stem": "One row says 9B. Another says 9C for the same pupil. What is wrong?",
+    "options": [
+     "The two rows disagree, so one is wrong",
+     "The pupil must be in two forms at once",
+     "The form has become a key field",
+     "Nothing. Both rows can be right"
+    ]
+   },
+   {
+    "id": "j2x8-3",
+    "stem": "What is a key field for?",
+    "options": [
+     "It picks out one record only",
+     "It makes the table look tidy",
+     "It stores the price of each item",
+     "It counts the rows in a table"
+    ]
+   },
+   {
+    "id": "j2x8-4",
+    "stem": "Why is the name of a pupil a poor key field?",
+    "options": [
+     "Two pupils can share a name",
+     "A name is too long to type",
+     "A name has capital letters",
+     "Names are stored in the Orders table"
+    ]
+   },
+   {
+    "id": "j2x8-5",
+    "stem": "A shop saved one customer as Emma Doyle, E. Doyle and Emma D. What can go wrong?",
+    "options": [
+     "The shop counts her as three customers",
+     "Her name becomes a key field",
+     "The shop can only store two of them",
+     "Nothing. A computer knows they match"
+    ]
+   }
+  ]
+ },
+ "_provenance": "The Bake Sale Mystery (NEXT3_DESIGN_16DEC/J2_L8/SPEC.md; the hour is J2_L8/hour.html ported to assets/bakesale/hour.html). Written by J2_L8/build/write_j2_08.js.",
+ "chunks": [
+  {
+   "id": "hour-first",
+   "engine": "hour",
+   "title": "The missing cupcakes",
+   "minutes": 2,
+   "config": {
+    "page": "assets/bakesale/hour.html",
+    "key": "bakesale",
+    "lesson": "j2-08",
+    "first": 1,
+    "beforeRecap": true,
+    "loading": "Opening the lesson."
+   }
+  },
+  {
+   "id": "hour",
+   "engine": "hour",
+   "title": "The Bake Sale Mystery",
+   "minutes": 53,
+   "config": {
+    "page": "assets/bakesale/hour.html",
+    "key": "bakesale",
+    "lesson": "j2-08",
+    "loading": "Opening the lesson.",
+    "stretch": {
+     "extras": 10,
+     "refusable": true
+    },
+    "enjoy": 1
+   }
+  }
+ ],
+ "keysEnc": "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"
+}

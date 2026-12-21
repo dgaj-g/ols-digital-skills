@@ -130,9 +130,10 @@
    "tagline": "You sort messy information into a database that makes sense.",
    "block": "b3",
    "icon": "🧁",
-   "status": "soon",
+   "status": "ready",
    "coverSuitability": "ok",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j2/lessons/j2-08.json"
   },
   {
    "id": "j2-09",
