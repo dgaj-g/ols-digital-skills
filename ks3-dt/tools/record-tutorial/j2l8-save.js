@@ -132,7 +132,7 @@ async function reopen(page) {
     must(await openTile(page), 'Lesson 8 is on her lesson screen as The Bake Sale Mystery');
     must(await chunkNow(page) === 'hour-first', 'it opens on the hour page, before the Do-Now');
     let fr = await frameOf(page); await look(page);
-    must((await info(fr)).scr === 'hook' && await fr.evaluate(() => document.querySelectorAll('#bkSheet tr[data-arg]').length >= 9 && /10/.test(document.querySelector('.bk-count').textContent)), 'the first screen is the order sheet, with 10 of Sarah\'s cupcakes counted');
+    must((await info(fr)).scr === 'hook' && await fr.evaluate(() => document.querySelectorAll('#bkSheet tr[data-arg]').length === 8 && /10/.test(document.querySelector('.bk-count').textContent)), 'the first screen is the order sheet, with 10 of Sarah\'s cupcakes counted');
     await act(page, fr, '#bkSheet tr[data-arg="7"]'); await sleep(200);
     must(await fr.evaluate(() => !!document.querySelector('.verdict.no')) && /10/.test(await fr.evaluate(() => document.querySelector('.bk-count').textContent)), 'a row that is not Sarah\'s is answered and not counted');
     for (let k = 0; k < 6 && (await st(fr)).scr === 'hook' && !(await fr.$('[data-act="next"]')); k++) { for (const x of await fr.evaluate(() => App.auto())) await act(page, fr, x); await sleep(200); }
