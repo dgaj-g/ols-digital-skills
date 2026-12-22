@@ -5009,7 +5009,7 @@ var DECKS = {
        "Needs safeguards?",
        "Clearly fine?"
       ],
-      "notes": "WHERE THE CLASS IS: most of the class has closed Case 2.\n\nWHEN: when most of the class has closed this case. The vote takes one minute.\n\nSAY: hands up if your verdict was Clearly harmful. Now Needs safeguards. Now Clearly fine. One person from each side: which line of your term decided it for you?",
+      "notes": "WHERE THE CLASS IS: most of the class has closed Case 2.\n\nWHEN: when most of the class has closed this case. The vote takes one minute.\n\nSAY: hands up if your verdict was Clearly harmful. Now Needs safeguards. Now Clearly fine. One person from each side: what happened in your school term that decided it for you?",
       "shot": "tribunal-case2"
      },
      {
@@ -5022,7 +5022,7 @@ var DECKS = {
        "Needs safeguards?",
        "Clearly fine?"
       ],
-      "notes": "WHERE THE CLASS IS: most of the class has closed Case 3.\n\nWHEN: when most of the class has closed this case. The vote takes one minute.\n\nSAY: hands up if your verdict was Clearly harmful. Now Needs safeguards. Now Clearly fine. One person from each side: how did you vote, and what did the front page say?",
+      "notes": "WHERE THE CLASS IS: most of the class has closed Case 3.\n\nWHEN: when most of the class has closed this case. The vote takes one minute.\n\nSAY: hands up if your verdict was Clearly harmful. Now Needs safeguards. Now Clearly fine. One person from each side: how did you vote as the council, and what did the front page say?",
       "shot": "tribunal-case3"
      },
      {
