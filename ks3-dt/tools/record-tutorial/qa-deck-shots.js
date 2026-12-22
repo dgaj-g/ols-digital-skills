@@ -62,6 +62,13 @@ const CHROME_PINS = {
     'pixels-job': { must: [/order 1 of 3/i, /a phone icon/i, /set both sliders/i, /limit: 2,000 bytes/i], says: 'Part 4, the two sliders, with nothing sent yet' },
     'pixels-more': { must: [/choose something to try/i, /beat the clock/i, /which settings\?/i], says: 'the ten things to try' }
   },
+  /* J3 L9 The Tribunal: one hour page in a frame, like the four before it, so each picture is pinned to its own screen's words. */
+  'j3-09': {
+    'tribunal-case1': { must: [/claim 1 of 6/i, /conor says maeve knew/i, /click the evidence that tests his claim/i], says: 'Case 1, the first thing Conor says' },
+    'tribunal-case2': { must: [/case 2 of 3: the homework helper/i, /click your first verdict/i], says: 'Case 2, the case file with no verdict chosen' },
+    'tribunal-case3': { must: [/case 3 of 3: the data centre/i, /click your first verdict/i], says: 'Case 3, the case file with no verdict chosen' },
+    'tribunal-more': { must: [/choose something to try/i, /hang up in time/i, /fair headline/i], says: 'the things to try' }
+  },
   'j2-08': {
     'bakesale-break': { must: [/faults found: 0 of 4/i, /what the faults did/i, /click the four typing errors/i], says: 'Part 1, the fault count with nothing found yet' },
     'bakesale-build': { must: [/click a heading/i, /no headings yet/i, /build it/i], says: 'Part 2, the three empty tables before a heading is placed' },

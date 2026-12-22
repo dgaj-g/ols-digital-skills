@@ -1,0 +1,25 @@
+/* J3 L9 The Tribunal — PORT gate (SPEC section 9 test 1): the nine lesson files served to pupils
+   match the design window's SHA-256 list (SPEC section 12). Control: one byte changed must fail.
+   Run: node ks3-dt/tools/hour-kit/tribunal/port-gate.js */
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const A = path.join(__dirname, '..', '..', '..', 'platform', 'assets', 'tribunal');
+const WANT = {
+  'hour.html': '25e582e00c03ad7c79820083427d540f3d4afb9cfcbc6ed13625c9faacbe1c6d',
+  'hour/Nunito.ttf': 'bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207',
+  'hour/engine.js': '73883dc0825a2073b27852d3b81444d9f13a332dbecc4ac98eb0cf29c96c85a8',
+  'hour/lesson.css': '7408569df3e2865c1e2122d3f83e7bc3d52805d12f8b822aaef58d2f06ac6a36',
+  'hour/lesson.js': 'f5ae674b22f44d6dbbede9349bfa8d5bd04a4fbdafdd326be149a2bdf64470ea',
+  'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
+  'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
+  'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
+  'hour/strings.js': '58c41110745751e01d2a7ffae02f52c951a89bfc430d1537025ccfcb85ad337b'
+};
+const sha = b => crypto.createHash('sha256').update(b).digest('hex');
+let bad = [];
+for (const f in WANT) { const p = path.join(A, f); if (!fs.existsSync(p) || sha(fs.readFileSync(p)) !== WANT[f]) bad.push(f); }
+const extra = fs.readdirSync(path.join(A, 'hour')).filter(f => !WANT['hour/' + f]);
+const ctl = Buffer.from(fs.readFileSync(path.join(A, 'hour', 'strings.js'))); ctl[100] ^= 1;
+const ctlFails = sha(ctl) !== WANT['hour/strings.js'];
+console.log((bad.length || extra.length ? 'FAIL' : 'PASS') + ' P1 nine ported files match SPEC section 12' + (bad.length ? ' — differ: ' + bad.join(', ') : '') + (extra.length ? ' — unlisted: ' + extra.join(', ') : ''));
+console.log((ctlFails ? 'PASS' : 'FAIL') + ' P1 control (strings.js with one byte changed) is caught');
+process.exit(bad.length || extra.length || !ctlFails ? 1 : 0);

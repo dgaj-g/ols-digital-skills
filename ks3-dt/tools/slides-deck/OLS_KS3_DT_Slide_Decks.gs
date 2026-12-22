@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-22 from contentVersion 2026-12-22a.
+ * Built 2026-12-22 from contentVersion 2026-12-22b.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -4924,6 +4924,161 @@ var DECKS = {
     ]
    }
   ]
+ },
+ "j3-09": {
+  "id": "j3-09.deck",
+  "lesson": "j3-09",
+  "driveFileId": "1VBbSRayQPVZcyjHgZVSi5RmQVeTQ-W7n64twqizpOQU",
+  "year": "j3",
+  "theme": {
+   "id": "control-room",
+   "name": "The Control Room",
+   "ground": "#08090F",
+   "panel": "#14161F",
+   "accent": "#5AA9FF",
+   "accent2": "#FF6EC7",
+   "text": "#FFFFFF",
+   "dim": "#B9C2D6",
+   "display": "IBM Plex Mono",
+   "body": "Inter"
+  },
+  "deckName": "KS3 DT · J3 Lesson 9 — The Tribunal (Teacher Deck)",
+  "sections": [
+   {
+    "id": "opening",
+    "chunk": "hour-first",
+    "slides": [
+     {
+      "kind": "title",
+      "bg": "title",
+      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+      "heading": "The Tribunal",
+      "sub": "You weigh up the real costs of AI and reach your own verdict on it.",
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a short game: stop a voice clip in time. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Today: you are the judge",
+      "bullets": [
+       "You will judge three cases about AI.",
+       "Test the evidence, give your verdict, then back it up.",
+       "Opinions are never marked. Facts are."
+      ],
+      "notes": "WHEN: once most of the class has stopped the voice clip and clicked a first verdict.\n\nSAY: read the three lines aloud. A verdict is a decision you make after you weigh the evidence."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "How the hour runs",
+      "bullets": [
+       "Stop the clip and give your first verdict.",
+       "Answer five warm-up questions.",
+       "Judge three cases. A lawyer then appeals your rulings.",
+       "Try more activities, in any order.",
+       "Last, answer five end questions."
+      ],
+      "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: a lawyer will appeal every ruling you make, so choose evidence you can defend. We will stop for a quick vote after each case. If you are stuck, click Stuck? Show me. It shows you what to do."
+     }
+    ]
+   },
+   {
+    "id": "cases",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Case 1: the voice clip",
+      "bullets": [
+       "Conor copied Maeve's voice with AI and posted a fake clip.",
+       "He says she knew. You test his claims.",
+       "Clearly fine?",
+       "Needs safeguards?",
+       "Clearly harmful?"
+      ],
+      "notes": "WHERE THE CLASS IS: most of the class has closed Case 1.\n\nWHEN: when most of the class has closed this case. The vote takes one minute.\n\nSAY: hands up if your verdict was Clearly fine. Now Needs safeguards. Now Clearly harmful. One person for each verdict: which card decided it for you?",
+      "shot": "tribunal-case1"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Case 2: the homework helper",
+      "bullets": [
+       "A school switches on an AI writing helper for all homework.",
+       "Clearly fine?",
+       "Needs safeguards?",
+       "Clearly harmful?"
+      ],
+      "notes": "WHERE THE CLASS IS: most of the class has closed Case 2.\n\nWHEN: when most of the class has closed this case. The vote takes one minute.\n\nSAY: hands up if your verdict was Clearly fine. Now Needs safeguards. Now Clearly harmful. One person for each verdict: what did the homework helper do that decided it for you?",
+      "shot": "tribunal-case2"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Case 3: the data centre",
+      "bullets": [
+       "A company wants a data centre beside a town.",
+       "Clearly fine?",
+       "Needs safeguards?",
+       "Clearly harmful?"
+      ],
+      "notes": "WHERE THE CLASS IS: most of the class has closed Case 3.\n\nWHEN: when most of the class has closed this case. The vote takes one minute.\n\nSAY: hands up if your verdict was Clearly fine. Now Needs safeguards. Now Clearly harmful. One person for each verdict: how did you vote as the council, and what did the front page say?",
+      "shot": "tribunal-case3"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Safeguards",
+      "bullets": [
+       "A safeguard is a rule or feature that stops harm.",
+       "It lets something go ahead, safely.",
+       "A seat belt is a safeguard. We still use cars."
+      ],
+      "notes": "WHEN: after the Case 3 vote. Leave this slide up while the class works through the appeal.\n\nSAY: each case had a safeguard that worked and one that changed nothing. Pick one case. Which safeguard changed nothing there, and why?"
+     }
+    ]
+   },
+   {
+    "id": "more",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "More to try",
+      "bullets": [
+       "Appeal judge · Beat the voice clip",
+       "The shop camera · Quick verdicts",
+       "Fact or opinion sprint · Hang up in time",
+       "Change my mind · Label it",
+       "Put them in order · Fair headline",
+       "Choose any, in any order. You can go to the end questions at any time."
+      ],
+      "notes": "WHERE THE CLASS IS: the fastest pupils have finished the appeal. Leave this slide up while the rest of the class finishes.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nTHE TEN: Appeal judge: Ten levels. Stamp each ruling. One slip and the level is lost. Beat the voice clip (the second tile on the pupil screen): Stop the clip with the clock hidden. How close can you get? The shop camera: A fourth case: cameras that check every face. Quick verdicts: Five short situations. Can the lawyer guess what you do? Fact or opinion sprint: Sixty seconds. Sort as many as you can. Hang up in time: Six calls. Some are scams. Hang up at the first sign. Change my mind: Four loud views. Find the evidence that stops each one. Label it: Which of these need a \"Made with AI\" label? Put them in order: Four AI jobs. Put the least energy first. Fair headline: Build a headline that does not push the reader.",
+      "shot": "tribunal-more"
+     }
+    ]
+   },
+   {
+    "id": "closer",
+    "chunk": "exit",
+    "slides": [
+     {
+      "kind": "closer",
+      "bg": "closer",
+      "heading": "Before the bell",
+      "sub": "See you in a fortnight.",
+      "bullets": [
+       "Click Go to the end questions now. It is at the top of the screen.",
+       "Answer the five questions. Then say how it went and if you enjoyed it.",
+       "Everything you did is saved."
+      ],
+      "notes": "WHEN: five minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: when the end questions are done, ask two pupils. Which case was hardest to judge? Which card decided it?"
+     }
+    ]
+   }
+  ]
  }
 };
 var CONSENT = {
@@ -5603,6 +5758,7 @@ function createJ3Lesson5Deck() { return createDeck_('j3-05'); }
 function createJ3Lesson6Deck() { return createDeck_('j3-06'); }
 function createJ3Lesson7Deck() { return createDeck_('j3-07'); }
 function createJ3Lesson8Deck() { return createDeck_('j3-08'); }
+function createJ3Lesson9Deck() { return createDeck_('j3-09'); }
 
 function rebuildLesson1Deck() { return rebuildDeck_('j1-01'); }
 function rebuildLesson2Deck() { return rebuildDeck_('j1-02'); }
@@ -5628,6 +5784,7 @@ function rebuildJ3Lesson5Deck() { return rebuildDeck_('j3-05'); }
 function rebuildJ3Lesson6Deck() { return rebuildDeck_('j3-06'); }
 function rebuildJ3Lesson7Deck() { return rebuildDeck_('j3-07'); }
 function rebuildJ3Lesson8Deck() { return rebuildDeck_('j3-08'); }
+function rebuildJ3Lesson9Deck() { return rebuildDeck_('j3-09'); }
 
 /* ===================== the proofs (DFM 225b, standing) ====================
    A deck is never handed over on the strength of the code that built it. Slide
@@ -5733,6 +5890,7 @@ function exportJ3Lesson5Proofs() { return exportDeckProofs_('j3-05'); }
 function exportJ3Lesson6Proofs() { return exportDeckProofs_('j3-06'); }
 function exportJ3Lesson7Proofs() { return exportDeckProofs_('j3-07'); }
 function exportJ3Lesson8Proofs() { return exportDeckProofs_('j3-08'); }
+function exportJ3Lesson9Proofs() { return exportDeckProofs_('j3-09'); }
 
 /* EVERY PROOF SET IN ONE RUN, and the list is DERIVED from the deck data rather
    than typed. It used to be a hardcoded array of five, which was true on the day
