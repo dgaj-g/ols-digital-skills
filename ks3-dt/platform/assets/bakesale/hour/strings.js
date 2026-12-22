@@ -6,13 +6,17 @@
   g.STRINGS = {
     title: 'The Bake Sale Mystery',
     helpBtn: 'Stuck? Show me', helpBack: 'Got it', helpHow: 'What to do', jobLead: 'Your job now: ',
-    chips: ['Start', 'Break the sheet', 'Build the tables', 'Link the tables', 'Test it', 'More to try', 'End questions'],
+    chips: ['Start', 'Break the sheet', 'Build the tables', 'Race the sheet', 'Close the case', 'More to try', 'End questions'],
     endBtn: 'Go to the end questions', endDone: 'See your result',
     helpStuck: 'Still stuck? Ask the person beside you. Then put your hand up.',
     tagChoose: 'Choose one', tagPress: 'Click this', tagType: 'Type here', tagRow: 'Click a row', tagCell: 'Click a cell', tagForm: 'Click a form', tagPrice: 'Click a price', tagTable: 'Click a table', tagHead: 'Click a heading',
     next: 'Next', start: 'Start', check: 'Check', yes: 'Yes.', right: 'Right.', notThat: 'Not that one.',
     quiz: { right: 'Right.', wrong: 'Not that one. The green one is right.', nextQ: 'Next question', count: 'Question {i} of {of}',
       jobNext: 'See if you were right. Then click {b}.', helpNext: ['See if you were right.', 'Click {b}.'] },
+    on: { hook: 'Click Next to see the suspects.', suspect: 'Click Next to open the case.', faults: 'See what the typing errors did. Then click Next.', breakit: 'Click Next to go to the order desk.',
+      desk: 'Click Next to build something better.', build: 'Click Next to clean up your tables.', merge: 'Click Next to check the suspects.', point: 'Click Next. Sarah wants to see you.', jack: 'Click Next to link the last two orders.',
+      key: 'Click Next to question all four pupils.', alibi: 'Click Next. Sarah has found something.', slip: 'Click Next to write your case report.', new1: 'Click Next. Sarah has a clue for you.', close: 'Click Next to see your detective rank.', tip: 'Click Next to question Aoife.' },
+    lineup: { lab: 'Suspects', out: 'Cleared', mine: 'Your pick', mistake: 'A mistake', numAt: '{n}, pupil {p}' },
     readOn: { job: 'Read the new line. Then click {b}.', help: ['Read the new line on the screen.', 'Click {b}.'] },
     typed: { lab: 'Your answer', job: 'Type your answer. Then click Check.', readQ: 'Read the question.', doIt: 'Type your answer. Click Check.',
       no: 'Not yet.', told: 'Here is the working.', answer: 'The answer is {a}.' },
@@ -22,7 +26,7 @@
     sheetLab: 'The bake sale sheet', oldLab: 'The old sheet',
 
     data: {
-      pupils: [{ id: 1, n: 'Sarah Murphy', f: '9B' }, { id: 2, n: 'Jack Byrne', f: '9A' }, { id: 3, n: 'Aoife Kelly', f: '9C' }, { id: 4, n: 'Sam Murphy', f: '9A' }],
+      pupils: [{ id: 1, n: 'Sarah Murphy', f: '9B' }, { id: 2, n: 'Jack Byrne', f: '9C' }, { id: 3, n: 'Aoife Kelly', f: '9C' }, { id: 4, n: 'Sam Murphy', f: '9A' }],
       newPupil: { id: 5, n: 'Jack Byrne', f: '9C' },
       cakes: [{ id: 1, n: 'Cupcake', p: 150 }, { id: 2, n: 'Brownie', p: 120 }, { id: 3, n: 'Flapjack', p: 100 }],
       /* the messy sheet: who really ordered (pupil), what (cake), how many (q), and any cell the sheet shows wrongly */
@@ -39,9 +43,14 @@
       cols: ['name', 'form', 'cake', 'price', 'many'],
       homes: { name: 'pupils', form: 'pupils', cake: 'cakes', price: 'cakes', many: 'orders' },
       sarah: 1, sam: 4, cupcake: 1, newPrice: 175, guessOpts: [1, 3, 5, 8],
-      newOrder: { pupil: 5, cake: 3, q: 2 }, breakForm: '9B', breakPupil: 2, linkOrders: [8, 9], pointAt: [{ id: 4, c: 1 }, { id: 2, c: 1 }],
-      sortPairs: [[1, 4, 'price'], [1, 3, 'price'], [1, 6, 'form'], [4, 8, 'name']],
-      parts: [{ tab: 'pupils', kind: 0, at: 2 }, { tab: 'cakes', kind: 1, at: 1 }, { tab: 'cakes', kind: 2, at: 0 }, { tab: 'cakes', kind: 0, at: 2 }, { tab: 'pupils', kind: 1, at: 2 }, { tab: 'pupils', kind: 2, at: 0 }],
+      newOrder: { pupil: 5, cake: 3, q: 2 }, breakForm: '9C', breakWas: '9A', breakPupil: 2, linkOrders: [8, 9],
+      /* the order desk: eight new slips. A slip shows a pupil (p) or a cake (c), and may carry one detail typed wrongly */
+      desk: [{ p: 2 }, { p: 1, form: '9A' }, { c: 2 }, { p: 3, name: 'Aoife Kelley' }, { c: 1, price: 105 }, { p: 3 }, { c: 3 }, { p: 4, form: '9B' }],
+      /* who says what: checked against the nine linked orders */
+      alibis: [{ who: 4, k: 'only', cake: 3 }, { who: 2, k: 'never', cake: 1 }, { who: 3, k: 'both', cake: 1, cake2: 2 }, { who: 5, k: 'none' }],
+      suspects: [2, 3, 4, 0],
+      parts: [{ tab: 'pupils', kind: 0, at: 1 }, { tab: 'pupils', kind: 1, at: 2 }, { tab: 'pupils', kind: 2, at: 0 }, { tab: 'cakes', kind: 0, at: 2 }, { tab: 'cakes', kind: 1, at: 0 }, { tab: 'cakes', kind: 2, at: 0 },
+        { tab: 'orders', kind: 0, at: 3 }, { tab: 'orders', kind: 1, at: 4 }, { tab: 'orders', kind: 2, at: 0 }, { tab: 'pupils', kind: 0, at: 0 }, { tab: 'pupils', kind: 1, at: 0 }, { tab: 'cakes', kind: 0, at: 1 }],
       keyTables: [
         { heads: ['Title', 'Book number', 'Author', 'Shelf'], word: 'book number',
           rows: [['Storm Island', '101', 'A. Quinn', 'A'], ['The Last Goal', '102', 'M. Doherty', 'B'], ['Storm Island', '103', 'A. Quinn', 'A'], ['Night Train', '104', 'M. Doherty', 'B']] },
@@ -54,10 +63,8 @@
       once: [{ kind: 'cake', id: 2, old: 1 }, { kind: 'pupil', id: 3, old: 1 }, { kind: 'pupil', id: 3, old: 0 }, { kind: 'cake', id: 1, old: 1 }, { kind: 'cake', id: 1, old: 0 }],
       follow: ['who:4', 'unit:8', 'total:3', 'bill:2', 'cake:4'],
       same: [
-        [{ n: 'Jack Byrne', id: 2 }, { n: 'Jack Byrne', id: 5 }], [{ n: 'S. Murphy', id: 1 }, { n: 'Sarah Murphy', id: 1 }],
-        [{ n: 'Jack Byrne' }, { n: 'Jack Byrne' }], [{ n: 'S. Murphy' }, { n: 'Sam Murphy' }],
-        [{ n: 'Sarah M.', id: 1 }, { n: 'Sam Murphy', id: 4 }], [{ n: 'Aoife Kelly', id: 3 }, { n: 'A. Kelly', id: 3 }],
-        [{ n: 'J. Byrne', id: 5 }, { n: 'Jack Byrne', id: 5 }], [{ n: 'S. Murphy' }, { n: 'S. Murphy' }]
+        [{ id: 3 }, { n: 'Aoife Kelly' }], [{ id: 5 }, { n: 'Jack Byrne', f: '9C' }], [{ id: 4 }, { n: 'S. Murphy', f: '9A' }], [{ id: 1 }, { n: 'S. Murphy', f: '9A' }],
+        [{ n: 'S. Murphy' }, { n: 'Sarah Murphy' }], [{ id: 2 }, { id: 5 }], [{ id: 1 }, { n: 'Sarah M.', f: '9B' }], [{ n: 'Sam Murphy' }, { id: 1 }]
       ],
       addNotes: [{ who: 'Sam Murphy', what: 'Brownie', q: 6, qOpts: [4, 6, 9] }, { who: 'Aoife Kelly', what: 'Flapjack', q: 2, qOpts: [2, 3, 10] }, { who: 'Niamh Daly', form: '9B', what: 'Cupcake', q: 5, qOpts: [1, 5, 11] }],
       bad: { heads: ['Pupil number', 'First name', 'Surname', 'Form', 'Date of birth'],
@@ -67,6 +74,15 @@
         people: [{ n: 'Orla Burns', f: '9A', alt: 'O. Burns' }, { n: 'Finn Daly', f: '9B', alt: 'F. Daly' }, { n: 'Maya Chen', f: '9C', alt: 'M. Chen' }, { n: 'Conor Hughes', f: '9A', alt: 'C. Hughes' }],
         stalls: [{ n: 'Cakes', room: 'Room 12' }, { n: 'Games', room: 'Hall' }, { n: 'Books', room: 'Room 7' }],
         rows: [[0, 0, 2], [1, 1, 1], [2, 0, 2], [0, 2, 1], [3, 1, 2], [1, 2, 1]] },
+      kase: { names: ['Cara Quinn', 'Liam Doherty', 'Niamh Daly', 'Ronan Magee', 'Erin Hughes', 'Finn Burns', 'Maya Chen', 'Orla Devlin'], forms: ['9A', '9B', '9C'],
+        rooms: ['Gym', 'Library', 'Canteen', 'Art room', 'Music room'], days: ['Monday', 'Tuesday', 'Wednesday'], people: 6, visits: 8, most: 3, chances: 3, tries: [3, 3, 3, 3, 3, 2, 2, 2, 1, 1],
+        levels: [
+          { people: 5, clues: 2, kinds: ['form', 'letter'], tables: 1 },
+          { people: 6, clues: 3, kinds: ['form', 'letter', 'day'], tables: 2 },
+          { people: 6, clues: 3, kinds: ['form', 'letter', 'room', 'day'], must: 'room', tables: 3 },
+          { people: 6, clues: 3, kinds: ['form', 'name', 'room', 'day'], twins: 1, tables: 3 },
+          { people: 6, clues: 2, kinds: ['form', 'name', 'room', 'day'], twins: 1, lie: 1, tables: 3 }
+        ] },
       own: [
         { topic: 'A football team', word: 'shirt number', fields: ['Shirt number', 'Player name', 'Position', 'Age', 'Goals scored', 'Boot size'],
           rows: [['7', 'Dara Quinn', 'Midfield', '13', '4', '6'], ['9', 'Eoin Daly', 'Midfield', '13', '4', '7'], ['1', 'Dara Quinn', 'Goalkeeper', '14', '0', '6']] },
@@ -81,114 +97,142 @@
     hook: {
       big: 'The sheet says Sarah Murphy ordered 10 cupcakes.', say: 'Sarah says she ordered 24 cupcakes.', countAt: 'Cupcakes counted for Sarah: {n}',
       job: 'Click each other row that is an order from Sarah.',
-      help: ['Row 1 is Sarah Murphy. It is bright.', 'Look for her name typed a different way.', 'Click that row.'],
+      help: ['Row 1 is Sarah Murphy. It is highlighted.', 'Look for her name typed a different way.', 'Click that row.'],
       yes: 'Yes. That is Sarah, typed a different way.', sam: 'That is Sam Murphy. He is a different pupil.', other: 'That order is from a different pupil.', first: 'That row is already counted.',
-      bigEnd: 'Sarah was right. She ordered 24 cupcakes.', sayEnd: 'Her name was typed three different ways.'
+      bigEnd: 'Sarah did order 24 cupcakes. She only got 18.', sayEnd: 'One box of six is missing. Where is it?'
+    },
+    box: { labAt: 'Cupcakes Sarah got: {n} of {m}' },
+    clue: { lab: 'Clues', list: ['The box went to 9C.', 'Aoife had the box first.', 'A Jack Byrne signed for it.', 'He is pupil number {p}.'] },
+    suspect: {
+      big: 'Who has the six missing cupcakes?', job: 'Click your first suspect.',
+      help: ['Read the four cards.', 'Nobody knows yet, so go with your gut.', 'Click one card.'],
+      cards: { p2: 'There are crumbs on his jumper.', p3: 'She was first at the cake stall.', p4: 'His surname is Murphy too.', p0: 'Maybe the sheet sent them to the wrong place.' }, nobody: 'It was a mistake',
+      pickAt: 'You suspect {n}.', pick0: 'You think it was a mistake.', sayEnd: 'You find out if you are right at the end.'
     },
     about: {
-      kicker: 'Today', lines: ['Sarah was typed three different ways.', 'Today you find out why that goes wrong.', 'Then you rebuild it as tables that link together.'],
+      kicker: 'Today', lines: ['Find out what is wrong with the sheet.', 'Build linked tables and race them.', 'Track down who has the box.'],
       job: 'Click Start.', help: ['Read the three lines.', 'Click Start.']
     },
 
     /* ---------- Part 1: spot the faults, then break the sheet herself ---------- */
     faults: {
       say: 'These three rows are all Sarah Murphy.', countAt: 'Faults found: {n} of 4',
-      job: 'Click the four cells that do not match row 1.',
+      job: 'Click the four typing errors in her name, form and price.',
       help: ['Row 1 is right. Compare the other two with it.', 'Go along a row, one cell at a time.', 'Click a cell that is different.'],
       yesName: 'Yes. Her name is typed a different way.', yesPrice: 'Yes. A cupcake costs £1.50, not £1.60.', yesForm: 'Yes. Sarah is in 9B, not 9C.',
       same: 'That cell matches row 1.', many: 'Orders can be different sizes. That is fine.', row1: 'Row 1 is the right one. Check the other two.',
       hint: 'Look in the {c} column.', marked: 'One faulty cell is marked for you.',
-      didLab: 'What the faults did', didName: 'Her 24 cupcakes looked like 10.', didPrice: 'She was charged 80p too much.', didForm: 'Her cakes went to 9C.',
-      bigEnd: 'Four faults in two rows.', sayEnd: 'The sheet stores her details again in every order.'
+      didLab: 'What the faults did', didName: 'Her 24 cupcakes looked like 10.', didPrice: 'Her bill came out wrong.', didForm: 'Six cupcakes went to 9C.',
+      bigEnd: 'Clue 1: the missing box went to 9C.', sayEnd: 'The sheet stores her form in every order. One was typed wrong.'
     },
     breakit: {
-      big: 'Jack Byrne moves to form 9B.', say: 'Change his form on the sheet.',
-      job: 'Click a form to change it. Then click Ask the sheet.',
-      help: ['Find every row for Jack Byrne.', 'Click the form in each one.', 'Click Ask the sheet.'],
-      ask: 'Ask the sheet', askQ: 'Which form is Jack Byrne in?',
-      none: 'No form has changed yet.', already: 'That row already says 9B.',
+      big: 'Suspect news: Jack Byrne moves to 9C today.', say: 'Change his form on the sheet. Miss a row and you lose him.',
+      job: 'Click a form to change it. Then click Find Jack.',
+      help: ['Find every row for Jack Byrne.', 'Click the form in each one.', 'Click Find Jack.'],
+      ask: 'Find Jack', askQ: 'Which form is Jack Byrne in?',
+      none: 'No form has changed yet.', already: 'That row already says 9C.',
       other: 'You also moved {n}. Click that form again to undo it.',
-      halfAt: 'The sheet says {a}.', halfSay: 'It cannot tell you which one is true.', marked: 'The form you missed is marked for you.',
-      bigEnd: 'The sheet says 9B.', sayEnd: 'His form is typed in two rows. That is redundant data.', sayEnd2: 'Miss one and they disagree. That is inconsistent data.'
+      halfAt: 'The sheet says {a}. You have lost him.', halfSay: 'It cannot tell you which one is true.', marked: 'The form you missed is marked for you.',
+      bigEnd: 'Found him. Both of his rows now say 9C.', sayEnd: 'His form is typed in two rows. That is redundant data.', sayEnd2: 'Miss one and they disagree. That is inconsistent data.'
     },
-    sort: {
+    desk: {
       r: 'Redundant data', i: 'Inconsistent data', rSay: 'Redundant data: the same fact stored twice.', iSay: 'Inconsistent data: two copies that do not agree.',
-      job: 'Choose a kind for every card. Then click Check.',
-      help: ['Read the two cells on a card.', 'The same? Click Redundant data.', 'Different? Click Inconsistent data.'],
-      whyR: 'Both cells say the same thing.', whyI: 'The two cells are different.',
-      scoreAt: 'Right first go: {n} of 4', fix: 'Change the marked cards. Then click Check again.',
-      nudge: 'Same in both cells is redundant. Different is inconsistent.',
-      bigEnd: 'This sheet types the same facts again and again.', sayEnd: 'That is how two copies ended up disagreeing.'
+      job: 'Compare the new slip with the sheet. Then click its stamp.',
+      help: ['Compare the two cards, line by line.', 'All the same? Click Redundant data.', 'Something different? Click Inconsistent data.'],
+      sheetLab: 'The sheet says', slipLab: 'New slip', leftAt: 'Slips left: {n}', runAt: '{n} in a row', intro: 'Eight new slips. A wrong or slow stamp loses a cupcake.',
+      okR: 'Yes. The sheet already has that. It is redundant data.', noR: 'Look again. Every line matches, so it is redundant data.',
+      okI: { form: 'Caught it. That box was going to {v}.', price: 'Caught it. Somebody was going to pay {v}.', name: 'Caught it. {v} would look like a new pupil.' },
+      noI: { form: 'Too late. That box went to {v}, not {t}.', price: 'Too late. The bill says {v}, not {t}.', name: 'Too late. The sheet thinks {v} is a new pupil.' },
+      again: 'That slip comes round again.', scoreAt: 'Cupcakes saved: {n} of {m}',
+      all: 'Eight out of eight. You saved every cupcake.', most: 'All eight slips are sorted.', sayEnd: 'One inconsistent form sent the box for Sarah to 9C.',
+      secsAt: 'Seconds left: {n}', slow: 'Too slow. That cupcake is gone.', slowR: 'Every line matches, so it is redundant data.', rule: 'Three in a row wins a cupcake back.', back: 'Three in a row. You win a cupcake back.'
     },
 
     /* ---------- Part 2: build the tables, then clean them ---------- */
     split: { no: 'Not there.', told: 'It goes in the {t} table.', empty: 'No headings yet' },
     build: {
-      say: 'One sheet is doing three jobs. Split it your way.',
+      say: 'One typing error lost a box. Split the sheet into three tables.',
       job0: 'Click a heading. Then click the table it belongs in.', job1: 'Now click the table this heading belongs in.', jobB: 'Click Build it to see your tables.', jobFix: 'Read what went wrong. Then click Change my tables.',
       help: ['Click one heading.', 'Is it about a pupil, a cake or an order?', 'Click that table.'],
       helpB: ['Every heading has a table now.', 'Click Build it.'], helpFix: ['Read what went wrong.', 'Click Change my tables.', 'Move that heading to a different table.'],
       go: 'Build it', change: 'Change my tables', rowsAt: '{n} rows',
       one: 'That is the sheet you started with.', oneSay: 'Use all three tables.',
       again: '{h} is typed again in every order.', againSay: 'It could go wrong the same way again.',
-      rows: '{h} does not describe a {t}.', rowsSay: 'Your {T} table has {n} rows.', things: { pupils: 'pupil', cakes: 'cake' },
+      rows: '{h} is not about a {t}.', rowsSay: 'Your {T} table has {n} rows.', things: { pupils: 'pupil', cakes: 'cake' },
       home: '{h} belongs in the {t} table.',
-      bigEnd: 'Three tables. Each one is about one thing.', sayEnd: 'They are built from the real sheet.', sayEnd2: 'Some rows are still wrong. You fix them next.'
+      bigEnd: 'Three tables. Each one is about one thing.', sayEnd: 'There is no Sarah M. in 9C. That row sent the box away.', sayEnd2: 'Some of these rows are fake. You clear them next.'
     },
     merge: {
-      say: 'Your Pupils table has six rows. There are only four pupils.', countAt: 'Rows in Pupils: {n}',
+      say: 'Six names, but two of them are fake. Sarah is in three times.', countAt: 'Names on the list: {n}',
       job: 'Click two rows that are the same pupil.',
       help: ['Sarah Murphy is typed three ways.', 'Click one of her rows.', 'Click another of her rows.'],
-      ok: 'Merged. Those two rows were one pupil.', sam: 'That is Sam Murphy. He would get the bill for Sarah.', no: 'Those are two different pupils.', marked: 'Two of her rows are marked for you.',
-      say2: 'Your Cakes table has two prices for a cupcake.', say2b: 'Four orders said £1.50. One said £1.60.',
+      ok: 'Merged. That Sarah was never real.', sam: 'Sam says, “I am not Sarah!” He would get her bill.', no: 'Those are two different pupils.', marked: 'Two of her rows are marked for you.',
+      say2: 'One Sarah left. Now fix the Cakes table: a cupcake has two prices.', say2b: 'Four orders said £1.50. One said £1.60.',
       job2: 'Click the cupcake row with the wrong price.',
       help2: ['A cupcake costs £1.50.', 'Find the cupcake row that says £1.60.', 'Click that row.'],
-      keep: 'Then every cupcake costs £1.60. Sarah would pay £38.40.', once: 'That cake is only in the table once.',
-      bigEnd: 'Four pupils. Three cakes. Each one stored once.', sayEnd: 'Now nothing in these tables can disagree.'
+      keep: 'Sarah says, “£38.40? That is too much!” You kept £1.60.', once: 'That cake is only in the table once.',
+      bigEnd: 'Four real pupils. Three cakes. Each one stored once.', sayEnd: 'Now each form and each price is in one place only.'
     },
     point: {
-      big: 'A record goes across. A field goes down.',
-      jobAt: 'Click where the {r} record meets the {f} field.',
-      help1At: 'Find {r}. That whole row is the record.', help2At: 'Find the {f} heading. That column is the field.', help3: 'Click the cell where the row and column cross.',
-      noAt: 'That is the {r} record, in the {f} field.', okAt: 'Yes. {r} and {f} meet at {v}.',
-      bigEnd: 'One cell is where a record meets a field.', sayEnd: 'Every table in a database is built this way.'
+      big: 'A field goes down. A record goes across.', job0: 'Click the field that shows which form a pupil is in.', job1: 'The box went to 9C. Click the record of the suspect in 9A.',
+      help0: ['A field is a whole column.', 'Find the column that shows forms.', 'Click that column.'], help1: ['A record is a whole row.', 'Look down the Form field for 9A.', 'Click that row.'],
+      no0: 'That field shows their names.', ok0: 'Yes. That whole column is the Form field.', no1At: '{n} is in {f}. Look for {v}.',
+      bigEnd: 'Sam Murphy is in 9A. He is cleared.', sayEnd: 'The box went to 9C, so he never had it.', sayEnd2: 'Aoife and Jack are in 9C, so they stay.'
     },
 
     /* ---------- Part 3: link the tables ---------- */
     jack: {
-      big: 'Another Jack Byrne joins the school.', noteLab: 'A new order', note: 'Jack Byrne wants 2 flapjacks.',
-      job: 'Click the pupil this order belongs to.',
-      help: ['Read the name on the order.', 'Find that name in the Pupils table.', 'Click the row you think it is.'],
-      notJack: 'That pupil is not called Jack Byrne.',
-      bigEnd: 'Nobody can tell. The note only says Jack Byrne.', sayEnd: 'So every pupil gets a number that never repeats.', sayEnd2: 'Cakes and orders get numbers too.'
+      big: 'So who has the box?', noteLab: 'Aoife says', note: 'A box came to 9C. I gave it to Jack Byrne.',
+      job: 'Click the pupil Aoife gave the box to.',
+      help: ['Read what Aoife says.', 'Find that name in the Pupils table.', 'Click that pupil.'],
+      notJack: 'Aoife said Jack Byrne. That is a different pupil.', saysLab: 'Jack Byrne says', reply: 'Not me! Aoife never gave me a box.',
+      bigEnd: 'There is another Jack Byrne in 9C!', sayEnd: 'He ordered late, so he was not on the old sheet.', sayEnd2: 'Every pupil gets a number that never repeats. Cakes and orders do too.'
     },
     link: {
-      say: 'Orders 1 to 7 are linked already.', noteAt: 'The note for order {i}', notes: ['Aoife Kelly wants 4 brownies.', 'Jack Byrne in 9C wants 2 flapjacks.'],
+      say: 'Link the last two orders. Then you can check who is lying.', noteAt: 'The note for order {i}', notes: ['Aoife Kelly wants 4 brownies.', 'The new Jack Byrne wants 2 flapjacks.'],
       job: 'Click a pupil number and a cake number. Then click Save order.',
       help: ['Read the name on the note.', 'Click the number for that pupil.', 'Do the same for the cake. Click Save order.'],
-      nowAt: 'Order {i} now says: {who}, {what}.', whoAt: '{n} in {f}', whatAt: '{q} × {c}', save: 'Save order',
-      noPupil: '{n} would pay for this order.', noTwin: 'That is Jack Byrne in 9A. The note says 9C.', noCake: 'The note does not say {c}.',
+      nowAt: 'Order {i} now says: {who}, {what}.', whoAt: '{n} (pupil {p})', newTag: 'New', whatAt: '{q} × {c}', save: 'Save order',
+      noPupil: '{n} would pay for this order.', noTwin: 'That is the first Jack Byrne. The note says the new one.', noCake: 'The note does not say {c}.',
       nudge: 'Find the name in the Pupils table. Its number is beside it.', nudgeCake: 'Find the cake in the Cakes table. Its number is beside it.', ok: 'Saved. Order {i} is linked.',
-      bigEnd: 'Nine orders. No name is typed twice.'
+      bigEnd: 'Nine orders. Not one name typed in the Orders table.'
     },
     key: {
-      big: 'A key field is different in every record.',
+      big: 'A key field is different in every record.', say: 'Which field can tell the two Jacks apart?',
       job: 'In the Pupils table, click the key field heading.',
       help: ['Look down each column of the Pupils table.', 'Find the one where nothing repeats.', 'Click its heading.'],
-      noN: 'Two pupils are called Jack Byrne.', noF: 'Form repeats. Two pupils are in 9A and two in 9C.',
+      noN: 'Two pupils are called Jack Byrne.', noF: 'Form repeats. Three pupils are in 9C.',
       bigEnd: 'Pupil number is the key field.', sayEnd: 'It finds one pupil, every time.', sayEnd2: 'Cake number and order number are key fields too.'
     },
 
-    /* ---------- Part 4: test it ---------- */
+    alibi: {
+      big: 'Two of them are lying.', job: 'Choose True or Lie for each one. Then click Check.',
+      help: ['Look at the pupil number beside the name.', 'Find that number in the Orders table.', 'Read the cake number. Then click True or Lie.'],
+      t: 'True', l: 'Lie', whoAt: '{n}, pupil {p}', says: ['I only ordered flapjacks.', 'I never ordered a cupcake.', 'I ordered cupcakes and brownies.', 'I have not ordered anything.'],
+      why1: 'Look at order {i} again.', why2: 'Look at orders {i} again.', fix: 'Change the marked ones. Then click Check again.', scoreAt: 'Right first go: {n} of 4',
+      bigEnd: 'Both Jacks lied to you.', sayEnd: 'Orders 7 and 9 prove it.', sayEnd2: 'Aoife and Sam told the truth, so both are cleared.'
+    },
+    slip: {
+      big: 'Sarah finds the empty box, with a slip on it.', noteLab: 'The slip', noteAt: 'Order {i}, for {f}. Signed for by {n}.',
+      say: 'That fits both Jacks. Who do you accuse?', job0: 'Accuse one of them.', help0: ['Both names match. Both forms match.', 'Nobody can tell yet, so take a guess.', 'Click one Jack.'], accAt: '{n}, pupil {p}',
+      big1: 'Wait. There is writing on the back.', backLab: 'The back of the slip', backAt: 'Pupil number {p}',
+      job1: 'Click the pupil the slip names.', help1: ['Read the pupil number on the slip.', 'Find it in the Pupils table.', 'Click that pupil.'], no1: 'That is pupil {k}. The slip says pupil number {p}.',
+      bigEnd: 'Caught! Pupil number {p} had the box.', accOk: 'You accused the right Jack, but only the number proves it.', accNo: 'You accused the wrong Jack. The name and form fooled you.',
+      saysLab: 'Pupil number {p} says', says: 'It had 9C on it. So 9C ate them.',
+      crumbs5: 'Pupil 2 bought two cupcakes. That explains his crumbs.', crumbs2: 'The crumbs on his jumper were a real clue.'
+    },
+
+    /* ---------- Part 4: close the case ---------- */
     bill: {
-      stem: 'Work out the bill for Sarah, in pounds.', say: 'Sarah is pupil 1. A cupcake is cake 1.',
-      how: 'Add her three orders. Then multiply by £1.50.', work: '10 + 8 + 6 = 24 cupcakes. 24 × £1.50 = £36.',
+      stem: 'The old sheet says Sarah owes £36.80. What should it say, in pounds?', say: 'Sarah has a clue. First, she wants her bill fixed.',
+      how: 'Add the orders for pupil 1. Then multiply by £1.50.', work: '10 + 8 + 6 = 24 cupcakes. 24 × £1.50 = £36.',
       help: ['Find the orders for pupil 1.', 'Add them. Multiply by the cupcake price.', 'Type the answer. Click Check.'],
-      sayEnd: 'The old sheet charged her £36.80.'
+      sayEnd: 'Her bill is £36. The old sheet said £36.80, which is 80p too much.'
     },
     guess: {
-      big: 'Cupcakes go up to £1.75.', stem: 'On the old sheet, how many cells must change?', optAt: '{n} cells', opt1: '1 cell',
-      job: 'Click your best guess.', help: ['Look at the old sheet.', 'Count the rows that sell a cupcake.', 'Click that number.']
+      big: 'Wait. A cupcake must go up to £1.75.', stem: 'On the old sheet, how many cells must change?', optAt: '{n} cells', opt1: '1 cell',
+      job: 'Click your best guess.', help: ['Look at the old sheet.', 'Count the rows that sell a cupcake.', 'Click that number.'],
+      why: 'The ingredients cost more, and nobody has paid yet.'
     },
     old: {
       countAt: 'Cells changed: {n}', job: 'Change each cupcake price to £1.75. Then click Done.',
@@ -201,37 +245,80 @@
     new1: {
       job: 'Now the database. Click the cupcake price in the Cakes table.', help: ['The price is stored in one table only.', 'Find Cupcake in the Cakes table.', 'Click its price.'],
       noCake: 'That is not the cupcake.', noOrders: 'The price is not stored in Orders.', noPupils: 'The price is not stored in Pupils.',
-      bigEnd: 'One cell. Every bill is worked out again.', sayEnd: 'The new bill for Sarah: 24 cupcakes × £1.75 = £42.',
-      billsLab: 'Every bill, before and now', billHeads: ['Bill before', 'Bill now']
+      bigEnd: 'One cell. Every bill is right again.', sayEnd: 'Sarah now owes 24 cupcakes × £1.75 = £42.',
+      billsLab: 'Every bill, before and now', billHeads: ['Bill before', 'Bill now'], raceLab: 'The race', oldAt: 'Old sheet: {n} cells, {s} seconds', newAt: 'Your tables: 1 cell, {s} seconds', oldNo: 'Old sheet: {n} cells', newNo: 'Your tables: 1 cell',
+      tipBig: 'Sarah keeps her promise.', tipLab: 'Sarah says', tip: 'Thank you. I saw Aoife with a box of cupcakes.'
+    },
+    close: {
+      big: 'Fill in your case report.', job: 'Choose an answer on every line. Then click Check.',
+      help: ['Read one line of the report.', 'Click the answer the clues proved.', 'Do every line. Then click Check.'],
+      qs: [
+        { q: 'Why did the box go missing?', o: ['A form was typed wrong', 'Somebody stole it', 'Sarah forgot it'] },
+        { q: 'Who ended up with it?', o: ['Jack Byrne, pupil {k}', 'Jack Byrne, pupil {o}', 'Sam Murphy, pupil 4'] },
+        { q: 'What proved it?', o: ['His pupil number', 'His name and form', 'The crumbs'] },
+        { q: 'How do you stop it happening again?', o: ['Store each form once', 'Type the form every time', 'Use names only'] }
+      ],
+      fix: 'Change the marked lines. Then click Check again.', scoreAt: 'Right first go: {n} of 4',
+      bigEnd: 'Case closed. The sheet sent the box to 9C, and Jack kept it.', sayEnd: 'Jack bakes six new cupcakes, so Sarah has all 24.',
+      you: { p2: 'You suspected Jack Byrne at the start. His number proved which one.', p3: 'You suspected Aoife. She only passed the box on.', p4: 'You suspected Sam. He never saw the box.', p0: 'You were half right. The sheet made a mistake, then Jack kept the box.' }
     },
     out: {
-      big: 'You fixed the bake sale.', say: 'Each fact is stored once, so nothing can disagree.', say2: 'Key fields link the tables.', fgAt: 'Right first go: {n} of {m}',
-      job: 'Click Next for more to try.', help: ['The main part is finished.', 'Click Next.']
+      rankLab: 'Your detective rank', ranks: ['Detective', 'Inspector', 'Chief Inspector'], rankAt: [0, 8, 12],
+      say: 'Each fact is stored once, so there is only one copy to get right.', say2: 'Key fields link the tables.', fgAt: 'Right first go: {n} of {m}',
+      job: 'Click Next for more to try.', help: ['The main part is finished.', 'Click Next.'],
+      accOk: 'Your accusation was right.', accNo: 'Your accusation was wrong, but the number put it right.'
     },
 
     /* ---------- More to try ---------- */
     x: {
       job: 'Choose something to try.', help: ['Click any box to open it.', 'You can come back to this list at any time.'],
-      back: 'Back to the list', again: 'Go again', doneTag: 'Done', bestAt: 'Best: {s} seconds',
+      back: 'Back to the list', again: 'Go again', doneTag: 'Done', bestAt: 'Best: {s} seconds', timeAt: 'Time: {s} seconds', endBest: 'That is your best time.', solvedAt: 'Cases solved: {n}', solved1: 'Case 1 solved',
       tiles: [
-        { id: 'parts', t: 'Field, record or table?', d: 'Name the bright part of a table. Six rounds.' },
+        { id: 'case', t: 'A new case', d: 'Ten more things go missing. The cases get harder.' },
+        { id: 'set', t: 'Set your own case', d: 'Choose a thief and clues. Can your partner solve it?' },
+        { id: 'parts', t: 'Field, record or table?', d: 'Race the clock. Name 12 highlighted parts.' },
         { id: 'findkey', t: 'Find the key', d: 'Three new tables. Find the key field in each.' },
         { id: 'library', t: 'Sort the library', d: 'Split a library sheet into three tables.' },
         { id: 'once', t: 'Change it once', d: 'Count the cells that change. Old sheet or new tables?' },
-        { id: 'follow', t: 'Follow the link', d: 'Answer five questions by following the numbers.' },
-        { id: 'same', t: 'Same pupil?', d: 'Eight pairs of orders. Same pupil or not?' },
+        { id: 'follow', t: 'Follow the link', d: 'Race the clock. Five questions about the tables.' },
+        { id: 'same', t: 'Same pupil?', d: 'Eight pairs of slips. Same pupil or not?' },
         { id: 'add', t: 'Add an order', d: 'Three new orders arrive. Add them the right way.' },
         { id: 'badkeys', t: 'Bad keys', d: 'Test five fields. Could each one be the key field?' },
-        { id: 'helpers', t: 'Festival helpers', d: 'Find three wrong cells. A new sheet every time.' },
+        { id: 'helpers', t: 'Festival helpers', d: 'Race the clock. Three sheets, nine wrong cells.' },
         { id: 'own', t: 'Your own table', d: 'Design a table and choose its key field.' }
       ],
       jobEnd: 'Click Go again, or click Back to the list.', helpEnd: ['Click Go again for another try.', 'Or click Back to the list.']
     },
+    kase: {
+      things: [{ t: 'The school trophy is missing.', a: 'I was only polishing it.' }, { t: 'The class hamster is missing.', a: 'He looked lonely.' }, { t: 'The best guitar is missing.', a: 'I only know one song.' }, { t: 'The biscuit tin is missing.', a: 'It was empty when I got here.' }, { t: 'The quiz buzzer is missing.', a: 'I like the noise it makes.' }, { t: 'The goal nets are missing.', a: 'I needed a hammock.' }, { t: 'The stage curtains are missing.', a: 'I am making a cape.' }, { t: 'The class skeleton is missing.', a: 'He needed some fresh air.' }, { t: 'The school bell is missing.', a: 'I wanted a longer lunch.' }, { t: 'The big telescope is missing.', a: 'I only wanted to see the moon.' }],
+      tabs: ['Pupils', 'Rooms', 'Visits'], roomNo: 'Room number', room: 'Room', visitNo: 'Visit number', day: 'Day', levelAt: 'Case {n}', stamps: 'Cases solved', count: 'Clue {i} of {of}', noteLab: 'The clue',
+      clue: { form: 'The thief is not in {v}.', name: 'The thief is called {v}.', letter: 'The thief has a surname that starts with {v}.', room: 'The thief went to the {v}.', day: 'The thief made a visit on {v}.', lie: 'Only the thief is lying.' },
+      who: '{n}, pupil {p}:', never: 'I was never in the {r}.', wasIn: 'I was in the {r} on {d}.',
+      job: 'Click every pupil the clue rules out. Then click Check.', jobLie: 'Click every pupil who told the truth. Then click Check.',
+      help: { form: ['Look down the Form field.', 'Click each pupil the clue rules out.', 'Click Check.'], name: ['Look down the Pupil name field.', 'Click each pupil with a different name.', 'Click Check.'],
+        letter: ['Read each surname. It is the second name.', 'Click each surname that starts with another letter.', 'Click Check.'],
+        room: ['Find the room number in the Rooms table.', 'Find that number in Visits. Read the pupil numbers.', 'Click every other pupil. Click Check.'], day: ['Find that day in the Visits table.', 'Read the pupil numbers beside it.', 'Click every other pupil. Click Check.'],
+        lie: ['Read what each suspect says.', 'Find that pupil number in Visits. Is it true?', 'Click each pupil who told the truth. Click Check.'] },
+      leftAt: 'Suspects left: {n}', chances: 'Wrong checks left: {n}', extra: 'You crossed out {n} in {f}, but the clue fits. Click to undo.', extraLie: 'One pupil you crossed out is lying. Click to undo.', missed: 'One more pupil does not fit the clue.', missedLie: 'One more pupil told the truth.',
+      none: 'Click a pupil first.', ok: 'Good. Here is the next clue.', marked: 'One pupil is marked for you.',
+      end: 'Caught! It was {n} in {f}.', saysAt: '{n} says', clean: 'You made no mistakes.', away: 'The thief got away! It was {n} in {f}.', awayWhy: ['One wrong check gave the thief time to run.', 'Two wrong checks gave the thief time to run.', 'Three wrong checks gave the thief time to run.'],
+      upNext: ['Next, you get a Visits table too.', 'Next, you get a Rooms table too.', 'Next, two pupils have the same name.', 'Next, the suspects talk. One of them lies.', 'Next, two wrong checks and the thief gets away.', 'Every new case has a liar in it.', 'You are solving the hard ones now.', 'Next, one wrong check and the thief gets away.', 'One more case to solve.', 'You solved all ten cases.'],
+      nextCase: 'Next case', another: 'Try another case', jobEnd: 'Click {b}, or click Back to the list.', helpEnd: ['Click {b} to play on.', 'Or click Back to the list.']
+    },
+    setcase: {
+      big0: 'What goes missing?', job0: 'Click the thing that goes missing.', help0: ['Read the five cards.', 'Click the one you like.'],
+      big1: 'Who is your thief?', secret: 'Keep it secret from the person beside you.', job1: 'Click the pupil who did it.', help1: ['Look at the Pupils table.', 'Click any pupil to be the thief.'],
+      big2: 'Choose up to three clues.', job2: 'Click clues until only your thief is left.', help2: ['Click the clue that is ringed.', 'Watch which pupils it rules out.', 'Click a clue again to take it out.'], fitAt: 'Pupils who fit your clues: {n}',
+      useless: 'That clue rules nobody else out. Choose another.', full: 'You have three clues. Click one to take it out.', ready: 'Only {n} is left. Your case works.', other: 'Change the thief', readyBtn: 'My case is ready',
+      jobDone: 'Your case works. Click My case is ready.', helpDone: ['Click My case is ready.'],
+      big3: 'Swap seats!', say3: 'The person beside you has to catch your thief.', solo: 'Nobody free? Try to solve it yourself.', start: 'Start the case', job3: 'Swap seats. Then click Start the case.', help3: ['Give the person beside you the mouse.', 'They click Start the case.'],
+      solved: 'Your case was solved. Can you set a harder one?', solvedClean: 'Solved with no mistakes. Can you set a harder one?', away: 'Your thief got away! It was {n} in {f}.', awayWhy: 'Three wrong checks. Your case was a hard one.', again: 'Set another case'
+    },
     parts: {
-      count: 'Round {i} of 6', ask: 'What is the bright part?', opts: ['A field', 'A record', 'A table'],
+      count: 'Round {i} of 12', ask: 'What is the highlighted part?', opts: ['A field', 'A record', 'A table'],
       means: ['A field is one column.', 'A record is one row.', 'A table is the whole set of rows.'],
-      job: 'Look at the bright part. Click its name.', help: ['A field is one column.', 'A record is one row.', 'A table is all of it.'],
-      nextRound: 'Next round', end: 'You named {n} of 6 at the first try.'
+      job: 'Look at the highlighted part. Click its name.', help: ['A field is one column.', 'A record is one row.', 'A table is all of it.'],
+      slow: 'That adds 5 seconds.', end: 'You named 12 parts in {s} seconds.'
     },
     findkey: {
       count: 'Table {i} of 3', names: ['Library books', 'Pets at the vet', 'Cars in the car park'],
@@ -239,7 +326,7 @@
       no: 'Not that one. Two rows say {v}.', yes: 'Yes. Every {w} is different.', nextTable: 'Next table', end: 'You found all three key fields.'
     },
     library: {
-      say: 'A library keeps one sheet for every loan.', job0: 'Click a heading. Then click the table it belongs in.', job1: 'Now click the table this heading belongs in.',
+      say: 'A library keeps every loan on one sheet.', job0: 'Click a heading. Then click the table it belongs in.', job1: 'Now click the table this heading belongs in.',
       help: ['Click one heading.', 'Is it about a member, a book or a loan?', 'Click that table.'],
       why: ['A name belongs to a member.', 'A form belongs to a member.', 'A title belongs to a book.', 'An author belongs to a book.', 'The date borrowed belongs to one loan.', 'The due date belongs to one loan.'],
       end: 'Six headings, three tables. Each table is about one thing.'
@@ -267,13 +354,13 @@
         { pic: 'three', stem: 'What is the bill for order 2?', options: ['£4.80', '£1.20', '£6.00', '£4.00'], explain: 'Order 2 is 4 brownies. 4 × £1.20 = £4.80.' },
         { pic: 'three', stem: 'Which cake did pupil 4 order?', options: ['Flapjack', 'Cupcake', 'Brownie', 'No cake at all'], explain: 'Pupil 4 made order 5. Order 5 has cake number 3.' }
       ],
-      end: 'You got {r} of 5 right by following the numbers.'
+      end: 'You got {r} of 5 right in {s} seconds.', slow: 'Each wrong answer added 10 seconds.'
     },
     same: {
-      count: 'Pair {i} of 8', orderLab: 'An order from', numAt: 'Pupil number {n}', noNum: 'No pupil number',
+      count: 'Pair {i} of 8', slipAt: 'Order slip {n}', numAt: 'Pupil number {n}', nameAt: 'Name: {n}', formAt: 'Form: {f}',
       opts: ['Same pupil', 'Different pupils', 'Cannot tell'],
-      why: ['Same pupil. The pupil numbers match.', 'Different pupils. The pupil numbers are different.', 'You cannot tell. There is no pupil number.'],
-      job: 'Are these two orders from the same pupil? Click one.', help: ['Look for a pupil number on each order.', 'The same number means the same pupil.', 'No number? Then you cannot tell.'],
+      why: ['Same pupil. Only one pupil fits both slips.', 'Different pupils. No pupil fits both slips.', 'You cannot tell. More than one pupil fits.'],
+      job: 'Are these two slips from the same pupil? Click one.', help: ['Read slip 1. Find who it could be.', 'Read slip 2. Find who it could be.', 'Click what that tells you.'],
       nextPair: 'Next pair', end: 'You got {n} of 8 right.'
     },
     add: {
@@ -291,16 +378,17 @@
     badkeys: {
       count: 'Field {i} of 5', ask: 'Could {h} be the key field?', none: 'No two rows match',
       job: 'Click two matching cells. If none match, click the button.',
-      help: ['Look down the bright column.', 'Click two cells that say the same thing.', 'None the same? Click No two rows match.'],
-      yes: 'Yes. Two rows say {v}.', so: '{h} is a bad key field.', good: 'Right. Every pupil number is different.', goodSo: 'Pupil number is a good key field.',
+      help: ['Look down the highlighted column.', 'Click two cells that say the same thing.', 'None the same? Click No two rows match.'],
+      yes: 'Found a match. Two rows say {v}.', so: 'So no. {h} is a bad key field.', good: 'Right. Every pupil number is different.', goodSo: 'Pupil number is a good key field.',
       noPair: 'Those two are different. Look again.', noNone: 'Not yet. Two rows do match. Look again.',
       nextField: 'Next field', end: 'Four bad key fields and one good one.'
     },
     helpers: {
-      listLab: 'These lists are right', sheetLab: 'The helpers sheet', helperLab: 'Helpers', stallLab: 'Stalls', countAt: 'Wrong cells found: {n} of 3',
+      listLab: 'These lists are right', sheetLab: 'The helpers sheet', helperLab: 'Helpers', stallLab: 'Stalls', countAt: 'Sheet {r} of 3. Wrong cells found: {n} of 3',
       job: 'Click the three cells that do not match the lists.', help: ['The two small lists are right.', 'Check one row of the sheet against them.', 'Click a cell that is different.'],
       yes: 'Yes. That cell does not match the lists.', no: 'That cell matches the lists.', hours: 'Hours are different for every job. That is fine.', marked: 'One wrong cell is marked for you.',
-      end: 'You found all three wrong cells in {s} seconds.', end1: 'You found all three wrong cells in 1 second.', endBest: 'That is your best time.'
+      end: 'You found all nine wrong cells in {s} seconds.',
+      newSheet: 'Sheet done. Here is a new one.'
     },
     own: {
       job0: 'Click a topic for your table.', help0: ['Read the three topics.', 'Click the one you like.'],
