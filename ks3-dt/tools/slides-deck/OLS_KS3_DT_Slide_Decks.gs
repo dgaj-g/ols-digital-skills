@@ -5017,7 +5017,7 @@ var DECKS = {
       "bg": "section",
       "heading": "Case 3: the data centre",
       "bullets": [
-       "A company wants a data centre for AI beside a town.",
+       "A company wants a data centre beside a town.",
        "Clearly harmful?",
        "Needs safeguards?",
        "Clearly fine?"
@@ -5047,9 +5047,10 @@ var DECKS = {
       "bg": "section",
       "heading": "More to try",
       "bullets": [
-       "Appeal judge · Stop the clip again · The shop camera",
-       "Quick verdicts · Fact or opinion sprint",
-       "Hang up in time · Change my mind · Label it",
+       "Appeal judge · Stop the clip again",
+       "The shop camera · Quick verdicts",
+       "Fact or opinion sprint · Hang up in time",
+       "Change my mind · Label it",
        "Put them in order · Fair headline",
        "Choose any, in any order. You can go to the end questions at any time."
       ],
