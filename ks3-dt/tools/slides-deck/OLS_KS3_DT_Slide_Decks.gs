@@ -4928,7 +4928,7 @@ var DECKS = {
  "j3-09": {
   "id": "j3-09.deck",
   "lesson": "j3-09",
-  "driveFileId": null,
+  "driveFileId": "1VBbSRayQPVZcyjHgZVSi5RmQVeTQ-W7n64twqizpOQU",
   "year": "j3",
   "theme": {
    "id": "control-room",
