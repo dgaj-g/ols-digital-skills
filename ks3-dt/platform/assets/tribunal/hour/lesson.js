@@ -221,11 +221,13 @@
     var it = items[a.why];
     if (A.s === 5) {
       return { chip: chip, job: T.jobV, help: T.helpV, state: 'v', stage: head + stem(T.vStem) + pickOf('trPick', vBtns('v', -1)), spot: '#trPick', spotTag: S.tagChoose,
-        acts: { v: function (j) { a.v = +j; snd('tick'); A.s = 2; } }, auto: function () { return ['[data-act="v"][data-arg="1"]']; } };
+        acts: { v: function (j) { if (a.v !== +j) A.fold = 0; a.v = +j; snd('tick'); A.s = 2; } }, auto: function () { return ['[data-act="v"][data-arg="1"]']; } };
     }
     if (A.s === 2) {
-      return { chip: chip, job: T.jobAgain, help: T.helpAgain, state: 'again' + a.v + 'b' + A.bad.join(''),
-        stage: head + lab(f(S.ruling.yourV, { v: S.verdicts[a.v] }), 'tr-case') + stem(T.againStem) + evGrid(k, 'ev', function (x, i) { return E.evShut(x, i, a.v, A.bad); }) + row(btn('chv', T.chV, 1)),
+      /* she dropped strong evidence: it was not weak, and she may use it again. Nothing faded: the words must not speak of faded cards */
+      var kept = A.fold === 2, open = kept || !items.some(function (x, i) { return E.evShut(x, i, a.v, A.bad); });
+      return { chip: chip, job: open ? T.jobAgainOpen : T.jobAgain, help: kept ? T.helpAgainStrong : open ? T.helpAgainOpen : T.helpAgain, state: 'again' + a.v + 'b' + A.bad.join('') + (kept ? 'k' : ''),
+        stage: head + lab(f(S.ruling.yourV, { v: S.verdicts[a.v] }), 'tr-case') + stem(open ? T.againStemOpen : T.againStem) + evGrid(k, 'ev', function (x, i) { return E.evShut(x, i, a.v, A.bad); }) + row(btn('chv', T.chV, 1)),
         spot: '#trCards', spotTag: S.tagEv,
         acts: { ev: function (i) { a.why = +i; A.s = 0; A.o = 0; A.ov = 0; A.miss = []; A.lm = []; A.fold = 0; A.lim = 0; snd('clunk'); }, chv: function () { A.s = 5; } },
         auto: function () { var i = 0; while (i < items.length - 1 && (E.evWeak(items[i], a.v) || has(A.bad, i))) i++; return ['[data-act="ev"][data-arg="' + i + '"]']; } };
@@ -261,7 +263,7 @@
     }
     if (A.s === 1) {
       var why = A.fold === 2 ? T.foldStrong : A.fold === 1 ? T.fold : T.over[A.t], dv = A.fold === 2 ? T.devFoldStrong : A.fold === 1 ? T.devFold : T.devOver;
-      return { chip: chip, job: T.jobOver, help: T.helpOver, state: 'over' + A.fold,
+      return { chip: chip, job: A.fold === 2 ? T.jobOverStrong : T.jobOver, help: A.fold === 2 ? T.helpOverStrong : T.helpOver, state: 'over' + A.fold,
         stage: head + two(rulCard(k, 'tr-fell') + (A.fold ? '' : '<p class="tr-res"><span class="words tr-stamp tr-bigs tr-v2">' + esc(T.stamps[1]) + '</span></p>'), devB(T.who, dv) + say(why, 'new') + row(btn('again', T.ruleAgain, 0, 1) + '<span class="words tr-stkl">' + esc((a.dbl ? T.stakeLost2 : T.stakeLost)[(a.stake || 1) - 1]) + '</span>'), 'tr-cs'),
         spot: '[data-act="again"]', spotTag: S.tagPress,
         acts: { again: function () { a.why = -1; A.s = 2; A.re = 1; } }, auto: function () { return ['[data-act="again"]']; } };
