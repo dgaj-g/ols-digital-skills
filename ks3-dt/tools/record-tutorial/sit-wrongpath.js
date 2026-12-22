@@ -87,6 +87,8 @@ if (/^j3-6$/i.test(LESSON)) { console.log('sit-wrongpath.js: J3 Lesson 6 is The 
 if (/^j3-7$/i.test(LESSON)) { console.log('sit-wrongpath.js: J3 Lesson 7 is Teach It To See; walk it with j3l7see-walk.js and j3l7see-save.js.'); process.exit(0); }
 /* J2 Lesson 7 is CHART CRIMES (V118, 13 Dec 2026): the hour is one page in a frame (assets/charts/hour.html), walked by hour-kit/walk.js (the hour, six screen sizes, right and wrong first) and j2l7-save.js (the lesson around it). */
 if (/^j2-7$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 7 is Chart Crimes; walk it with hour-kit/walk.js and j2l7-save.js.'); process.exit(0); }
+/* J3 Lesson 9 is THE TRIBUNAL (V125, 22 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j3l9-save.js, which stands on LANDMARKS['j3-9'] and measures EXPECT['j3-9']. */
+if (/^j3-9$/i.test(LESSON)) { console.log('sit-wrongpath.js: J3 Lesson 9 is The Tribunal; walk it with hour-kit/walk.js and j3l9-save.js.'); process.exit(0); }
 if (/^j2-6$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 6 is The Headliner; walk it with j2l6-walk.js and j2l6-platform.js.'); process.exit(0); }
 const BASE = argOf('--base', 'http://localhost:8121');
 const EXPECT_FAIL = args.includes('--expect-fail');
@@ -113,6 +115,7 @@ const TILE = {
   'j2-7': /Lesson\s*7(?!\d)/i,
   'j2-8': /Lesson\s*8(?!\d)/i,
   'j3-8': /Lesson\s*8(?!\d)/i,
+  'j3-9': /Lesson\s*9(?!\d)/i,
   'j3-4': /Lesson\s*4(?!\d)/i
 };   /* the tile reads "Lesson 5Game Studio" — no space, so \b never fires */
 
@@ -519,6 +522,25 @@ const LANDMARKS = {
     ['the welcome back screen', '#veil #veilBtn', 'hour'],
     ['the way to the end questions, on every screen', '#endBtn', 'hour'],
     ['Back, from an extra', '[data-act="back"]', 'hour'],
+    ['the extras, each one refusable', '#stage .tile[data-arg]', 'hour']
+  ],
+  /* J3 Lesson 9 THE TRIBUNAL (V125, 22 Dec 2026): the hour page in its frame; stood on by j3l9-save.js */
+  'j3-9': [
+    ['the Do-Now', '.q-opt', '_recap'],
+    ['the voice clip with its filling bar', '#trClip #trFill', 'hour-first'],
+    ['her first verdict on the voice clip', '[data-act="gut"]', 'hour-first'],
+    ['What today is about', '.kicker', 'hour-first'],
+    ['the Your job now line', '#job', 'hour'],
+    ['the green Stuck? Show me button', '#helpBtn', 'hour'],
+    ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
+    ['the help, open, with its pointer on a control', '#help li, .spot', 'hour'],
+    ['the hand of evidence she plays against Conor', '#trHand', 'hour'],
+    ['the rules for the homework helper', '#trRules', 'hour'],
+    ['the report on the term she ran', '.tr-rep .tr-line', 'hour'],
+    ['a ruling Ms Devlin is appealing', '.tr-rul', 'hour'],
+    ['the welcome back screen', '#veil #veilBtn', 'hour'],
+    ['the way to the end questions, on every screen', '#endBtn', 'hour'],
+    ['Back to where I was', '[data-act="back"]', 'hour'],
     ['the extras, each one refusable', '#stage .tile[data-arg]', 'hour']
   ],
   /* J3 Lesson 8 THE INTERN (V119, 14 Dec 2026): the hour page in its frame; stood on by j3l8-save.js */

@@ -16,6 +16,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const b = await puppeteer.launch({ headless: 'shell' });
   const p = await b.newPage(); await p.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await p.evaluateOnNewDocument(() => addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b) window.__last = b.getAttribute('data-act') + ':' + b.getAttribute('data-arg'); }, true));   // the last control she clicked, for the help check
   await p.goto(url('new-fast'));
   let n = 0, seen = {}, report = [], guard = 0, ended = false, wrongDone = {};
   const info = () => p.evaluate(() => App.info());
@@ -49,10 +50,25 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
         if (!i.tag && !i.tagFar) bad.push('no tag');
       }
       if (document.documentElement.scrollHeight > innerHeight) bad.push('help makes the page taller (' + document.documentElement.scrollHeight + ')');
-      return { bad, tag: i.tag || (i.tagFar ? '(ring only)' : null), steps, before };
+      // for tools/helpcheck.js: what the label and the help box cover, what the ring is on, what she clicked last
+      const stage = document.getElementById('stage'), tg = document.getElementById('tag'), tr = tg && tg.style.display === 'block' ? tg.getBoundingClientRect() : null, cover = [], hid = [];
+      const tw = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT), rg = document.createRange(); let nd;
+      const hit = (q, o) => q.left < o.right - 2 && q.right > o.left + 2 && q.top < o.bottom - 2 && q.bottom > o.top + 2;
+      while ((nd = tw.nextNode())) {
+        if (!nd.textContent.trim() || !nd.parentElement.offsetParent) continue; rg.selectNodeContents(nd); const qs = [...rg.getClientRects()];
+        if (tr && qs.some(q => hit(q, tr))) cover.push(nd.textContent.trim().slice(0, 40));
+        if (qs.some(q => hit(q, box))) hid.push(nd.textContent.trim().slice(0, 40));
+      }
+      const bs = sp ? (sp.matches('button') ? [sp] : [...sp.querySelectorAll('button')]) : [], sig = e => e.getAttribute('data-act') + ':' + e.getAttribute('data-arg'), st1 = stage.querySelector('.stem, .tr-claim p, .big');
+      const spot = sp ? { single: sp.matches('button'), n: bs.length, on: bs.filter(e => !e.disabled).map(sig), labels: bs.filter(e => !e.disabled).map(e => e.textContent.trim().slice(0, 60)), text: sp.textContent.trim().slice(0, 60) } : null;
+      return { bad, tag: i.tag || (i.tagFar ? '(ring only)' : null), steps, before, cover, hid, spot, last: window.__last || null, stem: st1 ? st1.textContent.trim().slice(0, 80) : '', scr: i.scr };
     });
     const name = String(n).padStart(3, '0') + '-' + tag.replace(/[^a-z0-9-]/gi, '_') + '.png';
-    if (/\|0?\|?$/.test(tag) || n % 4 === 0 || h.bad.length) await p.screenshot({ path: path.join(OUT, name.replace('.png', '-help.png')) });
+    if (/\|0?\|?$/.test(tag) || n % 4 === 0 || h.bad.length) {
+      /* addition 22 Dec: let one-shot animations settle first, so a reader's picture shows the finished screen (a bar caught half grown read as a wrong figure) */
+      await p.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().iterations !== Infinity).map(a => a.finished.catch(() => 0))), new Promise(r => setTimeout(r, 2200))]));
+      await p.screenshot({ path: path.join(OUT, name.replace('.png', '-help.png')) });
+    }
     const after = await p.evaluate(b4 => { App.help(false); const bad = []; if (App.snap() !== b4) bad.push('state changed'); if (document.querySelector('.spot')) bad.push('pointer left behind'); return bad; }, h.before);
     h.bad = h.bad.concat(after); delete h.before; m.help = h;
     if (/undefined|NaN|\{\w+\}/.test(await p.evaluate(() => document.body.innerText))) m.broken = 1;

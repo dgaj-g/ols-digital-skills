@@ -141,10 +141,11 @@
    "tagline": "You weigh up the real costs of AI and reach your own verdict on it.",
    "block": "b3",
    "icon": "⚖️",
-   "status": "soon",
+   "status": "ready",
    "coverSuitability": "caution",
    "coverNote": "This hour is built around a whole-class debate, which is much harder to lead without knowing the class. The regular teacher is strongly preferred; if cover cannot be avoided, the on-screen work stands on its own.",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j3/lessons/j3-09.json"
   },
   {
    "id": "j3-10",
