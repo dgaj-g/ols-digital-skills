@@ -563,7 +563,7 @@ async function scenBlocked(browser) {
   note('seats A ' + ha.seat + ' B ' + hb.seat);
   /* whoever has the working link is left at the door; she must be able to take the other surgeon's turns */
   if (hb.seat === 'A') note('Cara (blocked) holds seat A: her laptop runs both surgeons and Anya is the one told to come over');
-  if (hb.seat !== 'A') must(db.away && db.buttons.some(b => /^awaybtn:Continue/.test(b)), 'Cara is told where to sit and has a Continue button');
+  if (hb.seat !== 'A') must(db.away && db.buttons.some(b => /^awaybtn:We are together/.test(b)), 'Cara is told where to sit and has the We are together button');
   await alonePath(A, fa, 'Anya');
   if (hb.seat !== 'A') {
     await fclick(fb, '#awaybtn');
