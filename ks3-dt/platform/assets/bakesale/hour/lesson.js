@@ -193,7 +193,7 @@
       var m = a.m === 'none' ? say(B.none, 'new verdict no') : a.m === 'already' ? say(B.already, 'new verdict no') : a.m === 'other' ? say(f(B.other, { n: E.cell(a.who, 'name') }), 'new verdict no')
         : a.m === 'half' ? lab(B.askQ) + say(f(B.halfAt, { a: E.formsOf(D.breakPupil, a.ch).join(' and ') }), 'new verdict no') + say(B.halfSay, 'new') + (a.row ? say(B.marked, 'new') : '') : '';
       return { chip: 1, job: B.job, help: B.help, state: 'b' + a.ch.join('.') + a.m + a.asks + '-' + a.row, stage: two(left, big(B.big) + say(B.say) + row(btn('ask', B.ask, 0, ready)) + msg(m)),
-        spot: ready ? null : a.asks ? fm(need) : '#bkSheet', spotTag: S.tagCell,
+        spot: ready ? null : a.asks ? fm(need) : '#bkSheet', spotTag: S.tagForm,
         acts: {
           form: function (r) {
             r = +r; var i = a.ch.indexOf(r);
@@ -363,7 +363,7 @@
       var now = ready ? '<p class="bk-now">' + esc(f(L.nowAt, { i: id, who: f(L.whoAt, { n: E.pupil(a.p).n, f: E.pupil(a.p).f }), what: f(L.whatAt, { q: o.q, c: E.cake(a.c).n }) })) + '</p>' : '';
       var m = a.m === 'ok' ? say(f(L.ok, { i: D.linkOrders[a.i - 1] }), 'new verdict ok') : a.m === 'pupil' ? say(f(L.noPupil, { n: E.pupil(a.bp).n }), 'new verdict no') : a.m === 'twin' ? say(L.noTwin, 'new verdict no')
         : a.m === 'cake' ? say(f(L.noCake, { c: E.cake(a.bc).n.toLowerCase() }), 'new verdict no') : '';
-      if (m && a.m !== 'ok' && a.bad >= 2) m += say(L.nudge, 'new');
+      if (m && a.m !== 'ok' && a.bad >= 2) m += say(a.m === 'cake' ? L.nudgeCake : L.nudge, 'new');
       return { chip: 3, job: L.job, help: L.help, state: 'l' + a.i + a.p + a.c + a.m + a.bad,
         stage: two(three({ p: FIVE, o: { list: list, hi: id } }), (a.i || a.m ? '' : say(L.say)) + note + '<div class="bk-pks">' + nums('p', 'bkP', S.pupilNo, D.pupils.length + 1, a.p) + nums('c', 'bkC', S.cakeNo, D.cakes.length, a.c) + '</div>' + now + row(btn('save', L.save, 0, ready, null, !ready)) + msg(m)),
         spot: !a.p ? '#bkP' : !a.c ? '#bkC' : null, spotTag: S.tagChoose,
@@ -415,7 +415,7 @@
       var m = a.v === 'none' ? O.none : a.v === 'missed' ? f(O.missed, { r: a.at, p: E.cell(a.at, 'price') }) : a.v === 'extra' ? f(O.extra, { r: a.at }) : '';
       return { chip: 4, job: O.job, help: O.help, state: 'o' + a.ch.join('.') + a.v + a.asks + '-' + a.row,
         stage: two(left, big(S.guess.big) + count + row(btn('done', O.done, 0, ready)) + msg(m ? say(m, 'new verdict no') + (a.row && a.v === 'missed' ? say(O.marked, 'new') : '') : '')),
-        spot: ready ? null : a.asks ? pc(need) : '#bkSheet', spotTag: S.tagCell,
+        spot: ready ? null : a.asks ? pc(need) : '#bkSheet', spotTag: S.tagPrice,
         acts: {
           price: function (r) { r = +r; var i = a.ch.indexOf(r); if (i >= 0) a.ch.splice(i, 1); else a.ch.push(r); a.v = ''; if (a.row === r) a.row = 0; snd('tick'); },
           done: function () {

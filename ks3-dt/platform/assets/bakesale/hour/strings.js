@@ -9,7 +9,7 @@
     chips: ['Start', 'Break the sheet', 'Build the tables', 'Link the tables', 'Test it', 'More to try', 'End questions'],
     endBtn: 'Go to the end questions', endDone: 'See your result',
     helpStuck: 'Still stuck? Ask the person beside you. Then put your hand up.',
-    tagChoose: 'Choose one', tagPress: 'Click this', tagType: 'Type here', tagRow: 'Click a row', tagCell: 'Click a cell', tagTable: 'Click a table', tagHead: 'Click a heading',
+    tagChoose: 'Choose one', tagPress: 'Click this', tagType: 'Type here', tagRow: 'Click a row', tagCell: 'Click a cell', tagForm: 'Click a form', tagPrice: 'Click a price', tagTable: 'Click a table', tagHead: 'Click a heading',
     next: 'Next', start: 'Start', check: 'Check', yes: 'Yes.', right: 'Right.', notThat: 'Not that one.',
     quiz: { right: 'Right.', wrong: 'Not that one. The green one is right.', nextQ: 'Next question', count: 'Question {i} of {of}',
       jobNext: 'See if you were right. Then click {b}.', helpNext: ['See if you were right.', 'Click {b}.'] },
@@ -168,7 +168,7 @@
       help: ['Read the name on the note.', 'Click the number for that pupil.', 'Do the same for the cake. Click Save order.'],
       nowAt: 'Order {i} now says: {who}, {what}.', whoAt: '{n} in {f}', whatAt: '{q} × {c}', save: 'Save order',
       noPupil: '{n} would pay for this order.', noTwin: 'That is Jack Byrne in 9A. The note says 9C.', noCake: 'The note does not say {c}.',
-      nudge: 'Find the name in the Pupils table. Its number is beside it.', ok: 'Saved. Order {i} is linked.',
+      nudge: 'Find the name in the Pupils table. Its number is beside it.', nudgeCake: 'Find the cake in the Cakes table. Its number is beside it.', ok: 'Saved. Order {i} is linked.',
       bigEnd: 'Nine orders. No name is typed twice.'
     },
     key: {
