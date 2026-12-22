@@ -1,0 +1,53 @@
+{
+ "lesson": "j3-09",
+ "shots": {
+  "tribunal-case1": {
+   "name": "tribunal-case1",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "c1x",
+   "textSnippet": "Your job now: Click the evidence that tests his claim.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions 60 minutes of the lesson left Pause Your job now: Click the evidence that tests his claim. Stuck? Show me CLAIM 1 OF 6 CONOR SAYS Maeve knew. I asked her first. Your evidence A company test Maeve's page A survey That evening Under the clip The messages YOUR SCALE Beat Conor: win 2 bonus bet points. Fine Harmful Your scale is level.",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-22b",
+   "px": "1072x176"
+  },
+  "tribunal-case2": {
+   "name": "tribunal-case2",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "c2file",
+   "textSnippet": "Your job now: Click your first verdict.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions 60 minutes of the lesson left Pause Your job now: Click your first verdict. Stuck? Show me CASE 2 OF 3: THE HOMEWORK HELPER A school gives every pupil an AI writing helper. It is switched on for all homework. Clearly fine Needs safeguards Clearly harmful",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-22b",
+   "px": "1576x422"
+  },
+  "tribunal-case3": {
+   "name": "tribunal-case3",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "c3file",
+   "textSnippet": "Your job now: Click your first verdict.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions 60 minutes of the lesson left Pause Your job now: Click your first verdict. Stuck? Show me CASE 3 OF 3: THE DATA CENTRE A company wants a data centre beside a town. That is a building full of computers. They run AI. Clearly fine Needs safeguards Clearly harmful",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-22b",
+   "px": "1576x422"
+  },
+  "tribunal-more": {
+   "name": "tribunal-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Choose something to try.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions 60 minutes of the lesson left Pause Go to the end questions Your job now: Choose something to try. Stuck? Show me Appeal judge Ten levels. Stamp each ruling. One slip and the level is lost. Beat the three seconds Stop the clip with the clock hidden. How close can you get? The shop camera A fourth case: cameras that check every face. Quick verdicts Five short situations. Can Ms Devlin guess what you do? Fact or opinion sprint Sixty seconds. Sort as many as you can. Hang up in time Six calls. Some are scams. Hang up at the first sign. Change my mind Four loud views. Find the evidence that stops each one. Label it Which of these need a \"Made with AI\" label? Put them in order Four AI jobs. Put the least energy first. Fair headline Build a headline that does not push the reader.",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-22b",
+   "px": "1022x510"
+  }
+ }
+}
