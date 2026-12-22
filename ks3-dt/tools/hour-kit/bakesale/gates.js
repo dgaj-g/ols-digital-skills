@@ -15,14 +15,15 @@ const R8 = [1, 2, 3, 4, 5, 6, 7, 8];
   const checks = [tot === 24, bill === 3600, sb === 3680, nb === 4200, E.rowsOf('cake', D.cupcake).length === 5,
     has(S.hook.big, qs[0]), has(S.hook.say, tot), has(S.hook.bigEnd, tot),
     has(S.bill.work, qs.join(' + ') + ' = ' + tot), has(S.bill.work, tot + ' × ' + E.money(cup) + ' = ' + E.pounds(bill)), has(S.bill.how, E.money(cup)),
-    has(S.bill.sayEnd, E.money(sb)), D.pointAt.length === 2 && !!E.pupil(D.pointAt[0].id) && !!E.cake(D.pointAt[1].id) && D.pointAt.every(p => p.c === 0 || p.c === 1),
+    has(S.bill.sayEnd, E.money(sb)) && has(S.bill.sayEnd, E.pounds(bill)) && has(S.bill.sayEnd, (sb - bill) + 'p'), D.suspects.filter(id => id && E.pupil(id).f !== '9C').join() === String(D.sam) && has(S.point.bigEnd, E.pupil(D.sam).n) && has(S.point.bigEnd, E.pupil(D.sam).f) && has(S.point.job1, E.pupil(D.sam).f) && !has(S.point.job1, 'Sam'),
+    has(S.hook.bigEnd, tot - E.missing().q) && has(S.hook.sayEnd, 'six') && E.missing().q === 6,
     has(S.faults.yesPrice, E.money(cup)) && has(S.faults.yesPrice, E.money(wrongPrice)), has(S.faults.yesForm, E.pupil(sarah).f) && has(S.faults.yesForm, '9C'),
     has(S.guess.big, E.money(D.newPrice)), has(S.old.job, E.money(D.newPrice)), has(S.new1.sayEnd, tot + ' cupcakes × ' + E.money(D.newPrice) + ' = ' + E.pounds(nb)),
     D.guessOpts.indexOf(E.rowsOf('cake', D.cupcake).length) >= 0, D.guessOpts.indexOf(1) >= 0, E.typedRight('36', bill / 100), E.typedRight('£36.00', bill / 100), !E.typedRight('36.80', bill / 100), !E.typedRight('abc', bill / 100),
-    has(S.faults.didName, tot) && has(S.faults.didName, qs[0]), has(S.faults.didPrice, (sb - bill) + 'p'), has(S.faults.didForm, E.shown(6, 'form')),
+    has(S.faults.didName, tot) && has(S.faults.didName, qs[0]), has(S.faults.bigEnd, E.missing().form), has(S.faults.didForm, E.shown(6, 'form')),
     has(S.merge.keep, E.money(E.cakeDrop(0).bill)) && has(S.merge.keep, E.money(wrongPrice)) && E.cakeDrop(0).bill === tot * wrongPrice,
     has(S.merge.say2b, E.money(cup)) && has(S.merge.say2b, E.money(wrongPrice)) && E.rowsOf('cake', D.cupcake).filter(r => E.shown(r, 'price') === cup).length === 4,
-    has(S.breakit.big, D.breakForm) && has(S.breakit.big, E.pupil(D.breakPupil).n) && has(S.breakit.bigEnd, D.breakForm) && E.pupil(D.breakPupil).f !== D.breakForm,
+    has(S.breakit.big, D.breakForm) && has(S.breakit.big, E.pupil(D.breakPupil).n) && has(S.breakit.bigEnd, D.breakForm) && has(S.breakit.already, D.breakForm) && E.pupil(D.breakPupil).f === D.breakForm && D.breakWas !== D.breakForm,
     eq(E.bills(D.newPrice).map(b => [b.was, b.now]), [[3600, 4200], [780, 830], [930, 1005], [500, 500], [200, 200]]), E.bills(D.newPrice)[0].now === nb];
   gate('G1 the bake sale numbers', checks.every(Boolean), !has(S.bill.sayEnd, E.money(3700)),
     'Sarah: ' + qs.join(' + ') + ' = ' + tot + ' cupcakes; right bill ' + E.money(bill) + ', sheet bill ' + E.money(sb) + ', new bill ' + E.money(nb) + '; ' + checks.filter(Boolean).length + ' of ' + checks.length + ' checks hold; control (a sheet bill of £37.00) is not in the words'); }
@@ -37,10 +38,38 @@ const R8 = [1, 2, 3, 4, 5, 6, 7, 8];
   gate('G3 the fault cells', eq(f, [[3, 'name'], [3, 'price'], [6, 'name'], [6, 'form']]) && f.every(x => D.sheet[x[0] - 1].pupil === D.sarah && E.isFault(x[0], x[1])) && !E.isFault(1, 'name') && !E.isFault(3, 'many'), clean.length === 0,
     f.length + ' fault cells: ' + f.map(x => 'row ' + x[0] + ' ' + x[1]).join(', ') + '; control (a clean sheet) has ' + clean.length); }
 
-/* G4 redundant or inconsistent: each pair holds one fact twice; the kind comes from the sheet */
-{ const k = D.sortPairs.map(p => E.sortKind(p)), nR = k.filter(x => x === 'R').length, nI = k.filter(x => x === 'I').length;
-  gate('G4 the pairs to sort', k.length === 4 && nR === 2 && nI === 2 && E.sortScore(k) === 4 && E.sortScore(k.map(x => x === 'R' ? 'I' : 'R')) === 0, E.sortKind([1, 2, 'price']) === null && E.sortScore(['R', 'R', 'R', 'R']) === 2,
-    k.join(', ') + ' (' + nR + ' redundant, ' + nI + ' inconsistent); control (two rows about different cakes) is not a pair, and calling every card redundant scores 2 of 4'); }
+/* G4 the case: the slips at the desk, the missing box, who is lying, and the new cases */
+{ const n = D.desk.map((x, i) => i), k = n.map(i => E.deskKind(i)), nR = k.filter(x => x === 'R').length, src = i => { const d = D.desk[i]; return d.p ? D.pupils.filter(p => p.id === d.p)[0] : D.cakes.filter(c => c.id === d.c)[0]; };
+  const desk = n.length === 8 && nR === 4 && n.every(i => { const c = E.deskCards(i), s = src(i), diff = c.was.filter((v, z) => v !== c.now[z]).length; return c.was[0] === s.n && (k[i] === 'R' ? diff === 0 : diff === 1); });
+  gate('G4a the order desk', desk, !(eq(E.deskCards(1).was, E.deskCards(1).now)) && k[1] === 'I' && k.every(x => x === 'R') === false,
+    k.join(', ') + ' (' + nR + ' redundant, ' + (n.length - nR) + ' inconsistent, one wrong detail in each); control (a 9A slip for a 9B pupil) is not a match');
+
+  const o = E.orders9(), m = E.missing(), sl = D.sheet[m.id - 1], mine = p => o.filter(x => x.pupil === p), all5 = D.pupils.concat([D.newPupil]);
+  const truth = a => { const c = mine(a.who).map(x => x.cake); return a.k === 'only' ? c.length > 0 && c.every(x => x === a.cake) : a.k === 'never' ? c.indexOf(a.cake) < 0 : a.k === 'both' ? c.indexOf(a.cake) >= 0 && c.indexOf(a.cake2) >= 0 : c.length === 0; };
+  const al = D.alibis.map(truth), lies = D.alibis.filter((a, i) => !al[i]), proof = [].concat.apply([], lies.map(E.alibiLook));
+  /* half the class get each Jack, so nobody can copy the answer */
+  const thieves = [D.breakPupil, D.newPupil.id].map(id => { let n = 0; for (let i = 0; i < 1000; i++) if (E.plan('p' + i).thief === id) n++; return n; });
+  const ok = eq([m.id, m.q, m.form], [6, 6, '9C']) && sl.pupil === D.sarah && eq(al, D.alibis.map(E.alibiTrue)) && eq(al, [true, false, true, false]) && lies.every(a => E.pupil(a.who) ? E.pupil(a.who).n === D.newPupil.n : a.who === D.newPupil.id) && eq(proof, [7, 9]) && proof.every(x => has(S.alibi.sayEnd, x)) &&
+    has(S.alibi.says[0], 'flapjacks') && has(S.alibi.says[1], 'cupcake') && has(S.alibi.says[2], 'cupcakes and brownies') && S.alibi.says.length === 4 && has(S.clue.list[0], m.form) && has(S.clue.list[1], 'Aoife') && has(S.clue.list[2], D.newPupil.n) && has(S.clue.list[3], '{p}') && D.newPupil.f === m.form && all5.filter(p => p.n === D.newPupil.n && p.f === m.form).length === 2 &&
+    has(S.slip.bigEnd, 'number {p}') && has(S.slip.saysLab, 'number {p}') && thieves.every(n => n > 400 && n < 600) && thieves[0] + thieves[1] === 1000 && D.pupils.filter(p => p.n === D.newPupil.n && p.f === D.newPupil.f).length === 1 && has(S.close.qs[1].o[0], D.newPupil.n) && has(S.close.qs[1].o[0], 'pupil {k}') && has(S.close.qs[1].o[1], 'pupil {o}') && has(S.slip.crumbs5, 'Pupil ' + D.breakPupil) && has(S.slip.crumbs5, 'two cupcakes') && mine(D.breakPupil).some(x => x.cake === D.cupcake && x.q === 2) && S.close.qs.every(q => q.o.length === 3 && new Set(q.o).size === 3) && !/two Jacks|another Jack|other Jack|pupil 5|number 5/i.test(JSON.stringify([S.hook, S.suspect, S.about, S.faults, S.breakit, S.desk, S.build, S.merge, S.point]));
+  gate('G4b the missing cupcakes', ok, !truth({ who: 1, k: 'none' }) && !truth({ who: 1, k: 'only', cake: 2 }) && truth({ who: 5, k: 'only', cake: 3 }),
+    'order ' + m.id + ', ' + m.q + ' cupcakes, sent to ' + m.form + '; the four stories are ' + al.join(', ') + ', proved by orders ' + proof.join(' and ') + '; the opening does not give the answer away; control (Sarah has ordered nothing, Sarah ordered only brownies) is judged a lie');
+
+  /* judged here from the tables themselves, never with the engine's own rule */
+  const been = (cs, id, room, day) => cs.visits.some(v => v.pupil === id && (room == null || v.room === room) && (day == null || v.day === day));
+  const honest1 = (cs, id) => { const w = cs.says[id]; return w.day ? been(cs, id, w.room, w.day) : !been(cs, id, w.room); };
+  const fits = (cs, c, p) => ({ form: () => p.f !== c.v, name: () => p.n === c.v, letter: () => p.n.split(' ')[1][0] === c.v, room: () => been(cs, p.id, c.v), day: () => been(cs, p.id, null, c.v), lie: () => !honest1(cs, p.id) })[c.k]();
+  const judge = cs => { let left = cs.people, each = true; cs.clues.forEach(c => { if (c.k === 'lie' && left.some(p => !cs.says[p.id])) { each = false; return; } const nx = left.filter(p => fits(cs, c, p)); if (nx.length === left.length || !nx.length) each = false; left = nx; }); return each && left.length === 1 && left[0].id === cs.people[cs.thief].id && new Set(cs.people.map(p => p.id)).size === cs.people.length; };
+  const out = [], tablesOf = { form: 1, name: 1, letter: 1, room: 3, day: 2, lie: 3 };
+  D.kase.levels.forEach((lv, n) => { let bad = 0, need = 0; const orders = {}; for (let s = 1; s <= 600; s++) { const cs = E.whodunnit(s * 7 + n, n + 1); if (!judge(cs)) bad++; if (cs.clues.some(c => tablesOf[c.k] > lv.tables) || cs.clues.length !== lv.clues + (lv.lie || 0) || cs.people.length !== lv.people) need++; orders[cs.clues.map(c => c.k).join(' ')] = 1; } out.push({ bad: bad, need: need, orders: Object.keys(orders).length }); });
+  const twins = [1, 2, 3, 4, 5, 6].every(s => { const c = E.whodunnit(s, 4); return new Set(c.people.map(p => p.n)).size < c.people.length; }), liar = [1, 2, 3, 4, 5, 6].every(s => { const c = E.whodunnit(s, 5); return c.clues[c.clues.length - 1].k === 'lie'; });
+  const broken = E.whodunnit(7, 3); broken.clues = broken.clues.slice(0, 1); const honest = E.whodunnit(7, 5), hid = honest.people[honest.thief].id; honest.visits = honest.visits.filter(v => v.pupil !== hid); if (honest.says[hid].day) honest.visits.push({ id: 9, pupil: hid, room: honest.says[hid].room, day: honest.says[hid].day });
+  gate('G4c the new cases', out.length === 5 && out.every(o => !o.bad && !o.need && o.orders >= 2) && twins && liar && S.kase.upNext.length === 10 && S.data.kase.tries.join('') === '3333322211' && S.kase.things.length === 10, !judge(broken) && !judge(honest), 'five levels, 600 cases each: ' + out.map(o => o.bad).join(' ') + ' without exactly one thief or with a clue that rules nobody out; ' + out.map(o => o.need).join(' ') + ' that need a table not on the screen; clue orders ' + out.map(o => o.orders).join(' ') + '; case 4 has two pupils with one name, case 5 ends with a liar; control (one clue only, a thief who told the truth) fails');
+  /* Set your own case: every pupil can be the thief, no single clue gives the thief away, three clues are always enough, every clue offered is true */
+  let stuck = 0, single = 0, untrue = 0, tried = 0; const best = (cs, all, th) => { const L = idx => cs.people.filter(p => idx.every(i => fits(cs, all[i], p))).length; for (let a = 0; a < all.length; a++) for (let b = a; b < all.length; b++) for (let c = b; c < all.length; c++) if (L([a, b, c]) === 1) return true; return false; };
+  for (let s = 1; s <= 250; s++) { const cs = E.ownCase(s); cs.people.forEach(p => { tried++; const all = E.ownClues(cs, p.id); if (!all.every(c => fits(cs, c, p))) untrue++; if (all.some(c => cs.people.filter(q => fits(cs, c, q)).length === 1)) single++; if (!best(cs, all, p.id)) stuck++; }); }
+  const oc = E.ownCase(3), thin = E.ownClues(oc, 1).slice(0, 1);
+  gate('G4d set your own case', !stuck && !single && !untrue && D.kase.most === 3, !best(oc, thin, 1), tried + ' thieves in 250 cases: ' + stuck + ' that three clues cannot catch, ' + single + ' given away by one clue, ' + untrue + ' with a clue that is not true; control (one clue offered) cannot catch the thief'); }
 
 /* G5 building the tables: every heading has exactly one home; her build is made from the real sheet and judged (the bake sale and the library) */
 { const tabs = Object.keys(S.tables), homes = D.cols.map(c => tabs.filter(t => E.place(c, t))), used = tabs.filter(t => D.cols.some(c => E.place(c, t)));
@@ -54,7 +83,7 @@ const R8 = [1, 2, 3, 4, 5, 6, 7, 8];
 /* G6 cleaning her tables: Sarah's three rows merge into one, Sam is never merged with Sarah, and only the wrong cupcake price can go */
 { const pr = E.pupilRows(), cr = E.cakeRows(), sar = pr.map((r, i) => r.pupil === D.sarah ? i : -1).filter(i => i >= 0), sam = pr.findIndex(r => r.pupil === D.sam), drops = cr.map((r, i) => E.cakeDrop(i).v);
   const ok = pr.length === 6 && cr.length === 4 && sar.length === 3 && new Set(pr.map(r => r.pupil)).size === D.pupils.length && sar.every(a => sar.every(b => a === b || E.mergeJudge(a, b) === 'ok')) &&
-    eq(drops, ['keep', 'once', 'ok', 'once']) && has(S.merge.say, 'six') && has(S.merge.say, 'four') && has(S.merge.bigEnd, 'Four pupils') && has(S.merge.bigEnd, 'Three cakes');
+    eq(drops, ['keep', 'once', 'ok', 'once']) && has(S.merge.say, 'three times') && sar.length === 3 && has(S.merge.say, 'Six names') && has(S.merge.say, 'two of them are fake') && has(S.merge.bigEnd, 'Four real pupils') && has(S.merge.bigEnd, 'Three cakes');
   gate('G6 cleaning her tables', ok, sar.every(a => E.mergeJudge(a, sam) === 'sam') && E.mergeJudge(1, 3) === 'no' && E.cakeDrop(0).v !== 'ok',
     'Pupils has ' + pr.length + ' rows for ' + D.pupils.length + ' pupils, Cakes has ' + cr.length + ' rows for ' + D.cakes.length + ' cakes; cake rows judged: ' + drops.join(', ') + '; control (merging Sam with Sarah, two different pupils, dropping the right price) is refused'); }
 
@@ -62,9 +91,9 @@ const R8 = [1, 2, 3, 4, 5, 6, 7, 8];
 { const o = E.orders9(), all5 = D.pupils.concat([D.newPupil]), L = D.linkOrders, right = L.map(i => [o[i - 1].pupil, o[i - 1].cake]), jack = D.breakPupil, cups = E.rowsOf('cake', D.cupcake);
   const forms = f => all5.filter(p => p.f === f).length;
   const ok = o.length === 9 && eq(L, [8, 9]) && eq(right, [[3, 2], [5, 3]]) && L.every((i, k) => E.linkJudge(i, right[k][0], right[k][1]) === 'ok') && E.linkJudge(8, 1, 2) === 'pupil' && E.linkJudge(8, 3, 1) === 'cake' &&
-    has(S.link.notes[0], E.pupil(3).n) && has(S.link.notes[0], o[7].q) && has(S.link.notes[1], D.newPupil.n) && has(S.link.notes[1], D.newPupil.f) && has(S.link.notes[1], o[8].q) && has(S.jack.note, D.newPupil.n) && has(S.jack.note, o[8].q) && has(S.link.bigEnd, 'Nine') &&
-    E.namesakes(D.newPupil.n).length === 2 && E.byName(all5, D.newPupil.n) === 0 && eq(E.keyClash('id'), []) && eq(E.keyClash('f'), [2, 3, 4, 5]) && forms('9A') === 2 && forms('9C') === 2 && has(S.key.noF, '9A') && has(S.key.noF, '9C') &&
-    eq(E.rowsOf('pupil', jack), [2, 7]) && E.breakJudge([2, 7]).v === 'ok' && E.breakJudge([]).v === 'none' && E.breakJudge([2, 5]).v === 'other' && eq(E.formsOf(jack, [2]), ['9B', '9A']) && eq(E.formsOf(jack, [2, 7]), ['9B']) &&
+    has(S.link.notes[0], E.pupil(3).n) && has(S.link.notes[0], o[7].q) && has(S.link.notes[1], D.newPupil.n) && has(S.link.notes[1], 'new') && has(S.link.notes[1], o[8].q) && has(S.jack.note, D.newPupil.n) && has(S.link.bigEnd, 'Nine') &&
+    E.namesakes(D.newPupil.n).length === 2 && E.byName(all5, D.newPupil.n) === 0 && eq(E.keyClash('id'), []) && eq(E.keyClash('f'), [2, 3, 5]) && forms('9C') === 3 && has(S.key.noF, 'Three') && has(S.key.noF, '9C') &&
+    eq(E.rowsOf('pupil', jack), [2, 7]) && E.breakJudge([2, 7]).v === 'ok' && E.breakJudge([]).v === 'none' && E.breakJudge([2, 5]).v === 'other' && eq(E.formsOf(jack, [2]), ['9C', '9A']) && eq(E.formsOf(jack, [2, 7]), ['9C']) &&
     E.oldJudge(cups).v === 'ok' && E.oldJudge(cups.concat([2])).v === 'extra' && has(S.old.bigEnd, 'Five') && cups.length === 5;
   gate('G7 linking, key fields and breaking', ok, E.linkJudge(9, 2, 3) === 'twin' && eq(E.keyClash('n'), [2, 5]) && E.breakJudge([2]).v === 'half' && eq(E.oldJudge([1, 4, 6, 7]).missed, [3]),
     'orders 8 and 9 → ' + right.map(x => 'pupil ' + x[0] + ' cake ' + x[1]).join('; ') + '; two pupils are called ' + D.newPupil.n + '; control (the other Jack Byrne, name as the key field, one of two forms changed, the £1.60 row missed) is caught'); }
@@ -76,7 +105,7 @@ const R8 = [1, 2, 3, 4, 5, 6, 7, 8];
 
 /* G9 the extras: every judgement has one right answer that the engine works out */
 { const c = [];
-  c.push(['parts', D.parts.length === 6 && [0, 1, 2].every(k => D.parts.filter(p => p.kind === k).length === 2) && S.parts.opts.length === 3 && S.parts.means.length === 3]);
+  c.push(['parts', D.parts.length === 12 && eq([0, 1, 2].map(k => D.parts.filter(p => p.kind === k).length), [5, 4, 3]) && new Set(D.parts.map(p => JSON.stringify(p))).size === 12 && S.parts.opts.length === 3 && S.parts.means.length === 3]);
   const uk = D.keyTables.map(t => E.uniqueCols(t.rows));
   c.push(['findkey', uk.every(u => u.length === 1) && D.keyTables.every((t, i) => t.heads[uk[i][0]].toLowerCase() === t.word && t.rows.every(r => r.length === t.heads.length)) && new Set(uk.map(u => u[0])).size === 3 && S.findkey.names.length === 3]);
   const fa = D.follow.map(s => E.follow(s)), fmt = [v => v, v => E.money(v), v => v + ' cakes', v => E.money(v), v => v];
@@ -94,14 +123,14 @@ const R8 = [1, 2, 3, 4, 5, 6, 7, 8];
 /* G10 the helpers sheet and her own order of play: 1,000 pupils */
 { let badSheet = 0; const sheets = new Set(), H = D.helpers, sortOrders = new Set(); let badFirst = 0, badPlan = 0;
   const isPerm = (a, n) => a.length === n && new Set(a).size === n && a.every(x => x >= 0 && x < n);
-  WHO.forEach(w => { for (let play = 0; play < 3; play++) { const sh = E.helpersSheet(E.seedOf(w, play)); let wrong = 0;
+  WHO.forEach(w => { for (let play = 0; play < 9; play++) { const sh = E.helpersSheet(E.seedOf(w, play)); let wrong = 0;
       sh.cells.forEach((row, ri) => row.forEach((v, ci) => { if (E.helperWrong(sh, ri, ci)) wrong++; }));
       if (wrong !== 3 || sh.faults.length !== 3 || !sh.faults.every(f => E.helperWrong(sh, f[0], f[1])) || sh.faults.map(f => f[1]).sort().join() !== '0,1,3' || new Set(sh.faults.map(f => f[0])).size !== 3) badSheet++;
       sheets.add(JSON.stringify(sh.cells)); }
-    const p = E.plan(w); sortOrders.add(p.sort.join('')); if (p.bad[0] === 0) badFirst++; if (!isPerm(p.sort, 4) || !isPerm(p.parts, 6) || !isPerm(p.same, 8) || !isPerm(p.bad, 5) || !isPerm(E.replay(8, w, 2), 8)) badPlan++; });
+    const p = E.plan(w); sortOrders.add(p.desk.join('')); if (!p.close.every(c => isPerm(c, 3)) || p.close.length !== 4) badPlan++; if (p.bad[0] === 0) badFirst++; if (!isPerm(p.desk, 8) || !isPerm(p.parts, 12) || !isPerm(p.same, 8) || !isPerm(p.bad, 5) || !isPerm(E.replay(8, w, 2), 8)) badPlan++; });
   const clean = H.rows.map((x, ri) => [0, 1, 2, 3, 4].filter(ci => E.helperWrong({ cells: H.rows.map((y, r2) => [0, 1, 2, 3, 4].map(c2 => E.helperTruth(r2, c2))) }, ri, ci)).length).reduce((a, b) => a + b, 0);
-  gate('G10 helpers sheets and orders of play', badSheet === 0 && sheets.size >= 100 && badFirst === 0 && badPlan === 0 && sortOrders.size >= 20 && H.rows.length === 6, clean !== 3,
-    '3,000 sheets: ' + badSheet + ' without exactly three wrong cells (one name, one form, one room), ' + sheets.size + ' different sheets; 1,000 plans: ' + badPlan + ' faulty, ' + sortOrders.size + ' of 24 card orders used, pupil number asked first ' + badFirst + ' times; control (a sheet copied from the lists) has ' + clean + ' wrong cells'); }
+  gate('G10 helpers sheets and orders of play', badSheet === 0 && sheets.size >= 100 && badFirst === 0 && badPlan === 0 && sortOrders.size >= 900 && H.rows.length === 6, clean !== 3,
+    '3,000 sheets: ' + badSheet + ' without exactly three wrong cells (one name, one form, one room), ' + sheets.size + ' different sheets; 1,000 plans: ' + badPlan + ' faulty, ' + sortOrders.size + ' different slip orders, pupil number asked first ' + badFirst + ' times; control (a sheet copied from the lists) has ' + clean + ' wrong cells'); }
 
 /* G11 the words: every sentence 14 words or fewer, help steps 10 words or fewer and one to three of them, no banned words */
 { const leaves = []; (function walk(o, p) { if (typeof o === 'string') leaves.push([p, o]); else if (o && typeof o === 'object') Object.keys(o).forEach(k => walk(o[k], p.concat(k))); })(S, []);
@@ -124,7 +153,9 @@ const R8 = [1, 2, 3, 4, 5, 6, 7, 8];
 
 /* G12 every string is used by the page */
 { const code = ['lesson.js', 'shell.js', 'engine.js'].map(f => fs.existsSync(path.join(HOUR, f)) ? fs.readFileSync(path.join(HOUR, f), 'utf8') : '').join('\n'), unused = [];
-  const SRC = fs.readFileSync(path.join(HOUR, 'strings.js'), 'utf8'); const used = k => new RegExp('\\.' + k + '\\b|\'' + k + '\'').test(code) || new RegExp("'" + k + "'").test(SRC);
+  const SRC = fs.readFileSync(path.join(HOUR, 'strings.js'), 'utf8'); const used = k => new RegExp('\\.' + k + '\\b|\'' + k + '\'').test(code) || new RegExp("'" + k + "'").test(SRC) || built(k);
+  /* a key the page puts together itself: ['p' + number] or [verdict + 'R'], where verdict is 'ok' or 'no' */
+  const pre = (code.match(/\['\w+' \+/g) || []).map(x => x.slice(2, -3)), suf = (code.match(/\[verdict \+ '\w+'\]/g) || []).map(x => x.slice(12, -2)), built = k => pre.some(x => new RegExp('^' + x + '\\d+$').test(k)) || suf.some(x => k === 'ok' + x || k === 'no' + x);
   (function walk(o, p) { if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach(k => { if (p[0] === 'teacher' || k === 'teacher') return; if (!used(k)) unused.push(p.concat(k).join('.')); walk(o[k], p.concat(k)); }); else if (Array.isArray(o)) o.forEach(v => walk(v, p)); })(S, []);
   if (unused.length) out.push('   unused: ' + unused.join(', '));
   gate('G12 every string is used', unused.length === 0, !used('noSuchStringKey'), unused.length + ' unused keys; control (a key the page never reads) is caught'); }

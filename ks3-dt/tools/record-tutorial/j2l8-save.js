@@ -136,7 +136,10 @@ async function reopen(page) {
     await act(page, fr, '#bkSheet tr[data-arg="7"]'); await sleep(200);
     must(await fr.evaluate(() => !!document.querySelector('.verdict.no')) && /10/.test(await fr.evaluate(() => document.querySelector('.bk-count').textContent)), 'a row that is not Sarah\'s is answered and not counted');
     for (let k = 0; k < 6 && (await st(fr)).scr === 'hook' && !(await fr.$('[data-act="next"]')); k++) { for (const x of await fr.evaluate(() => App.auto())) await act(page, fr, x); await sleep(200); }
-    must(/24/.test(await fr.evaluate(() => document.querySelector('.bk-count').textContent)), 'her other rows found: the count is 24'); await look(page);
+    must(/24/.test(await fr.evaluate(() => document.querySelector('#stage').textContent)) && (await st(fr)).scr === 'hook', 'her other rows found: the count is 24, and one box never came'); await look(page);
+    await act(page, fr, '[data-act="next"]'); await sleep(300);
+    must((await info(fr)).scr === 'suspect', 'next she picks a first suspect'); await look(page);
+    await act(page, fr, (await fr.evaluate(() => App.auto()))[0]); await sleep(200); must((await st(fr)).su.pick >= 0, 'her suspect is kept');
     await act(page, fr, '[data-act="next"]'); await sleep(300);
     must((await info(fr)).scr === 'about' && await fr.evaluate(() => !!document.querySelector('#stage .kicker') && /Today/.test(document.querySelector('#stage .kicker').textContent)), 'then "Today"'); await look(page);
     await act(page, fr, '[data-act="go"]'); await sleep(1800);
@@ -182,7 +185,7 @@ async function reopen(page) {
     /* through the main lesson, refuse an extra, then the end */
     must(await drive(page, fr, i => i.scr === 'x-menu'), 'the robot pupil finishes the main lesson and reaches the extras'); await look(page);
     const tiles = await fr.evaluate(() => Array.from(document.querySelectorAll('#stage .tile[data-arg]')).map(e => e.getAttribute('data-arg')));
-    must(tiles.length === 10, 'ten extras are on the menu (' + tiles.length + ')');
+    must(tiles.length === 12, 'twelve extras are on the menu (' + tiles.length + ')');
     await act(page, fr, '.tile[data-arg="' + tiles[0] + '"]'); await sleep(300); await look(page);
     must(/^x-/.test((await info(fr)).scr) && (await info(fr)).scr !== 'x-menu', 'the first extra opens (' + (await info(fr)).scr + ')');
     await act(page, fr, '[data-act="back"]'); await sleep(300);

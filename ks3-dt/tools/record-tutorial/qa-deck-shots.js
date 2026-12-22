@@ -63,11 +63,11 @@ const CHROME_PINS = {
     'pixels-more': { must: [/choose something to try/i, /beat the clock/i, /which settings\?/i], says: 'the ten things to try' }
   },
   'j2-08': {
-    'bakesale-break': { must: [/faults found: 0 of 4/i, /what the faults did/i, /click the four cells/i], says: 'Part 1, the fault count with nothing found yet' },
+    'bakesale-break': { must: [/faults found: 0 of 4/i, /what the faults did/i, /click the four typing errors/i], says: 'Part 1, the fault count with nothing found yet' },
     'bakesale-build': { must: [/click a heading/i, /no headings yet/i, /build it/i], says: 'Part 2, the three empty tables before a heading is placed' },
-    'bakesale-link': { must: [/the note for order 8/i, /cake number/i, /save order/i], says: 'Part 3, the number buttons with nothing chosen' },
-    'bakesale-test': { must: [/cupcakes go up to £1\.75/i, /cells changed: 0/i], says: 'Part 4, the price change before a cell is changed' },
-    'bakesale-more': { must: [/choose something to try/i, /festival helpers/i, /your own table/i], says: 'the ten things to try' }
+    'bakesale-link': { must: [/the note for order 8/i, /cake number/i, /save order/i], says: 'Part 4, the number buttons with nothing chosen' },
+    'bakesale-test': { must: [/a cupcake must go up to £1\.75/i, /cells changed: 0/i], says: 'Part 3, the price change before a cell is changed' },
+    'bakesale-more': { must: [/choose something to try/i, /festival helpers/i, /your own table/i], says: 'the twelve things to try' }
   },
   'j1-01': {
     codename: {

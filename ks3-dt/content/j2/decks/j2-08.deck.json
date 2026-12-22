@@ -38,19 +38,19 @@
       "Soon the copies stop agreeing.",
       "A database stores each fact once."
      ],
-     "notes": "WHEN: once most of the class has found the missing cupcakes.\n\nSAY: read the three lines aloud. Do not explain them now. The four parts teach them one at a time."
+     "notes": "WHEN: once most of the class has found the missing cupcakes.\n\nSAY: read the three lines aloud. Do not explain them now. The parts teach them one at a time."
     },
     {
      "kind": "bullets",
      "bg": "section",
      "heading": "How the hour runs",
      "bullets": [
-      "Find the missing cupcakes, then answer five warm-up questions.",
-      "Work through the four parts in order.",
+      "Find the missing orders, then answer five warm-up questions.",
+      "Follow the clues through four parts.",
       "Then try more activities, in any order.",
       "Last, answer five end questions."
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: nothing is timed. One screen asks you to work out a bill, and you may use paper. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: six cupcakes are missing and you are going to find who has them. The order desk has a clock, so read fast. One screen asks you to work out a bill, and you may use paper. Do not tell anyone who has the cupcakes. If you are stuck, click Stuck? Show me. It shows you what to do."
     }
    ]
   },
@@ -65,9 +65,9 @@
      "bullets": [
       "Redundant data is the same fact stored more than once.",
       "Inconsistent data is copies of one fact that do not agree.",
-      "A club sheet has one phone number in three rows. One copy is different."
+      "A club sheet has a phone number typed three times. One of them is wrong."
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are at the first part.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: compare each row with the bright row at the top. Click a cell that does not match it. The club sheet on this slide is a different example.\n\nTHE PICTURE: there are four faults to find but three question marks, because two of the faults are the same kind.",
+     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are at the first part.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: compare each row with the bright row at the top. Click a cell that does not match it. The club sheet on this slide is a different example.\n\nTHE PICTURE: there are four faults to find but three question marks, because two of the faults are the same kind.\n\nTHE ORDER DESK: this part ends with a clock. A slow or wrong answer loses a cupcake. Three right answers in a row win one back.",
      "shot": "bakesale-break"
     },
     {
@@ -85,26 +85,26 @@
     {
      "kind": "bullets",
      "bg": "section",
-     "heading": "Part 3 · Link the tables",
-     "bullets": [
-      "A key field is different in every record.",
-      "In a club, member number 7 is one member only.",
-      "Other tables store that number, not the name."
-     ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Build the tables.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: a note on your screen gives a name and a cake. Click the number for that pupil and the number for that cake. You can find both numbers in the tables. Then click Save order. The club on this slide is a different example.",
-     "shot": "bakesale-link"
-    },
-    {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Part 4 · Test it",
+     "heading": "Part 3 · Race the sheet",
      "bullets": [
       "Store a fact once. Change it once.",
       "A club member gets a new phone number.",
       "Change it in the Members table and it is right everywhere."
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Link the tables.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: first work out the bill. You may use paper. Then change a price and see what happens. The club on this slide is a different example.",
+     "notes": "WHERE THE CLASS IS: pupils who have finished Build the tables.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: first work out the bill. You may use paper. Then a price goes up. Guess how many cells must change, then race the old sheet against your new tables. The club on this slide is a different example.",
      "shot": "bakesale-test"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Part 4 · Close the case",
+     "bullets": [
+      "A key field is different in every record.",
+      "In a club, only one person is member number 7.",
+      "Other tables store that number, not the name."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils who have finished Race the sheet.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: a note on your screen gives a name and a cake. Click the number for that pupil and the number for that cake. You can find both numbers in the tables. Then click Save order. The club on this slide is a different example.\n\nTWO ENDINGS: there are two pupils called Jack Byrne in 9C. The box is with pupil 2 on some screens and pupil 5 on others, so two pupils side by side can both be right. Ask them which pupil number was on the slip.",
+     "shot": "bakesale-link"
     }
    ]
   },
@@ -117,14 +117,13 @@
      "bg": "section",
      "heading": "More to try",
      "bullets": [
-      "Field, record or table? · Find the key",
-      "Sort the library · Change it once",
-      "Follow the link · Same pupil?",
-      "Add an order · Bad keys",
-      "Festival helpers · Your own table",
+      "A new case · Set your own case · Field, record or table?",
+      "Find the key · Sort the library · Change it once",
+      "Follow the link · Same pupil? · Add an order",
+      "Bad keys · Festival helpers · Your own table",
       "Choose any, in any order. You can go to the end questions at any time."
      ],
-     "notes": "WHERE THE CLASS IS: the fastest pupils have finished the four parts. Leave this slide up while the rest of the class finishes.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nTHE TEN: Field, record or table: Name the bright part of a table. Six rounds. Find the key: Three new tables. Find the key field in each. Sort the library: Split a library sheet into three tables. Change it once: Count the cells that change. Old sheet or new tables? Follow the link: Answer five questions by following the numbers. Same pupil: Eight pairs of orders. Same pupil or not? Add an order: Three new orders arrive. Add them the right way. Bad keys: Test five fields. Could each one be the key field? Festival helpers: Find three wrong cells. A new sheet every time. Your own table: Design a table and choose its key field.",
+     "notes": "WHERE THE CLASS IS: the fastest pupils have finished the four parts. Leave this slide up while the rest of the class finishes.\n\nSAY: start with A new case. There are ten, and they get harder. You can go back to the list at any time.\n\nTHE TWELVE: A new case: Ten more things go missing. The cases get harder. Set your own case: Choose a thief and clues. Can your partner solve it? Field, record or table: Race the clock. Name 12 highlighted parts. Find the key: Three new tables. Find the key field in each. Sort the library: Split a library sheet into three tables. Change it once: Count the cells that change. Old sheet or new tables? Follow the link: Race the clock. Five questions about the tables. Same pupil: Eight pairs of slips. Same pupil or not? Add an order: Three new orders arrive. Add them the right way. Bad keys: Test five fields. Could each one be the key field? Festival helpers: Race the clock. Three sheets, nine wrong cells. Your own table: Design a table and choose its key field.",
      "shot": "bakesale-more"
     }
    ]
