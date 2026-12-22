@@ -5010,7 +5010,7 @@ var DECKS = {
        "Needs safeguards?",
        "Clearly harmful?"
       ],
-      "notes": "WHERE THE CLASS IS: most of the class has closed Case 2.\n\nWHEN: when most of the class has closed this case. The vote takes one minute.\n\nSAY: hands up if your verdict was Clearly fine. Now Needs safeguards. Now Clearly harmful. One person for each verdict: what happened in the term you ran on screen that decided it for you?",
+      "notes": "WHERE THE CLASS IS: most of the class has closed Case 2.\n\nWHEN: when most of the class has closed this case. The vote takes one minute.\n\nSAY: hands up if your verdict was Clearly fine. Now Needs safeguards. Now Clearly harmful. One person for each verdict: what did the homework helper do that decided it for you?",
       "shot": "tribunal-case2"
      },
      {
@@ -5048,14 +5048,14 @@ var DECKS = {
       "bg": "section",
       "heading": "More to try",
       "bullets": [
-       "Appeal judge · Stop the clip again",
+       "Appeal judge · Beat the voice clip",
        "The shop camera · Quick verdicts",
        "Fact or opinion sprint · Hang up in time",
        "Change my mind · Label it",
        "Put them in order · Fair headline",
        "Choose any, in any order. You can go to the end questions at any time."
       ],
-      "notes": "WHERE THE CLASS IS: the fastest pupils have finished the appeal. Leave this slide up while the rest of the class finishes.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nTHE TEN: Appeal judge: Ten levels. Stamp each ruling. One slip and the level is lost. Stop the clip again (the pupil screen calls it Beat the three seconds): Stop the clip with the clock hidden. How close can you get? The shop camera: A fourth case: cameras that check every face. Quick verdicts: Five short situations. Can the lawyer guess what you do? Fact or opinion sprint: Sixty seconds. Sort as many as you can. Hang up in time: Six calls. Some are scams. Hang up at the first sign. Change my mind: Four loud views. Find the evidence that stops each one. Label it: Which of these need a \"Made with AI\" label? Put them in order: Four AI jobs. Put the least energy first. Fair headline: Build a headline that does not push the reader.",
+      "notes": "WHERE THE CLASS IS: the fastest pupils have finished the appeal. Leave this slide up while the rest of the class finishes.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nTHE TEN: Appeal judge: Ten levels. Stamp each ruling. One slip and the level is lost. Beat the voice clip (the second tile on the pupil screen): Stop the clip with the clock hidden. How close can you get? The shop camera: A fourth case: cameras that check every face. Quick verdicts: Five short situations. Can the lawyer guess what you do? Fact or opinion sprint: Sixty seconds. Sort as many as you can. Hang up in time: Six calls. Some are scams. Hang up at the first sign. Change my mind: Four loud views. Find the evidence that stops each one. Label it: Which of these need a \"Made with AI\" label? Put them in order: Four AI jobs. Put the least energy first. Fair headline: Build a headline that does not push the reader.",
       "shot": "tribunal-more"
      }
     ]
