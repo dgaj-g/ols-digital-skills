@@ -146,7 +146,7 @@
     function weak(i) { return E.evWeak(items[i], a.v); }
     if (open && k === 1) {
       var ord = evOrd(1, d.r), di = Math.min(d.i, ord.length - 1), it = items[ord[di]], last = di >= ord.length - 1;
-      return { chip: 2, job: last ? T.jobLast : T.jobDeal, help: last ? T.helpLast : T.helpDeal, state: 'd' + d.r + 'i' + di, spot: '#trPick', spotTag: S.tagChoose,
+      return { chip: 2, job: last ? T.jobLast : T.jobDeal, help: last ? T.helpLast : T.helpDeal, state: 'd' + d.r + 'i' + di, spot: '#trPick', spotTag: last ? S.tagPress : S.tagChoose,
         stage: two(head + kick(f(T.dealK, { i: di + 1, of: ord.length })) + '<div class="card tr-ev tr-evc">' + evCard(it.title, it.text) + '</div>' + (last ? say(T.lastSay, 'new') : '') +
             pickOf('trPick', ['<button data-act="rest">' + esc(T.restBtn) + '</button>'].concat(last ? [] : ['<button data-act="pass">' + esc(T.passBtn) + '</button>'])),
           devB(T.who, T.dealDev) + (di ? lab(T.goneLab, 'tr-dim') + '<div class="tr-gone">' + ord.slice(0, di).map(function (i) { return '<s class="words">' + esc(items[i].title) + '</s>'; }).join('') + '</div>' : ''), 'tr-cs'),
@@ -872,7 +872,7 @@
         return '<button data-act="job" data-arg="' + i + '"' + (has(x.bad, i) ? ' disabled' : '') + '>' + esc(T.items[i].title) + '</button>';
       }), 'tr-col');
       return { chip: XC, job: x.placed.length === n - 1 ? T.jobLast : x.placed.length ? T.jobNext : T.job, help: x.placed.length === n - 1 ? T.helpLast : x.placed.length ? T.helpNext : T.help, state: 'o' + x.placed.length + '-' + x.bad.length,
-        stage: two(pick + msg(x.bad.length ? say(T.no, 'new verdict no') : '') + backRow(), list, 'tr-od'), spot: '#trPick', spotTag: S.tagChoose,
+        stage: two(pick + msg(x.bad.length ? say(T.no, 'new verdict no') : '') + backRow(), list, 'tr-od'), spot: '#trPick', spotTag: x.placed.length === n - 1 ? S.tagPress : S.tagChoose,
         acts: { job: function (i) { i = +i; if (i === want) { x.placed.push(i); x.bad = []; snd('ding'); } else { x.bad.push(i); snd('thud'); } }, back: back },
         auto: function () { return ['[data-act="job"][data-arg="' + want + '"]']; } };
     },
@@ -980,7 +980,7 @@
       else if (A.s === 6 && !(A.dm || []).length) steps = [sel('hole', 2)];                          /* she lets each of Ms Devlin's cards through once */
       else if (A.s === 2 && k === 1) steps = ['[data-act="chv"]'];                                   /* she changes her verdict before she rules again */
       else if (A.s === 0 && !w && k === 2 && A.first === 0 && !A.fold) steps = [sel('reply', 3)];    /* she gives in on strong evidence */
-      else if (A.s === 0 && !w && !A.miss.length && k === 0) { for (i = 0; i < 3; i++) if (i !== t - 1) { steps = [sel('reply', i)]; break; } }
+      else if (A.s === 0 && !w && !A.miss.length && k === 0) { for (i = 0; i < 3; i++) if (i !== t - 1) { steps = A.ov ? [sel('reply', i)] : ['[data-act="ovr"]', sel('reply', i)]; break; } }
       else if (A.s === 3 && !A.lm.length) steps = [sel('lim', 1), sel('lim', 2)];
     }
     else if (s === 'hook') {
