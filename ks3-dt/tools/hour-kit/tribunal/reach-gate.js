@@ -31,7 +31,10 @@ const PLACES = [
   { n: 'helper-off', at: 'c2term', go: [q('sw', 1)], want: S.term.helpOff },
   { n: 'last-evidence', at: 'c2why', go: Array(5).fill(q('pass')), want: S.rest.helpLast },
   { n: 'quick-changed', x: 'quick', go: ['AUTO', q('pick', 0), q('chg')], want: S.quick.helpChg },
-  { n: 'judge-all', x: 'judge', set: "App.st().x.judge.ph = 1", go: [], want: S.judge.helpAll }
+  { n: 'judge-all', x: 'judge', set: "App.st().x.judge.ph = 1", go: [], want: S.judge.helpAll },
+  { n: 'fell-strong', at: 'ap1', again: 'strong', stop: 1, want: S.ap.helpOverStrong },   /* she gave in on strong evidence */
+  { n: 'again-strong', at: 'ap1', again: 'strong', want: S.ap.helpAgainStrong },
+  { n: 'again-open', at: 'ap1', again: 'open', want: S.ap.helpAgainOpen }   /* weak evidence fell, then she changed to a verdict it does back: nothing is faded */
 ];
 [0, 1, 2].forEach(k => [0, 1, 2].forEach(o => PLACES.push({ n: 'come-' + (k + 1) + '-' + o, at: 'ap' + (k + 1), miss: { k, o }, want: S.ap.helpMiss })));
 [0, 2].forEach(v => ['Back', 'Final'].forEach(w => PLACES.push({ n: 'duel-' + v + '-' + w.toLowerCase(), at: 'c3why', set: 'App.st().c[2].v = ' + v, duel: w, want: S.rest.ko['help' + w] })));
@@ -54,6 +57,15 @@ const PLACES = [
         }, P.miss);
         if (!wrong) { none.push(P.n); await c.close(); return; }   /* no evidence in this case draws that objection */
         P.go = [q('ovr'), q('reply', wrong[0])]; if (P.miss.o === 1) P.go.push(q('reply', wrong[1]));
+      }
+      if (P.again) {
+        const m = await p.evaluate(kind => {
+          const E = TribunalEngine, c = App.st().c[0], its = E.evItems(0); let hit = null;
+          [1, 0, 2].forEach(v => its.forEach((x, i) => [0, 1, 2].forEach(v2 => { if (hit) return; if (kind === 'strong' ? !E.evWeak(x, v) : E.evWeak(x, v) && v2 !== v && !E.evWeak(x, v2)) hit = [v, i, v2]; })));
+          if (hit) { c.v = hit[0]; c.why = hit[1]; Shell.render(); } return hit;
+        }, P.again);
+        if (!m) { fault.push(at + ': no evidence leads here'); await c.close(); return; }
+        P.go = (P.again === 'strong' ? [q('reply', 3), q('again')] : [q('ovr'), q('again'), q('chv'), q('v', m[2])]).slice(0, P.stop || 9);
       }
       if (P.duel) { P.go = (await p.evaluate(() => TribunalEngine.koFakes(2))).map(i => q('cull', i)).concat([q('bluff'), q('next')]); }
       for (let s of P.go) if (!await click(s === 'AUTO' ? await p.evaluate(() => App.auto()[0]) : s)) { fault.push(at + ': could not click ' + s); break; }

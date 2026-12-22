@@ -418,8 +418,12 @@
       fold: 'A fair call. That evidence was weak.', foldStrong: 'You gave in too soon. That evidence was strong.',
       devOver: 'Thrown out. Rule again, judge.', devFold: 'Wise. Rule again, judge.', devFoldStrong: 'Ha! I was bluffing.',
       ruleAgain: 'Rule again', jobOver: 'Read why it fell. Then click Rule again.', helpOver: ['The line beside the card says why.', 'That is the weakness to avoid next time.', 'Click Rule again. You keep your verdict.'],
+      jobOverStrong: 'Read what went wrong. Then click Rule again.', helpOverStrong: ['Your evidence was strong. You dropped it.', 'Next time, answer her. Keep strong evidence.', 'Click Rule again. You keep your verdict.'],
       againStem: 'Rule again. Which evidence is stronger?', jobAgain: 'Click stronger evidence, or change your verdict.',
       helpAgain: ['The faded evidence was weak.', 'Pick evidence that can be checked.', 'It must back your verdict.'],
+      againStemOpen: 'Rule again. Which evidence backs your verdict?', jobAgainOpen: 'Click your evidence, or change your verdict.',
+      helpAgainStrong: ['The evidence you dropped was strong.', 'You can click it again.', 'This time, answer Ms Devlin.'],
+      helpAgainOpen: ['Read your verdict at the top.', 'Pick evidence that can be checked.', 'It must back your verdict.'],
       chV: 'Change my verdict', vStem: 'What is your verdict now?', jobV: 'Click your verdict now.', helpV: ['Your verdict is your own view.', 'It is never marked.', 'Click one of the three.'],
       lim: {
         lead: 'One more thing, judge.', replies: ['True. I note that limit. It still counts.', 'No. That figure has no limits.', 'Then I drop that evidence.'],
