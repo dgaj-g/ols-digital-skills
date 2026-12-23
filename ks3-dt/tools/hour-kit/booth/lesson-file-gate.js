@@ -44,6 +44,11 @@ function problems(lesson, manifest, pool, src) {
   if (!src.teacherBrief || !src.teacherBrief.runningTheHour || !Array.isArray(src.teacherBrief.resources) || src.teacherBrief.resources.length !== 3 ||
       src.teacherBrief.resources.some(r => /PENDING/.test(String(r.href || ''))))
     p.push('the source lesson has no teacher brief with three resources and real deck links');
+  /* the brief counts the extras twice: both must match the page (found on the live staff panel: "Ten extra games with thirty discs") */
+  const words = JSON.stringify(src.teacherBrief || '');
+  const n = (words.match(/\w+(?= (?:extra )?games\b)/gi) || []).map(w => w.toLowerCase()).filter(w => /^(?:\d+|ten|eleven|twelve|nine|extra)$/.test(w) && w !== 'extra');
+  if (n.length < 3 || n.some(w => w !== 'eleven')) p.push('the brief does not say eleven extra games each time: ' + n.join(', '));
+  if (!/ 33 discs/.test(words)) p.push('the brief does not say 33 discs');
   const row = (manifest.lessons || manifest).find(l => l.id === 'j1-09');
   if (!row || row.status !== 'ready' || row.file !== 'j1/lessons/j1-09.json' || row.num !== 9) p.push('manifest row for j1-09 is missing or not ready');
   if (row && !row.coverSuitability) p.push('manifest row for j1-09 has lost its cover setting');
@@ -72,8 +77,9 @@ const c3 = clone(M); (c3.lessons || c3).find(l => l.id === 'j1-09').status = 'so
 const c4 = clone(R); c4.items.find(i => i.lesson === 'j1-09').options.pop();              // CONTROL 4: a recap item with three options
 const c5 = clone(SL); delete c5.teacherBrief;                                              // CONTROL 5: no brief in the source
 const c6 = clone(R); c6.items = c6.items.filter(i => i.id !== 'r-901');                    // CONTROL 6: a side quest item lost
-const ctl = [problems(c1, M, R, SL), problems(c2, M, R, SL), problems(L, c3, R, SL), problems(L, M, c4, SL), problems(L, M, R, c5), problems(L, M, c6, SL)].map(x => x.length > 0);
+const c7 = clone(SL); c7.teacherBrief = JSON.parse(JSON.stringify(c7.teacherBrief).replace(/play eleven extra games/, 'play ten extra games')); // CONTROL 7: the brief miscounts the extras
+const ctl = [problems(c1, M, R, SL), problems(c2, M, R, SL), problems(L, c3, R, SL), problems(L, M, c4, SL), problems(L, M, R, c5), problems(L, M, c6, SL), problems(L, M, R, c7)].map(x => x.length > 0);
 
 real.forEach(x => console.log('  ' + x));
-console.log((real.length === 0 ? 'PASS' : 'FAIL') + ' lesson file · ' + real.length + ' problems · controls failed: ' + ctl.filter(Boolean).length + ' of 6');
+console.log((real.length === 0 ? 'PASS' : 'FAIL') + ' lesson file · ' + real.length + ' problems · controls failed: ' + ctl.filter(Boolean).length + ' of 7');
 process.exit(real.length === 0 && ctl.every(Boolean) ? 0 : 1);
