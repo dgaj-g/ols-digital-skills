@@ -392,6 +392,9 @@
     stick: { silver: E.STICK.record + 1, gold: 65 }, live: { silver: E.LIVE.rival + 1, gold: 70 }, sqz: { silver: 1, gold: 51 }
   };
   E.DISCN = 3;
+  /* after gold the next thing to beat is her own best, unless it is already the most the rules allow (gate G23) */
+  E.MOST = { samp: E.SAMP.rates.reduce(function (a, r) { return a + r * E.SAMP.secs; }, 0), nums: E.NUMS.max, lr: E.LR.max, rec: E.RECS.length, tune: E.TUNE.n * E.TPOINTS[0], remix: E.DARE.forms.length, mix: E.MIX.max, lev: Math.pow(2, E.CATCH.maxBits) };
+  E.canBeat = function (id, x) { return !!(x && x.best) && !(E.MOST[id] && x.best >= E.MOST[id]); };
   E.discs = function (id, x, table) { var d = (table || E.DISC)[id], b = x && x.best || 0; if (!d || !x) return 0; return b >= d.gold ? 3 : b >= d.silver ? 2 : (b || x.fin || x.played || x.did) ? 1 : 0; };
   E.discNext = function (id, x, table) { var n = E.discs(id, x, table); return n >= E.DISCN ? null : { disc: n + 1, mark: n === 2 ? (table || E.DISC)[id].gold : n === 1 ? (table || E.DISC)[id].silver : 0 }; };
   /* ---------- the saved copy ----------

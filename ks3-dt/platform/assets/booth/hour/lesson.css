@@ -257,6 +257,6 @@ body.short .sb-xsay { font-size:15px; } body.short .sb-nbox { width:22px; height
 .sb-pips { display:inline-flex; gap:3px; vertical-align:-2px; margin-right:6px; }
 .sb-pip { display:inline-block; width:13px; height:13px; border-radius:50%; border:2px solid var(--ink); background:#fff; box-sizing:border-box; }
 .sb-pip.on.sb-p1 { background:#C9793A; } .sb-pip.on.sb-p2 { background:#B9C6D3; } .sb-pip.on.sb-p3 { background:#FFC400; }
-.tile .tag { display:block; white-space:nowrap; }
+.tile .tag { display:block; max-width:100%; }
 .sb-discs { display:inline-flex; align-items:center; padding:5px 12px; border:2px solid var(--ink); border-radius:999px; background:#fff; color:var(--ink); font-weight:900; font-size:14px; white-space:nowrap; }
 .sb-discs .sb-pip { width:15px; height:15px; }

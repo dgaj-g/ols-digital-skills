@@ -135,9 +135,9 @@
     },
 
     x: {
-      job: 'Click any game. Can you win all {of} discs?', count: 'Discs won: {n} of {of}',
-      help: ['Each game has a bronze, silver and gold disc.', 'Finish one go to win its bronze disc.', 'Its tile shows the score for the next disc.'], helpNext: 'Click the marked game. It has a disc to win.', helpAll: 'You hold every disc. Click any game again.',
-      back: 'Back to More to try', l2: 'Level 2', silver: 'Silver: {g}', gold: 'Gold: {g}', all: 'All three discs won',
+      job: 'Click any game. Can you win all {of} discs?', jobAll: 'You won all {of} discs! Click any game. Can you beat your best?', count: 'Discs won: {n} of {of}',
+      help: ['Each game has a bronze, silver and gold disc.', 'Finish one go to win its bronze disc.', 'Its tile shows the score for the next disc.'], helpNext: 'Click the marked game. It has a disc to win.', helpAll: 'You hold every disc. Click a game and beat your best.',
+      back: 'Back to More to try', l2: 'Level 2', silver: 'Silver: {g}', gold: 'Gold: {g}', all: 'All three discs won', best: 'Best: {g}', beatBest: 'Beat your best: {g}',
       goal: { samp: '{n} samples', nums: '{n} numbers', lr: '{n} right', rec: '{n} recorders', tune: '{n} points', remix: '{n} dares', mix: '{n} jobs', lev: '{n} levels', stick: '{n} stars', live: '{n} listeners', sqz: '{n}% out' },
       beat: { lr: 'beat Crusher', sqz: 'beat the Squeezer' },
       tiles: [

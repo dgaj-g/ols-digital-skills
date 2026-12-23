@@ -403,14 +403,14 @@
   function wonX(id) { return discsX(id) >= 2; }
   function wonN() { var n = 0, k; for (k in WIN) n += discsX(k); return n; }
   function pips(id) { var n = discsX(id), h = '', i; for (i = 1; i <= E.DISCN; i++) h += '<i class="sb-pip sb-p' + i + (i <= n ? ' on' : '') + '"></i>'; return '<span class="sb-pips">' + h + '</span>'; }
-  function discNote(id) { var nx = E.discNext(id, st.x[id]), n = discsX(id); if (!n) return ''; if (!nx) return X.all; return f(nx.disc === 2 ? X.silver : X.gold, { g: nx.mark > 1 ? f(X.goal[id], { n: nx.mark }) : X.beat[id] }); }
-  function tileNote(id) { return pips(id) + esc(discNote(id)); }
+  function discNote(id, tile) { var nx = E.discNext(id, st.x[id]), n = discsX(id); if (!n) return ''; if (!nx) return tile || E.canBeat(id, st.x[id]) ? f(tile ? X.best : X.beatBest, { g: f(X.goal[id], { n: st.x[id].best }) }) : X.all; return f(nx.disc === 2 ? X.silver : X.gold, { g: nx.mark > 1 ? f(X.goal[id], { n: nx.mark }) : X.beat[id] }); }
+  function tileNote(id) { return pips(id) + esc(discNote(id, 1)); }
   function discPill(id) { return '<span class="sb-discs solid">' + pips(id) + esc(discNote(id)) + '</span>'; }
   function endRow(again, id) { return row(discPill(id) + btn('again', again, 0, 1) + btn('back', X.back, 1), 'sb-endrow'); }
 
   SCREENS['x-menu'] = function () {
     var of = Object.keys(WIN).length * E.DISCN, low = Math.min.apply(null, X.tiles.map(function (t) { return discsX(t.id); })), nx = low >= E.DISCN ? null : X.tiles.filter(function (t) { return discsX(t.id) === low; })[0];   /* the help names the first game she has still to win */
-    return { chip: 6, job: f(X.job, { of: of }), state: 'menu' + (nx ? nx.id + discsX(nx.id) : 'all'), help: nx ? [X.help[0], X.helpNext, X.help[discsX(nx.id) ? 2 : 1]] : [X.help[0], X.helpAll], spot: nx ? '.sb-t-' + nx.id : '.tiles', spotTag: nx ? S.tagPress : S.tagChoose,
+    return { chip: 6, job: f(nx ? X.job : X.jobAll, { of: of }), state: 'menu' + (nx ? nx.id + discsX(nx.id) : 'all'), help: nx ? [X.help[0], X.helpNext, X.help[discsX(nx.id) ? 2 : 1]] : [X.help[0], X.helpAll], spot: nx ? '.sb-t-' + nx.id : '.tiles', spotTag: nx ? S.tagPress : S.tagChoose,
       stage: '<div class="tiles">' + X.tiles.map(function (t) { var note = tileNote(t.id); return '<button class="tile sb-t-' + t.id + (t.l2 ? ' sb-tl2' : '') + '" data-act="open" data-arg="' + t.id + '">' + (t.l2 ? '<em class="sb-l2">' + esc(X.l2) + '</em>' : '') + '<strong>' + esc(t.t) + '</strong>' + esc(t.d) + '<small class="tag">' + note + '</small>' + '</button>'; }).join('') + '<div class="sb-wonbox solid">' + esc(f(X.count, { n: wonN(), of: of })) + '</div></div>',
       acts: { open: function (a) { var x = st.x[a]; if (x && x.fin) replayX(a); go('x-' + a); } }, auto: function () { return []; } };
   };
