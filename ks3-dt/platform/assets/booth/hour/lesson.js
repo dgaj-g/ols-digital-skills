@@ -5,6 +5,10 @@
   var MAIN = ['hook', 'about', 'beat', 'bluff', 'lev', 'stick', 'sq', 'live', 'out'];
   var COL = { kick: '#FF3D8B', clap: '#FFC400', bass: '#2F6BFF', bell: '#19C39A', hat: '#9B5DE5', ink: '#1B2456', blue: '#2F6BFF', orange: '#FF7A00', green: '#0A8F6B', red: '#E5263C', grid: '#DDE6F7' };
 
+  /* one song, not 1 songs: a count of one drops the s (never after a full stop or a comma, so 5.1 seconds and 1,001 samples stay) */
+  var fill = window.f;
+  function one(t) { return t.replace(/(^|[^\d.,])1 (song|sample|number|dare|job|recorder|point|star|listener|level|second)s\b/g, function (_, a, w) { return a + '1 ' + w; }); }
+  function f(s, o) { var r = fill(s, o); return Array.isArray(r) ? r.map(one) : one(r); }
   function has(a, x) { return a.indexOf(x) >= 0; }
   function num(n) { return Number(n).toLocaleString('en-GB'); }
   function say(t, cls) { return '<p class="say' + (cls ? ' ' + cls : '') + '">' + esc(t) + '</p>'; }
