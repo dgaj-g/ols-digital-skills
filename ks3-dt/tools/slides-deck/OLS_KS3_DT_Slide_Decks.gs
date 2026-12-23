@@ -1676,7 +1676,7 @@ var DECKS = {
       "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
       "heading": "Sound Booth",
       "sub": "Capture a wave. Keep the good bits.",
-      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a short game, Fool the sampler. Pupils shake the mouse to draw a tune, and a sampler tries to copy it. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a short game, Fool the sampler. Pupils shake the mouse to draw a tune, and a sampler tries to copy it. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
      },
      {
       "kind": "bullets",
@@ -1685,7 +1685,7 @@ var DECKS = {
       "bullets": [
        "A PC measures a sound again and again.",
        "Each measurement is a sample, stored as a number.",
-       "Too few numbers, and the sound breaks."
+       "Too few numbers, and the sound comes out wrong."
       ],
       "notes": "WHEN: once most of the class has fooled the sampler.\n\nSAY: read the three lines aloud. Do not explain them now. The games teach them one at a time."
      },
@@ -1696,7 +1696,7 @@ var DECKS = {
       "bullets": [
        "Fool the sampler, then five warm-up questions.",
        "Make your own beat.",
-       "Five games with your beat.",
+       "Five sound games.",
        "Then more games, in any order.",
        "Last, five end questions."
       ],
@@ -1717,7 +1717,7 @@ var DECKS = {
        "A high sound wiggles fast.",
        "Which needs more samples a second: a low drum or a high whistle?"
       ],
-      "notes": "WHERE THE CLASS IS: pupils have made a beat and are playing against Crusher, a made-up rival.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: bid as low as you dare. If Crusher calls you and your sound comes out crushed, he takes the round.",
+      "notes": "WHERE THE CLASS IS: pupils have made a beat and are playing against Crusher, a made-up rival.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: each bid is a number of samples a second. Bid as low as you dare. If Crusher calls your bluff, your bid is played. If the sound comes out crushed, he wins the round.",
       "shot": "booth-samples"
      },
      {
@@ -1739,9 +1739,9 @@ var DECKS = {
       "bullets": [
        "File size = samples a second × bits a sample × seconds.",
        "More of any one makes a bigger file.",
-       "A bigger file sounds better and takes more room."
+       "More samples or more bits sound better, but take more room."
       ],
-      "notes": "WHERE THE CLASS IS: pupils who have finished Hold the levels.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: halve a song to make it thinner, then send it. Full-size songs earn the most stars.",
+      "notes": "WHERE THE CLASS IS: pupils who have finished Hold the levels.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: if a song is too big for the gap, click Halve the rate or Halve the bits. It then takes half the room but earns fewer stars. Click Send to drop it onto the stick.",
       "shot": "booth-size"
      },
      {
@@ -1753,7 +1753,7 @@ var DECKS = {
        "An MP3 is a compressed sound file.",
        "Which sounds could you throw away without anyone noticing?"
       ],
-      "notes": "WHERE THE CLASS IS: pupils who have finished Stack the stick.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: get to each sound before the Squeezer does. If three listeners notice, the go scores nothing. In the live show, keep your stream smaller than the line.",
+      "notes": "WHERE THE CLASS IS: pupils who have finished Stack the stick.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: in Squeeze, click every sound no ear can hear. Do it before the Squeezer, a made-up rival, takes it. Leave the sounds people can hear. Three wrong clicks spoil your track. In the live show, the line is how much sound the internet can carry. When it is about to drop, shrink your stream.",
       "shot": "booth-squeeze"
      }
     ]
@@ -1793,7 +1793,7 @@ var DECKS = {
        "Answer the five questions. Then say how it went and if you enjoyed it.",
        "Everything you did is saved."
       ],
-      "notes": "WHEN: five minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: ask one pupil what the sample rate is. Ask another what happens to the file when each sample gets more bits."
+      "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: once the class has finished the questions, ask one pupil what the sample rate is. Ask another what happens to the file when each sample gets more bits."
      }
     ]
    }
