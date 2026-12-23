@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-22 from contentVersion 2026-12-22b.
+ * Built 2026-12-23 from contentVersion 2026-12-22c.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -1642,6 +1642,157 @@ var DECKS = {
        "Everything you did is saved."
       ],
       "notes": "WHEN: five minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: ask one pupil what a pixel is. Ask another pupil what happens to the file when a picture has more pixels."
+     }
+    ]
+   }
+  ]
+ },
+ "j1-09": {
+  "id": "j1-09.deck",
+  "lesson": "j1-09",
+  "driveFileId": "19SdQjapqwyiyN2q5D8ouXflxFM3XnuFWG7gJH7Ig3J0",
+  "year": "j1",
+  "theme": {
+   "id": "sound-booth",
+   "name": "Sound Booth",
+   "ground": "#CDEBFF",
+   "panel": "#FFFFFF",
+   "accent": "#C2185B",
+   "accent2": "#0B7358",
+   "text": "#1B2456",
+   "dim": "#4B5687",
+   "display": "Nunito",
+   "body": "Nunito"
+  },
+  "deckName": "KS3 DT · J1 Lesson 9 — Sound Booth (Teacher Deck)",
+  "sections": [
+   {
+    "id": "opening",
+    "chunk": "hour-first",
+    "slides": [
+     {
+      "kind": "title",
+      "bg": "title",
+      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+      "heading": "Sound Booth",
+      "sub": "Capture a wave. Keep the good bits.",
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a short game, Fool the sampler. Pupils shake the mouse to draw a tune, and a sampler tries to copy it. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Today: sound is stored as numbers",
+      "bullets": [
+       "A PC measures a sound again and again.",
+       "Each measurement is a sample, stored as a number.",
+       "Too few numbers, and the sound comes out wrong."
+      ],
+      "notes": "WHEN: once most of the class has fooled the sampler.\n\nSAY: here are three things you will find out today.\n\nTHEN: read the three lines aloud. Do not explain them now, because the games teach them one at a time."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "How the hour runs",
+      "bullets": [
+       "Fool the sampler, then five warm-up questions.",
+       "Make your own beat.",
+       "Five sound games.",
+       "Then more games, in any order.",
+       "Last, five end questions."
+      ],
+      "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: keep your volume low. Every sound is drawn on the screen too. If you are stuck, click Stuck? Show me. It shows you what to do."
+     }
+    ]
+   },
+   {
+    "id": "parts",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Samples · Call his bluff",
+      "bullets": [
+       "The sample rate is how many samples are taken each second.",
+       "A high sound wiggles fast.",
+       "Which needs more samples a second: a low drum or a high whistle?"
+      ],
+      "notes": "WHERE THE CLASS IS: pupils have made a beat and are playing against Crusher, a made-up rival.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: each bid is a number of samples a second. Every bid must be lower than the last. If Crusher calls your bluff, the PC plays the sound at your bid. If it comes out crushed, he wins the round. If it sounds right, you win the round. You can call his bluff in the same way.",
+      "shot": "booth-samples"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Bits · Hold the levels",
+      "bullets": [
+       "Each sample is stored in bits.",
+       "1 bit gives 2 levels. 2 bits give 4 levels.",
+       "More levels copy the wave more exactly."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished the match with Crusher.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: move the mouse up and down to catch each dot on its nearest level. Three misses end the go. The grey catcher is Crusher. Outlast him.",
+      "shot": "booth-bits"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "File size · Stack the stick",
+      "bullets": [
+       "File size = samples a second × bits a sample × seconds.",
+       "More of any one makes a bigger file.",
+       "More samples or more bits sound better, but take more room."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Hold the levels.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: if a song is too big for the gap, click Halve the rate or Halve the bits. It then takes half the room but earns fewer stars. Click Send to drop it onto the stick.",
+      "shot": "booth-size"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Squeeze, then the Live show",
+      "bullets": [
+       "Compression makes a file smaller.",
+       "An MP3 is a compressed sound file.",
+       "Which sounds could you throw away without anyone noticing?"
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Stack the stick.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: in Squeeze, click every sound no ear can hear. Do it before the Squeezer, a made-up rival, takes it. Leave the sounds people can hear. Three wrong clicks spoil your track. In the live show, the line on your screen shows how much sound the internet can carry. When it is about to drop, choose fewer samples, fewer bits or Mono. Your stream then stays under the line.",
+      "shot": "booth-squeeze"
+     }
+    ]
+   },
+   {
+    "id": "more",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "More to try",
+      "bullets": [
+       "Be the sampler · Number tune · Left or right?",
+       "Hold REC · Name that tune · Crush your beat",
+       "Quick mix · Hold more levels · Pack it faster",
+       "Storm night · Squeeze it faster",
+       "Choose any, in any order. You can go to the end questions at any time."
+      ],
+      "notes": "WHERE THE CLASS IS: the fastest pupils have finished the live show. Leave this slide up while the rest of the class finishes.\n\nSAY: choose any game from the list. Each one has three discs to win: bronze, silver and gold.\n\nTHE ELEVEN: Be the sampler: Catch every sample on the beat. Number tune: A tune is a list. Remember it. Left or right: Call the channel before Crusher. Hold REC: Stop just before the card is full. Name that tune: Guess it from the fewest samples. Crush your beat: Beat the dares against the clock. Quick mix: Tiny jobs, faster and faster. Hold more levels: Starts with more levels to hold. Pack it faster: The songs fall faster. Storm night: The line changes faster. Squeeze it faster: The sounds slide faster.",
+      "shot": "booth-more"
+     }
+    ]
+   },
+   {
+    "id": "closer",
+    "chunk": "exit",
+    "slides": [
+     {
+      "kind": "closer",
+      "bg": "closer",
+      "heading": "Before the bell",
+      "sub": "See you in a fortnight.",
+      "bullets": [
+       "Click Go to the end questions now. It is at the top of the screen.",
+       "Answer the five questions. Then say how it went and if you enjoyed it.",
+       "Everything you did is saved."
+      ],
+      "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved. If you have no button yet, play on.\n\nTHEN: once the class has finished the questions, ask one pupil what the sample rate is. Ask another what happens to the file when each sample gets more bits."
      }
     ]
    }
@@ -5231,7 +5382,7 @@ function bullets_(slide, d, arr, top, size) {
     dot.getBorder().setTransparent();
     var lines = lineCount_(arr[i], W - 66 - 44, sz);
     var t = text_(slide, tie_(arr[i]), 66, y - 2, W - 66 - 44, Math.max(40, lines * LH + 10),
-      { size: sz, color: '#FFFFFF', font: th.body, spacing: 108 });
+      { size: sz, color: th.text, font: th.body, spacing: 108 });
     y += Math.max(LH + 11, lines * LH + 12);
   }
   return y;
@@ -5315,7 +5466,7 @@ function slideTitle_(slide, d, s) {
       { size: 9.5, bold: true, color: th.accent2, font: th.body, align: SlidesApp.ParagraphAlignment.CENTER });
   }
   text_(slide, s.heading, 44, 130, W - 88, 70,
-    { size: 40, bold: true, color: '#FFFFFF', font: th.display, align: SlidesApp.ParagraphAlignment.CENTER });
+    { size: 40, bold: true, color: th.text, font: th.display, align: SlidesApp.ParagraphAlignment.CENTER });
   if (s.sub) {
     text_(slide, tie_(s.sub), 44, 248, W - 88, 40,
       { size: 13, color: th.dim, font: th.body, align: SlidesApp.ParagraphAlignment.CENTER });
@@ -5327,7 +5478,7 @@ function slideObjectives_(slide, d, s) {
   bgImage_(slide, d, s.bg || 'section');
   kicker_(slide, d, lessonKicker_(d));
   text_(slide, s.heading, 44, 52, W - 88, 34,
-    { size: 27, bold: true, color: '#FFFFFF', font: th.display });
+    { size: 27, bold: true, color: th.text, font: th.display });
   bullets_(slide, d, s.bullets || [], headFloor_(s.heading, W - 88, 27, 52, 108), 13.5);
 }
 
@@ -5336,7 +5487,7 @@ function slideBullets_(slide, d, s, label) {
   bgImage_(slide, d, s.bg || 'section');
   kicker_(slide, d, label);
   text_(slide, s.heading, 44, 52, W - 88, 32,
-    { size: 25, bold: true, color: '#FFFFFF', font: th.display });
+    { size: 25, bold: true, color: th.text, font: th.display });
   var hasShot = !!s.shot;
   var arr = s.bullets || [];
   var top = headFloor_(s.heading, W - 88, 25, 52, 104);
@@ -5350,7 +5501,7 @@ function slideBullets_(slide, d, s, label) {
       dot.getBorder().setTransparent();
       var bl = lineCount_(arr[i], 330, fit.size);
       text_(slide, tie_(arr[i]), 62, y - 2, 330, Math.max(40, bl * fit.lh + 10),
-        { size: fit.size, color: '#FFFFFF', font: th.body, spacing: 106 });
+        { size: fit.size, color: th.text, font: th.body, spacing: 106 });
       y += Math.max(fit.lh + 11, bl * fit.lh + 12);
     }
     try {
@@ -5371,9 +5522,9 @@ function slideStep_(slide, d, s, label) {
   bgImage_(slide, d, s.bg || 'section');
   kicker_(slide, d, label);
   text_(slide, s.heading, 44, 52, W - 88, 30,
-    { size: 21, bold: true, color: '#FFFFFF', font: th.display });
+    { size: 21, bold: true, color: th.text, font: th.display });
   text_(slide, tie_(s.text || ''), 44, 96, 300, H - 130,
-    { size: 12.5, color: '#FFFFFF', font: th.body, spacing: 112 });
+    { size: 12.5, color: th.text, font: th.body, spacing: 112 });
   var c = CONSENT[s.img];
   if (c) {
     var blob = Utilities.newBlob(Utilities.base64Decode(c.b64), c.mime, s.img + '.png');
@@ -5403,7 +5554,7 @@ function slideStop_(slide, d, s, label) {
     n.getText().getTextStyle().setBold(true);
   }
   text_(slide, s.heading, s.beacon ? 100 : 44, 50, W - (s.beacon ? 100 : 44) - 44, 34,
-    { size: 24, bold: true, color: '#FFFFFF', font: th.display });
+    { size: 24, bold: true, color: th.text, font: th.display });
   var arr = s.bullets || [];
   var top = headFloor_(s.heading, W - (s.beacon ? 100 : 44) - 44, 24, 50, 104);
   var y = top;
@@ -5417,7 +5568,7 @@ function slideStop_(slide, d, s, label) {
     dot.getBorder().setTransparent();
     var sl = lineCount_(arr[i], W - 62 - 44, fit.size);
     text_(slide, tie_(arr[i]), 62, y - 2, W - 62 - 44, Math.max(36, sl * fit.lh + 10),
-      { size: fit.size, color: '#FFFFFF', font: th.body, spacing: 106 });
+      { size: fit.size, color: th.text, font: th.body, spacing: 106 });
     y += Math.max(fit.lh + 11, sl * fit.lh + 11);
   }
   shots_(slide, d, s.shots, Math.max(y + 8, 214), H - Math.max(y + 8, 214) - 26);
@@ -5428,7 +5579,7 @@ function slideCloser_(slide, d, s, label) {
   bgImage_(slide, d, s.bg || 'closer');
   kicker_(slide, d, label);
   text_(slide, s.heading, 44, 92, W - 88, 44,
-    { size: 34, bold: true, color: '#FFFFFF', font: th.display,
+    { size: 34, bold: true, color: th.text, font: th.display,
       align: SlidesApp.ParagraphAlignment.CENTER });
   /* THE CENTRED 500pt BOX. Each line is measured before anything is placed, so
      a wrapped bullet takes the room it actually needs and the block sits
@@ -5455,7 +5606,7 @@ function slideCloser_(slide, d, s, label) {
   var y = Math.max(BAND_TOP, BAND_TOP + ((BAND_BOTTOM - BAND_TOP) - total) / 2);
   for (var i = 0; i < arr.length; i++) {
     text_(slide, tie_(arr[i]), 110, y, BOX, heights[i] + 6,
-      { size: SZ, color: '#FFFFFF', font: th.body,
+      { size: SZ, color: th.text, font: th.body,
         align: SlidesApp.ParagraphAlignment.CENTER });
     y += heights[i] + GAP;
   }
@@ -5742,6 +5893,7 @@ function createLesson5Deck() { return createDeck_('j1-05'); }
 function createLesson6Deck() { return createDeck_('j1-06'); }
 function createLesson7Deck() { return createDeck_('j1-07'); }
 function createLesson8Deck() { return createDeck_('j1-08'); }
+function createLesson9Deck() { return createDeck_('j1-09'); }
 function createJ2Lesson1Deck() { return createDeck_('j2-01'); }
 function createJ2Lesson2Deck() { return createDeck_('j2-02'); }
 function createJ2Lesson3Deck() { return createDeck_('j2-03'); }
@@ -5768,6 +5920,7 @@ function rebuildLesson5Deck() { return rebuildDeck_('j1-05'); }
 function rebuildLesson6Deck() { return rebuildDeck_('j1-06'); }
 function rebuildLesson7Deck() { return rebuildDeck_('j1-07'); }
 function rebuildLesson8Deck() { return rebuildDeck_('j1-08'); }
+function rebuildLesson9Deck() { return rebuildDeck_('j1-09'); }
 function rebuildJ2Lesson1Deck() { return rebuildDeck_('j2-01'); }
 function rebuildJ2Lesson2Deck() { return rebuildDeck_('j2-02'); }
 function rebuildJ2Lesson3Deck() { return rebuildDeck_('j2-03'); }
@@ -5874,6 +6027,7 @@ function exportLesson5Proofs() { return exportDeckProofs_('j1-05'); }
 function exportLesson6Proofs() { return exportDeckProofs_('j1-06'); }
 function exportLesson7Proofs() { return exportDeckProofs_('j1-07'); }
 function exportLesson8Proofs() { return exportDeckProofs_('j1-08'); }
+function exportLesson9Proofs() { return exportDeckProofs_('j1-09'); }
 function exportJ2Lesson1Proofs() { return exportDeckProofs_('j2-01'); }
 function exportJ2Lesson2Proofs() { return exportDeckProofs_('j2-02'); }
 function exportJ2Lesson3Proofs() { return exportDeckProofs_('j2-03'); }

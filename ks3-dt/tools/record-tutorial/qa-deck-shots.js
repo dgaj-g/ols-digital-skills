@@ -63,6 +63,13 @@ const CHROME_PINS = {
     'pixels-more': { must: [/choose something to try/i, /beat the clock/i, /which settings\?/i], says: 'the ten things to try' }
   },
   /* J3 L9 The Tribunal: one hour page in a frame, like the four before it, so each picture is pinned to its own screen's words. */
+  'j1-09': {
+    'booth-samples': { must: [/read the rule\. then click start/i, /if it sounds crushed, the bidder loses/i], says: 'Call his bluff, the rule before round 1' },
+    'booth-bits': { must: [/hold the levels/i, /each sample must sit on a level/i], says: 'Hold the levels, before Start' },
+    'booth-size': { must: [/stack the stick/i, /a halved song fits better but earns fewer/i], says: 'Stack the stick, before Start' },
+    'booth-squeeze': { must: [/click every sound no ear can hear/i, /squeezed out: 0%/i, /noticed: 0 of 3/i], says: 'the Squeeze it belt with nothing thrown away' },
+    'booth-more': { must: [/discs won: \d+ of 33/i], says: 'the More to try games' }
+  },
   'j3-09': {
     'tribunal-case1': { must: [/claim 1 of 6/i, /conor says maeve knew/i, /click the evidence that tests his claim/i], says: 'Case 1, the first thing Conor says' },
     'tribunal-case2': { must: [/case 2 of 3: the homework helper/i, /click your first verdict/i], says: 'Case 2, the case file with no verdict chosen' },

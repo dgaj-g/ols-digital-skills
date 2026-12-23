@@ -1242,8 +1242,11 @@ const MOTIFS = {
       }
       return out;
     },
-    lines: (t, op) => {
-      const y = x => 672 + 62 * Math.sin(x / 118) + 26 * Math.sin(x / 47 + 1.1);
+    /* on the closer the wave runs low and flat: at full height it went straight
+       through "See you in a fortnight." (read off the 23 Dec proof) */
+    lines: (t, op, o) => {
+      const mid = o && o.low ? 772 : 672, k = o && o.low ? 0.3 : 1;
+      const y = x => mid + k * (62 * Math.sin(x / 118) + 26 * Math.sin(x / 47 + 1.1));
       const STEP = 60;
       let wave = '', steps = '', marks = '';
       for (let x = 0; x <= W; x += 6) wave += (x ? 'L' : 'M') + x + ',' + y(x).toFixed(1);
@@ -1285,7 +1288,7 @@ function base(t, o) {
     </defs>
     <rect width="${W}" height="${H}" fill="url(#lift)"/>
     ${MOTIFS[t.motif].dust(t, o)}
-    ${MOTIFS[t.motif].lines(t, o.orbitOpacity)}`;
+    ${MOTIFS[t.motif].lines(t, o.orbitOpacity, o)}`;
 }
 
 const VARIANTS = {
@@ -1315,7 +1318,7 @@ const VARIANTS = {
 
   /* the closer: warm, gold-lit, the hour ending well */
   closer: (t) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-    ${base(t, { seed: 99001, starCount: 150, orbitOpacity: 0.12 })}
+    ${base(t, { seed: 99001, starCount: 150, orbitOpacity: 0.12, low: true })}
     <ellipse cx="${W * 0.5}" cy="${H * 1.02}" rx="${W * 0.55}" ry="300"
              fill="${t.wash || t.accent2}" opacity="0.17" filter="url(#soft2)"/>
   </svg>`
