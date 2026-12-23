@@ -227,7 +227,7 @@ body.sb-xs .sb-dare { font-size:16px; }
 .sb-lrb { display:flex; gap:8px; } #stage .sb-lrb button { min-width:104px; margin:0; }
 .sb-lr .sb-crow { margin:0; }
 .tile.sb-tl2 { background:#FFF8D6; border-top-color:var(--grape); } .tile .sb-l2 { display:inline-block; margin:0 6px 2px 0; padding:0 7px; border-radius:7px; background:var(--grape); color:#fff; font-size:12px; font-weight:900; font-style:normal; vertical-align:middle; }
-.sb-zhim { position:absolute; top:0; bottom:0; width:0; border-left:3px dashed var(--grape); pointer-events:none; } .sb-zhim b { position:absolute; top:-2px; left:5px; padding:0 6px; border-radius:6px; background:var(--grape); color:#fff; font-size:11px; font-weight:900; font-style:normal; }
+.sb-zhim { position:absolute; top:0; bottom:0; width:0; border-left:3px dashed var(--grape); pointer-events:none; } .sb-zhim b { position:absolute; top:2px; left:5px; padding:0 6px; border-radius:6px; background:var(--grape); color:#fff; font-size:11px; font-weight:900; font-style:normal; }
 #stage .sb-blob.sb-his { background:#E8DAFA; }
 body.short .sb-xsay { font-size:15px; } body.short .sb-nbox { width:22px; height:24px; font-size:15px; } body.short #stage .sb-nb { font-size:17px; border-radius:9px 9px 5px 5px; }
 

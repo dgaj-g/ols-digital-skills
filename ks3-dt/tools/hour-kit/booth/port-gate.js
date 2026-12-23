@@ -7,7 +7,7 @@ const WANT = {
   'hour.html': '802b9a1aa5c1c736e86924c5d918864912b616ebcd965c23fa5d74953f804bc6',
   'hour/Nunito.ttf': 'bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207',
   'hour/engine.js': 'f6c6802bd9c513889945a57215577c7745c3c13ad49ae270ecd744c17e0ee5b6',
-  'hour/lesson.css': '2fbc0f5110c794e16f693efb82d2dcb2ba0699b8debfe93f07338eb986de451f',
+  'hour/lesson.css': '7d6d5d716185a2ae7ecb161052137d68323adc8c884b10bd992572dcd79049aa',
   'hour/lesson.js': 'fbd0790abe3a434e5824038eb022c4ff894452e779c4cfe22fbb96e31c3f61e5',
   'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
   'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',

@@ -94,7 +94,7 @@ const WANT = {
   'booth-samples': s => s.scr === 'bluff' && s.bl.ph === 'ready',   /* the rule, before any mystery sound */
   'booth-bits': s => s.scr === 'lev' && s.lv.ph === 'ready',
   'booth-size': s => s.scr === 'stick' && s.sk.ph === 'ready',
-  'booth-squeeze': s => s.scr === 'sq' && s.sq.ph === 'play' && !s.sq.zap.length && s.belt.n >= 3 && !s.belt.told,   /* the belt running, three sounds on it, nothing thrown away, no dotted line and nothing marked */
+  'booth-squeeze': s => s.scr === 'sq' && s.sq.ph === 'play' && !s.sq.zap.length && s.belt.n >= 3 && !s.belt.told && !s.belt.under,   /* the belt running, three sounds on it, nothing thrown away, no dotted line and nothing marked */
   'booth-more': s => s.scr === 'x-menu'
 };
 /* The belt alone: the counters above it show the Squeezer's percentage, and the line below it is a rule the end asks about. */
@@ -125,17 +125,22 @@ const CROP = { 'booth-squeeze': ['.sb-lane'] };
     }
     await page.screenshot({ path: file, clip });
     if (short) { await page.setViewport({ width: 1024, height: 768, deviceScaleFactor: 2 }); await sleep(500); }
-    const t = await state(); if (!WANT[name](t)) throw new Error(name + ': the screen changed under the shutter');
+    const t = await state(true); if (!WANT[name](t)) throw new Error(name + ': the screen changed under the shutter');
+    if (name === 'booth-squeeze') await fr.evaluate(() => { delete document.hidden; });
     const card = (await fr.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ').trim();
     shots[name] = { name, kind: 'app', chunkId: 'hour', selector: '#chunk-host iframe.see-frame', screen: t.scr, textSnippet: (await fr.evaluate(() => document.getElementById('job').innerText)).replace(/\s+/g, ' ').trim(), cardText: card, chunkHash, contentVersion };
     console.log('  took ' + name + ' on ' + t.scr + ' · ' + card.slice(0, 260));
   };
-  const state = async () => { const t = await st(fr); t.belt = await fr.evaluate(() => { const v = [...document.querySelectorAll('.sb-blob')].filter(e => e.offsetParent && e.getBoundingClientRect().left > document.querySelector('.sb-lane').getBoundingClientRect().left + 6); return { n: v.length, told: !!document.querySelector('.sb-stuck, .sb-his, .sb-leak') }; }); return t; };
+  /* the belt moves on every frame, so the page stops itself (as it does in a hidden tab) the moment three sounds stand clear of the dashed line; it carries on when the picture is taken */
+  await fr.evaluate(() => { const go = () => { const h = document.querySelector('.sb-zhim'), lane = document.querySelector('.sb-lane'); if (h && lane && !window.__took) { const x = h.getBoundingClientRect().left, l = lane.getBoundingClientRect().left + 6, v = [...document.querySelectorAll('.sb-blob')].filter(e => e.offsetParent && e.getBoundingClientRect().left > l);
+    if (v.length >= 3 && !document.querySelector('.sb-stuck, .sb-his, .sb-leak') && !v.some(e => { const q = e.getBoundingClientRect(); return q.left < x + 34 && q.right > x - 4; })) { window.__took = 1; Object.defineProperty(document, 'hidden', { value: true, configurable: true }); } } requestAnimationFrame(go); }; go(); });
+  const state = async after => { const t = await st(fr); t.belt = await fr.evaluate(after => { const v = [...document.querySelectorAll('.sb-blob')].filter(e => e.offsetParent && e.getBoundingClientRect().left > document.querySelector('.sb-lane').getBoundingClientRect().left + 6); return { n: v.length, told: !!document.querySelector('.sb-stuck, .sb-his, .sb-leak'), under: (() => { const h = document.querySelector('.sb-zhim'); if (!h) return false; const x = h.getBoundingClientRect().left; return v.some(e => { const q = e.getBoundingClientRect(); return q.left < x + 34 && q.right > x - 4; }); })() }; }, !!after); return t; };
   for (let k = 0; k < 6000 && Object.keys(shots).length < 5; k++) {
     const s = await state(), i = await info(fr);
     if (i.busy) { await sleep(120); continue; }
     for (const n of Object.keys(WANT)) if (!shots[n] && WANT[n](s)) await shoot(n);
     if (s.scr === 'x-menu') break;
+    if (s.scr === 'sq' && s.sq.ph === 'play' && !shots['booth-squeeze']) { await sleep(40); continue; }   /* nothing is thrown away until the picture is taken */
     const steps = await fr.evaluate(() => App.auto());
     if (!steps.length) { await sleep(120); continue; }
     for (const x of steps) { await act(page, fr, x).catch(() => 0); await sleep(20); }

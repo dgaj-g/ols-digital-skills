@@ -1687,7 +1687,7 @@ var DECKS = {
        "Each measurement is a sample, stored as a number.",
        "Too few numbers, and the sound comes out wrong."
       ],
-      "notes": "WHEN: once most of the class has fooled the sampler.\n\nSAY: read the three lines aloud. Do not explain them now. The games teach them one at a time."
+      "notes": "WHEN: once most of the class has fooled the sampler.\n\nSAY: here are three things you will find out today.\n\nTHEN: read the three lines aloud. Do not explain them now, because the games teach them one at a time."
      },
      {
       "kind": "bullets",
@@ -1717,7 +1717,7 @@ var DECKS = {
        "A high sound wiggles fast.",
        "Which needs more samples a second: a low drum or a high whistle?"
       ],
-      "notes": "WHERE THE CLASS IS: pupils have made a beat and are playing against Crusher, a made-up rival.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: each bid is a number of samples a second. Bid as low as you dare. If Crusher calls your bluff, your bid is played. If the sound comes out crushed, he wins the round.",
+      "notes": "WHERE THE CLASS IS: pupils have made a beat and are playing against Crusher, a made-up rival.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: each bid is a number of samples a second. Every bid must be lower than the last. If Crusher calls your bluff, the PC plays the sound at your bid. If it comes out crushed, he wins the round. If it sounds right, you win the round. You can call his bluff in the same way.",
       "shot": "booth-samples"
      },
      {
@@ -1753,7 +1753,7 @@ var DECKS = {
        "An MP3 is a compressed sound file.",
        "Which sounds could you throw away without anyone noticing?"
       ],
-      "notes": "WHERE THE CLASS IS: pupils who have finished Stack the stick.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: in Squeeze, click every sound no ear can hear. Do it before the Squeezer, a made-up rival, takes it. Leave the sounds people can hear. Three wrong clicks spoil your track. In the live show, the line is how much sound the internet can carry. When it is about to drop, shrink your stream.",
+      "notes": "WHERE THE CLASS IS: pupils who have finished Stack the stick.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: in Squeeze, click every sound no ear can hear. Do it before the Squeezer, a made-up rival, takes it. Leave the sounds people can hear. Three wrong clicks spoil your track. In the live show, the line on your screen shows how much sound the internet can carry. When it is about to drop, choose fewer samples, fewer bits or Mono. Your stream then stays under the line.",
       "shot": "booth-squeeze"
      }
     ]
@@ -1793,7 +1793,7 @@ var DECKS = {
        "Answer the five questions. Then say how it went and if you enjoyed it.",
        "Everything you did is saved."
       ],
-      "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: once the class has finished the questions, ask one pupil what the sample rate is. Ask another what happens to the file when each sample gets more bits."
+      "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved. If you have no button yet, play on.\n\nTHEN: once the class has finished the questions, ask one pupil what the sample rate is. Ask another what happens to the file when each sample gets more bits."
      }
     ]
    }
