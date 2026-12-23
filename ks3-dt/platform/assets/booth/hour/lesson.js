@@ -24,6 +24,7 @@
 
   /* ---------- canvas, clock and sound: nothing here is saved ---------- */
   var RT = { key: null, id: 0, step: null, cx: null, cy: null, t: 0, line: [], bad: 0, scr: '' }, KEY = null, AC = null, CUR = null, PL = null, WR = {};
+  var HD = '';   // the tune she has already heard at this number of samples (for the help card only)
   var Z = 1, AFT = null;   // Z: how far the stage is grown on a big screen (fit); AFT: the screen's draw step, run again when Z changes
   function cv(id) { var c = $(id); if (!c) return null; var r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1; c.width = Math.max(1, Math.round(r.width * d)); c.height = Math.max(1, Math.round(r.height * d)); var x = c.getContext('2d'); x.setTransform(d * Z, 0, 0, d * Z, 0, 0); return { c: c, x: x, W: r.width / Z, H: r.height / Z, r: r }; }
   function run(key, step) { RT.step = step; if (RT.key === key) return; RT.key = key; RT.t = 0; RT.scr = st.scr; var id = ++RT.id, last = performance.now(); (function loop(now) { if (id !== RT.id) return; var dt = Math.min(100, now - last); last = now; if (Shell.live()) RT.step(dt * Shell.SPEED); else toneOff(); requestAnimationFrame(loop); })(last); }
@@ -275,7 +276,7 @@
     h = say(f(T.info, { i: G.i + 1, of: songs.length, m: c.len, r: num(c.rate), b: c.bits, mb: mb.toFixed(1) }), 'sb-info') + row(lab(f(T.worth, { n: SK.stars[c.w] }), 'sb-sc')) +
       '<div class="sb-pad5">' + btn('up', T.up, 1) + btn('down', T.down, 1) + '<button class="ghost" data-act="rate"' + (c.rate === S.data.cd ? '' : ' disabled') + '>' + esc(T.rate) + '</button><button class="ghost" data-act="bits"' + (c.bits === S.data.songBits ? '' : ' disabled') + '>' + esc(T.bits) + '</button>' + btn('send', T.send, 0, 1) + '</div>' + cap(T.keys);
     var pl = E.stickPlan(G.S, { mins: c.len }, 'smart'), mv = !pl ? 'stuck' : c.w > pl.w ? (c.rate === S.data.cd ? 'rate' : 'bits') : c.lane !== pl.lane ? (c.lane > pl.lane ? 'up' : 'down') : 'send';
-    return mk('stick', 'play', { chip: o.chip, stage: two(hud() + pic(), h, 'sb-sk'), help: mv === 'send' && !G.i ? T.help.rate1 : T.help[mv], spot: sel(mv === 'stuck' ? 'send' : mv), spotTag: S.tagPress, acts: acts, after: after,
+    return mk('stick', 'play', { chip: o.chip, stage: two(hud() + pic(), h, 'sb-sk'), help: mv === 'send' && !G.i && c.w === 4 ? T.help.rate1 : T.help[mv], spot: sel(mv === 'stuck' ? 'send' : mv), spotTag: S.tagPress, acts: acts, after: after,
       auto: function () { return [sel(mv === 'stuck' || RT.bad ? 'send' : mv)]; } });
   }
   SCREENS.stick = function () { return stickScr(st.sk, { scr: 'stick', chip: 3, next: function () { go('sq'); } }); };
@@ -518,15 +519,15 @@
     info = row(lab(f(T.no, { i: G.i + 1, of: set.length })) + lab(f(T.card, { n: s.card }), 'sb-sc') + lab(f(T.uses, { r: num(s.rate), b: s.bits, c: s.ch === 1 ? T.one : T.two, k: E.kbps(s) })), 'sb-hud');
     if (ph === 'ready') return mk('rec', 'ready', { chip: 6, state: 'ready' + G.i, stage: kick(T.kick) + info + row(btn('rec', T.rec, 0, 1) + btn('back', X.back, 1)), acts: acts, after: after, auto: function () { return [sel('rec')]; } });
     if (ph === 'on') return mk('rec', 'on', { chip: 6, state: 'on', stage: info + '<p class="big sb-secs"' + (FAST ? ' data-act="tick"' : '') + ' id="secs">' + esc(G.t < E.RECBLIND || FAST ? f(T.secs, { s: G.t.toFixed(1) }) : T.blind) + '</p>' + row(btn('halt', T.stop, 0, 1)), acts: acts, after: after, auto: function () { return [G.t + 1 < lim ? '#secs' : sel('halt')]; } });
-    return mk('rec', 'res', { chip: 6, state: 'res' + (G.res.burst ? 'b' : G.res.win ? 'w' : 'l'), stage: info + say(G.res.burst ? f(T.burst, { l: num(lim) }) : f(T.ok, { s: G.t.toFixed(1), p: G.res.pct }), 'new ' + (G.res.burst ? 'sb-no' : '')) + say(f(T.him, { n: E.RECRIVAL[G.i] }), 'new') + say(G.res.win ? T.win : T.lose, 'new ' + (G.res.win ? 'sb-ok' : '')) + row(btn('go', T.nextR, 0, 1)), acts: acts, after: after, auto: function () { return [sel('go')]; } });
+    return mk('rec', 'res', { chip: 6, help: G.res.burst ? T.help.resBurst : T.help.res, state: 'res' + (G.res.burst ? 'b' : G.res.win ? 'w' : 'l'), stage: info + say(G.res.burst ? f(T.burst, { l: num(lim) }) : f(T.ok, { s: G.t.toFixed(1), p: G.res.pct }), 'new ' + (G.res.burst ? 'sb-no' : '')) + say(f(T.him, { n: E.RECRIVAL[G.i] }), 'new') + say(G.res.win ? T.win : T.lose, 'new ' + (G.res.win ? 'sb-ok' : '')) + row(btn('go', T.nextR, 0, 1)), acts: acts, after: after, auto: function () { return [sel('go')]; } });
   };
 
   /* name that tune: fewer samples, more points. The picture shows the pitch that really comes out. */
   function roll(c, t, rate) { var x = c.x, W = c.W, H = c.H, ns = E.tuneNotes(t), tot = 0, at = 0, out = ns.map(function (n) { tot += n.len; return Math.abs(n.f - Math.round(n.f / rate) * rate); }), lo = Math.min.apply(null, out), hi = Math.max.apply(null, out);
     x.clearRect(0, 0, W, H); x.fillStyle = COL.blue; ns.forEach(function (n, i) { var y = H - 10 - (hi > lo ? (out[i] - lo) / (hi - lo) : 0.5) * (H - 24); x.fillRect(at / tot * W + 1, y - 4, n.len / tot * W - 3, 8); at += n.len; }); }
   SCREENS['x-tune'] = function () {
-    var T = S.tune, G = xs('tune'), ph = G.ph, set = E.tuneSet(E.seedOf(Shell.who, 'tune', G.play)), q = set[Math.min(G.i, set.length - 1)], rate = E.TLADDER[G.step], top = G.step >= E.TLADDER.length - 1, acts, h;
-    acts = { play: function () { play(E.sampleAt(E.tuneBuf(E.tuneById(q.id)), E.RATE, rate), E.RATE, false, 'tune'); },
+    var T = S.tune, G = xs('tune'), ph = G.ph, set = E.tuneSet(E.seedOf(Shell.who, 'tune', G.play)), q = set[Math.min(G.i, set.length - 1)], rate = E.TLADDER[G.step], top = G.step >= E.TLADDER.length - 1, hk = G.play + '.' + G.i + '.' + G.step, acts, h;
+    acts = { play: function () { HD = hk; play(E.sampleAt(E.tuneBuf(E.tuneById(q.id)), E.RATE, rate), E.RATE, false, 'tune'); },
       more: function () { if (!top) { G.step++; snd('toggle'); hush(); } },
       name: function (a) { if (G.ph !== 'play') return; hush(); G.pick = a; G.got = E.tunePoints(G.step, a === q.id); G.score += G.got; G.ph = 'res'; snd(G.got ? 'ding' : 'buzz'); },
       go: function () { G.i++; if (G.i >= set.length) { G.ph = 'end'; G.fin = 1; G.best = Math.max(G.best || 0, G.score); snd(G.score > E.TUNE.record ? 'fanfare' : 'thud'); } else { G.ph = 'play'; G.step = 0; G.pick = ''; } },
@@ -535,9 +536,9 @@
     if (ph === 'end') return mk('tune', 'end', { chip: 6, stage: kick(T.kick) + big(f(T.end, { n: G.score, b: G.best || 0 }), 'new') + (G.score > E.TUNE.record ? row(lab(T.beat, 'sb-badge sb-won')) : '') + endRow(T.again, 'tune'), acts: acts, auto: function () { return [sel('back')]; } });
     h = row(lab(f(T.no, { i: G.i + 1, of: set.length })) + lab(f(T.score, { n: G.score }), 'sb-sc') + lab(f(T.rec, { n: E.TUNE.record })), 'sb-hud') + '<div class="sb-wave sb-roll">' + cvs('cv') + '</div>';
     if (ph === 'res') return mk('tune', 'res', { chip: 6, help: G.got ? T.help.resOk : T.help.res, state: 'res' + (G.got ? 'r' : 'w'), stage: h + say(G.got ? f(T.right, { p: G.got }) : f(T.wrong, { x: T.names[q.id] }), 'new ' + (G.got ? 'sb-ok' : 'sb-no')) + row(btn('go', T.nextT, 0, 1)), acts: acts, after: after, auto: function () { return [sel('go')]; } });
-    return mk('tune', 'play', { chip: 6, state: 'play' + G.step, stage: h + row(lab(f(T.at, { n: num(rate) })) + lab(f(T.worth, { p: E.TPOINTS[G.step] }), 'sb-sc') + btn('play', T.play, 1) + '<button class="ghost" data-act="more"' + (top ? ' disabled' : '') + '>' + esc(T.more) + '</button>', 'sb-tight') +
-      '<div class="sb-names" data-group="1">' + q.opts.map(function (id) { return '<button class="sm" data-act="name" data-arg="' + id + '">' + esc(T.names[id]) + '</button>'; }).join('') + '</div>', spot: '.sb-names', spotTag: S.tagChoose, acts: acts, after: after,
-      auto: function () { return G.i === 1 && G.step < 2 ? [sel('more')] : [sel('name', G.i === 2 ? q.opts.filter(function (x) { return x !== q.id; })[0] : q.id)]; } });
+    return mk('tune', 'play', { chip: 6, help: HD !== hk ? T.help.play : top ? T.help.top : T.help.heard, state: 'play' + G.step + (HD === hk ? 'h' : ''), stage: h + row(lab(f(T.at, { n: num(rate) })) + lab(f(T.worth, { p: E.TPOINTS[G.step] }), 'sb-sc') + btn('play', T.play, 1) + '<button class="ghost" data-act="more"' + (top ? ' disabled' : '') + '>' + esc(T.more) + '</button>', 'sb-tight') +
+      '<div class="sb-names" data-group="1">' + q.opts.map(function (id) { return '<button class="sm" data-act="name" data-arg="' + id + '">' + esc(T.names[id]) + '</button>'; }).join('') + '</div>', spot: HD === hk ? '.sb-names' : sel('play'), spotTag: HD === hk ? S.tagChoose : S.tagPress, acts: acts, after: after,
+      auto: function () { return HD !== hk ? [sel('play')] : G.i === 1 && G.step < 2 ? [sel('more')] : [sel('name', G.i === 2 ? q.opts.filter(function (x) { return x !== q.id; })[0] : q.id)]; } });
   };
 
   /* crush your beat: no score, just her own beat breaking */

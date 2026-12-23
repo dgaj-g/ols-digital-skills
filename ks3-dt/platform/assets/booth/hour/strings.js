@@ -78,7 +78,7 @@
 
     stick: {
       kick: 'Stack the stick',
-      job: { ready: 'Click Start. Then pack songs onto the stick for stars.', play: 'Halve a song to make it thinner. Then send it.', end: 'Read your result. Then choose a button.' },
+      job: { ready: 'Click Start. Then pack songs onto the stick for stars.', play: 'Pack each song. Halve it if it is too thick. Then send it.', end: 'Read your result. Then choose a button.' },
       help: { ready: ['Click Start.', 'Then songs slide in one at a time.', 'A halved song is thinner, so more songs fit.'], play: ['Up and Down move the song.', 'Halve the rate or the bits to thin it.', 'Click Send to drop it in.'],
         rate: ['A halved song is thinner, so more songs fit.', 'Click Halve the rate.', 'Then click Send ▶.'], rate1: ['A full-size song earns the most stars.', 'This first one fits. Click Send ▶.'], bits: ['This song still needs to be thinner.', 'Click Halve the bits.'], up: ['The best gap is higher up.', 'Click ▲ Up.'], down: ['The best gap is lower down.', 'Click ▼ Down.'],
         send: ['This song is lined up with a good gap.', 'Click Send ▶.'], stuck: ['No gap is left for this song.', 'Click Send ▶.'], end: ['Read how many stars you packed.', 'Click Next.', 'Or click Pack it again to beat your stars.'], endx: 'New songs give you a new chance at more stars.' },
@@ -109,7 +109,7 @@
       win: 'You squeezed out {n}%. The Squeezer: {r}%. You win.', draw: 'You squeezed out {n}%. The Squeezer: {r}%. A draw.', lose: 'You squeezed out {n}%. The Squeezer: {r}%. He wins.',
       spoil: '{n} listeners noticed. The mix is spoiled.',
       fact1: 'An ear cannot hear below {lo} Hz or above {hi} Hz.', fact2: 'An ear also misses a quiet sound hidden under a loud one.',
-      fact3: 'Throwing those away is called compression. An MP3 is about {x} times smaller.',
+      fact3: 'Throwing away sounds nobody hears is called compression. An MP3 is about {x} times smaller.',
       saved: 'Saved as track.mp3.', tagMask: 'Click the ringed one', next: 'Next', again: 'Squeeze again', full: 'Hear the full track', mine: 'Hear the MP3'
     },
     live: {
@@ -185,7 +185,7 @@
     rec: {
       kick: 'Hold REC',
       job: { ready: 'Work out when the card is full. Then click REC.', on: 'Click STOP just before the card is full.', res: 'See how full the card is. Then click Carry on.', end: 'Read your score. Then choose a button.' },
-      help: { ready: ['Divide the card size by KB a second.', 'That is how many seconds it holds.', 'Click REC.'], on: ['Divide the card size by KB a second.', 'The clock hides. Count the seconds in your head.', 'Click STOP just before the card is full.'], res: ['See how close you stopped.', 'Click Carry on.'], end: ['Click Play again for new recorders.', 'Or click Back to More to try.'] },
+      help: { ready: ['Divide the card size by KB a second.', 'That is how many seconds it holds.', 'Click REC.'], on: ['Divide the card size by KB a second.', 'The clock hides. Count the seconds in your head.', 'Click STOP just before the card is full.'], res: ['See how close you stopped.', 'Click Carry on.'], resBurst: ['You did not stop before the card was full.', 'Click Carry on.', 'Next time, click STOP a little sooner.'], end: ['Click Play again for new recorders.', 'Or click Back to More to try.'] },
       card: 'Card: {n} KB', uses: '{r} samples × {b} bits × {c} = {k} KB a second', one: '1 speaker', two: '2 speakers',
       rec: 'REC', stop: 'STOP', secs: '{s} seconds', blind: 'Keep counting…', no: 'Recorder {i} of {of}',
       ok: 'Stopped at {s} seconds. The card is {p}% full.', burst: 'The card filled at {l} seconds. The recording is lost.',
@@ -196,7 +196,7 @@
     tune: {
       kick: 'Name that tune',
       job: { play: 'Name the tune. Fewer samples score more points.', res: 'See the answer. Then click Carry on.', end: 'Read your score. Then choose a button.' },
-      help: { play: ['Click Play it to hear and see it.', 'Know it? Click its name.', 'Not sure? Click More samples first.'], res: ['Read which tune it was.', 'Click Carry on.'], resOk: ['You named the tune. See your points.', 'Click Carry on.'], end: ['Click Play again for new tunes.', 'Or click Back to More to try.'] },
+      help: { play: ['Click Play it to hear the tune.', 'Then pick its name below.'], heard: ['Know the tune? Click its name.', 'Not sure? Click More samples, then Play it.'], top: ['Know the tune? Click its name.', 'Not sure? Click Play it again.'], res: ['Read which tune it was.', 'Click Carry on.'], resOk: ['You named the tune. See your points.', 'Click Carry on.'], end: ['Click Play again for new tunes.', 'Or click Back to More to try.'] },
       names: { twinkle: 'Twinkle, Twinkle, Little Star', jingle: 'Jingle Bells', mary: 'Mary Had a Little Lamb', frere: 'Frère Jacques', london: 'London Bridge', macdonald: 'Old MacDonald' },
       at: '{n} samples a second', worth: 'A right answer now: {p} points', play: 'Play it', more: 'More samples',
       right: 'Right: {p} points.', wrong: 'No. It was {x}. No points.', no: 'Tune {i} of {of}', score: 'Points: {n}', rec: 'Booth record: {n}',
