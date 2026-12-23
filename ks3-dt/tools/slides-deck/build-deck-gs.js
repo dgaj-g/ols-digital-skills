@@ -250,7 +250,7 @@ function bullets_(slide, d, arr, top, size) {
     dot.getBorder().setTransparent();
     var lines = lineCount_(arr[i], W - 66 - 44, sz);
     var t = text_(slide, tie_(arr[i]), 66, y - 2, W - 66 - 44, Math.max(40, lines * LH + 10),
-      { size: sz, color: '#FFFFFF', font: th.body, spacing: 108 });
+      { size: sz, color: th.text, font: th.body, spacing: 108 });
     y += Math.max(LH + 11, lines * LH + 12);
   }
   return y;
@@ -334,7 +334,7 @@ function slideTitle_(slide, d, s) {
       { size: 9.5, bold: true, color: th.accent2, font: th.body, align: SlidesApp.ParagraphAlignment.CENTER });
   }
   text_(slide, s.heading, 44, 130, W - 88, 70,
-    { size: 40, bold: true, color: '#FFFFFF', font: th.display, align: SlidesApp.ParagraphAlignment.CENTER });
+    { size: 40, bold: true, color: th.text, font: th.display, align: SlidesApp.ParagraphAlignment.CENTER });
   if (s.sub) {
     text_(slide, tie_(s.sub), 44, 248, W - 88, 40,
       { size: 13, color: th.dim, font: th.body, align: SlidesApp.ParagraphAlignment.CENTER });
@@ -346,7 +346,7 @@ function slideObjectives_(slide, d, s) {
   bgImage_(slide, d, s.bg || 'section');
   kicker_(slide, d, lessonKicker_(d));
   text_(slide, s.heading, 44, 52, W - 88, 34,
-    { size: 27, bold: true, color: '#FFFFFF', font: th.display });
+    { size: 27, bold: true, color: th.text, font: th.display });
   bullets_(slide, d, s.bullets || [], headFloor_(s.heading, W - 88, 27, 52, 108), 13.5);
 }
 
@@ -355,7 +355,7 @@ function slideBullets_(slide, d, s, label) {
   bgImage_(slide, d, s.bg || 'section');
   kicker_(slide, d, label);
   text_(slide, s.heading, 44, 52, W - 88, 32,
-    { size: 25, bold: true, color: '#FFFFFF', font: th.display });
+    { size: 25, bold: true, color: th.text, font: th.display });
   var hasShot = !!s.shot;
   var arr = s.bullets || [];
   var top = headFloor_(s.heading, W - 88, 25, 52, 104);
@@ -369,7 +369,7 @@ function slideBullets_(slide, d, s, label) {
       dot.getBorder().setTransparent();
       var bl = lineCount_(arr[i], 330, fit.size);
       text_(slide, tie_(arr[i]), 62, y - 2, 330, Math.max(40, bl * fit.lh + 10),
-        { size: fit.size, color: '#FFFFFF', font: th.body, spacing: 106 });
+        { size: fit.size, color: th.text, font: th.body, spacing: 106 });
       y += Math.max(fit.lh + 11, bl * fit.lh + 12);
     }
     try {
@@ -390,9 +390,9 @@ function slideStep_(slide, d, s, label) {
   bgImage_(slide, d, s.bg || 'section');
   kicker_(slide, d, label);
   text_(slide, s.heading, 44, 52, W - 88, 30,
-    { size: 21, bold: true, color: '#FFFFFF', font: th.display });
+    { size: 21, bold: true, color: th.text, font: th.display });
   text_(slide, tie_(s.text || ''), 44, 96, 300, H - 130,
-    { size: 12.5, color: '#FFFFFF', font: th.body, spacing: 112 });
+    { size: 12.5, color: th.text, font: th.body, spacing: 112 });
   var c = CONSENT[s.img];
   if (c) {
     var blob = Utilities.newBlob(Utilities.base64Decode(c.b64), c.mime, s.img + '.png');
@@ -422,7 +422,7 @@ function slideStop_(slide, d, s, label) {
     n.getText().getTextStyle().setBold(true);
   }
   text_(slide, s.heading, s.beacon ? 100 : 44, 50, W - (s.beacon ? 100 : 44) - 44, 34,
-    { size: 24, bold: true, color: '#FFFFFF', font: th.display });
+    { size: 24, bold: true, color: th.text, font: th.display });
   var arr = s.bullets || [];
   var top = headFloor_(s.heading, W - (s.beacon ? 100 : 44) - 44, 24, 50, 104);
   var y = top;
@@ -436,7 +436,7 @@ function slideStop_(slide, d, s, label) {
     dot.getBorder().setTransparent();
     var sl = lineCount_(arr[i], W - 62 - 44, fit.size);
     text_(slide, tie_(arr[i]), 62, y - 2, W - 62 - 44, Math.max(36, sl * fit.lh + 10),
-      { size: fit.size, color: '#FFFFFF', font: th.body, spacing: 106 });
+      { size: fit.size, color: th.text, font: th.body, spacing: 106 });
     y += Math.max(fit.lh + 11, sl * fit.lh + 11);
   }
   shots_(slide, d, s.shots, Math.max(y + 8, 214), H - Math.max(y + 8, 214) - 26);
@@ -447,7 +447,7 @@ function slideCloser_(slide, d, s, label) {
   bgImage_(slide, d, s.bg || 'closer');
   kicker_(slide, d, label);
   text_(slide, s.heading, 44, 92, W - 88, 44,
-    { size: 34, bold: true, color: '#FFFFFF', font: th.display,
+    { size: 34, bold: true, color: th.text, font: th.display,
       align: SlidesApp.ParagraphAlignment.CENTER });
   /* THE CENTRED 500pt BOX. Each line is measured before anything is placed, so
      a wrapped bullet takes the room it actually needs and the block sits
@@ -474,7 +474,7 @@ function slideCloser_(slide, d, s, label) {
   var y = Math.max(BAND_TOP, BAND_TOP + ((BAND_BOTTOM - BAND_TOP) - total) / 2);
   for (var i = 0; i < arr.length; i++) {
     text_(slide, tie_(arr[i]), 110, y, BOX, heights[i] + 6,
-      { size: SZ, color: '#FFFFFF', font: th.body,
+      { size: SZ, color: th.text, font: th.body,
         align: SlidesApp.ParagraphAlignment.CENTER });
     y += heights[i] + GAP;
   }

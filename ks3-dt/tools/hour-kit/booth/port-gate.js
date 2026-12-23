@@ -1,0 +1,25 @@
+/* J1 L9 Sound Booth — PORT gate (SPEC section 9 test 1): the nine lesson files served to pupils
+   match the design window's SHA-256 list (SPEC section 12). Control: one byte changed must fail.
+   Run: node ks3-dt/tools/hour-kit/booth/port-gate.js */
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const A = path.join(__dirname, '..', '..', '..', 'platform', 'assets', 'booth');
+const WANT = {
+  'hour.html': '802b9a1aa5c1c736e86924c5d918864912b616ebcd965c23fa5d74953f804bc6',
+  'hour/Nunito.ttf': 'bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207',
+  'hour/engine.js': 'f6c6802bd9c513889945a57215577c7745c3c13ad49ae270ecd744c17e0ee5b6',
+  'hour/lesson.css': '2fbc0f5110c794e16f693efb82d2dcb2ba0699b8debfe93f07338eb986de451f',
+  'hour/lesson.js': 'fbd0790abe3a434e5824038eb022c4ff894452e779c4cfe22fbb96e31c3f61e5',
+  'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
+  'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
+  'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
+  'hour/strings.js': '8257f225e351fa10ab6344905d2c961cf33c418d84a7334b190ee57295a8c42f'
+};
+const sha = b => crypto.createHash('sha256').update(b).digest('hex');
+let bad = [];
+for (const f in WANT) { const p = path.join(A, f); if (!fs.existsSync(p) || sha(fs.readFileSync(p)) !== WANT[f]) bad.push(f); }
+const extra = fs.readdirSync(path.join(A, 'hour')).filter(f => !WANT['hour/' + f]);
+const ctl = Buffer.from(fs.readFileSync(path.join(A, 'hour', 'strings.js'))); ctl[100] ^= 1;
+const ctlFails = sha(ctl) !== WANT['hour/strings.js'];
+console.log((bad.length || extra.length ? 'FAIL' : 'PASS') + ' P1 nine ported files match SPEC section 12' + (bad.length ? ' — differ: ' + bad.join(', ') : '') + (extra.length ? ' — unlisted: ' + extra.join(', ') : ''));
+console.log((ctlFails ? 'PASS' : 'FAIL') + ' P1 control (strings.js with one byte changed) is caught');
+process.exit(bad.length || extra.length || !ctlFails ? 1 : 0);

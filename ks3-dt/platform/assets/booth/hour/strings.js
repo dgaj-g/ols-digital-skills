@@ -1,0 +1,243 @@
+/* J1 Lesson 9, Sound Booth: every word a pupil reads, and every outside figure. Judgements live in engine.js. */
+(function (g) {
+  g.STRINGS = {
+    title: 'Sound Booth',
+    helpBtn: 'Stuck? Show me', helpBack: 'Got it', helpHow: 'What to do', jobLead: 'Your job now: ',
+    chips: ['Start', 'Samples', 'Bits', 'File size', 'Squeeze', 'Live show', 'More to try', 'End questions'],
+    endBtn: 'Go to the end questions', endDone: 'See your result',
+    helpStuck: 'Still stuck? Ask the person beside you. Then put your hand up.',
+    clickB: 'Click {b}.', tagChoose: 'Choose one', tagPress: 'Click this', tagMove: 'Move the mouse here', tagLook: 'Look here', tagGrid: 'Click squares here',
+    next: 'Next', start: 'Start',
+    /* outside facts: each has a line in SOURCES.md */
+    data: { cd: 44100, mp3: 10, earLo: 20, earHi: 20000, songBits: 16 },
+    names: { kick: 'Drum', clap: 'Clap', bass: 'Bass', bell: 'Bell', hat: 'Hi-hat' },
+    hz: '{n} Hz',
+
+    hook: {
+      kick: 'Fool the sampler',
+      job: { ready: 'Click Start. Then move the mouse up and down.', draw: 'Move the mouse up and down to draw your tune.', res: 'See how wrong its copy is. Then choose a button.' },
+      help: { ready: ['Click Start.', 'Then move the mouse up and down, fast.'], draw: ['Move the mouse up and down here.', 'Up is a high note. Wiggle fast.'], res: ['The dashed line is its copy.', 'Click Go again to try once more.', 'Fast wiggles slip between its numbers.'], res1: ['The dashed line is its copy.', 'Click the ringed button to give it more numbers.', 'It then copies your same tune again.'], last: ['The dashed line is its copy.', 'Click Next.', 'Or click Try to fool this one.'] },
+      say: 'The sampler keeps only {n} numbers of your tune. Make its copy over {need}% wrong.',
+      start: 'Start', left: '{s} seconds left', pen: 'Your tune', keeps: 'It keeps {n} numbers', key: 'Blue: your tune. Orange dots: the numbers it kept. Dashed: its copy.',
+      won: 'You fooled it.', lost: 'It copied you almost perfectly.', pct: 'Its copy is {p}% wrong. You needed over {need}%.', tip: 'Wiggle faster next time.',
+      same0: 'Same tune, {n} numbers: caught!', same1: 'Same tune, {n} numbers: still fooled!',
+      hearMine: 'Hear mine', hearCopy: 'Hear its copy', again: 'Go again', more: 'Give it {n} numbers', dare: 'Try to fool this one',
+      end1: '{a} numbers: {pa}% wrong. {b} numbers: {pb}% wrong.',
+      cd: 'A CD takes {cd} numbers a second. No hand keeps up.', next: 'Next'
+    },
+
+
+    about: {
+      kick: 'What today is about', big: 'Sound is stored as numbers. Too few, and it breaks.',
+      say: 'Can your live show keep over {n} listeners?',
+      job: 'Read this. Then click Make my beat.', help: ['Read the two lines.', 'Click Make my beat.'], btn: 'Make my beat'
+    },
+
+    beat: {
+      kick: 'Your beat',
+      job: { few: 'Click squares to build your beat. Use at least 3 sounds.', ok: 'Play your beat. Change it if you like.' },
+      help: { few: ['Click squares in the grid.', 'Use at least 3 different sounds.'], ok: ['Click This is my beat to keep it.', 'Or click Play my beat first to hear it.'] },
+      say: 'Each square plays a sound. This beat is yours all lesson.',
+      play: 'Play my beat', stop: 'Stop', keep: 'This is my beat', need: 'Use at least {n} sounds. You have used {k}.',
+      stored: 'Stored as {r} samples a second: {kb} KB for {s} seconds.', wave: 'Your beat as a wave'
+    },
+
+    bluff: {
+      kick: 'Call his bluff', him: 'Crusher',
+      job: { ready: 'Read the rule. Then click Start.', open: 'You bid first. Pick the fewest samples that still play it.', bid: 'Bid lower than Crusher, or call his bluff.', wait: 'Crusher is thinking. Watch what he does.', rev: 'See what came out. Click Carry on.', end: 'Read the result. Then choose a button.' },
+      help: { floor: ['Crusher bid the lowest number there is.', 'Click Call it: make him play.'], ready: ['Read the rule.', 'Click Start.'], open: ['Guess the mystery pitch from the named strips.', 'Samples must be more than double that pitch.', 'Click a number of samples.'], bid: ['Guess the mystery pitch from the named strips.', 'Samples must be more than double that pitch.', 'Bid lower if that is safe. If not, call it.'], openK: ['Read the pitch of your highest sound.', 'Samples must be more than double that pitch.', 'Click a number of samples.'], bidK: ['Read the pitch of your highest sound.', 'Samples must be more than double that pitch.', 'Bid lower if that is safe. If not, call it.'], wait: ['Crusher is deciding: bid lower, or call you.', 'Watch his card. You click nothing yet.'], rev: ['The green line kept its shape: enough samples.', 'Click Carry on.'], revBad: ['The red line lost its shape: too few samples.', 'Click Carry on.'], revS: ['The clock ran out before you bid.', 'Click Carry on.'], end: ['Read who took the match.', 'Click Next.', 'Or click Play Crusher again for new sounds.'], endX: ['Click Play Crusher again for new sounds.', 'Or click Back to More to try.'] },
+      rule: 'A called bid is played. If it sounds crushed, the bidder loses.',
+      rule2: '{n} rounds. The last scores {k} points.',
+      strips: 'Tighter waves mean a higher pitch.',
+      round: 'Round {i} of {n}', score: 'You {a} · Crusher {b}', worth: 'This round: {n} points', myst: 'Mystery sound', q: '? Hz',
+      his: '"I can play it at {n} samples a second."', under: '"Too easy. I can play it at {n}."',
+      openSay: 'You bid first. How few samples a second can still play it?', mine: 'You: "I can play it at {n} samples a second."',
+      call: 'Call it: make him play', hear: 'Hear it', clock: 'Time to bid',
+      react: { heOops: '"I call your bluff\u2026 oh no."', heGot: '"I call your bluff. Crushed!"', heTrue: '"You called me. I was telling the truth."', heCaught: '"You called me. I was bluffing!"', slow: '"Too slow. That round is mine."' },
+      ok: 'It survived: {hz} Hz in, {hz} Hz out.', bad: 'Crushed: {hz} Hz in, a {out} Hz wobble out.',
+      need: '{name}: {hz} Hz. It needs over {n} samples a second.', why: 'That is more than double its pitch.',
+      win: 'You: +{n}', lose: 'Crusher: +{n}', nextR: 'Carry on',
+      endWin: 'You beat Crusher {a} to {b}.', endLose: 'Crusher wins {b} to {a}.',
+      fact: 'High sounds need the most samples. Fewer samples make a smaller file.',
+      again: 'Play Crusher again', next: 'Next',
+      names: { mine: 'Your highest sound', whistle: 'Whistle', triangle: 'Triangle', bird: 'Bird call', flute: 'Flute', squeak: 'Door squeak', hum: 'Low hum', siren: 'Siren', buzz: 'Buzzer' }
+    },
+
+    lev: {
+      kick: 'Hold the levels',
+      job: { ready: 'Click Start. Then catch each sample on its nearest level.', play: 'Move the mouse up and down. Catch each dot on its level.', res: 'Read how many levels you held. Then choose a button.' },
+      help: { ready: ['Click Start.', 'Then the mouse lifts and lowers a pink catcher.', 'Crusher plays beside you with a grey catcher.'], play: ['Move the mouse up and down here.', 'The pink square is your catcher.', 'Park it on the line nearest each dot.'], more: ['The levels have doubled. The lines are closer.', 'Move the mouse up and down here.', 'Park the pink catcher on the line nearest each dot.'],
+        res: ['Read how many levels you held.', 'Click Next.', 'Or try again to hold more levels.'], res0: ['The ringed button starts you where you crashed.', 'Click it to hold more levels.', 'Or click Next.'], resX: ['The ringed button starts you where you crashed.', 'Click it to hold more levels.', 'Or click Back to More to try.'], resXw: ['You held every level.', 'Click Try again for a new go.', 'Or click Back to More to try.'] },
+      say: 'Each sample must sit on a level. Outlast Crusher\u2019s grey catcher.',
+      start: 'Start', hud: '{b} bits = {l} levels', hud1: '{b} bit = {l} levels', lives: 'Lives', held: 'Held: {n} levels', ghost: 'Crusher', gout: 'Crusher is out',
+      flash: '{l} levels', crash: 'The take crashed at {l} levels.',
+      res: 'You held {l} levels. That is {b} bits for each sample.', res0: 'You held no levels this time. Try that stage again.',
+      beat: 'You outlasted Crusher.', under: 'Crusher held {n} levels.', song: 'A real song uses {b} bits: {l} levels.',
+      again: 'Try again', againAt: 'Try {l} levels again', next: 'Next', keys: 'Keys: ↑ and ↓ also move the catcher.'
+    },
+
+    stick: {
+      kick: 'Stack the stick',
+      job: { ready: 'Click Start. Then pack songs onto the stick for stars.', play: 'Halve a song to make it thinner. Then send it.', end: 'Read your result. Then choose a button.' },
+      help: { ready: ['Click Start.', 'Then songs slide in one at a time.', 'A halved song is thinner, so more songs fit.'], play: ['Up and Down move the song.', 'Halve the rate or the bits to thin it.', 'Click Send to drop it in.'],
+        rate: ['A halved song is thinner, so more songs fit.', 'Click Halve the rate.', 'Then click Send ▶.'], rate1: ['A full-size song earns the most stars.', 'This first one fits. Click Send ▶.'], bits: ['This song still needs to be thinner.', 'Click Halve the bits.'], up: ['The best gap is higher up.', 'Click ▲ Up.'], down: ['The best gap is lower down.', 'Click ▼ Down.'],
+        send: ['This song is lined up with a good gap.', 'Click Send ▶.'], stuck: ['No gap is left for this song.', 'Click Send ▶.'], end: ['Read how many stars you packed.', 'Click Next.', 'Or click Pack it again to beat your stars.'], endx: 'New songs give you a new chance at more stars.' },
+      say: 'A full-size song earns {a} stars. A halved song fits better but earns fewer.',
+      start: 'Start', up: '▲ Up', down: '▼ Down', rate: 'Halve the rate', bits: 'Halve the bits', send: 'Send ▶',
+      info: 'Song {i} of {of}: {m} min, {r} samples a second, {b} bits: {mb} MB.',
+      stars: 'Stars: {n}', rec: 'Booth record: {n}', come: 'Songs to come: {k}', label: 'STICK · {mb} MB', worth: 'This song now: {n} stars',
+      full: 'A song got stuck. {k} songs never got on.', all: 'All {n} songs are on.', used: 'You used {a} MB of {b} MB.',
+      beat: 'You beat the booth record.',
+      fact: 'File size = samples a second × bits a sample × seconds.', fact2: 'Halve one and the file halves.',
+      again: 'Pack it again: new songs', next: 'Next', keys: 'Keys: ↑ ↓ R B Space'
+    },
+
+    sq: {
+      kick: 'Squeeze it', him: 'The Squeezer',
+      job: { ready: 'Read the rules. Then click Start.', play: 'Click every sound no ear can hear. Leave the rest.', end: 'Read your result. Click Next, or squeeze again.', endX: 'Read your result. Then choose a button.', saved: 'Hear both tracks. Then click Next.' },
+      help: { ready: ['Read the two rules on the screen.', 'Sounds will slide towards your file.', 'Click Start.'], wait: ['The next sound is about to slide in.', 'Watch the left of the belt.'],
+        high: ['The ringed sound is above {hi} Hz.', 'No ear can hear it. Click it.'], low: ['The ringed sound is below {lo} Hz.', 'No ear can hear it. Click it.'],
+        mask: ['A dotted line joins the ringed sound to another.', 'That loud sound hides it. Click the ringed sound.'],
+        keep: ['The ringed sound is between {lo} and {hi} Hz.', 'Ears hear it. Let it go by.'], quiet: ['The ringed sound is tiny, but it plays alone.', 'Ears hear it. Let it go by.'],
+        end: ['Read who squeezed out more.', 'Click Next.', 'Or click Squeeze again for a new mix.'], endX: ['Read who squeezed out more.', 'Click Squeeze again for a new mix.', 'Or click Back to More to try.'], saved: ['Hear the full track and the MP3 if you like.', 'Then click the ringed Next button.'] },
+      say1: 'Ears hear {lo} to {hi} Hz.', say2: 'Tiny sounds stuck to loud ones hide.', open: 'Squeeze out more than the Squeezer.', heMiss: 'The Squeezer missed that one.', his: 'His',
+      layers: { air: 'Hiss from the lights', echo: 'Faint echo', rumble: 'Rumble from the road', shaker: 'Quiet shaker' },
+      short: { air: 'Whistle', whistle: 'Whistle', rumble: 'Rumble', hum: 'Rumble', echo: 'Echo', shaker: 'Echo' },
+      hz: '{n} Hz', file: 'YOUR FILE', rule: 'Ears hear {lo} Hz to {hi} Hz only.',
+      out: 'Squeezed out: {n}%', rivalNow: 'The Squeezer: {n}%', you: 'You: {n}%', seen: 'Noticed: {n} of {of}', left: 'Sounds to come: {n}',
+      oops: '"Where did the {x} go?" A listener noticed.', leak: 'A sound no ear can hear got into your file.', gone: 'Gone. Nobody will miss it.',
+      win: 'You squeezed out {n}%. The Squeezer: {r}%. You win.', draw: 'You squeezed out {n}%. The Squeezer: {r}%. A draw.', lose: 'You squeezed out {n}%. The Squeezer: {r}%. He wins.',
+      spoil: '{n} listeners noticed. The mix is spoiled.',
+      fact1: 'An ear cannot hear below {lo} Hz or above {hi} Hz.', fact2: 'An ear also misses a quiet sound hidden under a loud one.',
+      fact3: 'Throwing those away is called compression. An MP3 is about {x} times smaller.',
+      saved: 'Saved as track.mp3.', tagMask: 'Click the ringed one', next: 'Next', again: 'Squeeze again', full: 'Hear the full track', mine: 'Hear the MP3'
+    },
+    live: {
+      kick: 'Live show',
+      job: { intro: 'Read this. Then click Go live.', play: 'Keep your stream smaller than the line. Keep your listeners.', end: 'Read your result. Then choose a button.' },
+      help: { intro: ['Keep your stream smaller than the line.', 'Each cut you make costs listeners.', 'Click Go live.'], play: ['Your stream is bigger than the line.', 'Click a lower number, or click Mono.'], playWarn: ['The line is about to drop.', 'Shrink your stream before it does.', 'Click a lower number, or click Mono.'], playTop: ['Your stream fits the line. Nobody is leaving.', 'Change nothing until the line drops.'], playHold: ['Your stream fits. The line has no room.', 'Change nothing until the line changes.'], playCut: ['The line has room for a bigger stream.', 'Put back one setting you cut.'], end: ['Read how many listeners you kept.', 'Click See my results.', 'Or click Run the show again to beat it.'], endX: ['Click Run the show again to beat it.', 'Or click Back to More to try.'] },
+      intro1: 'The line keeps changing. A stream bigger than it stutters.',
+      intro3: "Every cut costs listeners. Last week's show kept {n}.", band: 'The booth band plays any sound you left out.',
+      go: 'Go live', line: 'Line: {n} KB a second', stream: 'Your stream: {n} KB a second', drops: 'Line drops to {n} KB. Seconds left: {s}', rises: 'Line rises to {n} KB. Seconds left: {s}', steady: 'Line steady',
+      rateL: 'Samples a second', bitsL: 'Bits', chL: 'Speakers', stereo: 'Stereo', mono: 'Mono', clock: 'Show time', gone: 'gone', crackle: 'crackle',
+      listening: 'Listening: {n}', last: 'Last week: {n}',
+      stut: 'STUTTER! Your stream is bigger than the line.', lost: 'Somebody left: their favourite sound has gone.', crunch: 'Somebody left: they hate the crackle of 8 bits.', flat: 'Somebody left: they wanted stereo.', hold: 'Nobody is leaving. Hold it there.', soon: 'The line is about to drop. Shrink your stream.', leakUp: 'Unhappy listeners keep leaving. Put back a setting you cut.', leakHold: 'Unhappy listeners keep leaving. The line has no room yet.',
+      key: ['Listening', 'Unhappy', 'Left on a stutter', 'Lost their sound', 'Hates crackle', 'Wants stereo'],
+      win: "{n} still listening. You beat last week's {r}.", draw: "{n} still listening. Level with last week.", lose: "{n} still listening. Last week kept {r}.",
+      left: ['Stutter: {n}', 'Lost sound: {n}', 'Crackle: {n}', 'No stereo: {n}'], fact: 'Fewer samples, bits or speakers shrink the stream.',
+      again: 'Run the show again', next: 'See my results', nextX: 'Back to More to try'
+    },
+
+    out: {
+      kick: 'Your booth results', job: 'Read your results. Then click See more to try.', help: ['These are your scores.', 'Click See more to try.'],
+      lines: { fool: "The sampler's copy: {n}% wrong", bluff: 'Against Crusher: {a} to {b}', lev: 'Levels held: {n}', stick: 'Stars on the stick: {n}', sq: 'Squeezed: {n}% smaller', live: 'Live show: {n} listeners' },
+      say: 'You can beat every one of these in More to try.', btn: 'See more to try'
+    },
+
+    x: {
+      job: 'Click any game. Can you win all {of} discs?', count: 'Discs won: {n} of {of}',
+      help: ['Each game has a bronze, silver and gold disc.', 'Finish one go to win its bronze disc.', 'Its tile shows the score for the next disc.'], helpNext: 'Click the marked game. It has a disc to win.', helpAll: 'You hold every disc. Click any game again.',
+      back: 'Back to More to try', l2: 'Level 2', silver: 'Silver: {g}', gold: 'Gold: {g}', all: 'All three discs won',
+      goal: { samp: '{n} samples', nums: '{n} numbers', lr: '{n} right', rec: '{n} recorders', tune: '{n} points', remix: '{n} dares', lev: '{n} levels', stick: '{n} stars', live: '{n} listeners', sqz: '{n}% out' },
+      beat: { lr: 'beat Crusher', sqz: 'beat the Squeezer' },
+      tiles: [
+        { id: 'samp', t: 'Be the sampler', d: 'Catch every sample on the beat.' },
+        { id: 'nums', t: 'Number tune', d: 'A tune is a list. Remember it.' },
+        { id: 'lr', t: 'Left or right?', d: 'Call the channel before Crusher.' },
+        { id: 'rec', t: 'Hold REC', d: 'Stop just before the card is full.' },
+        { id: 'tune', t: 'Name that tune', d: 'Guess it from the fewest samples.' },
+        { id: 'remix', t: 'Crush your beat', d: 'Beat the dares against the clock.' },
+        { id: 'lev', l2: 1, t: 'Hold more levels', d: 'Starts with more levels to hold.' },
+        { id: 'stick', l2: 1, t: 'Pack it faster', d: 'The songs fall faster.' },
+        { id: 'live', l2: 1, t: 'Storm night', d: 'The line changes faster.' },
+        { id: 'sqz', l2: 1, t: 'Squeeze it faster', d: 'The sounds slide faster.' }
+      ]
+    },
+
+    samp: {
+      kick: 'Be the sampler',
+      job: { ready: 'Read the rules. Then click Start.', play: 'Press Space as each dot touches the pink line.', end: 'Read your score. Then choose a button.' },
+      help: { ready: ['Dots ride the wave towards the pink line.', 'You catch each dot as it touches the line.', 'Click Start.'], play: ['Watch the next dot ride the wave.', 'Press Space as it touches the pink line.', 'Or click Sample.'], lost: ['A press away from a dot costs a life.', 'Click Sample as a dot touches the pink line.'], end: ['Click Play again to catch more samples.', 'Or click Back to More to try.'] },
+      say1: 'You are the sampler.', say2: 'Press Space as each dot touches the pink line.', say3: 'Crusher caught {n}. Beat him.',
+      btn: 'Sample', keys: 'Key: Space', got: 'Caught: {n}', lives: 'Lives', rate: '{n} samples a second', him: 'Crusher: {n}', himOut: 'Crusher jammed at {n}',
+      up: 'Faster now: {n} samples a second.', miss: 'A dot got past you.', early: 'No dot was on the line.',
+      win: 'You caught {n} samples. Crusher only caught {r}.', lose: 'You caught {n} samples. Crusher caught {r}.', fact: 'You kept up with {r} samples a second. A CD takes {cd}.', best: 'Best: {n} samples', again: 'Play again'
+    },
+    nums: {
+      kick: 'Number tune',
+      job: { ready: 'Read the rules. Then click Start.', show: 'Watch the bars light up. Remember the order.', turn: 'Click the bars in the same order.', end: 'Read your score. Then choose a button.' },
+      help: { ready: ['The bars light up in an order.', 'Then you click them in that order.', 'Click Start.'], show: ['The ringed list is the tune in numbers.', 'Watch each bar light up as its number plays.', 'You click nothing yet.'], turn: ['The list plays back in your clicks.', 'Next is number {n}. Click its bar.'], end: ['Click Play again for a new tune.', 'Or click Back to More to try.'] },
+      say1: 'A tune is saved as numbers.', say2: 'Watch the list. Then click it back.', say3: 'Crusher forgets after {n}. Beat him.',
+      len: 'List: {n} numbers', lives: 'Lives', him: 'Crusher is still in', himOut: 'Crusher forgot this one',
+      watch: 'Watch the list.', go: 'Your turn. Click it back.', wrong: 'Not that one. Watch the list again.', round: 'Right. One more number now.',
+      win: 'Your longest list: {n} numbers. Crusher managed {r}.', lose: 'Your longest list: {n} numbers. Crusher managed {r}.', fact: 'A sound file is a list like this: {cd} numbers a second.', best: 'Best: {n} numbers', again: 'Play again'
+    },
+    lr: {
+      kick: 'Left or right?',
+      job: { ready: 'Read the rules. Then click Start.', play: 'Click Left, Both or Right before the clock runs out.', end: 'Read your score. Then choose a button.' },
+      help: { ready: ['A strip that moves has sound in it.', 'You say which speaker the sound is in.', 'Click Start.'], l: ['A strip that moves has sound in it.', 'Only the left strip moves. Click Left.'], b: ['A strip that moves has sound in it.', 'Both strips move. Click Both.'], r: ['A strip that moves has sound in it.', 'Only the right strip moves. Click Right.'], end: ['Click Play again for a new run.', 'Or click Back to More to try.'] },
+      say1: 'Stereo sound is two channels: left and right.', say2: 'Say which speaker has the sound.', say3: 'Crusher plays too. Outscore him.',
+      left: 'Left', both: 'Both', right: 'Right', keys: 'Keys: ← ↑ →', lch: 'Left channel', rch: 'Right channel',
+      score: 'You: {n}', lives: 'Lives', him: 'Crusher: {n}', himOut: 'Crusher is out on {n}',
+      ok: 'Correct.', wrong: 'Wrong speaker.', late: 'Too slow.', heMiss: 'Crusher got that one wrong.',
+      win: 'You got {n}. Crusher got {r}. You win.', lose: 'You got {n}. Crusher got {r}.', fact: 'Two speakers need two lists of numbers. That doubles the file.', best: 'Best: {n}', again: 'Play again'
+    },
+    rec: {
+      kick: 'Hold REC',
+      job: { ready: 'Work out when the card is full. Then click REC.', on: 'Click STOP just before the card is full.', res: 'See how full the card is. Then click Carry on.', end: 'Read your score. Then choose a button.' },
+      help: { ready: ['Divide the card size by KB a second.', 'That is how many seconds it holds.', 'Click REC.'], on: ['Divide the card size by KB a second.', 'The clock hides. Count the seconds in your head.', 'Click STOP just before the card is full.'], res: ['See how close you stopped.', 'Click Carry on.'], end: ['Click Play again for new recorders.', 'Or click Back to More to try.'] },
+      card: 'Card: {n} KB', uses: '{r} samples × {b} bits × {c} = {k} KB a second', one: '1 speaker', two: '2 speakers',
+      rec: 'REC', stop: 'STOP', secs: '{s} seconds', blind: 'Keep counting…', no: 'Recorder {i} of {of}',
+      ok: 'Stopped at {s} seconds. The card is {p}% full.', burst: 'The card filled at {l} seconds. The recording is lost.',
+      him: 'Crusher filled his to {n}%.', win: 'You beat him.', lose: 'He beats you this time.',
+      nextR: 'Carry on', end: 'You beat Crusher on {w} of {of} recorders.', best: 'Best: {n} of {of}', again: 'Play again'
+    },
+
+    tune: {
+      kick: 'Name that tune',
+      job: { play: 'Name the tune. Fewer samples score more points.', res: 'See the answer. Then click Carry on.', end: 'Read your score. Then choose a button.' },
+      help: { play: ['Click Play it to hear and see it.', 'Know it? Click its name.', 'Not sure? Click More samples first.'], res: ['Read which tune it was.', 'Click Carry on.'], resOk: ['You named the tune. See your points.', 'Click Carry on.'], end: ['Click Play again for new tunes.', 'Or click Back to More to try.'] },
+      names: { twinkle: 'Twinkle, Twinkle, Little Star', jingle: 'Jingle Bells', mary: 'Mary Had a Little Lamb', frere: 'Frère Jacques', london: 'London Bridge', macdonald: 'Old MacDonald' },
+      at: '{n} samples a second', worth: 'A right answer now: {p} points', play: 'Play it', more: 'More samples',
+      right: 'Right: {p} points.', wrong: 'No. It was {x}. No points.', no: 'Tune {i} of {of}', score: 'Points: {n}', rec: 'Booth record: {n}',
+      nextT: 'Carry on', end: 'You scored {n} points. Your best: {b}.', beat: 'You beat the booth record.', again: 'Play again'
+    },
+
+    faces: { calm: '😎', think: '🤔', worry: '😬', smug: '😏', sad: '😭' },
+
+    remix: {
+      kick: 'Crush your beat',
+      job: { free: 'Change your beat. Then click Start the dares.', dare: 'Do the dare. Click samples and bits.', end: 'Read your score. Then choose a button.' },
+      help: { free: ['Click squares to change your beat.', 'Click Play and listen to it.', 'Click Start the dares.'],
+        keepR: ['Fewer samples a second make a smaller file.', 'The {x} needs {r} or more. Click {r}.'],
+        bitsNow: ['The samples are right now.', 'Fewer bits shrink the file too.', 'Click the ringed bits button.'],
+        end: ['Click Play again for new dares.', 'Or click Back to More to try.'] },
+      rateL: 'Samples a second', bitsL: 'Bits', play: 'Play', stop: 'Stop', size: 'File: {kb} KB', gone: 'gone',
+      go: 'Start the dares', intro: 'Crusher did {n} dares in {s} seconds. Beat him.',
+      no: 'Dare {i}:', kb: 'Get the file to {kb} KB or less.', keep: 'Keep the {x} alive.', min: 'Use {b} bits or more.',
+      done: 'Dares done: {n}', him: 'Crusher: {n}', clock: 'Clock',
+      win: 'You did {n} dares. Crusher did {r}. You win.', draw: 'You did {n} dares. Crusher did {r}. A draw.', lose: 'You did {n} dares. Crusher did {r}. He wins.',
+      best: 'Best: {n} dares', again: 'Play again'
+    },
+
+    quiz: { right: 'Right.', wrong: 'Not that one. The green one is right.', nextQ: 'Next question', count: 'Question {i} of {of}', jobNext: 'See if you were right. Then click {b}.', helpNext: ['See if you were right.', 'Click {b}.'] },
+    end: {
+      job: 'Click the right answer.', help: ['Read the question.', 'Click the answer you think is right.'],
+      qs: [
+        { stem: 'What does the sample rate tell you?', options: ['How many times a second the sound is measured', 'How loud the recording is', 'How long the recording lasts', 'How many speakers it uses'], explain: 'Sample rate is how often the sound is measured.' },
+        { stem: 'What does bit depth tell you?', options: ['How many levels each sample can sit on', 'How many times a second the sound is measured', 'How long the song is', 'How many instruments play'], explain: 'More bits give each sample more levels to sit on.' },
+        { stem: 'You halve the sample rate and change nothing else. What happens to the file?', options: ['It halves in size', 'It stays the same size', 'It doubles in size', 'Only the quality changes, not the size'], explain: 'Half the samples means half the numbers to store.' },
+        { stem: 'A friend says: "More bits make a recording play faster." What is wrong?', options: ['Bits change the quality, not the speed', 'Nothing. That is right', 'Bits change the length, not the speed', 'It is the sample rate that makes it faster'], explain: 'Bit depth changes how exact each sample is.' },
+        { stem: 'You record a short clip of sound. Which file type do you save it as?', options: ['.mp3', '.csv', '.pdf', '.png'], explain: 'An MP3 is a squeezed sound file.' }
+      ],
+      toFelt: 'Next', feltJob: 'Click one answer on each line. Then click Finish.', feltHelp: ['Click one answer on each line.', 'Click Finish.'],
+      felt: ['I can say what sample rate and bit depth each do.', 'I can tell when a sound has too few samples.', 'I can say what makes a sound file bigger.'],
+      feltOpts: ['Not yet', 'Nearly', 'Yes'], enjoy: 'Did you enjoy today?', enjoyOpts: ['No', 'A bit', 'Yes'], finish: 'Finish',
+      doneBig: 'You have finished. Well done.', score: 'End questions: {r} of {of} right.', doneLines: ['Everything you did is saved.'],
+      doneJob: 'Read your result. Then click See more to try.', doneHelp: ['You are done. Everything is saved.', 'Click See more to try.'],
+      doneJobBack: 'Read your result. Then click Back to where I was.', doneHelpBack: ['Your answers are saved.', 'Click Back to where I was.'],
+      more: 'See more to try', backX: 'Back to More to try', backC: 'Back to where I was'
+    },
+    words: { minsLeft: '{m} minutes of the lesson left', pause: 'Pause', paused: 'The lesson is paused. The clock has stopped.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you did is still here.' }
+  };
+})(typeof window !== 'undefined' ? window : module.exports);

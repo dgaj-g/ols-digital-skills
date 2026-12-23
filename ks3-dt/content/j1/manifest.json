@@ -148,9 +148,10 @@
    "tagline": "Capture a wave. Keep the good bits.",
    "block": "b3",
    "icon": "🎵",
-   "status": "soon",
+   "status": "ready",
    "coverSuitability": "ok",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j1/lessons/j1-09.json"
   },
   {
    "id": "j1-10",

@@ -55,8 +55,8 @@ const argOf = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[
    name its cells that way and renaming them would break six lessons' evidence
    for nothing. Every other year is `j2-1`, `j3-1`, … so a lesson number can
    never mean two lessons. */
-const LESSON = String(args.find(a => /^([1-5]|S1|j[23]-\d+)$/i.test(a)) || '4').toUpperCase()
-  .replace(/^J([23])-/, 'j$1-');
+const LESSON = String(args.find(a => /^([1-9]|S1|j[123]-\d+)$/i.test(a)) || '4').toUpperCase()
+  .replace(/^J([123])-/, 'j$1-');
 const YEAR = /^j2-/.test(LESSON) ? 'j2' : /^j3-/.test(LESSON) ? 'j3' : 'j1';
 /* the seeded demo class and its first-ever-login pupil, per year (dev-server.js) */
 const CLASS = { j1: 'Demo-8A', j2: 'Demo-9A', j3: 'Demo-10A' }[YEAR];
@@ -87,6 +87,8 @@ if (/^j3-6$/i.test(LESSON)) { console.log('sit-wrongpath.js: J3 Lesson 6 is The 
 if (/^j3-7$/i.test(LESSON)) { console.log('sit-wrongpath.js: J3 Lesson 7 is Teach It To See; walk it with j3l7see-walk.js and j3l7see-save.js.'); process.exit(0); }
 /* J2 Lesson 7 is CHART CRIMES (V118, 13 Dec 2026): the hour is one page in a frame (assets/charts/hour.html), walked by hour-kit/walk.js (the hour, six screen sizes, right and wrong first) and j2l7-save.js (the lesson around it). */
 if (/^j2-7$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 7 is Chart Crimes; walk it with hour-kit/walk.js and j2l7-save.js.'); process.exit(0); }
+/* J1 Lesson 9 is SOUND BOOTH (V126, 23 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j1l9-save.js, which stands on LANDMARKS['j1-9'] and measures EXPECT['j1-9']. */
+if (/^(j1-)?9$/i.test(LESSON)) { console.log('sit-wrongpath.js: J1 Lesson 9 is Sound Booth; walk it with hour-kit/walk.js and j1l9-save.js.'); process.exit(0); }
 /* J3 Lesson 9 is THE TRIBUNAL (V125, 22 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j3l9-save.js, which stands on LANDMARKS['j3-9'] and measures EXPECT['j3-9']. */
 if (/^j3-9$/i.test(LESSON)) { console.log('sit-wrongpath.js: J3 Lesson 9 is The Tribunal; walk it with hour-kit/walk.js and j3l9-save.js.'); process.exit(0); }
 if (/^j2-6$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 6 is The Headliner; walk it with j2l6-walk.js and j2l6-platform.js.'); process.exit(0); }
@@ -115,6 +117,7 @@ const TILE = {
   'j2-7': /Lesson\s*7(?!\d)/i,
   'j2-8': /Lesson\s*8(?!\d)/i,
   'j3-8': /Lesson\s*8(?!\d)/i,
+  'j1-9': /Lesson\s*9(?!\d)/i,
   'j3-9': /Lesson\s*9(?!\d)/i,
   'j3-4': /Lesson\s*4(?!\d)/i
 };   /* the tile reads "Lesson 5Game Studio" — no space, so \b never fires */
@@ -522,6 +525,25 @@ const LANDMARKS = {
     ['the welcome back screen', '#veil #veilBtn', 'hour'],
     ['the way to the end questions, on every screen', '#endBtn', 'hour'],
     ['Back, from an extra', '[data-act="back"]', 'hour'],
+    ['the extras, each one refusable', '#stage .tile[data-arg]', 'hour']
+  ],
+  /* J1 Lesson 9 SOUND BOOTH (V126, 23 Dec 2026): the hour page in its frame; stood on by j1l9-save.js */
+  'j1-9': [
+    ['the Do-Now', '.q-opt', '_recap'],
+    ['Fool the sampler, with its drawing pad', '#cv', 'hour-first'],
+    ['What today is about', '.kicker', 'hour-first'],
+    ['the Your job now line', '#job', 'hour'],
+    ['the green Stuck? Show me button', '#helpBtn', 'hour'],
+    ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
+    ['the help, open, with its pointer on a control', '#help li, .spot', 'hour'],
+    ['her beat, squares she clicks', '#stage .sb-sq', 'hour'],
+    ['Call his bluff, a bid she can make', '[data-act="bid"]', 'hour'],
+    ['the USB stick she packs', '.sb-stk .sb-usb', 'hour'],
+    ['the sounds on the squeeze belt', '#stage [id^="zb"]', 'hour'],
+    ['the settings of the live show', '[data-act="rate"]', 'hour'],
+    ['the welcome back screen', '#veil #veilBtn', 'hour'],
+    ['the way to the end questions, on every screen', '#endBtn', 'hour'],
+    ['Back to the list', '[data-act="back"]', 'hour'],
     ['the extras, each one refusable', '#stage .tile[data-arg]', 'hour']
   ],
   /* J3 Lesson 9 THE TRIBUNAL (V125, 22 Dec 2026): the hour page in its frame; stood on by j3l9-save.js */
