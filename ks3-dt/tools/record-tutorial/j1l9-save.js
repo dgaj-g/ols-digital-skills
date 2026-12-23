@@ -8,7 +8,7 @@
  *   - reopened after it is finished (review), going to the end files nothing and saves nothing
  *   - a staff "Start again" on Lesson 9 starts her clean: no record, no welcome back, at Fool the sampler
  *   - Stuck? Show me opens with steps in the five games
- *   - every LANDMARKS['j1-9'] (sit-wrongpath.js) is stood on; the shape equals EXPECT['j1-9'] (sit-review.js)
+ *   - every LANDMARKS['9'] (sit-wrongpath.js) is stood on; the shape equals EXPECT['9'] (sit-review.js)
  * CONTROL: with her draft and the page's copy deleted (no reset), the reopened lesson must NOT keep her place.
  *   export NODE_PATH=$(npm root -g); node ks3-dt/tools/record-tutorial/j1l9-save.js [--base http://localhost:8148]   (about 6 minutes: the games are played on their real clocks) */
 'use strict';
@@ -100,7 +100,7 @@ function table(file, re, key) {
   for (; j < src.length; j++) { if (src[j] === open) d++; else if (src[j] === close && --d === 0) break; }
   return (new Function('return ' + src.slice(i, j + 1)))();
 }
-const LANDMARKS = (table('sit-wrongpath.js', /const\s+LANDMARKS\s*=/, 'j1-9') || []).slice(), EXPECT = table('sit-review.js', /const\s+EXPECT\s*=/, 'j1-9');
+const LANDMARKS = (table('sit-wrongpath.js', /const\s+LANDMARKS\s*=/, '9') || []).slice(), EXPECT = table('sit-review.js', /const\s+EXPECT\s*=/, '9');
 const stood = {}, walked = [], helped = {};
 const VISIBLE = sel => { for (const e of document.querySelectorAll(sel)) { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); if (r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0) return true; } return false; };
 async function look(page) {
