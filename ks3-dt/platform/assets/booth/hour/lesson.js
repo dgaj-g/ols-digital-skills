@@ -393,11 +393,12 @@
     samp: function () { return { ph: 'ready', t: 0, g: E.sampNew(), last: '', lost: 0 }; },
     nums: function () { return { ph: 'ready', t: 0, g: E.numNew(), last: '', lost: 0 }; },
     lr: function () { return { ph: 'ready', t: 0, g: E.lrNew(), last: '' }; },
+    mix: function () { return { ph: 'ready', t: 0, g: E.mixNew(), last: '', n: 0, got: [] }; },
     remix: function () { return { ph: 'free', grid: JSON.parse(JSON.stringify(st.grid)), rate: E.LADDER[0], bits: MB[3], did: 0, done: 0, t: 0 }; }
   };
   function xs(id) { var x = st.x[id]; if (!x) { x = st.x[id] = BASE[id](); x.play = x.play || 0; } return x; }
   function replayX(id) { var o = st.x[id], x = BASE[id](); x.play = (o.play || 0) + 1; if (o.best) x.best = o.best; if (o.best || o.fin || o.played || o.did) x.played = 1; st.x[id] = x; }
-  var WIN = E.DISC;   /* the ten games with discs; the marks and E.discs live in the engine, proved by gate G23 */
+  var WIN = E.DISC;   /* the eleven games with discs; the marks and E.discs live in the engine, proved by gate G23 */
   function discsX(id) { return E.discs(id, st.x[id]); }
   function wonX(id) { return discsX(id) >= 2; }
   function wonN() { var n = 0, k; for (k in WIN) n += discsX(k); return n; }
@@ -507,6 +508,57 @@
     return mk('lr', 'play', { chip: 6, state: 'p' + g.i, help: T.help[cur], spot: sel('lr', cur), spotTag: S.tagPress,
       stage: '<div class="sb-lr">' + hud + '<div class="sb-crow">' + bar('clk') + '</div>' + wave + '<div class="sb-xrow"><div class="sb-lrb" data-group="1">' + btn('lr', T.left, 0, 0, 'l') + btn('lr', T.both, 0, 0, 'b') + btn('lr', T.right, 0, 0, 'r') + '</div>' + lab(T.keys, 'sb-key') + '<span class="sb-xsay">' + esc(line.trim()) + '</span></div></div>',
       acts: acts, after: after, auto: function () { return [sel('lr', g.i === 1 ? (cur === 'l' ? 'r' : 'l') : cur)]; } });
+  };
+
+  /* quick mix: tiny studio jobs over her own beat, one short order each, faster and faster */
+  SCREENS['x-mix'] = function () {
+    var T = S.mix, M = E.MIX, G = xs('mix'), g = G.g, ph = G.ph, sd = E.seedOf(Shell.who, 'mix', G.play), R = E.mixRound(sd, Math.min(g.i, M.max - 1)), k = R.k, kv = R.v ? { ear: 'ear1', side: 'side1', wave: 'wave1' }[k] : k, hi = { hi: num(S.data.earHi) }, win = g.score > M.record, sp = E.mixSpeed(g.i), acts, hud, body = '', n, spot;
+    function end() { G.ph = 'end'; G.fin = 1; G.best = Math.max(G.best || 0, g.score); stop(); hush(); snd(g.score > M.record ? 'fanfare' : 'thud'); }
+    function done(ok) { if (G.ph !== 'play') return; toneOff(); G.last = ok ? 'ok' : k; E.mixDone(g, ok); G.t = 0; G.n = 0; G.got = []; snd(ok ? 'ding' : 'buzz'); if (g.over || (FAST && g.i >= M.fast)) end(); else G.ph = 'card'; }
+    function deal() { G.ph = 'play'; G.t = 0; G.n = 0; G.got = []; }
+    function pick(a) { done(+a === R.a); }
+    function songW(x) { return 92 - 54 * Math.min(1, x / R.n); }   /* the stick is 38 wide: the song fits after the last click */
+    acts = { start: function () { G.ph = 'card'; G.t = 0; snd('on'); }, again: function () { replayX('mix'); }, back: function () { back(); },
+      tick: function () { if (!FAST) return; if (G.ph === 'card') deal(); else if (k === 'stop') G.t = (R.z + R.w / 2) * R.ms; else if (k === 'hush') done(true); else if (k === 'ride') { G.n += M.hold / 2; if (G.n >= M.hold) done(true); } },
+      halt: function () { if (G.ph === 'play' && k === 'stop') done(G.t / R.ms >= R.z && G.t / R.ms <= R.z + R.w); },
+      mash: function () { if (G.ph !== 'play' || k !== 'mash') return; G.n++; snd('tick'); if (G.n >= R.n) done(true); },
+      noise: function () { if (k === 'hush') done(false); },
+      pop: function (a) { if (G.ph !== 'play' || k !== 'pop' || has(G.got, +a)) return; G.got.push(+a); snd('tick'); if (G.got.length >= R.at.length) done(true); },
+      one: function (a) { if (G.ph === 'play' && R.a != null) pick(a); } };
+    /* where everything is at this moment: the same picture whether the clock runs or waits */
+    function place(dt) { var a = $('mxa'), t = G.t, u = t / 1000 / sp, i, el, c, x, W, H, y, r, AW, AH; if (!a) return; r = a.getBoundingClientRect(); AW = r.width / Z; AH = r.height / Z;
+      el = $('clk'); if (el) el.style.width = Math.max(0, 100 * (1 - t / R.ms)) + '%';
+      if (k === 'stop') { el = $('mxf'); if (el) el.style.width = Math.min(100, 100 * t / R.ms) + '%'; if (dt) tone(220 + 440 * t / R.ms); }
+      if (k === 'hush') { el = $('mxb'); if (el) el.style.transform = 'translate(' + (Math.sin(u * 2.4 + R.p) * AW * 0.3).toFixed(1) + 'px,0) rotate(' + (Math.sin(u * 9) * 5).toFixed(1) + 'deg)'; }
+      if (k === 'pop') { c = cv('mxs'); if (c) { x = c.x; x.clearRect(0, 0, c.W, c.H); x.strokeStyle = COL.blue; x.lineWidth = 5; x.beginPath(); for (n = 0; n <= c.W; n += 3) { y = c.H / 2 + c.H * 0.3 * Math.sin(n / 38 + u * 3) * Math.sin(n / 150 + u); if (n) x.lineTo(n, y); else x.moveTo(n, y); } x.stroke(); } } if (k === 'pop') R.at.forEach(function (p, j) { el = $('mx' + j); if (el) el.style.transform = 'translate(' + (p[0] * AW + Math.sin(u * 2 + j) * 14).toFixed(1) + 'px,' + (p[1] * (AH - 52) + Math.sin(u * 3 + j * 2) * 3).toFixed(1) + 'px) rotate(' + (u * 70 + j * 40).toFixed(0) + 'deg)'; });
+      if (k === 'ear') for (i = 0; i < 3; i++) { el = $('mx' + i); if (el) el.style.transform = 'translate(' + (Math.sin(u * 1.6 + i * 2) * AW * 0.035).toFixed(1) + 'px,' + (Math.sin(u * 2.3 + i * 1.7) * AH * 0.22).toFixed(1) + 'px)'; }
+      if (k === 'side') { for (i = 0; i < 4; i++) { el = $('mx' + i); if (el && (i === R.a) !== !!R.v) { y = (u * 1.8 + i * 0.3) % 1; el.parentNode.style.setProperty('--r', (0.72 + y * 0.55).toFixed(2)); el.parentNode.style.setProperty('--o', (1 - y * 0.7).toFixed(2)); } } if (dt && !R.v) tone(440, (R.a - 1.5) / 1.5); }
+      if (k === 'wave') for (i = 0; i < 3; i++) { c = cv('mw' + i); if (!c) continue; x = c.x; W = c.W; H = c.H; x.clearRect(0, 0, W, H); x.strokeStyle = [COL.blue, COL.orange, COL.bell][i]; x.lineWidth = 4; x.lineJoin = 'round'; x.beginPath(); for (n = 0; n <= W; n += 2) { r = (i === R.a) !== !!R.v ? Math.floor((n + u * 60) / 18) * 18 - u * 60 : n; y = Math.sin((r + u * 60) / 17 + i) * 0.62 + Math.sin((r + u * 60) / 41 + i * 2) * 0.38; if ((i === R.a) !== !!R.v) y = Math.round(y * 2) / 2; y = H / 2 - y * H * 0.4; if (n) x.lineTo(n, y); else x.moveTo(n, y); } x.stroke(); }
+      if (k === 'ride') { el = $('mxn'); if (!el) return; x = AW * (0.5 + 0.38 * Math.sin(u * 1.5 + R.p)); y = AH * 0.5 + (AH * 0.5 - 34) * Math.sin(u * 2.9 + R.p * 2); el.style.transform = 'translate(' + (x - 30).toFixed(1) + 'px,' + (y - 30).toFixed(1) + 'px)'; r = el.getBoundingClientRect(); i = RT.cx != null && RT.cx >= r.left - M.grab && RT.cx <= r.right + M.grab && RT.cy >= r.top - M.grab && RT.cy <= r.bottom + M.grab;
+        if (dt && i) { G.n += dt / R.ms; tone(300 + 500 * (1 - y / AH)); } else if (dt) toneOff(); el.classList.toggle('sb-on', i); el.style.setProperty('--p', Math.min(100, 100 * G.n / M.hold).toFixed(0) + '%'); } }
+    function after() { if (ph !== 'card' && ph !== 'play') return stop(); if (ph === 'play') place(0); if (FAST) return stop();
+      if (ph === 'play' && k === 'hush') hush(); else if (Shell.live() && (!playing('mix') || RT.mx !== Math.max(M.beat, sp))) { RT.mx = Math.max(M.beat, sp); play(beatBuf(used().length ? st.grid : grid0()), Math.round(E.RATE / Math.max(M.beat, sp)), true, 'mix'); }   /* her own beat, faster as she lasts */
+      run('mix' + G.play, function (dt) { if (G.ph !== 'card' && G.ph !== 'play') return; G.t += dt; var was = G.ph;
+        if (G.ph === 'card') { if (G.t >= E.mixCard(g.i, G.last && G.last !== 'ok')) deal(); }
+        else { place(dt); if (k === 'ride' && G.n >= M.hold) done(true); else if (G.t >= R.ms) done(k === 'hush'); }
+        if (G.ph !== was) { Shell.save(); Shell.render(); } }); }
+    if (ph === 'end') return mk('mix', 'end', { chip: 6, stage: kick(T.kick) + big(f(win ? T.win : T.lose, { n: g.score, r: M.record }), 'new') + say(f(T.fact, { u: M.up })) + row(lab(f(T.best, { n: G.best }), 'sb-sc')) + endRow(T.again, 'mix'), acts: acts, after: after, auto: function () { return [sel('back')]; } });
+    if (ph === 'ready') return mk('mix', 'ready', { chip: 6, stage: '<div class="sb-rdy">' + kick(T.kick) + say(T.say1) + say(T.say2) + say(f(T.say3, { n: M.record })) + row(btn('start', S.start, 0, 1) + btn('back', X.back, 1), 'sb-tight') + '<div class="sb-mxpre" aria-hidden="true"><span class="sb-mxp"></span><span class="sb-mxhold sb-mxring"><span class="sb-mxs"><i></i></span></span><span class="sb-mxn sb-on"><span>♪</span></span><span class="sb-mxbar"><b style="left:55%;width:24%"></b><i style="width:48%"></i></span></div></div>', acts: acts, after: after, auto: function () { return [sel('start')]; } });
+    hud = row(lab(f(T.score, { n: g.score }), 'sb-sc') + lab(T.lives + ' ' + hearts(g.lives), 'sb-lives') + rlab(win ? T.himOut : f(T.him, { n: M.record }), win ? 'sad' : g.score > M.record - 4 ? 'worry' : 'calm'), 'sb-hud');
+    if (ph === 'card') { n = G.last && G.last !== 'ok';
+      return mk('mix', 'card', { chip: 6, state: 'card' + kv + (n ? 'x' : ''), spot: '#mxc', spotTag: S.tagLook, stage: '<div class="sb-mx">' + hud + '<div class="sb-crow">' + bar('clk') + '</div><div class="sb-mxa sb-mxcard' + (n ? ' sb-mxbad' : '') + '" id="mxa"' + (FAST ? ' data-act="tick"' : '') + '>' + (n ? '<p class="sb-mxw">' + esc(f(T.why[G.last], hi)) + '</p>' : G.last ? '<p class="sb-mxy">' + esc(T.yes[g.i % T.yes.length]) + (g.i % M.up === 0 ? ' ' + esc(T.faster) : '') + '</p>' : '') + '<p class="big sb-mxo" id="mxc">' + esc(T.cmd[kv]) + '</p></div></div>', acts: acts, after: after, auto: function () { return [FAST ? sel('tick') : 'none']; } }); }
+    if (k === 'stop') body = '<div class="sb-mxbar"><b style="left:' + (R.z * 100).toFixed(1) + '%;width:' + (R.w * 100).toFixed(1) + '%"></b><i id="mxf"></i></div>' + btn('halt', T.halt);
+    if (k === 'mash') body = '<div class="sb-mxfit"><span class="sb-mxsong" style="width:' + songW(G.n) + '%">' + esc(T.song) + '</span><span class="sb-mxstk" style="width:38%">' + esc(T.stick) + '</span></div>' + btn('mash', T.shrink);
+    if (k === 'hush') body = '<div class="sb-mxmic"></div><button id="mxb" data-act="noise">' + esc(T.bait[R.b]) + '</button>';
+    if (k === 'pop') body = cvs('mxs') + R.at.map(function (p, j) { return has(G.got, j) ? '' : '<button class="sb-mxp" id="mx' + j + '" data-act="pop" data-arg="' + j + '" aria-label="' + esc(T.crackle) + '"></button>'; }).join('');
+    if (k === 'ear') body = R.hz.map(function (h, j) { return '<button class="sb-mxe" id="mx' + j + '" data-act="one" data-arg="' + j + '">' + esc(f(T.hz, { n: num(h) })) + '</button>'; }).join('');
+    if (k === 'side') body = [0, 1, 2, 3].map(function (j) { return '<span class="sb-mxhold' + ((j === R.a) !== !!R.v ? ' sb-mxring' : '') + '"><button class="sb-mxs" id="mx' + j + '" data-act="one" data-arg="' + j + '" aria-label="' + esc(f(T.spk, { n: j + 1 })) + '"><i></i></button></span>'; }).join('');
+    if (k === 'wave') body = [0, 1, 2].map(function (j) { return '<button class="sb-mxv" data-act="one" data-arg="' + j + '" aria-label="' + esc(f(T.snd, { n: j + 1 })) + '">' + cvs('mw' + j) + '</button>'; }).join('');
+    if (k === 'ride') body = '<div class="sb-mxn" id="mxn"><span>♪</span></div>';
+    spot = k === 'stop' ? sel('halt') : k === 'mash' ? sel('mash') : '#mxa';
+    return mk('mix', 'play', { chip: 6, job: T.cmd[kv], state: 'p' + kv + (k === 'mash' && G.n ? 'n' : '') + (k === 'pop' ? G.got.length : ''), help: T.help[kv].map(function (x) { return f(x, hi); }), spot: spot, spotTag: spot === '#mxa' ? S.tagLook : S.tagPress,
+      stage: '<div class="sb-mx">' + hud + '<div class="sb-crow">' + bar('clk', FAST ? 'tick' : '') + '</div><div class="sb-mxa sb-mx-' + k + '" id="mxa"' + (k === 'hush' ? ' data-act="noise"' : '') + '>' + body + '</div></div>', acts: acts, after: after,
+      auto: function () { var bad = g.i === 1 || g.i === 12; if (k === 'stop') return [FAST && !bad && G.t / R.ms < R.z ? '#clkw' : FAST || (G.t / R.ms > R.z + 0.03) ? sel('halt') : 'none']; if (k === 'mash') return [sel('mash')]; if (k === 'hush') return [bad && FAST ? '#mxb' : FAST ? '#clkw' : 'none']; if (k === 'pop') { for (n = 0; n < R.at.length; n++) if (!has(G.got, n)) return ['#mx' + n]; } if (k === 'ride') return [FAST ? '#clkw' : 'none']; return [sel('one', bad && FAST ? (R.a + 1) % 3 : R.a)]; } });
   };
 
   SCREENS['x-rec'] = function () {

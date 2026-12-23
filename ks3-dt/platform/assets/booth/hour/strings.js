@@ -78,7 +78,7 @@
 
     stick: {
       kick: 'Stack the stick',
-      job: { ready: 'Click Start. Then pack songs onto the stick for stars.', play: 'Pack each song. Halve it if it is too thick. Then send it.', end: 'Read your result. Then choose a button.' },
+      job: { ready: 'Click Start. Then pack songs onto the stick for stars.', play: 'Halve each song if it is too thick. Then send it.', end: 'Read your result. Then choose a button.' },
       help: { ready: ['Click Start.', 'Then songs slide in one at a time.', 'A halved song is thinner, so more songs fit.'], play: ['Up and Down move the song.', 'Halve the rate or the bits to thin it.', 'Click Send to drop it in.'],
         rate: ['A halved song is thinner, so more songs fit.', 'Click Halve the rate.', 'Then click Send ▶.'], rate1: ['A full-size song earns the most stars.', 'This first one fits. Click Send ▶.'], bits: ['This song still needs to be thinner.', 'Click Halve the bits.'], up: ['The best gap is higher up.', 'Click ▲ Up.'], down: ['The best gap is lower down.', 'Click ▼ Down.'],
         send: ['This song is lined up with a good gap.', 'Click Send ▶.'], stuck: ['No gap is left for this song.', 'Click Send ▶.'], end: ['Read how many stars you packed.', 'Click Next.', 'Or click Pack it again to beat your stars.'], endx: 'New songs give you a new chance at more stars.' },
@@ -138,7 +138,7 @@
       job: 'Click any game. Can you win all {of} discs?', count: 'Discs won: {n} of {of}',
       help: ['Each game has a bronze, silver and gold disc.', 'Finish one go to win its bronze disc.', 'Its tile shows the score for the next disc.'], helpNext: 'Click the marked game. It has a disc to win.', helpAll: 'You hold every disc. Click any game again.',
       back: 'Back to More to try', l2: 'Level 2', silver: 'Silver: {g}', gold: 'Gold: {g}', all: 'All three discs won',
-      goal: { samp: '{n} samples', nums: '{n} numbers', lr: '{n} right', rec: '{n} recorders', tune: '{n} points', remix: '{n} dares', lev: '{n} levels', stick: '{n} stars', live: '{n} listeners', sqz: '{n}% out' },
+      goal: { samp: '{n} samples', nums: '{n} numbers', lr: '{n} right', rec: '{n} recorders', tune: '{n} points', remix: '{n} dares', mix: '{n} jobs', lev: '{n} levels', stick: '{n} stars', live: '{n} listeners', sqz: '{n}% out' },
       beat: { lr: 'beat Crusher', sqz: 'beat the Squeezer' },
       tiles: [
         { id: 'samp', t: 'Be the sampler', d: 'Catch every sample on the beat.' },
@@ -147,6 +147,7 @@
         { id: 'rec', t: 'Hold REC', d: 'Stop just before the card is full.' },
         { id: 'tune', t: 'Name that tune', d: 'Guess it from the fewest samples.' },
         { id: 'remix', t: 'Crush your beat', d: 'Beat the dares against the clock.' },
+        { id: 'mix', t: 'Quick mix', d: 'Tiny jobs, faster and faster.' },
         { id: 'lev', l2: 1, t: 'Hold more levels', d: 'Starts with more levels to hold.' },
         { id: 'stick', l2: 1, t: 'Pack it faster', d: 'The songs fall faster.' },
         { id: 'live', l2: 1, t: 'Storm night', d: 'The line changes faster.' },
@@ -181,6 +182,21 @@
       score: 'You: {n}', lives: 'Lives', him: 'Crusher: {n}', himOut: 'Crusher is out on {n}',
       ok: 'Correct.', wrong: 'Wrong speaker.', late: 'Too slow.', heMiss: 'Crusher got that one wrong.',
       win: 'You got {n}. Crusher got {r}. You win.', lose: 'You got {n}. Crusher got {r}.', fact: 'Two speakers need two lists of numbers. That doubles the file.', best: 'Best: {n}', again: 'Play again'
+    },
+    mix: {
+      kick: 'Quick mix',
+      job: { ready: 'Read the rules. Then click Start.', card: 'Read the next studio job. It starts in a moment.', end: 'Read your score. Then choose a button.' },
+      cmd: { stop: 'Stop the recording in the green part.', mash: 'Click Shrink fast. Make the song fit the stick.', hush: 'Shh! The mic is on. Do not click.', pop: 'Click every crackle out of the song.', ear: 'Click the sound no ear can hear.', ear1: 'Click the only sound an ear can hear.', side: 'Click the speaker with the sound.', side1: 'Click the speaker with no sound.', wave: 'Click the crushed sound.', wave1: 'Click the only sound that is not crushed.', ride: 'Keep the mouse on the jumping note.' },
+      help: { ready: ['A studio job shows. Do it before time runs out.', 'Then the next job comes, a little faster.', 'Click Start.'], card: ['The next studio job shows here.', 'When the time bar moves, do what it says.'], end: ['Click Play again for a new mix.', 'Or click Back to More to try.'],
+        stop: ['The bar fills as the recording runs.', 'Wait until it reaches the green part.', 'Then click STOP.'], mash: ['The song is wider than the stick.', 'Each click on Shrink makes it smaller.', 'Keep clicking until it fits.'], hush: ['The mic hears every click.', 'Take your finger off the mouse button.', 'Wait for the time to run out.'], pop: ['The spiky shapes are crackles.', 'Click each one to take it out.'],
+        ear: ['Ears hear nothing above {hi} Hz.', 'Find the number that is higher.', 'Click it.'], ear1: ['Ears hear nothing above {hi} Hz.', 'Two numbers are higher than that.', 'Click the other one.'], side: ['A speaker with sound has rings round it.', 'Click the one with rings.'], side1: ['A speaker with sound has rings round it.', 'Click the one with no rings.'],
+        wave: ['A crushed sound moves in square steps.', 'Click the wave with square steps.'], wave1: ['A crushed sound moves in square steps.', 'Click the smooth wave.'], ride: ['Put the mouse on the jumping note.', 'Move with it. The ring round it fills.', 'Fill the ring to win.'] },
+      say1: 'Tiny studio jobs come one after another.', say2: 'Three misses and you are out.', say3: 'Crusher lasted {n} jobs. Beat him.',
+      score: 'Jobs done: {n}', lives: 'Lives', him: 'Crusher: {n}', himOut: 'You passed Crusher', faster: 'Faster!',
+      yes: ['Got it.', 'Done.', 'Yes.', 'Clean.'],
+      why: { stop: 'The recording did not stop in the green part.', mash: 'The song was still too big for the stick.', hush: 'The mic heard your click.', pop: 'A crackle was left in the song.', ear: 'Ears hear nothing above {hi} Hz.', side: 'A speaker with sound has rings round it.', wave: 'A crushed sound moves in square steps.', ride: 'The note got away from you.' },
+      halt: 'STOP', shrink: 'Shrink', song: 'Song', stick: 'Stick', bait: ['Click me', 'Go on, click', 'Just one click', 'Win a prize', 'Dare you'], hz: '{n} Hz', spk: 'Speaker {n}', snd: 'Sound {n}', crackle: 'Crackle',
+      win: 'You did {n} jobs. Crusher only did {r}.', lose: 'You did {n} jobs. Crusher did {r}.', fact: 'The jobs speed up after every {u} you play. A real studio works to the clock too.', best: 'Best: {n} jobs', again: 'Play again'
     },
     rec: {
       kick: 'Hold REC',

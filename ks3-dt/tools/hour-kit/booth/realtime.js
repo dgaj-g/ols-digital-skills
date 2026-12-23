@@ -1,10 +1,10 @@
 /* Real-time check: plays each clock game WITHOUT the fast flag, with a real mouse and keyboard, and times it.
-   node ks3-dt/tools/hour-kit/booth/realtime.js <game> [seconds]   game = hook | bluff | lev | stick | sq | live | x-rec | x-remix | x-samp | x-nums | x-lr   (4th word: miss = a pupil who gets it wrong, mash = a key masher)
+   node ks3-dt/tools/hour-kit/booth/realtime.js <game> [seconds]   game = hook | bluff | lev | stick | sq | live | x-rec | x-remix | x-samp | x-nums | x-lr | x-mix   (4th word: miss = a pupil who gets it wrong, mash = a key masher)
    SIZE=1920x1080 = window size (default 1366x379) · MUTE=1 = a PC with no sound device · PAUSE=1 = click Pause mid-game: the sound must stop, the game must wait, both come back */
 const puppeteer = require('puppeteer'), path = require('path');
 const SHOTS = process.env.SHOTS || path.join(require('os').tmpdir(), 'booth-rt'); require('fs').mkdirSync(SHOTS, { recursive: true });
 const game = process.argv[2] || 'hook', maxS = +(process.argv[3] || 150);
-const RT = { hook: /^draw/, lev: /^play/, stick: /^play/, live: /^play/, bluff: /^wait/, sq: /^p\d/, 'x-rec': /^on/, 'x-remix': /^free|^d\d/, 'x-samp': /^play/, 'x-nums': /^show|^turn/, 'x-lr': /^p\d/ };
+const RT = { hook: /^draw/, lev: /^play/, stick: /^play/, live: /^play/, bluff: /^wait/, sq: /^p\d/, 'x-rec': /^on/, 'x-remix': /^free|^d\d/, 'x-samp': /^play/, 'x-nums': /^show|^turn/, 'x-lr': /^p\d/, 'x-mix': /^p/ };
 (async () => {
   const b = await puppeteer.launch({ headless: 'shell', args: ['--autoplay-policy=no-user-gesture-required'] }), p = await b.newPage(), errs = [];
   const SZ = (process.env.SIZE || '1366x379').split('x'); await p.setViewport({ width: +SZ[0], height: +SZ[1] });
@@ -48,6 +48,9 @@ const RT = { hook: /^draw/, lev: /^play/, stick: /^play/, live: /^play/, bluff: 
       else if (game === 'x-nums') { const mode = process.argv[4] || '';   /* clicks the list back from memory, one bar about every 300 ms; miss = clicks a wrong bar each time */
         if (/^turn/.test(i.state) && n % 4 === 0) { const s2 = await p.evaluate(mode => { var a = (App.auto() || [])[0] || ''; if (mode === 'miss') a = a.replace(/data-arg="(\d)"/, function (m, d) { return 'data-arg="' + ((+d + 3) % 8) + '"'; }); return a; }, mode); if (s2 && s2 !== 'none') await p.click(s2).catch(() => { }); }
         if (n === 60) await p.screenshot({ path: path.join(SHOTS, 'rt-nums-mid' + (process.env.SIZE ? '-' + process.env.SIZE : '') + '.png') }); }
+      else if (game === 'x-mix') { const mode = process.argv[4] || '';   /* a pupil who reacts in about half a second and rides the note; miss = clicks when told not to and clicks nothing else */
+        const j = await p.evaluate(miss => { var G = App.st().x.mix, E = BoothEngine, R = E.mixRound(E.seedOf(Shell.who, 'mix', G.play || 0), G.g.i), s = R.k === 'hush' ? (miss ? '#mxb' : '') : miss ? '' : R.k === 'stop' ? (G.t / R.ms > R.z + R.w * 0.3 ? '[data-act="halt"]' : '') : R.k === 'mash' ? '[data-act="mash"]' : R.k === 'pop' ? '.sb-mxp' : R.k === 'ride' ? '#mxn' : '[data-act="one"][data-arg="' + R.a + '"]', el = s && G.t > (R.k === 'ear' ? 1000 : 480) && document.querySelector(s); if (!el) return null; var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, R.k === 'ride' ? 0 : 1]; }, mode === 'miss');
+        if (j) { if (j[2]) { await p.mouse.click(j[0], j[1]); await new Promise(r => setTimeout(r, 130)); } else await p.mouse.move(j[0], j[1]); } }
       else if (game === 'x-lr') { const mode = process.argv[4] || '';   /* answers with the arrow keys about 450 ms after the sound starts; miss = never answers */
         if (mode !== 'miss') { const k = await p.evaluate(() => { var G = App.st().x.lr, a = (App.auto() || [])[0] || '', m = /data-arg="(\w)"/.exec(a); return G && G.t >= 450 && m ? m[1] : ''; }); if (k) await p.keyboard.press({ l: 'ArrowLeft', b: 'ArrowUp', r: 'ArrowRight' }[k]); }
         if (n === 60) await p.screenshot({ path: path.join(SHOTS, 'rt-lr-mid' + (process.env.SIZE ? '-' + process.env.SIZE : '') + '.png') }); }

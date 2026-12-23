@@ -36,8 +36,8 @@ function problems(lesson, manifest, pool, src) {
   if (!a || a.id !== 'hour-first' || a.engine !== 'hour' || !a.config || a.config.page !== page || a.config.first !== 1 || a.config.beforeRecap !== true || a.config.lesson !== 'j1-09' || a.config.key !== 'booth')
     p.push('chunk 1 is not the hour-first booth chunk before the warm-up');
   if (!b || b.id !== 'hour' || b.engine !== 'hour' || !b.config || b.config.page !== page || b.config.lesson !== 'j1-09' || b.config.key !== 'booth' || b.config.enjoy !== 1 ||
-      !b.config.stretch || b.config.stretch.extras !== 10 || b.config.stretch.refusable !== true)
-    p.push('chunk 2 is not the hour chunk with ten refusable extras and the enjoy question');
+      !b.config.stretch || b.config.stretch.extras !== 11 || b.config.stretch.refusable !== true)
+    p.push('chunk 2 is not the hour chunk with eleven refusable extras and the enjoy question');
   if (!fs.existsSync(path.join(ROOT, 'platform', page))) p.push('the hour page ' + page + ' is missing');
   if (lesson.teacherBrief || lesson.keys) p.push('the packed lesson shows the brief or the keys in the open');
   if (!lesson.keysEnc) p.push('the packed lesson has no sealed keys');

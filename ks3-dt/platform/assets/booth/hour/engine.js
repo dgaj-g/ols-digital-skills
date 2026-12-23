@@ -291,6 +291,26 @@
   E.lrHim = function (gh, i) { var lost = gh.miss.filter(function (x) { return x < i; }).length, played = Math.min(i, gh.miss[2] + 1); return { score: played - lost, lives: E.LR.lives - lost, out: lost >= E.LR.lives, missed: gh.miss.indexOf(i - 1) >= 0 }; };
   E.lrNew = function () { return { i: 0, lives: E.LR.lives, score: 0, over: false }; };
   E.lrAnswer = function (seq, g, v) { if (g.over) return 'over'; var ok = v === seq[g.i]; if (ok) g.score++; else g.lives--; g.i++; if (g.lives <= 0 || g.i >= seq.length) g.over = true; return ok ? 'ok' : g.over ? 'out' : 'wrong'; };
+  /* quick mix: an endless run of tiny studio jobs. Every kind comes once in each bag of eight; the clock shortens after every four; from the second bag some jobs turn round (v = 1) */
+  E.MIX = { kinds: ['stop', 'mash', 'hush', 'pop', 'ear', 'side', 'wave', 'ride'], turns: ['ear', 'side', 'wave'], lives: 3, record: 12, up: 4, k: 0.87, floor: 0.34, beat: 0.6, max: 99, fast: 18, card: 1000, cardMin: 560, why: 900, zone: [0.2, 0.11], hold: 0.42, grab: 14, baits: 5,
+    ms: { stop: 3000, mash: 3600, hush: 2600, pop: 4200, ear: 4600, side: 2800, wave: 3600, ride: 4200 } };
+  E.mixSpeed = function (i) { return Math.max(E.MIX.floor, Math.pow(E.MIX.k, Math.floor(i / E.MIX.up))); };
+  E.mixSeq = function (seed) { var r = rng(seed), M = E.MIX, o = [], bag, i, j, t; while (o.length < M.max) { bag = M.kinds.slice(); for (i = bag.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = bag[i]; bag[i] = bag[j]; bag[j] = t; } if (o.length && o[o.length - 1] === bag[0]) { bag[0] = bag[1]; bag[1] = o[o.length - 1]; } o = o.concat(bag); } return o.slice(0, M.max); };
+  E.mixRound = function (seed, i) {
+    var M = E.MIX, r = rng(seed + 101 * (i + 1)), k = E.mixSeq(seed)[i], R = { k: k, v: 0, ms: Math.round(M.ms[k] * E.mixSpeed(i)) }, a, n, p, x, y;
+    function heard() { return r() < 0.35 ? 16000 + Math.floor(r() * 8) * 500 : E.REF[Math.floor(r() * E.REF.length)][1]; } function high() { return 20500 + Math.floor(r() * 10) * 500; }
+    r(); if (M.turns.indexOf(k) >= 0 && i >= M.kinds.length) R.v = r() < 0.5 ? 1 : 0;
+    if (k === 'stop') { R.w = Math.max(M.zone[1], M.zone[0] - i * 0.003); R.z = 0.45 + r() * 0.33; }
+    if (k === 'mash') R.n = 5 + Math.floor(r() * 3);
+    if (k === 'pop') { R.at = []; n = [0, 1, 2, 3, 4, 5]; while (R.at.length < (i < 16 ? 4 : 5)) { p = n.splice(Math.floor(r() * n.length), 1)[0]; x = 0.08 + p * 0.155 + r() * 0.05; y = r(); R.at.push([x, y]); } }
+    if (k === 'ear') { R.a = Math.floor(r() * 3); R.hz = []; for (n = 0; n < 3; n++) { do { a = (n === R.a) !== !!R.v ? high() : heard(); } while (R.hz.indexOf(a) >= 0); R.hz.push(a); } }
+    if (k === 'side') R.a = Math.floor(r() * 4);
+    if (k === 'wave') R.a = Math.floor(r() * 3);
+    if (k === 'ride' || k === 'hush') { R.p = r() * 6; R.b = Math.floor(r() * M.baits); }
+    return R; };
+  E.mixCard = function (i, lost) { return Math.max(E.MIX.cardMin, Math.round(E.MIX.card * E.mixSpeed(i))) + (lost ? E.MIX.why : 0); };
+  E.mixNew = function () { return { i: 0, lives: E.MIX.lives, score: 0, over: false }; };
+  E.mixDone = function (g, ok) { if (g.over) return g; if (ok) g.score++; else g.lives--; g.i++; if (g.lives <= 0 || g.i >= E.MIX.max) g.over = true; return g; };
   /* level 2 of the four core games: one new rule each */
   E.L2 = { stickFall: 330, liveTick: 380, zapSpeed: 1.3 };
   /* squeeze a new mix: the beat is one of the booth's own */
@@ -368,7 +388,7 @@
   /* DISCS: three to win in every extra game. Bronze = finish one go. Silver = the game's own win rule. Gold = a higher mark the rules can reach (gate G23 proves each one). A mark is the lowest best score that earns the disc. */
   E.DISC = {
     samp: { silver: E.SAMP.record + 1, gold: 45 }, nums: { silver: E.NUMS.record + 1, gold: 10 }, lr: { silver: 1, gold: 30 }, rec: { silver: 2, gold: E.RECS.length },
-    tune: { silver: E.TUNE.record + 1, gold: 17 }, remix: { silver: E.DARE.rival + 1, gold: 9 }, lev: { silver: E.CATCH.record * 2, gold: Math.pow(2, E.CATCH.maxBits) },
+    tune: { silver: E.TUNE.record + 1, gold: 17 }, remix: { silver: E.DARE.rival + 1, gold: 9 }, mix: { silver: E.MIX.record + 1, gold: 25 }, lev: { silver: E.CATCH.record * 2, gold: Math.pow(2, E.CATCH.maxBits) },
     stick: { silver: E.STICK.record + 1, gold: 65 }, live: { silver: E.LIVE.rival + 1, gold: 70 }, sqz: { silver: 1, gold: 51 }
   };
   E.DISCN = 3;

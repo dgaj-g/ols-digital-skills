@@ -1,14 +1,14 @@
 /* Help picture gate: opens "Stuck? Show me" and Pause WHILE each clock game runs in real time, and checks the picture is still there.
    Opening help draws the screen again with the clock stopped: before 23 Dec 2026 that left an empty box under "The dashed line is its copy".
-   node ks3-dt/tools/hour-kit/booth/help-picture.js        CONTROL: the same run with the still() draw taken out must fail in every game that relied on it (x-samp and x-lr always drew their own picture, so they are not in the control).
+   node ks3-dt/tools/hour-kit/booth/help-picture.js        CONTROL: the same run with the still() draw taken out must fail in every game that relied on it (x-samp and x-lr always drew their own picture, so they are not in the control). x-mix draws through its own place(0): the control takes that line out too.
    x-lr-gap opens help in the short gap before a sound starts: the strips must already show the waves the help talks about.
    hook-result opens help before the reveal has drawn the dashed copy: the finished picture must show, because step 1 names the dashed line. */
 const puppeteer = require('puppeteer'), path = require('path'), fs = require('fs');
 const DIR = path.resolve(__dirname, '..', '..', '..', 'platform', 'assets', 'booth'), wait = ms => new Promise(r => setTimeout(r, ms));
-const GAMES = [['hook', 'new', '#cv', /^draw/], ['hook-result', 'new', '#cv', /^res/], ['lev', 'new-at_lev', '#cv', /^play/], ['x-lev', 'new-xmenu', '#cv', /^play/], ['x-samp', 'new-xmenu', '#smc', /^play/], ['x-lr', 'new-xmenu', '#lrc', /^p\d/], ['bluff', 'new-at_bluff', '#clk', /^(open|bid)/], ['x-lr-gap', 'new-xmenu', '#lrc', /^p\d/]];
+const GAMES = [['hook', 'new', '#cv', /^draw/], ['hook-result', 'new', '#cv', /^res/], ['lev', 'new-at_lev', '#cv', /^play/], ['x-lev', 'new-xmenu', '#cv', /^play/], ['x-samp', 'new-xmenu', '#smc', /^play/], ['x-lr', 'new-xmenu', '#lrc', /^p\d/], ['bluff', 'new-at_bluff', '#clk', /^(open|bid)/], ['x-mix', 'new-xmenu', '#clk', /^p/], ['x-lr-gap', 'new-xmenu', '#lrc', /^p\d/]];
 async function one(b, [name, flag, sel, on], broken) {
   const p = await b.newPage(), bad = []; await p.setViewport({ width: 1366, height: 520 }); p.on('pageerror', e => bad.push('page error ' + e));
-  if (broken) { await p.setRequestInterception(true); p.on('request', q => { if (!/hour\/lesson\.js/.test(q.url())) return q.continue(); const s = fs.readFileSync(path.join(DIR, 'hour', 'lesson.js'), 'utf8'), t = s.replace("if (!Shell.live() && RT.step) RT.step(0);", '').replace('G.t >= 0 || !Shell.live(), cc', 'G.t >= 0, cc'); if (t === s) bad.push('CONTROL NOT APPLIED'); q.respond({ contentType: 'text/javascript', body: t }); }); }
+  if (broken) { await p.setRequestInterception(true); p.on('request', q => { if (!/hour\/lesson\.js/.test(q.url())) return q.continue(); const s = fs.readFileSync(path.join(DIR, 'hour', 'lesson.js'), 'utf8'), t = s.replace("if (!Shell.live() && RT.step) RT.step(0);", '').replace('G.t >= 0 || !Shell.live(), cc', 'G.t >= 0, cc').replace("if (ph === 'play') place(0);", ''); if (t === s) bad.push('CONTROL NOT APPLIED'); q.respond({ contentType: 'text/javascript', body: t }); }); }
   await p.goto('file://' + path.join(DIR, 'hour.html') + '?f=' + flag + '#' + encodeURIComponent(JSON.stringify({ who: 'hp' }))); await wait(700);
   const state = () => p.evaluate(() => String(App.info().state)), tap = s => p.evaluate(s => { const e = document.querySelector(s); if (e) e.click(); return !!e; }, s);
   if (await p.evaluate(() => !document.getElementById('veil').hidden)) await tap('#veilBtn');
