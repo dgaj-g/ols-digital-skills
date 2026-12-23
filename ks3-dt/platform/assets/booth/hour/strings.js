@@ -157,7 +157,7 @@
     samp: {
       kick: 'Be the sampler',
       job: { ready: 'Read the rules. Then click Start.', play: 'Press Space as each dot touches the pink line.', end: 'Read your score. Then choose a button.' },
-      help: { ready: ['Dots ride the wave towards the pink line.', 'You catch each dot as it touches the line.', 'Click Start.'], play: ['Watch the next dot ride the wave.', 'Press Space as it touches the pink line.', 'Or click Sample.'], lost: ['A press away from a dot costs a life.', 'Click Sample as a dot touches the pink line.'], end: ['Click Play again to catch more samples.', 'Or click Back to More to try.'] },
+      help: { ready: ['Dots ride the wave towards the pink line.', 'You catch each dot as it touches the line.', 'Click Start.'], play: ['Dots ride the wave from the right.', 'Press Space as it touches the pink line.', 'Or click Sample.'], lost: ['A press away from a dot costs a life.', 'Click Sample as a dot touches the pink line.'], end: ['Click Play again to catch more samples.', 'Or click Back to More to try.'] },
       say1: 'You are the sampler.', say2: 'Press Space as each dot touches the pink line.', say3: 'Crusher caught {n}. Beat him.',
       btn: 'Sample', keys: 'Key: Space', got: 'Caught: {n}', lives: 'Lives', rate: '{n} samples a second', him: 'Crusher: {n}', himOut: 'Crusher jammed at {n}',
       up: 'Faster now: {n} samples a second.', miss: 'A dot got past you.', early: 'No dot was on the line.',
@@ -175,7 +175,7 @@
     lr: {
       kick: 'Left or right?',
       job: { ready: 'Read the rules. Then click Start.', play: 'Click Left, Both or Right before the clock runs out.', end: 'Read your score. Then choose a button.' },
-      help: { ready: ['A strip that moves has sound in it.', 'You say which speaker the sound is in.', 'Click Start.'], l: ['A strip that moves has sound in it.', 'Only the left strip moves. Click Left.'], b: ['A strip that moves has sound in it.', 'Both strips move. Click Both.'], r: ['A strip that moves has sound in it.', 'Only the right strip moves. Click Right.'], end: ['Click Play again for a new run.', 'Or click Back to More to try.'] },
+      help: { ready: ['A wavy strip has sound in it.', 'You say which speaker the sound is in.', 'Click Start.'], l: ['A wavy strip has sound in it.', 'Only the left strip is wavy. Click Left.'], b: ['A wavy strip has sound in it.', 'Both strips are wavy. Click Both.'], r: ['A wavy strip has sound in it.', 'Only the right strip is wavy. Click Right.'], end: ['Click Play again for a new run.', 'Or click Back to More to try.'] },
       say1: 'Stereo sound is two channels: left and right.', say2: 'Say which speaker has the sound.', say3: 'Crusher plays too. Outscore him.',
       left: 'Left', both: 'Both', right: 'Right', keys: 'Keys: ← ↑ →', lch: 'Left channel', rch: 'Right channel',
       score: 'You: {n}', lives: 'Lives', him: 'Crusher: {n}', himOut: 'Crusher is out on {n}',

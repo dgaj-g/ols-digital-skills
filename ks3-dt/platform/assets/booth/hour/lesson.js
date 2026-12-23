@@ -489,7 +489,7 @@
     var T = S.lr, P = E.LR, G = xs('lr'), g = G.g, ph = G.ph, sd = E.seedOf(Shell.who, 'lr', G.play), seq = E.lrSeq(sd), gh = E.lrGhost(sd), him = E.lrHim(gh, g.i), cur = seq[Math.min(g.i, seq.length - 1)], win = g.score > gh.score, acts, hud, line, wave;
     function end() { G.ph = 'end'; G.fin = 1; if (g.score > gh.score) G.best = Math.max(G.best || 0, g.score); stop(); snd(g.score > gh.score ? 'fanfare' : 'thud'); }
     function ans(v) { if (G.ph !== 'play') return; var e = E.lrAnswer(seq, g, v); G.last = v === 'x' ? 'late' : e === 'ok' ? 'ok' : 'wrong'; G.t = FAST ? 0 : -P.blank; toneOff(); snd(e === 'ok' ? 'ding' : 'buzz'); if (g.over || (FAST && g.i >= P.fast)) end(); }
-    function draw() { var c = cv('lrc'); if (!c) return; var x = c.x, W = c.W, H = c.H, h2 = H / 2, on = ph === 'ready' || G.t >= 0, cc = ph === 'ready' ? 'l' : cur, k, px, y, a;
+    function draw() { var c = cv('lrc'); if (!c) return; var x = c.x, W = c.W, H = c.H, h2 = H / 2, on = ph === 'ready' || G.t >= 0 || !Shell.live(), cc = ph === 'ready' ? 'l' : cur, k, px, y, a;
       x.clearRect(0, 0, W, H); x.strokeStyle = COL.grid; x.lineWidth = 2; x.beginPath(); x.moveTo(0, h2); x.lineTo(W, h2); x.stroke();
       for (k = 0; k < 2; k++) { a = on && (cc === 'b' || cc === 'lr'.charAt(k)) ? h2 * 0.36 : 0; x.strokeStyle = k ? COL.orange : COL.blue; x.lineWidth = 3; x.beginPath();
         for (px = 0; px <= W; px += 3) { y = h2 * (k + 0.5) - a * Math.sin(px / 14 + G.t / 60); if (px) x.lineTo(px, y); else x.moveTo(px, y); } x.stroke(); } }
