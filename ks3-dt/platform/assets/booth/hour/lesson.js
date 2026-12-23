@@ -86,7 +86,7 @@
         while (RT.line.length < k) RT.line.push(v); drawTune(c2, RT.line); c2.x.fillStyle = COL.kick; c2.x.beginPath(); c2.x.arc(Math.max(8, p * c2.W), c2.H - 8 - v * (c2.H - 16), 9, 0, 7); c2.x.fill();
         $('clk').style.width = (100 - 100 * p) + '%'; $('left').textContent = f(T.left, { s: Math.ceil(E.FOOL.secs * (1 - p)) }); tone(E.lineHz(v));
         if (p >= 1) { foolDone(G, o, RT.line); Shell.save(); Shell.render(); } }); }
-      if (G.ph === 'res') { var dots = E.samplePts(G.line, n), copy = E.copyLine(G.line, n); if (RT.revOn && !FAST) run(o.scr + 'rev' + G.r + '.' + G.goes, function (dt) { var c3 = cv('cv'); if (st.scr !== o.scr || G.ph !== 'res' || !c3) return stop(); RT.rev = Math.min(1, RT.rev + dt / 1600); drawTune(c3, G.line, dots, copy, RT.rev); if (RT.rev >= 1) { RT.revOn = 0; stop(); } }); else drawTune(c, G.line, dots, copy, 1); head(); }
+      if (G.ph === 'res') { var dots = E.samplePts(G.line, n), copy = E.copyLine(G.line, n); if (!Shell.live()) RT.rev = 1; /* help names the dashed line, so it is there at once */ if (RT.revOn && !FAST) run(o.scr + 'rev' + G.r + '.' + G.goes, function (dt) { var c3 = cv('cv'); if (st.scr !== o.scr || G.ph !== 'res' || !c3) return stop(); RT.rev = Math.min(1, RT.rev + dt / 1600); drawTune(c3, G.line, dots, copy, RT.rev); if (RT.rev >= 1) { RT.revOn = 0; stop(); } }); else drawTune(c, G.line, dots, copy, 1); head(); }
     }
     function draw() { G.ph = 'draw'; G.clicks = 0; RT.t = 0; RT.line = []; snd('on'); }
     acts = {

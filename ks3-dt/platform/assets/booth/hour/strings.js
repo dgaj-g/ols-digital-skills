@@ -166,7 +166,7 @@
     nums: {
       kick: 'Number tune',
       job: { ready: 'Read the rules. Then click Start.', show: 'Watch the bars light up. Remember the order.', turn: 'Click the bars in the same order.', end: 'Read your score. Then choose a button.' },
-      help: { ready: ['The bars light up in an order.', 'Then you click them in that order.', 'Click Start.'], show: ['The ringed list is the tune in numbers.', 'Watch each bar light up as its number plays.', 'You click nothing yet.'], turn: ['The list plays back in your clicks.', 'Next is number {n}. Click its bar.'], end: ['Click Play again for a new tune.', 'Or click Back to More to try.'] },
+      help: { ready: ['The bars light up in an order.', 'Then you click them in that order.', 'Click Start.'], show: ['The tune’s numbers show in the ringed boxes.', 'Watch each bar light up as its number plays.', 'You click nothing yet.'], turn: ['The list plays back in your clicks.', 'Next is number {n}. Click its bar.'], end: ['Click Play again for a new tune.', 'Or click Back to More to try.'] },
       say1: 'A tune is saved as numbers.', say2: 'Watch the list. Then click it back.', say3: 'Crusher forgets after {n}. Beat him.',
       len: 'List: {n} numbers', lives: 'Lives', him: 'Crusher is still in', himOut: 'Crusher forgot this one',
       watch: 'Watch the list.', go: 'Your turn. Click it back.', wrong: 'Not that one. Watch the list again.', round: 'Right. One more number now.',
