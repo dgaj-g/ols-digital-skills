@@ -178,7 +178,7 @@ async function toEnd(fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e
     const t = await reload('mid-game'); must(t.sk.ph === 'play' && t.sk.i >= 2 && t.sk.S.stars > 0 && t.res.lev != null, 'mid-game: ' + t.sk.S.stars + ' stars on the stick kept, and Hold the levels kept');
     must(await drive(page, fr, i => i.scr === 'x-menu'), 'the robot pupil finishes the five games and reaches More to try'); await look(page);
     const tiles = await fr.evaluate(() => Array.from(document.querySelectorAll('#stage .tile[data-arg]')).map(e => e.getAttribute('data-arg')));
-    must(tiles.length === 10, 'ten extras are on the menu (' + tiles.length + ')');
+    must(tiles.length === 11, 'eleven extras are on the menu (' + tiles.length + ')');
     const discs = () => fr.evaluate(() => +(/(\d+) of/.exec((document.querySelector('.sb-wonbox') || {}).textContent || '') || [])[1]);
     must(await discs() === 0, 'no discs yet');
     const play = async (id, n) => {

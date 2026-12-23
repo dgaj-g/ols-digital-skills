@@ -6,7 +6,7 @@ const A = path.join(__dirname, '..', '..', '..', 'platform', 'assets', 'booth');
 const WANT = {
   'hour.html': '802b9a1aa5c1c736e86924c5d918864912b616ebcd965c23fa5d74953f804bc6',
   'hour/Nunito.ttf': 'bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207',
-  'hour/engine.js': '82247d3ee7c9763ef7e7086f01feacb3d9bd2d9eda9da9c694234f3f7875b990',
+  'hour/engine.js': '2dc75628af265214ec7ffd586ed94a585908b372b47f4c494f27f6de3210c9b0',
   'hour/lesson.css': 'cab924894c2be3a870e92cbaf0fc593d647fd62def116b422337f39adf7aaf52',
   'hour/lesson.js': 'a2a911d08cfa5fa0d1b4175b7debf84f1f1b4e30e17245d91151d99cfe9d5b81',
   'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',

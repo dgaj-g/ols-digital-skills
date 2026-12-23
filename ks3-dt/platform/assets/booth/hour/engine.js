@@ -389,7 +389,7 @@
   E.DISC = {
     samp: { silver: E.SAMP.record + 1, gold: 45 }, nums: { silver: E.NUMS.record + 1, gold: 10 }, lr: { silver: 1, gold: 30 }, rec: { silver: 2, gold: E.RECS.length },
     tune: { silver: E.TUNE.record + 1, gold: 17 }, remix: { silver: E.DARE.rival + 1, gold: 9 }, mix: { silver: E.MIX.record + 1, gold: 25 }, lev: { silver: E.CATCH.record * 2, gold: Math.pow(2, E.CATCH.maxBits) },
-    stick: { silver: E.STICK.record + 1, gold: 65 }, live: { silver: E.LIVE.rival + 1, gold: 70 }, sqz: { silver: 1, gold: 51 }
+    stick: { silver: E.STICK.record + 1, gold: 65 }, live: { silver: E.LIVE.rival + 1, gold: 68 }, sqz: { silver: 1, gold: 51 }
   };
   E.DISCN = 3;
   /* after gold the next thing to beat is her own best, unless it is already the most the rules allow (gate G23) */

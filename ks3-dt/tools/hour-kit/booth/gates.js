@@ -200,7 +200,7 @@ const GRIDS = grids(200);
 // G23 the discs: every game on the More to try menu has three rising marks; silver is the game's own win rule; gold is above silver and the rules can reach it
 { const TOP = { samp: () => E.SAMP.rates.reduce((a, r) => a + r * E.SAMP.secs, 0), nums: () => E.NUMS.max, lr: () => E.LR.max, mix: () => E.MIX.max, rec: () => E.RECS.length, tune: () => E.TUNE.n * E.TPOINTS[0], remix: () => E.DARE.forms.length, lev: () => Math.pow(2, E.CATCH.maxBits),
     stick: gold => { let ok = 0, n = 0; WHO.slice(0, 150).forEach(w => { [50, 51, 52, 53].forEach(p => { const sd = E.seedOf(w, 'stick', p); n++; if (['all4', 'half', 'smart', 'plain'].some(m => E.stickRun(sd, m).stars >= gold)) ok++; }); }); return ok >= n * 0.85 ? gold : gold - 1; },   /* a plain plan reaches gold on at least 85 in 100 song lists */
-    live: () => { let lo = 999; GRIDS.slice(0, 40).forEach((g, i) => { [50, 51, 52].forEach(p => { lo = Math.min(lo, E.livePupil(g, E.seedOf('p' + i, 'live', p), {})); }); }); return lo; },   /* perfect play, the worst night */
+    live: gold => { let ok = 0, n = 0; GRIDS.slice(0, 40).forEach((g, i) => { [50, 51, 52].forEach(p => { n++; if (E.livePupil(g, E.seedOf('p' + i, 'live', p), { early: 1, lateUp: 3 }) >= gold) ok++; }); }); return ok >= n * 0.5 ? gold : gold - 1; },   /* a good pupil, a moment slow turning back up, reaches gold on at least half her nights */
     sqz: () => { let lo = 999; GRIDS.slice(0, 40).forEach((g, i) => { [0, 1, 2].forEach(p => { lo = Math.min(lo, E.zapBest(E.zapWave(g, E.seedOf('p' + i, 'zapx', p)))); }); }); return lo; } };
   const OLD = { samp: E.SAMP.record, nums: E.NUMS.record, mix: E.MIX.record, tune: E.TUNE.record, remix: E.DARE.rival, lev: E.CATCH.record * 2 - 1, stick: E.STICK.record, live: E.LIVE.rival };   /* the win rule each game's own end screen uses: beat this figure */
   const chk = (D, discs, tops = E.MOST) => { const f = [], ids = S.x.tiles.map(t => t.id);
@@ -221,8 +221,8 @@ const GRIDS = grids(200);
     ids.forEach(id => { if (E.canBeat(id, null) || E.canBeat(id, {})) f.push(id + ' has a best before any go'); if (D[id] && !(D[id].gold >= tops[id]) && !E.canBeat(id, { best: D[id].gold })) f.push(id + ' gives nothing to beat after gold'); });
     return f; };
   const bad = (id, o) => { const D = JSON.parse(JSON.stringify(E.DISC)); if (o) Object.assign(D[id], o); else delete D[id]; return chk(D, E.discs); };
-  const ctl = [bad('sqz', { gold: 60 }), bad('stick', { gold: 72 }), bad('live', { gold: 80 }), bad('samp', { gold: 31 }), bad('tune'), bad('lev', { silver: 9 }), chk(E.DISC, () => 3), chk(E.DISC, E.discs, Object.assign({}, E.MOST, { lev: 128 }))];
-  gate('G23 the discs', chk(E.DISC, E.discs), ctl.every(c => c.length) ? ['x'] : [], S.x.tiles.length + ' games, ' + S.x.tiles.length * E.DISCN + ' discs: bronze for a finished go, silver is each game\'s win rule, every gold mark can be reached; after gold her own best is the score to beat; eight faulty tables caught'); }
+  const ctl = [bad('sqz', { gold: 60 }), bad('stick', { gold: 72 }), bad('live', { gold: 80 }), bad('live', { gold: 70 }), bad('samp', { gold: 31 }), bad('tune'), bad('lev', { silver: 9 }), chk(E.DISC, () => 3), chk(E.DISC, E.discs, Object.assign({}, E.MOST, { lev: 128 }))];
+  gate('G23 the discs', chk(E.DISC, E.discs), ctl.every(c => c.length) ? ['x'] : [], S.x.tiles.length + ' games, ' + S.x.tiles.length * E.DISCN + ' discs: bronze for a finished go, silver is each game\'s win rule, every gold mark can be reached; after gold her own best is the score to beat; nine faulty tables caught'); }
 
 // G24 the saved copy: the platform keeps a small copy of her place, so the three long lists travel as short strings and come back exactly as they were
 { const mkState = seed => { const r = E.rng(seed), grid = E.fullGrid({}), Ls = E.liveNew(grid, seed), line = [], blocks = []; let k;
