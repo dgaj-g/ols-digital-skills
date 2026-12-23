@@ -1,0 +1,65 @@
+{
+ "lesson": "j1-09",
+ "shots": {
+  "booth-samples": {
+   "name": "booth-samples",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "bluff",
+   "textSnippet": "Your job now: Read the rule. Then click Start.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions 60 minutes of the lesson left Pause Your job now: Read the rule. Then click Start. Stuck? Show me CALL HIS BLUFF A called bid is played. If it sounds crushed, the bidder loses. 5 rounds. The last scores 3 points. Start",
+   "chunkHash": "bdc8cd560063",
+   "contentVersion": "2026-12-22c",
+   "px": "2048x624"
+  },
+  "booth-bits": {
+   "name": "booth-bits",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "lev",
+   "textSnippet": "Your job now: Click Start. Then catch each sample on its nearest level.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions 60 minutes of the lesson left Pause Your job now: Click Start. Then catch each sample on its nearest level. Stuck? Show me HOLD THE LEVELS Each sample must sit on a level. Outlast Crusher’s grey catcher. Keys: ↑ and ↓ also move the catcher. Start",
+   "chunkHash": "bdc8cd560063",
+   "contentVersion": "2026-12-22c",
+   "px": "2048x622"
+  },
+  "booth-size": {
+   "name": "booth-size",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "stick",
+   "textSnippet": "Your job now: Click Start. Then pack songs onto the stick for stars.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions 60 minutes of the lesson left Pause Your job now: Click Start. Then pack songs onto the stick for stars. Stuck? Show me STACK THE STICK A full-size song earns 5 stars. A halved song fits better but earns fewer. Keys: ↑ ↓ R B Space Start",
+   "chunkHash": "bdc8cd560063",
+   "contentVersion": "2026-12-22c",
+   "px": "2048x622"
+  },
+  "booth-squeeze": {
+   "name": "booth-squeeze",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "sq",
+   "textSnippet": "Your job now: Click every sound no ear can hear. Leave the rest.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions 60 minutes of the lesson left Pause Your job now: Click every sound no ear can hear. Leave the rest. Stuck? Show me Squeezed out: 0% 😎The Squeezer: 0% Noticed: 0 of 3 Sounds to come: 36 Bass 330 Hz Whistle 22,500 Hz Drum 150 Hz His YOUR FILE Ears hear 20 Hz to 20,000 Hz only.",
+   "chunkHash": "bdc8cd560063",
+   "contentVersion": "2026-12-22c",
+   "px": "2008x618"
+  },
+  "booth-more": {
+   "name": "booth-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Click any game. Can you win all 30 discs?",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions 58 minutes of the lesson left Pause Go to the end questions Your job now: Click any game. Can you win all 30 discs? Stuck? Show me Be the sampler Catch every sample on the beat. Number tune A tune is a list. Remember it. Left or right? Call the channel before Crusher. Hold REC Stop just before the card is full. Name that tune Guess it from the fewest samples. Crush your beat Beat the dares against the clock. Level 2 Hold more levels Starts with more levels to hold. Level 2 Pack it faster The songs fall faster. Level 2 Storm night The line changes faster. Level 2 Squeeze it faster The sounds slide faster. Discs won: 0 of 30",
+   "chunkHash": "bdc8cd560063",
+   "contentVersion": "2026-12-22c",
+   "px": "2048x1152"
+  }
+ }
+}

@@ -333,6 +333,17 @@ const THEMES = {
     ground: '#0B1A1F', panel: '#12272E', accent: '#F2B544', accent2: '#4FE3B8',
     text: '#FFFFFF', dim: '#B9CDD2',
     motif: 'led-grid'
+  },
+  /* J1 LESSON 9 — SOUND BOOTH. The first LIGHT deck: the pupil page is a bright
+     sky-blue stage with navy words, and the board wears the same room (his
+     ruling, 22 Dec: light, bright stages). The two accents are the page's own
+     pink and green, darkened until small words in them read on the light ground. */
+  'j1-09': {
+    name: 'Sound Booth',
+    ground: '#CDEBFF', panel: '#FFFFFF', accent: '#C2185B', accent2: '#0B7358',
+    wash: '#FFFFFF',          /* a dark accent blurred over a light ground goes muddy, so this deck's glow is white */
+    text: '#1B2456', dim: '#4B5687',
+    motif: 'soundwave'        /* a wave with its samples marked + the stepped copy a PC keeps */
   }
 };
 
@@ -1216,6 +1227,37 @@ const MOTIFS = {
         `opacity="${(op * 1.0).toFixed(3)}"/>`;
       return glow + signal + bank + vu;
     }
+  },
+
+  /* J1 LESSON 9 — a sound wave with its samples marked on it, and the stepped
+     copy a PC rebuilds from them. It is the lesson in one drawing. It lives in
+     the bottom band, below where the words sit, and has no horizontal rule. */
+  soundwave: {
+    dust: (t, o) => {
+      const r = rng(o.seed);
+      let out = '';
+      for (let i = 0; i < Math.round(o.starCount * 0.18); i++) {
+        out += ledDot(Math.round(r() * W), Math.round(r() * H * 0.62),
+          (r() * 5 + 2).toFixed(1), i % 3 ? '#FFFFFF' : t.accent2, (r() * 0.16 + 0.05).toFixed(2));
+      }
+      return out;
+    },
+    lines: (t, op) => {
+      const y = x => 672 + 62 * Math.sin(x / 118) + 26 * Math.sin(x / 47 + 1.1);
+      const STEP = 60;
+      let wave = '', steps = '', marks = '';
+      for (let x = 0; x <= W; x += 6) wave += (x ? 'L' : 'M') + x + ',' + y(x).toFixed(1);
+      for (let x = 0; x <= W; x += STEP) {
+        const v = y(x).toFixed(1);
+        steps += (x ? 'V' : 'M0,') + v + 'H' + (x + STEP);
+        marks += '<line x1="' + x + '" y1="' + v + '" x2="' + x + '" y2="' + H + '" stroke="' + t.accent2 +
+          '" stroke-width="3" opacity="' + (op * 1.5).toFixed(3) + '"/>' +
+          ledDot(x, v, 9, t.accent, (op * 3.2).toFixed(3));
+      }
+      return '<path d="' + steps + 'V' + H + 'H0Z" fill="#FFFFFF" opacity="' + (op * 3).toFixed(3) + '"/>' + marks +
+        '<path d="' + wave + '" fill="none" stroke="' + t.accent + '" stroke-width="7" stroke-linecap="round" opacity="' +
+        (op * 2.4).toFixed(3) + '"/>';
+    }
   }
 };
 
@@ -1251,7 +1293,7 @@ const VARIANTS = {
   title: (t) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
     ${base(t, { seed: 20260814, starCount: 190, orbitOpacity: 0.16 })}
     <ellipse cx="${W / 2}" cy="${H * 0.60}" rx="${W * 0.42}" ry="130"
-             fill="${t.accent}" opacity="0.13" filter="url(#soft)"/>
+             fill="${t.wash || t.accent}" opacity="0.13" filter="url(#soft)"/>
     <rect x="${W * 0.28}" y="${H * 0.615}" width="${W * 0.44}" height="3" fill="url(#glow)"/>
   </svg>`,
 
@@ -1267,7 +1309,7 @@ const VARIANTS = {
     ${base(t, { seed: 4242, starCount: 90, orbitOpacity: 0.08 })}
     <rect width="${W}" height="${H}" fill="${t.ground}" opacity="0.35"/>
     <ellipse cx="${W * 0.5}" cy="-120" rx="${W * 0.7}" ry="420"
-             fill="${t.accent}" opacity="0.20" filter="url(#soft2)"/>
+             fill="${t.wash || t.accent}" opacity="0.20" filter="url(#soft2)"/>
     <rect x="0" y="0" width="${W}" height="6" fill="url(#glow)"/>
   </svg>`,
 
@@ -1275,7 +1317,7 @@ const VARIANTS = {
   closer: (t) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
     ${base(t, { seed: 99001, starCount: 150, orbitOpacity: 0.12 })}
     <ellipse cx="${W * 0.5}" cy="${H * 1.02}" rx="${W * 0.55}" ry="300"
-             fill="${t.accent2}" opacity="0.17" filter="url(#soft2)"/>
+             fill="${t.wash || t.accent2}" opacity="0.17" filter="url(#soft2)"/>
   </svg>`
 };
 
