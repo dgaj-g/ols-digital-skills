@@ -220,7 +220,7 @@
         pick: ['{name} needs this one.', 'Click the marked thing. A builder takes it when free.'],
         rush: ['A member is about to walk away.', 'Click Use a Rush card.'],
         full: ['The next job is already set.', 'Watch the builder finish this one.'],
-        calm: ['Nobody new is in sight yet.', 'Watch who comes next.'], calmSeen: ['You have already chosen a build for everyone waiting.', 'No click needed yet. Watch who joins the queue.'],
+        calm: ['Nobody new is in sight yet.', 'Watch who comes next.'], over: ['All the members have come and gone.', 'No click needed. Your score is next.'], calmSeen: ['You have already chosen a build for everyone waiting.', 'No click needed yet. Watch who joins the queue.'],
         endw: ['More members use your app than went to Glint.', 'Click Next.'],
         endl: ['Members only wait a few seconds.', 'Build for whoever is coming. Say no to fads.', 'Click Play again. Or click Carry on.']
       },

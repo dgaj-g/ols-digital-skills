@@ -6,13 +6,13 @@ const A = path.join(__dirname, '..', '..', '..', 'platform', 'assets', 'client')
 const WANT = {
   'hour.html': 'f943539dd0a52bb0b2d0a21b31748db023690fd0dd4608eae39716a34ecce3a8',
   'hour/Nunito.ttf': 'bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207',
-  'hour/engine.js': '0bf874f87c9e0630939c3fc0217e27d2d0e820d8df0c09a7f8090045490d376a',
+  'hour/engine.js': '7b02c7cb87cd554f6221c2b12b4d543590eef2468f1e5627f95e9488274b9a5e',
   'hour/lesson.css': 'f8c9331fd32c7720908c991e995d85679e2bef328caf2a1378701084b4feeb0f',
-  'hour/lesson.js': '74af86fe52c2e01dab5e28bad9f850a7312fc83b89d094c0a85dc4364264398c',
+  'hour/lesson.js': '77ecf92a47af491c307f1c1f0b67fe70bc0d0a16484118f53db1f8b344f149e8',
   'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
   'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
-  'hour/strings.js': '28917a72c75e32b86e13cb5168f7e5ce69bab9f640122d9c5373fb1929792d30'
+  'hour/strings.js': '1910f7bda51fbe84beda5fc31205e9e2e76857419b62a1de0bd6c34e0d81c74d'
 };
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 let bad = [];
