@@ -1,0 +1,65 @@
+{
+ "lesson": "j2-09",
+ "shots": {
+  "quest-mega": {
+   "name": "quest-mega",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "mega",
+   "textSnippet": "Your job now: Build the query for the order. Then click Run.",
+   "cardText": "Query Quest Start Megaphone Stay dry Fill the tent Light the lantern More to try End questions 60 minutes of the lesson left Pause Your job now: Build the query for the order. Then click Run. Stuck? Show me Every Sunday ticket! Order 1 of 5 Won: 0 Cormac: 0 of 23 Who lights the lantern tonight? Shush cards Fri 13 DJ Sun 12 DJ Sat 14 DJ Sat 12 IR Sun 11 TL Sat 15 TL Sun 14 TL Sun 14 DJ Sat 15 DJ Fri 17 TL Sun 15 IR Sun 13 IR Fri 17 DJ Fri 12 TL Sat 16 TL Sat 14 IR Fri 17 IR Sat 15 IR Sat 12 TL Sun 15 IR Sat 10 DJ Fri 16 IR Sat 17 IR Sat 12 IR Sun 16 IR Sat 15 DJ Sun 11 TL Sat 10 IR Fri 15 IR Sat 16 IR Sat 11 DJ Fri 13 TL Sat 14 TL Fri 13 IR Fri 16 TL Sat 13 IR Fri 16 DJ Sun 12 TL Fri 11 IR Fri 16 DJ Sun 10 DJ Fri 14 IR Fri 15 IR Sun 15 IR Fri 10 DJ Sun 10 IR Sat 11 TL Fri 15 DJ Fri 17 TL Sat 12 IR Sat 11 DJ Sun 17 TL Sat 12 DJ Sun 12 DJ Fri 11 IR Sun 16 DJ Sat 10 TL Sun 15 TL Sun 10 IR Sat 10 DJ Fri 16 IR Fri 14 TL Fri 10 DJ Sun 16 DJ Sat 16 TL Sat 15 TL Fri 16 TL Sat 15 DJ Sun 13 DJ Sun 12 DJ Sun 13 IR Fri 10 TL Sat 12 DJ Sat 11 DJ Sat 14 TL Sat 10 IR Sat 16 IR Sun 10 DJ Fri 13 TL Fri 17 TL Your query goes here Start a part: NOT Age Day Act Camping Run Undo Clear",
+   "chunkHash": "59672b614622",
+   "contentVersion": "2026-12-23b",
+   "px": "2048x1254"
+  },
+  "quest-dry": {
+   "name": "quest-dry",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "dry",
+   "textSnippet": "Your job now: Read the rules. Then click Start.",
+   "cardText": "Query Quest Start Megaphone Stay dry Fill the tent Light the lantern More to try End questions 60 minutes of the lesson left Pause Your job now: Read the rules. Then click Start. Stuck? Show me STAY DRY Who lights the lantern tonight? Shush cards Cormac aims the water cannon with a query. Change your ticket so it misses. Blue query: make it miss you. Gold query: a prize. Make it hit you. Prize: a Shush card for tonight Start Your ticket Age 10 11 12 13 14 15 16 17 Day Friday Saturday Sunday Act Ivy Rain The Larks DJ Moss Camping Yes No",
+   "chunkHash": "59672b614622",
+   "contentVersion": "2026-12-23b",
+   "px": "2048x758"
+  },
+  "quest-tent": {
+   "name": "quest-tent",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "tent",
+   "textSnippet": "Your job now: Read the rules. Then click Start.",
+   "cardText": "Query Quest Start Megaphone Stay dry Fill the tent Light the lantern More to try End questions 60 minutes of the lesson left Pause Your job now: Read the rules. Then click Start. Stuck? Show me FILL THE TENT Who lights the lantern tonight? Shush cards Your tent 0 of 40 Pick a sign. Everyone it fits comes into your tent. Fullest tent wins. Over 40, your rope snaps. Your signs join with OR. Nobody comes in twice. First to 2 rounds Prize: a Shush card for tonight Start Cormac 0 of 40",
+   "chunkHash": "59672b614622",
+   "contentVersion": "2026-12-23b",
+   "px": "2048x758"
+  },
+  "quest-lan": {
+   "name": "quest-lan",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "lan",
+   "textSnippet": "Your job now: Read the rules. Then click Start.",
+   "cardText": "Query Quest Start Megaphone Stay dry Fill the tent Light the lantern More to try End questions 59 minutes of the lesson left Pause Your job now: Read the rules. Then click Start. Stuck? Show me LIGHT THE LANTERN Who lights the lantern tonight? Shush cards Fri 13 DJ Sun 12 DJ Sat 14 DJ Sat 12 IR Sun 11 TL Sat 15 TL Sun 14 TL Sun 14 DJ Sat 15 DJ Fri 17 TL Sun 15 IR Sun 13 IR Fri 17 DJ Fri 12 TL Sat 16 TL Sat 14 IR Fri 17 IR Sat 15 IR Sat 12 TL Sun 15 IR Sat 10 DJ Fri 16 IR Sat 17 IR Sat 12 IR Sun 16 IR Sat 15 DJ Sun 11 TL Sat 10 IR Fri 15 IR Sat 16 IR Sat 11 DJ Fri 13 TL Sat 14 TL Fri 13 IR Fri 16 TL Sat 13 IR Fri 16 DJ Sun 12 TL Fri 11 IR Fri 16 DJ Sun 10 DJ Fri 14 IR Fri 15 IR Sun 15 IR Fri 10 DJ Sun 10 IR Sat 11 TL Fri 15 DJ Fri 17 TL Sat 12 IR Sat 11 DJ Sun 17 TL Sat 12 DJ Sun 12 DJ Fri 11 IR Sun 16 DJ Sat 10 TL Sun 15 TL Sun 10 IR Sat 10 DJ Fri 16 IR Fri 14 TL Fri 10 DJ Sun 16 DJ Sat 16 TL Sat 15 TL Fri 16 TL Sat 15 DJ Sun 13 DJ Sun 12 DJ Sun 13 IR Fri 10 TL Sat 12 DJ Sat 11 DJ Sat 14 TL Sat 10 IR Sat 16 IR Sun 10 DJ Fri 13 TL Fri 17 TL Ivy Rain has picked one ticket. Your queries get a yes or no. Name the ticket before Cormac does. A Shush card makes Cormac miss a go. A wrong name gives him two goes. Start",
+   "chunkHash": "59672b614622",
+   "contentVersion": "2026-12-23b",
+   "px": "2048x758"
+  },
+  "quest-more": {
+   "name": "quest-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Click any game. Can you win all 36 discs?",
+   "cardText": "Query Quest Start Megaphone Stay dry Fill the tent Light the lantern More to try End questions 59 minutes of the lesson left Pause Go to the end questions Your job now: Click any game. Can you win all 36 discs? Stuck? Show me On the gate Is this ticket in or out? Bronze: finish one go Snap Do two queries match? Bronze: finish one go More or fewer One change. Which way? Bronze: finish one go Hit the number How many will it light? Bronze: finish one go Water fight Soak his crew, not yours. Bronze: finish one go Bullseye Light an exact number. Bronze: finish one go Crack his query See his tickets. Build his query. Bronze: finish one go Fix it Mend his broken queries. Bronze: finish one go Spotlight Light one ticket alone. Bronze: finish one go Level 2 Storm Two cannons at once. Bronze: finish one go Level 2 Big top A bigger tent to fill. Bronze: finish one go Level 2 Lantern rematch No Shush cards this time. Bronze: finish one go Discs won: 0 of 36",
+   "chunkHash": "59672b614622",
+   "contentVersion": "2026-12-23b",
+   "px": "2048x1054"
+  }
+ }
+}
