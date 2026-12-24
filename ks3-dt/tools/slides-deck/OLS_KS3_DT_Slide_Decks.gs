@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-24 from contentVersion 2026-12-23b.
+ * Built 2026-12-24 from contentVersion 2026-12-24a.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -5381,6 +5381,156 @@ var DECKS = {
     ]
    }
   ]
+ },
+ "j3-10": {
+  "id": "j3-10.deck",
+  "lesson": "j3-10",
+  "driveFileId": "1CMAt6Mpn5NYWjERKpfqQfvCVZquN2wLnYycFk8B-TaM",
+  "year": "j3",
+  "theme": {
+   "id": "studio-desk",
+   "name": "Studio Desk",
+   "ground": "#EBDDC3",
+   "panel": "#FFFDF8",
+   "accent": "#B5341B",
+   "accent2": "#0B6B66",
+   "text": "#22303A",
+   "dim": "#54606A",
+   "display": "Nunito",
+   "body": "Nunito"
+  },
+  "deckName": "KS3 DT · J3 Lesson 10 — Client Files (Teacher Deck)",
+  "sections": [
+   {
+    "id": "opening",
+    "chunk": "hour-first",
+    "slides": [
+     {
+      "kind": "title",
+      "bg": "title",
+      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+      "heading": "Client Files",
+      "sub": "You turn what a client asks for into user stories you can build from.",
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a short game called Grab three. Ideas for an app land on a desk, and each pupil grabs three in fifteen seconds. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Today: working for a client",
+      "bullets": [
+       "A client is the person you build for.",
+       "What a client wants is not always what the users need.",
+       "Today you find the real needs and write them down."
+      ],
+      "notes": "WHEN: once most of the class has played Grab three.\n\nSAY: you have just picked ideas for an app. The club members then showed you which ones they use.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "How the hour runs",
+      "bullets": [
+       "Grab three, then five warm-up questions.",
+       "Four games at the studio desk.",
+       "Then nine more games, in any order.",
+       "Last, five end questions."
+      ],
+      "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: a chess club wants an app, and a rival studio wants the job. If you are stuck, click Stuck? Show me. It shows you what to do."
+     }
+    ]
+   },
+   {
+    "id": "parts",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "The wishlist · wants and needs",
+      "bullets": [
+       "A want is what the client says.",
+       "A need is what the users cannot do without.",
+       "How do you find out which is which?"
+      ],
+      "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are playing The wishlist.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: six ideas are for sale and you have two hundred pounds. Ask a member before every lot.\n\nTHE EXAMPLE: use a swimming club, not the chess club. The coach asks for a video wall. The swimmers want to know their lane times. The video wall is a want. The lane times are a need.",
+      "shot": "client-lots"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Hold on! · reading a brief",
+      "bullets": [
+       "A brief is what the client asks for.",
+       "Two notes that cannot both be true are a clash. Ask the client.",
+       "A note that changes nothing in the app is beside the point."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished The wishlist.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: read before you grab. If two notes cannot both be true, ring Gerry. Gerry is the chair of the club, so he is your client.",
+      "shot": "client-hold"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "The pitch · user stories",
+      "bullets": [
+       "As a… (who is it for?)",
+       "I want to… (what do they want to do?)",
+       "so that… (why?)",
+       "“As a swimmer, I want to see my times, so that I can beat them.”"
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Hold on!\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: write one story a round. Read it back before you pitch it.\n\nTHE EXAMPLE: the last line on the slide is a whole user story for a swimming club. Ask the class which words say who, which say what, and which say why.",
+      "shot": "client-pitch"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Launch week · who is waiting?",
+      "bullets": [
+       "The app is live and the members are queuing.",
+       "You choose what is built next.",
+       "The client will ring with new ideas. You can say no."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished The pitch.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: build for the members who are waiting. A Rush card finishes a build at once. You win Rush cards in The wishlist, Hold on! and The pitch.",
+      "shot": "client-week"
+     }
+    ]
+   },
+   {
+    "id": "more",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "More to try",
+      "bullets": [
+       "Hold the street · Pop the wall · Stack it",
+       "Face off · One more? · The long line",
+       "Launch week · Rush week · Why?",
+       "Choose any, in any order. You can go to the end questions at any time."
+      ],
+      "notes": "WHERE THE CLASS IS: the fastest pupils have finished Launch week. Leave this slide up while the rest of the class finishes.\n\nSAY: choose any game from the list. Each one has three discs to win: bronze, silver and gold.\n\nTHE NINE GAMES:\n1. Hold the street. Stop people walking on to Glint.\n2. Pop the wall. Aim. Pop. Bury Glint.\n3. Stack it. Build high. Knock his tower down.\n4. Face off. Smash them past Glint. Guard your gate.\n5. One more? Push your luck. Two bugs crash it.\n6. The long line. Lead a crowd. Cut Glint off.\n7. Launch week. A new week. A new queue.\n8. Rush week. Two builders. Twice the rush.\n9. Why? Dig for the real need.",
+      "shot": "client-more"
+     }
+    ]
+   },
+   {
+    "id": "closer",
+    "chunk": "exit",
+    "slides": [
+     {
+      "kind": "closer",
+      "bg": "closer",
+      "heading": "Before the bell",
+      "sub": "See you in a fortnight.",
+      "bullets": [
+       "Click Go to the end questions now. It is at the top of the screen.",
+       "Answer the five questions. Then say how it went and if you enjoyed it.",
+       "Your three user stories are saved for next lesson."
+      ],
+      "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone, click Go to the end questions now, even if you are in the middle of a game. Your work is saved.\n\nTHEN: once the class has finished the questions, ask one pupil for a want and a need from today. Ask another to say a user story aloud, with its who, its what and its why."
+     }
+    ]
+   }
+  ]
  }
 };
 var CONSENT = {
@@ -6063,6 +6213,7 @@ function createJ3Lesson6Deck() { return createDeck_('j3-06'); }
 function createJ3Lesson7Deck() { return createDeck_('j3-07'); }
 function createJ3Lesson8Deck() { return createDeck_('j3-08'); }
 function createJ3Lesson9Deck() { return createDeck_('j3-09'); }
+function createJ3Lesson10Deck() { return createDeck_('j3-10'); }
 
 function rebuildLesson1Deck() { return rebuildDeck_('j1-01'); }
 function rebuildLesson2Deck() { return rebuildDeck_('j1-02'); }
@@ -6091,6 +6242,7 @@ function rebuildJ3Lesson6Deck() { return rebuildDeck_('j3-06'); }
 function rebuildJ3Lesson7Deck() { return rebuildDeck_('j3-07'); }
 function rebuildJ3Lesson8Deck() { return rebuildDeck_('j3-08'); }
 function rebuildJ3Lesson9Deck() { return rebuildDeck_('j3-09'); }
+function rebuildJ3Lesson10Deck() { return rebuildDeck_('j3-10'); }
 
 /* ===================== the proofs (DFM 225b, standing) ====================
    A deck is never handed over on the strength of the code that built it. Slide
@@ -6199,6 +6351,7 @@ function exportJ3Lesson6Proofs() { return exportDeckProofs_('j3-06'); }
 function exportJ3Lesson7Proofs() { return exportDeckProofs_('j3-07'); }
 function exportJ3Lesson8Proofs() { return exportDeckProofs_('j3-08'); }
 function exportJ3Lesson9Proofs() { return exportDeckProofs_('j3-09'); }
+function exportJ3Lesson10Proofs() { return exportDeckProofs_('j3-10'); }
 
 /* EVERY PROOF SET IN ONE RUN, and the list is DERIVED from the deck data rather
    than typed. It used to be a hardcoded array of five, which was true on the day
