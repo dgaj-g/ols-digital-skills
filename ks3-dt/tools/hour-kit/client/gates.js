@@ -69,6 +69,10 @@ if (on('C6')) { const only = w => R => { const i = R.d.findIndex(x => x); return
   const r = (rd, pol, e) => pct(s => E.raceRun(s, rd, pol, e).win), f = chk(E.raceDeal), notes = [];
   notes.push(band(f, 'round one steady %', r(0, E.raceNext, 3), 90, 100), band(f, 'round one slow %', r(0, E.raceNext, 5), 25, 80), band(f, 'round two quick %', r(1, E.raceNext, 1.8), 85, 100), band(f, 'round two slow %', r(1, E.raceNext, 5), 0, 20));
   [0, 1].forEach(rd => { band(f, 'idle wins %', r(rd, () => null, 2), 0, 0); ['ring', 'give'].forEach(w => band(f, w + ' at everything wins %', r(rd, only(w), 2), 0, 5)); notes.push(band(f, 'build everything, round ' + (rd + 1) + ' %', r(rd, only('build'), 2), 0, 45)); });
+  /* the same note is never on the desk twice at once (found on the live lesson, 24 Dec). Control: the older dealer, which copies a note already there. */
+  const twice = bad => { const t = []; [0, 1].forEach(rd => [E.raceNext, () => null].forEach(pol => [0.9, 2.2].forEach(ev => SD.forEach(s => { const D = E.raceDeal(s, rd), R = E.raceNew(rd); let w = 0;
+        while (!E.raceOver(D, R)) { E.raceStep(D, R, 0.1); w += 0.1; const x = R.d.filter(Boolean); if (bad && x.length > 1 && R.t > 20) x[1] = x[0]; if (new Set(x).size !== x.length) { t.push('the same note twice on the desk, round ' + (rd + 1)); break; } if (w >= ev) { const m = pol(R); if (m) { E.raceAct(D, R, m[0], m[1]); w = 0; } } } })))); return t; };
+  gate('C6b one of each note on the desk', twice(false), twice(true), SD.length * 8 + ' games played to the end');
   gate('C6 hold on', f, chk((s, rd) => { const D = E.raceDeal(s, rd); D.stream.pop(); D.stream = D.stream.filter(x => x !== 'n0'); return D; }), notes.join(' · ')); }
 
 // C7 the pitch: a member is counted once; careful play wins at every level; copying Glint loses; a faulty card wins nobody; Glint is a real rival (sound but slow can lose)

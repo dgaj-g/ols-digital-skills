@@ -254,6 +254,7 @@
   E.raceMate = function (R, s) { var a = String(R.d[s] || '').split(':'), i; if (a[0] !== 'a') return -1; for (i = 0; i < R.d.length; i++) if (i !== s && String(R.d[i]).indexOf('a:' + a[1] + ':') === 0) return i; return -1; };
   E.raceLand = function (D, R) { var e = [], i, id, mate, k; for (i = 0; i < R.d.length; i++) if (!R.d[i]) e.push(i); if (!e.length || R.i >= D.stream.length) return false; id = D.stream[R.i]; R.i++;
     if (id.charAt(0) === 'a') { k = 'a:' + id.split(':')[1] + ':'; mate = R.d.some(function (x) { return String(x).indexOf(k) === 0; }); if (!mate && D.stream.slice(0, R.i - 1).some(function (x) { return x.indexOf(k) === 0; })) id = D.spare[R.sp++ % D.spare.length]; }
+    for (k = 0; k < 40 && R.d.indexOf(id) >= 0; k++) id = id.charAt(0) === 'n' ? 'n' + (+id.slice(1) + 1) % 8 : D.spare[R.sp++ % D.spare.length];   /* never the same note twice on one desk */
     R.d[e[Math.floor(sub(D.seed, 'slot' + D.rd, R.i)() * e.length)]] = id; return true; };
   E.raceStep = function (D, R, dt) { var C = E.RACE, rd = D.rd, ev = [], g, i, p, hot = R.me - R.co >= C.hot + 3 ? 2.6 : R.me - R.co >= C.hot ? 1.9 : R.co - R.me >= 1 ? 0.7 : 1; R.t += dt; R.l -= dt;
     if (R.l <= 0) { if (E.raceLand(D, R)) ev.push('land'); R.l = C.land[rd]; }
