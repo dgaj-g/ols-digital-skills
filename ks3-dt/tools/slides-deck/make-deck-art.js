@@ -354,6 +354,16 @@ const THEMES = {
     wash: '#FFFFFF',
     text: '#2A2718', dim: '#5B5740',
     motif: 'festival'         /* bunting, two tents and a crowd of tickets, a few of them lit */
+  },
+  /* J3 LESSON 10 — CLIENT FILES. A LIGHT deck: the pupil page is a pale wooden
+     desk covered in sticky notes, and the board shows the same desk. The page's
+     coral is darkened here so small words in it read on the wood. */
+  'j3-10': {
+    name: 'Studio Desk',
+    ground: '#EBDDC3', panel: '#FFFDF8', accent: '#B5341B', accent2: '#0B6B66',
+    wash: '#FFFFFF',
+    text: '#22303A', dim: '#54606A',
+    motif: 'studiodesk'       /* wood grain, a folder edge, and a row of sticky notes along the foot */
   }
 };
 
@@ -1277,6 +1287,38 @@ const MOTIFS = {
           out += '<rect x="' + x + '" y="' + (top + 34 + row * 36 - (low ? 6 : 0)) + '" width="28" height="26" rx="5" fill="' + (lit ? '#FFD23F' : '#FFFDF4') +
             '" stroke="' + (lit ? '#7A5C2E' : '#5E9A45') + '" stroke-width="' + (lit ? 3 : 1.5) + '" opacity="' + (lit ? 1 : 0.7) + '"/>';
         }
+      }
+      return out;
+    }
+  },
+
+  /* J3 LESSON 10 — the desk itself: fine upright grain, the coral folder edge
+     along the top, and sticky notes stuck along the foot. Three of the notes are
+     written on (who, what, why) and the rest are blank, so the row is the lesson
+     in one drawing. It stays in the top 44 and the bottom band, clear of the
+     words. On the closer (o.low) the notes slide further off the foot. */
+  studiodesk: {
+    dust: (t, o) => {
+      const r = rng(o.seed);
+      let out = '';
+      for (let x = 0; x < W; x += 14 + Math.round(r() * 26)) {
+        out += '<path d="M' + x + ',0 C' + (x + 5) + ',' + Math.round(H * 0.3) + ' ' + (x - 5) + ',' + Math.round(H * 0.7) + ' ' + x + ',' + H +
+          '" fill="none" stroke="#A9834C" stroke-width="' + (r() * 1.4 + 0.5).toFixed(1) + '" opacity="' + (r() * 0.10 + 0.05).toFixed(2) + '"/>';
+      }
+      return out;
+    },
+    lines: (t, op, o) => {
+      const low = !!(o && o.low), top = low ? 754 : 690, k = Math.min(1, op * 7);
+      const r = rng(o.seed + 5), INK = ['#FFE873', '#C4E4FF', '#FFC9DC', '#CDEFD2'];
+      let out = '<rect x="0" y="0" width="' + W + '" height="26" fill="#F0CF95"/><rect x="0" y="26" width="' + W + '" height="5" fill="#F2674A"/>';
+      [70, 250, 430].forEach((x, i) => { out += '<path d="M' + x + ',31 v-15 q0,-9 9,-9 h132 q9,0 9,9 v15 Z" fill="' + (i ? '#FFFDF8' : t.accent2) + '" opacity="0.95"/>'; });
+      for (let x = 26, i = 0; x < W - 60; x += 158, i++) {
+        const y = Math.round(top + r() * 26), a = (r() * 9 - 4.5).toFixed(1), c = INK[i % 4], w = 128, h = 128;
+        out += '<g transform="rotate(' + a + ' ' + (x + 64) + ' ' + (y + 64) + ')" opacity="' + (0.98 * k).toFixed(2) + '">' +
+          '<rect x="' + (x + 5) + '" y="' + (y + 6) + '" width="' + w + '" height="' + h + '" fill="#6B4E22" opacity="0.22"/>' +
+          '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>';
+        if (i % 3 === 1) for (let q = 0; q < 3; q++) out += '<rect x="' + (x + 16) + '" y="' + (y + 22 + q * 22) + '" width="' + [92, 70, 82][q] + '" height="7" rx="3" fill="' + (q === 1 ? t.accent : t.text) + '" opacity="0.55"/>';
+        out += '</g>';
       }
       return out;
     }
