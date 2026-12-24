@@ -25,7 +25,7 @@
     /* user story tiles */
     st: {
       as: 'As a', cost: '{t} · £{c}', want: 'I want to', so: 'so that', gap: 'click a tile',
-      who: { member: 'club member', nophone: 'member with no smartphone', studio: 'app builder' },
+      who: { member: 'club member', nophone: 'member with no smartphone', studio: 'builder' },
       wants: { night: 'know which night we play', away: 'know if the away match is on', table: 'see the league table', subs: 'see if my subs are paid', logo: 'see a spinning logo', hoodie: 'buy a club hoodie', food: 'order chips to the hall' },
       why: { right: 'I turn up on the right night', wait: 'I do not travel for nothing', stand: 'I know where I stand', cash: 'I know what I owe', modern: 'the club looks modern', season: 'the season goes well' },
       
