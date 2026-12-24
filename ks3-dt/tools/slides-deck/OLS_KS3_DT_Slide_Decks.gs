@@ -3619,7 +3619,7 @@ var DECKS = {
       "bg": "section",
       "heading": "Stay dry · one fact decides",
       "bullets": [
-       "A query lights a record only if the record passes its rules.",
+       "A query lights only the records that pass its rules.",
        "Change one fact and the record can drop out.",
        "Which fact would you change to slip past a query?"
       ],

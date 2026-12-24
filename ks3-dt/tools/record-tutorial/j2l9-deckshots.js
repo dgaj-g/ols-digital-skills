@@ -106,8 +106,12 @@ const WANT = {
   await doNow(page); fr = await frameOf(page);
   const shots = {};
   const shoot = async name => {
-    const short = /dry|tent|lan/.test(name);   /* the rule screens in a shorter window: no empty band above the words */
-    if (short) { await page.setViewport({ width: 1024, height: 520, deviceScaleFactor: 2 }); await sleep(900); }
+    const short = /dry|tent|lan/.test(name);   /* the rule screens in the shortest window that shows the whole card: no empty band, and Start never cut off */
+    let tall = 768;
+    if (short) for (tall = 520; tall < 768; tall += 24) {
+      await page.setViewport({ width: 1024, height: tall, deviceScaleFactor: 2 }); await sleep(700);
+      if (await fr.evaluate(() => { const over = e => e.scrollHeight > e.clientHeight + 1 && /auto|scroll|hidden/.test(getComputedStyle(e).overflowY); return document.documentElement.scrollHeight <= innerHeight && ![...document.querySelectorAll('main, main *, #stage, #stage *')].some(e => e.clientHeight > 60 && over(e)); })) break;
+    }
     await fr.evaluate(() => document.activeElement && document.activeElement.blur());   /* no keyboard ring on a button */
     await page.mouse.move(700, 40); await sleep(name === 'quest-mega' ? 250 : 1000);   /* the first order is on the clock */
     for (let w = 0; w < 40 && await page.evaluate(() => /Saving/.test(document.body.innerText)); w++) await sleep(250);   /* the header's Saving pill off the board */
@@ -115,13 +119,13 @@ const WANT = {
     const box = await (await page.$('#chunk-host iframe.see-frame')).boundingBox();
     const low = await fr.evaluate(() => { let b = 0; for (const e of document.body.querySelectorAll('*')) { if (e.children.length && !/BUTTON/.test(e.tagName)) continue; const q = e.getBoundingClientRect(); if (q.width > 1 && q.height > 1) b = Math.max(b, q.bottom); } return b; });
     await page.evaluate(() => { for (const e of document.querySelectorAll('body *')) if (!e.children.length && /^\s*PREVIEW/.test(e.textContent)) e.style.visibility = 'hidden'; });
-    const clip = { x: box.x, y: box.y, width: box.width, height: Math.min(low + 18, (short ? 520 : 768) - box.y) };
+    const clip = { x: box.x, y: box.y, width: box.width, height: Math.min(low + 18, tall - box.y) };
     await page.screenshot({ path: file, clip });
     if (short) { await page.setViewport({ width: 1024, height: 768, deviceScaleFactor: 2 }); await sleep(500); }
     const t = await state(); if (!WANT[name](t)) throw new Error(name + ': the screen changed under the shutter');
     const card = (await fr.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ').trim();
     shots[name] = { name, kind: 'app', chunkId: 'hour', selector: '#chunk-host iframe.see-frame', screen: t.scr, textSnippet: (await fr.evaluate(() => document.getElementById('job').innerText)).replace(/\s+/g, ' ').trim(), cardText: card, chunkHash, contentVersion };
-    console.log('  took ' + name + ' on ' + t.scr + ' · ' + card.slice(0, 260));
+    console.log('  took ' + name + ' in a window ' + tall + ' high'  + ' on ' + t.scr + ' · ' + card.slice(0, 260));
   };
   const state = () => st(fr);
   for (let k = 0; k < 6000 && Object.keys(shots).length < 5; k++) {
