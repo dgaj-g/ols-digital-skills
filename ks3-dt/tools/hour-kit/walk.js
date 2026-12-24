@@ -113,7 +113,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await snap(k);
     if (i.scr === 'e-done') { ended = true; break; }
     if (i.scr === 'x-menu') {
-      if (!tiles) tiles = await p.$$eval('#stage .tile', a => a.map(e => e.getAttribute('data-arg')));
+      if (!tiles) {
+        tiles = await p.$$eval('#stage .tile', a => a.map(e => e.getAttribute('data-arg')));
+        /* addition 24 Dec: EXTRAS_HAVE = what she already holds in every extra (JSON), so the later goes of an extra can be walked too; nothing changes when it is not set */
+        if (process.env.EXTRAS_HAVE) { await p.evaluate((ids, have) => { const s = App.st(); s.x = s.x || {}; ids.forEach(id => { s.x[id] = Object.assign({}, s.x[id], have); }); Shell.save(); Shell.render(); }, tiles, JSON.parse(process.env.EXTRAS_HAVE)); await sleep(80); }
+      }
       if (tiles.length) { await snap('x-menu|' + tiles.length); await act('.tile[data-arg="' + tiles.shift() + '"]'); continue; }
       await snap('x-menu|all-done'); await act('#endBtn'); continue;
     }
