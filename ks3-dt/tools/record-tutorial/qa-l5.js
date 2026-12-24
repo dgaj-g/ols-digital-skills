@@ -326,8 +326,8 @@ function check(cond, msg) {
   await sleep(900);
   check(await page.evaluate(() => !!document.querySelector('.gal-v2-card.done')), 'V2 note filed');
   await clickText('Wrap Press Night');
-  await page.waitForFunction(() => /reviews filed across the class/.test(document.body.textContent), null, { timeout: 20000 }).catch(() => {});
-  check(await page.evaluate(() => /reviews filed across the class/.test(document.body.textContent)), 'wrap card shows the collective count');
+  await sleep(900);
+  check(await page.evaluate(() => /\b[1-9]\d*\b.*reviews?\b/.test((document.querySelector('.gal-wrap-stat') || {}).textContent || '')), 'wrap card shows the collective count');
   await shot('17-wrap');
   await clickText('Collect your press badge');
   await dismissBadge();

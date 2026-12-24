@@ -22,6 +22,9 @@
    ],
    "seconds": 120
   },
+  "booth/helpcheck": {
+   "seconds": 1500
+  },
   "brief-deck-link": {
    "when": [
     "content",
@@ -54,6 +57,9 @@
     "shared"
    ],
    "seconds": 120
+  },
+  "client/helpcheck": {
+   "seconds": 1500
   },
   "clip-overlay": {
    "when": "shared",
@@ -524,6 +530,9 @@
    "when": "shared",
    "seconds": 180
   },
+  "quest/helpcheck": {
+   "seconds": 1500
+  },
   "rally-press-25nov": {
    "when": "shared",
    "seconds": 240
@@ -653,6 +662,9 @@
     "shared"
    ],
    "seconds": 120
+  },
+  "tribunal/helpcheck": {
+   "seconds": 1500
   },
   "tribunal/reach-gate": {
    "seconds": 1200
