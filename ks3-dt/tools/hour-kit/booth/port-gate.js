@@ -8,11 +8,11 @@ const WANT = {
   'hour/Nunito.ttf': 'bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207',
   'hour/engine.js': '2dc75628af265214ec7ffd586ed94a585908b372b47f4c494f27f6de3210c9b0',
   'hour/lesson.css': 'e023ac4c184e1f57e2a887e41d9b7fbb4669a4d309b6e933f4f43cf401b34d7a',
-  'hour/lesson.js': '27e90540373c58773cec438421c379bce5f8dd9c9ac2677130599c55bbc42cb1',
+  'hour/lesson.js': '6bcc5f7a017f532dc5af58975eead3904247eadf4eeee5687570d209c09bb0ef',
   'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
   'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
-  'hour/strings.js': '07c179cc6382e19446956f92bb9150b6b7818afefd5f8c52a9566b1fa09a88b9'
+  'hour/strings.js': '3056b683ecc01cc2c959cb4b8f4b2750d94d4c8ce0fa6e2b43a1a84c2e89ea36'
 };
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 let bad = [];
