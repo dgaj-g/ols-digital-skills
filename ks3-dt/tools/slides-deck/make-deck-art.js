@@ -344,6 +344,16 @@ const THEMES = {
     wash: '#FFFFFF',          /* a dark accent blurred over a light ground goes muddy, so this deck's glow is white */
     text: '#1B2456', dim: '#4B5687',
     motif: 'soundwave'        /* a wave with its samples marked + the stepped copy a PC keeps */
+  },
+  /* J2 LESSON 9 — QUERY QUEST. The second LIGHT deck: the pupil page is a sunny
+     festival field, and the board shows the same field. Its red and blue are the
+     page's own, both darker so small words in them read on the green. */
+  'j2-09': {
+    name: 'Lumen Field',
+    ground: '#CDEBB0', panel: '#FFFDF4', accent: '#B8271B', accent2: '#195BB0',
+    wash: '#FFFFFF',
+    text: '#2A2718', dim: '#5B5740',
+    motif: 'festival'         /* bunting, two tents and a crowd of tickets, a few of them lit */
   }
 };
 
@@ -1226,6 +1236,49 @@ const MOTIFS = {
         `fill="none" stroke="${t.accent}" stroke-width="7" stroke-linecap="round" ` +
         `opacity="${(op * 1.0).toFixed(3)}"/>`;
       return glow + signal + bank + vu;
+    }
+  },
+
+  /* J2 LESSON 9 — the crowd as a query sees it: rows of tickets at the foot of
+     the field, a few of them lit, with bunting along the top edge and a tent at
+     each side. Everything stays in the top 44 and the bottom band, clear of the
+     words. On the closer (o.low) the tents go and the crowd sits lower. */
+  festival: {
+    dust: (t, o) => {
+      const r = rng(o.seed);
+      let out = '';
+      for (let i = 0; i < Math.round(o.starCount * 0.12); i++) {
+        out += ledDot(Math.round(r() * W), Math.round(60 + r() * H * 0.7),
+          (r() * 5 + 2).toFixed(1), '#FFFFFF', (r() * 0.2 + 0.08).toFixed(2));
+      }
+      return out;
+    },
+    lines: (t, op, o) => {
+      const low = !!(o && o.low), k = Math.min(1, op * 6), top = low ? 752 : 706;
+      let out = '<path d="M0,4 H' + W + '" stroke="#7A5C2E" stroke-width="3" opacity="0.5"/>';
+      for (let x = 0, i = 0; x < W; x += 48, i++) {
+        out += '<path d="M' + (x + 5) + ',5 h38 l-19,30 Z" fill="' + [t.accent, '#FFD23F', t.accent2, '#FFFFFF'][i % 4] + '" opacity="0.85"/>';
+      }
+      out += '<path d="M0,' + (top + 8) + ' Q' + (W * 0.3) + ',' + (top - 34) + ' ' + (W * 0.55) + ',' + (top + 2) +
+        ' T' + W + ',' + (top - 8) + ' V' + H + ' H0 Z" fill="#8CC668" opacity="0.75"/>';
+      if (!low) {
+        [[70, t.accent], [W - 190, t.accent2]].forEach(q => {
+          const x = q[0], c = q[1], y = top - 62;
+          for (let i = 0; i < 6; i++) {
+            out += '<path d="M' + (x + 60) + ',' + y + ' L' + (x + i * 20) + ',' + (y + 48) + ' h20 Z" fill="' + (i % 2 ? '#FFFFFF' : c) + '" opacity="' + (0.9 * k).toFixed(2) + '"/>';
+          }
+          out += '<rect x="' + (x + 8) + '" y="' + (y + 48) + '" width="104" height="34" fill="#FFFDF4" opacity="' + (0.95 * k).toFixed(2) + '"/>';
+        });
+      }
+      const r = rng(o.seed + 9);
+      for (let row = 0; row < (low ? 1 : 2); row++) {
+        for (let x = 14; x < W - 20; x += 40) {
+          const lit = r() < 0.16;
+          out += '<rect x="' + x + '" y="' + (top + 34 + row * 36 - (low ? 6 : 0)) + '" width="28" height="26" rx="5" fill="' + (lit ? '#FFD23F' : '#FFFDF4') +
+            '" stroke="' + (lit ? '#7A5C2E' : '#5E9A45') + '" stroke-width="' + (lit ? 3 : 1.5) + '" opacity="' + (lit ? 1 : 0.7) + '"/>';
+        }
+      }
+      return out;
     }
   },
 
