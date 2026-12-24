@@ -45,7 +45,7 @@ fs.mkdirSync(fxOut, { recursive: true });
 
 const runPack = () => spawnSync(process.execPath, [PACK], {
   encoding: 'utf8',
-  env: { ...process.env, KS3DT_SRC: fxSrc, KS3DT_OUT: fxOut, KS3DT_STAMP: fxStamp },
+  env: { ...process.env, KS3DT_SRC: fxSrc, KS3DT_OUT: fxOut, KS3DT_STAMP: fxStamp, KS3DT_VERSION_ONLY: '1' },
 });
 const readIndex = () => JSON.parse(fs.readFileSync(path.join(fxSrc, 'index.json'), 'utf8'));
 const writeIndex = (o) => fs.writeFileSync(path.join(fxSrc, 'index.json'), JSON.stringify(o, null, 1));
@@ -105,6 +105,11 @@ check(r.status === 0, 'a pure version bump packs cleanly');
 const stamp2 = JSON.parse(fs.readFileSync(fxStamp, 'utf8'));
 control(stamp2.digest === stamp1.digest,
   'and the digest is UNCHANGED by it — so the digest tracks content only, never the version string');
+
+console.log('\n== 5b. the short way round is refused for the real content ==');
+{ const src = fs.readFileSync(PACK, 'utf8');
+  check(/VERSION_ONLY = process\.env\.KS3DT_VERSION_ONLY === '1' && outside\(process\.env\.KS3DT_OUT\) && outside\(process\.env\.KS3DT_STAMP\)/.test(src),
+    'the packer skips its other gates only for a copy whose output and stamp are both outside the repo'); }
 
 console.log('\n== 6. the REAL repo is in a consistent state right now ==');
 check(fs.existsSync(STAMP), 'the committed content stamp exists');

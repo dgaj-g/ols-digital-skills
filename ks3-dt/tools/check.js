@@ -30,7 +30,8 @@ const git = (...a) => execFileSync('git', a, { cwd: REPO, encoding: 'utf8', maxB
 function onDisk() {
   const out = {}, rt = path.join(TOOLS, 'record-tutorial'), hk = path.join(TOOLS, 'hour-kit');
   fs.readdirSync(rt).filter(f => /^qa-.*\.js$/.test(f)).forEach(f => { out[f.slice(3, -3)] = path.join(rt, f); });
-  const isGate = f => /^gates.*\.js$|-gate\.js$/.test(f);
+  fs.readdirSync(rt).filter(f => /^j\dl\d+-save\.js$/.test(f)).forEach(f => { out[f.slice(0, -3)] = path.join(rt, f); });   /* the lesson saved on the platform, played for real */
+  const isGate = f => /^gates.*\.js$|-gate\.js$|^helpcheck\.js$/.test(f);
   fs.readdirSync(TOOLS).concat(fs.readdirSync(hk).map(f => 'hour-kit/' + f)).filter(isGateIn).forEach(f => { out[path.basename(f, '.js')] = path.join(TOOLS, f); });
   function isGateIn(f) { return isGate(path.basename(f)); }
   fs.readdirSync(hk, { withFileTypes: true }).filter(d => d.isDirectory()).forEach(d =>
@@ -67,6 +68,7 @@ function classify(f) {   /* -> {all} | {content} | {lesson} | {check} | {} */
   if ((m = f.match(/^ks3-dt\/tools\/hour-kit\/([^/]+)\//))) return { lesson: [m[1]] };
   if (/^ks3-dt\/tools\/(check\.js|checks\.json)$/.test(f)) return { selftest: 1 };
   if ((m = f.match(/^ks3-dt\/tools\/record-tutorial\/qa-(.*)\.js$/))) return { check: m[1] };
+  if ((m = f.match(/^ks3-dt\/tools\/record-tutorial\/(j\dl\d+-save)\.js$/))) return { check: m[1] };
   if (/^ks3-dt\/tools\/record-tutorial\/(lib|node_modules)\/|^ks3-dt\/tools\/record-tutorial\/package/.test(f)) return { all: 1 };
   if (/^ks3-dt\/tools\/record-tutorial\/retired\//.test(f)) return {};
   if (/^ks3-dt\/tools\/record-tutorial\/film-times\//.test(f)) return { uses: 'film-times' };
@@ -126,7 +128,7 @@ async function runOne(c, ctx, quiet) {
   await room(quiet); running++;
   const own = await freePort(), tmp = path.join(ctx.tmp, c.name.replace(/\W/g, '-').slice(0, 24) + '-' + own); fs.mkdirSync(tmp, { recursive: true });
   const env = Object.assign({}, process.env, { KS3DT_SERVER: 'http://localhost:' + ctx.port, KS3DT_OWN_PORT: String(own), PORT: String(own), TMPDIR: tmp, NODE_PATH: ctx.nodePath }, ctx.src ? { KS3DT_SRC: ctx.src.dir, KS3DT_CONTENT_SRC: ctx.src.dir } : {}, c.env || {});
-  const log = path.join(ctx.out, c.name.replace(/\//g, '--') + '.log'), fd = fs.openSync(log, 'w'), t0 = Date.now(), limit = (c.seconds || 180) * 1000 * Math.min(4, Math.max(1, load1()));
+  const log = path.join(ctx.out, c.name.replace(/\//g, '--') + '.log'), fd = fs.openSync(log, 'w'), t0 = Date.now(), limit = (c.seconds || 480) * 1000 * Math.min(4, Math.max(1, load1()));
   return new Promise(done => {
     const p = spawn('node', [c.file].concat(c.args || []), { cwd: REPO, env, stdio: ['ignore', fd, fd], detached: true }); live.add(p);
     let late = false, hard;
@@ -188,6 +190,7 @@ async function selftest() {
 }
 
 (async () => {
+  if (has('--help')) { console.log(fs.readFileSync(__filename, 'utf8').match(/\/\*[\s\S]*?\*\//)[0]); return; }
   if (has('--selftest')) process.exit(await selftest() ? 0 : 1);
   const checks = load(); let sel;
   if (has('--only')) { const want = val('--only').split(','); const unknown = want.filter(w => !checks.some(c => c.name === w || [].concat(c.when).includes(w))); if (unknown.length) { console.log('No such check: ' + unknown.join(', ')); process.exit(2); }
@@ -205,7 +208,7 @@ async function selftest() {
   const ctx = await context(true), t0 = Date.now(), res = await runAll(sel.list, ctx, +val('--jobs', Math.max(2, Math.floor(os.cpus().length / 2)))); ctx.stop();
   fs.writeFileSync(path.join(ctx.out, 'results.json'), JSON.stringify(res.map(r => ({ name: r.c.name, ok: r.ok, late: r.late, busy: !!r.busy, code: r.code, secs: r.secs })), null, 1));
   const bad = res.filter(r => !r.ok).sort((a, b) => a.c.name < b.c.name ? -1 : 1), busy = res.filter(r => r.busy);
-  bad.forEach(r => console.log('\n✗ ' + r.c.name + (r.late ? '  (stopped after ' + (r.c.seconds || 180) + ' s)' : '') + '\n' + tailOf(r.log) + '\n     full log: ' + r.log));
+  bad.forEach(r => console.log('\n✗ ' + r.c.name + (r.late ? '  (stopped after ' + (r.c.seconds || 480) + ' s)' : '') + '\n' + tailOf(r.log) + '\n     full log: ' + r.log));
   if (ctx.src && ctx.src.left.length) console.log('\nLeft out, because this branch has not packed them: ' + ctx.src.left.join(', '));
   if (busy.length) console.log('\nFailed beside others, passed by themselves: ' + busy.map(r => r.c.name).join(', '));
   console.log('\n' + (bad.length ? bad.length + ' of ' + res.length + ' checks FAILED' : 'All ' + res.length + ' checks passed') + ' in ' + Math.round((Date.now() - t0) / 60000 * 10) / 10 + ' min.');

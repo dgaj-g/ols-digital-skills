@@ -19,7 +19,7 @@ const path = require('path');
 const argOf = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : d; };
 const BASE = argOf('--base', (process.env.KS3DT_SERVER || 'http://localhost:8096'));
 const EXPECT_FAIL = process.argv.includes('--expect-fail');
-const SHOTS = path.join(__dirname, 'qa-l2-l5-review', 'l4-round6');
+const SHOTS = path.join(__dirname, 'out', 'l4-round6');
 const findings = [];
 const log = (m) => console.log('  ' + m);
 const check = (pass, label, detail) => {
@@ -222,6 +222,6 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     if (EXPECT_FAIL) { console.log('\n(--expect-fail: the control reproduced on the pre-fix build)'); process.exit(0); }
     process.exit(1);
   }
-  console.log('ALL PASSED — measured on the real rendered card, screenshots in qa-l2-l5-review/l4-round6/');
+  console.log('ALL PASSED — measured on the real rendered card, screenshots in out/l4-round6/');
   if (EXPECT_FAIL) { console.log('\n--expect-fail was set but nothing failed — the control did not reproduce.'); process.exit(1); }
 })().catch(e => { console.error('qa-l4-round6-visual CRASHED: ' + e.message); process.exit(1); });

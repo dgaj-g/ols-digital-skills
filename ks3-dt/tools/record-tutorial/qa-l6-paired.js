@@ -715,7 +715,18 @@ async function scenLeave(browser) {
   await ctx.close();
 }
 
+/* the eight stories do not touch each other (each has its own browser and store), so they run three at a time */
+async function sideBySide(names) {
+  const todo = names.slice(); let bad = 0;
+  const one = async () => { for (let s; (s = todo.shift());) await new Promise(done => {
+    let out = ''; const p = require('child_process').spawn(process.execPath, [__filename, ...args, '--scenario', s], { env: process.env });
+    p.stdout.on('data', d => { out += d; }); p.stderr.on('data', d => { out += d; }); p.on('exit', c => { console.log(out); if (c !== 0) bad++; done(); }); }); };
+  await Promise.all([one(), one(), one()]);
+  console.log(bad ? 'FAIL: ' + bad + ' of the ' + names.length + ' stories' : 'ALL ' + names.length + ' STORIES PASS'); process.exit(bad ? 1 : 0);
+}
+
 (async () => {
+  if (SCEN === 'all') return sideBySide(['pair', 'gone', 'midop', 'blocked', 'reload', 'trio', 'leave', 'back']);
   const browser = await chromium.launch();
   const run = { pair: scenPair, gone: scenGone, midop: scenMidop, blocked: scenBlocked, reload: scenReload, trio: scenTrio, leave: scenLeave, back: scenBack };
   const list = SCEN === 'all' ? Object.keys(run) : SCEN.split(',');
@@ -726,6 +737,6 @@ async function scenLeave(browser) {
   await browser.close();
   console.log('\n' + checks + ' checks, ' + FAILS.length + ' failed.');
   FAILS.forEach(f => console.log('  FAILED ' + f));
-  fs.writeFileSync(path.join(OUT, 'last-run.txt'), [checks + ' checks, ' + FAILS.length + ' failed', ...FAILS.map(f => 'FAIL ' + f), '', ...NOTES].join('\n'));
+  fs.writeFileSync(path.join(OUT, 'last-run-' + SCEN.replace(/\W/g, '-') + '.txt'), [checks + ' checks, ' + FAILS.length + ' failed', ...FAILS.map(f => 'FAIL ' + f), '', ...NOTES].join('\n'));
   process.exit(FAILS.length ? 1 : 0);
 })();

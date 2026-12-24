@@ -15,7 +15,7 @@
 const puppeteer = require('puppeteer');
 const path = require('path'), fs = require('fs');
 const args = process.argv.slice(2), argOf = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[i + 1]; };
-const BASE = argOf('--base', 'http://localhost:8158'), CLASS = 'Demo-10A', EMAIL = 'orla.mccann@demo';
+const BASE = argOf('--base', process.env.KS3DT_SERVER || 'http://localhost:8158'), CLASS = 'Demo-10A', EMAIL = 'orla.mccann@demo';
 const URL = BASE + '/ks3-dt/platform/index.html?class=' + CLASS + '&as=orla';
 const LIBBAR = +(/const BAR = \+argOf\('--bar', (\d+)\)/.exec(fs.readFileSync(path.join(__dirname, 'j3l7see-lib.js'), 'utf8')) || [])[1];
 const sleep = ms => new Promise(r => setTimeout(r, ms));

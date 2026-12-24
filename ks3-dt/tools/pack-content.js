@@ -667,6 +667,11 @@ function versionGate() {
    and no walk build can ever be mistaken for a shipped one. */
 const WALK_BUILD = process.argv.includes('--walk-build');
 
+/* For qa-content-version.js only: it packs a throwaway copy seven times to prove the version gate, and does not need the
+   other gates (each has its own check) every time. Refused unless the output AND the stamp both sit outside this repo. */
+const REPO_ROOT = path.resolve(__dirname, '..', '..') + path.sep, outside = f => !!f && !path.resolve(f).startsWith(REPO_ROOT);
+const VERSION_ONLY = process.env.KS3DT_VERSION_ONLY === '1' && outside(process.env.KS3DT_OUT) && outside(process.env.KS3DT_STAMP);
+
 function main() {
   yearFolderGate();
   tileTextGate();
@@ -676,7 +681,8 @@ function main() {
     console.log('    The content stamp will NOT move, so the next real pack still sees the');
     console.log('    source as changed. Run `node pack-content.js` with no flag to ship.\n');
   }
-  if (!WALK_BUILD) {
+  if (VERSION_ONLY) console.log('*** VERSION GATE ONLY — a throwaway copy, nothing that ships ***');
+  if (!WALK_BUILD && !VERSION_ONLY) {
     languageGate();
     xpCeilingGate();
     trayOrderGate();
