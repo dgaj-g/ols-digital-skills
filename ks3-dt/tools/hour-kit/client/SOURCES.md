@@ -21,6 +21,7 @@ Every count a pupil sees ("7 of 10 members") is worked out from these ten at the
 | A user story a builder can build from names who it is for, what they want to do, and the reason that fits that want | C3 (126 cards judged; 6 sound) |
 | Two notes in a brief that cannot both be true must be settled by the client | C6 (16 clashes, every one dealt) |
 | A note that changes nothing in the app is set aside | C6 |
+| The desk never holds two copies of one note, so a pupil is never asked the same thing twice at once | C6b |
 | Listening to members beats building what the client says first | C4, C5, C7, C8 (the does-nothing, loudest-first and yes-to-everything pupils lose) |
 | Each end question's right answer is what the rules of the games give | W5 |
 
