@@ -12,7 +12,7 @@
    Run: NODE_PATH=$(npm root -g) node tools/record-tutorial/qa-pyrun-v91.js [--port=8878] */
 const puppeteer = require('puppeteer'), path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k + '=')); return m ? m.slice(k.length + 3) : d; };
-const ROOT = path.resolve(__dirname, '../../..'), KS3 = path.join(ROOT, 'ks3-dt'), PORT = +arg('port', 8878);
+const ROOT = path.resolve(__dirname, '../../..'), KS3 = path.join(ROOT, 'ks3-dt'), PORT = +arg('port', (process.env.KS3DT_SERVER ? new URL(process.env.KS3DT_SERVER).port : 8878));
 const CONTROL = process.env.CONTROL === '1', CONTROL_REF = process.env.CONTROL_REF || 'origin/main';
 const OLD = CONTROL ? execFileSync('git', ['show', CONTROL_REF + ':ks3-dt/platform/engines.js'], { cwd: ROOT, maxBuffer: 1 << 27 }) : null;
 const sleep = ms => new Promise(r => setTimeout(r, ms));

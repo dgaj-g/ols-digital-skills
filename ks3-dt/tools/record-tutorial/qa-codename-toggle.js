@@ -24,7 +24,7 @@
 const { chromium } = require('./node_modules/playwright');
 const args = process.argv.slice(2);
 const argOf = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[i + 1]; };
-const BASE = argOf('--base', 'http://localhost:8140');
+const BASE = argOf('--base', (process.env.KS3DT_SERVER || 'http://localhost:8140'));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const fails = [];
 const ok = (cond, msg) => { console.log((cond ? '  PASS  ' : '  FAIL  ') + msg); if (!cond) fails.push(msg); };

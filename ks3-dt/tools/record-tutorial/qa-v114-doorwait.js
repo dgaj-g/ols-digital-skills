@@ -13,7 +13,7 @@
    NODE_PATH=$(npm root -g) node tools/record-tutorial/qa-v114-doorwait.js [--port=8862] */
 const puppeteer = require('puppeteer'), path = require('path'), fs = require('fs'), { spawn, execFileSync } = require('child_process');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k + '=')); return m ? m.slice(k.length + 3) : d; };
-const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', 8862), CONTROL = process.env.CONTROL === '1', SHA = '672580e7';
+const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', process.env.KS3DT_OWN_PORT || 8862), CONTROL = process.env.CONTROL === '1', SHA = '672580e7';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const MUST = ['D1', 'D2'];
 const res = {}; let PASS = 0; const FAILS = [];

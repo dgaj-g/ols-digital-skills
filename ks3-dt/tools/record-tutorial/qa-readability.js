@@ -42,13 +42,13 @@ const fs = require('fs');
 const path = require('path');
 
 const argOf = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : d; };
-const BASE = argOf('--base', 'http://localhost:8096');
+const BASE = argOf('--base', (process.env.KS3DT_SERVER || 'http://localhost:8096'));
 const EXPECT_FAIL = process.argv.includes('--expect-fail');
 const ONLY_THEME = argOf('--theme', null);
 const ONLY_SURFACE = argOf('--surface', null);
 const KS3 = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform');
 const SHOTS = path.join(KS3, 'qa-l2-l5-review', 'l5-round');
-const THEMES_JSON = path.join(KS3, 'content-src', 'themes.json');
+const THEMES_JSON = path.join(process.env.KS3DT_SRC || path.join(KS3, 'content-src'), 'themes.json');
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const findings = [];

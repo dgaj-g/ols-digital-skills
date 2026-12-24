@@ -1,0 +1,100 @@
+{
+ "file": "l5-tutorial.mp4",
+ "durationSec": 592,
+ "sizeMB": 16.88,
+ "chapters": [
+  {
+   "t": 0,
+   "label": "From sequence to selection"
+  },
+  {
+   "t": 203,
+   "label": "The if/else block"
+  },
+  {
+   "t": 388,
+   "label": "Building it for real"
+  },
+  {
+   "t": 531,
+   "label": "Test like a studio"
+  }
+ ],
+ "parts": [
+  {
+   "file": "parts/part1.mp4",
+   "label": "From sequence to selection",
+   "durationSec": 202.53,
+   "sizeMB": 5.72
+  },
+  {
+   "file": "parts/part2.mp4",
+   "label": "The if/else block",
+   "durationSec": 185.17,
+   "sizeMB": 5.17
+  },
+  {
+   "file": "parts/part3.mp4",
+   "label": "Building it for real",
+   "durationSec": 143.33,
+   "sizeMB": 3.8
+  },
+  {
+   "file": "parts/part4.mp4",
+   "label": "Test like a studio",
+   "durationSec": 60.7,
+   "sizeMB": 2.19
+  }
+ ],
+ "halves": [
+  {
+   "file": "parts/half1.mp4",
+   "label": "The idea",
+   "chapterIds": [
+    "ch1",
+    "ch2"
+   ],
+   "durationSec": 387.7,
+   "sizeMB": 10.89,
+   "chapters": [
+    {
+     "t": 0,
+     "label": "From sequence to selection"
+    },
+    {
+     "t": 203,
+     "label": "The if/else block"
+    }
+   ]
+  },
+  {
+   "file": "parts/half2.mp4",
+   "label": "The worked example & the tests",
+   "chapterIds": [
+    "ch3",
+    "ch4"
+   ],
+   "durationSec": 204.03,
+   "sizeMB": 5.99,
+   "chapters": [
+    {
+     "t": 0,
+     "label": "Building it for real"
+    },
+    {
+     "t": 143,
+     "label": "Test like a studio"
+    }
+   ]
+  }
+ ],
+ "sha256": {
+  "l5-tutorial.mp4": "8886efe4921fb11d986bcaa37132329bafeab8d6293b666713f8010aa46fe31e",
+  "parts/half1.mp4": "a59acccf3350c62f72158f402216d5123543ed199ba202bcec6bc6b343c23933",
+  "parts/half2.mp4": "1bbf89df812d27a14c1f0b2defdfb9fc4c10fd5ba398570aa5525c01f5dcbe9d",
+  "parts/part1.mp4": "422f6df1f874e41504774542d5fa4cb2fc66ef1876f9e69028ce8cd085dd7cb8",
+  "parts/part2.mp4": "d71a8c46feef30effa29ac6657b8f770048454896fea1e16129467135abba3c8",
+  "parts/part3.mp4": "ad913bd5837030badf7e9889edab8c9a7570175db36c0b115ad2174953caa9ef",
+  "parts/part4.mp4": "4302eda34b4a58f6526d1665eaee3686e9dc1c40b6cbf629e7a861abf381b535"
+ }
+}

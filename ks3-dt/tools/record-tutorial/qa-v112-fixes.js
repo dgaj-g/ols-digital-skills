@@ -13,7 +13,7 @@
      CONTROL=1 ROOT=<checkout of HEAD> NODE_PATH=$(npm root -g) PORT=8884 node ks3-dt/tools/record-tutorial/qa-v112-fixes.js */
 'use strict';
 const path = require('path'), fs = require('fs'), cp = require('child_process'), { spawn } = require('child_process');
-let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/Users/damiengartland/Sites/ols-digital-skills/ks3-dt/tools/record-tutorial/node_modules/playwright')); }
+let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('./node_modules/playwright')); }
 const puppeteer = require('puppeteer');
 const ASSETS = path.join(__dirname, '../../platform/assets');
 const CONTROL = process.env.CONTROL === '1';

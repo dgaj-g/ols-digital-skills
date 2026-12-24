@@ -17,7 +17,7 @@
    Run: NODE_PATH=$(npm root -g) node tools/record-tutorial/qa-v104.js [--port=8874] */
 const puppeteer = require('puppeteer'), path = require('path'), fs = require('fs'), { spawn, execFileSync } = require('child_process');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k + '=')); return m ? m.slice(k.length + 3) : d; };
-const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', 8874), CONTROL = process.env.CONTROL === '1';
+const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', process.env.KS3DT_OWN_PORT || 8874), CONTROL = process.env.CONTROL === '1';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let PASS = 0; const FAILS = [];
 const check = (ok, msg) => { if (ok) { PASS++; console.log('  PASS  ' + msg); } else { FAILS.push(msg); console.log('  FAIL  ' + msg); } };

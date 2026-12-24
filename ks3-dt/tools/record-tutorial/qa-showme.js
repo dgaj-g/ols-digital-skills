@@ -16,7 +16,7 @@
    Run: NODE_PATH=$(npm root -g) node tools/record-tutorial/qa-showme.js [--port=8878] [--only=j3-02] */
 const puppeteer = require('puppeteer'), path = require('path'), fs = require('fs'), { spawn, execFileSync } = require('child_process');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k + '=')); return m ? m.slice(k.length + 3) : d; };
-const ROOT = path.resolve(__dirname, '../../..'), KS3 = path.join(ROOT, 'ks3-dt'), PORT = +arg('port', 8878);
+const ROOT = path.resolve(__dirname, '../../..'), KS3 = path.join(ROOT, 'ks3-dt'), PORT = +arg('port', process.env.KS3DT_OWN_PORT || 8878);
 let SAW_STRIP = false;   /* did this lesson draw a job line? (CONTROL repair, 26 Nov) */
 const CONTROL = process.env.CONTROL === '1', ONLY = arg('only', '');
 const REPORT = process.env.REPORT ? [] : null;   // REPORT=file.json: what each part rings, for a human look

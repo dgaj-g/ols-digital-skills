@@ -21,12 +21,12 @@
  */
 'use strict';
 const RT = __dirname;
-const { chromium } = require('/Users/damiengartland/Sites/ols-digital-skills/ks3-dt/tools/record-tutorial/node_modules/playwright');
+const { chromium } = require('./node_modules/playwright');
 const WALK = require(RT + '/lib/walk-moves.js');
 const path = require('path'), fs = require('fs');
 const args = process.argv.slice(2);
 const argOf = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[i + 1]; };
-const BASE = argOf('--base', 'http://localhost:8131');
+const BASE = argOf('--base', (process.env.KS3DT_SERVER || 'http://localhost:8131'));
 const WIDTH = Number(argOf('--width', '1366'));
 const SCEN = argOf('--scenario', 'all');
 const WAIT_ALONE_S = Number(argOf('--alone-wait', '75'));
@@ -704,7 +704,7 @@ async function scenLeave(browser) {
   const [ra, rbr] = [await record6(A, WHO.anya), await record6(B, WHO.cara)];
   note('records A ' + JSON.stringify(ra) + ' · B ' + JSON.stringify(rbr));
   /* the record keeps no badge id: the badge shows as its XP and the chunk's own detail ("contest" for a finisher, "contest=left" for a leaver) */
-  const BXP = (() => { try { const L = JSON.parse(fs.readFileSync('/Users/damiengartland/Desktop/Claude Work/KS3 DT Platform/content-src/j1/lessons/j1-06.json', 'utf8')); const c = L.chunks.find(c => c.badge && c.badge.id === 'l6-ward'); return c ? Number(c.badge.xp) : null; } catch (e) { return null; } })();
+  const BXP = (() => { try { const L = JSON.parse(fs.readFileSync((process.env.KS3DT_SRC || '/Users/damiengartland/Desktop/Claude Work/KS3 DT Platform/content-src') + '/j1/lessons/j1-06.json', 'utf8')); const c = L.chunks.find(c => c.badge && c.badge.id === 'l6-ward'); return c ? Number(c.badge.xp) : null; } catch (e) { return null; } })();
   const sent = p => p.evaluate(() => JSON.parse(sessionStorage.getItem('qa-ev') || '[]').filter(e => /^contest/.test(e[1])));
   const [sa, sb] = [await sent(A), await sent(B)];
   note('contest saves sent: A ' + JSON.stringify(sa) + ' · B ' + JSON.stringify(sb));

@@ -24,7 +24,7 @@ const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '../../..');
 const P = f => path.join(ROOT, 'ks3-dt/platform', f);
 /* pinned pre-fix commit: a relative ref stops being pre-fix the moment this lands */
-const PREFIX_REF = process.env.KS3DT_AUTH_PREFIX_REF || '7c3ddeb';
+const PREFIX_REF = process.env.KS3DT_AUTH_PREFIX_REF || 'd1ad0507';
 
 let PASS = 0;
 const FAILS = [];
@@ -100,7 +100,7 @@ if (!oldServer || !oldStaff) {
 
 /* ---------------- live half: what each teacher actually SEES ---------------- */
 const { chromium } = require('playwright');
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=teacher';
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=teacher';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function classesTabAs(page, isHod) {

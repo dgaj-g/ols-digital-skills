@@ -9,7 +9,7 @@
    NODE_PATH=$(npm root -g) node tools/record-tutorial/qa-v114-l6hold.js [--port=8861] */
 const path = require('path'), fs = require('fs'), { spawn, execFileSync } = require('child_process');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k + '=')); return m ? m.slice(k.length + 3) : d; };
-const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', 8861), CONTROL = process.env.CONTROL === '1', SHA = '672580e7';
+const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', process.env.KS3DT_OWN_PORT || 8861), CONTROL = process.env.CONTROL === '1', SHA = '672580e7';
 const L6 = 'ks3-dt/platform/assets/l6/', FILES = ['engine2.js', 'live.js', 'lines.js', 'lines2.js', 'ui2.js'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const MUST = ['H1', 'H5', 'H8', 'H9'];

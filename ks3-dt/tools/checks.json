@@ -1,0 +1,709 @@
+{
+ "checks": {
+  "activity-column": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "artifact-wayout": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "beacon-25nov": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "bloat-meter": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "brief-deck-link": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "brief-shape": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "briefing-film": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "cache-scope": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "calls-probe": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "click-safety": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "clip-overlay": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "codename-toggle": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "cold-read": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "comment-limit": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "content-version": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "contrast-clip": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "cross-lesson": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "deck-art-live": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "deck-art": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "deck-geometry": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "deck-no-answers": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "deck-shots": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "desk-clear": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "dfm-audit": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "draft-scope": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "drag-ends": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "drag-smooth": {
+   "when": "shared",
+   "seconds": 600,
+   "alone": true
+  },
+  "drive-film": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "earned-stays": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "editor-indent": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "empty-elements": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "engine-debt": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "exit-resume": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "explain-lists": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "extras-zone": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "film-laws": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "film-posters": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "film-reachable": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "flag-lifecycle": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "fx-motion": {
+   "when": "shared",
+   "seconds": 600,
+   "alone": true
+  },
+  "gallery-note": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "guide": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "harness-coverage": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "human-pace": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "inspect-scene": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "item-keys": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "item-validity": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "j1-l1": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "j2l5-guess": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "j2l5-stuck": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "j2l6-walk": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "kit-facts": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "kit-parity": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "kit-years": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l1-calibration": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l2-packup": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l2-rung4": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l3-forever": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l3-presit": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l3-rally": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l4-cards": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l4-round6-visual": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l4-visual": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l5-gatefix": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l5-paired": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l5-sweep": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l5": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l6-cardfit": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l6-contestfit": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l6-film": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l6-opfit": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "l6-paired": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "language": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "led-waiver": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "live-tab": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "nested-interactive": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "no-mute-locks": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "numeral-tie": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "pair-pop-teardown": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "pair-stores": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "parsons-after-check-25nov": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "parsons-drag": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "parsons-stacks": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "paths-probe": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "predeploy": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "pyrun-v91": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "pyrun-v92": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "pyrun": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "rally-press-25nov": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "readability": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "recap-coverage": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "relay": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "relock": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "reply-verdict": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "rescue-stuck": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "review-jump": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "room-store": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "rung-bar": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "runner-v2": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "rush-paired": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "save-jam": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "saved-on-resume-26nov": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "sb3-layout": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "shell-25nov": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "showme": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "skins": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "skip-guard": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "sq-films": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "staff-authority": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "staff-docs": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "staged-editor": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "store-scale": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "swap-paired": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "teacher-spine": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "text-damage": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "tray-order": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "v100-boot": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v102-stages": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v103": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v104-extras": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v104": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v106-code-questions": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v106-done-jobs": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v106-twolights-stuck": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v108-twolights-keys": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v111-keys": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v112-fixes": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v113-floor": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v114-doorwait": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v114-hour": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v114-l6hold": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v114-see": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v99-engines": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "v99-twolights": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "verdict-coverage": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "verify-sweep": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "video-width": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "walk-j2l2-26nov": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "walk-j2l4-26nov": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "walk-j2l4b-26nov": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "walk-j3-26nov": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "words-26nov": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "xp-ceiling": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "year-folders": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "year-worlds": {
+   "when": "shared",
+   "seconds": 600
+  },
+  "engine-gate": {
+   "when": "shared"
+  },
+  "live-bars-gate": {
+   "when": "shared"
+  }
+ }
+}

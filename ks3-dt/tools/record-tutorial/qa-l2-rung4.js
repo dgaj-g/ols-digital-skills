@@ -7,7 +7,7 @@ const path = require('path');
 const fs = require('fs');
 const OUT = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/qa-j1-audit');
 fs.mkdirSync(OUT, { recursive: true });
-const URL = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
+const URL = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const FAILS = [];
 const check = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) FAILS.push(m); };

@@ -1,0 +1,56 @@
+{
+ "file": "j3-l2-tutorial.mp4",
+ "durationSec": 287,
+ "sizeMB": 5.5,
+ "chapters": [
+  {
+   "t": 0,
+   "label": "What Python is"
+  },
+  {
+   "t": 62,
+   "label": "print, exactly"
+  },
+  {
+   "t": 119,
+   "label": "A box with a name on it (a variable)"
+  },
+  {
+   "t": 209,
+   "label": "Reading an error without fear"
+  }
+ ],
+ "parts": [
+  {
+   "file": "parts/part1.mp4",
+   "label": "What Python is",
+   "durationSec": 62.13,
+   "sizeMB": 0.93
+  },
+  {
+   "file": "parts/part2.mp4",
+   "label": "print, exactly",
+   "durationSec": 56.57,
+   "sizeMB": 0.97
+  },
+  {
+   "file": "parts/part3.mp4",
+   "label": "A box with a name on it (a variable)",
+   "durationSec": 90.63,
+   "sizeMB": 2.17
+  },
+  {
+   "file": "parts/part4.mp4",
+   "label": "Reading an error without fear",
+   "durationSec": 77.4,
+   "sizeMB": 1.42
+  }
+ ],
+ "sha256": {
+  "j3-l2-tutorial.mp4": "285b4aa6c7e2e180294460a800243113dd839a3d5a43836cad771e22e16f7021",
+  "parts/part1.mp4": "98d98f27a57118897dd98d3fc296f74f37e8f0099bca708a3eaf7850c26ac61c",
+  "parts/part2.mp4": "b6e5632fe665d8ab5fc580385f48c48cc0d9c14e0ad6f69e4e0ddbae3eaac1c3",
+  "parts/part3.mp4": "d4a8330e9d4114747eb9495868f4e3936c57bd7f0703260d508ed460b9926c46",
+  "parts/part4.mp4": "68f0e7e2db9d0ffd2dd22b0aea45d16b5b1e4cafba7fb659298a7b9c4e0f182a"
+ }
+}

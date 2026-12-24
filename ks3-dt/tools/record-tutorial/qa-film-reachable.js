@@ -17,8 +17,8 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
-const SRC = path.resolve(__dirname, '../../../../../Desktop/Claude Work/KS3 DT Platform/content-src');
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
+const SRC = process.env.KS3DT_SRC || path.resolve(__dirname, '../../../../../Desktop/Claude Work/KS3 DT Platform/content-src');
 const ALT = path.resolve(__dirname, '../../content');
 const CONTENT = fs.existsSync(path.join(SRC, 'j1/lessons/j1-02.json')) ? SRC : ALT;
 const sleep = ms => new Promise(r => setTimeout(r, ms));

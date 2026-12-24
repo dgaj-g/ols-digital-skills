@@ -1,0 +1,46 @@
+{
+ "file": "guide-tutorial.mp4",
+ "durationSec": 1292,
+ "sizeMB": 39.2,
+ "chapters": [
+  {
+   "t": 0,
+   "label": "Opening"
+  },
+  {
+   "t": 7,
+   "label": "Classes"
+  },
+  {
+   "t": 73,
+   "label": "Lessons"
+  },
+  {
+   "t": 179,
+   "label": "Live"
+  },
+  {
+   "t": 590,
+   "label": "Live: flags"
+  },
+  {
+   "t": 1003,
+   "label": "Absence"
+  },
+  {
+   "t": 1049,
+   "label": "Teams"
+  },
+  {
+   "t": 1098,
+   "label": "Options"
+  },
+  {
+   "t": 1212,
+   "label": "Cover"
+  }
+ ],
+ "sha256": {
+  "guide-tutorial.mp4": "9f4fc0b9a908c8857b511153dd9f779b665d0100ae6efe8a8c605c8b2c1420c5"
+ }
+}

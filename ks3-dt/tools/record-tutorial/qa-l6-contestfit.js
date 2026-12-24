@@ -7,10 +7,10 @@
        and every button on the card can be seen and pressed.
      SMALL sizes (1093x404, 683x399): the card may scroll, but each screen's button(s) are on screen when it opens.
    --control serves the V100 contest.html and contest-ui.js from git HEAD: this gate MUST go red there. Exit 1 on any failure. */
-const { chromium } = require('/Users/damiengartland/Sites/ols-digital-skills/ks3-dt/tools/record-tutorial/node_modules/playwright');
+const { chromium } = require('./node_modules/playwright');
 const path = require('path'), { execSync } = require('child_process');
 const args = process.argv.slice(2);
-const BASE = args.indexOf('--base') !== -1 ? args[args.indexOf('--base') + 1] : 'http://localhost:8142';
+const BASE = args.indexOf('--base') !== -1 ? args[args.indexOf('--base') + 1] : (process.env.KS3DT_SERVER || 'http://localhost:8142');
 const CONTROL = args.indexOf('--control') !== -1;
 const PAGE = BASE + '/ks3-dt/platform/assets/l6/contest.html';
 const FIT = [[1366, 540], [1280, 560], [1440, 640], [1366, 627]];

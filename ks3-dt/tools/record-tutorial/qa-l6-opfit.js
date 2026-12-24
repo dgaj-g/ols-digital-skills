@@ -7,7 +7,7 @@
 // Control: --control points at a V101 copy (base2) and must FAIL at 1366x540.
 // usage: node qa-l6-opfit.js [base] [shotdir]
 const puppeteer = require('puppeteer');
-const base = process.argv[2] || 'http://localhost:8142';
+const base = process.argv[2] || (process.env.KS3DT_SERVER || 'http://localhost:8142');
 const shots = process.argv[3] || '';
 const sizes = [[1366, 540], [1280, 560], [1440, 640], [1366, 627], [1920, 860], [1600, 740], [1093, 545], [1001, 540]];
 const FOUND = [0, 2, 6];

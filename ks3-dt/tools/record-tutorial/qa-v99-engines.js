@@ -27,7 +27,7 @@
 const path = require('path');
 const { spawn, execSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '../../..');
-const PORT = 8135;
+const PORT = +(process.env.KS3DT_OWN_PORT || 8135);
 const BASE = 'http://localhost:' + PORT + '/ks3-dt/platform/index.html?class=Demo-10A&as=';
 const CTL_REF = process.env.KS3DT_V99_CTL_REF || '30f109f9';
 const ONLY = process.env.ONLY || '';

@@ -23,11 +23,11 @@ const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '../../..');
 const P = f => path.join(ROOT, 'ks3-dt/platform', f);
-const PREFIX_REF = process.env.KS3DT_FLAGS_PREFIX_REF || '387e773';
+const PREFIX_REF = process.env.KS3DT_FLAGS_PREFIX_REF || 'b29db86f';
 /* round 3 (DFM 162) landed on top of the lifecycle build, so its controls need
    their own pre-fix ref - the commit that was live when he found the masking bug */
-const FLAGS2_REF = process.env.KS3DT_FLAGS2_PREFIX_REF || 'cfc3cbf';
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=QA-Flags';
+const FLAGS2_REF = process.env.KS3DT_FLAGS2_PREFIX_REF || 'ea31cbde';
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=QA-Flags';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let PASS = 0;

@@ -25,8 +25,8 @@
 const { chromium } = require('./node_modules/playwright');
 const path = require('path');
 const fs = require('fs');
-const SRC = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src');
-const BASE = 'http://localhost:8096/ks3-dt/platform/';
+const SRC = (process.env.KS3DT_SRC || path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src'));
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/';
 const URL = BASE + 'index.html?class=Demo-8A&as=anya';
 const FAILS = [];
 const check = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) FAILS.push(m); };

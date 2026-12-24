@@ -1,0 +1,56 @@
+{
+ "file": "j2-l2-tutorial.mp4",
+ "durationSec": 274,
+ "sizeMB": 4.55,
+ "chapters": [
+  {
+   "t": 0,
+   "label": "Why anyone types code"
+  },
+  {
+   "t": 52,
+   "label": "Meet print()"
+  },
+  {
+   "t": 108,
+   "label": "A variable: a box with a name on it"
+  },
+  {
+   "t": 168,
+   "label": "Reading a whole program"
+  }
+ ],
+ "parts": [
+  {
+   "file": "parts/part1.mp4",
+   "label": "Why anyone types code",
+   "durationSec": 52.17,
+   "sizeMB": 0.89
+  },
+  {
+   "file": "parts/part2.mp4",
+   "label": "Meet print()",
+   "durationSec": 56.17,
+   "sizeMB": 0.84
+  },
+  {
+   "file": "parts/part3.mp4",
+   "label": "A variable: a box with a name on it",
+   "durationSec": 59.87,
+   "sizeMB": 0.95
+  },
+  {
+   "file": "parts/part4.mp4",
+   "label": "Reading a whole program",
+   "durationSec": 105.67,
+   "sizeMB": 1.87
+  }
+ ],
+ "sha256": {
+  "j2-l2-tutorial.mp4": "1a16fa1d2c53f1c21d4c8473d833ead277605d7be964dc9dae4340b0fdcfd08e",
+  "parts/part1.mp4": "b815e3ae6ca5c7fda5eab34e53cf24559e31fd39ef60a0023a63460fbd834720",
+  "parts/part2.mp4": "a697c6587af3cf9ea34ed84f6c0505aae79ee3b9213308d2663a564aa4ffc129",
+  "parts/part3.mp4": "dc2ccd1b8e31c06b992d1543ebdecb9331f41d90478a5320a20570325db1a921",
+  "parts/part4.mp4": "fa55e587920422ea1f1f3f41da9b55cfb7550768f1f55bd0a5a441f5b0bfb953"
+ }
+}

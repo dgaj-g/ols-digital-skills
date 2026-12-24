@@ -774,7 +774,7 @@ function controlYear() {
 
   /* the PRE-CHANGE gate, written beside the real declarations so its own
      __dirname still finds sit-wrongpath.js — deleted in the finally below */
-  const prefixRef = process.env.KS3DT_YEARKEY_PREFIX_REF || 'd39e2eb';
+  const prefixRef = process.env.KS3DT_YEARKEY_PREFIX_REF || '1433edb4';
   const prefixFile = path.join(__dirname, '.prefix-coverage-' + process.pid + '.js');
   let post, pre;
   try {

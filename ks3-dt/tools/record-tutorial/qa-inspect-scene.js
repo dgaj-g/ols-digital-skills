@@ -34,7 +34,7 @@ const fs = require('fs');
 const path = require('path');
 
 const argOf = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : d; };
-const BASE = argOf('--base', 'http://localhost:8121');
+const BASE = argOf('--base', (process.env.KS3DT_SERVER || 'http://localhost:8121'));
 const SVG = path.join(__dirname, '..', '..', 'platform', 'assets', 'img', 'j2', 'inspection-1.svg');
 
 const FAILS = [];
@@ -63,7 +63,7 @@ const STAGED = [
   { zone: 3, what: 'the chair left pulled out and turned', w: 88, h: 106 }
 ];
 
-const CSRC = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src/j2/lessons/j2-01.json');
+const CSRC = path.join(process.env.KS3DT_SRC || path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src'), 'j2/lessons/j2-01.json');
 const LESSON = JSON.parse(fs.readFileSync(CSRC, 'utf8'));
 
 (async () => {
@@ -347,7 +347,13 @@ const LESSON = JSON.parse(fs.readFileSync(CSRC, 'utf8'));
     ') — his "there is nothing to indicate this other than the screen being lit up"');
 
   section('CONTROL — the scenes he sat must FAIL this manifest (DFM 196)');
-  const SAT = process.env.KS3DT_PREFIX_TREE || '';
+  /* 24 Dec 2026: builds its own copy of the two drawings he sat (the commit that first drew scenes 2-5), so it needs no old worktree */
+  const SAT = process.env.KS3DT_PREFIX_TREE || (() => {
+    const cp = require('child_process'), dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'sat-')), rel = 'ks3-dt/platform/assets/img/j2/';
+    fs.mkdirSync(path.join(dir, rel), { recursive: true });
+    ['inspection-4.svg', 'inspection-5.svg'].forEach(f => fs.writeFileSync(path.join(dir, rel, f), cp.execFileSync('git', ['show', 'e1378746:' + rel + f], { cwd: __dirname, maxBuffer: 1 << 26 })));
+    return dir;
+  })();
   if (!SAT || !fs.existsSync(SAT)) {
     check(false, 'KS3DT_PREFIX_TREE must point at a worktree of the sat build for this control');
   } else {

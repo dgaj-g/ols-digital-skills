@@ -8,7 +8,7 @@
  * A refresh recovered it; no Year 8 knows to refresh.
  *
  * What this harness proves, in one run:
- *   1. THE CONTROL. It reads engines.js AT COMMIT cacd072 out of git and
+ *   1. THE CONTROL. It reads engines.js AT COMMIT db02310e out of git and
  *      checks that the shipped line really was `.then(... afterTransmit())`,
  *      then makes the live app take that exact branch (the fix is guarded by
  *      `if (App.remountChunk)`, so removing it runs the pre-fix code) and
@@ -28,9 +28,9 @@ const fs = require('fs');
 
 const OUT = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/qa-j1-audit');
 fs.mkdirSync(OUT, { recursive: true });
-const URL = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
+const URL = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
 const REPO = path.join(__dirname, '../../..');
-const PIN = 'cacd072';
+const PIN = 'db02310e';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const FAILS = [];
 const check = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) FAILS.push(m); };
@@ -199,7 +199,7 @@ async function boot(page) {
   check(ctlReached, 'control run reached the Rally console');
   let ctl = null;
   if (ctlReached) {
-    await ctlPage.evaluate(() => { delete window.App.remountChunk; });  // become cacd072
+    await ctlPage.evaluate(() => { delete window.App.remountChunk; });  // become db02310e
     const sent = await transmit(ctlPage);
     check(sent, 'control run transmitted a score');
     await sleep(2500);
@@ -233,7 +233,7 @@ async function boot(page) {
     check(scr.counter, 'the scores-landing counter is on screen (the reveal poller has something to write into)');
     check(scr.continueBtn, 'a Continue exists, so the lesson can be finished');
     check(scr.afterAttached, 'the rally-after box is attached to the live document, not a detached card');
-    check(/SEALED|landing/i.test(scr.afterText), 'the suspense text really rendered: ' + JSON.stringify(scr.afterText.slice(0, 80)));
+    check(/teams are secret/i.test(scr.afterText), 'the suspense text really rendered: ' + JSON.stringify(scr.afterText.slice(0, 80)));
     await page.screenshot({ path: path.join(OUT, 'rally-fixed-suspense.png') });
 
     /* the poller must keep running against the LIVE box - the old bug also

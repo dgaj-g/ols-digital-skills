@@ -31,7 +31,7 @@ const ROOT = path.resolve(__dirname, '../../..');
    assertion in this file is unchanged; qa-kit-years proves the rows themselves
    are byte-equal to the pre-change registry. */
 const j1Clearances_ = (reg) => ((reg && reg.clearancesByYear && reg.clearancesByYear.j1) || (reg && reg.clearances) || []);
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let PASS = 0;

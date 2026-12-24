@@ -1,0 +1,116 @@
+{
+ "file": "j3-l4-tutorial.mp4",
+ "durationSec": 528,
+ "sizeMB": 9.88,
+ "chapters": [
+  {
+   "t": 0,
+   "label": "The box office"
+  },
+  {
+   "t": 104,
+   "label": "How a machine works: def, the slot, and return"
+  },
+  {
+   "t": 236,
+   "label": "Reading a machine"
+  },
+  {
+   "t": 329,
+   "label": "The spec card and the floor"
+  },
+  {
+   "t": 440,
+   "label": "The reject bin"
+  }
+ ],
+ "parts": [
+  {
+   "file": "parts/part1.mp4",
+   "label": "The box office",
+   "durationSec": 103.93,
+   "sizeMB": 1.78
+  },
+  {
+   "file": "parts/part2.mp4",
+   "label": "How a machine works: def, the slot, and return",
+   "durationSec": 132.17,
+   "sizeMB": 2.2
+  },
+  {
+   "file": "parts/part3.mp4",
+   "label": "Reading a machine",
+   "durationSec": 92.67,
+   "sizeMB": 1.87
+  },
+  {
+   "file": "parts/part4.mp4",
+   "label": "The spec card and the floor",
+   "durationSec": 110.77,
+   "sizeMB": 2.2
+  },
+  {
+   "file": "parts/part5.mp4",
+   "label": "The reject bin",
+   "durationSec": 88.43,
+   "sizeMB": 1.82
+  }
+ ],
+ "halves": [
+  {
+   "file": "parts/j3-l4-a.mp4",
+   "label": "Build it once",
+   "chapterIds": [
+    "ch1",
+    "ch2",
+    "ch3"
+   ],
+   "durationSec": 328.77,
+   "sizeMB": 5.86,
+   "chapters": [
+    {
+     "t": 0,
+     "label": "The box office"
+    },
+    {
+     "t": 104,
+     "label": "How a machine works: def, the slot, and return"
+    },
+    {
+     "t": 236,
+     "label": "Reading a machine"
+    }
+   ]
+  },
+  {
+   "file": "parts/j3-l4-b.mp4",
+   "label": "The spec card, the floor and the reject bin",
+   "chapterIds": [
+    "ch4",
+    "ch5"
+   ],
+   "durationSec": 199.2,
+   "sizeMB": 4.02,
+   "chapters": [
+    {
+     "t": 0,
+     "label": "The spec card and the floor"
+    },
+    {
+     "t": 111,
+     "label": "The reject bin"
+    }
+   ]
+  }
+ ],
+ "sha256": {
+  "j3-l4-tutorial.mp4": "ff0bb9baf4c1bd976eac22668afc2d475e8c559700599d217ece027a97104539",
+  "parts/j3-l4-a.mp4": "4a64c3890932d74a4507ad419dcba091482ffdd59d46b5dfd18e4aec7eebb7e5",
+  "parts/j3-l4-b.mp4": "86b8ed335989aab4ec4704c75f55da296b4bf6b373dcc356cd9206716e82ef3e",
+  "parts/part1.mp4": "1aa636951d6025073bcb00b9818d20184b2dcb61b164744675f6c014d2a7046b",
+  "parts/part2.mp4": "6fb0718c31da1446d5734c0757029a51f5a7ef5865d3cad80d4e9db25b010fff",
+  "parts/part3.mp4": "f31ae6bf94ecda50113de6747c7d63579bc4c6bf16098e652c20c326bf8588af",
+  "parts/part4.mp4": "a3f421b72a6c5bbab97bbb063e27dd4ad3ca584be07911449b5574377ffe40c1",
+  "parts/part5.mp4": "c724a738e4dc3b8f5ef3081599909962e464dde0d263b9617d1aef065a2085f5"
+ }
+}

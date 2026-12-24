@@ -11,7 +11,7 @@
    Run: NODE_PATH=$(npm root -g) node tools/record-tutorial/qa-walk-j2l2-26nov.js [--port=8864] */
 const puppeteer = require('puppeteer'), path = require('path'), { spawn, execFileSync } = require('child_process');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k + '=')); return m ? m.slice(k.length + 3) : d; };
-const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', 8864), CONTROL = process.env.CONTROL === '1';
+const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', process.env.KS3DT_OWN_PORT || 8864), CONTROL = process.env.CONTROL === '1';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let PASS = 0; const FAILS = [];
 const check = (ok, msg) => { if (ok) PASS++; else FAILS.push(msg); console.log((ok ? '  ok    ' : '  FAIL  ') + msg); };

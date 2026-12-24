@@ -17,7 +17,7 @@ const fs = require('fs');
 const path = require('path');
 
 const argOf = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : d; };
-const BASE = argOf('--base', 'http://localhost:8096');
+const BASE = argOf('--base', (process.env.KS3DT_SERVER || 'http://localhost:8096'));
 const EXPECT_FAIL = process.argv.includes('--expect-fail');
 const SHOTS = path.join(__dirname, 'qa-l2-l5-review', 'l4-round6');
 const findings = [];
@@ -191,11 +191,11 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     return { text: p ? p.textContent.trim() : null, first: open ? open.firstElementChild.className : null,
       heads: Array.from(document.querySelectorAll('.case-clue-open p b')).map(b => b.textContent.trim()) };
   });
-  check(!!price.text && /FREE/.test(price.text) && /GOLD|SILVER/.test(price.text),
+  check(!!price.text && /\bfree\b/i.test(price.text) && /gold|silver/i.test(price.text),
     'the ladder opens by naming what it costs', price.text ? price.text.slice(0, 72) + '…' : 'absent');
   check(price.first === 'case-clue-price', 'the price line is the FIRST thing in the ladder', price.first);
-  check(price.heads.some(h => /another detective pair/i.test(h)),
-    'the step-2 heading defines "agency" where it is used', price.heads.join(' | ').slice(0, 90));
+  check(price.heads.some(h => /ask another pair/i.test(h)),
+    'the step-2 heading says who to ask in plain words', price.heads.join(' | ').slice(0, 90));
   await page.screenshot({ path: path.join(SHOTS, (EXPECT_FAIL ? 'prefix' : 'fixed') + '-case02-card.png'), fullPage: true });
 
   console.log('\nDFM 201e — Case 02 closed keeps the proof line he asked about:');

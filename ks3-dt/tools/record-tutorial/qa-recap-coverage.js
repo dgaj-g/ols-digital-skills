@@ -24,11 +24,14 @@
 const fs = require('fs');
 const path = require('path');
 
-const SRC = path.resolve(__dirname, '../../../../../Desktop/Claude Work/KS3 DT Platform/content-src');
+const SRC = process.env.KS3DT_SRC || path.resolve(__dirname, '../../../../../Desktop/Claude Work/KS3 DT Platform/content-src');
 const ALT = path.resolve(__dirname, '../../content');
 const BASE = fs.existsSync(path.join(SRC, 'j1/recap-pool.json')) ? SRC : ALT;
 
 const LESSON_OF_PREFIX = { '1': 'j1-01', '2': 'j1-02', '3': 'j1-03', '4': 'j1-04', '5': 'j1-05', '9': 'j1-sq1' };
+
+/* every item says which lesson it belongs to; the id's first digit is the fallback for the oldest ones */
+const lessonOf = item => item.lesson || LESSON_OF_PREFIX[item.id.split('-')[1][0]];
 
 /* item -> the phrase(s) that must appear in that lesson's pupil-facing content.
    At least ONE must be present. Lower-cased substring match. */
@@ -60,6 +63,26 @@ const ANCHORS = {
   'r-503': ['catch it'],
   'r-504': ['test again', 'qa'],
   'r-505': ['backdrop', 'brief'],
+  'r-601': ['ram', 'memory'],
+  'r-602': ['storage'],
+  'r-603': ['processor'],
+  'r-604': ['motherboard'],
+  'r-605': ['graphics card'],
+  'r-701': ['a bit'],
+  'r-702': ['one byte', 'byte'],
+  'r-703': ['16'],
+  'r-704': ['255'],
+  'r-705': ['mix'],
+  'r-801': ['pixel'],
+  'r-802': ['pixels'],
+  'r-803': ['bits'],
+  'r-804': ['resolution'],
+  'r-805': ['file'],
+  'r-911': ['samples a second', '8,000'],
+  'r-912': ['levels'],
+  'r-913': ['double'],
+  'r-914': ['too few', 'wrong sound'],
+  'r-915': ['mp3'],
   'r-901': ['folder'],
   'r-902': ['onedrive', 'google drive']
 };
@@ -76,12 +99,20 @@ function check(cond, msg) {
 function pupilText(lessonId) {
   const f = path.join(BASE, 'j1/lessons/' + lessonId + '.json');
   const d = JSON.parse(fs.readFileSync(f, 'utf8'));
-  return JSON.stringify(d.chunks).toLowerCase();
+  let text = JSON.stringify(d.chunks);
+  /* a lesson that is one page (Lesson 6 on) keeps its words in that page's own folder, not in the lesson file */
+  const kits = new Set((d.chunks || []).map(c => String((c.config || {}).page || '').split('/')).filter(p => p[0] === 'assets').map(p => p[1]));
+  kits.forEach(k => (function walk(dir) {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach(e => {
+      if (e.isDirectory()) walk(path.join(dir, e.name));
+      else if (/\.(js|json|html)$/.test(e.name)) text += fs.readFileSync(path.join(dir, e.name), 'utf8');
+    });
+  })(path.join(__dirname, '../../platform/assets', k)));
+  return text.toLowerCase();
 }
 
 function auditItem(item, bodies) {
-  const prefix = item.id.split('-')[1][0];
-  const lesson = LESSON_OF_PREFIX[prefix];
+  const lesson = lessonOf(item);
   const anchors = ANCHORS[item.id];
   if (!lesson) return 'no lesson maps to id ' + item.id;
   if (!anchors) return 'no coverage anchor declared for ' + item.id + ' (add one - an unpinned item is how r-105 got through)';
@@ -94,13 +125,13 @@ function auditItem(item, bodies) {
 function run() {
   const pool = JSON.parse(fs.readFileSync(path.join(BASE, 'j1/recap-pool.json'), 'utf8'));
   const bodies = {};
-  Object.values(LESSON_OF_PREFIX).forEach(l => { bodies[l] = pupilText(l); });
+  new Set(pool.items.map(lessonOf).concat('j1-01')).forEach(l => { if (l) bodies[l] = pupilText(l); });
 
   console.log('\n== recap coverage: every item is taught by its own lesson (DFM 134 + 138.1.8) ==');
   console.log('   content read from: ' + BASE);
   pool.items.forEach(item => {
     const problem = auditItem(item, bodies);
-    check(!problem, problem || (item.id + '  ' + item.topic + '  <- taught in ' + LESSON_OF_PREFIX[item.id.split('-')[1][0]]));
+    check(!problem, problem || (item.id + '  ' + item.topic + '  <- taught in ' + lessonOf(item)));
   });
 
   console.log('\n== every item has a key, and the key points at a real option ==');

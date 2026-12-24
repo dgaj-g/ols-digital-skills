@@ -53,7 +53,7 @@
    Run: NODE_PATH=$(npm root -g) node tools/record-tutorial/qa-words-26nov.js [--port=8879] [--only=j3-02] */
 const puppeteer = require('puppeteer'), path = require('path'), fs = require('fs'), { spawn, execFileSync } = require('child_process');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k + '=')); return m ? m.slice(k.length + 3) : d; };
-const ROOT = path.resolve(__dirname, '../../..'), KS3 = path.join(ROOT, 'ks3-dt'), PORT = +arg('port', 8879);
+const ROOT = path.resolve(__dirname, '../../..'), KS3 = path.join(ROOT, 'ks3-dt'), PORT = +arg('port', process.env.KS3DT_OWN_PORT || 8879);
 const CONTROL = process.env.CONTROL === '1', ONLY = arg('only', ''), CONTROL_REF = process.env.CONTROL_REF || 'origin/main';
 const FRAME = new Set(['operation', 'rescue', 'twolights', 'search', 'headliner', 'nightdesk', 'see', 'hour']);
 const EXEMPT = new Set(['operation']); /* J1 L6 V2 (V95) replaces this hour; its build gate holds it */
@@ -209,7 +209,7 @@ const screenText = (page, inFrame) => page.evaluate(([inFrame, BENCH]) => {
   const tw = document.createTreeWalker(host, NodeFilter.SHOW_TEXT); let n;
   while ((n = tw.nextNode())) {
     const t = n.textContent.replace(/\s+/g, ' ').trim(); if (!t) continue;
-    const p = n.parentElement; if (!p || !vis(p) || p.closest(SKIP) || (inFrame && (p.closest(FRAME_SKIP) || covered(p)))) continue;
+    const p = n.parentElement; if (!p || !vis(p) || p.closest('svg') || p.closest(SKIP) || (inFrame && (p.closest(FRAME_SKIP) || covered(p)))) continue;
     const ff = cs(p).fontFamily.toLowerCase(); if (/mono|courier|consolas|menlo/.test(ff)) continue;
     const b = p.closest('p,li,h1,h2,h3,h4,figcaption,td,th,dd,dt,blockquote,div') || p;
     blocks.set(b, (blocks.get(b) || '') + ' ' + t);

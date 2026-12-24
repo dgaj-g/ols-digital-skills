@@ -31,8 +31,8 @@ const ROOT = path.resolve(__dirname, '../../..');
 const P = f => path.join(ROOT, 'ks3-dt/platform', f);
 /* the commit that was live when he reported this - a relative ref would stop
    being pre-fix the moment this lands */
-const PREFIX_REF = process.env.KS3DT_LIVE_PREFIX_REF || 'ccb6822';
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=QA-Live';
+const PREFIX_REF = process.env.KS3DT_LIVE_PREFIX_REF || 'a5bad6b6';
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=QA-Live';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let PASS = 0;
@@ -122,13 +122,13 @@ section('B2. SOURCE CONTROL - the silent wait he reported really was silent');
    controls need their own pre-fix ref */
 const preFlags2 = (() => {
   try {
-    return execFileSync('git', ['show', (process.env.KS3DT_FLAGS2_PREFIX_REF || 'cfc3cbf') + ':ks3-dt/platform/staff.js'],
+    return execFileSync('git', ['show', (process.env.KS3DT_FLAGS2_PREFIX_REF || 'ea31cbde') + ':ks3-dt/platform/staff.js'],
       { cwd: ROOT, encoding: 'utf8' });
   } catch (e) { return null; }
 })();
 const preBusy = (() => {
   try {
-    return execFileSync('git', ['show', (process.env.KS3DT_BUSY_PREFIX_REF || 'c48961c') + ':ks3-dt/platform/staff.js'],
+    return execFileSync('git', ['show', (process.env.KS3DT_BUSY_PREFIX_REF || '56820b47') + ':ks3-dt/platform/staff.js'],
       { cwd: ROOT, encoding: 'utf8' });
   } catch (e) { return null; }
 })();
@@ -486,7 +486,7 @@ async function readTab(page) {
   check(/Orla Devine/.test(t.elsewhere),
     'a pupil flagged in THIS lesson and another one is named in the strip too: "' + t.elsewhere.trim() + '"');
   check(/Ciara Small/.test(t.elsewhere), 'alongside the pupil who is only flagged elsewhere');
-  /* this one's pre-fix ref is NOT ccb6822 (the strip did not exist then) but the
+  /* this one's pre-fix ref is NOT a5bad6b6 (the strip did not exist then) but the
      build that was live when he found the masking bug */
   if (preFlags2) {
     check(/if \(liveRed && !hereHit\)/.test(preFlags2),
@@ -718,7 +718,7 @@ async function readTab(page) {
     { year: 'j3', lesson: 'j3-01', panel: 'Portfolio Zero', chunk: 'portfolio', marked: 9, conf: 3 }
   ]) {
     section('V. THE LIVE TAB ON A ' + YR.year.toUpperCase() + ' CLASS (his K19c question)');
-    const SRCDIR = path.join('/Users/damiengartland/Desktop/Claude Work/KS3 DT Platform/content-src', YR.year, 'lessons');
+    const SRCDIR = path.join(process.env.KS3DT_SRC || '/Users/damiengartland/Desktop/Claude Work/KS3 DT Platform/content-src', YR.year, 'lessons');
     const LY = JSON.parse(fs.readFileSync(path.join(SRCDIR, YR.lesson + '.json'), 'utf8'));
     const diag = (LY.chunks || []).filter(c => c.engine === 'diagnostic')[0];
     const items = diag.config.items;
@@ -761,7 +761,7 @@ async function readTab(page) {
       aoife: { right: YR.marked, total: items.length, str: AOIFE },
       niamh: { right: YR.marked - 2, total: items.length, str: NIAMH }
     });
-    await page.goto('http://localhost:8096/ks3-dt/platform/index.html?class=QA-Year', { waitUntil: 'domcontentloaded' });
+    await page.goto((process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=QA-Year', { waitUntil: 'domcontentloaded' });
     await sleep(2200);
     await page.evaluate(() => window.Staff.open());
     await sleep(700);
@@ -873,7 +873,7 @@ async function readTab(page) {
       }
       localStorage.setItem('ks3dt-dev', JSON.stringify(s));
     }, Y);
-    await page.goto('http://localhost:8096/ks3-dt/platform/index.html?class=QA-L4', { waitUntil: 'domcontentloaded' });
+    await page.goto((process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=QA-L4', { waitUntil: 'domcontentloaded' });
     await sleep(2200);
     await page.evaluate(() => window.Staff.open());
     await sleep(700);
@@ -964,7 +964,7 @@ async function readTab(page) {
   /* the control ref for THIS round is the build he actually sat */
   const preStaff = (() => {
     try {
-      return execFileSync('git', ['show', (process.env.KS3DT_SAT_REF || '53ff188') + ':ks3-dt/platform/staff.js'],
+      return execFileSync('git', ['show', (process.env.KS3DT_SAT_REF || '9604b5c1') + ':ks3-dt/platform/staff.js'],
         { cwd: ROOT, encoding: 'utf8' });
     } catch (e) { return null; }
   })();

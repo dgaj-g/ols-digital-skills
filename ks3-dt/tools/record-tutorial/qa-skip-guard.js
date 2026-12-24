@@ -19,7 +19,7 @@ const { execSync } = require('child_process');
 const { chromium } = require('./node_modules/playwright');
 
 const ROOT = path.resolve(__dirname, '../../..');
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=';
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=';
 const PREFIX_REF = process.env.KS3DT_SKIP_PREFIX_REF || '74f768ff^'; // last commit before this fix (2f28033 went in the history purge)
 const LIVE_LATENCY = 2000;   // measured shape of a real Apps Script round trip
 const sleep = ms => new Promise(r => setTimeout(r, ms));

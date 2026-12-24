@@ -31,7 +31,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SRC = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src');
+const SRC = (process.env.KS3DT_SRC || path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src'));
 const PACKED = path.join(__dirname, '../../content');
 const ENGINES = path.join(__dirname, '../../platform/engines.js');
 const BUILT = path.join(__dirname, '../../platform/server/PathB_Index.html');

@@ -12,8 +12,8 @@
 const puppeteer = require('puppeteer'), path = require('path'), http = require('http'), fs = require('fs');
 const { execFileSync } = require('child_process');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k + '=')); return m ? m.slice(k.length + 3) : d; };
-const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', 8151), CONTROL = process.env.CONTROL === '1';
-const PLAT = path.join(ROOT, 'ks3-dt', 'platform'), TPORT = +arg('tport', 8799);
+const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', (process.env.KS3DT_SERVER ? new URL(process.env.KS3DT_SERVER).port : 8151)), CONTROL = process.env.CONTROL === '1';
+const PLAT = path.join(ROOT, 'ks3-dt', 'platform'), TPORT = +arg('tport', process.env.KS3DT_OWN_PORT || 8799);
 const main = f => execFileSync('git', ['show', 'origin/main:ks3-dt/' + f], { cwd: ROOT, maxBuffer: 1 << 27 });
 const OLD = CONTROL ? { app: main('platform/app.js'), css: main('platform/style.css'), ui: main('platform/assets/twolights/ui.js'), j301: main('content/j3/lessons/j3-01.json') } : null;
 const sleep = ms => new Promise(r => setTimeout(r, ms));

@@ -42,6 +42,13 @@ const lessons = Q.loadLessons();
 let checked68 = 0;
 lessons.forEach(L => {
   if (/sq/.test(L.fileId)) return;                       /* side quest: no taught hour */
+  /* From J2 L3 and J3 L3 on (DFM 338) a brief is the short shape: it names the last screen in the run sheet and
+     bolds only what goes wrong if missed. Those must still name the screen; the older ones must still bold it. */
+  if (/^j2-0[3-9]|^j3-0[2-9]|^j1-0[7-9]|^j\d-1/.test(L.fileId)) {
+    checked68++;
+    check(/How did it go|last screen|end questions|five questions/i.test(JSON.stringify(L.json.teacherBrief || {})), L.fileId + ': the brief names the last screens');
+    return;
+  }
   const tb = JSON.stringify(L.json.teacherBrief || {});
   const bolded = tb.match(/\*\*[^*]+\*\*/g) || [];
   /* the bold span must be ABOUT the closing screen, not merely present */
@@ -61,6 +68,7 @@ let chunks = 0;
 lessons.forEach(L => {
   const missing = (L.json.chunks || []).filter(c => {
     chunks++;
+    if (/^(hour|see)/.test(c.engine || '')) return false;  /* its help is on every screen inside the page: helpcheck and the kit's gates */
     const h = (c.config || {}).help;
     return !(typeof h === 'string' && h.trim().length > 20);
   }).map(c => c.id);

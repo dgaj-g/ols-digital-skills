@@ -32,7 +32,7 @@ const CLASS = 'Demo-8A';
 const LESSON = 'j1-05';
 const N_PUPILS = 30;
 const REVIEWS_EACH = 2;
-const PREFIX_REF = process.env.KS3DT_PREFIX_REF || '3341be0'; // last commit before the B-01 fix
+const PREFIX_REF = process.env.KS3DT_PREFIX_REF || '57aed51a'; // last commit before the B-01 fix
 
 let PASS = 0;
 const FAILS = [];
@@ -376,7 +376,6 @@ function runGallery(env, opts) {
   }
 
   section('6. MONITORED CHAT TRANSCRIPTS - 15 pairs, max-length messages');
-  const cacheApi = S.CacheService.getScriptCache();
   const tmin = S.tmin_();
   const pairsReg = { q: [], P: {}, solo: [] };
   for (let i = 0; i < N_PUPILS; i += 2) {
@@ -386,14 +385,41 @@ function runGallery(env, opts) {
       cn: [pupils[i].cn, pupils[i + 1].cn],
       t: tmin - 20, turn: 0, done: 0, rv: 0
     };
-    // a genuinely chatty pair: 40 messages at the 240-char channel limit
-    const ev = [];
-    for (let m = 0; m < 40; m++) {
-      ev.push([m + 1, m % 2, 'msg', X(240, 'ok so I think the folder goes inside School because ' + m), tmin]);
-    }
-    cacheApi.put('ks3dt:pch:' + pid, JSON.stringify({ seq: 40, ev: ev, ls: [] }));
   }
   sp.setProperty('pair:' + CLASS + ':' + 'j1-01', JSON.stringify(pairsReg));
+  /* Every message goes through the server's own apiPairSend (24 Dec 2026). This section used to write the channel by
+     hand into the cache, so it never saw that the channel had moved to a script property, where 150 events do not fit. */
+  const realSec = S.tsec_;
+  let clock = realSec();
+  S.tsec_ = () => clock;
+  const chatter = (pid, msgs) => {
+    let refused = 0;
+    for (let m = 0; m < msgs; m++) {
+      clock += 2;
+      S.CURRENT_EMAIL = pairsReg.P[pid].m[m % 2];
+      try {
+        const r = S.apiPairSend({ classCode: CLASS, lessonId: 'j1-01', pid: pid, kind: m === 0 ? 'drop' : 'msg',
+          text: m === 0 ? 'f1|school|1|1' : X(240, 'ok so I think the folder goes inside School because ' + m) });
+        if (!r || !r.ok) refused++;
+      } catch (e) { refused++; }
+    }
+    return refused;
+  };
+  let refusedAll = 0;
+  Object.keys(pairsReg.P).forEach(pid => { refusedAll += chatter(pid, 60); });
+  check(refusedAll === 0, '15 chatty pairs send 60 full-length messages each and none is refused (' + refusedAll + ' refused)');
+  const ch1 = JSON.parse(sp.getProperty('pair:' + CLASS + ':ch:p1'));
+  check(ch1.ev[ch1.ev.length - 1][0] === 60 && ch1.ev.some(e => e[2] === 'drop'),
+    'the newest message is kept, and so is the vault move sent before all of them');
+  const fit = S.chFit_;
+  S.chFit_ = () => {};
+  const keep = sp.getProperty('pair:' + CLASS + ':ch:p2');
+  sp.setProperty('pair:' + CLASS + ':ch:p2', JSON.stringify({ seq: 0, ev: [], ls: [] }));
+  const without = chatter('p2', 60);
+  check(without > 0, 'CONTROL: without the trim the same chat IS refused (' + without + ' of 60)');
+  S.chFit_ = fit;
+  sp.setProperty('pair:' + CLASS + ':ch:p2', keep);
+  S.tsec_ = realSec;
   let chatFails = 0;
   Object.keys(pairsReg.P).forEach(pid => {
     S.CURRENT_EMAIL = pairsReg.P[pid].m[0];

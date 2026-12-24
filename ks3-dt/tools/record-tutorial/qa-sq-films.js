@@ -39,8 +39,8 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
 const SHARED = path.join(ROOT, 'platform', 'assets', 'video', 'shared');
-const SRC_CONTENT = path.join(process.env.HOME,
-  'Desktop/Claude Work/KS3 DT Platform/content-src/j1/lessons/j1-sq1.json');
+const SRC_CONTENT = path.join(process.env.KS3DT_SRC || path.join(process.env.HOME,
+  'Desktop/Claude Work/KS3 DT Platform/content-src'), 'j1/lessons/j1-sq1.json');
 const RAW_DIR = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/extra videos');
 
 let failures = 0;
@@ -322,7 +322,7 @@ for (const f of films) {
    Needs the static server on :8121. */
 (async () => {
   const { chromium } = require('./node_modules/playwright');
-  const BASE = process.env.KS3DT_BASE || 'http://localhost:8121';
+  const BASE = process.env.KS3DT_BASE || (process.env.KS3DT_SERVER || 'http://localhost:8121');
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const WALK = require('./lib/walk-moves.js');
   const browser = await chromium.launch();

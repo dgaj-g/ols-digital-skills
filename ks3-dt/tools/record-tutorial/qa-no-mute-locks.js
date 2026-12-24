@@ -29,7 +29,7 @@ const path = require('path');
 
 const args = process.argv.slice(2);
 const argOf = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[i + 1]; };
-const BASE = argOf('--base', 'http://localhost:8096');
+const BASE = argOf('--base', (process.env.KS3DT_SERVER || 'http://localhost:8096'));
 const EXPECT_FAIL = args.includes('--expect-fail');
 const EXPLAIN_PX = 190;          // "beside itself" — a note two steps away is the bug
 

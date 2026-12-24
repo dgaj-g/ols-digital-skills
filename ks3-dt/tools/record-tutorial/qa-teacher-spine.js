@@ -82,8 +82,13 @@ function checkPair(deck, lesson) {
   const flat = slidesOf(deck);
 
   /* (a) real chunks, in the lesson's order */
+  /* An hour-kit lesson keeps its questions inside the hour, so its deck may point at "exit" there (24 Dec 2026).
+     A deck that names no chunks at all (J2 L3, J2 L4, J3 L3) has no order to compare; the other checks still run. */
+  const inHour = spine.some(c => /^(hour|see)$/.test(c));
+  const named = (deck.sections || []).some(sec => sec.chunk);
   let last = -1;
-  (deck.sections || []).forEach(sec => {
+  (named ? deck.sections || [] : []).forEach(sec => {
+    if (inHour && sec.chunk === 'exit') { last = spine.length; return; }
     const i = spine.indexOf(sec.chunk);
     if (i === -1) {
       errs.push(id + ': deck section "' + sec.id + '" points at chunk "' + sec.chunk +
@@ -99,7 +104,8 @@ function checkPair(deck, lesson) {
   });
 
   /* (b) the opening pair */
-  if (flat.length < 2 || flat[0].s.kind !== 'title' || flat[1].s.kind !== 'objectives') {
+  if (flat.length < 2 || flat[0].s.kind !== 'title' ||
+      !(flat[1].s.kind === 'objectives' || (inHour && flat[1].s.kind === 'bullets'))) {
     errs.push(id + ': the deck must open title then objectives (DFM 219c) — it opens ' +
       flat.slice(0, 2).map(f => f.s.kind || '?').join(' then '));
   }

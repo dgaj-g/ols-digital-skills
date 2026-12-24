@@ -1,0 +1,56 @@
+{
+ "file": "l3-tutorial.mp4",
+ "durationSec": 556,
+ "sizeMB": 15.44,
+ "chapters": [
+  {
+   "t": 0,
+   "label": "What's a variable?"
+  },
+  {
+   "t": 85,
+   "label": "Make the variable"
+  },
+  {
+   "t": 205,
+   "label": "Count it up"
+  },
+  {
+   "t": 422,
+   "label": "Reset for a fresh game"
+  }
+ ],
+ "parts": [
+  {
+   "file": "parts/part1.mp4",
+   "label": "What's a variable?",
+   "durationSec": 85.07,
+   "sizeMB": 3.29
+  },
+  {
+   "file": "parts/part2.mp4",
+   "label": "Make the variable",
+   "durationSec": 120.23,
+   "sizeMB": 3.06
+  },
+  {
+   "file": "parts/part3.mp4",
+   "label": "Count it up",
+   "durationSec": 216.67,
+   "sizeMB": 5.4
+  },
+  {
+   "file": "parts/part4.mp4",
+   "label": "Reset for a fresh game",
+   "durationSec": 133.63,
+   "sizeMB": 3.69
+  }
+ ],
+ "sha256": {
+  "l3-tutorial.mp4": "0df4bef01662db48328b3f1fb9a226d05c4a464761c772b8fec6cba37f556e7c",
+  "parts/part1.mp4": "b8cd223dc1aa1b921ffbfe444ef3ba709f5433fd2ebfdb1e05105f3f192adf28",
+  "parts/part2.mp4": "1335a3e37f47d72c1fe3a2b45df5ace20a5c9088249f637197a9faabc14ad13a",
+  "parts/part3.mp4": "a834eb3cea05d0decbd49a9ded2150b23676479a10de130ef6d01199fb870075",
+  "parts/part4.mp4": "490953a3c69c7a01474dea4eb7bae276814a715a549ca56843a1d988dbd22e5c"
+ }
+}

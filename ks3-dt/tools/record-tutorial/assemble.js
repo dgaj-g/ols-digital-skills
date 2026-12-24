@@ -164,6 +164,14 @@ function run(setName) {
   const manifest = { file: path.basename(outFile), durationSec: Math.round(total), sizeMB: +sizeMb.toFixed(2), chapters, parts };
   if (halves.length) manifest.halves = halves;
   fs.writeFileSync(path.join(dir, 'chapters.json'), JSON.stringify(manifest, null, 1));
+  /* and the committed copy the checks read (out/ is git-ignored) */
+  const sha256 = {};
+  [manifest].concat(manifest.halves || [], manifest.parts || []).forEach(x => {
+    const f = x.file && path.join(dir, x.file);
+    if (f && fs.existsSync(f)) sha256[x.file] = require('crypto').createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+  });
+  fs.mkdirSync(path.join(__dirname, 'film-times'), { recursive: true });
+  fs.writeFileSync(path.join(__dirname, 'film-times', path.basename(dir) + '.json'), JSON.stringify(Object.assign({}, manifest, { sha256 }), null, 1));
   console.log('ASSEMBLED: ' + outFile);
   console.log(JSON.stringify(manifest, null, 1));
 }

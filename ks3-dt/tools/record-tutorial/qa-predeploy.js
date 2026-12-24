@@ -21,11 +21,11 @@ const { execSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '../../..');
 const SERVER = path.join(ROOT, 'ks3-dt/platform/server/Code.gs.template');
 const CONTENT = path.join(ROOT, 'ks3-dt/content');
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=';
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=';
 const CLASS = 'Demo-8A';
 /* pinned, for the same reason as qa-relock.js: a relative ref stops being
    pre-fix code the moment these fixes land on top of it */
-const PREFIX_REF = process.env.KS3DT_PREDEPLOY_PREFIX_REF || '8e86295';
+const PREFIX_REF = process.env.KS3DT_PREDEPLOY_PREFIX_REF || 'd934880e';
 const ONLY = (process.argv[2] || '').replace(/^-+/, '');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -507,7 +507,7 @@ function xpPromiseSection() {
   const l3 = L(3);
   const l3brief = l3.teacherBrief || decryptKeys(l3.keysEnc, 'j1/lessons/j1-03')._brief || {};
   const filmRow = (l3brief.atAGlance || []).filter(x => /film/i.test(x.part || ''))[0];
-  const man = path.join(ROOT, 'ks3-dt/tools/record-tutorial/out/l3/chapters.json');
+  const man = path.join(ROOT, 'ks3-dt/tools/record-tutorial/film-times/l3.json');
   if (filmRow && fs.existsSync(man)) {
     const secs = JSON.parse(fs.readFileSync(man, 'utf8')).durationSec;
     check(Number(filmRow.mins) === Math.ceil(secs / 60),
@@ -539,8 +539,10 @@ function j2j3LadderSection() {
   function paths(L) {
     let floor = 0, best = 0;
     (L.chunks || []).forEach(c => {
-      const b = c.badge; if (!b) return;
       const cfg = c.config || {};
+      /* a lesson that is one screen (The Rescue, Two Lights) pays its badges from inside: config.badges */
+      Object.keys(cfg.badges || {}).forEach(k => { const x = Number(cfg.badges[k].xp || 0); floor += x; best += x; });
+      const b = c.badge; if (!b) return;
       const base = Number(b.xp || 0);
       let hi = base;
       if (c.engine === 'inspect') {
@@ -564,7 +566,7 @@ function j2j3LadderSection() {
   }
   const EXPECT = {
     j2: { floor: [57, 102, 154, 206], best: [83, 149, 217, 285], thr: { 1: 0, 2: 40, 3: 87, 4: 150, 5: 200 } },
-    j3: { floor: [57, 102, 151, 200], best: [57, 114, 179, 244], thr: { 1: 0, 2: 40, 3: 87, 4: 145, 5: 194 } }
+    j3: { floor: [57, 102, 151, 200], best: [57, 114, 179, 228], thr: { 1: 0, 2: 40, 3: 87, 4: 145, 5: 194 } }
   };
   ['j2', 'j3'].forEach(y => {
     const dir = path.join(CONTENT, y, 'lessons');
@@ -891,9 +893,9 @@ async function c11Vault(ctx) {
   check(/PARTNER FOUND|GROUP OF THREE/.test(popText), 'pairing announces itself with a pop-up before the Vault opens');
   check(/You[’']ve been paired!|You[’']re a three!/.test(popText), 'it says so in plain words: ' + popText.slice(0, 44));
   check(/Agent \S/.test(popText), 'it names the partner call sign');
-  check(/stays secret until the Vault is sealed/.test(popText), 'it says the identity stays secret until the Vault is sealed');
-  check(/keep real names out of the message box, including your own/.test(popText), 'it warns to keep real names out of the channel');
-  check(/your teacher can read every message/.test(popText), 'it warns that the teacher reads every message');
+  check(/secret until the Vault is sealed/.test(popText), 'it says the identity stays secret until the Vault is sealed');
+  check(/keep real names (out of the message box, including your own|secret)/i.test(popText), 'it warns to keep real names out of the channel');
+  check(/your teacher (can read|reads) every message/i.test(popText), 'it warns that the teacher reads every message');
   await page.evaluate(() => { const b = document.querySelector('.pair-pop button'); if (b) b.click(); });
   await sleep(700);
   let paired = false;

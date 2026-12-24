@@ -50,7 +50,7 @@ const path = require('path');
 
 const args = process.argv.slice(2);
 const argOf = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[i + 1]; };
-const BASE = argOf('--base', 'http://localhost:8121');
+const BASE = argOf('--base', (process.env.KS3DT_SERVER || 'http://localhost:8121'));
 const RUNS = Number(argOf('--runs', '3'));
 const EXPECT_FAIL = args.includes('--expect-fail');
 const OUT = path.join(RT, 'out', 'rush-paired');

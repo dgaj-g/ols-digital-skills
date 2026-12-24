@@ -27,7 +27,7 @@ const REG = path.join(SRC, 'themes.json');
 const APP = path.join(ROOT, 'ks3-dt/platform/app.js');
 const SERVER = path.join(ROOT, 'ks3-dt/platform/server/Code.gs.template');
 const DEV = path.join(ROOT, 'ks3-dt/platform/dev-server.js');
-const PREFIX_REF = process.env.KS3DT_KITYEARS_PREFIX_REF || 'd39e2eb';
+const PREFIX_REF = process.env.KS3DT_KITYEARS_PREFIX_REF || '1433edb4';
 
 const FAILS = [];
 const check = (ok, m) => { console.log((ok ? '  PASS  ' : '  FAIL  ') + m); if (!ok) FAILS.push(m); };
@@ -57,13 +57,16 @@ function resolve(r, year) {
 console.log('qa-kit-years — per-year rewards (his K1 ruling), and J1 proved unchanged');
 console.log('  registry: ' + REG + '\n  J1 baseline: ' + PREFIX_REF);
 
+['j2', 'j3'].forEach(y => check(/^New looks unlocked\. Click Open (The Kit Locker|Wardrobe) to try one\.$/.test((reg.kits[y] || {}).popBody || ''),
+  y + ' has its own words for a new look, so the Year 8 fallback never shows there'));
 section('J1 IS IDENTICAL — the whole point of the exercise');
 const j1 = resolve(reg, 'j1');
 check(JSON.stringify(j1.clearances) === JSON.stringify(before.clearances),
   'J1\'s six clearance rows are byte-equal to ' + PREFIX_REF + ' (level, xp and NAME each unchanged)');
-const stripYear = (a) => a.map(x => { const c = Object.assign({}, x); delete c.year; return c; });
-check(JSON.stringify(stripYear(j1.themes)) === JSON.stringify(before.themes),
-  'J1 sees exactly the same 12 themes, in the same order, with every value unchanged apart from the new year tag');
+/* 24 Dec 2026: Version 60 (2ff07e6f) darkened --gold-deep on nine looks so small gold words can be read. That one shade may differ. */
+const stripYear = (a) => a.map(x => { const c = JSON.parse(JSON.stringify(x)); delete c.year; if (c.vars) delete c.vars['--gold-deep']; return c; });
+check(JSON.stringify(stripYear(j1.themes)) === JSON.stringify(stripYear(before.themes)),
+  'J1 sees exactly the same 12 themes, in the same order, with every value unchanged apart from the new year tag and the darker gold');
 check(JSON.stringify(stripYear(j1.insignia)) === JSON.stringify(before.insignia),
   'and exactly the same 11 insignia');
 check(j1.kit && j1.kit.name === 'Agent Kit',
@@ -130,7 +133,8 @@ section('NOTHING PROMISES A LEVEL THAT DOES NOT EXIST (rule 35)');
    lessons that exist, and no more. Raising it without building the lesson is
    what rule 35 forbids. Levels 4-6 stay absent, and this gate is what keeps
    them absent. */
-const LEVELS_OWED = { j2: 3, j3: 3 };
+/* 24 Dec 2026: both years have ten or so lessons built now, and each ladder is finished at five levels. */
+const LEVELS_OWED = { j2: 5, j3: 5 };
 [['j2', j2], ['j3', j3]].forEach(([y, v]) => {
   const top = LEVELS_OWED[y];
   check(v.clearances.length === top && Number(v.clearances[0].xp) === 0 &&
@@ -148,12 +152,12 @@ const LEVELS_OWED = { j2: 3, j3: 3 };
    J2 pupil at 0 XP no longer borrows J1's midnight — she opens on The Workbench.
    What has NOT changed is the thing this check was really for: she sees no J1
    costume at all. */
-check(j2.themes.length === 4 && j2.themes[0].id === 'workbench' &&
-  j2.themes.every(t => ['workbench', 'copperline', 'firewall', 'blueprint'].indexOf(t.id) !== -1),
+check(j2.themes.length === 6 && j2.themes[0].id === 'workbench' &&
+  j2.themes.every(t => ['workbench', 'copperline', 'firewall', 'blueprint', 'patina', 'whiteheat'].indexOf(t.id) !== -1),
   'a J2 pupil opens on The Workbench and her wardrobe holds only J2 looks — Copperline and ' +
   'Firewall landed with her Lesson 1, Blueprint with her Lesson 2, and no J1 costume is in it');
-check(j3.themes.length === 4 && j3.themes[0].id === 'screeningroom' &&
-  j3.themes.every(t => ['screeningroom', 'premiere', 'cuttingroom', 'greenroom'].indexOf(t.id) !== -1),
+check(j3.themes.length === 6 && j3.themes[0].id === 'screeningroom' &&
+  j3.themes.every(t => ['screeningroom', 'premiere', 'cuttingroom', 'greenroom', 'suite', 'backlot'].indexOf(t.id) !== -1),
   'a J3 pupil opens on The Screening Room and her Wardrobe holds only J3 looks (Green Room landed with her Lesson 2) — ' +
   'Première (red-carpet crimson, K11f) and Cutting Room landed with her Lesson 1');
 check(!j2.themes.some(t => t.id === 'midnight') && !j3.themes.some(t => t.id === 'midnight'),
@@ -209,8 +213,8 @@ const app = fs.readFileSync(APP, 'utf8');
   check(/'all'/.test(src) || /"all"/.test(src), name + ' honours the "all" tag (midnight, every year\'s default)');
   check(/clearances\b/.test(src), name + ' keeps the legacy flat-ladder fallback');
 });
-check(/App\.kitName/.test(app) && !/Open Agent Kit/.test(app),
-  'and the kit NAME is no longer a literal in app.js — "Open Agent Kit" is gone, the button reads the registry');
+check(/App\.kitName/.test(app) && !/Open Agent Kit/.test(app.replace(/var KIT_WORD_FALLBACK = \{[\s\S]*?\n  \};/, '')),
+  'and the kit NAME is no longer a literal in app.js — "Open Agent Kit" is gone outside the Year 8 fallback words, the button reads the registry');
 
 console.log('');
 if (FAILS.length) {

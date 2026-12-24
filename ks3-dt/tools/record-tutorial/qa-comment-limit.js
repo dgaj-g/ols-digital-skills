@@ -23,8 +23,8 @@ const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '../../..');
 const P = f => path.join(ROOT, 'ks3-dt/platform', f);
-const PREFIX_REF = process.env.KS3DT_COMMENT_PREFIX_REF || 'b21e997';
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=QA-Comment';
+const PREFIX_REF = process.env.KS3DT_COMMENT_PREFIX_REF || '30c407ed';
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=QA-Comment';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let PASS = 0;

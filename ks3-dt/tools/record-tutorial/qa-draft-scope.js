@@ -20,7 +20,7 @@
      HOME 2  dev-server.js, the whole FakeServer, run under a stub window
 
    CONTROLS (DFM 196 — a control that cannot reproduce the fault proves nothing):
-   the PRE-FIX sources at DRAFT_SCOPE_BASE (default 239bb0b, the build that was
+   the PRE-FIX sources at DRAFT_SCOPE_BASE (default 5ab1ab9d, the build that was
    live when he found it) must, in BOTH homes, hand class A's draft back inside
    class B. The fix is credited only after both controls have failed.
 
@@ -38,7 +38,7 @@ const TEMPLATE = path.join(ROOT, 'platform', 'server', 'Code.gs.template');
 const DEVSERVER = path.join(ROOT, 'platform', 'dev-server.js');
 /* PINNED, never 'HEAD'. A base that floats forward silently becomes the fixed
    code and the control skips itself — the qa-pair-stores lesson, same round. */
-const BASE_REF = process.env.DRAFT_SCOPE_BASE || '239bb0b';
+const BASE_REF = process.env.DRAFT_SCOPE_BASE || '5ab1ab9d';
 
 let failures = 0;
 function check(name, ok, detail) {
