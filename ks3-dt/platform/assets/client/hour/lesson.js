@@ -329,7 +329,7 @@
       k = E.lwWise(plan, Q, L);
       if (k && Q.queue.length < L.builders) { h = inHand(); a = seen().filter(function (a) { return E.serves(k, E.M[a.m], a.need) && !h.some(function (x) { return E.serves(x, E.M[a.m], a.need); }); })[0];
         return { k: 'pick' + k, help: [f(T.help.pick[0], { name: S.m.name[a ? a.m : 0] }), T.help.pick[1]], spot: sel('pick', k), auto: sel('pick', k) }; }
-      return k ? { k: 'full', help: T.help.full, spot: '.cf-builder', look: 1 } : (seen().length ? { k: 'calms', help: T.help.calmSeen, spot: '.cf-lane', look: 1 } : over() ? { k: 'over', help: T.help.over, spot: '.cf-top', look: 1 } : { k: 'calm', help: T.help.calm, spot: '.cf-lane', look: 1 });
+      return k ? { k: 'full', help: T.help.full, spot: '.cf-builder', look: 1 } : (seen().length ? { k: 'calms', help: T.help.calmSeen, spot: '.cf-lane', look: 1 } : over() ? { k: 'over', help: T.help.over, spot: '.cf-tally.me', look: 1 } : { k: 'calm', help: T.help.calm, spot: '.cf-lane', look: 1 });
     }
     function sig() { var n = E.lwCount(Q); return [need().k, seen().map(function (a) { return a.i + (Q.t >= a.t ? 'w' : 'c'); }).join(), Q.b.map(function (x) { return x ? x.k : '-'; }).join(), Q.built.length, Q.queue.join(), Q.jump.join(), n.mine, n.his, Q.rush].join('|'); }
     function finish() { var n = E.lwCount(Q), win = n.mine > n.his; stop(); G.ph = 'end'; done(G, win, n.mine); if (!o.x) st.res.week = { n: n.mine, c: n.his }; }
