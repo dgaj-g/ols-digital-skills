@@ -195,7 +195,7 @@
       clock(o.scr + 'p' + G.play + '.' + G.i, function (dt) { var k; G.t += dt / 1000; setBar('qq-clk', O.secs - G.t, O.secs);
         if (HANDS) { k = E.raceCo(O, G.t); if (k !== RT.c) { RT.c = k; O.hands.slice(0, k).forEach(function (id) { var e = $('qq-t' + id); if (e) e.classList.add('co'); }); setTxt('qq-co', f(S.race.co, { c: k, m: O.n })); } }
         if (G.t >= O.secs) { lost(); redraw(); } });
-      return { chip: o.chip, job: KZ ? T.job.kz : T.job.play, help: KZ && g.n === 'v:' + O.f[O.hide] ? [g.help[0], f(S.mega.help.kz, { n: O.n })] : g.help,   /* the lost-word reason belongs only to the lost word */
+      return { chip: o.chip, job: KZ ? T.job.kz : T.job.play, help: !KZ ? g.help : g.n === 'v:' + O.f[O.hide] ? [g.help[0], f(S.mega.help.kz, { n: O.n })] : g.help.concat(S.mega.help.kzOther),   /* the lost-word reason belongs only to the lost word */
         state: 'play' + G.i + '.' + g.n + (G.fb ? 'f' : ''), spot: g.spot, spotTag: tagOf(g),
         stage: top + two(h, bBoard(B) + (G.fb ? say(f(S.race.fb[G.fb.k], { x: G.fb.x, m: G.fb.m }), 'new qq-fb') + (R.pen ? lab(f(T.pen, { n: R.pen }), 'qq-pen') : '') : '') + pal(B) + tools(B, 'run', S.b.run)),
         acts: acts, after: function () { setBar('qq-clk', O.secs - G.t, O.secs); }, auto: function () { return [g.spot]; } };

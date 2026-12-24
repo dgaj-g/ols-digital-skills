@@ -52,7 +52,7 @@
       kick: 'Megaphone', say: 'Aoife shouts an order. Build its query before Cormac finds the tickets.', goal: 'Win {win} of {n} orders',
       job: { play: 'Build the query for the order. Then click Run.', lost: 'Time is up. See the query that works.', kz: 'The megaphone crackled! Work out the lost word. Click Run.' },
       lostWord: 'KZZT', need: 'Aoife needs: {n} tickets', pen: 'A wrong Run gives Cormac {n} seconds.',
-      help: { ready: ['Click Start.', 'Aoife shouts who she wants.', 'You build the query that lights them.'], lit: ['Read the line under your query.', 'It says what your query did.'], lost: ['Read the query on the sign.', 'It lights exactly who Aoife wanted.'], kz: 'The lost word must make {n} tickets light.',
+      help: { ready: ['Click Start.', 'Aoife shouts who she wants.', 'You build the query that lights them.'], lit: ['Read the line under your query.', 'It says what your query did.'], lost: ['Read the query on the sign.', 'It lights exactly who Aoife wanted.'], kz: 'The lost word must make {n} tickets light.', kzOther: 'Only the KZZT word is lost. The rest is clear.',
         won: ['Click Next to play Stay dry.', 'Or click Play again for a higher score.'], lostEnd: ['Click Play again to win the megaphone.', 'Or click Carry on to play Stay dry.'] },
       big: 'You won {w} of {n} orders.', wonSay: 'The megaphone is yours. So is a Shush card.', lostSay: 'Cormac keeps the megaphone. Win {win} orders to take it.'
     },
