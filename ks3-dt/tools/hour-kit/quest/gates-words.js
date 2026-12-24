@@ -11,7 +11,7 @@ module.exports = function (X) {
   // W2 the words: plain, short, UK, click not tap
   { const BAN = /\b(tap|tapping|trackpad|laptop|touch|swipe|your teacher will|awesome|click here|color|center|gray)\b/i, COLOURBTN = /\b(green|yellow|amber|red|blue|white|pink) (button|box)\b/i;
     const wc = t => t.split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length, sents = t => t.split(/(?<=[.?!])\s+/);
-    const LABEL = /aria|tag|^words\.|title|^data\.|chips|feltOpts|\.options\.|\.tiles\.\d+\.t$|^(f|v|tk|b)\.|\.opts\.|\.t\.|Btn$|^(next|start|helpBtn|helpBack|endBtn|key2)$|\.(goal|prize|silver|gold|goldTent|goldGoes|bronze|all|wins|name)$/i;
+    const LABEL = /aria|tag|^words\.|title|^data\.|chips|feltOpts|\.options\.|\.tiles\.\d+\.t$|^(f|v|tk|b)\.|\.opts\.|\.t\.|Btn$|^(next|start|helpBtn|helpBack|endBtn|key2)$|\.(goal|prize|silver|gold|goldTent|goldGoes|bronze|star|starTurn|all|wins|name)$/i;
     const chk = T => { const f = []; let lists = 0; (function w(o, p) { const parts = p.split('.'), last = parts[parts.length - 1];
         if (Array.isArray(o) && parts.indexOf('help') >= 0 && o.every(x => typeof x === 'string')) { lists++; if (o.length < 1 || o.length > 3) f.push(p + ': ' + o.length + ' help steps'); }
         if (typeof o === 'string') { if (!/^end\.felt\./.test(p)) sents(o).forEach(s => { if (wc(s) > 14) f.push(p + ': sentence of ' + wc(s) + ' words'); }); if (parts.indexOf('help') >= 0 && /^\d+$/.test(last) && wc(o) > 10) f.push(p + ': help step of ' + wc(o) + ' words');

@@ -193,6 +193,8 @@ body.qq-s .qq-stall { padding:34px 18px 9px; min-height:0; } body.qq-s .qq-stall
 .qq-endrow { align-items:center; }
 .qq-discs { display:inline-flex; align-items:center; gap:6px; background:#fff; border:2px solid var(--line); border-radius:99px; padding:2px 12px; font-size:15px; font-weight:800; }
 .qq-pips { display:inline-flex; gap:3px; } .qq-pip { width:13px; height:13px; border-radius:50%; border:2px dashed #B9B08F; display:inline-block; }
+.qq-st { width:15px; height:15px; display:inline-block; background:#CFC7AE; clip-path:polygon(50% 0,62% 36%,100% 38%,70% 61%,80% 98%,50% 77%,20% 98%,30% 61%,0 38%,38% 36%); } .qq-st.on { background:#D99A00; }
+.qq-star { background:#FFF0A8; border-color:#E2BC2B; }
 .qq-pip.on { border-style:solid; } .qq-p1.on { background:#C77B30; border-color:#8C5218; } .qq-p2.on { background:#C3CAD2; border-color:#7C8691; } .qq-p3.on { background:#F2B705; border-color:#A87C00; }
 
 /* ---------- More to try ---------- */
@@ -201,7 +203,7 @@ body.qq-s .qq-stall { padding:34px 18px 9px; min-height:0; } body.qq-s .qq-stall
 .tile:hover { border-color:var(--poppy); } .tile strong { color:var(--ink); font-size:17px; } .tile small { color:var(--dim); } .tile .tag { color:var(--ink); display:flex; align-items:center; gap:5px; font-size:13px; }
 .tile.qq-tl2 { border-top-color:#7B4FD0; } .qq-l2 { position:absolute; right:8px; top:4px; font-style:normal; font-size:12px; font-weight:900; color:#4A2A8C; }
 .qq-tiles .tile { font-size:14px; }
-.qq-wonbox { margin-top:8px; display:inline-block; background:#fff; border-radius:99px; padding:2px 14px; font-weight:900; font-size:16px; border:2px solid var(--line); }
+.qq-wonbox { margin-top:8px; display:inline-block; grid-column:1 / -1; justify-self:start; background:#fff; border-radius:99px; padding:2px 14px; font-weight:900; font-size:16px; border:2px solid var(--line); }
 
 /* ---------- short and narrow frames ---------- */
 body.short .opts { grid-template-columns:1fr 1fr; gap:7px 10px; } body.short .opt { padding:6px 14px; font-size:17px; } body.short .stem { font-size:20px; margin:0 0 6px; } body.short .verdict { margin:3px 0; }

@@ -12,7 +12,10 @@ const L = path.resolve(__dirname, '..', '..', '..', 'platform', 'assets', 'quest
 global.window = {}; require(path.join(L, 'hour/strings.js')); const S = window.STRINGS;
 /* an extra that is the SAME game played again is one kind of screen with its core part, so it may share that part's help */
 const KIND = { 'x-storm': 'dry', 'x-bigtop': 'tent', 'x-lantern': 'lan', 'x-crack': 'mega', 'x-fix': 'mega', 'x-spot': 'mega' };
-const RUNS = [[1366, 379, ''], [1366, 379, 'wrong'], [1366, 520, ''], [1366, 520, 'wrong']];
+const RUNS = [[1366, 379, ''], [1366, 379, 'wrong'], [1366, 520, ''], [1366, 520, 'wrong'],
+  [1366, 379, '', 1], [1366, 379, 'wrong', 1], [1366, 520, '', 1], [1366, 520, 'wrong', 1]];
+/* 24 Dec: the star runs. She holds every disc, so each extra is walked as a star go: its rules, its clock, its result and the list all say something new */
+const HAVE = '{"ph":"ready","fin":1,"played":1,"won":1,"best":999,"st":0}';
 function judge(recs) {
   const bad = [], byScr = {}, byHelp = {};
   recs.forEach((r, n) => {
@@ -41,13 +44,14 @@ function judge(recs) {
   return bad;
 }
 let all = [], states = 0, fail = 0;
-RUNS.forEach(([w, h, m]) => {
-  const dir = path.join(OUT, w + 'x' + h + (m ? '-wrong' : ''));
-  if (!REUSE) execFileSync('node', [WALK, L, w, h, (m ? 'hw' : 'hp') + h, dir].concat(m ? ['wrong'] : []), { env: process.env, stdio: 'ignore', maxBuffer: 1 << 26 });
+RUNS.forEach(([w, h, m, star]) => {
+  const dir = path.join(OUT, w + 'x' + h + (star ? '-stars' : '') + (m ? '-wrong' : ''));
+  if (!REUSE) execFileSync('node', [WALK, L, w, h, (star ? 's' : '') + (m ? 'hw' : 'hp') + h, dir].concat(m ? ['wrong'] : []), { env: Object.assign({}, process.env, star ? { EXTRAS_HAVE: HAVE } : {}), stdio: 'ignore', maxBuffer: 1 << 26 });
   const rep = JSON.parse(fs.readFileSync(path.join(dir, 'report.json'), 'utf8')), seen = {}, recs = rep.filter(r => !seen[r.name] && (seen[r.name] = 1));
   const bad = judge(recs), stuck = recs.filter(r => /^STUCK/.test(r.tag)).map(r => r.tag), walkBad = recs.filter(r => r.help && r.help.bad.length).map(r => r.tag + ': ' + r.help.bad.join(', '));
+  if (star && !recs.some(r => /\*1/.test(r.name + r.tag))) bad.push('no star go was walked');
   states += recs.filter(r => r.help).length; fail += bad.length + stuck.length + walkBad.length;
-  console.log((bad.length + stuck.length + walkBad.length ? 'FAIL' : 'PASS') + ' ' + w + 'x' + h + (m ? ' wrong answers first' : ' plain') + ' · ' + recs.filter(r => r.help).length + ' states, help opened on every one · ' + (bad.length + walkBad.length) + ' help faults' + (stuck.length ? ' · ' + stuck.join('; ') : ''));
+  console.log((bad.length + stuck.length + walkBad.length ? 'FAIL' : 'PASS') + ' ' + w + 'x' + h + (star ? ' star goes' : '') + (m ? ' wrong answers first' : ' plain') + ' · ' + recs.filter(r => r.help).length + ' states, help opened on every one · ' + (bad.length + walkBad.length) + ' help faults' + (stuck.length ? ' · ' + stuck.join('; ') : ''));
   bad.concat(walkBad).slice(0, 40).forEach(x => console.log('   ' + x));
 });
 // controls: each faulty record must be caught

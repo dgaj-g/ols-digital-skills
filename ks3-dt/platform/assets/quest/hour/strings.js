@@ -24,7 +24,7 @@
 
     /* words shared by the games */
     g: { job: { ready: 'Read the rules. Then click Start.', end: 'Read your score. Then choose a button.', hold: 'Watch what happens.' },
-      help: { endNext: 'Click Play again to win the next disc.', endSilver: '{g}: silver needs a win.', endGold: '{g}: gold needs {n} points.', endTent: '{g}: gold needs a win with {n} inside.', endGoes: '{g}: win in {n} goes or fewer for gold.', endAll: 'You hold all three discs for {g}.', endBack: 'Click Back to More to try.' },
+      help: { endNext: 'Click Play again to win the next disc.', endSilver: '{g}: silver needs a win.', endGold: '{g}: gold needs {n} points.', endTent: '{g}: gold needs a win with {n} inside.', endGoes: '{g}: win in {n} goes or fewer for gold.', endAll: 'You hold every disc and star for {g}.', endStar: 'Click Play again to try for star {k}.', star: 'Win to get star {k}. You have less time now.', starTurn: 'Win to get star {k}, with {s} seconds a turn.', endStar2: 'To get it, win {g} with less time.', endTurn: 'To get it, win with {s} seconds a turn.', endBack: 'Click Back to More to try.' },
       again: 'Play again', on: 'Carry on', score: 'Score: {s}', best: 'Best: {b}', card: 'Shush card won!', prize: 'Prize: a Shush card for tonight', lives: 'Lives', pts: 'Points', plus: '+{s}' },
 
     hook: {
@@ -60,13 +60,13 @@
       kick: 'Crack his query', say: 'Cormac ran a secret query. Build one that lights the very same tickets.', goal: 'Crack {win} of {n}',
       order: 'Cormac lit these {n}. What was his query?',
       job: { play: 'Build his query. Then click Run.', lost: 'Time is up. See his secret query.' },
-      help: { ready: ['Click Start.', 'Cormac will light some tickets.', 'You work out what they share.'], lit: ['Read the line under your query.', 'You lit the same tickets as Cormac.'], lost: ['Read his secret query on the sign.', 'Check it against the lit tickets.'] },
+      help: { ready: ['Click Start.', 'Cormac will light some tickets.', 'Work out what the lit tickets share.'], lit: ['Read the line under your query.', 'You lit the same tickets as Cormac.'], lost: ['Read his secret query on the sign.', 'Check it against the lit tickets.'] },
       big: 'You cracked {w} of {n}.'
     },
     fix: {
       kick: 'Fix it', say: 'Cormac built the wrong query for each order. Mend it before the clock runs out.', goal: 'Fix {win} of {n}',
       job: { play: 'Mend his query to match the order. Click Run.', lost: 'Time is up. See the query that works.' },
-      help: { ready: ['Click Start.', 'You will see an order and his query.', 'His query is wrong. You mend it.'], lit: ['Read what Cormac got wrong.', 'Your mended query is on the sign.'], lost: ['Read what Cormac got wrong.', 'The sign shows the mended query.'] },
+      help: { ready: ['Click Start.', 'You will see an order and his query.', 'Cormac\'s query is wrong. You mend it.'], lit: ['Read what Cormac got wrong.', 'Your mended query is on the sign.'], lost: ['Read what Cormac got wrong.', 'The sign shows the mended query.'] },
       fault: { orForAnd: 'He used OR. The order needed AND.', extra: 'He added a part nobody asked for.', ends: 'His signs left out both end ages.', off: 'His number was one too high.', andForOr: 'He used AND. No ticket has two days.', noNot: 'He forgot NOT. He lit the wrong group.' },
       big: 'You fixed {w} of {n}.'
     },
@@ -74,7 +74,7 @@
       kick: 'Spotlight', say: 'One ticket has a gold star. Build a query that lights it and no other.', goal: 'Light {win} of {n}',
       order: 'Light only the starred ticket.',
       job: { play: 'Light only the starred ticket. Then click Run.', lost: 'Time is up. See a query that works.' },
-      help: { ready: ['Click Start.', 'One ticket will get a gold star.', 'Join its details with AND.'], lit: ['Read the line under your query.', 'Only the starred ticket is lit.'], lost: ['Read the query on the sign.', 'It lights the starred ticket and no other.'] },
+      help: { ready: ['Click Start.', 'One ticket will get a gold star.', 'Join the starred ticket\'s details with AND.'], lit: ['Read the line under your query.', 'Only the starred ticket is lit.'], lost: ['Read the query on the sign.', 'It lights the starred ticket and no other.'] },
       big: 'You lit {w} of {n} alone.'
     },
 
@@ -155,8 +155,10 @@
     x: {
       job: 'Click any game. Can you win all {of} discs?', count: 'Discs won: {n} of {of}',
       help: ['Each game has a bronze, silver and gold disc.', 'Finish one go to win its bronze disc.', 'Its tile says how to win the next disc.'],
-      helpNext: 'Click the marked game. It has a disc to win.', helpAll: 'You hold every disc. Click any game again.',
-      back: 'Back to More to try', l2: 'Level 2', silver: 'Silver: beat Cormac', gold: 'Gold: {g} points', all: 'All three discs won', bronze: 'Bronze: finish one go', goldTent: 'Gold: win with {g} in your tent', goldGoes: 'Gold: win in {g} goes or fewer',
+      helpNext: 'Click the marked game. It has a disc to win.', helpAll: 'You hold every disc and star. Click any game again.',
+      jobStar: 'Click any game. Can you win all {of} stars?', helpStar: 'Every game has five stars to win now.', helpNextS: 'Click the marked game. It has a star to win.', helpTileS: 'Win the game to get its next star.',
+      star: 'Star {k}: win with less time', starTurn: 'Star {k}: win, {s} seconds a turn', starAll: 'All discs and stars won', starGo: 'Star {k}', starWon: 'Star {k} won!', countStar: 'Stars won: {n} of {of}', timeUp: 'If your time runs out, you stick.',
+      back: 'Back to More to try', l2: 'Level 2', silver: 'Silver: beat Cormac', gold: 'Gold: {g} points', bronze: 'Bronze: finish one go', goldTent: 'Gold: win with {g} in your tent', goldGoes: 'Gold: win in {g} goes or fewer',
       tiles: [
         { id: 'gate', t: 'On the gate', d: 'Is this ticket in or out?' },
         { id: 'snap', t: 'Snap', d: 'Do two queries match?' },

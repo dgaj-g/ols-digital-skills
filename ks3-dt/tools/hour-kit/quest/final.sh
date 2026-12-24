@@ -4,8 +4,9 @@
 export NODE_PATH=$(npm root -g); H=${0:A:h}; O=$1; WHAT=${2:-all}; mkdir -p $O; A=$H/../../../platform/assets/quest; export SHOTS=$O
 T=$(node -p 'require("os").tmpdir()')/quest-helpcheck; J=$O/jobs-$WHAT.txt; : > $J
 if [[ $WHAT == all || $WHAT == quick ]]; then
-  echo "port node $H/port-gate.js\ngates node $H/gates.js\nreload node $H/reload.js\nframe node $H/../frame.js $A\nsmall node $H/small-gate.js\nengine node $H/../engine-gate.js" >> $J; fi
+  echo "port node $H/port-gate.js\ngates node $H/gates.js\nreload node $H/reload.js\nframe node $H/../frame.js $A\nsmall node $H/small-gate.js\nstars node $H/stars-gate.js\nengine node $H/../engine-gate.js" >> $J; fi
 if [[ $WHAT == all || $WHAT == walks ]]; then rm -rf $T; mkdir -p $T
+  for h in 379 520; do echo "star-$h zsh $H/starwalk.sh $A $h sp$h $T/1366x$h-stars\nstar-$h-wrong zsh $H/starwalk.sh $A $h sw$h $T/1366x$h-stars-wrong wrong" >> $J; done
   for s in "1366 379 $T" "1366 520 $T" "1024 768 $O" "1280 800 $O" "1440 900 $O" "1536 730 $O" "1920 1080 $O"; do set -- ${=s}
     echo "walk-$1x$2 node $H/../walk.js $A $1 $2 p$2 $3/$1x$2\nwalk-$1x$2-wrong node $H/../walk.js $A $1 $2 w$2 $3/$1x$2-wrong wrong" >> $J; done; fi
 if [[ $WHAT == all || $WHAT == rt ]]; then R="node $H/realtime.js"
