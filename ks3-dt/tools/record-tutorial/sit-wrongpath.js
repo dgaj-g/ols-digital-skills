@@ -91,6 +91,8 @@ if (/^j2-7$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 7 is Char
 if (/^(j1-)?9$/i.test(LESSON)) { console.log('sit-wrongpath.js: J1 Lesson 9 is Sound Booth; walk it with hour-kit/walk.js and j1l9-save.js.'); process.exit(0); }
 /* J2 Lesson 9 is QUERY QUEST (V127, 24 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j2l9-save.js, which stands on LANDMARKS['j2-9'] and measures EXPECT['j2-9']. */
 if (/^j2-9$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 9 is Query Quest; walk it with hour-kit/walk.js and j2l9-save.js.'); process.exit(0); }
+/* J3 Lesson 10 is CLIENT FILES (V128, 24 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j3l10-save.js, which stands on LANDMARKS['j3-10'] and measures EXPECT['j3-10']. */
+if (/^j3-10$/i.test(LESSON)) { console.log('sit-wrongpath.js: J3 Lesson 10 is Client Files; walk it with hour-kit/walk.js and j3l10-save.js.'); process.exit(0); }
 /* J3 Lesson 9 is THE TRIBUNAL (V125, 22 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j3l9-save.js, which stands on LANDMARKS['j3-9'] and measures EXPECT['j3-9']. */
 if (/^j3-9$/i.test(LESSON)) { console.log('sit-wrongpath.js: J3 Lesson 9 is The Tribunal; walk it with hour-kit/walk.js and j3l9-save.js.'); process.exit(0); }
 if (/^j2-6$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 6 is The Headliner; walk it with j2l6-walk.js and j2l6-platform.js.'); process.exit(0); }
@@ -121,6 +123,7 @@ const TILE = {
   'j3-8': /Lesson\s*8(?!\d)/i,
   '9': /Lesson\s*9(?!\d)/i,
   'j2-9': /Lesson\s*9(?!\d)/i,
+  'j3-10': /Lesson\s*10(?!\d)/i,
   'j3-9': /Lesson\s*9(?!\d)/i,
   'j3-4': /Lesson\s*4(?!\d)/i
 };   /* the tile reads "Lesson 5Game Studio" — no space, so \b never fires */
@@ -547,6 +550,30 @@ const LANDMARKS = {
     ['the welcome back screen', '#veil #veilBtn', 'hour'],
     ['the way to the end questions, on every screen', '#endBtn', 'hour'],
     ['Back to the list', '[data-act="back"]', 'hour'],
+    ['the extras, each one refusable', '#stage .tile[data-arg]', 'hour']
+  ],
+  /* J3 Lesson 10 CLIENT FILES (V128, 24 Dec 2026): the hour page in its frame; stood on by j3l10-save.js */
+  'j3-10': [
+    ['the Do-Now', '.q-opt', '_recap'],
+    ['Grab three, with the notes landing', '.cf-note.up', 'hour-first'],
+    ['the ten members trying both apps', '.cf-board', 'hour-first'],
+    ['What today is about', '.kicker', 'hour-first'],
+    ['the Your job now line', '#job', 'hour'],
+    ['the green Stuck? Show me button', '#helpBtn', 'hour'],
+    ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
+    ['the help, open, with its pointer on a control', '#help li, .spot', 'hour'],
+    ['The wishlist: an idea for sale', '.cf-lot', 'hour'],
+    ['The wishlist: the price climbing, with Drop out', '[data-act="drop"]', 'hour'],
+    ['Hold on!: the desk of notes', '.cf-rnote', 'hour'],
+    ['Hold on!: Build it', '[data-act="build"]', 'hour'],
+    ['The pitch: the story card and its gaps', '.cf-gap', 'hour'],
+    ['The pitch: her three stories', '.cf-file .cf-story', 'hour'],
+    ['Launch week: the members waiting', '.cf-lane', 'hour'],
+    ['Launch week: the things to build', '[data-act="pick"]', 'hour'],
+    ['the end of the main lesson, with the open question answered', '.cf-out', 'hour'],
+    ['the welcome back screen', '#veil #veilBtn', 'hour'],
+    ['the way to the end questions from every extra', '#endBtn', 'hour'],
+    ['Back to the list, in an extra', '[data-act="back"]', 'hour'],
     ['the extras, each one refusable', '#stage .tile[data-arg]', 'hour']
   ],
   /* J2 Lesson 9 QUERY QUEST (V127, 24 Dec 2026): the hour page in its frame; stood on by j2l9-save.js */

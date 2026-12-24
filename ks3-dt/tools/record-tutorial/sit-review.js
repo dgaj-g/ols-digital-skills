@@ -68,6 +68,8 @@ if (/^j2-7$/i.test(NUM)) { console.log('sit-review.js: J2 Lesson 7 is Chart Crim
 if (/^(j1-)?9$/i.test(NUM)) { console.log('sit-review.js: J1 Lesson 9 is Sound Booth; walk it with hour-kit/walk.js and j1l9-save.js.'); process.exit(0); }
 /* J2 Lesson 9 is QUERY QUEST (V127, 24 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j2l9-save.js, which stands on LANDMARKS['j2-9'] and measures EXPECT['j2-9']. */
 if (/^j2-9$/i.test(NUM)) { console.log('sit-review.js: J2 Lesson 9 is Query Quest; walk it with hour-kit/walk.js and j2l9-save.js.'); process.exit(0); }
+/* J3 Lesson 10 is CLIENT FILES (V128, 24 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j3l10-save.js, which stands on LANDMARKS['j3-10'] and measures EXPECT['j3-10']. */
+if (/^j3-10$/i.test(NUM)) { console.log('sit-review.js: J3 Lesson 10 is Client Files; walk it with hour-kit/walk.js and j3l10-save.js.'); process.exit(0); }
 /* J3 Lesson 9 is THE TRIBUNAL (V125, 22 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j3l9-save.js, which stands on LANDMARKS['j3-9'] and measures EXPECT['j3-9']. */
 if (/^j3-9$/i.test(NUM)) { console.log('sit-review.js: J3 Lesson 9 is The Tribunal; walk it with hour-kit/walk.js and j3l9-save.js.'); process.exit(0); }
 if (/^j2-6$/i.test(NUM)) { console.log('sit-review.js: J2 Lesson 6 is The Headliner; walk it with j2l6-walk.js and j2l6-platform.js.'); process.exit(0); }
@@ -230,6 +232,7 @@ const EXPECT = {
   'j3-8': { xp: 10, chunks: 3, marks: 10, badges: 0 },          // measured by j3l8-save.js, V119: the cafe till + What today is about, Do-Now, then the whole hour in one page
   '9': { xp: 10, chunks: 3, marks: 10, badges: 0 },          // measured by j1l9-save.js, V126: Fool the sampler + What today is about, Do-Now, then the whole hour in one page
   'j2-9': { xp: 10, chunks: 3, marks: 10, badges: 0 },          // measured by j2l9-save.js, V127: the hand race + What today is about, Do-Now, then the whole hour in one page
+  'j3-10': { xp: 10, chunks: 3, marks: 10, badges: 0 },         // measured by j3l10-save.js, V128: Grab three + What today is about, Do-Now, then the whole hour in one page
   'j3-9': { xp: 10, chunks: 3, marks: 10, badges: 0 },          // measured by j3l9-save.js, V125: the voice clip game + What today is about, Do-Now, then the whole hour in one page
   '8': { xp: 10, chunks: 3, marks: 10, badges: 0 },            // measured by j1l8-save.js, V121: the mystery picture + What today is about, Do-Now, then the whole hour in one page
   '7': { xp: 10, chunks: 3, marks: 10, badges: 0 },            // measured by j1l7-save.js, V117: the switch + What today is about, Do-Now, then the whole hour in one page

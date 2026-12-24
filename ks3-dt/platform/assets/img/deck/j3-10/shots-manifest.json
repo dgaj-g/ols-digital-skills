@@ -1,0 +1,65 @@
+{
+ "lesson": "j3-10",
+ "shots": {
+  "client-lots": {
+   "name": "client-lots",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "lots",
+   "textSnippet": "Your job now: Click one member to ask about this lot.",
+   "cardText": "Client Files Start The wishlist Hold on! The pitch Launch week More to try End questions 60 minutes of the lesson left Pause Your job now: Click one member to ask about this lot. Stuck? Show me LOT 1 OF 6 Away match news on the app Would you use this? 🧔 Declan no smartphone 👱 Kasia 👴 Tom no smartphone You: £200 left Your app nothing yet Glint: £200 left Glint's app nothing yet",
+   "chunkHash": "0c548ee35df8",
+   "contentVersion": "2026-12-24a",
+   "px": "2048x1104"
+  },
+  "client-hold": {
+   "name": "client-hold",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hold",
+   "textSnippet": "Your job now: Read the rules. Then click Start.",
+   "cardText": "Client Files Start The wishlist Hold on! The pitch Launch week More to try End questions 60 minutes of the lesson left Pause Your job now: Read the rules. Then click Start. Stuck? Show me PART TWO: HOLD ON! Gerry throws his notes on one desk. You and Glint both grab from it. Finish your app first. Start Good note? Build it: one part. Clash: two notes that cannot both be true Clash? Ring Gerry: two parts. Beside the point? Give it to Glint. It jams him! Three right moves in a row? Pull a part off his app! Win: beat Glint to 12 parts Prize: a Rush card for launch week",
+   "chunkHash": "0c548ee35df8",
+   "contentVersion": "2026-12-24a",
+   "px": "2048x754"
+  },
+  "client-pitch": {
+   "name": "client-pitch",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "pitch",
+   "textSnippet": "Your job now: Read the rules. Then click Start.",
+   "cardText": "Client Files Start The wishlist Hold on! The pitch Launch week More to try End questions 59 minutes of the lesson left Pause Your job now: Read the rules. Then click Start. Stuck? Show me PART THREE: THE PITCH Glint has your client file too. Write one user story a round. Members join whichever app helps them first. Start Both stories help a member? The first pitch wins them. You have £200 for all 3 rounds. Glint pitches after 30 seconds. Sooner every round. Win: more members join your app than Glint's Prize: a Rush card for launch week",
+   "chunkHash": "0c548ee35df8",
+   "contentVersion": "2026-12-24a",
+   "px": "2048x806"
+  },
+  "client-week": {
+   "name": "client-week",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "week",
+   "textSnippet": "Your job now: Read the rules. Then click Start.",
+   "cardText": "Client Files Start The wishlist Hold on! The pitch Launch week More to try End questions 58 minutes of the lesson left Pause Your job now: Read the rules. Then click Start. Stuck? Show me PART FOUR: LAUNCH WEEK Members arrive and wait 8 seconds. Then they walk to Glint. You choose what gets built next. Start One build takes 10 seconds. Rush cards: 2 A Rush card finishes a build at once. Gerry will ring. Not every call is worth a build. Win: more members use your app than walk to Glint",
+   "chunkHash": "0c548ee35df8",
+   "contentVersion": "2026-12-24a",
+   "px": "2048x806"
+  },
+  "client-more": {
+   "name": "client-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Click any game. Can you win all 27 discs?",
+   "cardText": "Client Files Start The wishlist Hold on! The pitch Launch week More to try End questions 57 minutes of the lesson left Pause Go to the end questions Your job now: Click any game. Can you win all 27 discs? Stuck? Show me Hold the street Stop people walking on to Glint. Bronze: finish one go Pop the wall Aim. Pop. Bury Glint. Bronze: finish one go Stack it Build high. Knock his tower down. Bronze: finish one go Face off Smash them past Glint. Guard your gate. Bronze: finish one go One more? Push your luck. Two bugs crash it. Bronze: finish one go The long line Lead a crowd. Cut Glint off. Bronze: finish one go Launch week A new week. A new queue. Bronze: finish one go Rush week Two builders. Twice the rush. Bronze: finish one go Why? Dig for the real need. Bronze: finish one go Discs won: 0 of 27",
+   "chunkHash": "0c548ee35df8",
+   "contentVersion": "2026-12-24a",
+   "px": "2048x1110"
+  }
+ }
+}
