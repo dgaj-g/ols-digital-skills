@@ -19,7 +19,7 @@
 const path = require('path');
 const { spawn, execSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '../../..');
-const PORT = 8133;
+const PORT = +(process.env.KS3DT_OWN_PORT || 8133);
 const BASE = 'http://localhost:' + PORT + '/ks3-dt/platform/index.html?class=Demo-8A&as=';
 const PREFIX_REF = process.env.KS3DT_POP_PREFIX_REF || 'e819a507';
 const sleep = ms => new Promise(r => setTimeout(r, ms));

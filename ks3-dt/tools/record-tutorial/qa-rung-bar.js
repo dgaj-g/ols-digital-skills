@@ -19,7 +19,7 @@
  */
 const { chromium } = require('playwright');
 
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const VIEWPORTS = [{ w: 1440, h: 900 }, { w: 1280, h: 800 }];
 const GOLD = 'rgb(228, 184, 36)';

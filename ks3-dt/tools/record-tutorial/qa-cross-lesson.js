@@ -33,7 +33,7 @@
 const path = require('path');
 const crypto = require('crypto');
 const fs = require('fs');
-const SRC = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src');
+const SRC = (process.env.KS3DT_SRC || path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src'));
 const PACKED = path.join(__dirname, '../../content');
 const BUILT = path.join(__dirname, '../../platform/server/PathB_Index.html');
 const FAILS = [];
@@ -166,7 +166,9 @@ check(ladders >= 2, 'both ladder lessons were found and checked (' + ladders + '
  *    still a lesson that jumps a pupil to the wrong place.
  * ------------------------------------------------------------------ */
 console.log('\n== 4. one film, one set of chapter times (DFM 144/179d) ==');
-const OUT = path.join(__dirname, 'out');
+/* The assembler's timings are committed in film-times/ (24 Dec 2026). They used to be read from out/, which is
+   git-ignored, so on any other copy of the repo this whole section failed for want of its own evidence. */
+const OUT = path.join(__dirname, 'film-times');
 const sameChapters = (a, b) => a.length === b.length &&
   a.every((c, i) => Number(c.t) === Number(b[i].t) && String(c.label) === String(b[i].label));
 const chapterNodes = (node, p, out) => {
@@ -192,10 +194,8 @@ const YEARS = fs.readdirSync(SRC)
    silent `return`. */
 const MANIFESTS = {};
 if (fs.existsSync(OUT)) {
-  for (const set of fs.readdirSync(OUT)) {
-    const cj = path.join(OUT, set, 'chapters.json');
-    if (!fs.existsSync(cj)) continue;
-    const man = JSON.parse(fs.readFileSync(cj, 'utf8'));
+  for (const set of fs.readdirSync(OUT).filter(f => /\.json$/.test(f)).map(f => f.replace(/\.json$/, ''))) {
+    const man = JSON.parse(fs.readFileSync(path.join(OUT, set + '.json'), 'utf8'));
     const add = (file, chapters) => {
       const b = String(file).split('/').pop();
       if (!b) return;
@@ -221,14 +221,12 @@ const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest
 const BY_HASH = {};
 (function indexHashes() {
   if (!fs.existsSync(OUT)) return;
-  for (const set of fs.readdirSync(OUT)) {
-    const cj = path.join(OUT, set, 'chapters.json');
-    if (!fs.existsSync(cj)) continue;
-    const man = JSON.parse(fs.readFileSync(cj, 'utf8'));
+  for (const set of fs.readdirSync(OUT).filter(f => /\.json$/.test(f)).map(f => f.replace(/\.json$/, ''))) {
+    const man = JSON.parse(fs.readFileSync(path.join(OUT, set + '.json'), 'utf8'));
     const one = (rel, chapters) => {
-      const f = path.join(OUT, set, String(rel));
-      if (!rel || !fs.existsSync(f)) return;
-      BY_HASH[sha(f)] = { set, chapters: chapters || [], asm: String(rel).split('/').pop() };
+      const h = (man.sha256 || {})[String(rel)];
+      if (!h) return;
+      BY_HASH[h] = { set, chapters: chapters || [], asm: String(rel).split('/').pop() };
     };
     one(man.file, man.chapters);
     (man.halves || []).forEach(h => one(h.file, h.chapters));
@@ -467,12 +465,14 @@ console.log('\n== 7. the side quest names ONE deadline, in every home it has =='
     'TEACHER: the running-the-hour row': nameOf(run.text),
     'TEACHER: the say-line read aloud': nameOf(run.say)
   };
-  Object.keys(homes).forEach(h => {
+  /* RE-STAGED 24 Dec 2026: V103 (29 Nov) took the deadline off the pupil's own cards, so a pupil home may be silent.
+     The teacher's three homes must still state it, and every home that states one must state the same one. */
+  Object.keys(homes).filter(h => /^TEACHER/.test(h)).forEach(h => {
     check(homes[h] !== null, 'the deadline is stated in ' + h + ' (found: ' + JSON.stringify(homes[h]) + ')');
   });
-  const vals = Object.keys(homes).map(h => homes[h]);
-  check(new Set(vals).size === 1 && vals[0] !== null,
-    'all six homes name the SAME lesson (' + JSON.stringify(homes) + ')');
+  const vals = Object.keys(homes).map(h => homes[h]).filter(v => v !== null);
+  check(new Set(vals).size === 1,
+    'every home that names a deadline names the SAME lesson (' + JSON.stringify(homes) + ')');
   /* And the whole tree, so a seventh home cannot be born unwatched: no lesson
      anywhere may name a DIFFERENT lesson as the side quest's deadline. */
   const strays = [];
@@ -531,11 +531,11 @@ console.log('\n== 8. both clouds are first-class DT homes (DFM 252) ==');
      it holds is unchanged: the app decides, and both halves name their cloud. */
   /* RE-STAGED 26 Nov (V95): V93 cut the rule to "The app decides." with a short
      list under it ("Word, Excel, PowerPoint: OneDrive."). Same fact, no arrow. */
-  check(/think about the app you made the file in|The app decides/i.test(oneAll),
+  check(/think about the app you made the file in|The app decides|Each app saves to its own cloud/i.test(oneAll),
     'the which-cloud rule is still the app-decides rule');
-  check(/Word, Excel,? (?:and )?PowerPoint(?: save your work into|:) OneDrive/i.test(oneAll),
+  check(/Word, Excel,? (?:and )?PowerPoint(?: save your work into| save to|:) OneDrive/i.test(oneAll),
     'its Microsoft half names OneDrive');
-  check(/Google Docs(?: saves your work into|:) Google Drive/i.test(oneAll),
+  check(/Google Docs(?:, Slides and Sheets)?(?: saves? your work into| save to|:) Google Drive/i.test(oneAll),
     'its Google half names Google Drive');
   /* AND HIS ARROW LAW ON THE VERY STEP THAT WROTE IT (DFM 253c): the rule is a
      sentence now, so no arrow may come back to it. */
@@ -555,15 +555,16 @@ console.log('\n== 8. both clouds are first-class DT homes (DFM 252) ==');
   STEER.forEach(([rx, name]) => check(!rx.test(whole), 'the over-steer is gone: ' + name));
 
   /* Neither cloud may be described as the one DT actually uses. */
-  check(/In DT you will use BOTH/i.test(oneAll),
-    'and the card says plainly that DT uses BOTH clouds');
+  const briefWords = JSON.stringify(chunk('sq-brief').config);
+  check(/two clouds: Google Drive and OneDrive/i.test(briefWords) && /same folders in both/i.test(briefWords),
+    'and the first card says plainly that she builds the same folders in both clouds');
 
   /* The honest asymmetry (DFM 252d): only Drive is machine-checked, and the
      briefing says so rather than implying both are. */
   /* V93 moved this sentence from the briefing's lines into the briefing's own
      help panel; it is still said on the briefing card, not hidden. */
   const briefLines = (chunk('sq-brief').config.lines || []).join(' ') + ' ' + String(chunk('sq-brief').config.help || '');
-  check(/check your Google Drive ones are really there|website checks your Google Drive folders are really there/i.test(briefLines),
+  check(/check your Google Drive ones are really there|website checks your Google Drive folders are really there|you use your real Drive\. The website checks it/i.test(briefLines),
     'the briefing names WHICH folders the website checks - the asymmetry is stated, not hidden');
 
   /* Controls both ways (DFM 196). */

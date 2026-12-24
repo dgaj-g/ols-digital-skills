@@ -4,10 +4,12 @@
    Usage: node qa-l5.js [tplId]  (default catch) */
 const { chromium } = require('./node_modules/playwright');
 const path = require('path');
+/* the outcome that is right for each test, read from the lesson, so rewording one never breaks this check */
+const PASSES = Object.values(JSON.parse(require('fs').readFileSync(path.join(__dirname, '../../content/j1/lessons/j1-05.json'), 'utf8')).chunks.map(c => (c.config || {}).templates || {}).reduce((a, t) => Object.assign(a, t), {})).flatMap(t => (t.criteria || []).flatMap(c => (c.outcomes || []).filter(o => o.pass).map(o => o.t)));
 const fs = require('fs');
 const OUT = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/qa-l5');
 fs.mkdirSync(OUT, { recursive: true });
-const URL = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
+const URL = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
 const TPL = process.argv[2] || 'catch';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -204,10 +206,10 @@ function check(cond, msg) {
   await shot('09-fix-card');
   await page.evaluate(() => document.querySelector('.std-qa-run').click());
   await sleep(500);
-  await page.evaluate(() => {
-    const pass = Array.from(document.querySelectorAll('.std-outcome')).find(b => /exactly 1|exactly one|One per star|0 → 1|0, then 1|Correct!.*climbed|both times|Bounced me back/i.test(b.textContent));
+  await page.evaluate((PASSES) => {
+    const pass = Array.from(document.querySelectorAll('.std-outcome')).find(b => PASSES.some(t => b.textContent.includes(t)));
     pass.click();
-  });
+  }, PASSES);
   await sleep(900);
   check(await page.evaluate(() => !!document.querySelector('.std-qa-row[data-crit="c1"].pass')), 'pass outcome flips cross to tick');
   check(await page.evaluate(() => !!document.querySelector('.std-fq-chip')), 'FOUND BY QA chip shows after fail->pass');
@@ -218,11 +220,11 @@ function check(cond, msg) {
     await sleep(500);
     await page.evaluate(() => document.querySelector('.std-qa-run').click());
     await sleep(400);
-    await page.evaluate(() => {
+    await page.evaluate((PASSES) => {
       const opts = Array.from(document.querySelectorAll('.std-outcome'));
-      const pass = opts.find(b => /exactly|One per star|0 → 1|0, then 1|both times|Bounced me back|announced my actual|arrived anyway|climbing on rights|on stage the whole time|Called me out|went green|froze|one thing each time|Only one counter changed|holding still/i.test(b.textContent));
-      (pass || opts[0]).click();
-    });
+      const pass = opts.find(b => PASSES.some(t => b.textContent.includes(t)));
+      pass.click();
+    }, PASSES);
     await sleep(800);
   }
   const ticks = await page.evaluate(() => document.querySelectorAll('.std-qa-row.pass').length);
@@ -325,7 +327,7 @@ function check(cond, msg) {
   check(await page.evaluate(() => !!document.querySelector('.gal-v2-card.done')), 'V2 note filed');
   await clickText('Wrap Press Night');
   await sleep(900);
-  check(await page.evaluate(() => /reviews filed across the class/.test(document.body.textContent)), 'wrap card shows the collective count');
+  check(await page.evaluate(() => /\b[1-9]\d*\b.*reviews?\b/.test((document.querySelector('.gal-wrap-stat') || {}).textContent || '')), 'wrap card shows the collective count');
   await shot('17-wrap');
   await clickText('Collect your press badge');
   await dismissBadge();

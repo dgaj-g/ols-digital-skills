@@ -12,7 +12,7 @@
      CONTROL=1 node ks3-dt/tools/record-tutorial/qa-j2l5-guess.js  (expects RED, exit 1) */
 'use strict';
 const path = require('path'), fs = require('fs'), cp = require('child_process');
-let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/Users/damiengartland/Sites/ols-digital-skills/ks3-dt/tools/record-tutorial/node_modules/playwright')); }
+let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('./node_modules/playwright')); }
 const ASSETS = path.join(__dirname, '../../platform/assets');
 const CH = path.join(ASSETS, 'search/hour/chapters.js');
 const CONTROL = process.env.CONTROL === '1';

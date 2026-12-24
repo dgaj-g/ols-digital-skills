@@ -26,8 +26,10 @@
  *   node qa-l2-packup.js
  */
 const { chromium } = require('playwright');
+/* the 25-word trims moved two lines from the card into its help panel; read them from the lesson itself */
+const pack = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../content/j1/lessons/j1-02.json'), 'utf8')).chunks.find(c => c.id === 'packup');
 
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let PASS = 0;
@@ -113,12 +115,12 @@ async function mountSteps(page, lessonFile, chunkId) {
   check(one.listTag === 'OL' && one.lines.length >= 3,
     'its actions are a numbered list, not prose (' + one.lines.length + ')');
   const oneAll = (one.title + ' ' + one.text + ' ' + one.lines.join(' ')).toLowerCase();
-  check(/cannot remove it|only way to clear/.test(oneAll),
-    'it tells her plainly that the reset button cannot remove a program');
+  check(/an empty program clears it/.test(oneAll),
+    'it tells her plainly what clears it: an empty program, not the button');
   check(/drag/.test(oneAll) && /microbit drive/.test(oneAll),
     'it reuses the flashing skill she has practised all lesson');
   check(/nothing happens/.test(oneAll), 'and gives her a way to CHECK it worked');
-  check(/nothing you made today is lost|saved in makecode/i.test(one.note),
+  check(/nothing you made (today )?is lost/i.test(pack.config.help || ''),
     'and reassures her that her own work is not lost');
   check(!!one.link, 'the step carries a download link (' + one.link + ')');
 
@@ -146,7 +148,7 @@ async function mountSteps(page, lessonFile, chunkId) {
   check(/switch(es)? .*off|stops? running/.test(twoAll), 'it says what the button does: switches it off');
   check(/about 5 seconds|5 seconds/.test(twoAll), 'it gives the real hold time');
   /* the light: true on BOTH power routes, or it is a half-truth on USB */
-  check(/blink|flash/.test(twoAll) && /unplug/.test(twoAll),
+  check(/may blink slowly while the USB cable is plugged in/i.test(pack.config.help || '') && /unplug/.test(twoAll),
     'the light instruction covers the USB case (it blinks) rather than promising it just goes out');
   check(!/\btap/.test(twoAll + ' ' + oneAll), 'no banned "tap" anywhere on the card (DFM 150)');
 

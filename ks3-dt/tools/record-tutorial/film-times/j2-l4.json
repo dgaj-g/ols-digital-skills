@@ -1,0 +1,116 @@
+{
+ "file": "j2-l4-tutorial.mp4",
+ "durationSec": 609,
+ "sizeMB": 11.86,
+ "chapters": [
+  {
+   "t": 0,
+   "label": "A room of a text adventure"
+  },
+  {
+   "t": 83,
+   "label": "The fork: if, elif and else"
+  },
+  {
+   "t": 227,
+   "label": "Reading a whole room"
+  },
+  {
+   "t": 391,
+   "label": "The room recipe"
+  },
+  {
+   "t": 510,
+   "label": "The path check"
+  }
+ ],
+ "parts": [
+  {
+   "file": "parts/part1.mp4",
+   "label": "A room of a text adventure",
+   "durationSec": 83.13,
+   "sizeMB": 1.63
+  },
+  {
+   "file": "parts/part2.mp4",
+   "label": "The fork: if, elif and else",
+   "durationSec": 143.8,
+   "sizeMB": 2.73
+  },
+  {
+   "file": "parts/part3.mp4",
+   "label": "Reading a whole room",
+   "durationSec": 163.93,
+   "sizeMB": 3.23
+  },
+  {
+   "file": "parts/part4.mp4",
+   "label": "The room recipe",
+   "durationSec": 119.37,
+   "sizeMB": 2.42
+  },
+  {
+   "file": "parts/part5.mp4",
+   "label": "The path check",
+   "durationSec": 99.03,
+   "sizeMB": 1.86
+  }
+ ],
+ "halves": [
+  {
+   "file": "parts/j2-l4-a.mp4",
+   "label": "The fork in the road",
+   "chapterIds": [
+    "ch1",
+    "ch2",
+    "ch3"
+   ],
+   "durationSec": 390.87,
+   "sizeMB": 7.58,
+   "chapters": [
+    {
+     "t": 0,
+     "label": "A room of a text adventure"
+    },
+    {
+     "t": 83,
+     "label": "The fork: if, elif and else"
+    },
+    {
+     "t": 227,
+     "label": "Reading a whole room"
+    }
+   ]
+  },
+  {
+   "file": "parts/j2-l4-b.mp4",
+   "label": "Writing your own room",
+   "chapterIds": [
+    "ch4",
+    "ch5"
+   ],
+   "durationSec": 218.4,
+   "sizeMB": 4.28,
+   "chapters": [
+    {
+     "t": 0,
+     "label": "The room recipe"
+    },
+    {
+     "t": 119,
+     "label": "The path check"
+    }
+   ]
+  }
+ ],
+ "sha256": {
+  "j2-l4-tutorial.mp4": "eb2130a3bdc3f5b5e2db10c03e99aea07f04e6d7dc611460094e0ae317c126b8",
+  "parts/j2-l4-a.mp4": "fd9c965f35494c97a5a17beda91403ad3510ee36135bbc0eeafb36ef5588236d",
+  "parts/j2-l4-b.mp4": "600641a84c5bfffb13611b4ebf13bcd52eff3117530bee510eee759273c4539d",
+  "parts/part1.mp4": "2789bbc82a1f6b4d208b4d26e94a33cd5e81442b0e8e67663bcfd6a0a6e98085",
+  "parts/part2.mp4": "d8b26a0a0671f2f7a5e57a08031be2cd45940aae92090abb49ac625d775d6786",
+  "parts/part3.mp4": "bda21ede2eb4ed60485b8f6cace736bcb39a6767163f36c14a692460ca0797d6",
+  "parts/part4.mp4": "9fa36946430de0bfdb94b6870077a17d4d6d943764281aeacbc5095b18f90fb9",
+  "parts/part5.mp4": "8edc3daf7871a72522ab7c81146bf6c509c96469f3eabc0c263a4bee8f4ac99c"
+ }
+}

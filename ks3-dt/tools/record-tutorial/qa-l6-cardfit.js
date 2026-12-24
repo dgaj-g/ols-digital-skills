@@ -3,7 +3,7 @@
 // Does the "Which job was it doing?" list show all 7 choices without an inner scroll?
 // usage: node cardfit.js <base> [shotdir]
 const puppeteer = require('puppeteer');
-const base = process.argv[2] || 'http://localhost:8142';
+const base = process.argv[2] || (process.env.KS3DT_SERVER || 'http://localhost:8142');
 const shots = process.argv[3] || '';
 const sizes = [[1366, 540], [1280, 560], [1440, 640], [1920, 860], [683, 540], [1001, 540], [1366, 460], [683, 627], [1000, 640]];
 (async () => {

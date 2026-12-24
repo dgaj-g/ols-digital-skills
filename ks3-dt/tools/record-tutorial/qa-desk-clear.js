@@ -70,7 +70,7 @@ function snapChunk() {
    matchMedia would test the stub. */
 async function measure(browser, engineSrc, chunk, keys, reduced) {
   const ctx = await browser.newContext({
-    viewport: { width: 1100, height: 420 },     /* short on purpose: the panel starts below the fold */
+    viewport: { width: 1100, height: 340 },     /* short on purpose: the panel starts below the fold */
     reducedMotion: reduced ? 'reduce' : 'no-preference'
   });
   const pg = await ctx.newPage();
@@ -154,7 +154,7 @@ async function run() {
   console.log('qa-desk-clear — the desk-clear panel announces itself, measured in pixels (DFM 42/146b/146e)\n');
   const found = snapChunk();
   if (!found) { console.error('no snap chunk found — nothing to measure'); process.exit(1); }
-  console.log('  measuring ' + found.lesson + ' › ' + found.chunk.id + ', viewport 1100×420 (the panel starts below the fold)\n');
+  console.log('  measuring ' + found.lesson + ' › ' + found.chunk.id + ', viewport 1100×340 (the panel starts below the fold)\n');
 
   const shipped = fs.readFileSync(ENGINES, 'utf8');
   const browser = await chromium.launch({ headless: true });

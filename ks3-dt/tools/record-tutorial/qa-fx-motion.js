@@ -27,7 +27,7 @@
  */
 const { chromium } = require('playwright');
 
-const BASE = process.env.KS3DT_BASE || 'http://localhost:8096';
+const BASE = process.env.KS3DT_BASE || (process.env.KS3DT_SERVER || 'http://localhost:8096');
 const FAILS = [];
 const check = (ok, m) => { console.log((ok ? '  PASS  ' : '  FAIL  ') + m); if (!ok) FAILS.push(m); };
 const ctrl = (ok, m) => { console.log((ok ? '  CTRL  ' : '  FAIL  ') + m); if (!ok) FAILS.push('CONTROL: ' + m); };
@@ -47,8 +47,8 @@ const ctrl = (ok, m) => { console.log((ok ? '  CTRL  ' : '  FAIL  ') + m); if (!
    reported "no layer" and the app was fine — DFM 146a). */
 const fs = require('fs');
 const path = require('path');
-const REG = JSON.parse(fs.readFileSync(path.join(process.env.HOME,
-  'Desktop/Claude Work/KS3 DT Platform/content-src/themes.json'), 'utf8'));
+const REG = JSON.parse(fs.readFileSync(path.join(process.env.KS3DT_SRC || path.join(process.env.HOME,
+  'Desktop/Claude Work/KS3 DT Platform/content-src'), 'themes.json'), 'utf8'));
 const CLASS_FOR = { j2: 'Demo-9A', j3: 'Demo-10A' };
 const LOOKS = (REG.themes || [])
   .filter(t => CLASS_FOR[t.year])

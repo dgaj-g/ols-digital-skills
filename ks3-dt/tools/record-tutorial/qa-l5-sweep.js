@@ -12,7 +12,7 @@ const path = require('path');
 const fs = require('fs');
 const OUT = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/qa-l5');
 fs.mkdirSync(OUT, { recursive: true });
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=';
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const FAILS = [];
 function check(cond, msg) {

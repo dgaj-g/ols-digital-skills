@@ -1,0 +1,26 @@
+{
+ "file": "l2-tutorial.mp4",
+ "durationSec": 394,
+ "sizeMB": 17.3,
+ "chapters": [
+  {
+   "t": 0,
+   "label": "Find MakeCode"
+  },
+  {
+   "t": 63,
+   "label": "First blocks"
+  },
+  {
+   "t": 132,
+   "label": "Onto the real micro:bit"
+  },
+  {
+   "t": 271,
+   "label": "Test it properly"
+  }
+ ],
+ "sha256": {
+  "l2-tutorial.mp4": "c56efe4a00c8ddae8baf7e10ac016a8ec6254c1f71fcc38f9fbd965565cd91ce"
+ }
+}

@@ -14,8 +14,8 @@ const path = require('path');
 const fs = require('fs');
 const OUT = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/qa-j1-audit');
 fs.mkdirSync(OUT, { recursive: true });
-const URL = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
-const SRC = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src');
+const URL = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
+const SRC = (process.env.KS3DT_SRC || path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src'));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const FAILS = [];
 const check = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) FAILS.push(m); };
@@ -37,7 +37,7 @@ const check = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) 
   const cal = lesson.chunks.find(c => c.id === 'calibration');
   check(cal.minutes === 3, 'the warm-up is still 3 minutes (the hour is unchanged)');
   check(cal.config.items.length === 3, 'still exactly 3 pings');
-  check(/nothing here is (marked|scored)|nothing counts/i.test(cal.config.intro),
+  check(/nothing here (is (marked|scored)|counts)|nothing counts/i.test(cal.config.intro),
     'the intro still tells her nothing is marked');
   check(cal.config.variant === 'calibration', 'still the feedback-mode calibration variant');
   const stems = cal.config.items.map(i => i.stem);
@@ -54,7 +54,7 @@ const check = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) 
      138.1.6) instead of pinning the old wording, and is tightened: no pupil-facing
      warm-up text may say "tap" again. */
   check(/click an answer/i.test(stems[0]), 'ping 1 is about what happens when you CLICK an answer (self-demonstrating)');
-  check(/like this one/i.test(stems[0]), 'ping 1 gives the pupil the context he asked for - it points at the card she is on');
+  check(/like this\b/i.test(stems[0]), 'ping 1 gives the pupil the context he asked for - it points at the card she is on');
   const calProse = [cal.config.intro, cal.config.help, ...stems,
     ...cal.config.items.flatMap(i => i.options),
     ...cal.config.items.map(i => lesson.keys[i.id].explain)].join(' ');
@@ -127,7 +127,7 @@ const check = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) 
   await page.screenshot({ path: path.join(OUT, 'l1-calibration-ping.png'), fullPage: true });
 
   const shown = await page.evaluate(() => (document.querySelector('.chunk-host') || {}).textContent || '');
-  check(/click an answer to a question like this one/i.test(shown), 'ping 1 is the self-demonstrating item, in his 3 Aug wording');
+  check(/click an answer to a question like this\b/i.test(shown), 'ping 1 is the self-demonstrating item, in his 3 Aug wording');
   check(!/STRONGEST password/i.test(shown), 'the old password ping is gone from the pupil\'s screen');
 
   /* answer WRONG on purpose: a warm-up must still give instant, kind feedback */
@@ -145,13 +145,15 @@ const check = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) 
   });
   check(/Not this time|Correct/i.test(fb), 'a tap gets an immediate verdict on screen');
   check(/checked right on your own computer/i.test(fb), 'and the explanation lands with the verdict, as a warm-up should');
-  const examIntro = lesson.chunks.find(c => c.id === 'b4-exam').config.intro;
+  /* 24 Dec 2026: the trims moved the warning from the intro to the job line and the help, both on the same screen */
+  const examCfg = lesson.chunks.find(c => c.id === 'b4-exam').config;
+  const examIntro = [examCfg.intro, examCfg.job, examCfg.help].join(' ');
   /* RE-PINNED 31 Jul 2026: same guarantee, new words. Damien cut "that silence is
      on purpose, and it is not the website being broken" as unclear; the intro now
      tells her what she WILL see instead, which is the stronger warning. */
-  check(/not be told right or wrong/i.test(examIntro) && /Answer saved/i.test(examIntro),
-    'the Exam pre-warns about its own silence IN ITS OWN INTRO - before the first unmarked answer, never after');
-  check(/nothing new to learn in it/i.test(examIntro) && /sixteen quick questions/i.test(examIntro),
+  check(/nobody is told right or wrong/i.test(examCfg.job) && /Answer saved/i.test(examIntro),
+    'the Exam pre-warns about its own silence on its first screen - before the first unmarked answer, never after');
+  check(/sixteen quick questions show what you already know/i.test(examCfg.intro) && /not a test/i.test(examCfg.intro),
     'and it opens by saying what the badge IS, not with a cold count of questions');
   await page.screenshot({ path: path.join(OUT, 'l1-calibration-feedback.png'), fullPage: true });
 

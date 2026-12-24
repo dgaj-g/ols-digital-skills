@@ -154,13 +154,14 @@ check(/The Studio/.test(subOf('j3')), 'and "J3 · The Studio"');
 check(kits.j2.name !== 'The Workshop' && kits.j3.name !== 'The Studio',
   'so the wardrobe and the year no longer share one name on one screen (rule 52)');
 /* rule 13 / DFM 192i: a named thing carries a defining phrase at first meeting */
-check(/locker/i.test(kits.j2.explainer) && /Workshop/.test(kits.j2.explainer),
-  'the Kit Locker explains itself as her own locker in the Workshop (rule 13, first meeting)');
-check(/Wardrobe department/i.test(kits.j3.explainer),
+/* wording re-pinned 24 Dec 2026 to the 25-word trims (V93, V95) */
+check(/Your Kit Locker holds looks/i.test(kits.j2.explainer),
+  'the Kit Locker says what it holds, and that it is hers (rule 13, first meeting)');
+check(/film studio.s Wardrobe/i.test(kits.j3.explainer),
   'and Wardrobe explains itself by the real studio department it is named after (DFM 193c: the real word, earned)');
 ['j2', 'j3'].forEach(y => {
-  check(/keep|yours/i.test(kits[y].explainer),
-    y + '\'s explainer says the looks are HERS to keep (DFM 145, once earned always hers, said on screen)');
+  check(/\byours?\b/i.test(kits[y].explainer),
+    y + '\'s explainer says the looks are hers (DFM 145)');
 });
 
 /* ------------------------------------------------------------------ 4 */

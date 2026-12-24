@@ -28,9 +28,9 @@ const TEMPLATE = path.join(ROOT, 'platform', 'server', 'Code.gs.template');
    became the fixed code the moment the fix was committed, and the control below
    printed "already carries the fix; control skipped" and went green — a gate
    whose control skips itself is a gate with no evidence behind it (DFM 196).
-   af5b69b is the last commit before the pairing hotfix, i.e. the code that was
+   a66a227d is the last commit before the pairing hotfix, i.e. the code that was
    live the morning three staff were each released solo. */
-const BASE_REF = process.env.PAIR_STORES_BASE || 'af5b69b';
+const BASE_REF = process.env.PAIR_STORES_BASE || 'a66a227d';
 
 let failures = 0;
 function check(name, ok, detail) {

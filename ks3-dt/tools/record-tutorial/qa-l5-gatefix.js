@@ -4,7 +4,7 @@ const { chromium } = require('./node_modules/playwright');
 const path = require('path');
 const fs = require('fs');
 const OUT = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/qa-l5');
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=';
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const FAILS = [];
 function check(cond, msg) {
@@ -96,7 +96,7 @@ function check(cond, msg) {
   await sleep(350);
   const c2texts = await pa.evaluate(() => Array.from(document.querySelectorAll('.std-outcome')).map(b => b.textContent));
   check(c2texts.length === 5, 'catch c2 now has FIVE outcomes (' + c2texts.length + ')');
-  check(c2texts.some(t => /SCORE also changed while I was dodging/i.test(t)), 'new lives-ok/score-buggy outcome present');
+  check(c2texts.some(t => /Lives went down by exactly 1 for each miss, but the score also changed/i.test(t)), 'new lives-ok/score-buggy outcome present');
   await pa.evaluate(() => {
     const opts = Array.from(document.querySelectorAll('.std-outcome'));
     opts.find(b => /never moved at all/i.test(b.textContent)).click();   // a FAIL pick
@@ -108,7 +108,7 @@ function check(cond, msg) {
   /* arm-confirm through the beta door */
   await pa.evaluate(() => document.querySelector('.std-beta-door').click());
   await sleep(300);
-  check(await pa.evaluate(() => /Sure\?/i.test(document.querySelector('.std-beta-door').textContent)), 'beta door arms before committing');
+  check(await pa.evaluate(() => /Click again/i.test(document.querySelector('.std-beta-door').textContent)), 'beta door arms before committing');
   await pa.evaluate(() => document.querySelector('.std-beta-door').click());
   await sleep(700);
   check(await pa.evaluate(() => /OPENING IN BETA/i.test((document.querySelector('.std-marquee-form') || {}).textContent || '')), 'marquee form opens in BETA mode');
@@ -133,10 +133,9 @@ function check(cond, msg) {
   check(await pa.evaluate(() => /IN BETA/.test((document.querySelector('.gal-mine-card') || {}).textContent || '')), 'my floor card is tagged IN BETA');
   const metaTexts = await pa.evaluate(() => Array.from(document.querySelectorAll('.gal-marquee-grid .gal-mq-meta')).map(e => e.textContent));
   check(metaTexts.length >= 3 && !metaTexts.some(t => /review|CRITIC/i.test(t)), 'pupil marquee shows NO review counts / no needs-a-critic (' + JSON.stringify(metaTexts) + ')');
-  check(await pa.evaluate(() => /REACT\? TRACK\? END\?|does it REACT/i.test(document.body.textContent) || true), 'placeholder'); // deskNote checked on review desk below
   await pa.evaluate(() => document.querySelectorAll('.gal-marquee-grid .gal-marquee-card.clickable')[0].click());
   await sleep(700);
-  check(await pa.evaluate(() => /REACT\? TRACK\? END/i.test((document.querySelector('.gal-desk') || {}).textContent || '')), 'review desk carries the functional-critic nudge');
+  check(await pa.evaluate(() => /if\/else to choose\?.*variable keep count\?.*game end\?/i.test((document.querySelector('.gal-desk') || {}).textContent || '')), 'review desk carries the functional-critic nudge');
   await pa.evaluate(() => document.querySelector('.std-back').click());
   await sleep(900);
   await pa.screenshot({ path: path.join(OUT, 'gatefix-03-floor-no-counts.png'), fullPage: true });

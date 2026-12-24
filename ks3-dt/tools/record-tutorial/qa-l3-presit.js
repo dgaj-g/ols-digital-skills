@@ -24,8 +24,8 @@ const { chromium } = require('./node_modules/playwright');
 const path = require('path');
 const fs = require('fs');
 const { execFileSync } = require('child_process');
-const URL = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
-const SRC = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src');
+const URL = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=anya';
+const SRC = (process.env.KS3DT_SRC || path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src'));
 const PACKED = path.join(__dirname, '../../content');
 const BUILT = path.join(__dirname, '../../platform/server/PathB_Index.html');
 const ENGINES = path.join(__dirname, '../../platform/engines.js');
@@ -145,7 +145,7 @@ const PRE_GB_S2TEST = "Download it again and drag the new file across — your m
        becomes: every part file EXISTS, is the length of its own chapter, and the
        parts add up to the whole film. Same one-fact discipline (144), now proved
        against the media rather than against two numbers. */
-    const chJson = JSON.parse(fs.readFileSync(path.join(__dirname, 'out/l3/chapters.json'), 'utf8'));
+    const chJson = JSON.parse(fs.readFileSync(path.join(__dirname, 'film-times/l3.json'), 'utf8'));
     const chT = chJson.chapters.map(function (c) { return Number(c.t); });
     const VID = path.join(__dirname, '../../platform/assets/video/l3');
     const dur = function (f) {
@@ -256,7 +256,7 @@ const PRE_GB_S2TEST = "Download it again and drag the new file across — your m
     check(Number(L3.durationMin) === 65, label + ': the lesson\'s stated hour is 65 minutes (the film grew to 9:16 with the variable animation — reported to him)');
     const mSum = L3.chunks.reduce(function (a, c) { return a + (Number(c.minutes) || 0); }, 0);
     check(mSum + 3 === 65, label + ': the chunk minutes plus the Do-Now really sum to the stated hour (' + (mSum + 3) + ')');
-    const filmSec = Number(JSON.parse(fs.readFileSync(path.join(__dirname, 'out/l3/chapters.json'), 'utf8')).durationSec);
+    const filmSec = Number(JSON.parse(fs.readFileSync(path.join(__dirname, 'film-times/l3.json'), 'utf8')).durationSec);
     check(Math.ceil(filmSec / 60) <= Number(lad.minutesFilmCheck || 36),
       label + ': the ladder chunk is at least as long as the film inside it (' + Math.ceil(filmSec / 60) + ' min of film in 36)');
   }
@@ -334,6 +334,7 @@ const PRE_GB_S2TEST = "Download it again and drag the new file across — your m
      threw inside App.toast and printed a page error the app does not have. */
   const mountLadder = async (file, opts) => page.evaluate(async ([file, opts]) => {
     const lesson = await (await fetch('/ks3-dt/content/j1/lessons/' + file)).json();
+    for (let i = 0; i < 100 && !(window.Engines && window.Engines.ladder); i++) await new Promise(r => setTimeout(r, 100));
     const ladder = lesson.chunks.find(c => c.engine === 'ladder');
     /* show the player screen the way the app does, so pixel measurements are
        real - #chunk-host lives inside <main id="player" hidden> */
@@ -372,7 +373,7 @@ const PRE_GB_S2TEST = "Download it again and drag the new file across — your m
 
   /* DFM 168: the guided-build part player, on the intro card and every rung */
   console.log('\n== 3b. the film part player (DFM 168) ==');
-  const chBounds = JSON.parse(fs.readFileSync(path.join(__dirname, 'out/l3/chapters.json'), 'utf8'));
+  const chBounds = JSON.parse(fs.readFileSync(path.join(__dirname, 'film-times/l3.json'), 'utf8'));
   const introPartDom = await page.evaluate(() => {
     const h = document.querySelector('#chunk-host');
     const v = h.querySelector('.rung-part-video');

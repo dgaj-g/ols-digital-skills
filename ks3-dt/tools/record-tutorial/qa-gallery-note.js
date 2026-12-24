@@ -16,7 +16,7 @@
    NODE_PATH=$(npm root -g) node tools/record-tutorial/qa-gallery-note.js [--port=8851] */
 const puppeteer = require('puppeteer'), path = require('path'), fs = require('fs'), { spawn, execFileSync } = require('child_process');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k + '=')); return m ? m.slice(k.length + 3) : d; };
-const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', 8851), CONTROL = process.env.CONTROL === '1' || process.env.CONTROL === '2';
+const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', process.env.KS3DT_OWN_PORT || 8851), CONTROL = process.env.CONTROL === '1' || process.env.CONTROL === '2';
 const BASE = process.env.CONTROL === '2' ? '1ecb2b9d' : 'c04a6c9b';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let PASS = 0; const FAILS = [];

@@ -13,7 +13,7 @@
    frame is counted. Their later screens are held by each hour's own words gate. Inside a frame the hour's own
    chrome is not counted, as the platform's own top bar is not: the stage strip or rail, the clock or minutes
    left, the small kicker above a title, the job line (held to 14 by the hour's gate), the spreadsheet grid and
-   its tabs, and any words a full-screen card covers (checked with elementFromPoint).
+   its tabs, Query Quest's ticket wall and Client Files' character tokens (game pieces, like the grid), and any words a full-screen card covers (checked with elementFromPoint).
    OPERATION (J1 L6) is EXEMPT: J1 L6 V2 (V95) replaces that hour and its own build gate holds its screens.
    NOT COUNTED: the exit questions; the help
    while it is open; button and link words; code (anything set in the code face: tray lines, programs,
@@ -53,7 +53,7 @@
    Run: NODE_PATH=$(npm root -g) node tools/record-tutorial/qa-words-26nov.js [--port=8879] [--only=j3-02] */
 const puppeteer = require('puppeteer'), path = require('path'), fs = require('fs'), { spawn, execFileSync } = require('child_process');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k + '=')); return m ? m.slice(k.length + 3) : d; };
-const ROOT = path.resolve(__dirname, '../../..'), KS3 = path.join(ROOT, 'ks3-dt'), PORT = +arg('port', 8879);
+const ROOT = path.resolve(__dirname, '../../..'), KS3 = path.join(ROOT, 'ks3-dt'), PORT = +arg('port', process.env.KS3DT_OWN_PORT || 8879);
 const CONTROL = process.env.CONTROL === '1', ONLY = arg('only', ''), CONTROL_REF = process.env.CONTROL_REF || 'origin/main';
 const FRAME = new Set(['operation', 'rescue', 'twolights', 'search', 'headliner', 'nightdesk', 'see', 'hour']);
 const EXEMPT = new Set(['operation']); /* J1 L6 V2 (V95) replaces this hour; its build gate holds it */
@@ -202,14 +202,14 @@ const screenText = (page, inFrame) => page.evaluate(([inFrame, BENCH]) => {
     /* the rally console's own chrome */ '.rally-timer-head,.rally-timer-face,.rally-round-label,.rally-locked-tag,.rally-total-row,' +
     /* bench lists, held apart below */ BENCH.map(b => b[0]).join(',');
   /* inside a frame hour: its own chrome (strip, clock, kicker, job line, grid, tabs) and anything a full-screen card covers */
-  const FRAME_SKIP = '.strip,#strip,#stripbox,#hstrip,.rail,.steps,.mins,#clock,.kick,.k,.kicker,.job,#job,.dock,table.grid,table.bk-t,.tabs,.barlab';
+  const FRAME_SKIP = '.strip,#strip,#stripbox,#hstrip,.rail,.steps,.mins,#clock,.kick,.k,.kicker,.job,#job,.dock,table.grid,table.bk-t,.tabs,.barlab,.qq-tk,.qq-bt,.cf-face';
   const covered = e => { if (!inFrame) return false; const r = e.getBoundingClientRect(), d = e.ownerDocument; const x = r.left + r.width / 2, y = r.top + r.height / 2;
     const top = d.elementFromPoint(x, y); return !!top && top !== e && !e.contains(top) && !top.contains(e); };
   const blocks = new Map();
   const tw = document.createTreeWalker(host, NodeFilter.SHOW_TEXT); let n;
   while ((n = tw.nextNode())) {
     const t = n.textContent.replace(/\s+/g, ' ').trim(); if (!t) continue;
-    const p = n.parentElement; if (!p || !vis(p) || p.closest(SKIP) || (inFrame && (p.closest(FRAME_SKIP) || covered(p)))) continue;
+    const p = n.parentElement; if (!p || !vis(p) || p.closest('svg') || p.closest(SKIP) || (inFrame && (p.closest(FRAME_SKIP) || covered(p)))) continue;
     const ff = cs(p).fontFamily.toLowerCase(); if (/mono|courier|consolas|menlo/.test(ff)) continue;
     const b = p.closest('p,li,h1,h2,h3,h4,figcaption,td,th,dd,dt,blockquote,div') || p;
     blocks.set(b, (blocks.get(b) || '') + ' ' + t);

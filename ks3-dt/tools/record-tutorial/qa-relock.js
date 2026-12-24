@@ -18,9 +18,9 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '../../..');
 const SERVER = path.join(ROOT, 'ks3-dt/platform/server/Code.gs.template');
 const CONTENT = path.join(ROOT, 'ks3-dt/content');
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=';
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=';
 const CLASS = 'Demo-8A';
-const PREFIX_REF = process.env.KS3DT_PREFIX_REF || '3341be0'; // last commit before the B-05 fix
+const PREFIX_REF = process.env.KS3DT_PREFIX_REF || '57aed51a'; // last commit before the B-05 fix
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let PASS = 0;
@@ -51,7 +51,7 @@ function makeEnv(source) {
     isNaN, parseInt, parseFloat, Error,
     Logger: { log() {} },
     PropertiesService: { getScriptProperties: () => propsFor(store), getUserProperties: () => propsFor(userStore) },
-    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    LockService: { getScriptLock: () => ({ waitLock() {}, tryLock() { return true; }, releaseLock() {} }) },
     CacheService: { getScriptCache: () => ({ get: k => (cache.has(k) ? cache.get(k) : null), put: (k, v) => cache.set(k, String(v)), remove: k => cache.delete(k) }) },
     Session: { getActiveUser: () => ({ getEmail: () => sandbox.CURRENT_EMAIL }) },
     UrlFetchApp: {

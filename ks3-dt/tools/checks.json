@@ -1,0 +1,798 @@
+{
+ "checks": {
+  "activity-column": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "artifact-wayout": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "beacon-25nov": {
+   "when": "shared",
+   "seconds": 660
+  },
+  "bloat-meter": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "booth/helpcheck": {
+   "seconds": 1500
+  },
+  "brief-deck-link": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "brief-shape": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "briefing-film": {
+   "when": "shared",
+   "seconds": 840
+  },
+  "cache-scope": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "calls-probe": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "click-safety": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "client/helpcheck": {
+   "seconds": 1500
+  },
+  "clip-overlay": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "codename-toggle": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "cold-read": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "comment-limit": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "content-version": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 900
+  },
+  "contrast-clip": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "cross-lesson": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "deck-art": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 360
+  },
+  "deck-art-live": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "deck-geometry": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "deck-no-answers": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "deck-shots": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "desk-clear": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "dfm-audit": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "draft-scope": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "drag-ends": {
+   "when": "shared",
+   "seconds": 1200
+  },
+  "drag-smooth": {
+   "when": "shared",
+   "seconds": 120,
+   "alone": true
+  },
+  "drive-film": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "earned-stays": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "editor-indent": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "empty-elements": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "engine-debt": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "engine-gate": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "exit-resume": {
+   "when": "shared",
+   "seconds": 420
+  },
+  "explain-lists": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "extras-zone": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "film-laws": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "film-posters": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "film-reachable": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "flag-lifecycle": {
+   "when": "shared",
+   "seconds": 360
+  },
+  "fx-motion": {
+   "when": "shared",
+   "seconds": 420,
+   "alone": true
+  },
+  "gallery-note": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "guide": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "harness-coverage": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "human-pace": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "inspect-scene": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "item-keys": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "item-validity": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "j1-l1": {
+   "when": "shared",
+   "seconds": 1800
+  },
+  "j1l7-save": {
+   "when": [
+    "switches",
+    "j1-07",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "j1l8-save": {
+   "when": [
+    "pixels",
+    "j1-08",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "j1l9-save": {
+   "when": [
+    "booth",
+    "j1-09",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "j2l5-guess": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "j2l5-stuck": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "j2l6-walk": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "j2l7-save": {
+   "when": [
+    "charts",
+    "j2-07",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "j2l8-save": {
+   "when": [
+    "bakesale",
+    "j2-08",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "j2l9-save": {
+   "when": [
+    "quest",
+    "j2-09",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "j3l10-save": {
+   "when": [
+    "client",
+    "j3-10",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "j3l8-save": {
+   "when": [
+    "intern",
+    "j3-08",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "j3l9-save": {
+   "when": [
+    "tribunal",
+    "j3-09",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "kit-facts": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "kit-parity": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "kit-years": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "l1-calibration": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "l2-packup": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "l2-rung4": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "l3-forever": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "l3-presit": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "l3-rally": {
+   "when": "shared",
+   "seconds": 240
+  },
+  "l4-cards": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "l4-round6-visual": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "l4-visual": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "l5": {
+   "when": "shared",
+   "seconds": 360
+  },
+  "l5-gatefix": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "l5-paired": {
+   "when": "shared",
+   "seconds": 1080
+  },
+  "l5-sweep": {
+   "when": "shared",
+   "seconds": 540
+  },
+  "l6-cardfit": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "l6-contestfit": {
+   "when": "shared",
+   "seconds": 1080
+  },
+  "l6-film": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "l6-opfit": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "l6-paired": {
+   "when": "shared",
+   "seconds": 1740
+  },
+  "language": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "led-waiver": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "live-bars-gate": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "live-tab": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 240
+  },
+  "nested-interactive": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "no-mute-locks": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "numeral-tie": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "pair-pop-teardown": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "pair-stores": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "parsons-after-check-25nov": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "parsons-drag": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "parsons-stacks": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "paths-probe": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "predeploy": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 300
+  },
+  "pyrun": {
+   "when": "shared",
+   "seconds": 240
+  },
+  "pyrun-v91": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "pyrun-v92": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "quest/helpcheck": {
+   "seconds": 1500
+  },
+  "rally-press-25nov": {
+   "when": "shared",
+   "seconds": 240
+  },
+  "readability": {
+   "when": "shared",
+   "seconds": 1440
+  },
+  "recap-coverage": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "relay": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 180
+  },
+  "relock": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "reply-verdict": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "rescue-stuck": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "review-jump": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "room-store": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "rung-bar": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "runner-v2": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "rush-paired": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "save-jam": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "saved-on-resume-26nov": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "sb3-layout": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "shell-25nov": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "showme": {
+   "when": "shared",
+   "seconds": 1800
+  },
+  "skins": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "skip-guard": {
+   "when": "shared",
+   "seconds": 300
+  },
+  "sq-films": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "staff-authority": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "staff-docs": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "staged-editor": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "store-scale": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "swap-paired": {
+   "when": "shared",
+   "seconds": 960
+  },
+  "teacher-spine": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "text-damage": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "tray-order": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "tribunal/helpcheck": {
+   "seconds": 1500
+  },
+  "tribunal/reach-gate": {
+   "seconds": 1200
+  },
+  "v100-boot": {
+   "when": "shared",
+   "seconds": 360
+  },
+  "v102-stages": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "v103": {
+   "when": "shared",
+   "seconds": 300
+  },
+  "v104": {
+   "when": "shared",
+   "seconds": 420
+  },
+  "v104-extras": {
+   "when": "shared",
+   "seconds": 300
+  },
+  "v106-code-questions": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "v106-done-jobs": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "v106-twolights-stuck": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "v108-twolights-keys": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "v111-keys": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "v112-fixes": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "v113-floor": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "v114-doorwait": {
+   "when": "shared",
+   "seconds": 240
+  },
+  "v114-hour": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "v114-l6hold": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "v114-see": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "v99-engines": {
+   "when": "shared",
+   "seconds": 300
+  },
+  "v99-twolights": {
+   "when": "shared",
+   "seconds": 360
+  },
+  "verdict-coverage": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "verify-sweep": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "video-width": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "walk-j2l2-26nov": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "walk-j2l4-26nov": {
+   "when": "shared",
+   "seconds": 240
+  },
+  "walk-j2l4b-26nov": {
+   "when": "shared",
+   "seconds": 180
+  },
+  "walk-j3-26nov": {
+   "when": "shared",
+   "seconds": 120
+  },
+  "words-26nov": {
+   "when": "shared",
+   "seconds": 1380
+  },
+  "xp-ceiling": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 120
+  },
+  "year-folders": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 360
+  },
+  "year-worlds": {
+   "when": "shared",
+   "seconds": 120
+  }
+ }
+}

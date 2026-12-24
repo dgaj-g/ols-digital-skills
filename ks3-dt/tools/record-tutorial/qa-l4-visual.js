@@ -4,7 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const OUT = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/qa-l4');
 fs.mkdirSync(OUT, { recursive: true });
-const URL = 'http://localhost:8096/ks3-dt/platform/index.html?class=Demo-8A&as=niamh';
+const URL = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=Demo-8A&as=niamh';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const clickSel = (page, sel) => page.evaluate(s => { const e = document.querySelector(s); if (e) e.click(); return !!e; }, sel);
 

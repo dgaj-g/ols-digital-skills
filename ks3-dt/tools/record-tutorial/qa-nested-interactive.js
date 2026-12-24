@@ -56,7 +56,7 @@ const { execFileSync } = require('child_process');
 const { chromium } = require('./node_modules/playwright');
 const NI = require('./lib/nested-interactive.js');
 
-const BASE_REF = '602071e';          /* V56 — the engine he sat. PINNED. */
+const BASE_REF = 'cb14b02f';          /* V56 — the engine he sat. PINNED. */
 const REPO = path.resolve(__dirname, '..', '..', '..');
 const ENGINES = path.join(REPO, 'ks3-dt', 'platform', 'engines.js');
 const STYLE = path.join(REPO, 'ks3-dt', 'platform', 'style.css');

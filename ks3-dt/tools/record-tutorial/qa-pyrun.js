@@ -31,7 +31,7 @@ const { chromium } = require('./node_modules/playwright');
 const { execFileSync } = require('child_process');
 const REPO = path.resolve(__dirname, '..', '..', '..');
 
-const SRC = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src');
+const SRC = (process.env.KS3DT_SRC || path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src'));
 const ENGINES = path.join(__dirname, '..', '..', 'platform', 'engines.js');
 const STYLE = path.join(__dirname, '..', '..', 'platform', 'style.css');
 const SKULPT = path.join(__dirname, '..', '..', 'platform', 'assets', 'vendor', 'skulpt');

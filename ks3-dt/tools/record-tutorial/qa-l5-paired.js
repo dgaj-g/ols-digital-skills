@@ -16,7 +16,7 @@ const { drive } = require(RT + '/l5v2-drive.js');
 const path = require('path'), fs = require('fs');
 const args = process.argv.slice(2);
 const argOf = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[i + 1]; };
-const BASE = argOf('--base', 'http://localhost:8121');
+const BASE = argOf('--base', (process.env.KS3DT_SERVER || 'http://localhost:8121'));
 const WIDTH = Number(argOf('--width', '1366'));
 const CONTROL = args.includes('--control');
 const SCEN = CONTROL ? 'pair' : argOf('--scenario', 'all');

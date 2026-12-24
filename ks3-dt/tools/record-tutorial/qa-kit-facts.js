@@ -40,7 +40,7 @@ const { execSync } = require('child_process');
 const SB3_DIR = process.env.KS3DT_SB3_DIR ||
   path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/sb3');
 const FACTS = path.join(SB3_DIR, 'kit-facts.json');
-const CONTENT_DIR = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src/j1/lessons');
+const CONTENT_DIR = path.join(process.env.KS3DT_SRC || path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src'), 'j1/lessons');
 
 const args = process.argv.slice(2);
 const PRINT = args.includes('--print');

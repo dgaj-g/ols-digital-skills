@@ -1,0 +1,148 @@
+{
+ "file": "j3-l3-tutorial.mp4",
+ "durationSec": 453,
+ "sizeMB": 9.27,
+ "chapters": [
+  {
+   "t": 0,
+   "label": "One box, then a rack of them"
+  },
+  {
+   "t": 62,
+   "label": "Counting starts at 0"
+  },
+  {
+   "t": 120,
+   "label": "How many things are in the list?"
+  },
+  {
+   "t": 166,
+   "label": "Adding one on the end"
+  },
+  {
+   "t": 228,
+   "label": "Taking one out"
+  },
+  {
+   "t": 283,
+   "label": "Taking just the first three"
+  },
+  {
+   "t": 379,
+   "label": "Putting the titles in order, and the trap that catches people"
+  }
+ ],
+ "parts": [
+  {
+   "file": "parts/part1.mp4",
+   "label": "One box, then a rack of them",
+   "durationSec": 61.5,
+   "sizeMB": 0.93
+  },
+  {
+   "file": "parts/part2.mp4",
+   "label": "Counting starts at 0",
+   "durationSec": 58.43,
+   "sizeMB": 0.98
+  },
+  {
+   "file": "parts/part3.mp4",
+   "label": "How many things are in the list?",
+   "durationSec": 46.33,
+   "sizeMB": 0.82
+  },
+  {
+   "file": "parts/part4.mp4",
+   "label": "Adding one on the end",
+   "durationSec": 62.07,
+   "sizeMB": 1.75
+  },
+  {
+   "file": "parts/part5.mp4",
+   "label": "Taking one out",
+   "durationSec": 54.43,
+   "sizeMB": 1.17
+  },
+  {
+   "file": "parts/part6.mp4",
+   "label": "Taking just the first three",
+   "durationSec": 96.73,
+   "sizeMB": 1.67
+  },
+  {
+   "file": "parts/part7.mp4",
+   "label": "Putting the titles in order, and the trap that catches people",
+   "durationSec": 73.43,
+   "sizeMB": 1.96
+  }
+ ],
+ "halves": [
+  {
+   "file": "parts/j3-l3-a.mp4",
+   "label": "A list is a rack of boxes",
+   "chapterIds": [
+    "ch1",
+    "ch2",
+    "ch3",
+    "ch4"
+   ],
+   "durationSec": 228.33,
+   "sizeMB": 4.48,
+   "chapters": [
+    {
+     "t": 0,
+     "label": "One box, then a rack of them"
+    },
+    {
+     "t": 62,
+     "label": "Counting starts at 0"
+    },
+    {
+     "t": 120,
+     "label": "How many things are in the list?"
+    },
+    {
+     "t": 166,
+     "label": "Adding one on the end"
+    }
+   ]
+  },
+  {
+   "file": "parts/j3-l3-b.mp4",
+   "label": "Taking things out, and putting them in order",
+   "chapterIds": [
+    "ch5",
+    "ch6",
+    "ch7"
+   ],
+   "durationSec": 224.6,
+   "sizeMB": 4.8,
+   "chapters": [
+    {
+     "t": 0,
+     "label": "Taking one out"
+    },
+    {
+     "t": 54,
+     "label": "Taking just the first three"
+    },
+    {
+     "t": 151,
+     "label": "Putting the titles in order, and the trap that catches people"
+    }
+   ]
+  }
+ ],
+ "sha256": {
+  "j3-l3-tutorial.mp4": "3711c1fd646486b82ded53c057019e39a86662d020b21abcd38182d0d3e5aaa5",
+  "parts/j3-l3-a.mp4": "7901e93e0027091bcc7783084923038094efcc575f6752f89e59276f135ab51b",
+  "parts/j3-l3-b.mp4": "5a1f58c2bfb86d242f69f91161b68ad47a6dfb3cb79c6c169b56928641bfc344",
+  "parts/part1.mp4": "e55e2ffb75469e3dc1a46b38a949cbc460def09a5efaf2bf2d5e5be91696de6b",
+  "parts/part2.mp4": "3bb810674a98c60d9d2ee6d2debc66c3d74ea52d27d6819898ca72e6bf03f576",
+  "parts/part3.mp4": "ac0ec442d821b9f0ef993790fec4fbd07a195804ebb815c8d16ce83d9d54abec",
+  "parts/part4.mp4": "ef15b60a96de769af02d2ed808c5a4a041533311e12f366d08913c949c6f829a",
+  "parts/part5.mp4": "804ab28241cb87147abb95a76c2d86f1903ffaf4464f7cbb2db11205117e2964",
+  "parts/part6.mp4": "faa2c6adb2ca8dfc5e6fbd6be5f90d44eb8511c9cc8e8eabb1897568daaaaab3",
+  "parts/part7.mp4": "d10e79a16e3a36e819327c9c9d633e960a72f680f1683c1978a37bdb97e31d90"
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "file": "j2-l3-tutorial.mp4",
+ "durationSec": 380,
+ "sizeMB": 8.07,
+ "chapters": [
+  {
+   "t": 0,
+   "label": "What a chatbot really is"
+  },
+  {
+   "t": 76,
+   "label": "The program stops and waits"
+  },
+  {
+   "t": 150,
+   "label": "Reading the whole program"
+  },
+  {
+   "t": 253,
+   "label": "Two questions anybody can answer"
+  },
+  {
+   "t": 306,
+   "label": "One line that uses both answers"
+  }
+ ],
+ "parts": [
+  {
+   "file": "parts/part1.mp4",
+   "label": "What a chatbot really is",
+   "durationSec": 76,
+   "sizeMB": 1.38
+  },
+  {
+   "file": "parts/part2.mp4",
+   "label": "The program stops and waits",
+   "durationSec": 74.03,
+   "sizeMB": 1.6
+  },
+  {
+   "file": "parts/part3.mp4",
+   "label": "Reading the whole program",
+   "durationSec": 102.73,
+   "sizeMB": 2.31
+  },
+  {
+   "file": "parts/part4.mp4",
+   "label": "Two questions anybody can answer",
+   "durationSec": 53.03,
+   "sizeMB": 0.98
+  },
+  {
+   "file": "parts/part5.mp4",
+   "label": "One line that uses both answers",
+   "durationSec": 74.23,
+   "sizeMB": 1.8
+  }
+ ],
+ "halves": [
+  {
+   "file": "parts/j2-l3-a.mp4",
+   "label": "How a program waits for you",
+   "chapterIds": [
+    "ch1",
+    "ch2",
+    "ch3"
+   ],
+   "durationSec": 252.77,
+   "sizeMB": 5.29,
+   "chapters": [
+    {
+     "t": 0,
+     "label": "What a chatbot really is"
+    },
+    {
+     "t": 76,
+     "label": "The program stops and waits"
+    },
+    {
+     "t": 150,
+     "label": "Reading the whole program"
+    }
+   ]
+  },
+  {
+   "file": "parts/j2-l3-b.mp4",
+   "label": "Writing your own bot",
+   "chapterIds": [
+    "ch4",
+    "ch5"
+   ],
+   "durationSec": 127.27,
+   "sizeMB": 2.78,
+   "chapters": [
+    {
+     "t": 0,
+     "label": "Two questions anybody can answer"
+    },
+    {
+     "t": 53,
+     "label": "One line that uses both answers"
+    }
+   ]
+  }
+ ],
+ "sha256": {
+  "j2-l3-tutorial.mp4": "5a4982cd070947e15418bbf5916013ad998a2a154f85d1681246e31246e7fae7",
+  "parts/j2-l3-a.mp4": "bbf9b7cfa8f60d356ea3decf9e2edd6f7bd9b9ce5fb3e6603362dd0ba997d82c",
+  "parts/j2-l3-b.mp4": "50cc3228e3a9f62903724eb4bb9301a6b875c7feda3d788c05e72e976f5a0aa6",
+  "parts/part1.mp4": "460450a6275980df93c473b5837a36f101bb0dbe29a54c2ea22020997eb9a9cf",
+  "parts/part2.mp4": "b6099f78afb7bc09554fff54f95c3ff7fd94929040472502d060498b0bc26777",
+  "parts/part3.mp4": "b53292399ebb36f8d5c6f592ccbe6aadd3ee39c71d2be16457a4317e50a3e2d1",
+  "parts/part4.mp4": "921aa00b1e582268f24b7196a95c3887b44862ecc291b95b3711334b6634fbd9",
+  "parts/part5.mp4": "062d3be626f6b95cafaf002a9a032993558e9829913e46100d0389dce060a916"
+ }
+}

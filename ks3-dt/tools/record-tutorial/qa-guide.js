@@ -14,7 +14,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '../../..');
 const P = f => path.join(ROOT, 'ks3-dt/platform', f);
-const BASE = 'http://localhost:8096/ks3-dt/platform/index.html?class=8A-DT&as=teacher';
+const BASE = (process.env.KS3DT_SERVER || 'http://localhost:8096') + '/ks3-dt/platform/index.html?class=8A-DT&as=teacher';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let PASS = 0;
@@ -259,10 +259,10 @@ function staticHalf() {
   check(/\.vault-me \{/.test(css), 'and it has a style of its own, above the banner');
 
   section('L. CONTENT EDITS (DFM 109 + the Guide hand-off)');
-  const lesson = JSON.parse(fs.readFileSync(path.join(process.env.HOME,
-    'Desktop/Claude Work/KS3 DT Platform/content-src/j1/lessons/j1-01.json'), 'utf8'));
-  const idx = JSON.parse(fs.readFileSync(path.join(process.env.HOME,
-    'Desktop/Claude Work/KS3 DT Platform/content-src/index.json'), 'utf8'));
+  const lesson = JSON.parse(fs.readFileSync(path.join(process.env.KS3DT_SRC || path.join(process.env.HOME,
+    'Desktop/Claude Work/KS3 DT Platform/content-src'), 'j1/lessons/j1-01.json'), 'utf8'));
+  const idx = JSON.parse(fs.readFileSync(path.join(process.env.KS3DT_SRC || path.join(process.env.HOME,
+    'Desktop/Claude Work/KS3 DT Platform/content-src'), 'index.json'), 'utf8'));
   const rth = lesson.teacherBrief.runningTheHour;
   /* RE-STAGED 15 Aug 2026 (DFM 143b's discipline). These checks used to find
      their facts by ROW TITLE — "Bookmark the class link", "…pairing panel".

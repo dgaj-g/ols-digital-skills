@@ -13,7 +13,7 @@
      CONTROL=1 node ks3-dt/tools/record-tutorial/qa-j2l6-walk.js  (expects RED, exit 1) */
 'use strict';
 const path = require('path'), fs = require('fs'), cp = require('child_process');
-let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/Users/damiengartland/Sites/ols-digital-skills/ks3-dt/tools/record-tutorial/node_modules/playwright')); }
+let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('./node_modules/playwright')); }
 const ASSETS = path.join(__dirname, '../../platform/assets');
 const CONTROL = process.env.CONTROL === '1';
 const argOf = (k, d) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : d; };

@@ -1,0 +1,56 @@
+{
+ "file": "l4-tutorial.mp4",
+ "durationSec": 402,
+ "sizeMB": 17.7,
+ "chapters": [
+  {
+   "t": 0,
+   "label": "Open the game & meet Scratch"
+  },
+  {
+   "t": 108,
+   "label": "Why some code never runs"
+  },
+  {
+   "t": 293,
+   "label": "Test like a detective"
+  },
+  {
+   "t": 361,
+   "label": "The case log"
+  }
+ ],
+ "parts": [
+  {
+   "file": "parts/part1.mp4",
+   "label": "Open the game & meet Scratch",
+   "durationSec": 108,
+   "sizeMB": 4.68
+  },
+  {
+   "file": "parts/part2.mp4",
+   "label": "Why some code never runs",
+   "durationSec": 185.2,
+   "sizeMB": 6.43
+  },
+  {
+   "file": "parts/part3.mp4",
+   "label": "Test like a detective",
+   "durationSec": 67.3,
+   "sizeMB": 4.1
+  },
+  {
+   "file": "parts/part4.mp4",
+   "label": "The case log",
+   "durationSec": 41.73,
+   "sizeMB": 2.49
+  }
+ ],
+ "sha256": {
+  "l4-tutorial.mp4": "903a1580a4a41ed392f9715dde7b3f676a262cc9b1cd6966167f503388e0830e",
+  "parts/part1.mp4": "2cde5b994875b96652a5a5ec114713117cfb3fe5af5012d30ac5942f07923773",
+  "parts/part2.mp4": "8168d56ab75d94866c9c75ae5fe779155a8604586c2af0e44629442afb314b50",
+  "parts/part3.mp4": "a727cdb1aa5edcf01e663099305a6df618140e857ea20cad6c1bf43bd3ad849b",
+  "parts/part4.mp4": "cb622043d78fffbe56d3c05415245e80485ab6b8fd81dc9fd5243194c78e7ab9"
+ }
+}

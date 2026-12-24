@@ -16,7 +16,7 @@
    Run: NODE_PATH=$(npm root -g) node tools/record-tutorial/qa-beacon-25nov.js [--port=8862] [--shots=DIR] */
 const puppeteer = require('puppeteer'), path = require('path'), fs = require('fs'), { spawn, execFileSync } = require('child_process');
 const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k + '=')); return m ? m.slice(k.length + 3) : d; };
-const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', 8862), CONTROL = process.env.CONTROL === '1';
+const ROOT = path.resolve(__dirname, '../../..'), PORT = +arg('port', process.env.KS3DT_OWN_PORT || 8862), CONTROL = process.env.CONTROL === '1';
 const SHOTS = arg('shots', '');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let PASS = 0; const FAILS = [];
@@ -26,6 +26,15 @@ if (CONTROL_DOOR) OLD['engines.js'] = execFileSync('git', ['show', CONTROL_DOOR 
 if (CONTROL) ['index.html', 'app.js', 'style.css'].forEach(f => { OLD[f] = execFileSync('git', ['show', 'origin/main:ks3-dt/platform/' + f], { cwd: ROOT, maxBuffer: 1 << 27 }); });
 const SIZES = arg('sizes', '1366x625,1280x720,1920x1080,1024x768').split(',').map(s => s.split('x').map(Number));
 const YEARS = [['j1', 'Demo-8A', 'anya'], ['j2', 'Demo-9A', 'aoife'], ['j3', 'Demo-10A', 'orla']];
+
+/* four screen sizes, each on its own: they run side by side, and one that loses its browser does not lose the rest */
+if (!arg('sizes', '') && SIZES.length > 1) {
+  Promise.all(SIZES.map(s => new Promise(done => {
+    let out = ''; const p = require('child_process').spawn(process.execPath, [__filename, ...process.argv.slice(2), '--sizes=' + s.join('x')], { env: process.env });
+    p.stdout.on('data', d => { out += d; }); p.stderr.on('data', d => { out += d; }); p.on('exit', c => { console.log(out); done(c); });
+  }))).then(cs => { const bad = cs.filter(c => c !== 0).length; console.log(bad ? 'FAIL: ' + bad + ' of the ' + cs.length + ' screen sizes' : 'ALL ' + cs.length + ' SCREEN SIZES PASS'); process.exit(bad ? 1 : 0); });
+  return;
+}
 
 async function freshPage(browser, w, h, cls, who) {
   const page = await browser.newPage(); await page.setViewport({ width: w, height: h });

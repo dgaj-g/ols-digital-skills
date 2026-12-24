@@ -29,7 +29,7 @@ const path = require('path');
 
 const args = process.argv.slice(2);
 const argOf = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[i + 1]; };
-const BASE = argOf('--base', 'http://localhost:8096');
+const BASE = argOf('--base', (process.env.KS3DT_SERVER || 'http://localhost:8096'));
 const EXPECT_FAIL = args.includes('--expect-fail');
 const EXPLAIN_PX = 190;          // "beside itself" — a note two steps away is the bug
 
@@ -317,7 +317,7 @@ if (require.main === module) (async () => {
       await page.waitForTimeout(500);
     }
     const bad = await page.evaluate(AUDIT, EXPLAIN_PX);
-    const shot = path.join(__dirname, 'qa-l2-l5-review', 'l4-sit-fixes',
+    const shot = path.join(__dirname, 'out', 'l4-sit-fixes',
       'mutelocks-' + (EXPECT_FAIL ? 'prefix' : 'fixed') + '-' + sc.id + '.png');
     fs.mkdirSync(path.dirname(shot), { recursive: true });
     await page.screenshot({ path: shot, fullPage: true });
@@ -433,7 +433,7 @@ if (require.main === module) (async () => {
     } else {
       log('control A ok: a MATCHED build card is silent — its verdict and Continue are the explanation');
     }
-    await p2.screenshot({ path: path.join(__dirname, 'qa-l2-l5-review', 'l4-sit-fixes', 'mutelocks-pyrun-matched.png'), fullPage: true });
+    await p2.screenshot({ path: path.join(__dirname, 'out', 'l4-sit-fixes', 'mutelocks-pyrun-matched.png'), fullPage: true });
     await p2.close();
     return out;
   }

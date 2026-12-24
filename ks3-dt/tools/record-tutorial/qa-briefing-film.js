@@ -33,22 +33,22 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 /* THE BASE IS THE BUILD HE SAT, AND IT MOVES WITH EACH ROUND — 27 Aug 2026.
-   It used to be pinned at `b34f945` (V52), and the claim it made was "every
+   It used to be pinned at `2f976553` (V52), and the claim it made was "every
    briefing card renders byte-identically to the V52 engine". That claim stopped
    being true the moment a LATER round legitimately changed the engine — the V58
    Continue-button cap did exactly that — so by 27 August this gate was reporting
    two rounds of intended work as faults on j2-02, j2-03 and j3-03. Proved rather
-   than assumed: the gate was run from the 7d9c274 worktree, where it fails the
+   than assumed: the gate was run from the 98bf33d7 worktree, where it fails the
    same three cards, so the failures were never this round's.
    WHAT THE GATE IS FOR is the config-gate promise: THIS round's change touches
    nothing it did not mean to touch. That question needs the base to be the build
    he sat, and it needs re-pinning every round — which is the note below. */
-const BASE_REF = '7d9c274';          /* the build he sat, V58 — PINNED, re-pin each round */
+const BASE_REF = '98bf33d7';          /* the build he sat, V58 — PINNED, re-pin each round */
 const REPO = path.join(__dirname, '..', '..', '..');
 const ENGINES = 'ks3-dt/platform/engines.js';
 const CONTENT = process.env.KS3DT_CONTENT_SRC ||
-  path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src');
-const BASE = process.env.KS3DT_BASE || 'http://localhost:8121';
+  (process.env.KS3DT_SRC || path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform/content-src'));
+const BASE = process.env.KS3DT_BASE || (process.env.KS3DT_SERVER || 'http://localhost:8121');
 
 let failures = 0;
 const check = (ok, m, d) => {
@@ -237,7 +237,7 @@ const PUPIL = { j1: 'anya', j2: 'aoife', j3: 'orla' };
     /* THE FILM WIRE'S OWN CONTROL keeps its own base, because it is a claim about
        a DIFFERENT round: the block was genuinely new at V53, and that stays true
        whatever this engine does next. One pinned base per claim (DFM 196). */
-    const FILM_REF = 'b34f945';
+    const FILM_REF = '2f976553';
     let filmBase = null;
     try {
       filmBase = execFileSync('git', ['-C', REPO, 'show', FILM_REF + ':' + ENGINES],

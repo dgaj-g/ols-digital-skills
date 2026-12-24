@@ -34,7 +34,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('./node_modules/playwright');
 
-const BASE_REF = 'a6f47b1';           /* the V54 build — the engine before the hoist. PINNED. */
+const BASE_REF = '5ea36fb4';           /* the V54 build — the engine before the hoist. PINNED. */
 const REPO = path.resolve(__dirname, '..', '..', '..');
 const ENGINES = path.join(REPO, 'ks3-dt', 'platform', 'engines.js');
 const STYLE = path.join(REPO, 'ks3-dt', 'platform', 'style.css');

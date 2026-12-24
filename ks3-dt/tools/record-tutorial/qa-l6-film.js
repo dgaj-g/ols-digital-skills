@@ -12,7 +12,7 @@
 const fs = require('fs'), path = require('path');
 const puppeteer = require('puppeteer');
 const argOf = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const BASE = argOf('--base', 'http://localhost:8126');
+const BASE = argOf('--base', (process.env.KS3DT_SERVER || 'http://localhost:8126'));
 const LESSON = path.join(process.env.KS3DT_CONTENT_SRC || '/Users/damiengartland/Desktop/Claude Work/KS3 DT Platform/content-src', 'j1', 'lessons', 'j1-06.json');
 let fails = 0;
 function check(ok, label) { console.log((ok ? '  PASS  ' : '  FAIL  ') + label); if (!ok) fails++; }

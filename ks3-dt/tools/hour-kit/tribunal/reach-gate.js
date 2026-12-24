@@ -6,6 +6,8 @@
 const puppeteer = require('puppeteer'), fs = require('fs'), path = require('path'), os = require('os');
 const L = path.resolve(__dirname, '..', '..', '..', 'platform', 'assets', 'tribunal'), REP = path.join(os.tmpdir(), 'tribunal-helpcheck'), PIC = process.argv[2];
 if (PIC) fs.mkdirSync(PIC, { recursive: true });
+/* it reads the help check's reports, so when there are none it runs the help check first */
+if (!fs.existsSync(REP)) require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'helpcheck.js')], { stdio: 'inherit', env: process.env });
 global.window = {}; require(path.join(L, 'hour/strings.js')); const S = window.STRINGS;
 /* the kit's own defaults: each place that would use one passes its own lines instead */
 const FALLBACK = { 'quiz.helpNext': 'S.end has its own', 'readOn.help': 'every caller passes its own', 'x.helpEnd': 'every extra has its own', 'end.help': 'S.end.helps has one for each question' };

@@ -1702,6 +1702,21 @@ function apiPairJoin(req) {
   });
 }
 
+/* 24 Dec 2026: the channel moved from the cache (100 KB a value) to a script
+   property (9 KB a value) on 21 Aug, and 150 events do not fit in 9 KB. A chatty
+   pair filled it, the write threw, and every later message was refused. The
+   oldest chat lines go first; a vault move or a finish goes only if no chat is
+   left. Both screens have long since polled the lines that go. A character
+   outside plain ASCII is counted as three bytes, its most. */
+function chFit_(ch) {
+  function size() { var b = JSON.stringify(ch); return b.length + 2 * (b.match(/[^\x00-\x7f]/g) || []).length; }
+  while (ch.ev.length > 1 && size() > SHARD_INPLACE_MAX_) {
+    var at = 0;
+    for (var i = 0; i < ch.ev.length - 1; i++) if (str_(ch.ev[i][2]) === 'msg') { at = i; break; }
+    ch.ev.splice(at, 1);
+  }
+}
+
 /* Append an event to the pair channel. kinds: msg (chat), drop (vault move,
    payload "fileId|folderId|ok|attempt"), done (activity finished). Appends run
    under the lock so concurrent sends can never lose each other. */
@@ -1730,6 +1745,7 @@ function apiPairSend(req) {
     ch.seq = num_(ch.seq) + 1;
     ch.ev.push([ch.seq, num_(hit.mi), kind, text, tsec_()]);
     if (ch.ev.length > PAIR_EV_KEEP) ch.ev = ch.ev.slice(ch.ev.length - PAIR_EV_KEEP);
+    chFit_(ch);
     pPut_(chPKey_(cls, str_(req.pid)), ch);
     return { ok: true, seq: num_(ch.seq) };
   });

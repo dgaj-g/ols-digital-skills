@@ -26,7 +26,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const argOf = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : d; };
-const BASE = argOf('--base', 'http://localhost:8121');
+const BASE = argOf('--base', (process.env.KS3DT_SERVER || 'http://localhost:8121'));
 const PIN = process.argv.includes('--pin');
 const OUT = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform',
   'qa-l2-l5-review', 'j1-unchanged');

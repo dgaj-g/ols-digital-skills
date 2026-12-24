@@ -21,7 +21,7 @@
      CONTROL=1 node ks3-dt/tools/record-tutorial/qa-j2l5-stuck.js  (expects RED, exit 1) */
 'use strict';
 const path = require('path'), fs = require('fs'), cp = require('child_process');
-let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/Users/damiengartland/Sites/ols-digital-skills/ks3-dt/tools/record-tutorial/node_modules/playwright')); }
+let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('./node_modules/playwright')); }
 const ASSETS = path.join(__dirname, '../../platform/assets');
 const CONTROL = process.env.CONTROL === '1';
 const argOf = (k, d) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : d; };
@@ -34,7 +34,7 @@ let passes = 0, fails = 0;
 const must = (ok, msg) => { if (ok) passes++; else fails++; console.log((ok ? '  PASS ' : '  FAIL ') + msg); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webp': 'image/webp' };
-const SHOTS = path.join(__dirname, process.env.CONTROL === '1' ? 'out-j2l5-stuck-control' : 'out-j2l5-stuck'); fs.mkdirSync(SHOTS, { recursive: true });
+const SHOTS = path.join(__dirname, process.env.CONTROL === '1' ? 'out/j2l5-stuck-control' : 'out/j2l5-stuck'); fs.mkdirSync(SHOTS, { recursive: true });
 
 /* ---------- 1. the words, read from strings.js ---------- */
 function stringsHelp() {

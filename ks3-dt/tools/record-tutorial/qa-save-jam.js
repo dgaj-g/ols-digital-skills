@@ -41,7 +41,7 @@ const arg = (k, d) => { const m = process.argv.find(a => a.startsWith('--' + k +
 const ROOT = path.resolve(__dirname, '../../..');                 // repo root
 const TEMPLATE = path.join(ROOT, 'ks3-dt/platform/server/Code.gs.template');
 const BASE = process.env.SAVE_JAM_BASE || 'c752cf1e';             // V104, live when the jam was found. PINNED.
-const PORT = +arg('port', 8876), CONTROL = process.env.CONTROL === '1';
+const PORT = +arg('port', process.env.KS3DT_OWN_PORT || 8876), CONTROL = process.env.CONTROL === '1';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let PASS = 0; const FAILS = [];

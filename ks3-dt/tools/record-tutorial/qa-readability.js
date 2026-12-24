@@ -42,13 +42,13 @@ const fs = require('fs');
 const path = require('path');
 
 const argOf = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : d; };
-const BASE = argOf('--base', 'http://localhost:8096');
+const BASE = argOf('--base', (process.env.KS3DT_SERVER || 'http://localhost:8096'));
 const EXPECT_FAIL = process.argv.includes('--expect-fail');
 const ONLY_THEME = argOf('--theme', null);
 const ONLY_SURFACE = argOf('--surface', null);
 const KS3 = path.join(process.env.HOME, 'Desktop/Claude Work/KS3 DT Platform');
 const SHOTS = path.join(KS3, 'qa-l2-l5-review', 'l5-round');
-const THEMES_JSON = path.join(KS3, 'content-src', 'themes.json');
+const THEMES_JSON = path.join(process.env.KS3DT_SRC || path.join(KS3, 'content-src'), 'themes.json');
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const findings = [];
@@ -372,8 +372,8 @@ const COLLECT = CA.COLLECT;
     {
       id: 'j2-inspect-rules', year: 'j2', cls: 'Demo-9A', as: 'aoife', lesson: '1',
       what: 'the six room rules, stated before she is tested on them',
-      extras: ['.insp-rules li', '.intro-lead', '.insp-how-lead', '.insp-intro-steps li'],
-      must: ['.insp-rules', '.insp-intro-steps'],
+      extras: ['.insp-rules li', '.intro-lead'],
+      must: ['.insp-rules'],   // the old numbered 'how it works' list left this card in the word cuts
       drive: async () => {
         if (!await advanceUntil('.insp-rules', 22, VIA_J2)) throw new Error('never reached the inspection rules card');
       }
@@ -643,15 +643,8 @@ const COLLECT = CA.COLLECT;
       extras: ['.step-card h3, .step-title', '.step-body, .step-text', 'figcaption, .step-cap'],
       must: ['.confirm-step'],
       drive: async () => {
-        if (!await advanceUntil('.cmp-rows', 90, VIA_J3)) throw new Error('never reached the compass board');
-        await page.evaluate(() => document.querySelectorAll('.cmp-row').forEach(r => {
-          const b = r.querySelector('.cmp-side'); if (b) b.click();
-        }));
-        await sleep(400);
-        await page.evaluate(() => document.querySelector('.cmp-settle').click());
-        await page.waitForSelector('.cmp-result', { timeout: 8000 });
-        await clickIn('.cmp-done', 1400);
-        if (!await advanceUntil('.confirm-step', 20, VIA_J3)) throw new Error('never reached the two-routes card');
+        await jumpTo('next');   // the Extra jobs list now sits between the compass and this card
+        if (!await advanceUntil('.confirm-step', 6, '.chunk-host .intro-card .primary-btn')) throw new Error('never reached the two-routes card');
       }
     }
   ];
