@@ -76,6 +76,14 @@ const CHROME_PINS = {
     'tribunal-case3': { must: [/case 3 of 3: the data centre/i, /click your first verdict/i], says: 'Case 3, the case file with no verdict chosen' },
     'tribunal-more': { must: [/choose something to try/i, /hang up in time/i, /fair headline/i], says: 'the things to try' }
   },
+  /* J2 L9 Query Quest: one hour page in a frame, so each picture is pinned to its own screen's words. */
+  'j2-09': {
+    'quest-mega': { must: [/build the query for the order/i, /order 1 of 5/i, /won: 0/i], says: 'Megaphone, the first order with an empty query' },
+    'quest-dry': { must: [/stay dry/i, /then click start/i], says: 'Stay dry, the rules before Start' },
+    'quest-tent': { must: [/fill the tent/i, /pick a sign\. everyone it fits comes into your tent/i, /0 of 40/i], says: 'Fill the tent, the rules with both tents empty' },
+    'quest-lan': { must: [/ivy rain has picked one ticket/i, /name the ticket before cormac does/i], says: 'Light the lantern, the rules with the whole crowd still in' },
+    'quest-more': { must: [/discs won: \d+ of 36/i], says: 'the More to try games' }
+  },
   'j2-08': {
     'bakesale-break': { must: [/faults found: 0 of 4/i, /what the faults did/i, /click the four typing errors/i], says: 'Part 1, the fault count with nothing found yet' },
     'bakesale-build': { must: [/click a heading/i, /no headings yet/i, /build it/i], says: 'Part 2, the three empty tables before a heading is placed' },

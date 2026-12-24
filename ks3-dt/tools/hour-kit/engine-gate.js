@@ -1,6 +1,6 @@
 /* ENGINE GATE (V117, J1 L7; V118 adds J2 L7 Chart Crimes): the platform's Engines.hour talks to a kit lesson page correctly.
    Loads platform/engines.js into a blank headless page with a small App stub, mounts Engines.hour
-   with the j1-07 config, then the j2-07, j3-08, j1-08, j2-08, j3-09 and j1-09 configs, posts messages FROM the frame, and checks what the engine did.
+   with the j1-07 config, then the j2-07, j3-08, j1-08, j2-08, j3-09, j1-09 and j2-09 configs, posts messages FROM the frame, and checks what the engine did.
    Controls (each must FAIL): engines.js with Engines.hour cut out; an engine that ignores the lesson filter.
    Also checks staff.js counts the enjoy answers for 'hour' chunks.
    Run: NODE_PATH=$(npm root -g) node ks3-dt/tools/hour-kit/engine-gate.js */
@@ -15,7 +15,8 @@ const CFGS = [{ page: 'assets/switches/hour.html', key: 'switches', lesson: 'j1-
               { page: 'assets/pixels/hour.html', key: 'pixels', lesson: 'j1-08' },
               { page: 'assets/bakesale/hour.html', key: 'bakesale', lesson: 'j2-08' },
               { page: 'assets/tribunal/hour.html', key: 'tribunal', lesson: 'j3-09' },
-              { page: 'assets/booth/hour.html', key: 'booth', lesson: 'j1-09' }];
+              { page: 'assets/booth/hour.html', key: 'booth', lesson: 'j1-09' },
+              { page: 'assets/quest/hour.html', key: 'quest', lesson: 'j2-09' }];
 
 function cutHour(src) {
   const a = src.indexOf('  Engines.hour = {');

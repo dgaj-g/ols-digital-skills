@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-23 from contentVersion 2026-12-22c.
+ * Built 2026-12-24 from contentVersion 2026-12-23b.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -3541,6 +3541,157 @@ var DECKS = {
    }
   ]
  },
+ "j2-09": {
+  "id": "j2-09.deck",
+  "lesson": "j2-09",
+  "driveFileId": null,
+  "year": "j2",
+  "theme": {
+   "id": "lumen-field",
+   "name": "Lumen Field",
+   "ground": "#CDEBB0",
+   "panel": "#FFFDF4",
+   "accent": "#DB3325",
+   "accent2": "#1F6FD6",
+   "text": "#2A2718",
+   "dim": "#5B5740",
+   "display": "Nunito",
+   "body": "Nunito"
+  },
+  "deckName": "KS3 DT · J2 Lesson 9 — Query Quest (Teacher Deck)",
+  "sections": [
+   {
+    "id": "opening",
+    "chunk": "hour-first",
+    "slides": [
+     {
+      "kind": "title",
+      "bg": "title",
+      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+      "heading": "Query Quest",
+      "sub": "You ask a database questions and get back exactly the answers you need.",
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a race against Cormac, a made-up rival. Pupils click tickets by hand for twelve seconds. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Today: asking a database a question",
+      "bullets": [
+       "A database can hold thousands of records.",
+       "Nobody can read them one by one.",
+       "A question you ask a database is called a query."
+      ],
+      "notes": "WHEN: once most of the class has raced Cormac by hand.\n\nSAY: you have just searched by hand, and one query did it in a click.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "How the hour runs",
+      "bullets": [
+       "Race Cormac by hand, then five warm-up questions.",
+       "Four games on the festival field.",
+       "Then twelve more games, in any order.",
+       "Last, five end questions."
+      ],
+      "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: tonight someone lights the Lumen lantern with Ivy Rain. Your queries find out who. If you are stuck, click Stuck? Show me. It shows you what to do."
+     }
+    ]
+   },
+   {
+    "id": "parts",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Megaphone · AND, OR, NOT, BETWEEN",
+      "bullets": [
+       "AND: a record has to pass both rules.",
+       "OR: a record can pass either rule.",
+       "NOT: every record the rule leaves out.",
+       "BETWEEN: both end numbers and everything in the middle."
+      ],
+      "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are at the first game.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: Aoife shouts an order. Build its query before Cormac finds the tickets by hand. From the third order the megaphone crackles and you lose a word, so work it out. Win three of the five.\n\nTHE EXAMPLE: use a library, not the festival. A library asks for Author = Dahl AND Year > 1980. It gets only the books by Dahl that came out after 1980. Change AND to OR and it gets every book by Dahl, and every book by anyone that came out after 1980.",
+      "shot": "quest-mega"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Stay dry · one fact decides",
+      "bullets": [
+       "A query lights a record only if the record passes its rules.",
+       "Change one fact and the record can drop out.",
+       "Which fact would you change to slip past a query?"
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Megaphone.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: Cormac aims the water cannon with a query. Change one thing on your ticket so a blue query misses you. A gold query is a prize, so change your ticket until it hits you.",
+      "shot": "quest-dry"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Fill the tent · OR widens",
+      "bullets": [
+       "Every sign you take joins your query with OR.",
+       "OR never gives fewer results.",
+       "Too loose a query gives far too many."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Stay dry.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: the fullest tent wins. If you go over 40 people, your rope snaps. Nobody comes in twice, so think about who is inside already.",
+      "shot": "quest-tent"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Light the lantern · narrow it down",
+      "bullets": [
+       "A YES and a NO both tell you something.",
+       "A good query cuts the field about in half.",
+       "Too strict a query lights nobody."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Fill the tent.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: Ivy Rain has picked one ticket. Ask a query and she says yes or no. Name the ticket before Cormac does. A Shush card makes him miss a go. You win Shush cards in the first three games.",
+      "shot": "quest-lan"
+     }
+    ]
+   },
+   {
+    "id": "more",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "More to try",
+      "bullets": [
+       "On the gate · Snap · More or fewer",
+       "Hit the number · Water fight · Bullseye",
+       "Crack his query · Fix it · Spotlight",
+       "Storm · Big top · Lantern rematch",
+       "Choose any, in any order. You can go to the end questions at any time."
+      ],
+      "notes": "WHERE THE CLASS IS: the fastest pupils have finished Light the lantern. Leave this slide up while the rest of the class finishes.\n\nSAY: choose any game from the list. Each one has three discs to win: bronze, silver and gold.\n\nTHE TWELVE: On the gate: Is this ticket in or out? Snap: Do two queries match? More or fewer: One change. Which way? Hit the number: How many will it light? Water fight: Soak his crew, not yours. Bullseye: Light an exact number. Crack his query: See his tickets. Build his query. Fix it: Mend his broken queries. Spotlight: Light one ticket alone. Storm: Two cannons at once. Big top: A bigger tent to fill. Lantern rematch: No Shush cards this time.",
+      "shot": "quest-more"
+     }
+    ]
+   },
+   {
+    "id": "closer",
+    "chunk": "exit",
+    "slides": [
+     {
+      "kind": "closer",
+      "bg": "closer",
+      "heading": "Before the bell",
+      "sub": "See you in a fortnight.",
+      "bullets": [
+       "Click Go to the end questions now. It is at the top of the screen.",
+       "Answer the five questions. Then say how it went and if you enjoyed it.",
+       "Everything you did is saved."
+      ],
+      "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved. If you have no button yet, play on.\n\nTHEN: once the class has finished the questions, ask one pupil what AND does to the number of results. Ask another what to do when a query lights nothing."
+     }
+    ]
+   }
+  ]
+ },
  "j3-01": {
   "id": "j3-01.deck",
   "lesson": "j3-01",
@@ -5902,6 +6053,7 @@ function createJ2Lesson5Deck() { return createDeck_('j2-05'); }
 function createJ2Lesson6Deck() { return createDeck_('j2-06'); }
 function createJ2Lesson7Deck() { return createDeck_('j2-07'); }
 function createJ2Lesson8Deck() { return createDeck_('j2-08'); }
+function createJ2Lesson9Deck() { return createDeck_('j2-09'); }
 function createJ3Lesson1Deck() { return createDeck_('j3-01'); }
 function createJ3Lesson2Deck() { return createDeck_('j3-02'); }
 function createJ3Lesson3Deck() { return createDeck_('j3-03'); }
@@ -5929,6 +6081,7 @@ function rebuildJ2Lesson5Deck() { return rebuildDeck_('j2-05'); }
 function rebuildJ2Lesson6Deck() { return rebuildDeck_('j2-06'); }
 function rebuildJ2Lesson7Deck() { return rebuildDeck_('j2-07'); }
 function rebuildJ2Lesson8Deck() { return rebuildDeck_('j2-08'); }
+function rebuildJ2Lesson9Deck() { return rebuildDeck_('j2-09'); }
 function rebuildJ3Lesson1Deck() { return rebuildDeck_('j3-01'); }
 function rebuildJ3Lesson2Deck() { return rebuildDeck_('j3-02'); }
 function rebuildJ3Lesson3Deck() { return rebuildDeck_('j3-03'); }
@@ -6036,6 +6189,7 @@ function exportJ2Lesson5Proofs() { return exportDeckProofs_('j2-05'); }
 function exportJ2Lesson6Proofs() { return exportDeckProofs_('j2-06'); }
 function exportJ2Lesson7Proofs() { return exportDeckProofs_('j2-07'); }
 function exportJ2Lesson8Proofs() { return exportDeckProofs_('j2-08'); }
+function exportJ2Lesson9Proofs() { return exportDeckProofs_('j2-09'); }
 function exportJ3Lesson1Proofs() { return exportDeckProofs_('j3-01'); }
 function exportJ3Lesson2Proofs() { return exportDeckProofs_('j3-02'); }
 function exportJ3Lesson3Proofs() { return exportDeckProofs_('j3-03'); }
