@@ -169,7 +169,7 @@
     var strips = '<div class="sb-strips">' + E.REF.map(function (r, k) { return '<div class="sb-srow"><span class="sb-sn">' + esc(S.names[r[0]]) + '</span><span class="sb-hz">' + esc(f(S.hz, { n: num(r[1]) })) + '</span>' + cvs('rf' + k, 'sb-st') + '</div>'; }).join('') +
       '<div class="sb-srow sb-my"><span class="sb-sn">' + esc(R.known ? name : T.myst) + '</span><span class="sb-hz">' + esc(R.known ? f(S.hz, { n: num(R.top) }) : T.q) + '</span>' + cvs('my', 'sb-st') + '</div></div>' + cap(T.strips);
     if (ph === 'rev') { var L = G.last, J = L.J, w = J.winner === 'me', re = L.slow ? 'slow' : L.bidder === 'me' ? (J.ok ? 'heOops' : 'heGot') : (J.ok ? 'heTrue' : 'heCaught');
-      h = hud + '<div class="sb-him sb-re' + (w ? ' sb-shake' : '') + '"><strong>' + face(w ? (re === 'heCaught' ? 'sad' : 'worry') : 'smug') + esc(T.him) + '</strong>' + say(T.react[re]) + '</div>' + (L.slow ? '' : say(f(J.ok ? T.ok : T.bad, { hz: num(R.top), out: num(J.comes) }), 'new ' + (J.ok ? 'sb-ok' : 'sb-no'))) + say(f(T.need, { name: name, hz: num(R.top), n: num(2 * R.top) }), 'new') + row((L.slow ? '' : lab(f(w ? T.win : T.lose, { n: E.bluffPts(G.i) }), 'sb-badge ' + (w ? 'sb-won' : 'sb-lost'))) + btn('next', T.nextR, 0, 1) + (L.slow ? '' : btn('hear', T.hear, 1)));
+      h = hud + '<div class="sb-him sb-re' + (w ? ' sb-shake' : '') + '"><strong>' + face(w ? (re === 'heCaught' ? 'sad' : 'worry') : 'smug') + esc(T.him) + '</strong>' + say(T.react[re]) + '</div>' + (L.slow ? '' : say(f(J.ok ? T.ok : J.comes % R.top ? T.bad : T.none, { hz: num(R.top), out: num(J.comes) }), 'new ' + (J.ok ? 'sb-ok' : 'sb-no'))) + say(f(T.need, { name: name, hz: num(R.top), n: num(2 * R.top) }), 'new') + row((L.slow ? '' : lab(f(w ? T.win : T.lose, { n: E.bluffPts(G.i) }), 'sb-badge ' + (w ? 'sb-won' : 'sb-lost'))) + btn('next', T.nextR, 0, 1) + (L.slow ? '' : btn('hear', T.hear, 1)));
       return mk('bluff', 'rev', { chip: o.chip, state: 'rev' + G.i + (w ? 'w' : 'l') + (L.slow ? 's' : ''), help: L.slow ? T.help.revS : J.ok ? T.help.rev : T.help.revBad, stage: two('<div class="sb-wave sb-pad sb-rv">' + cvs('rv') + '</div>' + cap(T.why), h), acts: acts, after: after, auto: function () { return [sel('next')]; } }); }
     var mine = ph !== 'wait', speech = ph === 'open' ? T.openSay : ph === 'wait' ? f(T.mine, { n: num(G.bid) }) : f(G.n ? T.under : T.his, { n: num(G.bid) });
     h = hud + '<div class="sb-him' + (ph === 'wait' ? ' sb-think' : '') + '"' + (FAST && ph === 'wait' ? ' data-act="think"' : '') + '><strong>' + face(ph === 'wait' ? 'think' : G.me > G.him ? 'worry' : G.him > G.me ? 'smug' : 'calm') + esc(T.him) + '</strong>' + say(speech) + (ph === 'wait' ? '<span class="sb-dots"><i></i><i></i><i></i></span>' : '') + '</div>' +
@@ -290,7 +290,12 @@
   var XL = ['air', 'echo', 'rumble', 'shaker'];
   function sqBuf(gone) { var g = {}, k; for (k in st.grid) g[k] = has(gone, k) ? st.grid[k].map(function () { return 0; }) : st.grid[k]; return E.render(g, { loops: 2, extra: XL.filter(function (x) { return !has(gone, x); }) }); }
   function sqScr(G, o) {
-    var T = S.sq, ph = G.ph, Z = E.ZAP, W = E.zapWave(st.grid, E.seedOf(Shell.who, o.x ? 'zapx' : 'zap', G.play)), J = E.zapJudge(W, G.zap, G.t), rival = E.zapRival(W), c = J.cur, b = c < 0 ? null : W[c], acts, h;
+    var T = S.sq, ph = G.ph, Z = E.ZAP, W = E.zapWave(st.grid, E.seedOf(Shell.who, o.x ? 'zapx' : 'zap', G.play)), J = E.zapJudge(W, G.zap, G.t), rival = E.zapRival(W), c = J.cur, b, lone, acts, h;
+    /* real play: help rings the first sound on the belt that she should click, not a sound she should leave */
+    if (!FAST) W.some(function (x, i) { if (x.hid && !has(G.zap, i) && G.t >= x.at && G.t < x.at + x.cross) { c = i; return true; } });
+    b = c < 0 ? null : W[c];
+    /* an echo whose loud sound was clicked away or has landed: no dotted line is on the screen */
+    lone = b && b.kind === 'mask' && (has(G.zap, b.host) || (!FAST && G.t >= W[b.host].at + W[b.host].cross));
     var EAR = { lo: num(S.data.earLo), hi: num(S.data.earHi) };
     function nm(x) { return S.names[x.id] || T.short[x.id]; }
     function fastTo() { if (!FAST) return; var j = E.zapJudge(W, G.zap, G.t); if (j.cur >= 0) G.t = Math.max(G.t, W[j.cur].at + Z.show * W[j.cur].cross); }
@@ -328,9 +333,9 @@
         say(G.spoil || !G.miss ? f(T.fact1, EAR) : T.fact2, 'new') + row(o.x ? discPill('sqz') + btn('again', T.again, 0, 1) + btn('back', X.back, 1) : btn('next', T.next, 0, 1) + btn('again', T.again, 1), 'sb-tight');
       return mk('sq', 'end', { chip: o.chip, job: o.x ? T.job.endX : T.job.end, help: G.spoil ? (o.x ? T.help.spoilX : T.help.spoil).map(function (x) { return f(x, { n: Z.lives }); }) : o.x ? T.help.endX : T.help.end, state: 'end' + w, stage: '<div class="sb-zap">' + h + '</div>', acts: acts, after: after, auto: function () { return [sel(o.x ? 'back' : 'next')]; } }); }
     if (ph === 'saved') return mk('sq', 'saved', { chip: o.chip, stage: '<div class="sb-zap">' + big(T.saved, 'new sb-ok') + say(f(T.fact3, { x: S.data.mp3 }), 'new') + row(btn('full', T.full, 1) + btn('mine', T.mine, 1), 'sb-tight') + row(btn('done', T.next, 0, 1), 'sb-tight') + '</div>', acts: acts, after: after, auto: function () { return [sel('done')]; } });
-    var hp = !b ? T.help.wait : b.kind === 'high' ? T.help.high : b.kind === 'low' ? T.help.low : b.kind === 'mask' ? T.help.mask : b.kind === 'quiet' ? T.help.quiet : T.help.keep; hp = hp.map(function (x) { return f(x, EAR); });
+    var hp = !b ? T.help.wait : b.kind === 'high' ? T.help.high : b.kind === 'low' ? T.help.low : b.kind === 'mask' ? (lone ? T.help.lone : T.help.mask) : b.kind === 'quiet' ? T.help.quiet : T.help.keep; hp = hp.map(function (x) { return f(x, EAR); });
     h = row(lab(f(T.out, { n: J.pct }), 'sb-sc') + rlab(f(T.rivalNow, { n: FAST ? rival : E.zapRivalAt(W, G.t) }), J.pct > rival ? 'worry' : J.notices > 1 ? 'smug' : 'calm', 'sb-zrv') + lab(f(T.seen, { n: J.notices, of: Z.lives }), J.notices ? 'sb-warn' : '') + lab(f(T.left, { n: J.left })), 'sb-hud');
-    return mk('sq', 'play', { chip: o.chip, state: 'p' + c + (b && b.hid ? 'h' : 'k') + J.notices, help: hp, spot: b ? '#zb' + c : '.sb-track', spotTag: b && b.hid ? (b.kind === 'mask' ? T.tagMask : S.tagPress) : S.tagLook,
+    return mk('sq', 'play', { chip: o.chip, state: 'p' + c + (lone ? 'a' : b && b.hid ? 'h' : 'k') + J.notices, help: hp, spot: b ? '#zb' + c : '.sb-track', spotTag: b && b.hid ? (b.kind === 'mask' ? T.tagMask : S.tagPress) : S.tagLook,
       stage: '<div class="sb-zap">' + h + lane(true) + '<div class="sb-says" id="zev">' + evLine(G.ev, G.evx) + '</div></div>', acts: acts, after: after,
       auto: function () { return [b && b.hid ? sel('zap', c) : sel('tick')]; } });
   }
