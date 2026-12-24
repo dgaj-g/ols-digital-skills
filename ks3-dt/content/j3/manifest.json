@@ -151,12 +151,13 @@
    "id": "j3-10",
    "num": 10,
    "title": "Client Files",
-   "tagline": "You turn what a real client asks for into user stories you can build from.",
+   "tagline": "You turn what a client asks for into user stories you can build from.",
    "block": "b4",
    "icon": "📋",
-   "status": "soon",
+   "status": "ready",
    "coverSuitability": "ok",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j3/lessons/j3-10.json"
   },
   {
    "id": "j3-11",

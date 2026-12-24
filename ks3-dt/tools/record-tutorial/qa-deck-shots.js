@@ -77,6 +77,13 @@ const CHROME_PINS = {
     'tribunal-more': { must: [/choose something to try/i, /hang up in time/i, /fair headline/i], says: 'the things to try' }
   },
   /* J2 L9 Query Quest: one hour page in a frame, so each picture is pinned to its own screen's words. */
+  'j3-10': {
+    'client-lots': { must: [/lot 1 of 6/i, /away match news on the app/i, /click one member to ask/i], says: 'The wishlist, the first lot before a question is asked' },
+    'client-hold': { must: [/part two: hold on!/i, /read the rules\. then click start/i, /gerry throws his notes on one desk/i], says: 'Hold on!, the rules screen before Start' },
+    'client-pitch': { must: [/part three: the pitch/i, /read the rules\. then click start/i, /write one user story a round/i], says: 'The pitch, the rules screen before Start' },
+    'client-week': { must: [/part four: launch week/i, /read the rules\. then click start/i, /members arrive and wait 8 seconds/i], says: 'Launch week, the rules screen before Start' },
+    'client-more': { must: [/click any game/i, /hold the street/i, /discs won: 0 of 27/i], says: 'More to try, all nine games before any are played' }
+  },
   'j2-09': {
     'quest-mega': { must: [/build the query for the order/i, /order 1 of 5/i, /won: 0/i], says: 'Megaphone, the first order with an empty query' },
     'quest-dry': { must: [/stay dry/i, /then click start/i], says: 'Stay dry, the rules before Start' },
