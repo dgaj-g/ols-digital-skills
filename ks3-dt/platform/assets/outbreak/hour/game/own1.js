@@ -28,7 +28,7 @@ async function owngame(o){var G=o.G,lin=null;POP=[];KEYS={};G.ev=G.ev||[];$('wor
 function star9(id,b){var m=(S.marks||{})[id],s='Your best is '+b+'.';return!b?'Have another go.':!m?s:b>=m[1]?s+' That is all three stars!':b>=m[0]?s+' Two stars. Get '+m[1]+' for the third.':s+' One star. Get '+m[0]+' for the second.';}
 function lounge(){C=null;S.scene='room';S.ill=0;S.sad=0;S.joy=1;S.hat=0;S.trick='';S.x=683;S.y=318;S.r=84;side(0);$('words').innerHTML='';}
 async function xgo(id,title,sub,play,say2){S.best=S.best||{};S.lv=S.lv||{};var best=S.best[id]!=null?S.best[id]:null;
- for(;;){lounge();job(title,sub[Math.min(sub.length-1,L9(id))]);await row([{t:'Start',v:1,g:1}],{t:'Read the top lines. Then click Start.'});
+ for(;;){lounge();job(title,sub[Math.min(sub.length-1,L9(id))]);if(!await row([{t:'Start',v:1,g:1},{t:'Back to More to try',v:0}],{t:'Read the top lines. Then click Start. To pick another one, click Back to More to try.',b:'Start'}))return best;
   var n=Math.max(0,Math.round(await play(L9(id)))),rec=best!==null&&n>best;best=best===null?n:Math.max(best,n);S.best[id]=best;var m=(S.marks||{})[id];if(m&&n>=m[0])S.lv[id]=Math.min(9,L9(id)+1);if(HOST&&HOST.best)HOST.best(id,n,S.lv);
   G.log.push(['x-'+id,'score '+n,'best '+best]);lounge();if(rec||m&&n>=m[1]){flash();talk(rec?'our best!':'wow!',1500);[523,659,784,1046].forEach(function(f,i){setTimeout(function(){snd(f,.25,'triangle',.1);},i*110);});}
   job(say2(n).replace(/\b1 (metre|point)s\b/,'1 $1')+(rec?' That beats your best!':''),star9(id,best));
