@@ -21,7 +21,7 @@ const WANT = {
   'hour/game/own6.js': 'f87c4ad363e057bcaddc03af5c00190a010f01a7611ead2057339990f4c92c91',   /* changed on the platform: two result lines were not true at a score of 0 (the design's file was 8d1de8acdf9164644ceb4c45ca6a32a285edfb2ff689742817cbd42ec13a37a0) */   /* and 26 Dec: a count of one now reads "1 second", "1 point", "1 photo" */
   /* play.js: one change made in the build, 26 Dec: opening Stuck? Show me no longer drops the thing she has picked for a cable
      (the design's file was 0a1f10c6c73e4da6af5adfa5ee9f9ac1b91867f09c1cf86895f62fae6da606ac) */
-  'hour/game/play.js': '6090fc4d76814e94f8671885441ab21dd13582956677aa7ba32684545917bea9',   /* changed on the platform, 26 Dec: a count of one now reads "1 second", "1 point", "1 photo" (the design's file was 96f137ade9a5905b18f39669d6bf6f61c420eae8d6bb133998266d5073fb95e4) */   /* and 27 Dec: it tells the room when Nan is home too early */
+  'hour/game/play.js': '50dde25c2da31f17540f84ab8e5730a26ce9303a1f7218c0076522d289c29b3e',   /* 27 Dec (before: 6090fc4d…): each extra can be left from its first card, a best score is saved the moment a go ends, and the picture refits when the frame changes size */   /* changed on the platform, 26 Dec: a count of one now reads "1 second", "1 point", "1 photo" (the design's file was 96f137ade9a5905b18f39669d6bf6f61c420eae8d6bb133998266d5073fb95e4) */   /* and 27 Dec: it tells the room when Nan is home too early */
   'hour/game/room.js': 'deca50c687917bbfe3afb3c508f918f56fc4fef75b709ab03fab7c5143f73f34',   /* changed on the platform, 27 Dec: a pupil who lost because Nan got home first still saw "My best birthday ever!" and confetti; now Nan says "My party is not ready!" (the design's file was d65387b00a5e5002cced23dea595ec7160c79de68af496529c8e6f6ed5f29f66) */
   'hour/game/rules.js': 'a0d8e89ac44c287cfb8e3dbe0d2c3acabc3541b395d1b984e313e4a094b02bd4',
   'hour/game/signs.js': '66cb7dac0ee275af84a1a9e416cacf3774aeee48b81fbc344f4c29e299a0ef35',
@@ -29,10 +29,10 @@ const WANT = {
   'hour/game/wires.js': '9c1bfe84df90175cb1bdc2fc4b63f2de21d0c9f0fb805c30aeb30968332b071d',
   'hour/game/wiresview.js': '5ba4e2ddc9c8a3999287bc9c1968b4004604700e2af85be74a4bdc570b0337b8',
   'hour/host.js': '9b883768b23db5ea0fd6119a531cde0fa363b1eb82d2bfef8862a4800eef3d60',
-  'hour/lesson.css': 'b12f4cee5f6852fadd9511bcb0bccd955b5958c62231a6c89e3df2ca90f11521',   /* changed on the platform: on a page about 600 to 760 high the More to try pictures were thin strips; now the picture sits beside the words there (the design's file was ce170ff6b4f818c56991aa4802e48cda3454d0ac6db91cff26dad2789b5bed76) */
+  'hour/lesson.css': '572b81baeb04a6d1367b381a9dfbe4dc6fe19cd5da8d78ccf01d055c743963ff',   /* 27 Dec (before: b12f4cee…): the help panel, the marked end answers and the small headings were dark on dark, and Next question was off the page at 1366x379 */   /* changed on the platform: on a page about 600 to 760 high the More to try pictures were thin strips; now the picture sits beside the words there (the design's file was ce170ff6b4f818c56991aa4802e48cda3454d0ac6db91cff26dad2789b5bed76) */
   /* lesson.js: one change made in the build, 26 Dec: no Welcome back the first time she comes to Send it from the warm-up
      (the design's file was 6459435ef90d0eeecc224b204afc9d54e77691b727136043207f326f6eedc685) */
-  'hour/lesson.js': '1d4f2432056fbc49258545cfee88499bc9428c34e14206e30926a60c85c075ea',
+  'hour/lesson.js': 'd9c3e0997fd4eb12f9074637b13fbdf5c29e0fb20a8406ee9eef375cc4c14543',   /* 27 Dec (before: 1d4f2432…): a best score is saved the moment a go ends, and leaving an extra unplayed is not a score of 0 */
   'hour/more/door.jpg': 'a3d15bc9a4cd7036eb576451de0b061108ff5850f66d64dc05d9c6c51ed8887c',
   'hour/more/draw.jpg': '66c84712504294d06b939c662be448aeab9e49e5ee563844a676f742953a032b',
   'hour/more/goose.jpg': '4fda4f5a3bad0a1fa354b24396a625e61593ed469e5f8e21187e6bbf7f83d649',
@@ -46,7 +46,7 @@ const WANT = {
   'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
   'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
-  'hour/strings.js': '2b033aeb1752f55d008ff3d68529a85b289d081d533a04d156a1ae76faa23683'
+  'hour/strings.js': 'a88103c0705baba0c51bb3b58fdf6c5a89621c6cf7101cc7e20e9ff83c01cbc5'   /* 27 Dec (before: 2b033aeb…): "1 minutes of the lesson left" now reads "Minutes of the lesson left: 1" */
 };
 const sha = b => crypto.createHash('sha256').update(b).digest('hex'), N = Object.keys(WANT).length;
 const walk = d => fs.readdirSync(path.join(A, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
