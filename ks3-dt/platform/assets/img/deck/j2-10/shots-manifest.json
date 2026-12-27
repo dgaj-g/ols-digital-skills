@@ -1,0 +1,65 @@
+{
+ "lesson": "j2-10",
+ "shots": {
+  "outbreak-night": {
+   "name": "outbreak-night",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "night2",
+   "textSnippet": "Keep the words safe until morning. 6 of 6 words with Pip · 2 copies",
+   "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Keep the words safe until morning. 6 of 6 words with Pip · 2 copies Stuck? Show me",
+   "chunkHash": "7777f5424e03",
+   "contentVersion": "2026-12-27c",
+   "px": "2048x718"
+  },
+  "outbreak-street": {
+   "name": "outbreak-street",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "street",
+   "textSnippet": "Get into seven houses. Then get into Dot's. Use the arrow keys, or click where to go. The repair crew will chase you.",
+   "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Get into seven houses. Then get into Dot's. Use the arrow keys, or click where to go. The repair crew will chase you. Stuck? Show me",
+   "chunkHash": "7777f5424e03",
+   "contentVersion": "2026-12-27c",
+   "px": "2048x718"
+  },
+  "outbreak-storm": {
+   "name": "outbreak-storm",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "night4",
+   "textSnippet": "Keep the words safe until morning. 8 of 8 words with Pip · 3 copies",
+   "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Keep the words safe until morning. 8 of 8 words with Pip · 3 copies Stuck? Show me",
+   "chunkHash": "7777f5424e03",
+   "contentVersion": "2026-12-27c",
+   "px": "2048x718"
+  },
+  "outbreak-show": {
+   "name": "outbreak-show",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "show",
+   "textSnippet": "Type two words, then press Enter. Never the same mix twice, unless they shout \"Again!\"",
+   "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Type two words, then press Enter. Never the same mix twice, unless they shout \"Again!\" Stuck? Show me",
+   "chunkHash": "7777f5424e03",
+   "contentVersion": "2026-12-27c",
+   "px": "2048x718"
+  },
+  "outbreak-more": {
+   "name": "outbreak-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Click a game.",
+   "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Go to the end questions Your job now: Click a game. Stuck? Show me The street is safe. Now try these. Tower climb Not played yet Better badges bounce you higher. Mind the thief! Save all eight Not played yet Stop the worm before anybody gets it. Fence them in Not played yet Box the worms in before they reach your friends. Fly! Not played yet Fire your creature across the town. Roll them up! Not played yet Roll over small worms. Run from big ones. Big air! Not played yet Spin your tricks to cheer up the ill neighbours. Catch them! Not played yet Bounce the neighbours to safety. Shove off! Not played yet Knock the worms off Dot's tray. Over the roofs Not played yet Jump the gaps. The worms are behind you. Airlift! Not played yet Fly ill friends out before it spreads.",
+   "chunkHash": "7777f5424e03",
+   "contentVersion": "2026-12-27c",
+   "px": "2049x941"
+  }
+ }
+}

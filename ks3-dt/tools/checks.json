@@ -305,6 +305,14 @@
    ],
    "seconds": 600
   },
+  "j2l10-save": {
+   "when": [
+    "outbreak",
+    "j2-10",
+    "shared"
+   ],
+   "seconds": 600
+  },
   "j2l5-guess": {
    "when": "shared",
    "seconds": 120
@@ -345,6 +353,14 @@
    "when": [
     "client",
     "j3-10",
+    "shared"
+   ],
+   "seconds": 600
+  },
+  "j3l7see-save": {
+   "when": [
+    "see",
+    "j3-07",
     "shared"
    ],
    "seconds": 600
@@ -466,6 +482,10 @@
    ],
    "seconds": 120
   },
+  "lesson-restart": {
+   "when": "shared",
+   "seconds": 60
+  },
   "live-bars-gate": {
    "when": "shared",
    "seconds": 120
@@ -491,6 +511,9 @@
     "shared"
    ],
    "seconds": 120
+  },
+  "outbreak/helpcheck": {
+   "seconds": 1500
   },
   "packet/helpcheck": {
    "seconds": 1500
@@ -566,7 +589,6 @@
    ],
    "seconds": 180
   },
-  "lesson-restart": { "when": "shared", "seconds": 60 },
   "relock": {
    "when": "shared",
    "seconds": 120

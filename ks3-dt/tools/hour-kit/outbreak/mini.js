@@ -1,0 +1,8 @@
+/* Plays the six small games with a pretend pupil. node ../tools/mini.js <picture folder> id,id <levels 0.1.2> <slow|careful|quick> [goes]   (run from hour/) */
+const pp=require('puppeteer'),path=require('path');const [,,out,ids,lvs,who,goes]=process.argv,W={slow:{r:.75,e:22,s:.5},careful:{r:.5,e:13,s:.75},quick:{r:.28,e:7,s:.95}}[who];
+(async()=>{const b=await pp.launch({headless:'shell',args:['--no-sandbox']});await Promise.all(ids.split(',').flatMap(id=>lvs.split('.').map(async lv=>{const pg=await b.newPage();await pg.setViewport({width:1366,height:379});const er=[];pg.on('pageerror',e=>er.push(e.message));
+ const sc=[],tm=[];for(let g=0;g<(+goes||1);g++){await pg.goto('file://'+encodeURI(path.join(__dirname,'..','..','..','platform','assets','outbreak','hour','game.html'))+'?part=x-'+id+'&lv='+lv+'&speed=1');await pg.evaluate((w,l)=>{window.PILOT=w;J2.S.lv={};for(const k in J2.XP)J2.S.lv[k]=+l;},W,lv);await new Promise(r=>setTimeout(r,500));
+  await pg.evaluate(()=>[...document.querySelectorAll('#row button')].find(x=>/Start/.test(x.innerText)).click());const t0=Date.now();let n=0;
+  while(Date.now()-t0<130000){await new Promise(r=>setTimeout(r,g||lv!=='0'?1000:7000));if(!g)await pg.screenshot({path:path.join(out,`${id}-${lv}-${String(n++).padStart(2,'0')}.png`)});if(await pg.evaluate(()=>/Play again/.test(document.getElementById('row').innerText)))break;if(er.length)break;}
+  tm.push(((Date.now()-t0)/1000).toFixed(0));sc.push(await pg.evaluate(i=>J2.S.best[i],id));if(er.length)break;}
+ console.log(id,'level',lv,who,'scores',sc.join(' '),'| seconds',tm.join(' '),'|',er[0]||'no errors');await pg.close();})));await b.close();})();

@@ -93,6 +93,8 @@ if (/^(j1-)?9$/i.test(LESSON)) { console.log('sit-wrongpath.js: J1 Lesson 9 is S
 if (/^(j1-)?10$/i.test(LESSON)) { console.log('sit-wrongpath.js: J1 Lesson 10 is The Packet Journey; walk it with hour-kit/packet/recwalks.sh and j1l10-save.js.'); process.exit(0); }
 /* J2 Lesson 9 is QUERY QUEST (V127, 24 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j2l9-save.js, which stands on LANDMARKS['j2-9'] and measures EXPECT['j2-9']. */
 if (/^j2-9$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 9 is Query Quest; walk it with hour-kit/walk.js and j2l9-save.js.'); process.exit(0); }
+/* J2 Lesson 10 is OUTBREAK (V132, 27 Dec 2026): the hour is walked by hour-kit/outbreak/recwalks.sh, the lesson around it by j2l10-save.js, which stands on LANDMARKS['j2-10'] and measures EXPECT['j2-10']. */
+if (/^j2-10$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 10 is Outbreak; walk it with hour-kit/outbreak/recwalks.sh and j2l10-save.js.'); process.exit(0); }
 /* J3 Lesson 10 is CLIENT FILES (V128, 24 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j3l10-save.js, which stands on LANDMARKS['j3-10'] and measures EXPECT['j3-10']. */
 if (/^j3-10$/i.test(LESSON)) { console.log('sit-wrongpath.js: J3 Lesson 10 is Client Files; walk it with hour-kit/walk.js and j3l10-save.js.'); process.exit(0); }
 /* J3 Lesson 9 is THE TRIBUNAL (V125, 22 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j3l9-save.js, which stands on LANDMARKS['j3-9'] and measures EXPECT['j3-9']. */
@@ -126,6 +128,7 @@ const TILE = {
   '9': /Lesson\s*9(?!\d)/i,
   '10': /Lesson\s*10(?!\d)/i,
   'j2-9': /Lesson\s*9(?!\d)/i,
+  'j2-10': /Lesson\s*10(?!\d)/i,
   'j3-10': /Lesson\s*10(?!\d)/i,
   'j3-9': /Lesson\s*9(?!\d)/i,
   'j3-4': /Lesson\s*4(?!\d)/i
@@ -566,6 +569,21 @@ const LANDMARKS = {
     ['the pieces she can send again', '#re button', 'hour'],
     ['the postcard after a part', '#post', 'hour'],
     ['the box for her silly sign', '#row input', 'hour'],
+    ['the ten extras', '#stage .xs button', 'hour'],
+    ['the welcome back screen', '#veil #veilBtn', 'hour'],
+    ['the way to the end questions', '#endBtn', 'hour'],
+    ['an end question', '#stage .opt', 'hour'],
+  ],
+  /* J2 Lesson 10 OUTBREAK (V132, 27 Dec 2026): the hour page in its frame and the game inside it; stood on by j2l10-save.js */
+  'j2-10': [
+    ['the Do-Now', '.q-opt', '_recap'],
+    ['the egg, with the game drawn', '#c', 'hour-first'],
+    ['the Your job now line of the game', '#job', 'hour-first'],
+    ['the box for its name and its words', '#row input', 'hour-first'],
+    ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
+    ['the Stuck? Show me button in the game', '#help', 'hour'],
+    ['the help, open, with its ring on the thing to click', '#ring', 'hour'],
+    ['the help, open, with its words', '#tip', 'hour'],
     ['the ten extras', '#stage .xs button', 'hour'],
     ['the welcome back screen', '#veil #veilBtn', 'hour'],
     ['the way to the end questions', '#endBtn', 'hour'],

@@ -1,0 +1,37 @@
+/* a box of soft plastic toys, in daylight. The kit's dark colours are turned round here. */
+:root{--ground:#e7f5ff;--panel:#ffffff;--panel2:#fff4e6;--amber:#ff922b;--green:#2b8a3e;--chalk:#1b2a41;--dim:#495d74;--red:#e03131}
+html,body{overflow:hidden}
+.strip{background:#fff;color:#1b2a41;border-bottom:0;box-shadow:0 3px 10px rgba(27,42,65,.16);position:relative;z-index:3;padding:3px 16px;min-height:0}
+.strip h1{font-size:17px}
+body.gaming .job,body.gaming #stage,body.gaming #help,body.gaming #tag{display:none!important}
+#game{display:none;border:0;position:absolute;left:0;right:0;bottom:0;width:100%;background:#e7f5ff}
+#game.on{display:block}
+/* welcome back and pause: a light card, so the toy room still shows behind it */
+#veil{background:rgba(231,245,255,.86)}
+#veil .card{background:#fff;border:0;border-radius:28px;padding:22px 34px;box-shadow:0 14px 34px rgba(27,42,65,.28)}
+#veil .say{color:#1b2a41}
+.job{background:#fff;color:#1b2a41}
+/* More to try: a shelf of toy boxes */
+.xs{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:9px 10px;max-width:1300px;height:calc(100vh - 138px);margin:0 auto}
+#stage h2{color:#1b2a41;text-align:center;margin:0 0 6px;font-size:20px}
+.xs button{position:relative;display:block;background:#fff;color:#1b2a41;text-align:left;border-radius:18px;padding:3px 8px 3px 100px;min-height:0;box-shadow:0 5px 0 #a5d8ff,0 9px 16px rgba(27,42,65,.16);font-size:16px;line-height:18px;white-space:normal}
+.xs button img{position:absolute;left:0;top:0;width:90px;height:100%;object-fit:cover;border-radius:18px 0 0 18px}
+.xs button span{display:block}
+.xs button small{display:block;font-size:14px;line-height:16px;font-weight:700;color:#495d74}.xs button b{font-size:13px;line-height:16px;color:#495d74}.xs button i{font-style:normal;color:#e8590c;letter-spacing:2px;font-size:14px;line-height:16px;float:right}
+/* the platform's middle heights: a bigger picture beside bigger words */
+@media (min-height:560px){.xs{height:calc(100vh - 146px)}}
+body.stack .xs{height:calc(100vh - 184px)}
+@media (min-height:720px){.xs{height:calc(100vh - 182px)}body.stack .xs{height:calc(100vh - 222px)}}
+@media (min-height:560px) and (min-width:1200px){.xs button{padding:6px 10px 6px 146px;font-size:19px;line-height:23px}.xs button img{width:134px}.xs button b,.xs button i{font-size:15px;line-height:20px}.xs button small{font-size:16px;line-height:19px}}
+/* taller screens: the picture sits on top and takes whatever height is left */
+@media (min-height:760px){.xs{gap:16px;height:calc(100vh - 190px)}body.stack .xs{height:calc(100vh - 232px)}#stage h2{font-size:24px;margin-bottom:12px}
+.xs button{display:grid;grid-template-columns:1fr auto;grid-template-rows:minmax(0,1fr) auto auto auto;padding:0 14px 8px;font-size:19px;line-height:24px}
+.xs button img{position:static;grid-column:1/3;width:calc(100% + 28px);height:100%;min-height:0;margin:0 -14px;border-radius:18px 18px 0 0}
+.xs button span{grid-column:1/3;margin-top:6px}.xs button i{float:none;grid-column:2;grid-row:3}.xs button b{grid-column:1;grid-row:3}.xs button b,.xs button i{font-size:15px;line-height:20px}.xs button small{grid-column:1/3;font-size:16px;line-height:19px}}
+/* narrow pictures: keep the whole creature in view */
+.xs button[data-arg="climb"] img{object-position:10% 37%}.xs button[data-arg="dot"] img{object-position:40% 100%}.xs button[data-arg="fence"] img{object-position:0% 5%}.xs button[data-arg="cannon"] img{object-position:38% 100%}.xs button[data-arg="roll"] img{object-position:15% 10%}.xs button[data-arg="pipe"] img{object-position:0% 15%}.xs button[data-arg="blanket"] img{object-position:25% 100%}.xs button[data-arg="bump"] img{object-position:45% 80%}.xs button[data-arg="roofs"] img{object-position:100% 68%}.xs button[data-arg="lift"] img{object-position:60% 5%}
+.strip{height:38px;box-sizing:border-box;padding-top:0;padding-bottom:0;align-items:center}
+.strip button.sm{padding:3px 12px;font-size:15px}
+.strip button.end{color:#a33b00;border-color:#e8590c}
+body.stack .strip{height:auto;min-height:38px;padding-top:4px;padding-bottom:4px}
+#helpBtn{background:#1971c2;color:#fff}

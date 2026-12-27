@@ -78,6 +78,14 @@ const CHROME_PINS = {
     'packet-rush': { must: [/the chairs are coming/i, /get them to 90/i], says: 'Rush hour, a van on the road with one road dug up' },
     'packet-more': { must: [/the party goes on\. now try these/i, /draw the cable!/i, /slam the door!/i, /not played yet/i], says: 'the ten games in More to try' }
   },
+  /* J2 L10 Outbreak: the game runs in a page inside the hour page, and its words are read from there. */
+  'j2-10': {
+    'outbreak-night': { must: [/keep the words safe until morning/i, /2 copies/i], says: 'Night 2, with the backup shelf' },
+    'outbreak-street': { must: [/get into seven houses/i, /the repair crew will chase you/i], says: 'the worm in the toy street' },
+    'outbreak-storm': { must: [/keep the words safe until morning/i, /3 copies/i], says: 'Night 4, the storm' },
+    'outbreak-show': { must: [/type two words, then press enter/i, /never the same mix twice/i], says: 'the show, two words mixed' },
+    'outbreak-more': { must: [/the street is safe\. now try these/i, /big air!/i, /airlift!/i, /not played yet/i], says: 'the ten games in More to try' }
+  },
   'j3-09': {
     'tribunal-case1': { must: [/claim 1 of 6/i, /conor says maeve knew/i, /click the evidence that tests his claim/i], says: 'Case 1, the first thing Conor says' },
     'tribunal-case2': { must: [/case 2 of 3: the homework helper/i, /click your first verdict/i], says: 'Case 2, the case file with no verdict chosen' },
