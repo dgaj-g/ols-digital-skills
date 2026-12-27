@@ -50,6 +50,7 @@ async function part(page, frameOf, o) {
       await zz(260);
     } catch (e) { if (!/detached|Execution context|Protocol|null|not clickable|Node is/i.test(e.message)) throw e; await zz(200); }   /* the frame was loaded again between two looks */
   }
-  throw new Error('the part did not end in ' + cap / 1000 + ' s');
+  let where = was; try { const s = await see(inner(await frameOf())); where += ' | job: ' + s.job + ' | row: ' + s.row.join(' / ') + ' | live ' + s.live + ' done ' + s.done + ' | log: ' + s.log.slice(-4).join(' ; '); } catch (e) { where += ' | ' + e.message.split('\n')[0]; }
+  throw new Error('the part did not end in ' + cap / 1000 + ' s (' + where + ')');
 }
 module.exports = { part, inner, at, mid, see, help };
