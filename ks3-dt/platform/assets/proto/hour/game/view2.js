@@ -37,7 +37,7 @@ function fxs(){(S.fx=(S.fx||[]).filter(function(f){f.t+=S.dt;return f.t<1.6;})).
 var POS={};function go(id,a,b,v){var p=POS[id];if(!p)p=POS[id]={x:Math.max(1400,a),y:b};var dx=a-p.x,s=(v||330)*S.dt,m=Math.abs(dx)>3;p.x+=Math.max(-s,Math.min(s,dx));p.y+=Math.max(-s,Math.min(s,b-p.y));p.m=m;p.d=Math.sign(dx);return p;}
 var FEET=function(i){return 94+124*(i===6?.8:FOLK[i][4]);};
 /* a member who gives up walks off behind the box, then past the queue to the door */
-function leave(z){var id=z.m.id,p=go(id,1420,z.front?320:FEET(id),340);person(id,p.x,z.front?322:FEET(id),{walk:1,coat:1,cross:1});if(z.age<1.9)bub('I am going home!',Math.max(110,Math.min(z.front?1270:840,p.x)),z.front?322-FOLK[id][4]*200-8:30,200,17);}
+function leave(z){var id=z.m.id,p=go(id,1420,z.front?320:FEET(id),340);person(id,p.x,z.front?322:FEET(id),{walk:1,coat:1,cross:1});if(z.age<1.9){var by=z.front?322-FOLK[id][4]*200-8:30,bx=Math.max(110,Math.min(z.front?1270:840,p.x));if(z.front&&by<121){by=121;bx=p.x+(p.x<1190?106:-106);}bub('I am going home!',bx,by,200,17);}}
 function drawHide(H){var T=H.tr,q=H.cur,G=H.goal(),F=H.front;hall({fl:FLR,win:[[1090,112]]});S.st=(S.st||0)*.8;
  /* the door: it bangs when somebody gives up */
  var outs=H.outs||[],op=outs.length?1:0;S.door=(S.door||0)+(op-(S.door||0))*.2;pp([1318,136,1366,134,1366,302,1318,302],S.door>.3?'#241c52':'#d6336c',4);if(S.door>.05)pp([1318,136,1318-40*S.door,146,1318-40*S.door,312,1318,302],'#a61e4d',3);else{x.fillStyle='#ffd43b';x.fillRect(1324,216,8,12);}

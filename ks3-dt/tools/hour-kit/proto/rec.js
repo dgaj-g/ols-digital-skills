@@ -11,7 +11,7 @@ rec.look=function(){
  if(h){if(!up)show(1);var t=box($('tip')),ring=$('ring').style.display==='block'?box($('ring')):null;
   if(t[0]<0||t[1]<0||t[0]+t[2]>1367||t[1]+t[3]>380)r.bad.push('help words off the screen');
   if($('tip').scrollWidth>$('tip').clientWidth+1)r.bad.push('help words wider than their box');
-  if(hit(t,box(j))>60&&r.job)r.bad.push('help covers the job line');
+  if(hit(t,box(j))>60&&r.job){r.bad.push('help covers the job line');r.why={up:up,tip:t,job:box(j),ring:ring,at:h.at||null,live:!!(C&&C.live),avoid:window.AVOID?AVOID():[]};}
   row.forEach(function(b){if(hit(t,box(b))>60)r.bad.push('help covers button '+b.textContent);});
   if(ring){if(hit(t,ring)>t[2]*t[3]*.12)r.bad.push('help covers its own ring');var cx=ring[0]+ring[2]/2,cy=ring[1]+ring[3]/2;if(cx<0||cy<0||cx>1366||cy>379)r.bad.push('ring off the screen');}
   if(h.el){r.on=h.el.textContent||h.el.placeholder||h.el.id;if(h.el.disabled)r.bad.push('ring on a dead button');if(!h.el.isConnected||!h.el.offsetWidth)r.bad.push('ring on nothing');}

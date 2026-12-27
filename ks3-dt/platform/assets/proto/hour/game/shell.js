@@ -12,7 +12,7 @@ function job(a,b){if($('ring').style.display!=='block')hide();$('job').innerHTML
 var K1=1,HELP=null,WATCH='Nothing to click yet. Just watch.';function idle(t){help(function(){return{t:t||WATCH};});}function help(f){HELP=f;hide();}function hide(){$('ring').style.display=$('tip').style.display='none';}
 /* the label goes where it covers least: never the creature's face, the job line, the word list or a button */
 function place(t,r,s){var w=t.offsetWidth,hh=t.offsetHeight,cx=r?r[0]+r[2]/2:0,cy=r?r[1]+r[3]/2:0,c=r?[[cx-w/2,r[1]-hh-10],[cx-w/2,r[1]+r[3]+10],[r[0]+r[2]+12,cy-hh/2],[r[0]-w-12,cy-hh/2],[r[0]+r[2]-w,r[1]-hh-10],[r[0],r[1]-hh-10],[r[0]+r[2]+12,r[1]-hh],[r[0]-w-12,r[1]-hh],[cx-w/2,335],[cx-w/2,68]]:[[185,335],[960,335],[520,200]];if(r&&r[1]>300)c.unshift([r[0]+r[2]+12,cy-hh/2]);
- var no=[];['#job','#side','#help','#row>*','#words>*'].forEach(function(q){document.querySelectorAll(q).forEach(function(e){var b=e.getBoundingClientRect();if(b.width)no.push([(b.left-s.left)/K1,(b.top-s.top)/K1,b.width/K1,b.height/K1,9,q==='#job'||q==='#row>*'?4000:0]);});});
+ var no=[];['#job','#side','#help','#row>*','#words>*'].forEach(function(q){document.querySelectorAll(q).forEach(function(e){var b=e.getBoundingClientRect();if(b.width)no.push([(b.left-s.left)/K1,(b.top-s.top)/K1,b.width/K1,b.height/K1,9,q==='#job'||q==='#row>*'?1e6:0]);});});
  (window.AVOID?AVOID():[]).forEach(function(z){no.push(z);});if(r)no.push(r.concat(9));
  /* nowhere beside it is clear: try the whole stage, nearest first */
  var beside=c.length;for(var gx=8;gx<=1358-w;gx+=60)for(var gy=8;gy<=371-hh;gy+=30)c.push([gx,gy]);
