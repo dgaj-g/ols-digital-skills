@@ -56,7 +56,7 @@ html.deckbig{overflow:hidden}
 .parts.ipages .n{font-weight:800;color:var(--navy);font-size:1.2rem}
 .parts.ipages .name small,.parts.qs .name small{display:block;color:var(--mute);font-weight:400}
 .parts.ipages .state.done{color:var(--ok);font-weight:700}
-.parts.qs li{grid-template-columns:110px 1fr 150px 250px;align-items:center}   /* fixed status column: with auto, a long "best" status pushed that row's marks out of line (27 Nov live walk) */
+.parts.qs li{grid-template-columns:170px 1fr 240px 200px;align-items:center}   /* fixed status column: with auto, a long "best" status pushed that row's marks out of line (27 Nov live walk) */
 .parts.qs .src{color:var(--navy);font-weight:700;font-size:.9rem}
 .parts.qs .marks{display:block;color:var(--mute);font-size:.9rem}
 .parts.qs .state{font-size:.9rem}
