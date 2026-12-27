@@ -1891,7 +1891,7 @@ var DECKS = {
        "In a ring, the cable goes from thing to thing and back to the start.",
        "In a star, everything has its own cable to the middle."
       ],
-      "notes": "WHERE THE CLASS IS: pupils who have finished both sea crossings.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: before the goose comes, put your finger on a cable and ask yourself what would stop if it was bitten.\n\nTHE EXAMPLE: use a row of old Christmas lights. One bulb comes out and the whole row goes dark. Ask the class which of the three shapes that is like. The answer is the line, because the whole row shares one cable. Do not say what happens in a star, because an end question asks about it.",
+      "notes": "WHERE THE CLASS IS: pupils who have finished both sea crossings.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: before the goose comes, put your finger on a cable and ask yourself what would stop if it was bitten.\n\nTHE EXAMPLE: use a street where one long water pipe feeds every house. The pipe bursts near the start of the street, and every house after the burst has no water. Ask the class which of the three shapes that is like. The answer is the line, because every house shares one pipe. Do not say what happens in a star, because an end question asks about it.",
       "shot": "packet-goose"
      },
      {
@@ -1903,7 +1903,7 @@ var DECKS = {
        "Other cables join it to networks in other towns and other countries.",
        "Some of the journey can be by radio, with no cable at all."
       ],
-      "notes": "WHERE THE CLASS IS: pupils who have finished the goose party.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: one road is dug up, so look for the other way round.\n\nTHE EXAMPLE: use a hospital. Its own computers are joined inside the building. A doctor in another country needs to see a scan. Ask the class how the scan gets out of the building. The answer is through a router, and then along a cable or by radio. Do not give the names LAN and WAN, because an end question asks for one of them.",
+      "notes": "WHERE THE CLASS IS: pupils who have finished the goose party.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: one road is dug up, so look for the other way round.\n\nTHE EXAMPLE: use a hospital. Its own computers are joined inside the building. A doctor in another country needs to see a scan. Ask the class how the scan gets out of the building. The answer is along a cable that leaves the building, or by radio. Do not give the names LAN and WAN, because an end question asks for one of them.",
       "shot": "packet-rush"
      }
     ]
