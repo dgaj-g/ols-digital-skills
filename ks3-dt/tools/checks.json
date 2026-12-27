@@ -273,6 +273,14 @@
    "when": "shared",
    "seconds": 1800
   },
+  "j1l10-save": {
+   "when": [
+    "packet",
+    "j1-10",
+    "shared"
+   ],
+   "seconds": 600
+  },
   "j1l7-save": {
    "when": [
     "switches",
@@ -483,6 +491,9 @@
     "shared"
    ],
    "seconds": 120
+  },
+  "packet/helpcheck": {
+   "seconds": 1500
   },
   "pair-pop-teardown": {
    "when": "shared",

@@ -157,12 +157,13 @@
    "id": "j1-10",
    "num": 10,
    "title": "The Packet Journey",
-   "tagline": "Your message breaks into pieces and races the world.",
+   "tagline": "Your message breaks into pieces that race across the world.",
    "block": "b4",
    "icon": "📡",
-   "status": "soon",
+   "status": "ready",
    "coverSuitability": "ok",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j1/lessons/j1-10.json"
   },
   {
    "id": "j1-11",
