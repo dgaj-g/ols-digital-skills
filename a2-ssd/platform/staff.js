@@ -603,30 +603,32 @@
       const rows = r.pupils.map((pu) => ({ pu, tot: cwTot(pu), now: cwLatest(pu), name: pu.n || pu.email }));
       const byName = (a, b) => a.name.localeCompare(b.name);
       rows.sort(sort === 'most' ? (a, b) => b.tot - a.tot || byName(a, b) : sort === 'least' ? (a, b) => a.tot - b.tot || byName(a, b) : sort === 'seen' ? (a, b) => (b.pu.seen || 0) - (a.pu.seen || 0) || byName(a, b) : byName);
-      const opened = rows.filter((x) => chs.some((c) => x.pu.W[c.id])).length, marked = rows.filter((x) => chs.some((c) => (x.pu.W[c.id] || {}).d)).length;
+      const cls = rows.filter((x) => !x.pu.me);   // the teacher's own row is shown but never counted, as on Live (F59; missed here until the 27 Dec live walk)
+      const twin = (x) => x.pu.n && rows.filter((y) => y.pu.n === x.pu.n).length > 1 ? x.pu.email.split('@')[0] : '';   // two pupils, one first name (F58)
+      const opened = cls.filter((x) => chs.some((c) => x.pu.W[c.id])).length, marked = cls.filter((x) => chs.some((c) => (x.pu.W[c.id] || {}).d)).length;
       const cell = (x, c) => {
         const w = x.pu.W[c.id], n = c.steps.length, at = h(x.pu.email) + '|' + c.id;
         if (!w) return '<td class="c e" data-cw="' + at + '" title="' + h(T('staff.cw.notOpened')) + '" tabindex="0">—</td>';
         const t = cwOn(c, w).length;
         const title = T(w.o === 1 ? 'staff.cw.cellTitle1' : 'staff.cw.cellTitle', { c: c.n, t, n, o: w.o, when: when(w.l, r.now) });
-        return '<td class="c ' + (w.d ? 'd' : 's') + (x.now === c.id ? ' now' : '') + '" data-cw="' + at + '" title="' + h(title) + '" tabindex="0">' + (w.d ? '✓ ' : '') + h(T('staff.cw.cell', { t, n })) + '</td>';
+        return '<td class="c ' + (w.d ? 'd' : 's') + (x.now === c.id ? ' now' : '') + '" data-cw="' + at + '" title="' + h(title) + '" tabindex="0">' + (w.d && n ? '✓ ' : '') + h(n ? T('staff.cw.cell', { t, n }) : T(w.d ? 'staff.cw.cellDone0' : 'staff.cw.cellOpen0')) + '</td>';
       };
       const head = '<tr><th class="p">' + h(T('staff.cw.pupil')) + '</th><th>' + h(T('staff.cw.seen')) + '</th>' + chs.map((c) => '<th>' + h(T('staff.cw.ch', { c: c.n })) + '<small>' + h(c.title) + '</small></th>').join('') + '<th>' + h(T('staff.cw.whole')) + '</th></tr>';
       const body = rows.map((x) => {
         const pct = all ? Math.round(100 * x.tot / all) : 0, pu = x.pu;
-        return '<tr' + (pu.me ? ' class="me"' : '') + '><td class="p"><button class="who" data-act="' + h(pu.email) + '" title="' + h(T('staff.act.open')) + '">' + h(x.name) + '</button>' + (pu.me ? ' ' + h(T('staff.you')) : '') + '</td><td class="seen">' + h(ago(r.now, pu.seen)) + '</td>' +
+        return '<tr' + (pu.me ? ' class="me"' : '') + '><td class="p"><button class="who" data-act="' + h(pu.email) + '" title="' + h(T('staff.act.open')) + '">' + h(x.name) + '</button>' + (twin(x) ? ' <small class="note">' + h(twin(x)) + '</small>' : '') + (pu.me ? ' ' + h(T('staff.you')) : '') + '</td><td class="seen">' + h(ago(r.now, pu.seen)) + '</td>' +
           chs.map((c) => cell(x, c)).join('') + '<td class="w"><div class="cwbar"><i style="width:' + pct + '%"></i></div>' + h(T('staff.cw.cell', { t: x.tot, n: all })) + '</td></tr>';
       }).join('');
-      const sum = rows.reduce((t, x) => t + x.tot, 0);
+      const sum = cls.reduce((t, x) => t + x.tot, 0);
       const foot = '<tr class="foot"><td class="p">' + h(T('staff.cw.class')) + '</td><td></td>' + chs.map((c) => {
-        let dn = 0, st = 0; rows.forEach((x) => { const w = x.pu.W[c.id]; if (w) { if (w.d) dn++; else st++; } });
+        let dn = 0, st = 0; cls.forEach((x) => { const w = x.pu.W[c.id]; if (w) { if (w.d) dn++; else st++; } });
         return '<td>' + h(dn + st ? T('staff.cw.foot', { d: T('staff.cw.footDone', { n: dn }), s: T('staff.cw.footStarted', { n: st }) }) : T('staff.cw.footNone')) + '</td>';
-      }).join('') + '<td>' + h(T('staff.cw.avg', { p: rows.length && all ? Math.round(100 * sum / (all * rows.length)) : 0 })) + '</td></tr>';
+      }).join('') + '<td>' + h(T('staff.cw.avg', { p: cls.length && all ? Math.round(100 * sum / (all * cls.length)) : 0 })) + '</td></tr>';
       const sorts = [['name', 'staff.cw.sortName'], ['most', 'staff.cw.sortMost'], ['least', 'staff.cw.sortLeast'], ['seen', 'staff.cw.sortSeen']];
       pane().innerHTML = '<div class="row cwctl"><button class="btn sec" data-refresh>' + h(T('staff.refresh')) + '</button><span class="note">' + h(T('staff.updated', { time: stamp })) + '</span>' +
         '<span class="sortbox"><label for="cwsort">' + h(T('staff.cw.sort')) + '</label><select id="cwsort">' + sorts.map(([v, k]) => '<option value="' + v + '"' + (v === sort ? ' selected' : '') + '>' + h(T(k)) + '</option>').join('') + '</select></span></div>' +
-        (rows.length ? '<p class="note cwsum">' + h(T('staff.cw.summaryLine', { a: one(rows.length, 'staff.cw.pupils1', 'staff.cw.pupils'), b: one(opened, 'staff.cw.opened1x', 'staff.cw.openedN'), c: one(marked, 'staff.cw.done1x', 'staff.cw.doneN') })) + '</p>' : '') +
-        cwNotice(rows) +
+        (rows.length ? '<p class="note cwsum">' + h(T('staff.cw.summaryLine', { a: one(cls.length, 'staff.cw.pupils1', 'staff.cw.pupils'), b: one(opened, 'staff.cw.opened1x', 'staff.cw.openedN'), c: one(marked, 'staff.cw.done1x', 'staff.cw.doneN') })) + '</p>' : '') +
+        cwNotice(cls.map((x) => twin(x) ? Object.assign({}, x, { name: x.name + ' (' + twin(x) + ')' }) : x)) +
         (opened ? '' : '<p class="note">' + h(T('staff.cw.empty')) + '</p>') +
         (rows.length ? '<div class="scroll"><table class="grid cwg">' + head + body + foot + '</table></div><p class="note" style="margin-top:10px">' + h(T('staff.cw.legend')) + '</p>' : '');
       pane().querySelector('[data-refresh]').addEventListener('click', load);

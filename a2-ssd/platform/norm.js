@@ -685,12 +685,13 @@
     return 'home';
   }
   function closeHelp() { const p = document.querySelector('.helppanel'); if (p) p.remove(); const b = document.querySelector('[data-help]'); if (b) b.setAttribute('aria-expanded', 'false'); }
-  function toggleHelp() {
-    if (document.querySelector('.helppanel')) return closeHelp();
+  function toggleHelp() { if (document.querySelector('.helppanel')) return closeHelp(); openHelp(); }
+  function openHelp() {
     const hd = document.querySelector('header.bar'); if (!hd) return;
-    hd.insertAdjacentHTML('afterend', '<aside class="helppanel" role="region" aria-label="Help"><ul>' + (T.HELP[helpKey()] || []).map((l) => '<li>' + h(l) + '</li>').join('') + '</ul><div class="row"><button class="btn sec" data-helpclose>' + h(T.HELP.close) + '</button></div></aside>');
-    hd.querySelector('[data-help]').setAttribute('aria-expanded', 'true');
+    hd.insertAdjacentHTML('afterend', '<aside class="helppanel" data-at="' + h(location.hash) + '" role="region" aria-label="Help"><ul>' + (T.HELP[helpKey()] || []).map((l) => '<li>' + h(l) + '</li>').join('') + '</ul><div class="row"><button class="btn sec" data-helpclose>' + h(T.HELP.close) + '</button></div></aside>');
+    const hb = hd.querySelector('[data-help]'); if (hb) hb.setAttribute('aria-expanded', 'true');
   }
+  document.addEventListener('help:keep', () => { if (!/^#(init|ipage|ipart|ieval|icase)(\/|$)/.test(location.hash)) openHelp(); });   // same screen repainted: the help stays
   document.addEventListener('click', (e) => { if (e.target.closest('[data-help]')) toggleHelp(); else if (e.target.closest('[data-helpclose]')) closeHelp(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeHelp(); });
 

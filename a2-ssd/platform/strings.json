@@ -449,6 +449,8 @@
   "staff.cw.whole": "Whole guide",
   "staff.cw.class": "Whole class",
   "staff.cw.cell": "{t}/{n}",
+  "staff.cw.cellOpen0": "opened",
+  "staff.cw.cellDone0": "✓ done",
   "staff.cw.cellTitle": "Chapter {c} · {t} of {n} steps ticked · opened {o} times · last {when}",
   "staff.cw.cellTitle1": "Chapter {c} · {t} of {n} steps ticked · opened once · last {when}",
   "staff.cw.notOpened": "Not opened yet",

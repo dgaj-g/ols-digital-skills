@@ -204,7 +204,7 @@
   }
   function wireFlag(q, beat) {
     const fl = app.querySelector('[data-flag]'); if (!fl) return;
-    fl.addEventListener('click', () => { const on = rec(q.id).fl ? 0 : 1; icall({ op: 'flag', part: q.id, on, beat }, fl).then(() => { if (cur && cur.id === q.id) render(); }, fail); });
+    fl.addEventListener('click', () => { const on = rec(q.id).fl ? 0 : 1; icall({ op: 'flag', part: q.id, on, beat }, fl).then(() => { if (cur && cur.id === q.id) { const m = app.querySelector('main'), y = m ? m.scrollTop : 0; render(); const m2 = app.querySelector('main'); if (m2) m2.scrollTop = y; } }, fail); });   // the page keeps its place (27 Dec live walk: asking the teacher jumped to the top)
   }
 
   // ---------- views ----------
@@ -427,7 +427,7 @@
   V.ieval = () => {
     const id = cur.id, q = PART[id], sent = IREC.E && IREC.E[id];
     const crumbs = partCrumbs(q).concat([{ t: 'How did it go?' }]);
-    const shell = (inner) => { app.innerHTML = header(crumbs) + '<main class="init ev"><h1>How did it go?</h1><p class="job">' + h(JOB.verdict) + '</p>' + askCard(q, false) + inner + '</main>'; };
+    const shell = (inner) => { app.innerHTML = header(crumbs) + '<main class="init ev"><h1>How did it go?</h1><p class="job">' + h(sent ? JOB.sent : JOB.verdict) + '</p>' + askCard(q, false) + inner + '</main>'; };
     const VW = { can: 'I can', getting: 'Getting there', not: 'Not yet' };
     if (sent) { const fresh = cur.justSent; shell('<div class="card sentcard"><p>' + (fresh ? 'Sent to your teacher ✓ ' : 'You sent this already: ') + '<b>' + h(VW[sent.v] || sent.v) + '</b>' + (sent.c ? ' — “' + h(sent.c) + '”' : '') + '</p><p class="meta">' + (fresh ? 'Your teacher can see it now. You send it once for each question.' : 'Your teacher saw it the first time. You send it once for each question.') + '</p><div class="row"><button class="btn" data-go="#ipart/' + id + '/more">Another question</button><button class="btn sec" data-go="#init/apply">Back to Apply it</button></div></div>'); return; }
     const ans = cur.ans || (cur.ans = { v: null, c: '' });
@@ -474,19 +474,20 @@
     march: ['.tasks', '[data-tielock]', '[data-tiemark]'], marchEmpty: ['[data-room=know]'],
     verdict: ['.seg button', '[data-send]'], sent: ['.sentcard .btn'], home: ['[data-room=know]']
   };
-  function ringOn(key) {
+  function ringOn(key, still) {
     const sels = RING[key] || [];
-    for (const sel of sels) { const el = app.querySelector(sel); if (el) { el.classList.add('helpring'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } }
+    for (const sel of sels) { const el = app.querySelector(sel); if (el) { el.classList.add('helpring'); if (!still) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } }
   }
   function ringOff() { document.querySelectorAll('.helpring').forEach((e) => e.classList.remove('helpring')); }
   function closeHelp() { ringOff(); const p = document.querySelector('.helppanel'); if (p) p.remove(); const b = document.querySelector('[data-help]'); if (b) b.setAttribute('aria-expanded', 'false'); }
-  function toggleHelp() {
-    if (document.querySelector('.helppanel')) return closeHelp();
+  function toggleHelp() { if (document.querySelector('.helppanel')) return closeHelp(); openHelp(); }
+  function openHelp(still) {
     const hd = document.querySelector('header.bar'); if (!hd) return;
-    hd.insertAdjacentHTML('afterend', '<aside class="helppanel" role="region" aria-label="Help"><ul>' + (HELP[helpKey()] || HELP.home).map((l) => '<li>' + h(fillN(l)) + '</li>').join('') + '</ul><div class="row"><button class="btn sec" data-helpclose>' + h(HELP.close) + '</button></div></aside>');
+    hd.insertAdjacentHTML('afterend', '<aside class="helppanel" data-at="' + h(location.hash) + '" role="region" aria-label="Help"><ul>' + (HELP[helpKey()] || HELP.home).map((l) => '<li>' + h(fillN(l)) + '</li>').join('') + '</ul><div class="row"><button class="btn sec" data-helpclose>' + h(HELP.close) + '</button></div></aside>');
     const b = document.querySelector('[data-help]'); if (b) b.setAttribute('aria-expanded', 'true');
-    ringOn(helpKey());
+    ringOn(helpKey(), still);
   }
+  document.addEventListener('help:keep', () => { if (isInitHash()) openHelp(true); });   // same screen repainted: the help stays, with the lines for the new state, and the page does not move
   // capture phase, so the other topics' help listeners never see a click on this topic's screens
   document.addEventListener('click', (e) => {
     if (!isInitHash()) return;
