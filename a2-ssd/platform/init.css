@@ -58,7 +58,7 @@ html.deckbig{overflow:hidden}
 .parts.ipages .state.done{color:var(--ok);font-weight:700}
 .parts.qs li{grid-template-columns:110px 1fr 150px 250px;align-items:center}   /* fixed status column: with auto, a long "best" status pushed that row's marks out of line (27 Nov live walk) */
 .parts.qs .src{color:var(--navy);font-weight:700;font-size:.9rem}
-.parts.qs .marks{color:var(--mute);font-size:.9rem}
+.parts.qs .marks{display:block;color:var(--mute);font-size:.9rem}
 .parts.qs .state{font-size:.9rem}
 /* pages */
 .psec h2{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin:0 0 .4rem}
