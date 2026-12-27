@@ -5,7 +5,7 @@ function drawTin(H,live){var t=S.t,left=Math.max(0,H.T-H.t),hot=left<13;S.clk=15
  var red=H.st==='look';if(red){x.fillStyle='rgba(224,49,49,.13)';pp([1150,150,1150,190,60,372,60,215],'rgba(224,49,49,.16)',0);}
  /* Kit and the plate */
  person(6,44,292,{s:.95,happy:1,up:TV.yay>t});limb(84,300,84,322,8,'#8a5a2b');pp([30,290,138,290,126,302,42,302],'#fff',3);for(var i=0;i<Math.min(18,H.got);i++)E('🍪',46+(i%6)*15,285-Math.floor(i/6)*11,17);
- H.rv.forEach(function(r,n){if(r.n){tx(BoxM[r.who].n+' '+r.n,250+n*96,206,17,'#2b1a0a');}});
+ H.rv.forEach(function(r,n){if(r.n){var bx=752+n*138;pp([bx-64,132,bx+64,132,bx+64,160,bx-64,160],'#fff',0);tx(BoxM[r.who].n+': '+r.n+' home',bx,146,16,'#2b1a0a');}});
  /* the table, the tin, Mrs Pringle on her chair */
  pp([1098,238,1192,238,1192,248,1098,248],'#8a5a2b',4);limb(1108,248,1106,300,8,'#8a5a2b');limb(1182,248,1184,300,8,'#8a5a2b');
  pp([1112,196,1176,196,1172,238,1116,238],'#1971c2',4);tx('TIN',1144,219,17,'#fff');for(i=0;i<Math.min(6,Math.ceil(H.tin/4));i++)E('🍪',1122+(i%3)*21,193-Math.floor(i/3)*10,20);

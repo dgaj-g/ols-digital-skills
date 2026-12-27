@@ -41,7 +41,7 @@ const WANT = {
   'hour/game/shell.js': '3f9f33afff4594223f18aad237450c646114739d2eaad121a34df1fdbad8fab4', /* 27 Dec 2026: the game fits its frame again when the size changes, and two help lines say what the button does, and the help words never cover the job line or a button however crowded the picture is; design had e0d49316 */
   'hour/game/stage.js': 'a8133156e03be1265fb8d01b6633c2269ea5cb33683ba1399a02f5456ff6b959',
   'hour/game/tin.js': 'b7eea563ca975c92371727f44cba5e21de893e66c1ce7aa184f1741829632da1',
-  'hour/game/tinview.js': '8f91b067674d60f2bd54ae453aa7edfefe82d24e439fed0e7a3a9c59c1e32aa4',
+  'hour/game/tinview.js': '4f15b640f27d1107487528e73c89e0b319a2d6076d18f7b450b2a9ae5bc779e2', /* 27 Dec 2026: how many biscuits the other boxes have taken home is on white paper, not straight on the chessboard floor; design had 8f91b067 */
   'hour/game/tower.js': '36c92f9583c2190c298e665a9e3ab488fd16b3dabc69a39cbdbbee93f8660ae9',
   'hour/game/towerview.js': 'fd6f3704cabe48ad74aff7beb978931d304f54e018dfa3e454023c7b5ad86fd0', /* 27 Dec 2026: 1 second is not "1 seconds"; design had 34232d0a */
   'hour/game/view.js': '27a28d8aeb43bc94da03069d667cb0ef2f964d27307583d2ffa1463cdbecba79',
