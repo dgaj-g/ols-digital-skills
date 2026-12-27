@@ -67,7 +67,8 @@ function problems(lesson, manifest, pool, src) {
   const ids = (pool.items || []).map(it => it.id);
   if (new Set(ids).size !== ids.length) p.push('two recap items share an id');
   /* the 54 items the pool held before this lesson are all still there */
-  if (ids.length - rec.length < 54) p.push('an earlier lesson has lost a recap item: ' + (ids.length - rec.length) + ' left of 54');
+  const before = (pool.items || []).filter(it => !(+String(it.lesson).split('-')[1] >= 11)).length;   /* later lessons add their own, so only the earlier ones are counted */
+  if (before < 54) p.push('an earlier lesson has lost a recap item: ' + before + ' left of 54');
   return p;
 }
 
