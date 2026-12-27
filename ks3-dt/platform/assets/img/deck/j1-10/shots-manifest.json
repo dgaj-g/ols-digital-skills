@@ -1,0 +1,65 @@
+{
+ "lesson": "j1-10",
+ "shots": {
+  "packet-send": {
+   "name": "packet-send",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "run1",
+   "textSnippet": "Pieces 1 and 2 are one job. Then 3 and 4. If he waits too long, his arms give out.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions 60 minutes of the lesson left Pause Pieces 1 and 2 are one job. Then 3 and 4. If he waits too long, his arms give out. 1 2 3 4 5 6 7 8 Stuck? Show me",
+   "chunkHash": "7631ef5b84e3",
+   "contentVersion": "2026-12-26a",
+   "px": "2048x724"
+  },
+  "packet-signs": {
+   "name": "packet-signs",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "keep1",
+   "textSnippet": "The balloons are coming! Get them to 90. Do not let Nan see.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions 58 minutes of the lesson left Pause The balloons are coming! Get them to 90. Do not let Nan see. 16 seconds Stuck? Show me",
+   "chunkHash": "7631ef5b84e3",
+   "contentVersion": "2026-12-26a",
+   "px": "2048x724"
+  },
+  "packet-goose": {
+   "name": "packet-goose",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "goose",
+   "textSnippet": "Here comes another goose! Chase a goose with the mouse. Stand on a bite to mend it.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions 57 minutes of the lesson left Pause Here comes another goose! Chase a goose with the mouse. Stand on a bite to mend it. Party: everything is on Stuck? Show me",
+   "chunkHash": "7631ef5b84e3",
+   "contentVersion": "2026-12-26a",
+   "px": "2048x724"
+  },
+  "packet-rush": {
+   "name": "packet-rush",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "keep2",
+   "textSnippet": "The chairs are coming! Get them to 90. Do not let Nan see.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions 55 minutes of the lesson left Pause The chairs are coming! Get them to 90. Do not let Nan see. 26 seconds Stuck? Show me",
+   "chunkHash": "7631ef5b84e3",
+   "contentVersion": "2026-12-26a",
+   "px": "2048x724"
+  },
+  "packet-more": {
+   "name": "packet-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Click a game.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions 60 minutes of the lesson left Pause Go to the end questions Your job now: Click a game. Stuck? Show me The party goes on. Now try these. Draw the cable! Not played yet Barry is racing along behind you. Keep it up! Not played yet Let the pieces land in number order. Jump the wave! Not played yet A signal is running down the cable. Puffin post Not played yet Drop each letter on the right address. Be the goose! Not played yet Bite the cables. Put the party out. The tightrope Not played yet Carry the cake. Mind the goose. Hook the cable! Not played yet Join it before the sharks eat it. Photo hunt! Not played yet Snap the party. Nan is waiting. Swing, Barry! Not played yet Router to router, on a rope. Slam the door! Not played yet Let in only your own packets.",
+   "chunkHash": "7631ef5b84e3",
+   "contentVersion": "2026-12-26a",
+   "px": "2049x941"
+  }
+ }
+}
