@@ -99,6 +99,9 @@ async function look(page) {
 }
 const away = async page => { await page.goto(BASE + '/ks3-dt/platform/assets/see/see/people.js', { waitUntil: 'domcontentloaded' }); await sleep(800); };
 const wipeLocal = page => page.evaluate(() => { const k = Object.keys(localStorage).filter(k => /^see-j3l7-/.test(k)); k.forEach(x => localStorage.removeItem(x)); return k.length; });
+/* Her record without position 5, the minute she was last seen: any save or reopening after
+   Finish moves it, so comparing it failed whenever a minute turned over between the two reads. */
+const workOf = a => JSON.stringify((a || []).map((v, i) => i === 5 ? 0 : v));
 const recOf = page => page.evaluate(([email, cls]) => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), r = db.pupils[cls + ':' + email]; return r && r.L && r.L['7']; }, [EMAIL, CLASS]);
 
 (async () => {
@@ -151,9 +154,9 @@ const recOf = page => page.evaluate(([email, cls]) => { const db = JSON.parse(lo
     must(rec && Number(rec[0]) === 2, 'Lesson 7 is recorded as finished');
     must(!!(await page.$('#chunk-host iframe.see-frame')) && await chunkNow(page) === 'see', 'the page stays open after Finish');
     await clk(fr, '[data-act=back]'); await sleep(200); must((await info(fr)).scr === 'x-menu', 'Back to where I was returns her to the activities');
-    const rec1 = JSON.stringify(rec); await clk(fr, '#endBtn'); await sleep(200);
+    const rec1 = workOf(rec); await clk(fr, '#endBtn'); await sleep(200);
     for (let k = 0; k < 60 && (await info(fr)).scr !== 'e-done'; k++) { await clk(fr, '#stage [data-want]'); await sleep(150); } await sleep(6500);
-    must(JSON.stringify(await recOf(page)) === rec1, 'going to the end a second time files nothing new');
+    must(workOf(await recOf(page)) === rec1, 'going to the end a second time files nothing new');
 
     must(LANDMARKS.length > 0 && !!EXPECT, 'LANDMARKS[\'j3-7\'] and EXPECT[\'j3-7\'] are declared');
     for (const [label] of LANDMARKS) must(!!stood[label], 'stood on: ' + label);

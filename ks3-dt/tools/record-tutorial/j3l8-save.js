@@ -114,6 +114,9 @@ async function look(page) {
 }
 const away = async page => { await page.goto(BASE + '/ks3-dt/platform/assets/intern/hour/strings.js', { waitUntil: 'domcontentloaded' }); await sleep(800); };
 const wipeLocal = page => page.evaluate(() => { const k = Object.keys(localStorage).filter(k => /^j3l8-/.test(k)); k.forEach(x => localStorage.removeItem(x)); return k.length; });
+/* Her record without position 5, the minute she was last seen: any save or reopening after
+   Finish moves it, so comparing it failed whenever a minute turned over between the two reads. */
+const workOf = a => JSON.stringify((a || []).map((v, i) => i === 5 ? 0 : v));
 const recOf = page => page.evaluate(([email, cls]) => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), r = db.pupils[cls + ':' + email]; return r && r.L && r.L['8'] || null; }, [EMAIL, CLASS]);
 const draftOf = page => page.evaluate(email => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), up = (db.userProps || {})[email]; return JSON.stringify(up && up.draft ? Object.keys(up.draft).filter(k => /:8:/.test(k)).map(k => [k, up.draft[k]]) : []); }, EMAIL);
 const spy = page => page.evaluate(() => { window.__subs = []; const o = App.submitExit; App.submitExit = function (a) { window.__subs.push(JSON.parse(JSON.stringify(a))); return o.apply(this, arguments); }; });
@@ -181,8 +184,8 @@ async function toEnd(fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e
     must(rec && Number(rec[0]) === 2, 'Lesson 8 is recorded as finished');
     must(!!(await page.$('#chunk-host iframe.see-frame')) && await chunkNow(page) === 'hour', 'the page stays open after Finish');
     await act(page, fr, '[data-act="more"]'); await sleep(200); must((await info(fr)).scr === 'x-menu', 'from the finished screen she goes back to the extras');
-    const rec1 = JSON.stringify(rec); await act(page, fr, '#endBtn'); await sleep(200); await toEnd(fr); await sleep(6500);
-    must(JSON.stringify(await recOf(page)) === rec1 && (await page.evaluate(() => window.__subs.length)) === 1, 'going to the end a second time files nothing new');
+    const rec1 = workOf(rec); await act(page, fr, '#endBtn'); await sleep(200); await toEnd(fr); await sleep(6500);
+    must(workOf(await recOf(page)) === rec1 && (await page.evaluate(() => window.__subs.length)) === 1, 'going to the end a second time files nothing new');
 
     for (const c of [1, 2, 3, 4]) must(helped[c] && helped[c] !== 'NOT OPEN', 'Stuck? Show me in part ' + c + ': ' + helped[c]);
     must(LANDMARKS.length > 0 && !!EXPECT, 'LANDMARKS[\'j3-8\'] and EXPECT[\'j3-8\'] are declared');
@@ -193,7 +196,7 @@ async function toEnd(fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e
 
     /* review: reopened when finished, nothing is filed and nothing is saved */
     await fr.evaluate(() => App.flush()); await sleep(4000); /* the first Finish's record write can land late: wait it out (flake seen 13 Dec) */
-    const d0 = await draftOf(page), r0 = JSON.stringify(await recOf(page));
+    const d0 = await draftOf(page), r0 = workOf(await recOf(page));
     await openTile(page); await doNow(page);
     must(await page.evaluate(() => !!App.state.review), 'reopened after Finish, the lesson is in review');
     if (await chunkNow(page) !== 'hour') { await page.evaluate(() => { const s = App.state; s.chunkIdx = s.chunks.findIndex(c => c.id === 'hour'); App.remountChunk(); }); await sleep(1500); }
@@ -201,7 +204,7 @@ async function toEnd(fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e
     if (await fr.evaluate(() => App.veil())) { await act(page, fr, '#veilBtn'); await sleep(300); }
     await act(page, fr, '#endBtn'); await sleep(200); await toEnd(fr); await fr.evaluate(() => App.flush()); await sleep(6500);
     must((await page.evaluate(() => window.__subs.length)) === 0, 'in review, Finish files nothing (no end questions sent)');
-    must(JSON.stringify(await recOf(page)) === r0, 'in review, Finish files nothing (her record unchanged)');
+    must(workOf(await recOf(page)) === r0, 'in review, Finish files nothing (her record unchanged)');
     must(await draftOf(page) === d0, 'in review, nothing she does is saved');
 
     /* CONTROL: her draft and the page's copy deleted, no reset: the reopened lesson must not keep her place */
@@ -218,7 +221,7 @@ async function toEnd(fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e
     await sp.type('input[placeholder=Passcode]', 'demo'); await sp.click('[data-action=gate-go]'); await sleep(1500);
     await sp.evaluate(() => { const c = Array.from(document.querySelectorAll('[data-action=select-class]')).find(e => e.getAttribute('data-class') === 'Demo-10A'); if (c) c.click(); }); await sleep(1500);
     await sp.evaluate(() => { const t = Array.from(document.querySelectorAll('[data-action=switch-tab]')).find(e => /Lessons/.test(e.textContent)); if (t) t.click(); }); await sleep(1500);
-    const hasReset = await sp.evaluate(() => { const r = document.querySelector('[data-action=reset-lesson][data-num="8"]'); if (r) r.click(); return !!r; }); await sleep(600);
+    const hasReset = await sp.evaluate(() => { const r = document.querySelector('[data-action=reset-lesson][data-num="8"]'); if (r) r.click(); return !!r; }); await sp.waitForSelector("[data-action=reset-whole]", { timeout: 15000 }); await sp.click("[data-action=reset-whole]"); await sleep(600);
     must(hasReset, 'the staff Lessons tab has Start again for Lesson 8');
     await sp.evaluate(() => { const ok = Array.from(document.querySelectorAll('button')).find(e => /Start it again/.test(e.textContent) && e.offsetParent); if (ok) ok.click(); }); await sleep(2500);
     await sp.close();

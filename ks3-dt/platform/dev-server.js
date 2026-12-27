@@ -89,6 +89,7 @@
     return detailKeys_(addition).some(function (k) { return have.indexOf(k) === -1; });
   }
   function tmin_() { return Math.floor((Date.now() - EPOCH) / 60000); }
+  function tminF_() { return Math.ceil((Date.now() - EPOCH) / 60) / 1000; }
   function tminToDate_(m) { return new Date(EPOCH + m * 60000); }
   function today_() { return Math.floor(tmin_() / 1440); }
   function shuffle_(a) {
@@ -392,6 +393,100 @@
     if (!s.rst[cls]) s.rst[cls] = {};
     return s.rst[cls];
   }
+  /* ---------- rules 413 and 414 (27 Dec 2026): verbatim mirror of Code.gs.template ---------- */
+  function resetAt_(s, cls, numStr, rec) {
+    return Math.max(num_(getResetsD_(s, cls)[numStr]), num_(rec && rec.rs && rec.rs[numStr]));
+  }
+  function resetsFor_(s, cls, rec) {
+    var out = {}, all = getResetsD_(s, cls);
+    Object.keys(all).forEach(function (k) { out[k] = num_(all[k]); });
+    Object.keys((rec && rec.rs) || {}).forEach(function (k) { out[k] = Math.max(num_(out[k]), num_(rec.rs[k])); });
+    return out;
+  }
+  function staleRun_(s, cls, numStr, rec, p) {
+    if (p.rs == null) return false;
+    return num_(p.rs) < resetAt_(s, cls, numStr, rec);
+  }
+  var RESTARTED_ = { ok: false, error: 'restarted' };
+  var TEST_CLASSES_ = ['J1-Test', 'J2-Test', 'J3-Test'];
+  function isTestClass_(cls) { return TEST_CLASSES_.indexOf(str_(cls)) !== -1; }
+  function locksView_(s, cls, man) {
+    var locks = getLocks_(s, cls), out = {};
+    Object.keys(locks).forEach(function (k) { out[k] = { on: num_(locks[k].on), u: num_(locks[k].u) }; });
+    if (isTestClass_(cls)) ((man && man.lessons) || []).forEach(function (le) {
+      if (str_(le.status) !== 'ready') return;
+      var k = str_(le.num);
+      out[k] = { on: 1, u: num_(out[k] && out[k].u) || 1 };
+    });
+    return out;
+  }
+  function resetLessonForD_(s, cls, rsNum, emails) {
+    return yearManifest_(classYear_(s, cls)).catch(function () { return null; }).then(function (man) {
+      var stamp = tminF_(), cleared = 0;
+      (emails ? emails.map(function (e) { return { email: e }; }) : allPupils_(s, cls)).forEach(function (row) {
+        var em = str_(row.email), rec = readPupil_(s, cls, em);
+        if (!rec) return;
+        var had = !!(rec.L && rec.L[rsNum]);
+        if (!emails && !had) return;
+        if (had) {
+          rec.xp = Math.max(0, num_(rec.xp) - num_((rec.L[rsNum] || [])[1]));
+          delete rec.L[rsNum];
+          if (rsNum === '1') rec.cn = '';
+          cleared++;
+        }
+        if (emails) { if (!rec.rs) rec.rs = {}; rec.rs[rsNum] = stamp; }
+        writePupil_(s, cls, em, rec);
+      });
+      if (!emails) getResetsD_(s, cls)[rsNum] = stamp;
+      ((man && man.lessons) || []).forEach(function (le) {
+        if (str_(le.num) !== rsNum) return;
+        var id = str_(le.id), hd = roomHeadD_(s, cls, id);
+        if (emails) {
+          emails.forEach(function (e) { shDel_(s, roomSBaseD_(cls, id), hd.ns, e); });
+          releasePairsD_(s, cls, id, emails);
+          return;
+        }
+        var reg = pairRegD_(s, cls, id);
+        Object.keys(reg.P).forEach(function (pid) { if (s.pch) delete s.pch[pid]; if (s.pbl) delete s.pbl[pid]; });
+        delete s.pairing[plKey_(cls, id)];
+        if (s.pq) delete s.pq[plKey_(cls, id)];
+        shDrop_(s, roomSBaseD_(cls, id), hd.ns);
+        pDel_(s, 'room:' + cls + ':' + id);
+      });
+      return cleared;
+    });
+  }
+  function releasePairsD_(s, cls, lessonId, emails) {
+    var reg = pairRegD_(s, cls, lessonId);
+    reg.solo = reg.solo.filter(function (e) { return emails.indexOf(str_(e)) === -1; });
+    Object.keys(reg.P).forEach(function (pid) {
+      var P = reg.P[pid];
+      if (num_(P.dis)) return;
+      var going = (P.m || []).map(str_).filter(function (e) { return emails.indexOf(e) !== -1 && !pairLeft_(P, e); });
+      if (!going.length) return;
+      if (num_(P.done)) { P.out = (P.out || []).concat(going); return; }
+      P.dis = tmin_() || 1;
+      (P.m || []).map(str_).forEach(function (e) {
+        if (emails.indexOf(e) === -1 && reg.solo.indexOf(e) === -1) reg.solo.push(e);
+      });
+    });
+    var q = pqD_(s, cls, lessonId);
+    q.q = q.q.filter(function (w) { return emails.indexOf(str_(w.e)) === -1; });
+  }
+  function doTestRestart(p) {
+    var s = load_();
+    var cls = realClass_(s, p.classCode);
+    if (!cls) return Promise.resolve({ ok: false, error: 'unknown-class' });
+    if (!isTestClass_(cls)) return Promise.resolve({ ok: false, error: 'not-a-test-class' });
+    var numStr = str_(p.lessonNum || '');
+    if (!numStr) return Promise.resolve({ ok: false, error: 'bad-request' });
+    if (!readPupil_(s, cls, PUPIL_EMAIL)) return Promise.resolve({ ok: false, error: 'not-joined' });
+    return resetLessonForD_(s, cls, numStr, [PUPIL_EMAIL]).then(function (n) {
+      delete userProps_(s, PUPIL_EMAIL).draft[draftKey_(s, cls, numStr)];
+      save_(s);
+      return { ok: true, cleared: num_(n) };
+    });
+  }
   function getLocks_(s, cls) {
     if (!s.locks) s.locks = {};
     if (!s.locks[cls]) s.locks[cls] = {};
@@ -435,6 +530,7 @@
      layers. A pupil who already has a record keeps her access ("never kick
      anyone out"); a re-lock stops anyone NEW from starting. */
   function lessonAccessible_(s, cls, numStr) {
+    if (isTestClass_(cls)) return true;   // rule 413
     var lk = getLocks_(s, cls)[numStr];
     if (!lk || !num_(lk.u)) return false;
     if (num_(lk.on)) return true;
@@ -457,6 +553,7 @@
   function meaningful_(a) { return !!a && (str_(a[3]) !== '' || str_(a[2]) !== '' || num_(a[6]) >= 3 || num_(a[10]) > 0); }
   function absenceFor_(cls, rec, locks, manifest, absDays) {
     var flags = [];
+    if (isTestClass_(cls)) return flags;   // rule 413: nobody is absent from a test class
     var lessons = (manifest && manifest.lessons) || [];
     for (var i = 0; i < lessons.length; i++) {
       var le = lessons[i];
@@ -559,8 +656,7 @@
         team.groups.forEach(function (g) { if (str_(g.id) === str_(rec.g)) gname = str_(g.name); });
         myTeam = { name: gname, teamXp: teamXp, revealed: !!team.reveal, members: team.reveal ? memberNames : null };
       }
-      var locksOut = {};
-      Object.keys(locks).forEach(function (k) { locksOut[k] = { on: num_(locks[k].on), u: num_(locks[k].u) }; });
+      var locksOut = locksView_(s, cls, man);
       return {
         ok: true,
         joined: !!rec,
@@ -572,7 +668,9 @@
         cover: num_(cfg.cover.on),
         absence: absence,
         team: myTeam,
-        resets: getResetsD_(s, cls),
+        resets: resetsFor_(s, cls, rec),
+        now: tminF_(),
+        test: isTestClass_(cls) ? 1 : 0,
         contentVersion: 'dev-preview'
       };
     });
@@ -725,7 +823,7 @@
           hist.threads[entry.thread] = t;
         }
         var rec = readPupil_(s, cls, PUPIL_EMAIL);
-        if (rec) {
+        if (rec && !staleRun_(s, cls, curNum, rec, p)) {
           var a = larr_(rec, curNum);
           a[9] = num_(a[9]) + (outcome.correct ? 1 : 0);
           a[10] = num_(a[10]) + 1;
@@ -837,6 +935,7 @@
     if (!lessonAccessible_(s, cls, numStr)) return Promise.resolve({ ok: false, error: 'locked' });
     var rec = readPupil_(s, cls, PUPIL_EMAIL);
     if (!rec) return Promise.resolve({ ok: false, error: 'not-joined' });
+    if (staleRun_(s, cls, numStr, rec, p)) return Promise.resolve(RESTARTED_);
     var a = larr_(rec, numStr);
     // parity: archived lessons are sealed (ledger lives in the year archive)
     if ((num_(a[7]) & 4) && num_(a[0]) === 2) return Promise.resolve({ ok: true, xp: num_(rec.xp), sealed: true });
@@ -911,6 +1010,7 @@
           var se = p.selfEval || {};
           var rec = readPupil_(s, cls, PUPIL_EMAIL);
           if (!rec) return { ok: false, error: 'not-joined' };
+          if (staleRun_(s, cls, numStr, rec, p)) return RESTARTED_;
           var a = larr_(rec, numStr);
           if (str_(a[3]) !== '') {
             return { ok: true, already: true, right: num_(right), total: num_(exitItems.length), feedback: fb, xp: num_(rec.xp) };
@@ -956,6 +1056,7 @@
         });
         var rec = readPupil_(s, cls, PUPIL_EMAIL);
         if (!rec) return { ok: false, error: 'not-joined' };
+        if (staleRun_(s, cls, numStr, rec, p)) return RESTARTED_;
         var a = larr_(rec, numStr);
         if (detailKeys_(a[2]).indexOf('bl') !== -1 || (num_(a[7]) & 4)) return { ok: true, already: true };
         a[2] = mergeDetail_(a[2], 'bl=' + right + '/' + ids.length + '|' + chosen);
@@ -1144,6 +1245,7 @@
     var numStr = str_(p.lessonNum || '');
     var rec = readPupil_(s, cls, PUPIL_EMAIL);
     if (!rec) return Promise.resolve({ ok: false, error: 'not-joined' });
+    if (staleRun_(s, cls, numStr, rec, p)) return Promise.resolve(RESTARTED_);
     var a = larr_(rec, numStr);
     a[7] = num_(a[7]) | 2;
     a[5] = tmin_();
@@ -1279,46 +1381,30 @@
        stamp is needed rather than a straight delete */
     if (sub === 'resetLesson') {
       if (!cls) return Promise.resolve({ ok: false, error: 'unknown-class' });
+      if (!canManageClass_(s, cls)) return Promise.resolve({ ok: false, error: 'not-owner' });
       var rsNum = str_(p.lessonNum);
       if (!rsNum) return Promise.resolve({ ok: false, error: 'bad-request' });
-      var rsOne = str_(p.email || '').toLowerCase();
-      var rsCleared = 0;
-      var rsList = rsOne ? [{ email: rsOne }] : allPupils_(s, cls);
-      rsList.forEach(function (row) {
-        var rec2 = readPupil_(s, cls, str_(row.email));
-        if (!rec2 || !rec2.L || !rec2.L[rsNum]) return;
-        var rsXp = num_((rec2.L[rsNum] || [])[1]);
-        delete rec2.L[rsNum];
-        rec2.xp = Math.max(0, num_(rec2.xp) - rsXp);
-        writePupil_(s, cls, str_(row.email), rec2);
-        rsCleared++;
+      var rsList = null;
+      if (p.emails != null || p.email) {
+        rsList = [];
+        [].concat(p.emails || [], p.email || []).forEach(function (e) {
+          e = str_(e).trim().toLowerCase();
+          if (e && rsList.indexOf(e) === -1 && readPupil_(s, cls, e)) rsList.push(e);
+        });
+        if (!rsList.length) return Promise.resolve({ ok: false, error: 'no-pupils' });
+      }
+      return resetLessonForD_(s, cls, rsNum, rsList).then(function (n) {
+        save_(s);
+        return { ok: true, cleared: num_(n) };
       });
-      var rsAll = getResetsD_(s, cls);
-      rsAll[rsNum] = tmin_();
-      if (!s.rst) s.rst = {};
-      s.rst[cls] = rsAll;
-      if (s.pairing) Object.keys(s.pairing).forEach(function (k) { if (k.indexOf(cls + ':') === 0) delete s.pairing[k]; });
-      if (s.pq) Object.keys(s.pq).forEach(function (k) { if (k.indexOf(cls + ':') === 0) delete s.pq[k]; });
-      /* section 15: a whole-class Start again drops the lesson's room store; a
-         Start again on ONE pupil removes her room and leaves the rest standing */
-      Object.keys(props_(s)).forEach(function (k) {
-        if (k.indexOf('room:' + cls + ':') !== 0) return;
-        var rsLessonId = k.slice(('room:' + cls + ':').length);
-        var rsHd = roomHeadD_(s, cls, rsLessonId);
-        if (rsOne) { shDel_(s, roomSBaseD_(cls, rsLessonId), rsHd.ns, rsOne); return; }
-        shDrop_(s, roomSBaseD_(cls, rsLessonId), rsHd.ns);
-        pDel_(s, k);
-      });
-      save_(s);
-      return Promise.resolve({ ok: true, cleared: num_(rsCleared) });
     }
 
     if (sub === 'locks') {
       if (!cls) return Promise.resolve({ ok: false, error: 'unknown-class' });
-      var lk = getLocks_(s, cls);
-      var out = {};
-      Object.keys(lk).forEach(function (k) { out[k] = { on: num_(lk[k].on), u: num_(lk[k].u) }; });
-      return Promise.resolve({ ok: true, locks: out, year: str_(classYear_(s, cls)) });
+      return yearManifest_(classYear_(s, cls)).catch(function () { return null; }).then(function (lkMan) {
+        return { ok: true, locks: locksView_(s, cls, lkMan), year: str_(classYear_(s, cls)),
+          test: isTestClass_(cls) ? 1 : 0, manage: canManageClass_(s, cls) ? 1 : 0 };
+      });
     }
 
     if (sub === 'dashboard') {
@@ -1340,8 +1426,7 @@
           };
         });
         rows.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
-        var locksOut2 = {};
-        Object.keys(locks2).forEach(function (k) { locksOut2[k] = { on: num_(locks2[k].on), u: num_(locks2[k].u) }; });
+        var locksOut2 = locksView_(s, cls, man2);
         return {
           ok: true, year: str_(year2), rows: rows, locks: locksOut2,
           cfg: { lb: cfg2.lb, absDays: num_(cfg2.absDays), cover: num_(cfg2.cover.on), coverLesson: str_(cfg2.cover.lesson), pairing: { on: num_(cfg2.pairing.on) }, tn: { mode: str_(cfg2.tn.mode) } },
@@ -1571,7 +1656,7 @@
         var plAssigned = {};
         var pairsOut = Object.keys(plReg.P).map(function (pid) {
           var P = plReg.P[pid];
-          if (!num_(P.dis)) (P.m || []).forEach(function (e) { plAssigned[str_(e)] = 1; });
+          if (!num_(P.dis)) (P.m || []).forEach(function (e) { if (!pairLeft_(P, str_(e))) plAssigned[str_(e)] = 1; });
           var ch = chD_(s, pid);
           var msgs = 0, lastMsg = '';
           (ch.ev || []).forEach(function (e2) {
@@ -1885,17 +1970,24 @@
   /* AUDIT FIX C-11: mirrors Code.gs.template. pairAnyD_ still finds a pair the
      teacher has dissolved (the channel poll needs it, to TELL her); pairOfD_
      skips dissolved pairs so she is free to run solo / be re-matched. */
-  function pairAnyD_(reg, email) {
-    var pids = Object.keys(reg.P);
+  function pairLeft_(P, email) { return (P.out || []).indexOf(email) !== -1; }
+  function pairAnyD_(reg, email, pid) {
+    var pids = Object.keys(reg.P), old = null, live = null;
     for (var i = 0; i < pids.length; i++) {
-      var m = reg.P[pids[i]].m || [];
-      for (var j = 0; j < m.length; j++) if (str_(m[j]) === email) return { pid: pids[i], mi: j };
+      var P = reg.P[pids[i]], m = P.m || [];
+      for (var j = 0; j < m.length; j++) {
+        if (str_(m[j]) !== email) continue;
+        var hit = { pid: pids[i], mi: j };
+        if (pid && pids[i] === pid) return hit;
+        if (num_(P.dis) || pairLeft_(P, email)) old = old || hit;
+        else live = live || hit;
+      }
     }
-    return null;
+    return live || old;
   }
   function pairOfD_(reg, email) {
     var hit = pairAnyD_(reg, email);
-    if (hit && num_(reg.P[hit.pid].dis)) return null;
+    if (hit && (num_(reg.P[hit.pid].dis) || pairLeft_(reg.P[hit.pid], email))) return null;
     return hit;
   }
   function presentOnD_(s, cls, numStr) {
@@ -1974,7 +2066,7 @@
       var assigned = {};
       Object.keys(reg.P).forEach(function (pid) {
         if (num_(reg.P[pid].dis)) return;   // dissolved (C-11): free again
-        (reg.P[pid].m || []).forEach(function (e) { assigned[str_(e)] = 1; });
+        (reg.P[pid].m || []).forEach(function (e) { if (!pairLeft_(reg.P[pid], str_(e))) assigned[str_(e)] = 1; });
       });
       reg.solo.forEach(function (e) { assigned[str_(e)] = 1; });
       var expected = {};
@@ -2313,7 +2405,7 @@
     if (!cls) return Promise.resolve({ ok: false, error: 'unknown-class' });
     var lessonId = str_(p.lessonId);
     var reg = pairRegD_(s, cls, lessonId);
-    var hit = pairAnyD_(reg, PUPIL_EMAIL);   // C-11: a dissolved pair must still answer
+    var hit = pairAnyD_(reg, PUPIL_EMAIL, str_(p.pid));   // C-11: a dissolved pair must still answer
     if (!hit || str_(hit.pid) !== str_(p.pid)) return Promise.resolve({ ok: false, error: 'not-your-pair' });
     if (num_(reg.P[hit.pid].dis)) {
       return Promise.resolve({ ok: true, dis: 1, seq: num_(p.since), ev: [], live: [], done: 0, rv: 0 });
@@ -2802,6 +2894,7 @@
       case 'submitExit': return doSubmitExit(p);
       case 'submitBaseline': return doSubmitBaseline(p);
       case 'catchup': return doCatchup(p);
+      case 'testRestart': return doTestRestart(p);
       case 'setKit': return doSetKit(p);
       case 'driveCheck': return doDriveCheck(p);
       case 'artifactCheck': return doArtifactCheck(p);

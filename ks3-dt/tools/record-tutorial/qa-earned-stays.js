@@ -54,7 +54,8 @@ const prev = fs.readFileSync(path.join(ROOT, 'ks3-dt/platform/dev-server.js'), '
     name + ': the kit gate uses everXp_, not the current total');
 });
 /* the reset must deduct xp and must NOT touch mx */
-const rs = prod.slice(prod.indexOf("if (sub === 'resetLesson')"), prod.indexOf("if (sub === 'resetLesson')") + 1400);
+const rsAt = prod.indexOf('function resetLessonFor_(');
+const rs = rsAt < 0 ? '' : prod.slice(rsAt, prod.indexOf('\n}', rsAt));
 check(/rsRec\.xp = Math\.max\(0, num_\(rsRec\.xp\) - rsXp\)/.test(rs),
   'resetLesson still DEDUCTS the lesson XP - the total tells the truth');
 check(!/rsRec\.mx/.test(rs), 'and it never writes `mx`, so what she unlocked stays unlocked');

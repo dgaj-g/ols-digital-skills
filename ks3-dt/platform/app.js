@@ -73,16 +73,100 @@
     }
     var isSave = SAVE_ACTIONS[action] === 1;
     if (isSave) App.saveStatus('saving');
+    stampRun(action, params);
     var p = Object.assign({ action: action, classCode: App.state.classCode }, params || {});
     return _T.call(p).then(function (r) {
       // green only when THIS write succeeded and nothing is still queued
       if (isSave && r && r.ok && outboxRead().length === 0 && !pendingDraft) App.saveStatus('saved');
+      if (r && r.error === 'restarted') onRestarted(params || {});
       return r;
     }).catch(function (err) {
       console.error('[App.call ' + action + ']', err);
       return { ok: false, error: 'transport', message: String(err && err.message || err) };
     });
   };
+
+  /* ---------------- which run a save belongs to (rules 413 and 414, 27 Dec 2026)
+     A lesson can go back to the start while a pupil is still in it, or while a
+     save from her last visit is still queued on this computer. Every save says
+     which run it was made in (rs = the reset stamp in force when she opened the
+     lesson), so the server can turn away work from a run that has been wiped. */
+  var RUN_ACTIONS = { saveEvent: 1, submitExit: 1, submitBaseline: 1, catchup: 1, recapAnswer: 1 };
+  var goneRuns = {};       // lesson number -> the last run the server said was wiped
+  var restartSeen = {};    // lesson number -> this computer's time when we were told
+  function clientMinF_() { return (Date.now() - 1767225600000) / 60000; }
+  function openLessonIs(p) {
+    var le = App.state.lessonEntry;
+    return !!(le && p && (p.lessonNum != null ? String(p.lessonNum) === String(le.num) : p.lessonId === le.id));
+  }
+  function stampRun(action, p) {
+    if (RUN_ACTIONS[action] === 1 && p && p.rs == null && openLessonIs(p)) p.rs = Number(App.state.runAt || 0);
+  }
+  function stampDraft(lessonNum, draft) {
+    if (draft && typeof draft === 'object' && openLessonIs({ lessonNum: lessonNum })) draft.r = Number(App.state.runAt || 0);
+  }
+  function entryFor(p) {
+    var hit = null;
+    ((App.state.man && App.state.man.lessons) || []).forEach(function (l) {
+      if (p.lessonNum != null ? String(l.num) === String(p.lessonNum) : l.id === p.lessonId) hit = l;
+    });
+    return hit;
+  }
+  function lessonName(le) { return le && !le.side ? 'Lesson ' + le.num : 'This side quest'; }
+  /* The words are content's (content/themes.json restartWords); {lesson} is the
+     lesson's name. The words in the code are only the fallback. */
+  function restartWords() { return (App.state.kit || {}).restartWords || {}; }
+  function withName(line, name) { return line.replace('{lesson}', name); }
+  function runKey() { return 'ks3dt-runs:' + (App.state.email || '_pending') + ':' + (App.state.classCode || ''); }
+  /* The server's stamps, turned into this computer's own time. Resume points kept
+     on this computer carry its clock, and a school PC's clock can be minutes out.
+     Each stamp is turned once, the first time it is seen, and remembered. */
+  function readResets(r) {
+    var s = App.state, raw = r.resets || {}, seen = {}, out = {}, keep = {};
+    try { seen = JSON.parse(localStorage.getItem(runKey()) || '{}') || {}; } catch (e) {}
+    Object.keys(raw).forEach(function (num) {
+      var at = Number(raw[num] || 0);
+      if (!at) return;
+      var e = seen[num];
+      if (!e || Number(e.s) !== at) e = { s: at, at: r.now == null ? at : at + (clientMinF_() - Number(r.now)) };
+      if (restartSeen[num]) e.at = Math.max(Number(e.at), restartSeen[num]);
+      out[num] = Number(e.at); keep[num] = e;
+    });
+    restartSeen = {};
+    try { localStorage.setItem(runKey(), JSON.stringify(keep)); } catch (e2) {}
+    s.runStamps = raw;
+    s.resets = out;
+  }
+  /* Drop everything this page still holds from a wiped run: the waiting draft, the
+     remembered resume point and the queued saves (never one already on its way). */
+  function forgetRun(le) {
+    var num = String(le.num);
+    if (pendingDraft && pendingDraft.lessonNum === num) { pendingDraft = null; clearTimeout(draftTimer); draftTimer = null; draftFirstAt = 0; }
+    delete draftMemo[memoKey(num)];
+    outboxWrite(outboxRead().filter(function (e, i) {
+      var p = e.params || {};
+      return (i === 0 && flushing) || RUN_ACTIONS[e.action] !== 1 || !(String(p.lessonNum) === num || p.lessonId === le.id);
+    }));
+    updateOutboxDot();
+  }
+  function onRestarted(p) {
+    var le = entryFor(p), s = App.state;
+    if (!le) return;
+    var num = String(le.num), run = Number(p.rs || 0);
+    if (goneRuns[num] != null && goneRuns[num] >= run) return;   // already dealt with
+    goneRuns[num] = run;
+    var inIt = !!s.lesson && s.lessonEntry && String(s.lessonEntry.num) === num;
+    if (inIt && Number(s.runAt || 0) !== run) return;            // she has begun the new run
+    restartSeen[num] = clientMinF_();
+    forgetRun(le);
+    if (inIt) {
+      s.pendingMin = 0;
+      App.toast(withName(restartWords().gone || '{lesson} has been put back to the start by your teacher. Click it to begin.', lessonName(le)), 7000);
+      guardToHub();
+    } else if (!s.lesson && $('#hub') && !$('#hub').hidden) {
+      App.refreshState().then(function (ok) { if (ok && !App.state.lesson && !$('#hub').hidden) renderHub(); });
+    }
+  }
 
   /* ---------------- save-resilience outbox (red team #4) ---------------------
      Critical writes queue here; flushed with backoff; cleared only on server ok. */
@@ -101,6 +185,12 @@
   var PERMANENT_ERRORS = { 'store-full': 1, 'sealed': 1, 'unknown-class': 1, 'not-joined': 1, 'bad-request': 1 };
   var flushing = false, backoff = 1000, lostWrite = false;
   App.enqueue = function (action, params) {
+    stampRun(action, params);
+    /* work from a run that has been wiped is not wanted: never queue it */
+    if (RUN_ACTIONS[action] === 1 && params && params.rs != null) {
+      var gone = entryFor(params);
+      if (gone && goneRuns[String(gone.num)] != null && Number(params.rs) <= goneRuns[String(gone.num)]) { updateOutboxDot(); return; }
+    }
     var q = outboxRead();
     q.push({ action: action, params: params, t: Date.now() });
     outboxWrite(q);
@@ -126,6 +216,12 @@
             if (ok && !App.state.lesson && !$('#hub').hidden) renderHub();
           });
         }
+        App.flushOutbox();
+      } else if (r && r.error === 'restarted') {
+        /* the lesson went back to the start after this was saved: let it go
+           quietly, it is not lost work (onRestarted has told her if need be) */
+        var qr = outboxRead(); qr.shift(); outboxWrite(qr);
+        backoff = 1000;
         App.flushOutbox();
       } else if (r && r.error && PERMANENT_ERRORS[r.error] === 1) {
         // definitive server rejection: retrying can never succeed - drop it
@@ -196,6 +292,7 @@
      outbox if it fails (only the outbox itself decides what is permanent). */
   App.sendSave = function (payload) {
     payload = payload || {};
+    stampDraft(payload.lessonNum, payload.draft);
     if (payload.draft != null) { dropStaleDrafts(String(payload.lessonNum)); rememberDraft(payload.lessonNum, payload.draft); }
     return App.call('saveEvent', payload).then(function (r) {
       if (!r || !r.ok) App.enqueue('saveEvent', payload);
@@ -205,6 +302,7 @@
   App.queueDraft = function (lessonNum, draft) {
     lessonNum = String(lessonNum);
     if (pendingDraft && pendingDraft.lessonNum !== lessonNum) App.flushDraft();
+    stampDraft(lessonNum, draft);
     pendingDraft = { lessonNum: lessonNum, draft: draft };
     rememberDraft(lessonNum, draft);
     var now = Date.now();
@@ -763,7 +861,8 @@
       s.me = r.me; s.locks = r.locks || {}; s.lb = r.lb; s.team = r.team;
       s.pairing = Number(r.pairing == null ? 1 : r.pairing);
       s.absence = r.absence || []; s.year = r.year || 'j1';
-      s.resets = r.resets || {};   // teacher "start this lesson again" stamps
+      readResets(r);               // "start this lesson again" stamps, class and pupil
+      s.test = Number(r.test || 0); // a test class: every lesson open, and a restart button
       s.contentVersion = String(r.contentVersion || 'v0');
       s.xp = r.me ? Number(r.me.xp || 0) : 0;
       s.codename = r.me ? String(r.me.cn || '') : '';
@@ -1850,9 +1949,48 @@
       sec.className = 'block';
       sec.innerHTML = '<h2 class="block-name" style="--blk:' + esc(blk.meta.color) + '">' + esc(blk.meta.name) + '</h2><div class="tiles"></div>';
       var tiles = sec.querySelector('.tiles');
-      blk.lessons.forEach(function (le) { tiles.appendChild(tile(le, blk.meta)); });
+      blk.lessons.forEach(function (le) { tiles.appendChild(tile(le, blk.meta)); var rb = restartButton(le); if (rb) tiles.appendChild(rb); });
       board.appendChild(sec);
     });
+  }
+
+  /* Rule 413: in a test class the test pupil sends a lesson back to the start from
+     the hub. The server refuses it in every other class; the button is only drawn here. */
+  function restartButton(le) {
+    var s = App.state;
+    if (Number(s.test) !== 1 || !(s.me && s.me.L && s.me.L[String(le.num)])) return null;
+    var name = le.side ? 'this side quest' : 'Lesson ' + le.num;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tile-restart';
+    b.setAttribute('data-num', String(le.num));
+    var words = restartWords();
+    var label = withName(words.button || 'Start {lesson} again', name);
+    b.textContent = label;
+    b.onclick = function () {
+      App.confirm(label + '?', withName(words.clear || 'Everything you did in {lesson} will be cleared. You will begin at its first screen.', name), words.yes || 'Start it again', function (yes) {
+        if (!yes) return;
+        b.disabled = true;
+        b.classList.add('is-busy');
+        b.textContent = withName(words.busy || 'Clearing {lesson}…', name);
+        App.call('testRestart', { lessonNum: String(le.num) }).then(function (r) {
+          if (!r || !r.ok) {
+            b.disabled = false; b.classList.remove('is-busy');
+            b.textContent = label;
+            App.toast(words.failed || 'That did not work. Click the button again.', 5000);
+            return;
+          }
+          restartSeen[String(le.num)] = clientMinF_();
+          forgetRun(le);
+          App.refreshState().then(function () {
+            if (App.state.lesson || $('#hub').hidden) return;
+            renderHub();
+            App.toast(withName(words.back || '{lesson} is back at the start. Click it to begin.', lessonName(le)), 4000);
+          });
+        });
+      });
+    };
+    return b;
   }
 
   function tile(le, blockMeta) {
@@ -1908,6 +2046,7 @@
       guardDone();
       App.state.lesson = lesson;
       App.state.lessonEntry = le;
+      App.state.runAt = Number((App.state.runStamps || {})[String(le.num)] || 0);
       /* rule 97: pull this lesson's answer key in the background so every tap
          marks on this machine. Nothing waits on it - a tap that wins the race
          simply falls back to the server for that one answer. */
@@ -1947,7 +2086,10 @@
            pupil's own machine - and the stale draft is thrown away rather than
            left to resurrect on the next save. */
         var rstAt = Number((App.state.resets || {})[String(le.num)] || 0);
-        if (rstAt && Number((App.state.draft || {}).t || 0) < rstAt) {
+        /* 27 Dec 2026: a draft now carries the run it was made in (r), so this no
+           longer rests on her clock; one from before that is still judged by time */
+        var dr = App.state.draft || {};
+        if (rstAt && (dr.r == null ? Number(dr.t || 0) < Math.floor(rstAt) : Number(dr.r) < App.state.runAt)) {
           App.state.draft = {};
           if (!App.state.draftUnavailable) App.sendSave({ lessonNum: String(le.num), draft: { t: clientTmin_() } });
         }
@@ -2285,7 +2427,8 @@
     if (global.PairKit) global.PairKit.stop();
     var wasCatchup = s.catchup;
     var num = String(s.lessonEntry.num);
-    if (wasCatchup) App.call('catchup', { lessonNum: num }).then(function (r) { if (!r || !r.ok) App.enqueue('catchup', { lessonNum: num }); });
+    var caught = { lessonNum: num };
+    if (wasCatchup) App.call('catchup', caught).then(function (r) { if (!r || !r.ok) App.enqueue('catchup', caught); });
     var ov = document.createElement('div');
     ov.className = 'badge-pop show';
     ov.innerHTML = '<div class="badge-pop-card finish">' +
@@ -2357,6 +2500,7 @@
             App.state.lessonFiled = true;
             if (r.xp != null) { App.state.xp = Number(r.xp); syncXp(); }
             onDone(r);
+          } else if (r && r.error === 'restarted') { return;   // onRestarted takes her to the hub
           } else if (attempts < 3) setTimeout(go, 1200 * attempts);
           else { App.enqueue('submitExit', payload); onDone(null); }
         });

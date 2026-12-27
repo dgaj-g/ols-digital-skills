@@ -21,8 +21,8 @@ const WANT = {
   'hour/game/own6.js': 'f87c4ad363e057bcaddc03af5c00190a010f01a7611ead2057339990f4c92c91',   /* changed on the platform: two result lines were not true at a score of 0 (the design's file was 8d1de8acdf9164644ceb4c45ca6a32a285edfb2ff689742817cbd42ec13a37a0) */   /* and 26 Dec: a count of one now reads "1 second", "1 point", "1 photo" */
   /* play.js: one change made in the build, 26 Dec: opening Stuck? Show me no longer drops the thing she has picked for a cable
      (the design's file was 0a1f10c6c73e4da6af5adfa5ee9f9ac1b91867f09c1cf86895f62fae6da606ac) */
-  'hour/game/play.js': '323d4a4e62b0cf912e1c6cc46b0e3ef91c6885d18b5c1946714e816c08b2e829',   /* changed on the platform, 26 Dec: a count of one now reads "1 second", "1 point", "1 photo" (the design's file was 96f137ade9a5905b18f39669d6bf6f61c420eae8d6bb133998266d5073fb95e4) */
-  'hour/game/room.js': 'd65387b00a5e5002cced23dea595ec7160c79de68af496529c8e6f6ed5f29f66',
+  'hour/game/play.js': '6090fc4d76814e94f8671885441ab21dd13582956677aa7ba32684545917bea9',   /* changed on the platform, 26 Dec: a count of one now reads "1 second", "1 point", "1 photo" (the design's file was 96f137ade9a5905b18f39669d6bf6f61c420eae8d6bb133998266d5073fb95e4) */   /* and 27 Dec: it tells the room when Nan is home too early */
+  'hour/game/room.js': '303a9d96d91a2bfe191f61c2f630f0638515742129f7ef81eb1291055190da1f',   /* changed on the platform, 27 Dec: a pupil who lost because Nan got home first still saw "My best birthday ever!" and confetti; now Nan says "Nothing is ready!" (the design's file was d65387b00a5e5002cced23dea595ec7160c79de68af496529c8e6f6ed5f29f66) */
   'hour/game/rules.js': 'a0d8e89ac44c287cfb8e3dbe0d2c3acabc3541b395d1b984e313e4a094b02bd4',
   'hour/game/signs.js': '66cb7dac0ee275af84a1a9e416cacf3774aeee48b81fbc344f4c29e299a0ef35',
   'hour/game/signsview.js': 'aead9ea014787c147672b10cebc98ed388750fb6f765ebdc6e9ccaf3338d2a9d',   /* changed on the platform, 27 Dec: the help label no longer covers Nan's crosses, and a count of one now reads "1 second", "1 point", "1 photo" (the design's file was 999a23465f94f28f0be840d5526f9775db5a66ca95a4ba0961173de73078472f) */

@@ -241,7 +241,7 @@ function staticHalf() {
     'the unverifiable promise no longer reports success on its own');
 
   section('I. LESSONS TAB VISIBILITY (DFM 108)');
-  check(/setPane\('<p class="staff-status" id="lock-status"><\/p>' \+\s*'<div class="lock-grid">/.test(staff),
+  check(/'<p class="staff-status" id="lock-status"><\/p>' \+\s*'<div class="lock-grid">/.test(staff),
     'the status line renders ABOVE the 18-cell grid, not below it');
   check(/App\.toast\(lockNotice/.test(staff), 'and the confirmation also rides on a toast that cannot scroll off');
   /* "tap" -> "click" in the 4 Aug sweep (DFM 150): she has a mouse, and so does

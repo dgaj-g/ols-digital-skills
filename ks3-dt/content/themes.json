@@ -1148,5 +1148,15 @@
   "lost": "The page did not load.",
   "safe": "Your work is safe. Click Try again.",
   "tell": "If it still does not load, tell your teacher."
+ },
+ "restartWordsNote": "What a pupil reads when a lesson goes back to the start: the restart button in the three test classes, and the message when a teacher clears a lesson she is in. {lesson} becomes the lesson's name. app.js keeps the same words only as a fallback.",
+ "restartWords": {
+  "gone": "{lesson} has been put back to the start by your teacher. Click it to begin.",
+  "button": "Start {lesson} again",
+  "clear": "Everything you did in {lesson} will be cleared. You will begin at its first screen.",
+  "yes": "Start it again",
+  "busy": "Clearing {lesson}…",
+  "failed": "That did not work. Click the button again.",
+  "back": "{lesson} is back at the start. Click it to begin."
  }
 }

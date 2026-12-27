@@ -240,6 +240,7 @@ window.OLS_TRANSPORT = {
         case 'submitExit':     g.apiSubmitExit(p); break;
         case 'submitBaseline': g.apiSubmitBaseline(p); break;
         case 'catchup':        g.apiCatchup(p); break;
+        case 'testRestart':    g.apiTestRestart(p); break;
         case 'setKit':         g.apiSetKit(p); break;
         case 'driveCheck':     g.apiDriveCheck(p); break;
         case 'artifactCheck':  g.apiArtifactCheck(p); break;
