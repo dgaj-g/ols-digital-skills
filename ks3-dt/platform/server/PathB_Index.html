@@ -5274,7 +5274,7 @@ window.OLS_TRANSPORT = {
     forgetRun(le);
     if (inIt) {
       s.pendingMin = 0;
-      App.toast(withName(restartWords().gone || '{lesson} has gone back to the start. Open it again to begin.', lessonName(le)), 7000);
+      App.toast(withName(restartWords().gone || '{lesson} has been put back to the start by your teacher. Click it to begin.', lessonName(le)), 7000);
       guardToHub();
     } else if (!s.lesson && $('#hub') && !$('#hub').hidden) {
       App.refreshState().then(function (ok) { if (ok && !App.state.lesson && !$('#hub').hidden) renderHub(); });
@@ -7081,7 +7081,7 @@ window.OLS_TRANSPORT = {
     var label = withName(words.button || 'Start {lesson} again', name);
     b.textContent = label;
     b.onclick = function () {
-      App.confirm(label + '?', withName(words.clear || 'Everything you did in {lesson} is cleared. You begin at its first screen.', name), words.yes || 'Start it again', function (yes) {
+      App.confirm(label + '?', withName(words.clear || 'Everything you did in {lesson} will be cleared. You will begin at its first screen.', name), words.yes || 'Start it again', function (yes) {
         if (!yes) return;
         b.disabled = true;
         b.classList.add('is-busy');
@@ -7090,7 +7090,7 @@ window.OLS_TRANSPORT = {
           if (!r || !r.ok) {
             b.disabled = false; b.classList.remove('is-busy');
             b.textContent = label;
-            App.toast(words.failed || 'That did not go through. Click the button again.', 5000);
+            App.toast(words.failed || 'That did not work. Click the button again.', 5000);
             return;
           }
           restartSeen[String(le.num)] = clientMinF_();
@@ -7098,7 +7098,7 @@ window.OLS_TRANSPORT = {
           App.refreshState().then(function () {
             if (App.state.lesson || $('#hub').hidden) return;
             renderHub();
-            App.toast(withName(words.back || '{lesson} is back at the start.', lessonName(le)), 4000);
+            App.toast(withName(words.back || '{lesson} is back at the start. Click it to begin.', lessonName(le)), 4000);
           });
         });
       });
