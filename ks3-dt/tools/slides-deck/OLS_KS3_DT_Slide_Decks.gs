@@ -5829,6 +5829,155 @@ var DECKS = {
     ]
    }
   ]
+ },
+ "j3-11": {
+  "id": "j3-11.deck",
+  "lesson": "j3-11",
+  "driveFileId": "",
+  "year": "j3",
+  "theme": {
+   "id": "paper-hall",
+   "name": "Paper Hall",
+   "ground": "#F6EAD2",
+   "panel": "#FFFDF8",
+   "accent": "#B23A1E",
+   "accent2": "#1F5E8C",
+   "text": "#22303A",
+   "dim": "#54606A",
+   "display": "Nunito",
+   "body": "Nunito"
+  },
+  "deckName": "KS3 DT · J3 Lesson 11 — Prototype Sprint (Teacher Deck)",
+  "sections": [
+   {
+    "id": "opening",
+    "chunk": "hour-first",
+    "slides": [
+     {
+      "kind": "title",
+      "bg": "title",
+      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+      "heading": "Prototype Sprint",
+      "sub": "You build a working prototype and test it against what the client actually asked for.",
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens inside a cardboard box. Each pupil is hiding in it and pretending to be a machine. They have 45 seconds to fool seven people. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Today: building a prototype",
+      "bullets": [
+       "A prototype is an early version, made to find out what works.",
+       "You try it on real people, watch what goes wrong, and change it.",
+       "You never have time for everything, so you build what people need first."
+      ],
+      "notes": "WHEN: once most of the class has finished the first game.\n\nSAY: you have just pretended to be a machine. Some real design teams do that too. A hidden person does the machine's job, so they can test the idea before they build it.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "How the hour runs",
+      "bullets": [
+       "Hide in the box, then five warm-up questions.",
+       "One evening at the chess club, in four parts.",
+       "Then eleven more games, in any order.",
+       "Last, five end questions."
+      ],
+      "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: the club shuts for good at nine o'clock tonight unless its members can use the machine. If you are stuck, click Stuck? Show me. It shows you what to do."
+     }
+    ]
+   },
+   {
+    "id": "parts",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Hiding · watch people use it",
+      "bullets": [
+       "A person can do the machine's job by hand, before the real one is built.",
+       "Watch what people do. Do not only ask them if they like it.",
+       "What goes wrong tells you what to change."
+      ],
+      "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are playing the hiding game.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: crawl with the arrow keys and use your hands with the space bar. When the villain is close, stay still. When the floor slopes, hold the space bar to hang on.\n\nTHE EXAMPLE: use a swimming pool, not the chess club. The pool wants a ticket machine. A helper hides behind a cardboard machine with buttons drawn on it, and passes out the tickets. Ask the class what the staff can find out by watching. The answer is which buttons people cannot find, before any money is spent on a real machine.",
+      "shot": "proto-hide"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Cutting · change it and try again",
+      "bullets": [
+       "Change one thing, then try it again.",
+       "A change to cardboard takes seconds.",
+       "The same change to a finished machine costs time and money."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Hiding.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: cut where the hand is, and no bigger than you need. Too many big holes make the box fall down.\n\nTHE EXAMPLE: at the swimming pool, a child in a wheelchair cannot reach the ticket slot. The helper moves the cardboard slot down and the child tries again.",
+      "shot": "proto-cut"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "The corridor · what do people need?",
+      "bullets": [
+       "Build what somebody needs first.",
+       "The rest can wait. It is not thrown away.",
+       "Extras that nobody needs use up your time. This is called scope creep."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Cutting.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: before you catch something, ask who needs it. If nobody does, dodge it.\n\nTHE EXAMPLE: the swimming pool needs a machine that sells tickets. Somebody wants it to play whale songs. Ask the class who needs the whale songs. The answer is nobody, so the tickets come first.\n\nAT THE START OF THE CORRIDOR: pupils make a poster, and then the club has to move to another room. They see that a flat copy cannot be changed, and that the design file can.",
+      "shot": "proto-corridor"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Club night · which file?",
+      "bullets": [
+       "A design file keeps every part separate, so you can change it.",
+       "A PNG is one flat picture. Everybody can open it, but nobody can move its parts.",
+       "Before you send a file, ask what the other person needs to do with it."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished The corridor.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: everybody has a box now, and every box has the holes that you cut. The villain is hiding in one of them. Watch what each box does, not what it looks like. At the end, Gerry asks you to build the real one.\n\nTHE EXAMPLE: the swimming pool wants its poster on the website. People only have to look at it, so a PNG is fine. Do not say which file the builders need, because the game asks that.",
+      "shot": "proto-club"
+     }
+    ]
+   },
+   {
+    "id": "more",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "More to try",
+      "bullets": [
+       "The biscuit tin · The knight’s jump · Flick chess · The poster on the bus",
+       "Spinning plates · Hands off! · Ask Gerry · Eighteen hands",
+       "The corridor again · One more look · Keep the lid down",
+       "Choose any, in any order. You can go to the end questions at any time."
+      ],
+      "notes": "WHERE THE CLASS IS: the fastest pupils have finished Club night. Leave this slide up while the rest of the class finishes.\n\nSAY: choose any game from the list. Each one has three stars to win, and it gets harder after a good score.\n\nTHE ELEVEN GAMES:\n1. The biscuit tin. Creep up while the villain hums. Freeze when the humming stops.\n2. The knight’s jump. Jump like a knight. Beat the broom.\n3. Flick chess. Flick the villain's pieces off. The villain does not wait for a turn.\n4. The poster on the bus. The bus drives past. Draw where each part of the poster was.\n5. Spinning plates. Keep up what people need. Let the rest fall.\n6. Hands off! Print your poster before the villain spoils it.\n7. Ask Gerry. You cannot see. Ring the bell, and he points the way.\n8. Eighteen hands. Cut holes and save the cardboard.\n9. The corridor again. Beat the villain to the stage.\n10. One more look. They turn the box and shake it. Hold on for 75 seconds.\n11. Keep the lid down. Fool all seven in 45 seconds.",
+      "shot": "proto-more"
+     }
+    ]
+   },
+   {
+    "id": "closer",
+    "chunk": "exit",
+    "slides": [
+     {
+      "kind": "closer",
+      "bg": "closer",
+      "heading": "Before the bell",
+      "sub": "See you in a fortnight.",
+      "bullets": [
+       "Click Go to the end questions now. It is at the top of the screen.",
+       "Answer the five questions. Then say how it went and if you enjoyed it.",
+       "Your best scores are saved."
+      ],
+      "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone, click Go to the end questions now, even if you are in the middle of a game. Your best scores are saved.\n\nTHEN: once the class has finished the questions, ask one pupil what the cardboard box showed the club. The answer is which holes were in the wrong place. Ask another pupil for an extra that nobody needed."
+     }
+    ]
+   }
+  ]
  }
 };
 var CONSENT = {
@@ -6514,6 +6663,7 @@ function createJ3Lesson7Deck() { return createDeck_('j3-07'); }
 function createJ3Lesson8Deck() { return createDeck_('j3-08'); }
 function createJ3Lesson9Deck() { return createDeck_('j3-09'); }
 function createJ3Lesson10Deck() { return createDeck_('j3-10'); }
+function createJ3Lesson11Deck() { return createDeck_('j3-11'); }
 
 function rebuildLesson1Deck() { return rebuildDeck_('j1-01'); }
 function rebuildLesson2Deck() { return rebuildDeck_('j1-02'); }
@@ -6545,6 +6695,7 @@ function rebuildJ3Lesson7Deck() { return rebuildDeck_('j3-07'); }
 function rebuildJ3Lesson8Deck() { return rebuildDeck_('j3-08'); }
 function rebuildJ3Lesson9Deck() { return rebuildDeck_('j3-09'); }
 function rebuildJ3Lesson10Deck() { return rebuildDeck_('j3-10'); }
+function rebuildJ3Lesson11Deck() { return rebuildDeck_('j3-11'); }
 
 /* ===================== the proofs (DFM 225b, standing) ====================
    A deck is never handed over on the strength of the code that built it. Slide
@@ -6656,6 +6807,7 @@ function exportJ3Lesson7Proofs() { return exportDeckProofs_('j3-07'); }
 function exportJ3Lesson8Proofs() { return exportDeckProofs_('j3-08'); }
 function exportJ3Lesson9Proofs() { return exportDeckProofs_('j3-09'); }
 function exportJ3Lesson10Proofs() { return exportDeckProofs_('j3-10'); }
+function exportJ3Lesson11Proofs() { return exportDeckProofs_('j3-11'); }
 
 /* EVERY PROOF SET IN ONE RUN, and the list is DERIVED from the deck data rather
    than typed. It used to be a hardcoded array of five, which was true on the day

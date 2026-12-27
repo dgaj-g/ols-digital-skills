@@ -20529,7 +20529,17 @@ window.OLS_TRANSPORT = {
       var frame = wrap.querySelector('iframe');
       frame.addEventListener('load', function () { var l = wrap.querySelector('.rescue-loading'); if (l) l.remove(); });
       var speed = +(new URLSearchParams(location.search).get('speed') || 0), q = speed > 1 && (s.staff || /^localhost$|^127\./.test(location.hostname)) ? '?speed=' + speed : '';
-      frame.src = App.asset(cfg.page) + q + '#' + encodeURIComponent(JSON.stringify(place));
+      var url = App.asset(cfg.page) + q + '#', opened = false;
+      function openPage() { if (opened) return; opened = true; frame.src = url + encodeURIComponent(JSON.stringify(place)); }
+      if (!cfg.carry) openPage();
+      else {   // something the pupil made in an earlier lesson comes with her: J3 L11 uses her Lesson 10 stories. No answer in 4 seconds, or none saved: the page opens without it.
+        setTimeout(openPage, 4000);
+        App.call('loadDraft', { lessonNum: String(cfg.carry.lesson) }).then(function (r) {
+          var d = r && r.ok && r.draft && r.draft[cfg.carry.key];
+          if (d && d[cfg.carry.field]) place.carry = d[cfg.carry.field];
+          openPage();
+        }, openPage);
+      }
       var filed = false;
       function onMsg(e) {
         if (!frame.isConnected) { window.removeEventListener('message', onMsg); return; }

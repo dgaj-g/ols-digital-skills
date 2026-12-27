@@ -313,6 +313,14 @@
    ],
    "seconds": 900
   },
+  "j3l11-save": {
+   "when": [
+    "proto",
+    "j3-11",
+    "shared"
+   ],
+   "seconds": 900
+  },
   "j2l5-guess": {
    "when": "shared",
    "seconds": 120
@@ -516,6 +524,9 @@
    "seconds": 1500
   },
   "packet/helpcheck": {
+   "seconds": 1500
+  },
+  "proto/helpcheck": {
    "seconds": 1500
   },
   "pair-pop-teardown": {

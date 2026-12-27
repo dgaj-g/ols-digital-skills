@@ -166,9 +166,10 @@
    "tagline": "You build a working prototype and test it against what the client actually asked for.",
    "block": "b4",
    "icon": "🛠️",
-   "status": "soon",
+   "status": "ready",
    "coverSuitability": "ok",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j3/lessons/j3-11.json"
   },
   {
    "id": "j3-12",

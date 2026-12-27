@@ -383,6 +383,16 @@ const THEMES = {
     wash: '#FFFFFF',
     text: '#1B2A41', dim: '#4E5A6B',
     motif: 'toybox'           /* a row of round toy houses joined by a cable, and one small green worm on its way along it */
+  },
+  /* J3 LESSON 11 — PROTOTYPE SPRINT. A LIGHT deck: the paper chess-club hall of
+     the pupil page, cream paper and cardboard, with its red and its blue
+     darkened so small words in them read on the cream. */
+  'j3-11': {
+    name: 'Paper Hall',
+    ground: '#F6EAD2', panel: '#FFFDF8', accent: '#B23A1E', accent2: '#1F5E8C',
+    wash: '#FFFFFF',
+    text: '#22303A', dim: '#54606A',
+    motif: 'paperhall'        /* a chessboard floor, cut-paper chess pieces, and the cardboard box with somebody looking out of it */
   }
 };
 
@@ -1376,6 +1386,54 @@ const MOTIFS = {
       const wx = x0 + dx * 1.45, q = low ? 7 : 15;   /* the worm, between the second house and the third */
       for (let i = 0; i < 5; i++) out += '<circle cx="' + (wx + i * q * 1.35).toFixed(1) + '" cy="' + (cy - q * 0.9 - (i % 2) * q * 0.45).toFixed(1) + '" r="' + q + '" fill="' + (i === 4 ? '#4FA83D' : '#6CC257') + '" opacity="' + g(1) + '"/>';
       out += '<circle cx="' + (wx + 4.3 * q * 1.35).toFixed(1) + '" cy="' + (cy - q * 1.15).toFixed(1) + '" r="' + (q * 0.32).toFixed(1) + '" fill="#FFFDFA" opacity="' + g(1) + '"/>';
+      return out;
+    }
+  },
+  /* J3 LESSON 11 — the hall the chess club meets in, cut out of paper. A
+     chessboard floor, a row of paper chess pieces, and the cardboard box in the
+     middle of them with holes cut in it and two eyes looking out. All of it is
+     in the bottom band, below where the words sit. */
+  paperhall: {
+    dust: (t, o) => {
+      const r = rng(o.seed), C = ['#FFFFFF', '#E9D3A6', '#F3C9B4'];
+      let out = '';
+      for (let i = 0; i < Math.round(o.starCount * 0.16); i++) {
+        const x = Math.round(r() * W), y = Math.round(r() * H * 0.72), s = (r() * 12 + 7).toFixed(1), a = Math.round(r() * 90);
+        out += '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" transform="rotate(' + a + ' ' + x + ' ' + y + ')" fill="' + C[i % 3] + '" opacity="' + (r() * 0.35 + 0.3).toFixed(2) + '"/>';
+      }
+      return out;
+    },
+    lines: (t, op, o) => {
+      const low = !!(o && o.low), k = Math.min(1, op * 7), g = v => (v * k).toFixed(2);
+      const floor = low ? 784 : 742, z = low ? 0.42 : 1, sq = low ? 24 : 48;
+      let out = '<rect x="0" y="' + floor + '" width="' + W + '" height="' + (H - floor) + '" fill="#FFFDF8" opacity="' + g(1) + '"/>';
+      for (let x = 0, i = 0; x < W; x += sq, i++) for (let q = 0; q * sq < H - floor; q++) if ((i + q) % 2) {
+        out += '<rect x="' + x + '" y="' + (floor + q * sq) + '" width="' + sq + '" height="' + Math.min(sq, H - floor - q * sq) + '" fill="#D9B27A" opacity="' + g(0.8) + '"/>';
+      }
+      out += '<rect x="0" y="' + floor + '" width="' + W + '" height="' + (low ? 3 : 5) + '" fill="' + t.text + '" opacity="' + g(0.55) + '"/>';
+      /* one paper piece: a white edge first, then the colour, so it looks cut out */
+      const TOP = {
+        pawn: '<circle cx="0" cy="-74" r="17"/>',
+        rook: '<path d="M-24,-66 L-24,-96 L-13,-96 L-13,-86 L-6,-86 L-6,-96 L6,-96 L6,-86 L13,-86 L13,-96 L24,-96 L24,-66 Z"/>',
+        bishop: '<path d="M0,-112 C24,-92 20,-70 0,-62 C-20,-70 -24,-92 0,-112 Z"/><circle cx="0" cy="-114" r="6"/>',
+        king: '<path d="M-21,-64 L-26,-92 L26,-92 L21,-64 Z"/><rect x="-4" y="-120" width="8" height="30"/><rect x="-13" y="-112" width="26" height="8"/>'
+      };
+      const piece = (kind, x, c) => {
+        const b = '<path d="M-31,0 L-31,-12 L-20,-20 L-11,-64 L11,-64 L20,-20 L31,-12 L31,0 Z"/>' + TOP[kind];
+        return '<g transform="translate(' + x + ' ' + floor + ') scale(' + z + ')" opacity="' + g(1) + '">' +
+          '<g fill="#FFFDF8" stroke="#FFFDF8" stroke-width="9" stroke-linejoin="round">' + b + '</g><g fill="' + c + '">' + b + '</g></g>';
+      };
+      [['rook', 110, t.accent2], ['pawn', 260, t.accent], ['bishop', 410, t.accent2], ['pawn', 560, t.accent],
+       ['pawn', 960, t.accent2], ['king', 1110, t.accent], ['pawn', 1250, t.accent2], ['rook', 1360, t.accent]]
+        .forEach(p => { out += piece(p[0], p[1], p[2]); });
+      /* the box: cardboard, a lid, one hole with two eyes, one hole for a hand */
+      out += '<g transform="translate(760 ' + floor + ') scale(' + z + ')" opacity="' + g(1) + '">' +
+        '<rect x="-73" y="-125" width="146" height="125" rx="4" fill="#FFFDF8"/><rect x="-67" y="-119" width="134" height="119" fill="#C99355"/>' +
+        '<rect x="-67" y="-119" width="134" height="20" fill="#B27C40"/><rect x="-7" y="-119" width="14" height="119" fill="#E9D3A6" opacity="0.8"/>' +
+        '<rect x="-46" y="-86" width="92" height="30" rx="5" fill="' + t.text + '"/>' +
+        '<circle cx="-17" cy="-71" r="10" fill="#FFFDF8"/><circle cx="17" cy="-71" r="10" fill="#FFFDF8"/>' +
+        '<circle cx="-13" cy="-70" r="4.5" fill="' + t.text + '"/><circle cx="21" cy="-70" r="4.5" fill="' + t.text + '"/>' +
+        '<circle cx="36" cy="-28" r="13" fill="' + t.text + '"/></g>';
       return out;
     }
   },

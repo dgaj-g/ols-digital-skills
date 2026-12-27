@@ -1,7 +1,7 @@
 /* ENGINE GATE (V117, J1 L7; V118 adds J2 L7 Chart Crimes): the platform's Engines.hour talks to a kit lesson page correctly.
    Loads platform/engines.js into a blank headless page with a small App stub, mounts Engines.hour
-   with the j1-07 config, then the j2-07, j3-08, j1-08, j2-08, j3-09, j1-09, j2-09, j3-10, j1-10 and j2-10 configs, posts messages FROM the frame, and checks what the engine did.
-   Controls (each must FAIL): engines.js with Engines.hour cut out; an engine that ignores the lesson filter.
+   with the j1-07 config, then the j2-07, j3-08, j1-08, j2-08, j3-09, j1-09, j2-09, j3-10, j1-10, j2-10 and j3-11 configs, posts messages FROM the frame, and checks what the engine did.
+   Controls (each must FAIL): engines.js with Engines.hour cut out; an engine that ignores the lesson filter; an engine that never carries, and one that waits for ever (the carry tests).
    Also checks staff.js counts the enjoy answers for 'hour' chunks.
    Run: NODE_PATH=$(npm root -g) node ks3-dt/tools/hour-kit/engine-gate.js */
 'use strict';
@@ -19,7 +19,8 @@ const CFGS = [{ page: 'assets/switches/hour.html', key: 'switches', lesson: 'j1-
               { page: 'assets/quest/hour.html', key: 'quest', lesson: 'j2-09' },
               { page: 'assets/client/hour.html', key: 'client', lesson: 'j3-10' },
               { page: 'assets/packet/hour.html', key: 'packet', lesson: 'j1-10' },
-              { page: 'assets/outbreak/hour.html', key: 'outbreak', lesson: 'j2-10' }];
+              { page: 'assets/outbreak/hour.html', key: 'outbreak', lesson: 'j2-10' },
+              { page: 'assets/proto/hour.html', key: 'proto', lesson: 'j3-11' }];
 
 function cutHour(src) {
   const a = src.indexOf('  Engines.hour = {');
@@ -96,19 +97,51 @@ async function run(browser, src, CFG) {
   }, CFG);
 }
 
+/* CARRY (Version 134, J3 L11): config.carry brings a pupil's saved work from an earlier lesson into the page's place.
+   Five cases: saved stories; a pupil with none; a failed call; a call that never answers; a lesson with no carry (which must not call at all). */
+const CARRY = { lesson: '10', key: 'client', field: 'stories' };
+async function carryCase(browser, src, kind) {
+  const page = await browser.newPage();
+  await page.setContent('<!doctype html><html><body><div id="host"></div></body></html>');
+  await page.evaluate(kind => {
+    window.CALLS = [];
+    window.App = { esc: String, state: { email: 'test.pupil@example.org', draft: {} }, asset: () => 'about:blank', submitExit: () => {},
+      call: (n, p) => { CALLS.push([n, p]); return kind === 'saved' ? Promise.resolve({ ok: true, draft: { client: { stories: [{ who: 1 }, { who: 2 }] } } }) : kind === 'none' ? Promise.resolve({ ok: true, draft: null }) : kind === 'failed' ? Promise.reject(new Error('lost')) : new Promise(() => {}); } };
+  }, kind);
+  await page.addScriptTag({ content: src });
+  const r = await page.evaluate(async (carry, kind) => {
+    const t = performance.now(), cfg = { page: 'assets/proto/hour.html', key: 'proto', lesson: 'j3-11' }; if (kind !== 'nocarry') cfg.carry = carry;
+    Engines.hour.mount(document.getElementById('host'), { id: 'hour', engine: 'hour', title: 'x', config: cfg }, { review: false, lessonEntry: { num: 11 }, saveEvent: () => {}, next: () => {} });
+    const f = document.querySelector('#host iframe'), now = !!f.getAttribute('src'); while (!f.getAttribute('src') && performance.now() - t < 5000) await new Promise(z => setTimeout(z, 50));
+    let place = null; try { place = JSON.parse(decodeURIComponent(f.src.split('#')[1])); } catch (e) {}
+    return { now, ms: performance.now() - t, carry: place && place.carry || null, opened: !!place, calls: CALLS };
+  }, CARRY, kind);
+  await page.close(); return r;
+}
+const CARRY_OK = {
+  saved: r => r.opened && r.carry && r.carry.length === 2 && r.ms < 1000 && r.calls.length === 1 && r.calls[0][0] === 'loadDraft' && r.calls[0][1].lessonNum === '10',
+  none: r => r.opened && !r.carry && r.ms < 1000, failed: r => r.opened && !r.carry && r.ms < 1000,
+  silent: r => r.opened && !r.carry && r.ms > 3500 && r.ms < 5000, nocarry: r => r.now && !r.carry && r.calls.length === 0 };
+async function carryTests(browser) {
+  let bad = 0; const say = (p, t, r) => { console.log((p ? 'PASS  ' : 'FAIL  ') + 'j3-11 carry ' + t + (p ? '' : ' ' + JSON.stringify(r))); if (!p) bad++; };
+  const mute = SRC.replace('place.carry = d[cfg.carry.field];', ';'), wait = SRC.replace('setTimeout(openPage, 4000);', '');
+  const kinds = Object.keys(CARRY_OK), got = await Promise.all(kinds.map(k => carryCase(browser, SRC, k)).concat([carryCase(browser, mute, 'saved'), carryCase(browser, wait, 'silent')]));
+  kinds.forEach((k, i) => say(CARRY_OK[k](got[i]), ({ saved: 'brings the saved stories', none: 'opens with none saved', failed: 'opens when the call fails', silent: 'opens inside 5 seconds when nothing answers', nocarry: 'is not used by the other lessons: they open at once and call nothing' })[k], got[i]));
+  say(mute !== SRC && !CARRY_OK.saved(got[5]), 'control: an engine that drops the stories FAILS', got[5]); say(wait !== SRC && !CARRY_OK.silent(got[6]), 'control: an engine that waits for ever FAILS', got[6]);
+  return bad;
+}
+
 (async () => {
   const browser = await puppeteer.launch({ headless: 'shell' });
-  let bad = 0;
-  for (const CFG of CFGS) {
-    const real = await run(browser, SRC, CFG);
+  let bad = await carryTests(browser);
+  const c2src = noFilter(SRC);   /* the lessons do not depend on each other, so they run side by side, four at a time */
+  const runs = []; for (let i = 0; i < CFGS.length; i += 4) runs.push(...await Promise.all(CFGS.slice(i, i + 4).map(async CFG => [CFG].concat(await Promise.all([run(browser, SRC, CFG), run(browser, cutHour(SRC), CFG), c2src === SRC ? [['mutation applied', false]] : run(browser, c2src, CFG)])))));
+  for (const [CFG, real, c1, c2] of runs) {
     for (const [n, p] of real) { console.log((p ? 'PASS  ' : 'FAIL  ') + CFG.lesson + ' ' + n); if (!p) bad++; }
     if (real.length < 15) { console.log('FAIL  ' + CFG.lesson + ' not every check ran (' + real.length + ')'); bad++; }
-    const c1 = await run(browser, cutHour(SRC), CFG);
     const c1caught = c1.some(r => !r[1]);
     console.log((c1caught ? 'PASS  ' : 'FAIL  ') + CFG.lesson + ' control: engines.js without Engines.hour FAILS');
     if (!c1caught) bad++;
-    const c2src = noFilter(SRC);
-    const c2 = c2src === SRC ? [['mutation applied', false]] : await run(browser, c2src, CFG);
     const c2caught = c2src !== SRC && c2.some(r => !r[1]);
     console.log((c2caught ? 'PASS  ' : 'FAIL  ') + CFG.lesson + ' control: an engine without the lesson filter FAILS');
     if (!c2caught) bad++;

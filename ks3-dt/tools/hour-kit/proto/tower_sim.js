@@ -1,0 +1,16 @@
+var Tw=require('../../../platform/assets/proto/hour/game/tower.js'),K=Tw.K,N=300;
+/* each bot: where it aims, how late it reacts, how shaky, whether it dumps before a door */
+var B={idle:{},blind:{},all:{r:.35,all:1},needsOnly:{r:.5,sm:320},hoard:{r:.35,sm:560,dump:1,greedy:1,noshot:1},slow:{shoot:1,r:.9,sm:260,dump:1},careful:{shoot:1,r:.5,sm:380,dump:1},quick:{shoot:1,r:.3,sm:560,dump:1,greedy:1},girl:{shoot:1,r:.7,sm:420,dump:1,miss:.22},girlFast:{shoot:1,r:.45,sm:700,dump:1,greedy:1,miss:.15},wild:{shoot:1,r:.25,sm:2000,dump:1,greedy:1}};
+var JD={needsOnly:[200,90],hoard:[200,60],slow:[215,190],careful:[205,110],quick:[200,70],girl:[205,150],girlFast:[205,110],wild:[200,60],all:[200,100]};
+function play(b,o){var T=Tw(o),mind={},aim=683,z=0,tgt=683,dn=0;while(!T.over){z-=.05;if(z<0){z=1.4;if(b==='blind')tgt=90+Math.random()*1186;}
+ var q=B[b];if(q.r){var h=T.h(),d=T.nextDoor(),need=function(k){if(q.miss){if(mind[k]===undefined||Math.random()<.004)mind[k]=Math.random()<q.miss;if(mind[k])return T.need.indexOf(k)<0;}return T.need.indexOf(k)>=0&&!T.has(k);},c=T.air.filter(function(a){return a.t>q.r;}).sort(function(a,b){return(a.T-a.t)-(b.T-b.t);})
+  ,fit=function(a){if(q.all)return true;if(need(a.k))return true;if(q.shoot&&!q.greedy)return T.extras().length<1&&h+K[a.k].h<(d?d.top-20:200);if(!q.greedy)return false;var miss=T.need.filter(function(k){return!T.has(k);}).reduce(function(s,k){return s+K[k].h;},0);return h+K[a.k].h+miss<(d?d.top:230);},go=c.find(fit);
+  if(go)tgt=go.x;else{var bad=c.find(function(a){return Math.abs(a.x-T.x)<110;});if(bad&&!q.all)tgt=bad.x+(bad.x>683?-140:140);}
+  if(q.dump&&d&&d.t-T.t<2.4&&h>d.top&&(dn-=.05)<0){dn=.4;T.drop();}
+  if(q.shoot&&(dn-=.05)<0&&T.ammo()>=0&&T.p>0&&(T.ch?T.ch.t>.5+q.r:T.p>T.x-520)){dn=.6;T.drop();}
+  if(T.ch&&T.ch.t>.4+q.r&&!q.all)tgt=Math.max(tgt,Math.min(1200,T.p<0?760:T.p+480));else if(T.p>T.x-420&&!q.all)tgt=Math.max(tgt,Math.min(1200,T.p+(T.ch?640:430)));var m=(q.sm||900)*.05;aim+=Math.max(-m,Math.min(m,tgt-aim));}else aim=tgt;
+ /* jumping: each bot leaps when the polisher is about this far off, give or take its slowness */
+ if(q.r&&!q.nojump&&T.pol&&!T.pol.wait){var P=T.pol;if(P.jd===undefined||P.dv!==(P.v>0)){P.dv=P.v>0;P.jd=JD[b]?JD[b][0]+(Math.random()+Math.random()-1)*JD[b][1]:200;}var d9=(T.x-P.x)*(P.v>0?1:-1);if(d9>0&&d9<P.jd)T.jump();}
+ for(var i=0;i<2;i++)T.step(.025,aim+(q.r?(Math.random()-.5)*14:0));}return T;}
+if(require.main===module)[0,1].forEach(function(leg){console.log('leg '+(leg+1));Object.keys(B).forEach(function(b){var w=0,ex=0,dr=0,w2=0,ca=0,hi=0,sp=[],cr=0;for(var i=0;i<N;i++){var o={leg:leg};if(leg){o.keep=['step','lamp','words'];o.stack=b==='careful'||b==='slow'||b==='needsOnly'?['step','lamp','words']:['step','fish','lamp','words'];}var T=play(b,o);if(T.over==='won'){w++;ex+=T.extras().length;sp.push(Math.ceil(T.spare));}cr+=T.crash;dr+=T.dropped;hi+=T.hits;if(T.over==='caught')ca++;o.ease=1;if(play(b,o).over==='won')w2++;}console.log(b.padEnd(10),'win',Math.round(w/N*100)+'%','second go',Math.round(w2/N*100)+'%','extras when won',(ex/Math.max(1,w)).toFixed(1),'caught',Math.round(ca/N*100)+'%','hits',(hi/N).toFixed(1),'crashes',(cr/N).toFixed(1),'spare',(sp.sort(function(a,b){return a-b;}),[.1,.5,.9].map(function(z){return sp[Math.floor(z*sp.length)];}).join(' ')));});});
+module.exports=play;

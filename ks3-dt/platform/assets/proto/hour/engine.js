@@ -15,5 +15,5 @@
     { id: 'lid', t: 'Keep the lid down', d: 'Fool all seven in 45 seconds.', m: [5, 7] }
   ];
   g.E = { X: X, by: function (id) { return X.filter(function (x) { return x.id === id; })[0]; },
-    stars: function (id, best) { var x = g.E.by(id); return best == null ? 0 : best >= x.m[1] ? 3 : best >= x.m[0] ? 2 : 1; } };
+    stars: function (id, best) { var x = g.E.by(id); return !(best > 0) ? 0 : best >= x.m[1] ? 3 : best >= x.m[0] ? 2 : 1; } };
 })(typeof window !== 'undefined' ? window : module.exports);

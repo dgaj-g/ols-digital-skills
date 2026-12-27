@@ -62,7 +62,7 @@ function duelEv(){var G=G9D,e;G.jig=G.jig||{};while((e=G.ev.shift())){var q=e.p&
  if(e.k==='fine'){fx('That part was right',DP.x-178,Y,'#495057');snd(220,.12);}
  if(e.k==='bisc'){fx('Free biscuits!',DP.x+176,120,'#e8590c');duelJob();snd(880,.2);}
  if(e.k==='drop')snd(500,.4,'sawtooth',.05,140);
- if(e.k==='copy'){S.shake=e.y?.3:.14;snd(110,.2,'square',.1);fx(e.y?'YOWP! '+e.v+' people saw that!':'Flat! '+e.v+' more people',e.y?DP.x+90:880,e.y?130:238,e.y?'#e03131':'#2b8a3e');if(e.y)setTimeout(function(){snd(900,.35,'sawtooth',.07,300);},60);}
+ if(e.k==='copy'){S.shake=e.y?.3:.14;snd(110,.2,'square',.1);fx(e.y?'YOWP! '+e.v+(e.v===1?' person':' people')+' saw that!':'Flat! '+e.v+(e.v===1?' more person':' more people'),e.y?DP.x+90:880,e.y?130:238,e.y?'#e03131':'#2b8a3e');if(e.y)setTimeout(function(){snd(900,.35,'sawtooth',.07,300);},60);}
  if(e.k==='badcopy'){S.shake=.3;snd(110,.4,'square',.1,70);fx('Wrong for good!',880,200,'#c92a2a');speak9(BADW[e.p]);job('That copy is flat. Nobody can put it right now.','Check every part before you press.');}
  if(e.k==='came'){G.cheer=.8;snd(620,.08);}if(e.k==='odd')fx('Somebody went the wrong way',1010,240,'#c92a2a');
  if(e.k==='pen'){fx('It will not change!',1010,176,'#862e9c');snd(260,.5,'sawtooth',.04,200);job('Her pen slides off. A flat copy cannot be changed.','Your design is still in parts, so it can.');}

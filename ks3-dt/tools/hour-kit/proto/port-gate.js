@@ -4,21 +4,21 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const A = path.join(__dirname, '..', '..', '..', 'platform', 'assets', 'proto');
 const WANT = {
-  'hour.html': 'f00d92d839138830588243bb19a1096a8d13cc21e73101613890b83e5b95f3ae',
+  'hour.html': 'ebae673a4a494edc0283ea1d6350f848458fd38d5e8c3a227d1c08dd390c3cb7', /* 27 Dec 2026: the page loads itself again if one of its files was lost on the way; design had f00d92d8 */
   'hour/Nunito.ttf': 'bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207',
-  'hour/engine.js': 'd542b15a8f7a6345bb5530c4cdaba129cd5ee7a4d1e788232da3b9a8a6a4c330',
-  'hour/game.html': 'b44078d2cfa0896f555f10a95ffed839c1c8db7ff098122fd17f257621aa3870',
+  'hour/engine.js': 'd02c42e0b7a0df874524193513e3a995f80ece5d726069c0b00199e7f3351bb3', /* 27 Dec 2026: a score of 0 earns no star; design had d542b15a */
+  'hour/game.html': '3d308532cec72793f814f0c5a291c08d9472e47380f1181fbfddb88b6c795922', /* 27 Dec 2026: a title for the game page, and it loads itself again if one of its files was lost; design had b44078d2 */
   'hour/game/belief.js': 'b33af7e8b65bb4c7c101bd6bc8a783f749a79670215f2ac3208e36a261bd469e',
   'hour/game/box.js': '06135e2cafd3136d2c6c35eec354e3fce5c134a98f4f8969ac218acda3b7ebe3',
   'hour/game/boxes.js': '1b708dbaef1ecd64141bc0abd4709a28c3715703f9a6cc3c125873128db3415b',
   'hour/game/boxesview.js': '9655199ae5d480a8869adcff2c8a7fa0b9bcf29bd8723a8763f4b0bb7c8abfe7',
   'hour/game/chase.js': 'cec78397faca1496bd171333bad9ed80bdf869383b8c50b0677100333db394db',
   'hour/game/chaseview.js': '96bcc6ee4d70b38ac17cede16a4c00d04a43b338db51ecbb2f45eb02fce9239a',
-  'hour/game/club.js': '626e1cfc525851b4e804062d4074143f99101ca3b7a61a29f444779b76e8504b',
+  'hour/game/club.js': 'feb9aa294f075eacb4d3dfe5e1367502ad37f046cd332f0fb9d69debe3d8ff0f', /* 27 Dec 2026: 1 time is not "1 times"; design had 626e1cfc */
   'hour/game/cutlive.js': '0f4a96be8b1f9c383ce559e98427f95f050dfa3488af009726f1ccfa53a5f3b4',
   'hour/game/duel.js': '480fd3cd4779f17f460ad8a64b097dc73d69c000307b724f1b28d7d7570e0fc6',
-  'hour/game/duelview.js': '1cd5a7de3bd3e11121958340da93f634f734901138f8fd539b4c269b6e3e66f9',
-  'hour/game/extras.js': '56b983ff5845e39b6d7c4248410f4bde81398367f3dbff632f2ad281bed86c49',
+  'hour/game/duelview.js': 'a7963543f67e64ea0af117448dee10d20737842babe3993473ac906a4a84ed3b', /* 27 Dec 2026: 1 person is not "1 people"; design had 1cd5a7de */
+  'hour/game/extras.js': '921c773b4e2ad58f417bbb99a79d201035e67dab7e036cfec0ebe1a7285d0d20', /* 27 Dec 2026: a best score is saved the moment a go ends; leaving from the first card is not a score of 0; a lost corridor is not a score; design had 56b983ff */
   'hour/game/flick.js': '3aaa5d8e58eba6a5b131cb4dcffe9dd1c7d25dca3f20b3dbeea78a77648f62e7',
   'hour/game/flickview.js': '086925e78986648477731bd05cad78aad07cb6fad8e21756a527314b11c6f060',
   'hour/game/glimpse.js': 'fdec2d394d18c33a2f03fdc320ec5bb5be11e08f78029d455a36774b543e9f27',
@@ -30,28 +30,28 @@ const WANT = {
   'hour/game/knight.js': '2e74ac6a3a5ab4c01c91b2e4593dd5e94a589e9bcaa2facc891a575a735ad893',
   'hour/game/knightview.js': '737b854cce3f327d3092a4970496fe102ad24ba2bc011269604642f538e5804f',
   'hour/game/lid.js': 'f72e2daa5b157ef6f458b90d04eb63d7da12f413c6a1bcad4f98dbe817165dd8',
-  'hour/game/lidview.js': '2bb6288cb3f58b07e1a7d59b4c8f7cacbcb3a344752aa39a6d6a1153c16233eb',
-  'hour/game/new3.js': '1fd0f0ff707d741455b38cd97dddfd1bf02ae6814bd71e530d6f9830797a3fb1',
+  'hour/game/lidview.js': '46fda50e9e3d0d47b355fd8f913ee94697fabd309cd1b319f0a1930aee687826', /* 27 Dec 2026: a way back to More to try, the best score is kept, 1 person is not "1 people", and the help after the lid says what each button does; design had 2bb6288c */
+  'hour/game/new3.js': '6913f63d28ca961f2682e4cd6d610eb044593b4fc23d8b07882377abbc6dcf1c', /* 27 Dec 2026: a way back to More to try; design had 1fd0f0ff */
   'hour/game/own.js': '985a211a8740d79b3b26e696e7395c54e35a5d68f8c26d74b4f11a07bf8ba9fd',
   'hour/game/paper.js': 'e9c1de5ba54611fbf59f137afa3eca951930d72bda3402386cc288b9a0d42b74',
   'hour/game/plates.js': '70b0dfcdc9d215d6ef66afa4cf724fb03b8d1dd24e6fb4b0d7c7546a71e8b0b7',
-  'hour/game/platesview.js': '3510fc5df578b336487e4e4ea016c19b7b58a9c46709aab344ab3e4423a8b2bb',
-  'hour/game/play.js': 'a6961ec656a99848da8c784c9393da9b79209e1a2072776bfa4c805ff23b747d',
+  'hour/game/platesview.js': '4eaf31b5e4eadc6296d5d0e8fa7dbcae3fc70594686022ec87452a3fc1499530', /* 27 Dec 2026: 1 person is not "1 people"; design had 3510fc5d */
+  'hour/game/play.js': '821bd3d63d8ed3fa4a86ca143d1adb2c1d69151fc470d6db750db165410f8315', /* 27 Dec 2026: the game fits its frame again when the size changes; it does not start when one of its files was lost; design had a6961ec6 */
   'hour/game/posters.js': 'bac8a9a1d60f1da316538dee5674401d4a08e5d7c1ab619231c3749657440386',
-  'hour/game/shell.js': 'e0d49316913f8e312b93ed1c626b9fc359430cab821e5a6b2b340b45fb3e4cde',
+  'hour/game/shell.js': 'cd5f5f85abf5d67d81f7d64367007647cd583938d12162b0ba10b295331f3b6f', /* 27 Dec 2026: the game fits its frame again when the size changes, and two help lines say what the button does; design had e0d49316 */
   'hour/game/stage.js': 'a8133156e03be1265fb8d01b6633c2269ea5cb33683ba1399a02f5456ff6b959',
   'hour/game/tin.js': 'b7eea563ca975c92371727f44cba5e21de893e66c1ce7aa184f1741829632da1',
   'hour/game/tinview.js': '8f91b067674d60f2bd54ae453aa7edfefe82d24e439fed0e7a3a9c59c1e32aa4',
   'hour/game/tower.js': '36c92f9583c2190c298e665a9e3ab488fd16b3dabc69a39cbdbbee93f8660ae9',
-  'hour/game/towerview.js': '34232d0a9d118a58a5cc85b3378a713b086aa11840c893d8b1e65879437f2674',
+  'hour/game/towerview.js': 'fd6f3704cabe48ad74aff7beb978931d304f54e018dfa3e454023c7b5ad86fd0', /* 27 Dec 2026: 1 second is not "1 seconds"; design had 34232d0a */
   'hour/game/view.js': '27a28d8aeb43bc94da03069d667cb0ef2f964d27307583d2ffa1463cdbecba79',
   'hour/game/view2.js': '6da8851d82477d50efd4929d7894d9c9f9bbf742ff25fb00416bf701df2e7c5e',
   'hour/game/view3.js': '513ebc6a3c67624fa6f8de36ae9ee0d19e7a99662b360527d43d9ab3412b06a5',
   'hour/game/warmer.js': '4f2b0b4b2cbfb483f1ac1e3284560aa1f086cc1aa61315a5acf33d9b5e1e2486',
   'hour/game/warmerview.js': '4cd9611a5ac70f8cd6cff3cea9e3980ee6e89b64ac02cb65acaa1aeac7aa9ecd',
   'hour/host.js': '9b883768b23db5ea0fd6119a531cde0fa363b1eb82d2bfef8862a4800eef3d60',
-  'hour/lesson.css': 'a3eb7a57e734ee98b98cdfb25aa406a358c871e380ccae1064afe75a65273c51',
-  'hour/lesson.js': '435360b4a1fc732fedda26b2c8626ee9fe063913ff88ce0e4c85e0e1e346fdd0',
+  'hour/lesson.css': '1fa29b2d6814093aae6c131e043312bf51a71636f36d243aa21b95944164b9a6', /* 27 Dec 2026: words outside the games readable on what is behind them; every button in view at 13 sizes; design had a3eb7a57 */
+  'hour/lesson.js': 'f21aa2173924118c9445dd667615f573912204497a40090fc90aed65d46ed052', /* 27 Dec 2026: best scores saved as they happen; stories from Lesson 10; the last minute is not "1 minutes"; design had 435360b4 */
   'hour/more/bell.jpg': 'a00887fe1a22290a976f44ec4b0ffbcdec1e310d43b2a680c5b42b6adba37ad3',
   'hour/more/bus.jpg': 'fea3c1af4025760cf23bb52404b75d637ed88529596997c4afe55094db3682fa',
   'hour/more/corridor.jpg': '278fc467b68a4dbb580d16abc8329b5283a1fb99286ef753259994082c03dbd8',
@@ -66,7 +66,7 @@ const WANT = {
   'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
   'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
-  'hour/strings.js': 'ff1937b4b9949b94df8a5d00aa627297605050b865336e8c056386b6a4d32fe4'
+  'hour/strings.js': 'b12cb0e87184edb66142c5e6a5e242dde94e66105c38b3665398441df585e734' /* 27 Dec 2026: the line about the minutes left also reads right for 1; design had ff1937b4 */
 };
 const sha = b => crypto.createHash('sha256').update(b).digest('hex'), N = Object.keys(WANT).length;
 const walk = d => fs.readdirSync(path.join(A, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
