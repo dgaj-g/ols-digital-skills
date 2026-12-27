@@ -1,7 +1,7 @@
 // node helpcheck.js <record folder> [extras]   (extras = levels 1 to 3, which hold only the extra games)  — help and words, judged on every state the walks met. Controls must fail.
 // With no folder (the way check.js runs it) it plays all the walks first, into a temporary folder.
 const fs=require('fs'),path=require('path');let D=process.argv[2];
-if(!D){D=fs.mkdtempSync(path.join(require('os').tmpdir(),'packet-walks-'));console.log('walking every part three ways into '+D);require('child_process').execFileSync('/bin/zsh',[path.join(__dirname,'recwalks.sh'),D],{stdio:'inherit'});}
+if(!D){D=fs.mkdtempSync(path.join(require('os').tmpdir(),'packet-walks-'));console.log('walking every part three ways into '+D);require('child_process').execFileSync('/bin/zsh',[path.join(__dirname,'recwalks.sh'),D],{stdio:'inherit',env:Object.assign({J:'5'},process.env)});}   /* five browsers at once, so that the checks beside this one keep their speed */
 const files=fs.readdirSync(D).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join(D,f))));
 const PARTS='start run1 keep1 run2 goose keep2 x-draw x-goose x-photo x-door x-up x-puffin x-ship x-tangle x-rope x-swing'.split(' ');
 const wc=s=>(String(s).match(/[A-Za-z0-9’']+/g)||[]).length;
