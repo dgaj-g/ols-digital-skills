@@ -18,6 +18,11 @@ const wc = t => t.split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length;
       if (BAN.test(o)) f.push(p + ': banned word'); if (/ {2}|^ /.test(o)) f.push(p + ': spaces'); if (/[’‘]/.test(o)) f.push(p + ': curly mark'); }); return f; };
   gate('W2 words', chk(S), chk({ a: 'Tap this one sentence that has far too many words in it for any pupil.' }), 'short sentences, no banned words'); }
 
+{ /* a number that can be 1 needs its own word: "1 seconds left" was on the live page (27 Dec 2026). These three can never be 1. */
+  const NEVER1 = /^(G9D\.need|HALL\.LAST|h\.o\.n)$/;
+  const chk = get => { const f = []; GAME.forEach(n => { for (const m of get(n).matchAll(/(.)([\w.]+|[\w.]+\([^()]*\))\+' (seconds|minutes|members|people|times)\b/g)) if (!/[?:]/.test(m[1]) && !NEVER1.test(m[2])) f.push(n + ': ' + m[0]); }); return f; };
+  gate('W5 one is not many', chk(n => rd('game/' + n)), chk(n => n === 'lidview.js' ? "tx(lf+' seconds left',1)" : n === 'tinview.js' ? "b(Math.ceil(left)+' seconds',1)" : ''), 'no number that can be 1 sits beside a word for many'); }
+
 { const code = rd('lesson.js') + rd('shell.js') + rd('host.js');
   const chk = T => { const f = [], seen = {}; (function w(o) { if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach(k => { if (!seen[k]) { seen[k] = 1; if (!new RegExp('\\.\\s*' + k + '\\b|\'' + k + '\'').test(code)) f.push(k); } w(o[k]); }); else if (Array.isArray(o)) o.forEach(w); })(T); return f; };
   gate('W3 every string used', chk(S), chk({ noSuchKey: 'x' }), 'no word is left unused'); }
