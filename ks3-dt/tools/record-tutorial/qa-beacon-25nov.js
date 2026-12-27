@@ -28,11 +28,15 @@ const SIZES = arg('sizes', '1366x625,1280x720,1920x1080,1024x768').split(',').ma
 const YEARS = [['j1', 'Demo-8A', 'anya'], ['j2', 'Demo-9A', 'aoife'], ['j3', 'Demo-10A', 'orla']];
 
 /* four screen sizes, each on its own: they run side by side, and one that loses its browser does not lose the rest */
+/* 27 Dec 2026: the four sizes used to start a server each on the same port, so only the first one held it, and the first size to finish
+   switched it off under the others (their last lessons then failed to open). One server now, started here and stopped when all four are done. */
+const startServer = () => spawn('node', [path.join(ROOT, 'ks3-dt/tools/dev-static.js'), String(PORT), ROOT], { stdio: 'ignore' });
 if (!arg('sizes', '') && SIZES.length > 1) {
+  const shared = startServer();
   Promise.all(SIZES.map(s => new Promise(done => {
-    let out = ''; const p = require('child_process').spawn(process.execPath, [__filename, ...process.argv.slice(2), '--sizes=' + s.join('x')], { env: process.env });
+    let out = ''; const p = require('child_process').spawn(process.execPath, [__filename, ...process.argv.slice(2), '--sizes=' + s.join('x'), '--served=1'], { env: process.env });
     p.stdout.on('data', d => { out += d; }); p.stderr.on('data', d => { out += d; }); p.on('exit', c => { console.log(out); done(c); });
-  }))).then(cs => { const bad = cs.filter(c => c !== 0).length; console.log(bad ? 'FAIL: ' + bad + ' of the ' + cs.length + ' screen sizes' : 'ALL ' + cs.length + ' SCREEN SIZES PASS'); process.exit(bad ? 1 : 0); });
+  }))).then(cs => { shared.kill(); const bad = cs.filter(c => c !== 0).length; console.log(bad ? 'FAIL: ' + bad + ' of the ' + cs.length + ' screen sizes' : 'ALL ' + cs.length + ' SCREEN SIZES PASS'); process.exit(bad ? 1 : 0); });
   return;
 }
 
@@ -129,7 +133,7 @@ const measure = (page) => page.evaluate(() => {
 });
 
 (async () => {
-  const srv = spawn('node', [path.join(ROOT, 'ks3-dt/tools/dev-static.js'), String(PORT), ROOT], { stdio: 'ignore' });
+  const srv = arg('served', '') ? null : startServer();
   await sleep(700);
   const browser = await puppeteer.launch({ headless: 'shell', args: ['--no-sandbox'] });
   let parts = 0, hidden = 0, jobLine = 0, l6parts = 0;
@@ -195,7 +199,7 @@ const measure = (page) => page.evaluate(() => {
         await page.close();
       }
     }
-  } finally { await browser.close(); srv.kill(); }
+  } finally { await browser.close(); if (srv) srv.kill(); }
   console.log(`\n${parts} lesson parts at ${SIZES.length} sizes (${hidden} in hours with their own help, ${l6parts} of them J1 L6 pages, ${jobLine} with a job line's Stuck? Show me)`);
   check(l6parts > 0, 'the walk stood on at least one J1 L6 page');
   console.log(FAILS.length ? `FAILED ${FAILS.length} of ${PASS + FAILS.length} checks` : `PASSED all ${PASS} checks`);
