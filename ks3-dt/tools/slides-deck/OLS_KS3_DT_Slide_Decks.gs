@@ -3889,7 +3889,7 @@ var DECKS = {
       "heading": "How the hour runs",
       "bullets": [
        "Hatch your creature, then five warm-up questions.",
-       "Four nights, one worm and one show.",
+       "Three nights, a worm, a storm and a show.",
        "Then ten more games, in any order.",
        "Last, five end questions."
       ],
