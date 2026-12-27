@@ -154,9 +154,10 @@
    "tagline": "You find out how malware spreads between computers, and how it is stopped.",
    "block": "b4",
    "icon": "🦠",
-   "status": "soon",
+   "status": "ready",
    "coverSuitability": "ok",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j2/lessons/j2-10.json"
   },
   {
    "id": "j2-11",

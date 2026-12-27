@@ -12,7 +12,7 @@
 const { chromium } = require('/Users/damiengartland/Sites/ols-digital-skills/ks3-dt/tools/record-tutorial/node_modules/playwright');
 const path = require('path'), fs = require('fs');
 const args = process.argv.slice(2), argOf = (n, d) => { const i = args.indexOf(n); return i === -1 ? d : args[i + 1]; };
-const BASE = argOf('--base', 'http://localhost:8137'), CLASS = 'Demo-10A', EMAIL = 'orla.mccann@demo';
+const BASE = argOf('--base', process.env.KS3DT_SERVER || 'http://localhost:8137'), CLASS = 'Demo-10A', EMAIL = 'orla.mccann@demo';
 const URL = BASE + '/ks3-dt/platform/index.html?class=' + CLASS + '&as=orla';
 const People = require(path.join(__dirname, '../../platform/assets/see/see/people.js')).SeePeople;
 const LIBBAR = +(/const BAR = \+argOf\('--bar', (\d+)\)/.exec(fs.readFileSync(path.join(__dirname, 'j3l7see-lib.js'), 'utf8')) || [])[1];

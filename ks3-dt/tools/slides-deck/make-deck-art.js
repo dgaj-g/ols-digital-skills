@@ -373,6 +373,16 @@ const THEMES = {
     wash: '#FFFFFF',
     text: '#1F2A37', dim: '#4C5B66',
     motif: 'iceland'          /* snowy hills, tin-roofed houses, and numbered pieces on a cable under the sea */
+  },
+  /* J2 LESSON 10 — OUTBREAK. A LIGHT deck: the soft plastic toy box of the pupil
+     page, peach and white, with the orange and violet of its buttons darkened
+     so small words in them read on the peach. */
+  'j2-10': {
+    name: 'Toy Box',
+    ground: '#FFE9D6', panel: '#FFFDF8', accent: '#B83D0B', accent2: '#5B3CC4',
+    wash: '#FFFFFF',
+    text: '#1B2A41', dim: '#4E5A6B',
+    motif: 'toybox'           /* a row of round toy houses joined by a cable, and one small green worm on its way along it */
   }
 };
 
@@ -1337,6 +1347,38 @@ const MOTIFS = {
      on the shore, and the cable under the water with the numbered pieces of one
      message going along it, out of order, as they do in the lesson. All of it is
      in the bottom band, below where the words sit. */
+  toybox: {
+    dust: (t, o) => {
+      const r = rng(o.seed), C = ['#FFFFFF', '#FFD3AE', '#E6D8FF'];
+      let out = '';
+      for (let i = 0; i < Math.round(o.starCount * 0.2); i++) {
+        out += ledDot(Math.round(r() * W), Math.round(r() * H * 0.72),
+          (r() * 12 + 5).toFixed(1), C[i % 3], (r() * 0.35 + 0.3).toFixed(2));
+      }
+      return out;
+    },
+    lines: (t, op, o) => {
+      const low = !!(o && o.low), k = Math.min(1, op * 7), g = v => (v * k).toFixed(2);
+      const floor = low ? 784 : 742, z = low ? 0.42 : 1;
+      let out = '<rect x="0" y="' + floor + '" width="' + W + '" height="' + (H - floor) + '" fill="#FFC79B" opacity="' + g(1) + '"/>' +
+        '<rect x="0" y="' + floor + '" width="' + W + '" height="' + (low ? 4 : 7) + '" fill="#FFFFFF" opacity="' + g(0.9) + '"/>';
+      const WALL = ['#FF9A5A', '#A98BE8', '#6FCFC0', '#FFD45E', '#F58FB0', '#8FC1F0'], n = 6, x0 = 150, dx = (W - 300) / (n - 1);
+      const cy = floor + (low ? 14 : 34);
+      out += '<path d="M0,' + cy + ' L' + W + ',' + cy + '" stroke="' + t.accent2 + '" stroke-width="' + (low ? 4 : 8) + '" stroke-linecap="round" opacity="' + g(0.85) + '"/>';
+      for (let i = 0; i < n; i++) {
+        const x = x0 + i * dx, w = 78 * z, h = 62 * z, y = floor - h;
+        out += '<g opacity="' + g(1) + '"><path d="M' + x + ',' + floor + ' L' + x + ',' + cy + '" stroke="' + t.accent2 + '" stroke-width="' + (low ? 4 : 8) + '"/>' +
+          '<rect x="' + (x - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + 14 * z + '" fill="' + WALL[i] + '"/>' +
+          '<path d="M' + (x - w * 0.64) + ',' + (y + 8 * z) + ' Q' + x + ',' + (y - 62 * z) + ' ' + (x + w * 0.64) + ',' + (y + 8 * z) + ' Z" fill="' + WALL[(i + 3) % 6] + '"/>' +
+          '<circle cx="' + (x - w * 0.18) + '" cy="' + (y + h * 0.42) + '" r="' + 9 * z + '" fill="#FFFDFA"/><circle cx="' + (x - w * 0.16) + '" cy="' + (y + h * 0.44) + '" r="' + 4 * z + '" fill="' + t.text + '"/>' +
+          '<circle cx="' + (x + w * 0.18) + '" cy="' + (y + h * 0.42) + '" r="' + 9 * z + '" fill="#FFFDFA"/><circle cx="' + (x + w * 0.2) + '" cy="' + (y + h * 0.44) + '" r="' + 4 * z + '" fill="' + t.text + '"/></g>';
+      }
+      const wx = x0 + dx * 1.45, q = low ? 7 : 15;   /* the worm, between the second house and the third */
+      for (let i = 0; i < 5; i++) out += '<circle cx="' + (wx + i * q * 1.35).toFixed(1) + '" cy="' + (cy - q * 0.9 - (i % 2) * q * 0.45).toFixed(1) + '" r="' + q + '" fill="' + (i === 4 ? '#4FA83D' : '#6CC257') + '" opacity="' + g(1) + '"/>';
+      out += '<circle cx="' + (wx + 4.3 * q * 1.35).toFixed(1) + '" cy="' + (cy - q * 1.15).toFixed(1) + '" r="' + (q * 0.32).toFixed(1) + '" fill="#FFFDFA" opacity="' + g(1) + '"/>';
+      return out;
+    }
+  },
   iceland: {
     dust: (t, o) => {
       const r = rng(o.seed);

@@ -30,7 +30,7 @@ const git = (...a) => execFileSync('git', a, { cwd: REPO, encoding: 'utf8', maxB
 function onDisk() {
   const out = {}, rt = path.join(TOOLS, 'record-tutorial'), hk = path.join(TOOLS, 'hour-kit');
   fs.readdirSync(rt).filter(f => /^qa-.*\.js$/.test(f)).forEach(f => { out[f.slice(3, -3)] = path.join(rt, f); });
-  fs.readdirSync(rt).filter(f => /^j\dl\d+-save\.js$/.test(f)).forEach(f => { out[f.slice(0, -3)] = path.join(rt, f); });   /* the lesson saved on the platform, played for real */
+  fs.readdirSync(rt).filter(f => /^j\dl\d+[a-z]*-save\.js$/.test(f)).forEach(f => { out[f.slice(0, -3)] = path.join(rt, f); });   /* the lesson saved on the platform, played for real */
   const isGate = f => /^gates.*\.js$|-gate\.js$|^helpcheck\.js$/.test(f);
   fs.readdirSync(TOOLS).concat(fs.readdirSync(hk).map(f => 'hour-kit/' + f)).filter(isGateIn).forEach(f => { out[path.basename(f, '.js')] = path.join(TOOLS, f); });
   function isGateIn(f) { return isGate(path.basename(f)); }
@@ -68,7 +68,7 @@ function classify(f) {   /* -> {all} | {content} | {lesson} | {check} | {} */
   if ((m = f.match(/^ks3-dt\/tools\/hour-kit\/([^/]+)\//))) return { lesson: [m[1]] };
   if (/^ks3-dt\/tools\/(check\.js|checks\.json)$/.test(f)) return { selftest: 1 };
   if ((m = f.match(/^ks3-dt\/tools\/record-tutorial\/qa-(.*)\.js$/))) return { check: m[1] };
-  if ((m = f.match(/^ks3-dt\/tools\/record-tutorial\/(j\dl\d+-save)\.js$/))) return { check: m[1] };
+  if ((m = f.match(/^ks3-dt\/tools\/record-tutorial\/(j\dl\d+[a-z]*-save)\.js$/))) return { check: m[1] };
   if (/^ks3-dt\/tools\/record-tutorial\/(lib|node_modules)\/|^ks3-dt\/tools\/record-tutorial\/package/.test(f)) return { all: 1 };
   if (/^ks3-dt\/tools\/record-tutorial\/retired\//.test(f)) return {};
   if (/^ks3-dt\/tools\/record-tutorial\/film-times\//.test(f)) return { uses: 'film-times' };

@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-27 from contentVersion 2026-12-26a.
+ * Built 2026-12-27 from contentVersion 2026-12-27d.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -3841,6 +3841,155 @@ var DECKS = {
    }
   ]
  },
+ "j2-10": {
+  "id": "j2-10.deck",
+  "lesson": "j2-10",
+  "driveFileId": "1CdGd9HL_2oBoiEHCp5gl7F9qKVUqWKwwAMMEkdagXjQ",
+  "year": "j2",
+  "theme": {
+   "id": "toy-box",
+   "name": "Toy Box",
+   "ground": "#FFE9D6",
+   "panel": "#FFFDF8",
+   "accent": "#B83D0B",
+   "accent2": "#5B3CC4",
+   "text": "#1B2A41",
+   "dim": "#4E5A6B",
+   "display": "Nunito",
+   "body": "Nunito"
+  },
+  "deckName": "KS3 DT · J2 Lesson 10 — Outbreak (Teacher Deck)",
+  "sections": [
+   {
+    "id": "opening",
+    "chunk": "hour-first",
+    "slides": [
+     {
+      "kind": "title",
+      "bg": "title",
+      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+      "heading": "Outbreak",
+      "sub": "You find out how malware spreads between computers, and how it is stopped.",
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. Each pupil hatches a creature, names it and teaches it three words. Its friend Dot puts on a free hat, and the hat is not what it seems. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen. This is a story. Nothing is wrong with your computer."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Today: how malware spreads",
+      "bullets": [
+       "Malware is any program made to do harm.",
+       "Some of it needs your help to start. Some of it does not.",
+       "Today you keep one small creature safe from it."
+      ],
+      "notes": "WHEN: once most of the class has met Dot's hat.\n\nSAY: hands up if you taught your creature a really silly word. In the game, everything that gets past you takes one of those words away.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "How the hour runs",
+      "bullets": [
+       "Hatch your creature, then five warm-up questions.",
+       "Three nights, a worm, a storm and a show.",
+       "Then ten more games, in any order.",
+       "Last, five end questions."
+      ],
+      "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: your creature needs its words for the show, so keep them safe. If you are stuck, click Stuck? Show me. It shows you what to do."
+     }
+    ]
+   },
+   {
+    "id": "parts",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Night 1 and Night 2 · keeping it out",
+      "bullets": [
+       "Antivirus looks for malware that it already knows. That is why it needs updates.",
+       "A file from a stranger can have a virus hidden in it.",
+       "Keep a second copy somewhere else. The malware cannot reach it there."
+      ],
+      "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are guarding their words at night.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: look at the cable first, then the shield. A shield that is out of date misses new malware.\n\nTHE EXAMPLE: use a shop, not the creature. The guard at the door has a list of known shoplifters, printed on Friday. A new shoplifter comes in on Monday. Ask the class if the guard will stop that person, and what has to be done to the list. The answer is no, because the new name is not on the list. The list has to be updated.",
+      "shot": "outbreak-night"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "The worm · how it spreads",
+      "bullets": [
+       "Think like the worm: which house can it reach next?",
+       "Every house it gets into can send out more worms.",
+       "The worm cannot get into a house that has been updated."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have finished Night 2.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: the worm goes the same way that you went. Update the houses that are in front of it, not the ones behind it.\n\nTHE EXAMPLE: use a rumour. One pupil tells two friends, and each of them tells two more. Ask the class how many people know after five rounds. The answer is 63, because 1, 2, 4, 8, 16 and 32 add up to 63. Do not say what makes a worm different from a virus, because an end question asks about it.",
+      "shot": "outbreak-street"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Night 3 and the storm · spies",
+      "bullets": [
+       "Some malware breaks nothing. It only watches.",
+       "You may not notice it, because everything still works.",
+       "What it sees can be used later, by somebody else."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have stopped the worm.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: do not wait for something to break. Look for the thing that is watching.\n\nTHE EXAMPLE: use a diary. Somebody reads it every night and puts it back in the same place. Ask the class how long it would take to notice, and what that person could do with what was in it. It could take months, because nothing is missing. The person could tell your secrets or pretend to be you. Do not say what a keylogger does, because an end question asks about it.",
+      "shot": "outbreak-storm"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "The show · why it mattered",
+      "bullets": [
+       "Every word you kept is a trick for the show.",
+       "Two words together make a new trick.",
+       "A word that was stolen can turn up in the crowd."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils who have come through the storm.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: type two words, then press Enter. Do not use the same mix twice, unless the crowd shouts for it again.\n\nTHE EXAMPLE: use a phone that falls in a lake. Ask the class which photos are gone for good, and which ones are not. The photos that were only on the phone are gone. Any photo that was also saved somewhere else can be got again. Do not say what the second copy is called, because an end question asks about it.",
+      "shot": "outbreak-show"
+     }
+    ]
+   },
+   {
+    "id": "more",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "More to try",
+      "bullets": [
+       "Tower climb · Save all eight · Fence them in · Fly!",
+       "Roll them up! · Big air! · Catch them! · Shove off!",
+       "Over the roofs · Airlift!",
+       "Choose any, in any order. You can go to the end questions at any time."
+      ],
+      "notes": "WHERE THE CLASS IS: the fastest pupils have finished the show. Leave this slide up while the rest of the class finishes.\n\nSAY: choose any game from the list. Each one has three stars to win, and it gets harder after a good score.\n\nTHE TEN GAMES:\n1. Tower climb. Better badges bounce you higher. Mind the thief!\n2. Save all eight. Stop the worm before anybody gets it.\n3. Fence them in. Box the worms in before they reach your friends.\n4. Fly! Fire your creature across the town.\n5. Roll them up! Roll over the small green worms. Run from the big red ones.\n6. Big air! Spin your tricks to cheer up the ill neighbours.\n7. Catch them! Bounce the neighbours to safety.\n8. Shove off! Knock the worms off Dot's tray.\n9. Over the roofs. Jump the gaps. The worms are behind you.\n10. Airlift! Fly the helicopter. Hook ill friends and drop them in the glass house, so they cannot make the others ill.",
+      "shot": "outbreak-more"
+     }
+    ]
+   },
+   {
+    "id": "closer",
+    "chunk": "exit",
+    "slides": [
+     {
+      "kind": "closer",
+      "bg": "closer",
+      "heading": "Before the bell",
+      "sub": "See you in a fortnight.",
+      "bullets": [
+       "Click Go to the end questions now. It is at the top of the screen.",
+       "Answer the five questions. Then say how it went and if you enjoyed it.",
+       "Your best scores are saved."
+      ],
+      "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone, click Go to the end questions now, even if you are in the middle of a game. Your best scores are saved.\n\nTHEN: once the class has finished the questions, ask one pupil what to do first if a computer in this room had a worm. The answer is to unplug it from the network. Ask another pupil which word made the best trick."
+     }
+    ]
+   }
+  ]
+ },
  "j3-01": {
   "id": "j3-01.deck",
   "lesson": "j3-01",
@@ -6354,6 +6503,7 @@ function createJ2Lesson6Deck() { return createDeck_('j2-06'); }
 function createJ2Lesson7Deck() { return createDeck_('j2-07'); }
 function createJ2Lesson8Deck() { return createDeck_('j2-08'); }
 function createJ2Lesson9Deck() { return createDeck_('j2-09'); }
+function createJ2Lesson10Deck() { return createDeck_('j2-10'); }
 function createJ3Lesson1Deck() { return createDeck_('j3-01'); }
 function createJ3Lesson2Deck() { return createDeck_('j3-02'); }
 function createJ3Lesson3Deck() { return createDeck_('j3-03'); }
@@ -6384,6 +6534,7 @@ function rebuildJ2Lesson6Deck() { return rebuildDeck_('j2-06'); }
 function rebuildJ2Lesson7Deck() { return rebuildDeck_('j2-07'); }
 function rebuildJ2Lesson8Deck() { return rebuildDeck_('j2-08'); }
 function rebuildJ2Lesson9Deck() { return rebuildDeck_('j2-09'); }
+function rebuildJ2Lesson10Deck() { return rebuildDeck_('j2-10'); }
 function rebuildJ3Lesson1Deck() { return rebuildDeck_('j3-01'); }
 function rebuildJ3Lesson2Deck() { return rebuildDeck_('j3-02'); }
 function rebuildJ3Lesson3Deck() { return rebuildDeck_('j3-03'); }
@@ -6494,6 +6645,7 @@ function exportJ2Lesson6Proofs() { return exportDeckProofs_('j2-06'); }
 function exportJ2Lesson7Proofs() { return exportDeckProofs_('j2-07'); }
 function exportJ2Lesson8Proofs() { return exportDeckProofs_('j2-08'); }
 function exportJ2Lesson9Proofs() { return exportDeckProofs_('j2-09'); }
+function exportJ2Lesson10Proofs() { return exportDeckProofs_('j2-10'); }
 function exportJ3Lesson1Proofs() { return exportDeckProofs_('j3-01'); }
 function exportJ3Lesson2Proofs() { return exportDeckProofs_('j3-02'); }
 function exportJ3Lesson3Proofs() { return exportDeckProofs_('j3-03'); }
