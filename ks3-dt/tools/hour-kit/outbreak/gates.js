@@ -29,8 +29,8 @@ const wc = t => t.split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length;
 { const game = GAME.map(n => rd('game/' + n)).join('\n'), les = rd('lesson.js');
   const chk = X => { const f = []; if (X.length < 10) f.push('fewer than ten extras'); X.forEach(x => { if (!new RegExp('XP\\.' + x.id + '\\s*=|\\n\\s*' + x.id + ':\\s*(async )?function').test(game)) f.push(x.id + ': no game'); if (!(x.m[0] < x.m[1])) f.push(x.id + ': gold is not above silver'); if (wc(x.d) > 10) f.push(x.id + ': card words'); }); return f; };
   gate('X1 extras', chk(E.X), chk([{ id: 'none', d: 'x', m: [2, 1] }]), E.X.length + ' extras, each with a game and two marks');
-  const st = e => { const f = []; E.X.forEach(x => { const r = [null, 0, x.m[0], x.m[1]].map(v => e(x.id, v)).join(''); if (r !== '0123') f.push(x.id + ': stars ' + r); }); return f; };
-  gate('X2 stars', st(E.stars), st(() => 3), 'none before a go, then bronze, silver, gold'); }
+  const st = e => { const f = []; E.X.forEach(x => { const r = [null, 0, 1, x.m[0], x.m[1]].map(v => e(x.id, v)).join(''); if (r !== '00123') f.push(x.id + ': stars ' + r); }); return f; };
+  gate('X2 stars', st(E.stars), st(() => 3), 'none before a go or for a score of 0, then bronze, silver, gold'); }
 
 { const chk = (list, html) => { const u = [...html.matchAll(/src="?([^">\s]+)"?/g)].map(m => m[1].replace(/^game\//, '')); return list.filter(n => !u.includes(n)).map(n => 'game/' + n + ' is not loaded by game.html').concat(u.filter(n => /\.js$/.test(n) && !/^\.\.|^https?:/.test(n) && !list.includes(n) && !fs.existsSync(path.join(HOUR, n))).map(n => n + ' is missing')); };
   gate('G1 files', chk(GAME, rd('game.html')), chk(GAME.concat('extra.js'), rd('game.html')), 'every game file is loaded and there'); }

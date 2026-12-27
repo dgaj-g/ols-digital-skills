@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-27 from contentVersion 2026-12-27c.
+ * Built 2026-12-27 from contentVersion 2026-12-27d.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -3851,7 +3851,7 @@ var DECKS = {
    "name": "Toy Box",
    "ground": "#FFE9D6",
    "panel": "#FFFDF8",
-   "accent": "#C2410C",
+   "accent": "#B83D0B",
    "accent2": "#5B3CC4",
    "text": "#1B2A41",
    "dim": "#4E5A6B",

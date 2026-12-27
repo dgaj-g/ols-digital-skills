@@ -379,7 +379,7 @@ const THEMES = {
      so small words in them read on the peach. */
   'j2-10': {
     name: 'Toy Box',
-    ground: '#FFE9D6', panel: '#FFFDF8', accent: '#C2410C', accent2: '#5B3CC4',
+    ground: '#FFE9D6', panel: '#FFFDF8', accent: '#B83D0B', accent2: '#5B3CC4',
     wash: '#FFFFFF',
     text: '#1B2A41', dim: '#4E5A6B',
     motif: 'toybox'           /* a row of round toy houses joined by a cable, and one small green worm on its way along it */
