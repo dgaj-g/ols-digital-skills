@@ -166,6 +166,12 @@ async function partChecks(page, L, c) {
       const c = App.state.chunks[App.state.chunkIdx] || {}, n = ((c.config || {}).lines || []).length;
       return document.querySelectorAll('#chunk-host .dossier-line').length >= n;
     }, { timeout: 90000 }).catch(() => {});
+    /* 27 Dec 2026: a card with a chat demo (J2 L3 and L4) goes on typing the demo after its last line.
+       Wait for every row of it, or the demo reads as the help changing her work. */
+    await page.waitForFunction(() => {
+      const c = App.state.chunks[App.state.chunkIdx] || {}, n = ((c.config || {}).demo || []).length;
+      return document.querySelectorAll('#chunk-host .dossier-demo .pyx-row').length >= n;
+    }, { timeout: 90000 }).catch(() => {});
     await sleep(1300);
   }
   s = await look(page);
