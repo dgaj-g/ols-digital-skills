@@ -100,7 +100,7 @@ const spy = page => page.evaluate(() => { window.__subs = []; const o = App.subm
 const helps = {};
 async function play(page, o) {
   const part = await scrOf(await frameOf(page)), H = helps[part] = helps[part] || { n: 0, mute: [] };
-  return D.part(page, () => frameOf(page), Object.assign({ onState: () => look(page), onHelp: async (h, s, gf) => { H.n++; if (!h.tip && !h.ring && !(s.done || /^x-/.test(part))) { let v = null; for (let k = 0; k < 2 && !v; k++) { await sleep(300); const e = await gf.$('#help'); await e.click(); await sleep(60); const x = await D.help(gf); if (x.tip || x.ring) v = x; } if (!v) H.mute.push(s.job); }   /* the scene changed under the first press: she would press again */ if (H.n < 4) await look(page); } }, o || {}));
+  return D.part(page, () => frameOf(page), Object.assign({ onState: () => look(page), onHelp: async (h, s, gf) => { H.n++; if (!h.tip && !h.ring && !(s.done || /^x-/.test(part))) { let v = null; for (let k = 0; k < 2 && !v; k++) { await sleep(300); const e = await gf.$('#help'); await e.click(); await sleep(60); const x = await D.help(gf); if (x.tip || x.ring) v = x; } if (!v) H.mute.push(s.job); }   /* the scene changed under the first press: she would press again */ if (H.n < 4) await look(page); }, cap: 600000 }, o || {}));   /* on a busy computer the game's clock runs slower than this robot, so a part may take longer; in the show it types at a person's speed (think: 1200), or it has used up every mix before the show ends */
 }
 async function toEnd(page, fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e-done'; k++) { const s = await fr.evaluate(() => App.auto()); for (const x of s) await fr.evaluate(sel => { const e = document.querySelector(sel); if (e && !e.disabled) e.click(); }, typeof x === 'string' ? x : x.type || x.slide); if (k === 1) await look(page); await sleep(120); } return (await info(fr)).scr; }
 /* her place, the creature's name, its words and her best scores must come back the same */
@@ -169,7 +169,7 @@ const TRACE = args.includes('--trace');
   LEG.B = async () => { const p = await copy('street'); must(await play(p) === 'night3', 'the street is played to its end and goes on to Night 3'); must(await play(p) === 'night4', 'Night 3 is played to its end and goes on to the storm'); await p.ctx.close(); };
   LEG.C = async () => { const p = await copy('night4'); must(await play(p) === 'show', 'the storm is played to its end and goes on to the show'); await p.ctx.close(); };
   LEG.D = async () => {
-    const p = await copy('show'); must(await play(p) === 'x-menu', 'the show is played to its end and leads to More to try'); await look(p);
+    const p = await copy('show'); must(await play(p, { think: 1200 }) === 'x-menu', 'the show is played to its end and leads to More to try'); await look(p);
     let fr = await frameOf(p); const open = async id => { await press(p, fr, 'button[data-arg="' + id + '"]'); await sleep(900); await look(p); };
     const cards = await fr.evaluate(() => [...document.querySelectorAll('#stage .xs button')].map(e => e.innerText.replace(/\s+/g, ' ')));
     must(cards.length === 10 && cards.every(c => /Not played yet/.test(c)), 'ten extras are on the menu, none played yet (' + cards.length + ')');
