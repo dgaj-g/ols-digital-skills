@@ -15,7 +15,7 @@
   }
   var SCREENS = {};
   MAIN.forEach(function (k, i) { SCREENS[k] = part(k, i, function () { go(MAIN[i + 1] || 'x-menu'); if (!i) Shell.firstDone(); }); });
-  E.X.forEach(function (q) { SCREENS['x-' + q.id] = part('x-' + q.id, MAIN.length, function (n) { st.x[q.id] = Math.max(st.x[q.id] == null ? 0 : st.x[q.id], n || 0); go('x-menu'); }); });
+  E.X.forEach(function (q) { SCREENS['x-' + q.id] = part('x-' + q.id, MAIN.length, function (n) { if (n != null) st.x[q.id] = Math.max(st.x[q.id] == null ? 0 : st.x[q.id], n); go('x-menu'); }); });
   function card(q) { var b = st.x[q.id], n = E.stars(q.id, b); return '<button data-act="open" data-arg="' + q.id + '"><img src="hour/more/' + q.id + '.jpg" alt=""><span>' + esc(q.t) + '</span> <i>' + '★★★'.slice(0, n) + '</i><b>' + esc(b == null ? T.none : f(T.best, { n: b })) + '</b><small>' + esc(q.d) + '</small></button>'; }
   SCREENS['x-menu'] = function () {
     return { chip: MAIN.length, job: T.job, help: T.help, state: 'menu', acts: { open: function (id) { go('x-' + id); } }, auto: function () { return ['#stage button']; },
