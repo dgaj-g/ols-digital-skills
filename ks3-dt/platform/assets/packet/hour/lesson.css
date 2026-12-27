@@ -1,6 +1,6 @@
 /* a bright picture postcard from Iceland. The kit's dark colours are turned round here. */
 :root{--ground:#dff3fb;--panel:#fffdf5;--panel2:#fdf3dc;--amber:#f2a900;--green:#2a7d4f;--chalk:#17324a;--dim:#4d6678;--red:#d1495b}
-html,body{overflow:hidden}
+html:has(body.gaming),body.gaming{overflow:hidden}
 .strip{background:#fffdf5;color:#17324a;border-bottom:3px solid #17324a;padding:3px 16px;min-height:0}
 .strip h1{font-size:17px}
 body.gaming .job,body.gaming #stage,body.gaming #help,body.gaming #tag{display:none!important}
@@ -17,7 +17,7 @@ body.gaming .job,body.gaming #stage,body.gaming #help,body.gaming #tag{display:n
 .xs button{position:relative;display:block;background:#fffdf5;color:#17324a;text-align:left;border-radius:4px;padding:3px 8px 3px 100px;min-height:0;box-shadow:0 4px 0 rgba(23,50,74,.35);font-size:16px;line-height:18px;white-space:normal}
 .xs button img{position:absolute;left:0;top:0;width:90px;height:100%;object-fit:cover;border-radius:4px 0 0 4px}
 .xs button span{display:block}
-.xs button small{display:block;font-size:14px;line-height:16px;font-weight:700;color:#4d6678}.xs button b{font-size:13px;line-height:16px;color:#4d6678}.xs button i{font-style:normal;color:#c77700;letter-spacing:2px;font-size:14px;line-height:16px;float:right}
+.xs button small{display:block;font-size:14px;line-height:16px;font-weight:700;color:#4d6678}.xs button b{font-size:13px;line-height:16px;color:#4d6678}.xs button i{font-style:normal;color:#a84300;letter-spacing:2px;font-size:14px;line-height:16px;float:right}
 /* the platform's middle heights: a bigger picture beside bigger words */
 @media (min-height:560px){.xs{height:calc(100vh - 146px)}}
 body.stack .xs{height:calc(100vh - 184px)}
@@ -33,3 +33,11 @@ body.stack .xs{height:calc(100vh - 184px)}
 .strip button.end{color:#7a3b00;border-color:#c77700}
 body.stack .strip{height:auto;min-height:38px;padding-top:4px;padding-bottom:4px}
 #helpBtn{background:#5f3dc4;color:#fff}
+/* the rest of the kit's dark colours, turned round: the help panel, the marked answers and the small headings */
+#help{background:#fffdf5;border-bottom-color:#2a7d4f;box-shadow:0 8px 20px rgba(23,50,74,.25)}
+#helpText li::before,#helpClose,#tag{background:#1f6a41;color:#fff}
+.opt.good{background:#d8f3e0}.opt.bad{background:#fde1e4}
+.verdict.no{color:#b3263a}.verdict.ok,.chip.done{color:#1f6a41}
+.kicker,.card h2{color:#8a4200}
+/* answers two by two, so Next question is always in view on a short screen */
+@media (min-width:900px){.opts{grid-template-columns:1fr 1fr}}
