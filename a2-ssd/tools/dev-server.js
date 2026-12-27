@@ -120,7 +120,7 @@ function page(q) {
   let html = fs.readFileSync(INDEX, 'utf8').replace('<?= classCode ?>', cls).replace('<?= baseUrl ?>', 'http://localhost:' + PORT + '/');
   html = html.replace(/window\.A2_VENDOR = [^;]*;/, "window.A2_VENDOR = ['/vendor/'];");
   html = html.replace(/window\.A2_CW = [^;]*;/, "window.A2_CW = '/cw/';");
-  html = html.replace(/window\.A2_DECKS = [^;]*;/, "window.A2_DECKS = '/decks/init/';");
+  html = html.replace(/window\.A2_DECKS = [^;]*;/, "window.A2_DECKS = '/decks/reasons/';");
   return html.replace('<script>window.OLS_BOOT', shim + '\n<script>window.OLS_BOOT');
 }
 http.createServer((req, res) => {
