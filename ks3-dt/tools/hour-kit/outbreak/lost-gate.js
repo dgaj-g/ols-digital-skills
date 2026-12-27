@@ -21,6 +21,7 @@ const zz = ms => new Promise(r => setTimeout(r, ms));
       const cover = d => { let n = 0, k = 0; for (let i = 3; i < d.length; i += 4 * 97) { k++; if (d[i] > 250) n++; } return n / k; };
       const near = (a, b) => { let n = 0, k = 0; for (let i = 0; i < a.length; i += 4 * 97) { k++; if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) < 60) n++; } return n / k; };
       const lose = c => { if (!control || c === main) c.dispatchEvent(new Event('contextlost', { cancelable: true })); c.width = c.width; if (!control || c === main) c.dispatchEvent(new Event('contextrestored')); };
+      if (window.C && C.step) C.step = () => {};   /* the game stands still while its two pictures are compared: Roll them up! scrolls, and on a busy computer it had moved on between them */
       const kept = window.__cv.filter(c => c !== main && c.width >= 1000), before = data(main), had = cover(before);
       let stale = new Set(); const dead = new Set(), di = CanvasRenderingContext2D.prototype.drawImage; CanvasRenderingContext2D.prototype.drawImage = function (c) { if (dead.has(c) && !cover(data(c))) stale.add(c); return di.apply(this, arguments); };
       kept.forEach(c => { dead.add(c); lose(c); }); await frames(4); const was = S.scene; S.scene = 'room'; await frames(4); S.scene = was; await frames(2); const same = kept.length - stale.size;
