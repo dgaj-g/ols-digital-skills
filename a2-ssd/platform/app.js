@@ -255,7 +255,12 @@
     app.innerHTML = header(crumbs) + '<div id="sys"></div><main' + (mainCls ? ' class="' + mainCls + '"' : '') + '>' + mainHtml + '</main>';
     paintSys();
   }
-  function paint(html) { if (LESSON) { LESSON.destroy(); LESSON = null; } app.innerHTML = html; paintSys(); }
+  // an open "Stuck? Show me" panel lives through a repaint of the same screen (27 Dec live walk: the slow saved-state call wiped it seconds after it opened)
+  function paint(html) {
+    const hp = app.querySelector('.helppanel'), keep = !!hp && hp.dataset.at === location.hash;
+    if (LESSON) { LESSON.destroy(); LESSON = null; } app.innerHTML = html; paintSys();
+    if (keep) document.dispatchEvent(new Event('help:keep'));
+  }
   // a lost boot: the centre says so, with Try again there (a reload); no "work is kept" bar before any work exists (27 Nov live walk, L1)
   function guardLost() { app.innerHTML = '<div id="sys"></div><div class="guard"><div class="box"><p>' + h(T('guard.lost')) + '</p><button class="btn" data-sys="reload">' + h(T('sys.retry')) + '</button></div></div>'; }
   function guard(text, dots) { app.innerHTML = '<div id="sys"></div><div class="guard"><div class="box"><p>' + h(text) + (dots ? '<span class="dots"></span>' : '') + '</p></div></div>'; paintSys(); }

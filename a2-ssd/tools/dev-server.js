@@ -23,7 +23,7 @@ const STORE = process.env.A2SSD_STORE || path.join(DESIGN, 'gates', 'dev-store.j
 const CODE = path.join(DESIGN, 'deploy', 'Code.gs');
 const INDEX = path.join(A2, 'server', 'Index.html');
 const VENDOR = path.join(A2, 'platform', 'vendor');
-const DEV_NAMES = { 'pupil1@c2ken.net': 'Aoife Byrne', 'pupil2@c2ken.net': 'Ciara Doyle', 'pupil3@c2ken.net': 'Niamh Kelly', 'dgartland021@c2ken.net': 'Damien Gartland', 'teacher2@c2ken.net': 'Sean Murphy', 'hod@c2ken.net': 'Mary Quinn' };
+const DEV_NAMES = { 'twin.one@c2ken.net': 'Orla Quinn', 'twin.two@c2ken.net': 'Orla Rice', 'pupil1@c2ken.net': 'Aoife Byrne', 'pupil2@c2ken.net': 'Ciara Doyle', 'pupil3@c2ken.net': 'Niamh Kelly', 'dgartland021@c2ken.net': 'Damien Gartland', 'teacher2@c2ken.net': 'Sean Murphy', 'hod@c2ken.net': 'Mary Quinn' };
 
 let db = { script: {}, user: {}, sheets: {} };
 const load = () => { try { db = JSON.parse(fs.readFileSync(STORE, 'utf8')); } catch (e) { db = { script: {}, user: {}, sheets: {} }; } };
