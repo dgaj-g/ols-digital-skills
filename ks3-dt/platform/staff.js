@@ -34,6 +34,8 @@
   var coverPick = '';             // Cover tab: lessonId chosen in the override dropdown
   var briefByNum = {};            // Lessons tab: lessonNum -> manifest entry (for the Brief view)
   var lockNotice = '';            // Lessons tab: message to show once the grid re-renders (B-05 undo)
+  var locksTest = false;           // this class is one of the test classes (every lesson always open)
+  var locksManage = true;          // this teacher may start a lesson again in this class
   var coverActiveLesson = null;   // Cover tab: lesson we personally started cover for this session
   var wired = false;
 
@@ -621,6 +623,8 @@
       adminCall('locks', { className: cls }).then(function (r) {
         if (!r || !r.ok) { setPane(loadFailHtml('Could not load the lock grid for this class.')); return; }
         locksData = r.locks;
+        locksTest = Number(r.test) === 1;
+        locksManage = r.manage == null || Number(r.manage) === 1;
         year = r.year || year;
         loadManifestForActiveClass().then(function (man) {
           if (!man) { setPane(loadFailHtml('Could not load the lesson list.')); return; }
@@ -637,7 +641,7 @@
       var lk = locksData[String(le.num)];
       var on = !!(lk && Number(lk.on));
       var delivered = !!(lk && Number(lk.u));
-      var stateText = on ? ('Unlocked since ' + fmtDate(lk.u)) : (delivered ? ('Locked (delivered ' + fmtDate(lk.u) + ')') : 'Locked');
+      var stateText = (locksTest && on) ? 'Always open' : on ? ('Unlocked since ' + fmtDate(lk.u)) : (delivered ? ('Locked (delivered ' + fmtDate(lk.u) + ')') : 'Locked');
       // The Brief chip is a data-action SPAN inside the toggle button: the click
       // dispatcher resolves closest([data-action]), so it wins without ever
       // toggling the lock (nested <button> would be invalid HTML).
@@ -647,7 +651,7 @@
         '<span class="lc-state">' + App.esc(stateText) + '</span>' +
         (le.status !== 'ready' ? '<span class="lc-date">(content coming)</span>'
           : '<span class="lc-brief" data-action="show-brief" data-num="' + le.num + '">&#128203; Brief</span>') +
-        (delivered ? '<span class="lc-brief lc-reset" data-action="reset-lesson" data-num="' + le.num + '">&#8635; Start again</span>' : '') +
+        ((delivered && locksManage) ? '<span class="lc-brief lc-reset" data-action="reset-lesson" data-num="' + le.num + '">&#8635; Start again</span>' : '') +
         /* AUDIT FIX B-05 (27 Jul 2026): the undo. A locked-but-delivered cell is
            exactly the state a mis-tap leaves behind, and until now nothing
            anywhere could reset a delivered date - so the class was recorded as
@@ -664,9 +668,12 @@
        (b) The footer promised "tap Not taught" without saying the pill only
        exists once the lesson is locked again, so following the sentence on an
        unlocked lesson found nothing to tap. His wording. */
-    setPane('<p class="staff-status" id="lock-status"></p>' +
+    setPane((locksTest ? '<p>This is a test class, so every lesson is always open. The test pupil can start any lesson again from the home page.</p>' : '') +
+      '<p class="staff-status" id="lock-status"></p>' +
       '<div class="lock-grid">' + cells + '</div>' +
-      '<p class="staff-row-meta" style="margin-top:12px">Pupils who already opened a lesson are never kicked out. Locking again stops anyone <b>new</b> starting it, and a locked lesson is never used for absence flags. If you unlocked one by mistake, lock it again, then click <b>&#8634; Not taught</b> to clear its delivered date. <b>Brief</b> opens the lesson&rsquo;s teacher run sheet.</p>');
+      '<p class="staff-row-meta" style="margin-top:12px"><b>&#8635; Start again</b> puts a lesson back to the start for the pupils you pick, or for the whole class.' +
+      (locksManage ? '' : ' Only this class&rsquo;s own teacher can do that, so it is not shown here.') + '</p>' +
+      (locksTest ? '' : '<p class="staff-row-meta">Pupils who already opened a lesson are never kicked out. Locking again stops anyone <b>new</b> starting it, and a locked lesson is never used for absence flags. If you unlocked one by mistake, lock it again, then click <b>&#8634; Not taught</b> to clear its delivered date. <b>Brief</b> opens the lesson&rsquo;s teacher run sheet.</p>'));
     if (lockNotice) { plainStatus(q('#lock-status'), lockNotice); App.toast(lockNotice, 5200); lockNotice = ''; }
   }
 
@@ -790,26 +797,80 @@
   }
 
   /* ---- Lesson brief view (teacher run sheet, decrypted server-side) ---- */
-  /* "Start again" (30 Jul 2026). Puts a lesson back to the beginning for the
-     whole class: clears their work for it, hands back the XP it earned, wipes
-     the lesson's pairing so the Vault can pair afresh, and stamps the lesson so
-     each pupil's own machine drops her saved place. Built because an accidental
-     click could skip a chunk with no way back, and because a teacher may simply
-     want to re-teach an hour. */
+  /* "Start again" (30 Jul 2026; chosen pupils added 27 Dec 2026, rule 414). Puts a
+     lesson back to the beginning: clears the work done in it, hands back the XP it
+     earned, wipes the pairing so the Vault can pair afresh, and stamps the reset so
+     each pupil's own machine drops the saved place. The teacher picks the pupils, or
+     the whole class. Built because an accidental click could skip a chunk with no way
+     back, and because a teacher may simply want to re-teach an hour. */
+  var resetPick = null;            // { num, label, rows } while the choice is on screen
+  function lessonLabel(num) { return (briefByNum[num] && briefByNum[num].side) ? 'the Side Quest' : 'Lesson ' + num; }
+  function nameList(names) {
+    if (names.length < 2) return names.join('');
+    if (names.length > 6) return names.slice(0, 5).join(', ') + ' and ' + (names.length - 5) + ' others';
+    return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+  }
   function resetLesson(btn) {
-    var num = btn.getAttribute('data-num');
-    App.confirm('Start Lesson ' + num + ' again for the whole class?',
-      'Everything the class did in this lesson is cleared, and the XP it earned is taken back with it. ' +
-      'Each pupil starts from the beginning the next time they open it. Other lessons are untouched. ' +
-      'There is no undo for this one.',
+    var num = btn.getAttribute('data-num'), label = lessonLabel(num);
+    var back = '<button type="button" class="ghost-btn" data-action="brief-back">&larr; Back to the lessons</button>';
+    setPane(busyHtml('Loading the pupils who have work in ' + label));
+    adminCall('dashboard', { className: cls }).then(function (r) {
+      if (!r || !r.ok) { setPane(loadFailHtml('Could not load this class.')); return; }
+      var all = r.rows || [];
+      var rows = all.filter(function (p) { return p.L && p.L[num]; });
+      resetPick = { num: num, label: label, rows: rows };
+      var title = briefByNum[num] ? String(briefByNum[num].title || '') : '';
+      var list = rows.map(function (p, i) {
+        var a = p.L[num];
+        return '<label class="reset-row"><input type="checkbox" value="' + i + '">' +
+          '<span class="reset-name">' + App.esc(p.name || p.codename || p.email) + '</span>' +
+          '<span class="staff-row-meta">' + (Number(a[0]) === 2 ? 'Finished' : 'Started') + ', ' + Number(a[1] || 0) + ' XP</span></label>';
+      }).join('');
+      setPane(back +
+        '<h3 class="reset-title">Start ' + App.esc(label) + ' again' + (title ? ': ' + App.esc(title) : '') + '</h3>' +
+        '<p class="staff-status" id="lock-status"></p>' +
+        (rows.length
+          ? '<p>Tick the pupils who should go back to the start of this lesson. Their work in it is cleared. ' +
+            'Nothing changes for anyone you leave unticked.</p>' +
+            (all.length > rows.length ? '<p class="staff-row-meta">Pupils with no work in this lesson are not listed.</p>' : '') +
+            '<div class="reset-list">' + list + '</div>' +
+            '<div class="staff-actions reset-actions">' +
+              '<button type="button" class="primary-btn" data-action="reset-picked" disabled>Start again for ticked pupils</button>' +
+              '<button type="button" class="ghost-btn" data-action="reset-whole">Start again for the whole class</button></div>'
+          : '<p>No pupil in ' + App.esc(cls) + ' has any work in this lesson yet, so there is nothing to clear.</p>'));
+      var box = q('.reset-list');
+      if (box) box.onchange = function () { q('[data-action="reset-picked"]').disabled = !box.querySelector('input:checked'); };
+    });
+  }
+  function resetGo(whole) {
+    var pick = resetPick;
+    if (!pick) return;
+    var chosen = whole ? pick.rows : Array.prototype.map.call(document.querySelectorAll('.reset-list input:checked'), function (b) { return pick.rows[Number(b.value)]; });
+    if (!chosen.length) return;
+    var who = whole ? 'the whole class' : nameList(chosen.map(function (p) { return p.name || p.codename || p.email; }));
+    App.confirm('Start ' + pick.label + ' again for ' + who + '?',
+      (whole ? 'Everything the class did in this lesson is cleared' : 'Everything ' + (chosen.length === 1 ? 'this pupil' : 'these ' + chosen.length + ' pupils') + ' did in this lesson is cleared') +
+      ', and the XP it earned is taken back with it. ' +
+      (pick.num === '1' ? (whole || chosen.length > 1 ? 'Their codenames are' : 'The codename is') + ' cleared too, because codenames are made in Lesson 1. ' : '') +
+      (whole ? '' : 'The rest of the class is untouched. ') +
+      'Other lessons are untouched. There is no undo for this one.',
       'Start it again', function (ok) {
         if (!ok) return;
         var st = q('#lock-status');
-        busyStatus(st, 'Putting Lesson ' + num + ' back to the start');
-        adminCall('resetLesson', { className: cls, lessonNum: num }).then(function (r) {
-          if (!r || !r.ok) { plainStatus(st, 'Could not reset that lesson -- please try again.'); return; }
-          lockNotice = 'Lesson ' + num + ' is back at the start (' + Number(r.cleared) + ' pupil record(s) cleared). ' +
-            'Anyone with it open should refresh.';
+        Array.prototype.forEach.call(document.querySelectorAll('.reset-list input, .reset-actions button'), function (b) { b.disabled = true; });
+        busyStatus(st, 'Putting ' + pick.label + ' back to the start');
+        var ask = { className: cls, lessonNum: pick.num };
+        if (!whole) ask.emails = chosen.map(function (p) { return p.email; });
+        adminCall('resetLesson', ask).then(function (r) {
+          if (!r || !r.ok) {
+            Array.prototype.forEach.call(document.querySelectorAll('.reset-list input, .reset-actions button'), function (b) { b.disabled = false; });
+            plainStatus(st, r && r.error === 'not-owner' ? 'Only this class\'s own teacher, or the Head of Department, can start a lesson again.'
+              : 'That did not go through. Nothing you see here is certain until you try again.');
+            return;
+          }
+          resetPick = null;
+          lockNotice = pick.label.charAt(0).toUpperCase() + pick.label.slice(1) + ' is back at the start for ' + who + '. ' +
+            'Anyone who has it open is taken back to the start the next time their work saves.';
           renderLessons();
         });
       });
@@ -899,6 +960,7 @@
     if (btn.disabled) return;
     var num = btn.getAttribute('data-num');
     var wasOn = btn.classList.contains('is-on'), willOn = !wasOn;
+    if (locksTest) { App.toast(wasOn ? 'Every lesson is always open in a test class.' : 'This lesson is still being prepared.'); return; }
     if (willOn && btn.getAttribute('data-ready') === '0') {
       App.confirm('Unlock an unfinished lesson?',
         'This lesson\'s content is still being authored. Pupils who open it will only see "being prepared", and it will not count for absence flags. Usually you want to wait until it says Ready.',
@@ -3246,9 +3308,10 @@
       'unlock that lesson &mdash; until you do, pupils see a padlock on it &mdash; and click it again to ' +
       'lock it; locking never removes anyone&rsquo;s work, it only stops somebody new from starting. ' +
       '<b>Brief</b> opens that lesson&rsquo;s full run sheet: what the pupils will do, how to prepare, and ' +
-      'how to run the hour. <b>Start again</b> puts the whole class back to the start of a lesson &mdash; ' +
-      'it always asks before doing anything, and on Lesson 1 it also clears codenames, because Lesson 1 is ' +
-      'where codenames are made. <b>&#8634; Not taught</b> appears on a lesson that is locked but still ' +
+      'how to run the hour. <b>Start again</b> puts a lesson back to the start: tick the pupils you ' +
+      'want, or choose the whole class. Everyone you leave unticked keeps their work, and so does every other lesson. ' +
+      'It always asks before doing anything, and on Lesson 1 it also clears codenames, because Lesson 1 is ' +
+      'where codenames are made. Only the class&rsquo;s own teacher, or the Head of Department, can use it.  <b>&#8634; Not taught</b> appears on a lesson that is locked but still ' +
       'carries a delivered date: click it if you unlocked something by accident, and nobody will later be ' +
       'flagged absent from a lesson that never actually ran.</p>' +
 
@@ -3514,6 +3577,8 @@
       case 'toggle-lock': toggleLock(btn); break;
       case 'undo-delivery': undoDelivery(btn); break;
       case 'reset-lesson': resetLesson(btn); break;
+      case 'reset-picked': resetGo(false); break;
+      case 'reset-whole': resetGo(true); break;
       case 'show-brief': showBrief(btn); break;
       case 'brief-back': renderLessons(); break;
       case 'brief-print': briefPrint(); break;

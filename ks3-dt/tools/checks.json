@@ -566,6 +566,7 @@
    ],
    "seconds": 180
   },
+  "lesson-restart": { "when": "shared", "seconds": 60 },
   "relock": {
    "when": "shared",
    "seconds": 120

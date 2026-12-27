@@ -312,6 +312,14 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 10
   background: none; border: none; padding: 0 0 18px; text-align: left; cursor: pointer;
   color: var(--text-d);
 }
+/* rule 413: test classes only, under a lesson that has work in it */
+.tile-restart {
+  align-self: flex-start; margin: -8px 0 18px 70px; padding: 8px 14px;
+  background: var(--panel); border: 1px solid var(--line-d); border-radius: 999px;
+  color: var(--text-d); font: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; text-align: left;
+}
+.tile-restart:hover:not(:disabled) { border-color: var(--gold-hi); background: var(--panel-hover); }
+.tile-restart.is-busy { cursor: progress; opacity: 0.85; }
 /* the spine */
 .tile::before {
   content: ""; position: absolute; left: 31px; top: 0; bottom: 0; width: 2px;
@@ -1199,6 +1207,18 @@ body.sm-on .help-beacon { display: none; }
   color: #8A6D00; background: #FFF3CF; border-radius: 999px; padding: 2px 9px;
 }
 .lock-cell .lc-undo:hover { background: #FFE9A8; }
+/* rule 414: the pupils a lesson goes back to the start for */
+.reset-title { margin: 14px 0 6px; color: var(--ols-blue); }
+.reset-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 12px 0; }
+.reset-row {
+  display: flex; flex-wrap: wrap; align-content: center; align-items: center; gap: 10px; padding: 9px 12px; cursor: pointer;
+  background: #fff; border: 1.5px solid var(--line-l); border-radius: var(--r-sm); color: var(--ink);
+}
+.reset-row:hover { border-color: var(--gold); }
+.reset-row:has(input:checked) { border-color: var(--ols-blue); background: #F4F6FA; }
+.reset-row input { width: 18px; height: 18px; flex: 0 0 auto; margin: 0; accent-color: var(--ols-blue); }
+.reset-name { flex: 1 1 calc(100% - 30px); min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+.reset-row .staff-row-meta { flex: 1 1 100%; padding-left: 28px; text-align: left; }
 .dash-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; color: var(--ink); }
 .dash-table th {
   text-align: left; color: var(--muted); font-family: var(--font-display); font-size: 0.68rem; letter-spacing: 0.1em;

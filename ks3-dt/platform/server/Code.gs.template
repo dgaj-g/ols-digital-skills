@@ -430,9 +430,163 @@ function getLocks_(cls) { return jget_(sp_(), 'lock:' + cls, {}); }
 function getResets_(cls) { return jget_(sp_(), 'rst:' + cls, {}); }
 function stampReset_(cls, numStr) {
   var r = getResets_(cls);
-  r[str_(numStr)] = tmin_();
+  r[str_(numStr)] = tminF_();
   jset_(sp_(), 'rst:' + cls, r);
   return r;
+}
+
+/* START AGAIN FOR CHOSEN PUPILS (27 Dec 2026, DFM 413 + 414). A stamp on the
+   class sends EVERY pupil back to the start, so a stamp for one pupil lives in
+   her own class record: rec.rs = { lessonNum: minutes }. The reset that counts
+   for a pupil is the newer of the two. Stamps carry a fraction of a minute, so a
+   lesson restarted in the same minute it was opened is still told apart. */
+function tminF_() { return Math.ceil((Date.now() - 1767225600000) / 60) / 1000; }
+function resetAt_(cls, numStr, rec) {
+  return Math.max(num_(getResets_(cls)[numStr]), num_(rec && rec.rs && rec.rs[numStr]));
+}
+function resetsFor_(cls, rec) {
+  var out = {}, all = getResets_(cls), own = (rec && rec.rs) || {};
+  Object.keys(all).forEach(function (k) { out[k] = num_(all[k]); });
+  Object.keys(own).forEach(function (k) { out[k] = Math.max(num_(out[k]), num_(own[k])); });
+  return out;
+}
+/* A lesson page that was already open when the lesson was sent back to the start
+   must not put the old work back. Every lesson save says which start it belongs
+   to (req.rs); one from an earlier start is refused. A save that says nothing
+   (an older copy of the page) is taken as before. */
+function staleRun_(cls, numStr, rec, req) {
+  if (!req || req.rs == null) return false;
+  return num_(req.rs) < resetAt_(cls, numStr, rec);
+}
+var RESTARTED_ = { ok: false, error: 'restarted' };
+
+/* THE THREE TEST CLASSES (27 Dec 2026, DFM 413). Every ready lesson is always
+   open in these three classes and nowhere else, and the pupil in one can start
+   a lesson again without a member of staff. The names are matched exactly. The
+   stored locks are never written by this: they are only read as if open. */
+var TEST_CLASSES_ = ['J1-Test', 'J2-Test', 'J3-Test'];
+function isTestClass_(cls) { return TEST_CLASSES_.indexOf(str_(cls)) !== -1; }
+function locksView_(cls, man) {
+  var locks = getLocks_(cls), out = {};
+  Object.keys(locks).forEach(function (k) { out[k] = { on: num_(locks[k].on), u: num_(locks[k].u) }; });
+  if (isTestClass_(cls)) ((man && man.lessons) || []).forEach(function (le) {
+    if (str_(le.status) !== 'ready') return;
+    var k = str_(le.num);
+    out[k] = { on: 1, u: num_(out[k] && out[k].u) || 1 };
+  });
+  return out;
+}
+
+/* Sends one lesson back to the start: for the whole class (emails null) or for
+   the pupils named, who are then the only ones touched. Call it under withLock_. */
+function resetLessonFor_(cls, rsNum, emails) {
+  var rsCleared = 0, rsStamp = tminF_();
+  var rsPupils = emails ? emails.map(function (e) { return { email: e }; }) : allPupils_(cls);
+  for (var ri = 0; ri < rsPupils.length; ri++) {
+    var rsEmail = str_(rsPupils[ri].email);
+    var rsRec = readPupil_(cls, rsEmail);
+    if (!rsRec) continue;
+    var rsHad = !!(rsRec.L && rsRec.L[rsNum]);
+    if (!emails && !rsHad) continue;
+    if (rsHad) {
+      var rsXp = num_((rsRec.L[rsNum] || [])[1]);
+      delete rsRec.L[rsNum];
+      rsRec.xp = Math.max(0, num_(rsRec.xp) - rsXp);   // the XP came from work that no longer exists
+      /* `mx` is deliberately NOT lowered: what she unlocked stays unlocked
+         (his ruling, 3 Aug). writePupil_ only ever raises it. */
+      /* DAMIEN, 31 Jul 2026 (rule 99): the codename is Lesson 1's own output,
+         so resetting Lesson 1 resets it too - otherwise a re-run greets the
+         pupil by a codename the reset was supposed to unmake. Other lessons
+         never touch it. */
+      if (rsNum === '1') rsRec.cn = '';
+      rsCleared++;
+    }
+    if (emails) { if (!rsRec.rs) rsRec.rs = {}; rsRec.rs[rsNum] = rsStamp; }
+    writePupil_(cls, rsEmail, rsRec);
+  }
+  if (!emails) stampReset_(cls, rsNum);
+  var rsMan = yearManifest_(classYear_(cls));
+  (rsMan && rsMan.lessons || []).forEach(function (le) {
+    if (str_(le.num) !== rsNum) return;
+    var rsId = str_(le.id);
+    /* section 15: the class adventure's rooms belong to the run they were
+       written in. A whole-class Start again drops the store outright; a
+       Start again for chosen pupils removes their rooms and leaves the class's
+       adventure standing (their numbers are simply not in it any more). */
+    var rsRoomHd = roomHead_(cls, rsId);
+    if (emails) {
+      emails.forEach(function (e) { shardDel_(roomSBase_(cls, rsId), rsRoomHd.ns, e); });
+      releasePairs_(cls, rsId, emails);
+      return;
+    }
+    /* the channels belong to the registry's pids - collect them BEFORE the
+       registry is deleted, or they orphan against the storage quota */
+    var rsReg = jget_(sp_(), pairRegKey_(cls, rsId), null);
+    if (rsReg && rsReg.P) Object.keys(rsReg.P).forEach(function (rp) {
+      sp_().deleteProperty(chPKey_(cls, rp));
+      /* the pairBlob slots belong to the same pids and orphan the same way
+         (spec SS C3's storage note): drop them in the same pass */
+      var rsN = ((rsReg.P[rp] || {}).m || []).length;
+      for (var rsS = 0; rsS < PAIR_BLOB_SLOTS.length; rsS++) {
+        for (var rsM = 0; rsM < rsN; rsM++) {
+          sp_().deleteProperty(blobPKey_(cls, rp, PAIR_BLOB_SLOTS[rsS], rsM));
+        }
+      }
+    });
+    sp_().deleteProperty(pairRegKey_(cls, rsId));
+    sp_().deleteProperty(pqPKey_(cls, rsId));
+    shardDrop_(roomSBase_(cls, rsId), rsRoomHd.ns);
+    sp_().deleteProperty(roomKey_(cls, rsId));
+  });
+  return rsCleared;
+}
+
+/* Chosen pupils leave their pairs without spoiling the partner's lesson. An
+   unfinished pair is dissolved the way Free stuck pairs does it, and the partner
+   carries on solo. A finished pair stays as it is for the partner (P.out marks
+   who has left it), and the pupil is free to be matched again. */
+function releasePairs_(cls, lessonId, emails) {
+  var reg = jget_(sp_(), pairRegKey_(cls, lessonId), null);
+  if (reg) {
+    if (!reg.P) reg.P = {};
+    reg.solo = (reg.solo || []).filter(function (e) { return emails.indexOf(str_(e)) === -1; });
+    Object.keys(reg.P).forEach(function (pid) {
+      var P = reg.P[pid];
+      if (num_(P.dis)) return;
+      var going = (P.m || []).map(str_).filter(function (e) { return emails.indexOf(e) !== -1 && !pairLeft_(P, e); });
+      if (!going.length) return;
+      if (num_(P.done)) { P.out = (P.out || []).concat(going); return; }
+      P.dis = tmin_() || 1;
+      (P.m || []).map(str_).forEach(function (e) {
+        if (emails.indexOf(e) === -1 && reg.solo.indexOf(e) === -1) reg.solo.push(e);
+      });
+    });
+    jset_(sp_(), pairRegKey_(cls, lessonId), reg);
+  }
+  var q = pGet_(pqPKey_(cls, lessonId), null);
+  if (q && q.q) {
+    q.q = q.q.filter(function (w) { return emails.indexOf(str_(w.e)) === -1; });
+    pPut_(pqPKey_(cls, lessonId), q);
+  }
+}
+
+/* The test pupil's own Start again (DFM 413): only in the three test classes,
+   only the person signed in, only her own work in the one lesson. */
+function apiTestRestart(req) {
+  req = req || {};
+  var email = userEmail_();
+  if (!email) return { ok: false, error: 'not-signed-in' };
+  var cls = realClass_(req.classCode);
+  if (!cls) return { ok: false, error: 'unknown-class' };
+  if (!isTestClass_(cls)) return { ok: false, error: 'not-a-test-class' };
+  var numStr = str_(req.lessonNum || '');
+  if (!numStr) return { ok: false, error: 'bad-request' };
+  return withLock_(function () {
+    if (!readPupil_(cls, email)) return { ok: false, error: 'not-joined' };
+    var n = resetLessonFor_(cls, numStr, [email]);
+    up_().deleteProperty(draftKey_(cls, numStr));
+    return { ok: true, cleared: num_(n) };
+  });
 }
 
 function getCfg_(cls) {
@@ -477,6 +631,7 @@ function meaningful_(a) {
 }
 function absenceFor_(cls, rec, locks, manifest, absDays) {
   var flags = [];
+  if (isTestClass_(cls)) return flags;   // every lesson is open there, so nobody has missed one
   var lessons = (manifest && manifest.lessons) || [];
   for (var i = 0; i < lessons.length; i++) {
     var le = lessons[i];
@@ -554,6 +709,7 @@ function apiState(req) {
   var man = null;
   try { man = yearManifest_(year); } catch (e) {}
   var absence = (rec && man) ? absenceFor_(cls, rec, locks, man, num_(cfg.absDays)) : [];
+  locks = locksView_(cls, man);
   var team = getTeam_(cls);
   var myTeam = null;
   if (rec && rec.g && cfg.lb.mode !== 'off') {
@@ -569,20 +725,20 @@ function apiState(req) {
     for (var gi = 0; gi < team.groups.length; gi++) if (str_(team.groups[gi].id) === str_(rec.g)) gname = str_(team.groups[gi].name);
     myTeam = { name: gname, teamXp: teamXp, revealed: !!team.reveal, members: team.reveal ? memberNames : null };
   }
-  var locksOut = {};
-  Object.keys(locks).forEach(function (k) { locksOut[k] = { on: num_(locks[k].on), u: num_(locks[k].u) }; });
   return {
     ok: true,
     joined: !!rec,
     year: str_(year),
     me: rec ? JSON.parse(JSON.stringify(rec)) : null,
-    locks: locksOut,
+    locks: locks,
     lb: { mode: str_(cfg.lb.mode), basis: str_(cfg.lb.basis), names: str_(cfg.lb.names), topN: num_(cfg.lb.topN) },
     pairing: num_(cfg.pairing.on),
     cover: num_(getCfg_(cls).cover.on),
     absence: absence,
     team: myTeam,
-    resets: getResets_(cls),
+    resets: resetsFor_(cls, rec),
+    now: tminF_(),
+    test: isTestClass_(cls) ? 1 : 0,
     contentVersion: str_(contentVersion_())
   };
 }
@@ -603,6 +759,7 @@ function apiState(req) {
    what the mis-tap case needs, and undoing the delivery (setLock clear:1) is the
    full undo. */
 function lessonAccessible_(cls, numStr, email) {
+  if (isTestClass_(cls)) return true;   // DFM 413
   var lk = getLocks_(cls)[numStr];
   if (!lk || !num_(lk.u)) return false;
   if (num_(lk.on)) return true;
@@ -758,7 +915,7 @@ function apiRecapAnswer(req) {
   // the lock so a concurrent heartbeat save can't clobber the counters.
   withLock_(function () {
     var rec = readPupil_(cls, email);
-    if (rec) {
+    if (rec && !staleRun_(cls, curNum, rec, req)) {
       var a = larr_(rec, curNum);
       a[9] = num_(a[9]) + (correct ? 1 : 0);
       a[10] = num_(a[10]) + 1;
@@ -947,6 +1104,7 @@ function apiSaveEvent(req) {
   if (!lessonAccessible_(cls, numStr, email)) return { ok: false, error: 'locked' };
   var peek = readPupil_(cls, email);
   if (!peek) return { ok: false, error: 'not-joined' };
+  if (staleRun_(cls, numStr, peek, req)) return RESTARTED_;
   if (req.draft != null) {
     var draft = str_(JSON.stringify(req.draft));
     if (draft.length < 8000) up_().setProperty(draftKey_(cls, numStr), draft);
@@ -962,6 +1120,7 @@ function apiSaveEvent(req) {
   return tryWithLock_(function () {
     var rec = readPupil_(cls, email);
     if (!rec) return { ok: false, error: 'not-joined' };
+    if (staleRun_(cls, numStr, rec, req)) return RESTARTED_;
     var a = larr_(rec, numStr);
     if ((num_(a[7]) & 4) && num_(a[0]) === 2) return { ok: true, xp: num_(rec.xp), sealed: true };
     if (num_(a[0]) < 1) a[0] = 1;
@@ -1028,6 +1187,7 @@ function apiSubmitExit(req) {
   return withLock_(function () {
     var rec = readPupil_(cls, email);
     if (!rec) return { ok: false, error: 'not-joined' };
+    if (staleRun_(cls, numStr, rec, req)) return RESTARTED_;
     var a = larr_(rec, numStr);
     // First submission wins (review finding: resubmission farmed XP and let a
     // pupil overwrite her real result). A retry of a LOST response gets the
@@ -1071,6 +1231,7 @@ function apiSubmitBaseline(req) {
   return withLock_(function () {
     var rec = readPupil_(cls, email);
     if (!rec) return { ok: false, error: 'not-joined' };
+    if (staleRun_(cls, numStr, rec, req)) return RESTARTED_;
     var a = larr_(rec, numStr);
     // The baseline is a one-off diagnostic: first submission is the record.
     // (An archived lesson's ledger is swept, so the archived bit also gates.)
@@ -1093,6 +1254,7 @@ function apiCatchup(req) {
   return withLock_(function () {
     var rec = readPupil_(cls, email);
     if (!rec) return { ok: false, error: 'not-joined' };
+    if (staleRun_(cls, numStr, rec, req)) return RESTARTED_;
     var a = larr_(rec, numStr);
     a[7] = num_(a[7]) | 2;
     a[5] = tmin_();
@@ -1471,17 +1633,27 @@ function pairReg_(cls, lessonId) {
    been dissolved by the teacher's Reset; pairOf_ (used by join/send/complete)
    skips dissolved pairs so she is free to be re-matched. The channel poll uses
    pairAny_, which is how a dissolved pupil is TOLD - see apiPairChannel. */
-function pairAny_(reg, email) {
-  var pids = Object.keys(reg.P);
+/* 27 Dec 2026 (DFM 414): a pupil sent back to the start can hold an old pair and
+   a new one in the same lesson. Her live pair is always the answer when she has
+   one; `pid` (the channel poll) asks about one pair by name first. */
+function pairLeft_(P, email) { return (P.out || []).indexOf(email) !== -1; }
+function pairAny_(reg, email, pid) {
+  var pids = Object.keys(reg.P), old = null, live = null;
   for (var i = 0; i < pids.length; i++) {
-    var m = reg.P[pids[i]].m || [];
-    for (var j = 0; j < m.length; j++) if (str_(m[j]) === email) return { pid: pids[i], mi: j };
+    var P = reg.P[pids[i]], m = P.m || [];
+    for (var j = 0; j < m.length; j++) {
+      if (str_(m[j]) !== email) continue;
+      var hit = { pid: pids[i], mi: j };
+      if (pid && pids[i] === pid) return hit;
+      if (num_(P.dis) || pairLeft_(P, email)) old = old || hit;
+      else live = live || hit;
+    }
   }
-  return null;
+  return live || old;
 }
 function pairOf_(reg, email) {
   var hit = pairAny_(reg, email);
-  if (hit && num_(reg.P[hit.pid].dis)) return null;
+  if (hit && (num_(reg.P[hit.pid].dis) || pairLeft_(reg.P[hit.pid], email))) return null;
   return hit;
 }
 
@@ -1618,7 +1790,7 @@ function pairMatch_(cls, lessonId, numStr, stageIdx, reg, q) {
   var assigned = {};
   Object.keys(reg.P).forEach(function (pid) {
     if (num_(reg.P[pid].dis)) return;   // dissolved (C-11): its members are free again
-    (reg.P[pid].m || []).forEach(function (e) { assigned[str_(e)] = 1; });
+    (reg.P[pid].m || []).forEach(function (e) { if (!pairLeft_(reg.P[pid], str_(e))) assigned[str_(e)] = 1; });
   });
   (reg.solo || []).forEach(function (e) { assigned[str_(e)] = 1; });
   var expected = {};
@@ -1765,7 +1937,7 @@ function apiPairChannel(req) {
   /* pairAny_, not pairOf_ (C-11): a pupil whose pair the teacher just dissolved
      is still polling this channel, and this response is the ONLY place she can
      be told. Answering ok:false left her polling a dead channel forever. */
-  var hit = pairAny_(reg, email);
+  var hit = pairAny_(reg, email, str_(req.pid));
   if (!hit || str_(hit.pid) !== str_(req.pid)) return { ok: false, error: 'not-your-pair' };
   if (num_(reg.P[hit.pid].dis)) return { ok: true, dis: 1, seq: num_(req.since), ev: [], live: [], done: 0, rv: 0 };
   var P = reg.P[hit.pid];
@@ -2459,10 +2631,10 @@ function apiAdmin(req) {
 
   if (sub === 'locks') {
     if (!cls) return { ok: false, error: 'unknown-class' };
-    var lk = getLocks_(cls);
-    var out = {};
-    Object.keys(lk).forEach(function (k) { out[k] = { on: num_(lk[k].on), u: num_(lk[k].u) }; });
-    return { ok: true, locks: out, year: str_(classYear_(cls)) };
+    var lkYear = classYear_(cls), lkMan = null;
+    if (isTestClass_(cls)) { try { lkMan = yearManifest_(lkYear); } catch (e) {} }
+    return { ok: true, locks: locksView_(cls, lkMan), year: str_(lkYear),
+      test: isTestClass_(cls) ? 1 : 0, manage: canManageClass_(cls, me) ? 1 : 0 };
   }
 
   if (sub === 'dashboard') {
@@ -2485,8 +2657,7 @@ function apiAdmin(req) {
       };
     });
     rows.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
-    var locksOut2 = {};
-    Object.keys(locks2).forEach(function (k) { locksOut2[k] = { on: num_(locks2[k].on), u: num_(locks2[k].u) }; });
+    var locksOut2 = locksView_(cls, man2);
     return { ok: true, year: str_(year2), rows: rows, locks: locksOut2,
       cfg: { lb: cfg2.lb, absDays: num_(cfg2.absDays), cover: num_(cfg2.cover.on), coverLesson: str_(cfg2.cover.lesson), pairing: { on: num_(cfg2.pairing.on) }, tn: { mode: str_(cfg2.tn.mode) } },
       groups: team2.groups.map(function (g) { return { id: str_(g.id), name: str_(g.name) }; }),
@@ -2705,62 +2876,23 @@ function apiAdmin(req) {
      Pairing state for the lesson is wiped too, so the Vault can pair again. */
   if (sub === 'resetLesson') {
     if (!cls) return { ok: false, error: 'unknown-class' };
+    /* DFM 414: the class's own teacher, or the Head of Department */
+    if (!canManageClass_(cls, me)) return { ok: false, error: 'not-owner' };
     var rsNum = str_(req.lessonNum);
     if (!rsNum) return { ok: false, error: 'bad-request' };
-    var rsOne = str_(req.email || '').toLowerCase();
-    var rsCleared = 0;
-    return withLock_(function () {
-      var rsPupils = rsOne ? [{ email: rsOne }] : allPupils_(cls);
-      for (var ri = 0; ri < rsPupils.length; ri++) {
-        var rsRec = readPupil_(cls, str_(rsPupils[ri].email));
-        if (!rsRec || !rsRec.L || !rsRec.L[rsNum]) continue;
-        var rsXp = num_((rsRec.L[rsNum] || [])[1]);
-        delete rsRec.L[rsNum];
-        rsRec.xp = Math.max(0, num_(rsRec.xp) - rsXp);   // the XP came from work that no longer exists
-        /* `mx` is deliberately NOT lowered: what she unlocked stays unlocked
-           (his ruling, 3 Aug). writePupil_ only ever raises it. */
-        /* DAMIEN, 31 Jul 2026 (rule 99): the codename is Lesson 1's own output,
-           so resetting Lesson 1 resets it too - otherwise a re-run greets the
-           pupil by a codename the reset was supposed to unmake. Other lessons
-           never touch it. */
-        if (rsNum === '1') rsRec.cn = '';
-        writePupil_(cls, str_(rsPupils[ri].email), rsRec);
-        rsCleared++;
-      }
-      stampReset_(cls, rsNum);
-      var rsYear = classYear_(cls);
-      var rsMan = yearManifest_(rsYear);
-      (rsMan && rsMan.lessons || []).forEach(function (le) {
-        if (str_(le.num) !== rsNum) return;
-        /* the channels belong to the registry's pids - collect them BEFORE the
-           registry is deleted, or they orphan against the storage quota */
-        var rsReg = jget_(sp_(), pairRegKey_(cls, str_(le.id)), null);
-        if (rsReg && rsReg.P) Object.keys(rsReg.P).forEach(function (rp) {
-          sp_().deleteProperty(chPKey_(cls, rp));
-          /* the pairBlob slots belong to the same pids and orphan the same way
-             (spec SS C3's storage note): drop them in the same pass */
-          var rsN = ((rsReg.P[rp] || {}).m || []).length;
-          for (var rsS = 0; rsS < PAIR_BLOB_SLOTS.length; rsS++) {
-            for (var rsM = 0; rsM < rsN; rsM++) {
-              sp_().deleteProperty(blobPKey_(cls, rp, PAIR_BLOB_SLOTS[rsS], rsM));
-            }
-          }
-        });
-        sp_().deleteProperty(pairRegKey_(cls, str_(le.id)));
-        sp_().deleteProperty(pqPKey_(cls, str_(le.id)));
-        /* section 15: the class adventure's rooms belong to the run they were
-           written in. A whole-class Start again drops the store outright; a
-           Start again on ONE pupil removes her room and leaves the class's
-           adventure standing (her number is simply not in it any more). */
-        var rsRoomHd = roomHead_(cls, str_(le.id));
-        if (rsOne) {
-          shardDel_(roomSBase_(cls, str_(le.id)), rsRoomHd.ns, rsOne);
-        } else {
-          shardDrop_(roomSBase_(cls, str_(le.id)), rsRoomHd.ns);
-          sp_().deleteProperty(roomKey_(cls, str_(le.id)));
-        }
+    /* chosen pupils come as a list (emails) or as one (email); with neither it is
+       the whole class. An empty list is a mistake, never the whole class. */
+    var rsList = null;
+    if (req.emails != null || req.email) {
+      rsList = [];
+      [].concat(req.emails || [], req.email || []).forEach(function (e) {
+        e = str_(e).trim().toLowerCase();
+        if (e && rsList.indexOf(e) === -1 && readPupil_(cls, e)) rsList.push(e);
       });
-      return { ok: true, cleared: num_(rsCleared) };
+      if (!rsList.length) return { ok: false, error: 'no-pupils' };
+    }
+    return withLock_(function () {
+      return { ok: true, cleared: num_(resetLessonFor_(cls, rsNum, rsList)) };
     });
   }
 
@@ -2805,7 +2937,7 @@ function apiAdmin(req) {
       var P = plReg.P[p];
       /* dissolved pairs (C-11) stay listed so their transcript is still
          reachable, but their members are free, not assigned */
-      if (!num_(P.dis)) (P.m || []).forEach(function (e) { plAssigned[str_(e)] = 1; });
+      if (!num_(P.dis)) (P.m || []).forEach(function (e) { if (!pairLeft_(P, str_(e))) plAssigned[str_(e)] = 1; });
       var msgs = 0, lastMsg = '';
       try {
         var ch2 = pGet_(chPKey_(cls, p), null);
