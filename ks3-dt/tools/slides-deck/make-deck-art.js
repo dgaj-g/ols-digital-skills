@@ -364,6 +364,15 @@ const THEMES = {
     wash: '#FFFFFF',
     text: '#22303A', dim: '#54606A',
     motif: 'studiodesk'       /* wood grain, a folder edge, and a row of sticky notes along the foot */
+  },
+  /* J1 LESSON 10 — THE PACKET JOURNEY. A LIGHT deck: a pale green Iceland
+     morning, the colours of the pupil's own map and of Nan's street. */
+  'j1-10': {
+    name: 'Iceland Postcard',
+    ground: '#DDF3E4', panel: '#FFFDF8', accent: '#B8324A', accent2: '#1F5F7A',
+    wash: '#FFFFFF',
+    text: '#1F2A37', dim: '#4C5B66',
+    motif: 'iceland'          /* snowy hills, tin-roofed houses, and numbered pieces on a cable under the sea */
   }
 };
 
@@ -1320,6 +1329,48 @@ const MOTIFS = {
         if (i % 3 === 1) for (let q = 0; q < 3; q++) out += '<rect x="' + (x + 16) + '" y="' + (y + 22 + q * 22) + '" width="' + [92, 70, 82][q] + '" height="7" rx="3" fill="' + (q === 1 ? t.accent : t.text) + '" opacity="0.55"/>';
         out += '</g>';
       }
+      return out;
+    }
+  },
+
+  /* J1 LESSON 10 — Iceland from the sea. Snowy hills, a row of tin-roofed houses
+     on the shore, and the cable under the water with the numbered pieces of one
+     message going along it, out of order, as they do in the lesson. All of it is
+     in the bottom band, below where the words sit. */
+  iceland: {
+    dust: (t, o) => {
+      const r = rng(o.seed);
+      let out = '';
+      for (let i = 0; i < Math.round(o.starCount * 0.22); i++) {
+        out += ledDot(Math.round(r() * W), Math.round(r() * H * 0.7),
+          (r() * 4 + 2).toFixed(1), '#FFFFFF', (r() * 0.45 + 0.25).toFixed(2));
+      }
+      return out;
+    },
+    lines: (t, op, o) => {
+      const low = !!(o && o.low), sea = low ? 772 : 716, k = Math.min(1, op * 7);
+      const g = v => (v * k).toFixed(2);
+      const hill = (x, w, h) => '<path d="M' + (x - w) + ',' + sea + ' L' + x + ',' + (sea - h) + ' L' + (x + w) + ',' + sea + ' Z" fill="#8FB9C4" opacity="' + g(0.75) + '"/>' +
+        '<path d="M' + x + ',' + (sea - h) + ' l' + (w * 0.36).toFixed(0) + ',' + (h * 0.36).toFixed(0) + ' l' + (-w * 0.16).toFixed(0) + ',' + (-h * 0.07).toFixed(0) +
+        ' l' + (-w * 0.13).toFixed(0) + ',' + (h * 0.11).toFixed(0) + ' l' + (-w * 0.17).toFixed(0) + ',' + (-h * 0.11).toFixed(0) + ' l' + (-w * 0.24).toFixed(0) + ',' + (h * 0.05).toFixed(0) + ' Z" fill="#FFFFFF" opacity="' + g(0.95) + '"/>';
+      let out = low ? '' : hill(1010, 210, 84) + hill(1330, 230, 104) + hill(1170, 190, 124);
+      const ROOF = ['#D94A3D', '#2F7FA3', '#E8A93A', '#3F8F6B', '#B8324A'];
+      if (!low) for (let i = 0; i < 6; i++) {
+        const x = 905 + i * 86, y = sea - 34;
+        out += '<g opacity="' + g(1) + '"><rect x="' + x + '" y="' + y + '" width="56" height="34" fill="#FFFDF8"/>' +
+          '<path d="M' + (x - 6) + ',' + (y + 1) + ' L' + (x + 28) + ',' + (y - 25) + ' L' + (x + 62) + ',' + (y + 1) + ' Z" fill="' + ROOF[i % 5] + '"/>' +
+          '<rect x="' + (x + 9) + '" y="' + (y + 10) + '" width="12" height="12" fill="' + t.accent2 + '"/><rect x="' + (x + 34) + '" y="' + (y + 10) + '" width="13" height="24" fill="' + ROOF[(i + 1) % 5] + '"/></g>';
+      }
+      out += '<rect x="0" y="' + sea + '" width="' + W + '" height="' + (H - sea) + '" fill="#7CC0D8" opacity="' + g(1) + '"/>' +
+        '<rect x="0" y="' + sea + '" width="' + W + '" height="5" fill="#FFFFFF" opacity="' + g(0.9) + '"/>';
+      const cy = x => (low ? 794 : 764) + (low ? 3 : 9) * Math.sin(x / 150);
+      let c = ''; for (let x = 0; x <= W; x += 12) c += (x ? 'L' : 'M') + x + ',' + cy(x).toFixed(1);
+      out += '<path d="' + c + '" fill="none" stroke="' + t.accent2 + '" stroke-width="' + (low ? 4 : 6) + '" opacity="' + g(0.95) + '"/>';
+      [2, 1, 4, 3, 6, 5, 8, 7].forEach((n, i) => {
+        const x = 120 + i * 168, y = cy(x), q = low ? 11 : 22;
+        out += '<g opacity="' + g(1) + '"><rect x="' + (x - q * 1.25).toFixed(1) + '" y="' + (y - q * 0.95).toFixed(1) + '" width="' + (q * 2.5).toFixed(1) + '" height="' + (q * 1.9).toFixed(1) + '" rx="4" fill="#FFFDF8" stroke="' + t.accent + '" stroke-width="' + (low ? 2 : 3) + '"/>' +
+          '<text x="' + x + '" y="' + (y + q * 0.52).toFixed(1) + '" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="' + Math.round(q * 1.45) + '" text-anchor="middle" fill="' + t.text + '">' + n + '</text></g>';
+      });
       return out;
     }
   },

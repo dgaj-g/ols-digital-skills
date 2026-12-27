@@ -1,0 +1,149 @@
+{
+ "id": "j1-10.deck",
+ "lesson": "j1-10",
+ "driveFileId": "1Fk2yus2pOCTICebJ1SlYgdmbISTDrncvzwMYphxoy_Y",
+ "year": "j1",
+ "theme": {
+  "id": "iceland-post",
+  "name": "Iceland Postcard",
+  "ground": "#DDF3E4",
+  "panel": "#FFFDF8",
+  "accent": "#B8324A",
+  "accent2": "#1F5F7A",
+  "text": "#1F2A37",
+  "dim": "#4C5B66",
+  "display": "Nunito",
+  "body": "Nunito"
+ },
+ "deckName": "KS3 DT · J1 Lesson 10 — The Packet Journey (Teacher Deck)",
+ "sections": [
+  {
+   "id": "opening",
+   "chunk": "hour-first",
+   "slides": [
+    {
+     "kind": "title",
+     "bg": "title",
+     "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+     "heading": "The Packet Journey",
+     "sub": "Your message breaks into pieces that race across the world.",
+     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. Each pupil plans a birthday party for Nan, who lives in Iceland, and sends the plan to Uncle Barry. It goes badly wrong, and the pupil fixes it. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Today: how a message travels",
+     "bullets": [
+      "Your computer cuts every message into small numbered pieces.",
+      "The pieces travel through cables, under the sea and through the air.",
+      "Today you send messages to Iceland, and they must land before Nan gets home."
+     ],
+     "notes": "WHEN: once most of the class has sent the party plan twice.\n\nSAY: hands up if Uncle Barry put something in the wrong place. He did exactly what the message said, in the order that the pieces landed.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "How the hour runs",
+     "bullets": [
+      "Plan the party, then five warm-up questions.",
+      "Then get Nan's party ready, in five parts. Nan is walking home the whole time.",
+      "Then ten more games, in any order.",
+      "Last, five end questions."
+     ],
+     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: Nan thinks that everybody has forgotten her birthday. If she gets home too soon, the house is dark and empty. If you are stuck, click Stuck? Show me. It shows you what to do."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Send it · pieces of a message",
+     "bullets": [
+      "Each piece is called a packet.",
+      "A packet carries two things on the outside: an address and a number.",
+      "If one packet is lost, only that one is sent again."
+     ],
+     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are sending the message across the sea.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: watch for the red ship. When it drops its anchor on a road, turn the routers so that the pieces go another way.\n\nTHE EXAMPLE: use a jigsaw, not the party. You post a jigsaw to a friend, one piece in each envelope. Ask the class what has to be written on every envelope, and what would help your friend to build it quickly. The answers are your friend's address and a number on every piece.",
+     "shot": "packet-send"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Signposts · finding the way",
+     "bullets": [
+      "Every place on a network has its own address.",
+      "There is no map of the whole journey. Each stop only chooses the next road.",
+      "If a road is closed, there is usually another one."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils who have finished Send it. Leave this slide up for the second sea crossing too.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: turn a signpost before the van reaches it. Nan reads the same signposts, so point her somewhere else.\n\nTHE EXAMPLE: use a parcel from Cork to Newry. The driver in Cork does not know your street. The parcel goes to a depot, and the depot sends it on to the next one. Do not say what a router does, because an end question asks about it.",
+     "shot": "packet-signs"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Goose · joining things up",
+     "bullets": [
+      "In a line, everything shares one long cable. This is also called a bus.",
+      "In a ring, the cable goes from thing to thing and back to the start.",
+      "In a star, everything has its own cable to the middle."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils who have finished both sea crossings.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: before the goose comes, put your finger on a cable and ask yourself what would stop if it was bitten.\n\nTHE EXAMPLE: use a street where one long water pipe feeds every house. The pipe bursts near the start of the street, and every house after the burst has no water. Ask the class which of the three shapes that is like. The answer is the line, because every house shares one pipe. Do not say what happens in a star, because an end question asks about it.",
+     "shot": "packet-goose"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Rush hour · small and huge networks",
+     "bullets": [
+      "The cables in this school make one network in one place.",
+      "Other cables join it to networks in other towns and other countries.",
+      "Some of the journey can be by radio, with no cable at all."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils who have finished the goose party.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: one road is dug up, so look for the other way round.\n\nTHE EXAMPLE: use a hospital. Its own computers are joined inside the building. A doctor in another country needs to see a scan. Ask the class how the scan gets out of the building. The answer is along a cable that leaves the building, or by radio. Do not give the names LAN and WAN, because an end question asks for one of them.",
+     "shot": "packet-rush"
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "More to try",
+     "bullets": [
+      "Keep it up! · Jump the wave! · Puffin post · Be the goose!",
+      "The tightrope · Hook the cable! · Photo hunt! · Slam the door!",
+      "Draw the cable! · Swing, Barry!",
+      "Choose any, in any order. You can go to the end questions at any time."
+     ],
+     "notes": "WHERE THE CLASS IS: the fastest pupils have finished Rush hour. Leave this slide up while the rest of the class finishes.\n\nSAY: choose any game from the list. Each one has three stars to win, and it gets harder after a good score.\n\nTHE TEN GAMES:\n1. Keep it up! Let the pieces land in number order.\n2. Jump the wave! Everybody jumps as the message goes past.\n3. Puffin post. Drop each letter on the right address.\n4. Be the goose! Bite the cables until the party lights go out.\n5. The tightrope. Carry the cake and mind the goose.\n6. Hook the cable! Join it up again before the sharks eat it.\n7. Photo hunt! Catch Barry doing it wrong.\n8. Slam the door! Only number 90 gets in.\n9. Draw the cable! Draw it just ahead of Barry.\n10. Swing, Barry! Swing over the sea from router to router.",
+     "shot": "packet-more"
+    }
+   ]
+  },
+  {
+   "id": "closer",
+   "chunk": "exit",
+   "slides": [
+    {
+     "kind": "closer",
+     "bg": "closer",
+     "heading": "Before the bell",
+     "sub": "See you in a fortnight.",
+     "bullets": [
+      "Click Go to the end questions now. It is at the top of the screen.",
+      "Answer the five questions. Then say how it went and if you enjoyed it.",
+      "Your best scores are saved."
+     ],
+     "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone, click Go to the end questions now, even if you are in the middle of a game. Your best scores are saved.\n\nTHEN: once the class has finished the questions, ask one pupil what is written on the outside of a packet. Ask another what the silliest thing was that Uncle Barry did."
+    }
+   ]
+  }
+ ]
+}

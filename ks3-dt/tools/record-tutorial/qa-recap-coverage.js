@@ -84,7 +84,12 @@ const ANCHORS = {
   'r-914': ['too few', 'wrong sound'],
   'r-915': ['mp3'],
   'r-901': ['folder'],
-  'r-902': ['onedrive', 'google drive']
+  'r-902': ['onedrive', 'google drive'],
+  'r-1001': ['cuts every message into numbered'],
+  'r-1002': ['reads the address on a packet'],
+  'r-1003': [' are lost. click '],                  // the pupil clicks the lost piece to send it again
+  'r-1004': ['join networks far apart'],
+  'r-1005': ['everything after it stopped']         // the goose bites the one long line
 };
 
 let PASS = 0;

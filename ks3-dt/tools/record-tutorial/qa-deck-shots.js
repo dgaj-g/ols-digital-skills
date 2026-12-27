@@ -70,6 +70,14 @@ const CHROME_PINS = {
     'booth-squeeze': { must: [/click every sound no ear can hear/i, /squeezed out: 0%/i, /noticed: 0 of 3/i], says: 'the Squeeze it belt with nothing thrown away' },
     'booth-more': { must: [/discs won: \d+ of 33/i], says: 'the More to try games' }
   },
+  /* J1 L10 The Packet Journey: the game runs in a page inside the hour page, and its words are read from there. */
+  'j1-10': {
+    'packet-send': { must: [/pieces 1 and 2 are one job/i, /his arms give out/i], says: 'Send it, the pieces coming in out of order' },
+    'packet-signs': { must: [/signposts/i, /the balloons are coming/i, /do not let nan see/i], says: 'Signposts, a van on the road' },
+    'packet-goose': { must: [/here comes another goose/i, /stand on a bite to mend it/i], says: 'the goose party with everything joined' },
+    'packet-rush': { must: [/the chairs are coming/i, /get them to 90/i], says: 'Rush hour, a van on the road with one road dug up' },
+    'packet-more': { must: [/the party goes on\. now try these/i, /draw the cable!/i, /slam the door!/i, /not played yet/i], says: 'the ten games in More to try' }
+  },
   'j3-09': {
     'tribunal-case1': { must: [/claim 1 of 6/i, /conor says maeve knew/i, /click the evidence that tests his claim/i], says: 'Case 1, the first thing Conor says' },
     'tribunal-case2': { must: [/case 2 of 3: the homework helper/i, /click your first verdict/i], says: 'Case 2, the case file with no verdict chosen' },

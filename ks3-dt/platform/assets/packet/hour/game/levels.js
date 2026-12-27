@@ -1,0 +1,1 @@
+(function(g){var L=[{limit:65,tire:9,cuts:[8],speed:125,gap:1.5},{limit:65,tire:9,cuts:[6,20],mend:10,gap:1.4,speed:130},{limit:60,tire:8,cuts:[4,12,20,28],mend:10,gap:1.5,speed:145}];L.words=['cake','table','sheep','flowers','balloons','chair','goose','tub'];g.LEVELS=L;if(typeof module!=='undefined')module.exports={LEVELS:L};})(typeof window==='undefined'?global:window);
