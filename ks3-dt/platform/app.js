@@ -113,6 +113,10 @@
     return hit;
   }
   function lessonName(le) { return le && !le.side ? 'Lesson ' + le.num : 'This side quest'; }
+  /* The words are content's (content/themes.json restartWords); {lesson} is the
+     lesson's name. The words in the code are only the fallback. */
+  function restartWords() { return (App.state.kit || {}).restartWords || {}; }
+  function withName(line, name) { return line.replace('{lesson}', name); }
   function runKey() { return 'ks3dt-runs:' + (App.state.email || '_pending') + ':' + (App.state.classCode || ''); }
   /* The server's stamps, turned into this computer's own time. Resume points kept
      on this computer carry its clock, and a school PC's clock can be minutes out.
@@ -157,7 +161,7 @@
     forgetRun(le);
     if (inIt) {
       s.pendingMin = 0;
-      App.toast(lessonName(le) + ' has gone back to the start. Open it again to begin.', 7000);
+      App.toast(withName(restartWords().gone || '{lesson} has gone back to the start. Open it again to begin.', lessonName(le)), 7000);
       guardToHub();
     } else if (!s.lesson && $('#hub') && !$('#hub').hidden) {
       App.refreshState().then(function (ok) { if (ok && !App.state.lesson && !$('#hub').hidden) renderHub(); });
@@ -1960,18 +1964,20 @@
     b.type = 'button';
     b.className = 'tile-restart';
     b.setAttribute('data-num', String(le.num));
-    b.textContent = 'Start ' + name + ' again';
+    var words = restartWords();
+    var label = withName(words.button || 'Start {lesson} again', name);
+    b.textContent = label;
     b.onclick = function () {
-      App.confirm('Start ' + name + ' again?', 'Everything you did in ' + name + ' is cleared. You begin at its first screen.', 'Start it again', function (yes) {
+      App.confirm(label + '?', withName(words.clear || 'Everything you did in {lesson} is cleared. You begin at its first screen.', name), words.yes || 'Start it again', function (yes) {
         if (!yes) return;
         b.disabled = true;
         b.classList.add('is-busy');
-        b.textContent = 'Clearing ' + name + '…';
+        b.textContent = withName(words.busy || 'Clearing {lesson}…', name);
         App.call('testRestart', { lessonNum: String(le.num) }).then(function (r) {
           if (!r || !r.ok) {
             b.disabled = false; b.classList.remove('is-busy');
-            b.textContent = 'Start ' + name + ' again';
-            App.toast('That did not go through. Click the button again.', 5000);
+            b.textContent = label;
+            App.toast(words.failed || 'That did not go through. Click the button again.', 5000);
             return;
           }
           restartSeen[String(le.num)] = clientMinF_();
@@ -1979,7 +1985,7 @@
           App.refreshState().then(function () {
             if (App.state.lesson || $('#hub').hidden) return;
             renderHub();
-            App.toast((le.side ? 'The side quest' : 'Lesson ' + le.num) + ' is back at the start.', 4000);
+            App.toast(withName(words.back || '{lesson} is back at the start.', lessonName(le)), 4000);
           });
         });
       });

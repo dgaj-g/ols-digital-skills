@@ -75,7 +75,7 @@ function liveHelp(){var g=gone();if(g){var g2=0;for(var gi=g+1;gi<=8;gi++)if(!L.
 /* one live run, from Send to Nan's door */
 async function liveOnce(o){var ok,end=new Promise(function(r){ok=r;});o.on=function(e,d){if(e==='in')snd('pop');if(e==='ship')job('A ship is dropping its anchor on a road!','Turn the routers. Send the pieces another way.');if(e==='boom'){snd('boom');say('The anchor broke the cable!');}if(e==='mend')say('A cable is mended');if(e==='lost')say('Piece '+d+' is lost');if(e==='drop'){snd('boom');say('Barry dropped it on his own head!');}if(e==='cake')job(d>1?'That was the cake. It is flat now.':'He dropped the cake! One more drop and it is ruined.','Get him the next number.');if(e==='end')ok(d);};
   R.speed=SP;L.start(o);view='live';$('re').style.display='block';help(liveHelp);job('Pieces 1 and 2 are one job. Then 3 and 4.','If he waits too long, his arms give out.');var r=await end;$('re').style.display='none';await R.wait2(500);document.body.classList.remove('live');view='room';bar('');h2='Nothing to click yet. Watch Nan.';help(function(){return{t:h2};});
-  if(r.done){await R.after();var good=await R.nanIn();r.win=good;}else{job('Nan is home first!','');R.B().say='You are EARLY!';await R.nanIn();}
+  if(r.done){await R.after();var good=await R.nanIn();r.win=good;}else{job('Nan is home first!','');R.B().say='You are EARLY!';await R.nanIn(1);}
   return r;}
 var BEST={};function liveSet(){document.body.classList.add('live');strip(null);$('alb').innerHTML='';M.reset({});M.quiet=0;L.got={};L.need=1;R.reset();view='map';M.onTick=null;bar('');}
 async function run(lv,words,name){mark(name);var tries=0;for(;;){liveSet();
