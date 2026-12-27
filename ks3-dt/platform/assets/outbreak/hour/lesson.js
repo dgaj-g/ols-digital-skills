@@ -7,6 +7,8 @@
   function keep(o) { st.g = st.g || {}; Object.keys(o).forEach(function (k) { st.g[k] = o[k]; }); }
   function lay() { var s = document.querySelector('.strip').getBoundingClientRect(), f = document.getElementById('game'); f.style.top = Math.ceil(s.bottom) + 'px'; f.style.height = Math.max(200, innerHeight - Math.ceil(s.bottom)) + 'px'; }
   addEventListener('resize', lay);
+  /* a score is saved the moment a go ends, so closing the page on the end card loses nothing */
+  Host.best = function (id, n, lv) { st.x[id] = Math.max(st.x[id] == null ? 0 : st.x[id], n || 0); if (lv) keep({ lv: JSON.parse(JSON.stringify(lv)) }); Shell.save(); };
   function part(id, chip, after) {
     return function () { return { chip: chip, job: '', help: [], stage: '', state: 'game', cls: 'game', acts: {}, auto: function () { return []; },
       after: function () { lay(); if (id === 'night1' && !Shell.FIRST) keep({ met: 1 }); Host.play(id, id, data(), function (o) { var sc = o.score; delete o.score; keep(o); after(sc); Shell.save(); Shell.render(); }); } }; };

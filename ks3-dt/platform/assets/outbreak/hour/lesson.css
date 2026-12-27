@@ -1,6 +1,6 @@
 /* a box of soft plastic toys, in daylight. The kit's dark colours are turned round here. */
 :root{--ground:#e7f5ff;--panel:#ffffff;--panel2:#fff4e6;--amber:#ff922b;--green:#2b8a3e;--chalk:#1b2a41;--dim:#495d74;--red:#e03131}
-html,body{overflow:hidden}
+html:has(body.gaming),body.gaming{overflow:hidden}
 .strip{background:#fff;color:#1b2a41;border-bottom:0;box-shadow:0 3px 10px rgba(27,42,65,.16);position:relative;z-index:3;padding:3px 16px;min-height:0}
 .strip h1{font-size:17px}
 body.gaming .job,body.gaming #stage,body.gaming #help,body.gaming #tag{display:none!important}
@@ -17,7 +17,7 @@ body.gaming .job,body.gaming #stage,body.gaming #help,body.gaming #tag{display:n
 .xs button{position:relative;display:block;background:#fff;color:#1b2a41;text-align:left;border-radius:18px;padding:3px 8px 3px 100px;min-height:0;box-shadow:0 5px 0 #a5d8ff,0 9px 16px rgba(27,42,65,.16);font-size:16px;line-height:18px;white-space:normal}
 .xs button img{position:absolute;left:0;top:0;width:90px;height:100%;object-fit:cover;border-radius:18px 0 0 18px}
 .xs button span{display:block}
-.xs button small{display:block;font-size:14px;line-height:16px;font-weight:700;color:#495d74}.xs button b{font-size:13px;line-height:16px;color:#495d74}.xs button i{font-style:normal;color:#e8590c;letter-spacing:2px;font-size:14px;line-height:16px;float:right}
+.xs button small{display:block;font-size:14px;line-height:16px;font-weight:700;color:#495d74}.xs button b{font-size:13px;line-height:16px;color:#495d74}.xs button i{font-style:normal;color:#c2410c;letter-spacing:2px;font-size:14px;line-height:16px;float:right}
 /* the platform's middle heights: a bigger picture beside bigger words */
 @media (min-height:560px){.xs{height:calc(100vh - 146px)}}
 body.stack .xs{height:calc(100vh - 184px)}
@@ -35,3 +35,11 @@ body.stack .xs{height:calc(100vh - 184px)}
 .strip button.end{color:#a33b00;border-color:#e8590c}
 body.stack .strip{height:auto;min-height:38px;padding-top:4px;padding-bottom:4px}
 #helpBtn{background:#1971c2;color:#fff}
+/* the rest of the kit's dark colours, turned round: the help panel, the marked answers and the small headings */
+#help{background:#fff;border-bottom-color:#2b8a3e;box-shadow:0 8px 20px rgba(27,42,65,.22)}
+#helpText li::before,#helpClose,#tag{background:#1e6b30;color:#fff}
+.opt.good{background:#d3f9d8}.opt.bad{background:#ffe3e3}
+.verdict.no{color:#c92a2a}.verdict.ok,.chip.done{color:#1e6b30}
+.kicker,.card h2{color:#a33b00}
+/* answers two by two, so Next question is always in view on a short screen */
+@media (min-width:900px){.opts{grid-template-columns:1fr 1fr}}
