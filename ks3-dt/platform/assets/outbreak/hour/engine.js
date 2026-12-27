@@ -1,5 +1,5 @@
-/* engine.js: the games in More to try and their marks (silver, gold; bronze is for playing). No page in here.
-   m = [silver, gold]; bronze is for finishing one go. */
+/* engine.js: the games in More to try and their marks (silver, gold; bronze is for scoring at all). No page in here.
+   m = [silver, gold]; bronze is for any score above 0. */
 (function (g) {
   var X = [
     { id: 'climb', t: 'Tower climb', d: 'Better badges bounce you higher. Mind the thief!', m: [300, 550] },
@@ -14,5 +14,5 @@
     { id: 'lift', t: 'Airlift!', d: 'Fly ill friends out before it spreads.', m: [350, 750] }
   ];
   g.E = { X: X, by: function (id) { return X.filter(function (x) { return x.id === id; })[0]; },
-    stars: function (id, best) { var x = g.E.by(id); return best == null ? 0 : best >= x.m[1] ? 3 : best >= x.m[0] ? 2 : 1; } };
+    stars: function (id, best) { var x = g.E.by(id); return !(best > 0) ? 0 : best >= x.m[1] ? 3 : best >= x.m[0] ? 2 : 1; } };
 })(typeof window !== 'undefined' ? window : module.exports);

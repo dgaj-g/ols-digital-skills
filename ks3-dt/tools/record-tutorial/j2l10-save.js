@@ -146,6 +146,8 @@ const TRACE = args.includes('--trace');
     const p = await desk(); await away(p); await p.evaluate(s => localStorage.setItem('ks3dt-dev', s), SAVED); await openTile(p); await doNow(p);
     if (await chunkNow(p) !== 'hour') throw new Error('a copy of her did not open at the hour'); const fr = await frameOf(p);
     if (await fr.evaluate(() => App.veil())) { await press(p, fr, '#veilBtn'); await sleep(300); }
+    /* The show needs the words that the four nights teach (a pupil gets there with 5 to 8). This copy skips those nights with 3 words, only 6 mixes, and nobody can win with that: so it is given them here. */
+    if (at === 'show') await fr.evaluate(() => { [['taco', 'Grow'], ['noodle', 'Dance'], ['wobble', 'Bubbles'], ['kettle', 'Shrink'], ['zebra', 'Roll'], ['pocket', 'Fly']].forEach(([w, k]) => { if (st.g.words.length < 8 && !st.g.words.some(q => q.w === w)) st.g.words.push({ w, k }); }); });
     await fr.evaluate(k => { st.scr = k; Shell.save(); Shell.render(); }, at); await sleep(400); return p;
   }
   LEG.A = async () => {

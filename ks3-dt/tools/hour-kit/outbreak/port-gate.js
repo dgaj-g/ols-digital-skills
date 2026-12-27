@@ -6,24 +6,24 @@ const A = path.join(__dirname, '..', '..', '..', 'platform', 'assets', 'outbreak
 const WANT = {
   'hour.html': '23aae166eec0992af34685d081df92169c8d29cb4e46809a54e8794e30094d60', /* 27 Dec 2026: a lost file loads the page again; design had 7831ea38 */
   'hour/Nunito.ttf': 'bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207',
-  'hour/engine.js': 'a640650db20a08e2b9c73e0c20136c2a4d99eedc1b34a44d6e7a757b449eac61',
+  'hour/engine.js': '179607cbd0ce979420668506478c6f4ad6209873f6920e9878e1180d08d7e7d2',   // changed on the platform, 27 Dec 2026: a best score of 0 showed a star (the design's file was a640650db20a08e2b9c73e0c20136c2a4d99eedc1b34a44d6e7a757b449eac61)
   'hour/game.html': '051e3a0cc4f4dd4769ae5d1c2534f690d67250e65bcc0ce41d89549ecac2b471', /* 27 Dec 2026: a lost file loads the page again; design had dbe135fe */
   'hour/game/boot.js': 'ea20855f7396c7e0b99166f4d8df115e296ad9db5d443a62fef017cbc9350bef', /* 27 Dec 2026: a lost file loads the page again; design had a5f6c31b */
   'hour/game/gig.js': '89a23c9f02294bc6e6489252fb4103e2aeafb4600d91c86cc537561855eb23da',
   'hour/game/gigview.js': '8d86976f88047cbf8be7c0565a24affed185c5d441ba0edc1a358eca2576aa4b',   /* changed on the platform, 27 Dec 2026: the last line said every word was remembered, even when words had been lost in the night (the design's file was 087fa74748441c80486c24ca1ef846c27b424e0554738e7ba63de672a2974bf8) */
   'hour/game/night.js': 'e8babc361694c0ed2a07271c22e8bc84663cad0d01a4b8bc2f38ad60d78e5fcc',
-  'hour/game/nightview.js': '04def946a1b90ef730c158b7aa6c598f7f3c5ed421f265b654f54353981cbea0',
-  'hour/game/own1.js': '24a5724b1823bdeb5bc83f6346665252cdac272a39b599affb4021f5c7ccd575',   /* changed on the platform, 27 Dec 2026: a score of 1 said "1 metres" or "1 points" (the design's file was 351e70e3f20ee761c1c86a8be4663f8dab7b8054f5c5558fbed25d786e39b60d) */
-  'hour/game/own2.js': 'd527d456d9a33d9bb31526396e758a0bca62b764c22be521c850d13353823e92',   /* changed on the platform, 27 Dec 2026: a shot of 1 said "1 metres" (the design's file was bef986173260b8d7df206f3b010a71640f08b26477092a3a7be37e4796b8fd8f) */
+  'hour/game/nightview.js': 'e69ed609786501e7c30ef9e49278e4c8ea1b5551ecc67fbe3aa6807194911d5a',   // changed on the platform, 27 Dec 2026: the count of words and copies under the job line lagged behind the shelf; and in the last fight the help label covered the words to type (the design's file was 04def946a1b90ef730c158b7aa6c598f7f3c5ed421f265b654f54353981cbea0)
+  'hour/game/own1.js': '1dda8d3962c109cf6a341c58bedaee1b3337a2c3f2c81cf6423ef4e65a1459ac',   /* changed on the platform, 27 Dec 2026: a score of 1 said "1 metres" or "1 points" (the design's file was 351e70e3f20ee761c1c86a8be4663f8dab7b8054f5c5558fbed25d786e39b60d); and floating words were cut off at the edge, and the help label could cover the end message */
+  'hour/game/own2.js': '35a0913270332c49b5a4acd850c1aa6f151b07bd8ef66d64d91f5ecc01913c38',   /* changed on the platform, 27 Dec 2026: a shot of 1 said "1 metres" (the design's file was bef986173260b8d7df206f3b010a71640f08b26477092a3a7be37e4796b8fd8f); and the line at five out said "until the time runs out", but the game has no clock; and after the last shot of Fly! the help still promised another */
   'hour/game/own3.js': 'c8a815d23af5078e56268753fd37253a00c00028f2e46dff8e02af0658aec744',
-  'hour/game/own4.js': '817d9d2aa9db9f66a8dec573c53f11c2fc5a00f4e63cfdc6daf2db68d21787a9',
+  'hour/game/own4.js': '472e49a18a15d5f7b70a00828961c1d47f4da8ae470e3b91d24e7b184f0e816f',   // changed on the platform, 27 Dec 2026: just after a rope closed, the help ring in Fence them in could sit on floor already covered (the design's file was 817d9d2aa9db9f66a8dec573c53f11c2fc5a00f4e63cfdc6daf2db68d21787a9)
   'hour/game/own5.js': '55c3d3c88923163548b09c1364e2f045a2bf1b8c5170e37a0350c5fb4955b463',
   'hour/game/pet.js': 'c3144ead4a2250ccabf49393cc059b05a31522968ff04c3bc8e3f279f304712b',
   'hour/game/play.js': '25adee446b2ea82bb24b2f5178cc36edd1d0faeb35bd18f90822973643062f34',
-  'hour/game/start.js': '9b214ae158c22e9544da2dd4471878144374fd673b24302be01d6dc7d7252efc',   // changed on the platform, 27 Dec 2026: the Start now shows its egg; boot.js had set the scene to the room, so the egg was never drawn (the design's file was acd7e64ad4a4f507fdbeaa81dcddfff192955ec7c7c0a036f99d3eda2c81e57e)
+  'hour/game/start.js': '9f7d837083dc204a2efaa2ab78db1f34a4210b62461eabbd5bd2294ba082d67e',   // changed on the platform, 27 Dec 2026: the Start now shows its egg; boot.js had set the scene to the room, so the egg was never drawn (the design's file was acd7e64ad4a4f507fdbeaa81dcddfff192955ec7c7c0a036f99d3eda2c81e57e); and the last line said the hat never touched the creature after it had landed
   'hour/game/toy.js': '7fa3346e148d0d7082dd0ea1c2938302e1930d196e2ce4dd5918ce96a1db9832',
   'hour/game/tubes.js': '7c04095f357dbe26034ca0424cad073d77f89e26014046ef21d3814ab97c4eeb',
-  'hour/game/tubesview.js': '6b926e1c4a54f177f424e4199d8fbbf9786f437e4ea784184b93e710e2aea585',
+  'hour/game/tubesview.js': 'fe28c2fd7521bb7b563f0cfee1882a6fe961acfcb68970868b4c78fc5e80e62f',   // changed on the platform, 27 Dec 2026: the job line went back to "Get into seven houses" once all seven were done; and a neighbour could have the same name as the creature (the design's file was 6b926e1c4a54f177f424e4199d8fbbf9786f437e4ea784184b93e710e2aea585)
   'hour/host.js': '9b883768b23db5ea0fd6119a531cde0fa363b1eb82d2bfef8862a4800eef3d60',
   'hour/lesson.css': '4dc227d34adbf578178266031ef29247105120520bc13e4531c473d8ad83a6a9',   // changed on the platform, 27 Dec 2026: the More to try pictures were thin strips at 600 to 760 px high, same fix as J1 L10, and narrow ones cut the creature in half (the design's file was 3651a7ff86c8d22f8913fbb59087211e8cddce857c8f31f6d15899f3af2e5c2e)
   'hour/lesson.js': 'be560dd534ec5bdf69b5aced5d67838d99b92803008bf27cb8b66f310838aa9d',   // changed on the platform, 27 Dec 2026: no Welcome back on night 1 straight after the warm-up, as in J1 L10 (the design's file was 68700c4fc40cdc5098b4d596944f95d7ce6045bbf75cbdab2de7d9ae64e5a3fd)

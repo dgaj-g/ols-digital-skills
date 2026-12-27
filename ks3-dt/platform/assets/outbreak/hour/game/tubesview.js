@@ -45,9 +45,9 @@ DR.tubes=function(){var T=V.T,i;x.drawImage(LAY,0,0,1366,379);
  var b=V.ban;if(b&&S.t<b.e&&!V.sign&&!V.close){var z=Math.min(1,(S.t-b.t)*7);big(b.s,b.x,b.y-(1-z)*14,27,b.f||'#c2255c');}};
 
 
-function who(i){return NM[i];}
+function who(i){return NM[i].toLowerCase()===String(S.name||'').toLowerCase()?'Kit':NM[i];}   /* no neighbour shares the creature's name */
 function hn(i){return i===7?'Dot\'s house':V&&V.num&&V.num[i]!=null?'House '+V.num[i]:who(i)+'\'s house';}
-var AV3=window.AVOID;window.AVOID=function(){var a=AV3?AV3():[];if(!V||!V.T||S.scene!=='tubes')return a;var T=V.T;a=a.slice();a.push([700,0,666,56,7]);try{a.push(pb(T.pos(T.me),42,6));(T.w||T.worms||[]).forEach(function(w){a.push(pb(T.pos(w),40,4));});for(var i=0;i<8;i++)a.push(pb(TubeXY(T.h[i].n),46,2));}catch(e){}return a;};
+var AV3=window.AVOID;window.AVOID=function(){var a=AV3?AV3():[];if(!V||!V.T||S.scene!=='tubes')return a;var T=V.T;a=a.slice();a.push([700,0,666,56,7]);if(V.sign)a.push([383,84,600,150,8]);try{a.push(pb(T.pos(T.me),42,6));(T.w||T.worms||[]).forEach(function(w){a.push(pb(T.pos(w),40,4));});for(var i=0;i<8;i++)a.push(pb(TubeXY(T.h[i].n),46,2));}catch(e){}return a;};
 function pb(p,r,w){return[p[0]-r,p[1]-r,2*r,2*r,w];}
 function shutIt(T){if(T.gate()){snd(160,.18,'square',.14,90);return;}var p=T.pos(T.me);ban(T.busy>0?'Wait for the update!':Object.keys(T.gates).length>=T.max?'Only '+(T.max>2?'three':'two')+' gates at a time!':'Go into a tube first!',p[0],p[1]-60,1200);}
 function gateBtn(T){var b=document.createElement('button');b.id='gate';b.textContent='Shut a gate (space bar)';b.onclick=function(){b.blur();shutIt(T);};$('row').innerHTML='';$('row').appendChild(b);}
@@ -57,15 +57,15 @@ function drive(T){var hits=0,beat=0,K={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',
   C={live:1,step:function(d){if(T.over)return;T.step(d);beat-=d;if(beat<=0){var hot=T.two?Math.max(T.up,T.ill()/4):T.t/50;beat=.62-.34*hot;snd(hits++%2?98:131,.09,'triangle',.07);}V.on(T);if(T.over)r(T.over);},move:function(p){cv.style.cursor=nodeAt(p)>=0?'pointer':'default';},down:function(p){var n=nodeAt(p);if(n>=0)T.go(n);}};
  }).then(function(v){removeEventListener('keydown',kd);C=null;cv.style.cursor='default';return v;});}
 house=async function(one){if(!one&&S.words.length<3)await evening3(3);side(0);$('words').innerHTML='';S.trick=null;for(;;){var M=TubeMap(),ea=0,T,res,told={};
- function tell(k,a,b){if(told[k])return;told[k]=1;job(a,b);V.back=S.t+4.5;}
+ function tell(k,a,b){if(told[k])return;told[k]=1;job(a,b);V.back=S.t+4.5;V.w=0;}
  /* ---- run 1: she is the worm ---- */
  if(one)ea=-.45*Math.min(5,one.l);T=Tubes({mode:1,map:M});V={T:T};LAY=layer(M,0);LAYF=function(){LAY=layer(M,0);};S.scene='tubes';
  if(!one||one.mode===1){if(one){job('Seven houses first. Then Dot\'s.','Get caught with no copies left, and it is over.');await row([{t:'Be the worm',v:1,g:1}]);}else{
  job('The repair crew built a toy copy of Dot\'s street.','To stop a worm, you must think like one. So you play the worm.');await row([{t:'Be the worm',v:1,g:1}]);}
- for(;;){T=Tubes({mode:1,map:M,ease:ea});V={T:T,play:1};var J=['Get into seven houses. Then get into Dot\'s.','Use the arrow keys, or click where to go. The repair crew will chase you.'];job(J[0],J[1]);
+ for(;;){T=Tubes({mode:1,map:M,ease:ea});V={T:T,play:1};var J=['Get into seven houses. Then get into Dot\'s.','Use the arrow keys, or click where to go. The repair crew will chase you.'],JD=['Seven houses! Dot\'s house is open. Go, go, go!','Use the arrow keys, or click Dot\'s house.'];job(J[0],J[1]);V.w=J;
   help(function(){if(T.dead>0)return{t:'Caught! Wait for your worm to come back. Then keep going.'};var a=T.advise();if(!a)return{t:'Keep moving. Stay away from the crew.'};return{at:TubeXY(a.n),r:40,t:a.i===7?'Seven done! Click Dot\'s house.':'Click this house. Your worm runs there and leaves a copy.'};});
-  V.on=function(T){if(V.back&&S.t>V.back){V.back=0;job(J[0],J[1]);}T.ev.splice(0).forEach(function(e){var p=e[1]!=null&&T.h[e[1]]?TubeXY(T.h[e[1]].n):T.pos(T.me);
-   if(e[0]==='ill'){snd(300+T.got()*70,.22,'square',.1,600+T.got()*90);ban(e[2]?'Copy '+T.got()+'!':'A copy got in!',p[0],p[1]-66,1000);if(T.got()===7){told.dot=0;tell('dot','Seven houses! Dot\'s house is open. Go, go, go!','Use the arrow keys, or click Dot\'s house.');}}
+  V.on=function(T){if(V.back&&S.t>V.back)V.back=0;if(!V.back){var w=T.got()>6?JD:J;if(V.w!==w){V.w=w;job(w[0],w[1]);}}T.ev.splice(0).forEach(function(e){var p=e[1]!=null&&T.h[e[1]]?TubeXY(T.h[e[1]].n):T.pos(T.me);
+   if(e[0]==='ill'){snd(300+T.got()*70,.22,'square',.1,600+T.got()*90);ban(e[2]?'Copy '+T.got()+'!':'A copy got in!',p[0],p[1]-66,1000);if(T.got()===7){told.dot=0;tell('dot',JD[0],JD[1]);}}
    if(e[0]==='copy'){snd(220,.3,'sawtooth',.08,520);ban('It sent out its own worm!',1060,349,1700);tell('copy','Look! Your copies are copying themselves!','Nobody in those houses opened anything.');}
    if(e[0]==='fixers')tell('fix','Here comes the repair crew!','One chases you. One cleans up your copies.');if(e[0]==='third')tell('third','A third one! It tries to cut you off.','Keep moving. Turn back if you must.');
    if(e[0]==='mend'){snd(700,.2,'triangle',.1,500);ban('Cleaned!',p[0],p[1]-66,1000,'#0b7285');}if(e[0]==='caught'){snd(160,.5,'sawtooth',.13,60);V.fx=[{p:p,t:S.t}];ban('Got you!',p[0],p[1]-50,1100,'#1864ab');}
@@ -80,7 +80,7 @@ house=async function(one){if(!one&&S.words.length<3)await evening3(3);side(0);$(
  if(one)job('A worm is loose. It visits the houses from 1 to 8.','Dot is number 8. A house you update stays well for good.');else job('Oh no. A real worm is loose on the real street.',T.max>2?'It goes YOUR way, 1 to 8. You get three gates.':'It goes YOUR way. Your numbers are on the roofs. Dot is number 8.');await row([{t:'Stop it, '+S.name+'!',v:1,g:1}]);
  for(;;){T=Tubes({mode:2,map:M,order:od,time:tm,ease:ea});V={T:T,num:num,play:1};told={};J=['Keep the worm away from Dot until Dot\'s update is done.','Go into houses to update them. Bump into worms to squash them. Shut gates.'];job(J[0],J[1]);
   help(function(){var a=T.advise();if(!a)return{t:T.busy>0?'Updating this house. Wait one second.':'No house needs you now. Click Dot\'s house and wait beside Dot.'};var q=a.w?T.pos(a.w):TubeXY(a.n);return{at:TubeXY(a.n),r:40,t:a.w?'A worm is coming. Click here to run into it.':a.home?'No house needs you now. Click Dot\'s house and wait beside Dot.':T.h[a.i].ill?hn(a.i)+' is ill. Click it to go in and clean it.':'Click '+hn(a.i).replace('H','h')+'. The update keeps worms out for good.'};});
-  V.on=function(T){if(V.back&&S.t>V.back){V.back=0;job(J[0],J[1]);}T.ev.splice(0).forEach(function(e){var p=typeof e[1]==='number'&&T.h[e[1]]?TubeXY(T.h[e[1]].n):T.pos(T.me),n=NM[e[1]];
+  V.on=function(T){if(V.back&&S.t>V.back){V.back=0;job(J[0],J[1]);}T.ev.splice(0).forEach(function(e){var p=typeof e[1]==='number'&&T.h[e[1]]?TubeXY(T.h[e[1]].n):T.pos(T.me),n=NM[e[1]]?who(e[1]):'';
    if(e[0]==='ill'){snd(150,.5,'sawtooth',.12,60);if(e[1]!==7){ban(n+' is ill!',p[0],p[1]-66,1500);tell('ill',n+' is ill, and nobody opened anything!',T.ill()>2?'If four are ill at once, you lose the street.':'An ill house sends out more worms. Go in and clean it.');}}
    if(e[0]==='copy'){snd(240,.2,'sawtooth',.08,120);ban(n+' sent out a worm!',p[0],p[1]-66,1300);}if(e[0]==='ok'){snd(660,.3,'triangle',.12,1100);ban(n+' is safe for good!',p[0],p[1]-66,1200,'#087f5b');}
    if(e[0]==='heal'){snd(520,.4,'triangle',.13,1300);ban(n+' is better!',p[0],p[1]-66,1200,'#087f5b');}if(e[0]==='hit'){snd(180,.2,'square',.14,70);V.fx=(V.fx||[]).slice(-3).concat([{p:e[1],t:S.t}]);ban(e[2]===7&&e[1][0]>1050?'Just in time!':'Splat!',e[1][0],e[1][1]-44,800);}
