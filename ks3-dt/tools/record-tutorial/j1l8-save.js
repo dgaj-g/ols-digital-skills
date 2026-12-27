@@ -118,6 +118,9 @@ async function look(page) {
 }
 const away = async page => { await page.goto(BASE + '/ks3-dt/platform/assets/pixels/hour/strings.js', { waitUntil: 'domcontentloaded' }); await sleep(800); };
 const wipeLocal = page => page.evaluate(() => { const k = Object.keys(localStorage).filter(k => /^j1l8-/.test(k)); k.forEach(x => localStorage.removeItem(x)); return k.length; });
+/* Her record without position 5, the minute she was last seen: opening a finished lesson
+   moves it, so comparing it failed whenever a minute turned over between the two reads. */
+const workOf = a => JSON.stringify((a || []).map((v, i) => i === 5 ? 0 : v));
 const recOf = page => page.evaluate(([email, cls]) => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), r = db.pupils[cls + ':' + email]; return r && r.L && r.L['8'] || null; }, [EMAIL, CLASS]);
 const draftOf = page => page.evaluate(email => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), up = (db.userProps || {})[email]; return JSON.stringify(up && up.draft ? Object.keys(up.draft).filter(k => /:8:/.test(k)).map(k => [k, up.draft[k]]) : []); }, EMAIL);
 const spy = page => page.evaluate(() => { window.__subs = []; const o = App.submitExit; App.submitExit = function (a) { window.__subs.push(JSON.parse(JSON.stringify(a))); return o.apply(this, arguments); }; });
@@ -223,14 +226,14 @@ async function main() {
 
     /* review: reopened when finished, nothing is filed and nothing is saved */
     await fr.evaluate(() => App.flush()); await sleep(1500);
-    const d0 = await draftOf(page), r0 = JSON.stringify(await recOf(page));
+    const d0 = await draftOf(page), r0 = workOf(await recOf(page));
     await openTile(page); await doNow(page);
     must(await page.evaluate(() => !!App.state.review), 'reopened after Finish, the lesson is in review');
     if (await chunkNow(page) !== 'hour') { await page.evaluate(() => { const s = App.state; s.chunkIdx = s.chunks.findIndex(c => c.id === 'hour'); App.remountChunk(); }); await sleep(1500); }
     fr = await frameOf(page); await spy(page);
     if (await fr.evaluate(() => App.veil())) { await act(page, fr, '#veilBtn'); await sleep(300); }
     await act(page, fr, '#endBtn'); await sleep(200); await toEnd(fr); await fr.evaluate(() => App.flush()); await sleep(6500);
-    must((await page.evaluate(() => window.__subs.length)) === 0 && JSON.stringify(await recOf(page)) === r0, 'in review, Finish files nothing');
+    must((await page.evaluate(() => window.__subs.length)) === 0 && workOf(await recOf(page)) === r0, 'in review, Finish files nothing');
     must(await draftOf(page) === d0, 'in review, nothing she does is saved');
 
     /* CONTROL: her draft and the page's copy deleted, no reset: the reopened lesson must not keep her place */
