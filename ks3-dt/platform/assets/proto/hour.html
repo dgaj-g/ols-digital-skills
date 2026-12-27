@@ -1,0 +1,10 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype Sprint</title><script>/* a file lost on the way: load this page again, up to six times */(function(k){addEventListener('error',function(e){var t=e.target,n;if(!t||!/^(SCRIPT|LINK)$/.test(t.tagName)||window.LOST)return;window.LOST=1;try{n=+sessionStorage[k]||0;if(n>5)return;sessionStorage[k]=n+1;}catch(x){return;}setTimeout(function(){location.reload();},400+600*n);},true);addEventListener('load',function(){if(!window.LOST)try{sessionStorage.removeItem(k);}catch(x){}});})('j3l11-lost-page');</script><link rel="stylesheet" href="hour/shell.css"><link rel="stylesheet" href="hour/lesson.css"></head><body>
+<div class="strip"> <h1 id="title"></h1> <div class="steps" id="steps"></div> <span class="mins" id="mins"></span> <button class="sm ghost" id="pauseBtn"></button> <button class="sm end" id="endBtn" hidden></button> </div>
+<div class="job"><span id="job"></span><button id="helpBtn"></button></div>
+<main id="stage"></main>
+<iframe id="game" title="Prototype Sprint game" allow="autoplay"></iframe>
+<div id="help"><div><div class="kicker" id="helpHow"></div><ol id="helpText"></ol><p id="helpStuck"></p></div><button id="helpClose"></button></div>
+<div id="tag"></div>
+<div id="veil" hidden><div class="card"><p class="say" id="veilSay"></p><button id="veilBtn" data-want="1"></button></div></div>
+<script src="hour/strings.js"></script><script src="hour/engine.js"></script><script src="hour/sound.js"></script><script src="hour/shell.js"></script><script src="hour/host.js"></script><script src="hour/lesson.js"></script></body></html>

@@ -65,6 +65,7 @@ longest any of them can add is one interval of delay before a partner's arrival 
 | `engines.js :: sealed :: 5000` | The Rally/reveal poll after she has sent her scores. | The counter moves as the class arrives; the reveal is the teacher's trigger, not a timer (DFM 190e). |
 | `engines.js :: my :: 3000` | V104: a catch-up pupil's Rally reveal, asked again (three more times at most, so about nine seconds in all) while her team's total on the server is still below the score she has just sent. | Bounds the SERVER catching up with her own score, never her. She already has her Continue button and her banked score on screen; the repeat only refreshes the reveal box underneath. After three asks it paints what the server has, so nothing waits on it and nothing is taken from her. |
 | `engines.js :: poll :: 4000` | Press Night's gallery feed. | New work appears within four seconds; nothing she does depends on the refresh. |
+| `engines.js :: openPage :: 4000` | How long an hour lesson waits for a pupil's saved work from an earlier lesson (`cfg.carry`) before it opens without it. | It bounds the server, never the pupil: nothing has been drawn yet and she has nothing to type or click. When it fires the lesson opens with its ready-made examples, so a slow call costs four seconds at most and never blocks her. |
 
 ## THE ANSWER-ACKNOWLEDGEMENT PAUSES
 

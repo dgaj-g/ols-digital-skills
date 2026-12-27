@@ -221,6 +221,8 @@ async function advance(page, tag, target, maxTurns) {
 }
 
 async function fillEditor(page, code) {
+  /* 27 Dec 2026: on a busy Mac the second pupil's editor can still be on its way; wait for it instead of crashing on null */
+  await page.waitForFunction(() => !!document.querySelector('.chunk-host .pye-code'), null, { timeout: 60000 });
   await page.evaluate((c) => {
     const ta = document.querySelector('.chunk-host .pye-code');
     ta.value = c; ta.dispatchEvent(new Event('input', { bubbles: true })); ta.focus();
@@ -515,7 +517,7 @@ async function runAndConverse(page, tag, replies) {
   /* ---- phase 3: A is the tester, B watches ------------------------------ */
   async function testPartnerBot(P, tag, replies) {
     const left = replies.slice();
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 100; i++) {   /* two and a half minutes: Python starts again for the partner's bot, and that took over a minute beside 200 other checks (27 Dec 2026) */
       const st = await P.evaluate(() => {
         const inp = document.querySelector('.chunk-host .pyx-reply');
         const rep = Array.from(document.querySelectorAll('.chunk-host button')).find(b => /Write the report/i.test(b.textContent) && !b.disabled && b.offsetParent !== null);

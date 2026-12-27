@@ -1,0 +1,43 @@
+/* paper and card, bright hall. The kit's dark colours are turned round here. */
+:root{--ground:#fff4e2;--panel:#fffaf0;--panel2:#fbeed6;--amber:#f2a91d;--green:#17694a;--chalk:#2b2140;--dim:#6b5c72;--red:#c62f3b}
+html:has(body.gaming),body.gaming{overflow:hidden}
+.strip{background:#fff6e2;color:#2b2140;border-bottom:3px solid #2b2140;padding:3px 16px;min-height:0}
+.strip h1{font-size:17px}
+body.gaming .job,body.gaming #stage,body.gaming #help,body.gaming #tag{display:none!important}
+#game{display:none;border:0;position:absolute;left:0;right:0;bottom:0;width:100%;background:#fff4e2}
+#game.on{display:block}
+/* welcome back and pause: a light card, so the hall still shows behind it */
+#veil{background:rgba(255,243,214,.86)}
+#veil .card{background:#fff;border:4px solid #2b2140;border-radius:16px;padding:22px 34px;box-shadow:0 8px 0 rgba(43,33,64,.25)}
+#veil .say{color:#2b2140}
+.job{background:#fff;color:#2b2140}
+/* More to try: cards pinned on the hall notice board */
+.xs{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:9px 10px;max-width:1300px;height:calc(100vh - 138px);margin:0 auto}
+#stage h2{color:#1b2a41;text-align:center;margin:0 0 6px;font-size:20px}
+.xs button{position:relative;display:block;background:#fffaf0;color:#2b2140;text-align:left;border-radius:4px;padding:3px 8px 3px 100px;min-height:0;box-shadow:0 4px 0 rgba(43,33,64,.35);font-size:16px;line-height:18px;white-space:normal}
+.xs button img{position:absolute;left:0;top:0;width:90px;height:100%;object-fit:cover;border-radius:4px 0 0 4px}
+.xs button span{display:block}
+.xs button small{display:block;font-size:14px;line-height:16px;font-weight:700;color:#5b4d66}.xs button b{font-size:13px;line-height:16px;color:#5b4d66}.xs button i{font-style:normal;color:#9c5200;letter-spacing:2px;font-size:14px;line-height:16px;float:right}
+/* the platform's middle heights: a bigger picture beside bigger words */
+@media (min-height:560px){.xs{height:calc(100vh - 146px)}}
+body.stack .xs{height:calc(100vh - 184px)}
+@media (min-height:720px){.xs{height:calc(100vh - 182px)}body.stack .xs{height:calc(100vh - 222px)}}
+@media (min-height:560px) and (min-width:1200px){.xs button{padding:6px 10px 6px 146px;font-size:19px;line-height:23px}.xs button img{width:134px}.xs button b,.xs button i{font-size:15px;line-height:20px}.xs button small{font-size:16px;line-height:19px}}
+/* taller screens: the picture sits on top and takes whatever height is left */
+@media (min-height:760px){.xs{gap:16px;height:calc(100vh - 190px)}body.stack .xs{height:calc(100vh - 232px)}#stage h2{font-size:24px;margin-bottom:12px}
+.xs button{display:grid;grid-template-columns:1fr auto;grid-template-rows:minmax(0,1fr) auto auto auto;padding:0 14px 8px;font-size:19px;line-height:24px}
+.xs button img{position:static;grid-column:1/3;width:calc(100% + 28px);height:100%;min-height:0;margin:0 -14px;border-radius:4px 4px 0 0}
+.xs button span{grid-column:1/3;margin-top:6px}.xs button i{float:none;grid-column:2;grid-row:3}.xs button b{grid-column:1;grid-row:3}.xs button b,.xs button i{font-size:15px;line-height:20px}.xs button small{grid-column:1/3;font-size:16px;line-height:19px}}
+.strip{height:38px;box-sizing:border-box;padding-top:0;padding-bottom:0;align-items:center}
+.strip button.sm{padding:3px 12px;font-size:15px}
+.strip button.end{color:#7a3b00;border-color:#c77700}
+body.stack .strip{height:auto;min-height:38px;padding-top:4px;padding-bottom:4px}
+#helpBtn{background:#17694a;color:#fff}
+/* the rest of the kit's dark colours, turned round: the help panel, the marked answers and the small headings */
+#help{background:#fffaf0;border-bottom-color:#17694a;box-shadow:0 8px 20px rgba(43,33,64,.25)}
+#helpText li::before,#helpClose,#tag{background:#17694a;color:#fff}
+.opt.good{background:#d6f2df}.opt.bad{background:#ffe1dd}
+.verdict.no{color:#b3232f}.verdict.ok,.chip.done{color:#17694a}
+.kicker,.card h2{color:#7a3b00}
+/* answers two by two, so Next question is always in view on a short screen */
+@media (min-width:900px){.opts{grid-template-columns:1fr 1fr}}
