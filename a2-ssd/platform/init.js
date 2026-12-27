@@ -52,53 +52,118 @@
   }
 
   // ---------- the deck ----------
+  // 27 Dec 2026: All slides (pick any slide) and Full screen, as on the S1 platform. BIG and PICK live out here because the page is
+  // painted again when the server's saved-state call lands, and neither may be lost under her.
   const DECKS = () => window.A2_DECKS || '';
-  const deckKey = () => 'a2init:deck:' + EMAIL;
-  function deckPos() { try { const v = JSON.parse(localStorage.getItem(deckKey()) || 'null'); if (v && v.s >= 1 && v.s <= NSLIDES) return v; } catch (e) { /* no storage */ } return { s: 1, k: 0 }; }
-  function deckSave(p) { try { localStorage.setItem(deckKey(), JSON.stringify(p)); } catch (e) { /* no storage */ } }
+  const deckKey = () => 'a2init:deck2:' + EMAIL;   // deck2: the new slides; a place saved in the old set means nothing here
+  let BIG = false, PICK = false, wentFS = false, gridTop = -1, tries = 0;
+  function deckPos() { try { const v = JSON.parse(localStorage.getItem(deckKey()) || 'null'); if (v && v.s >= 1 && v.s <= NSLIDES) return { s: v.s, k: Math.min(Math.max(0, v.k || 0), statesOf(v.s) - 1) }; } catch (e) { /* no storage */ } return MEM; }
+  let MEM = { s: 1, k: 0 };
+  function deckSave(p) { MEM = p; try { localStorage.setItem(deckKey(), JSON.stringify(p)); } catch (e) { /* no storage */ } }
   const pad = (n) => (n < 10 ? '0' : '') + n;
   const slideSrc = (s, k) => DECKS() + pad(s) + (k ? '-' + k : '') + '.webp';
   const statesOf = (s) => (STATES[s - 1] && STATES[s - 1].states) || 1;
+  const titleOf = (s) => (STATES[s - 1] && STATES[s - 1].t) || '';
+  const altOf = (s) => 'Slide ' + s + ' of ' + NSLIDES + (titleOf(s) ? ': ' + titleOf(s) : '');
   function deckStep(dir) {
     const p = deckPos(); let s = p.s, k = p.k;
-    if (dir > 0) { if (k + 1 < statesOf(s)) k++; else if (s >= NSLIDES) { const pl = app.querySelector('.ipages'); if (pl) pl.scrollIntoView({ behavior: 'smooth' }); return; } else { s = s + 1; k = 0; } }
-    else { if (k > 0) k--; else { s = s <= 1 ? NSLIDES : s - 1; k = statesOf(s) - 1; } }
+    if (dir > 0) { if (k + 1 < statesOf(s)) k++; else if (s >= NSLIDES) { toPages(); return; } else { s = s + 1; k = 0; } }
+    else { if (k > 0) k--; else { if (s <= 1) return; s = s - 1; k = statesOf(s) - 1; } }
     deckSave({ s, k }); paintDeck();
+  }
+  // leaving full screen resizes the window, and a scroll started before that is dropped: leave first, then go down to the pages
+  function toPages() {
+    const was = BIG, go = () => { const pl = app.querySelector('.ipages'); if (pl) pl.scrollIntoView(was ? {} : { behavior: 'smooth' }); };
+    if (!was) return go();
+    big(false); let n = 0; const t = setInterval(() => { if (!document.fullscreenElement || ++n > 20) { clearInterval(t); setTimeout(go, 120); } }, 60);
   }
   function deckJump(s) { deckSave({ s, k: 0 }); paintDeck(); }
   const atEnd = (p) => p.s >= NSLIDES && p.k + 1 >= statesOf(p.s);
   function capText(p, n) { return atEnd(p) ? fillN(firstOpen() ? JOB.deckEnd : JOB.deckEndDone) : 'Slide ' + p.s + ' of ' + NSLIDES + (n > 1 ? ' · ' + p.k + ' of ' + (n - 1) + ' reveals shown' : ''); }
   const nextText = (p) => (atEnd(p) ? 'Go to the pages' : 'Next');
+  // every small picture is the slide before any click, so the grid never shows an answer
+  function gridHtml() {
+    const p = deckPos(); let sec = '';
+    return STATES.map((x) => {
+      const j = x.slide, on = j === p.s, head = (x.b || 'start') === sec ? '' : '<h3>' + h(BY[x.b] ? BY[x.b].short : x.b ? 'The whole topic' : 'To start') + '</h3>'; sec = x.b || 'start';
+      return head + '<button type="button" class="sthumb' + (on ? ' cur" aria-current="true' : '') + '" data-k="' + j + '"><span class="sp"><img loading="lazy" alt="" src="' + h(slideSrc(j, 0)) + '">' + (on ? '<em>You are here</em>' : '') + '</span><span class="sn"><b>' + j + '</b> ' + h(x.t || '') + '</span></button>';
+    }).join('');
+  }
   function deckHtml() {
     const p = deckPos(), n = statesOf(p.s);
     const dots = STATES.map((x) => '<span class="dot' + (x.slide === p.s ? ' on' : '') + '" data-dot="' + x.slide + '" role="button" tabindex="0" aria-label="Slide ' + x.slide + '"></span>').join('');
-    return '<section class="card deck"><h2>' + h(IC.topic.deck) + '</h2>'
-      + '<img class="slide" src="' + h(slideSrc(p.s, p.k)) + '" alt="Slide ' + p.s + ' of ' + NSLIDES + '">'
-      + '<div class="row deckrow"><button class="btn sec" data-deck-back>Back</button><span class="cap" data-cap>' + capText(p, n) + '</span><button class="btn" data-deck-next>' + nextText(p) + '</button></div>'
+    return '<section class="card deck' + (BIG ? ' big' : '') + (PICK ? ' picking' : '') + '"><div class="deckhead"><h2>' + h(IC.topic.deck) + '</h2><button class="btn sec" data-deck-all aria-expanded="' + PICK + '" aria-controls="spick">All slides</button><button class="btn sec" data-deck-full aria-pressed="' + BIG + '">' + (BIG ? 'Leave full screen' : 'Full screen') + '</button></div>'
+      + '<div class="spick" id="spick"' + (PICK ? '' : ' hidden') + '><div class="sphead"><h3>Pick a slide</h3><button class="btn sec" data-pick-back>Back to slide ' + p.s + '</button></div><div class="sgrid">' + (PICK ? gridHtml() : '') + '</div></div>'
+      + '<div class="slidebox"><img class="slide" src="' + h(slideSrc(p.s, p.k)) + '" alt="' + h(altOf(p.s)) + '"><div class="sfail" hidden><p>This slide did not load.</p><button class="btn" data-slide-retry>Try again</button></div></div>'
+      + '<div class="row deckrow"><button class="btn sec" data-deck-back>Back</button><span class="cap" data-cap aria-live="polite">' + capText(p, n) + '</span><button class="btn" data-deck-next>' + nextText(p) + '</button></div>'
       + '<div class="dots">' + dots + '</div></section>';
   }
   function paintDeck() {
     const img = app.querySelector('.deck img.slide'); if (!img) return;
-    const p = deckPos(), n = statesOf(p.s);
-    img.src = slideSrc(p.s, p.k); img.alt = 'Slide ' + p.s + ' of ' + NSLIDES;
+    const p = deckPos(), n = statesOf(p.s), src = slideSrc(p.s, p.k);
+    tries = 0; if (img.getAttribute('src') !== src) { slideFail(false); img.src = src; } img.alt = altOf(p.s);
     const cap = app.querySelector('[data-cap]'); if (cap) cap.textContent = capText(p, n);
     const nb = app.querySelector('[data-deck-next]'); if (nb) nb.textContent = nextText(p);
+    const bb = app.querySelector('[data-deck-back]'); if (bb) bb.style.visibility = p.s <= 1 && p.k === 0 ? 'hidden' : '';   // nothing to go back to: no button, never a greyed one
     app.querySelectorAll('.deck [data-dot]').forEach((d) => d.classList.toggle('on', +d.dataset.dot === p.s));
     // warm the next image
-    const nx = new Image(); nx.src = p.k + 1 < n ? slideSrc(p.s, p.k + 1) : slideSrc(p.s >= NSLIDES ? 1 : p.s + 1, 0);
+    if (!atEnd(p)) { const nx = new Image(); nx.src = p.k + 1 < n ? slideSrc(p.s, p.k + 1) : slideSrc(p.s + 1, 0); }
+  }
+  function slideFail(on) { const f = app.querySelector('.deck .sfail'), i = app.querySelector('.deck img.slide'); if (f) f.hidden = !on; if (i) i.style.visibility = on ? 'hidden' : ''; }
+  function big(on) {
+    BIG = on;
+    const d = app.querySelector('.deck'), b = app.querySelector('[data-deck-full]');
+    if (d) d.classList.toggle('big', on); document.documentElement.classList.toggle('deckbig', on);
+    if (b) { b.textContent = on ? 'Leave full screen' : 'Full screen'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    const el = document.documentElement;
+    if (on && !document.fullscreenElement && el.requestFullscreen) { try { el.requestFullscreen().then(() => { wentFS = true; if (!BIG) big(false); }, () => {}); } catch (e) { /* the slide still fills the window */ } }
+    if (!on && wentFS && document.fullscreenElement && document.exitFullscreen) { wentFS = false; document.exitFullscreen().catch(() => {}); }
+  }
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && wentFS) { wentFS = false; if (BIG) big(false); } });   // Esc leaves full screen: the page follows
+  function pick(on) {
+    PICK = on; gridTop = -1;
+    const d = app.querySelector('.deck'), p = app.querySelector('.spick'), a = app.querySelector('[data-deck-all]'); if (!p) return;
+    d.classList.toggle('picking', on); p.hidden = !on; a.setAttribute('aria-expanded', on ? 'true' : 'false');
+    p.querySelector('.sgrid').innerHTML = on ? gridHtml() : '';
+    if (!on) { a.focus({ preventScroll: true }); return; }
+    p.querySelector('[data-pick-back]').textContent = 'Back to slide ' + deckPos().s;
+    wireGrid();
+  }
+  function wireGrid() {
+    const g = app.querySelector('.sgrid'); if (!g || !PICK) return;
+    g.querySelectorAll('.sthumb').forEach((b) => b.addEventListener('click', () => { const k = +b.dataset.k; pick(false); deckJump(k); }));
+    const c = g.querySelector('.cur');
+    if (gridTop >= 0) g.scrollTop = gridTop; else if (c) { g.scrollTop = Math.max(0, c.offsetTop - (g.clientHeight - c.offsetHeight) / 2); c.focus({ preventScroll: true }); }
+    g.addEventListener('scroll', () => { gridTop = g.scrollTop; });
   }
   function wireDeck() {
-    const b = app.querySelector('[data-deck-back]'), f = app.querySelector('[data-deck-next]');
-    if (b) b.addEventListener('click', () => deckStep(-1));
-    if (f) f.addEventListener('click', () => deckStep(1));
+    const on = (sel, f) => { const e = app.querySelector(sel); if (e) e.addEventListener('click', f); };
+    on('[data-deck-back]', () => deckStep(-1)); on('[data-deck-next]', () => deckStep(1));
+    on('[data-deck-all]', () => pick(!PICK)); on('[data-pick-back]', () => pick(false)); on('[data-deck-full]', () => big(!BIG));
+    const img = app.querySelector('.deck img.slide');
+    if (img) {
+      img.addEventListener('load', () => slideFail(false)); img.addEventListener('error', () => slideFail(true));
+      if (img.complete && !img.naturalWidth) slideFail(true);
+      img.addEventListener('click', () => { if (BIG) deckStep(1); });   // in full screen a click on the slide moves it on, as in PowerPoint
+      on('[data-slide-retry]', () => { const p = deckPos(); tries++; slideFail(false); img.src = slideSrc(p.s, p.k) + '?r=' + tries + Date.now().toString(36); });
+    }
     app.querySelectorAll('.deck [data-dot]').forEach((d) => d.addEventListener('click', () => deckJump(+d.dataset.dot)));
+    wireGrid();
   }
+  function leaveDeck() { PICK = false; if (BIG || wentFS) big(false); }
+  window.addEventListener('hashchange', () => { if (!/^#init(\/pages)?$/.test(location.hash)) leaveDeck(); });
   document.addEventListener('keydown', (e) => {
-    if (!cur || cur.k !== 'init' || cur.room !== 'know') return;
-    const t = e.target;
-    if (t && t.matches && t.matches('input, textarea, select')) return;
-    if ((e.key === 'Enter' || e.key === ' ') && t && t.matches && t.matches('[data-dot]')) { e.preventDefault(); t.click(); return; }
-    if (e.key === 'ArrowRight') deckStep(1); else if (e.key === 'ArrowLeft') deckStep(-1);
+    if (!cur || cur.k !== 'init' || cur.room !== 'know' || !app.querySelector('.deck')) return;
+    const t = e.target, is = (s) => t && t.matches && t.matches(s), stop = () => e.preventDefault();
+    if (e.altKey || e.metaKey || e.ctrlKey || is('input, textarea, select')) return;
+    if (PICK) { if (e.key === 'Escape') { stop(); pick(false); } return; }   // while the grid is open the keys belong to it
+    if ((e.key === 'Enter' || e.key === ' ') && is('[data-dot]')) { stop(); t.click(); return; }
+    if (e.key === 'Escape' && BIG) { stop(); big(false); return; }
+    if (e.key === 'ArrowRight') { stop(); deckStep(1); } else if (e.key === 'ArrowLeft') { stop(); deckStep(-1); }
+    else if (BIG) {   // only in full screen, where the page under it cannot scroll: a presenter's clicker sends Page Down and Page Up
+      if (e.key === 'PageDown' || (e.key === ' ' && !is('button'))) { stop(); deckStep(1); } else if (e.key === 'PageUp') { stop(); deckStep(-1); }
+      else if (e.key === 'Home') { stop(); deckJump(1); } else if (e.key === 'End') { stop(); deckJump(NSLIDES); }
+    }
   });
 
   // ---------- shared pieces ----------
@@ -112,7 +177,7 @@
     if (p.k) return 'Written, not marked yet';
     return 'Not tried';
   }
-  const srcLine = (q) => q.src + ' · ' + marksLine(q);
+  const srcLine = (q) => 'Based on ' + q.src + ' · ' + marksLine(q);
   // q given: only the cards from the year this question was asked (A1), and the cards with no year
   function sectionsHtml(b, q) {
     const all = IC.pages[b].sections, yr = q && (String(q.src).match(/\d{4}/) || [])[0];
@@ -178,7 +243,7 @@
     }
     const job = room === 'know' ? (pagesDone === BULLETS.length ? JOB.knowDone : fillN(JOB.know)) : room === 'apply' ? JOB.apply : CS ? JOB.march : JOB.marchEmpty;
     app.innerHTML = header(C0().slice(0, 1).concat([{ t: IC.topic.tile }])) + '<main class="init"><h1>' + h(IC.topic.tile) + '</h1><p class="sub">' + h(IC.topic.sub) + '</p>' + rooms + '<p class="job">' + h(job) + '</p>' + body + '</main>';
-    if (room === 'know') { wireDeck(); paintDeck(); }
+    if (room === 'know') { wireDeck(); paintDeck(); } else leaveDeck();
     // "Back to the pages" lands on the list, not the top of the deck (K4)
     if (room === 'know' && cur.toPages) { cur.toPages = false; setTimeout(() => { const pl = app.querySelector('.ipages'); if (pl) pl.scrollIntoView(); }, 0); }   // after the router's scroll-to-top, or the jump is undone (27 Nov live walk)
   };
