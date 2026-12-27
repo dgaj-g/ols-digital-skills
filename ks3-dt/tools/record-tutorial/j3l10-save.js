@@ -117,8 +117,8 @@ async function look(page) {
 }
 const away = async page => { await page.goto(BASE + '/ks3-dt/platform/assets/client/hour/strings.js', { waitUntil: 'domcontentloaded' }); await sleep(800); };
 const wipeLocal = page => page.evaluate(() => { const k = Object.keys(localStorage).filter(k => /^j3l10-/.test(k)); k.forEach(x => localStorage.removeItem(x)); return k.length; });
-/* Her record without position 5, the minute she was last seen: opening a finished lesson
-   moves it, so comparing it failed whenever a minute turned over between the two reads. */
+/* Her record without position 5, the minute she was last seen: any save or reopening after
+   Finish moves it, so comparing it failed whenever a minute turned over between the two reads. */
 const workOf = a => JSON.stringify((a || []).map((v, i) => i === 5 ? 0 : v));
 const recOf = page => page.evaluate(([email, cls]) => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), r = db.pupils[cls + ':' + email]; return r && r.L && r.L['10'] || null; }, [EMAIL, CLASS]);
 const draftOf = page => page.evaluate(email => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), up = (db.userProps || {})[email]; return JSON.stringify(up && up.draft ? Object.keys(up.draft).filter(k => /:10:/.test(k)).map(k => [k, up.draft[k]]) : []); }, EMAIL);
@@ -254,9 +254,9 @@ async function toEnd(fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e
     must(rec && Number(rec[0]) === 2, 'Lesson 10 is recorded as finished');
     must(!!(await page.$('#chunk-host iframe.see-frame')) && await chunkNow(page) === 'hour', 'the page stays open after Finish');
     await act(page, fr, '[data-act="more"]'); await sleep(200); must((await info(fr)).scr === 'x-menu', 'from the finished screen she goes back to the extras');
-    let rec1 = '', q9 = 0; for (let k = 0; k < 40 && q9 < 8; k++) { const n = JSON.stringify(await recOf(page)); q9 = n === rec1 ? q9 + 1 : 0; rec1 = n; await sleep(500); }   /* the record settles first */
+    let rec1 = '', q9 = 0; for (let k = 0; k < 40 && q9 < 8; k++) { const n = workOf(await recOf(page)); q9 = n === rec1 ? q9 + 1 : 0; rec1 = n; await sleep(500); }   /* the record settles first */
     await act(page, fr, '#endBtn'); await sleep(200); await toEnd(fr); await sleep(6500);
-    must(JSON.stringify(await recOf(page)) === rec1 && (await page.evaluate(() => window.__subs.length)) === 1, 'going to the end a second time files nothing new (' + (await page.evaluate(() => window.__subs.length)) + ' sent; was ' + rec1.slice(0, 90) + ', now ' + JSON.stringify(await recOf(page)).slice(0, 90) + ')');
+    must(workOf(await recOf(page)) === rec1 && (await page.evaluate(() => window.__subs.length)) === 1, 'going to the end a second time files nothing new (' + (await page.evaluate(() => window.__subs.length)) + ' sent; was ' + rec1.slice(0, 90) + ', now ' + workOf(await recOf(page)).slice(0, 90) + ')');
 
     const keptAt = await page.evaluate(email => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), d = ((db.userProps || {})[email] || {}).draft || {}, k = Object.keys(d).find(x => /:10:/.test(x)); let v = k ? d[k] : null; if (typeof v === 'string') v = JSON.parse(v); return v ? { key: k, kept: v.client && v.client.stories } : null; }, EMAIL);
     must(!!keptAt && (keptAt.kept || []).length === 3 && keptAt.kept.every((x, i) => CARD(x) === CARD(s2.stories[i])), 'after Finish her three stories are in her saved copy on the platform, for Lesson 11: ' + (keptAt && keptAt.key) + ' > client.stories = ' + JSON.stringify(keptAt && keptAt.kept));

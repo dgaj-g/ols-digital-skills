@@ -90,8 +90,8 @@ async function look(page) {
 }
 const away = async page => { await page.goto(BASE + '/ks3-dt/platform/assets/packet/hour/strings.js', { waitUntil: 'domcontentloaded' }); await sleep(800); };
 const wipeLocal = page => page.evaluate(() => { const k = Object.keys(localStorage).filter(k => /^j1l10-/.test(k)); k.forEach(x => localStorage.removeItem(x)); return k.length; });
-/* Her record without position 5, the minute she was last seen: opening a finished lesson
-   moves it, so comparing it failed whenever a minute turned over between the two reads. */
+/* Her record without position 5, the minute she was last seen: any save or reopening after
+   Finish moves it, so comparing it failed whenever a minute turned over between the two reads. */
 const workOf = a => JSON.stringify((a || []).map((v, i) => i === 5 ? 0 : v));
 const recOf = page => page.evaluate(([email, cls]) => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), r = db.pupils[cls + ':' + email]; return r && r.L && r.L['10'] || null; }, [EMAIL, CLASS]);
 const draftOf = page => page.evaluate(email => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), up = (db.userProps || {})[email]; return JSON.stringify(up && up.draft ? Object.keys(up.draft).filter(k => /:10:/.test(k)).map(k => [k, up.draft[k]]) : []); }, EMAIL);
@@ -186,8 +186,8 @@ const TRACE = args.includes('--trace');
     must(rec && Number(rec[0]) === 2, 'Lesson 10 is recorded as finished');
     must(!!(await p.$('#chunk-host iframe.see-frame')) && await chunkNow(p) === 'hour', 'the page stays open after Finish');
     await press(p, fr, '[data-act="more"]'); await sleep(300); must(await scrOf(fr) === 'x-menu', 'from the finished screen she goes back to the extras');
-    const rec1 = JSON.stringify(rec); await press(p, fr, '#endBtn'); await sleep(200); await toEnd(p, fr); await sleep(6500);
-    must(JSON.stringify(await recOf(p)) === rec1 && (await p.evaluate(() => window.__subs.length)) === 1, 'going to the end a second time files nothing new');
+    const rec1 = workOf(rec); await press(p, fr, '#endBtn'); await sleep(200); await toEnd(p, fr); await sleep(6500);
+    must(workOf(await recOf(p)) === rec1 && (await p.evaluate(() => window.__subs.length)) === 1, 'going to the end a second time files nothing new');
     LEG.shape = { xp: (await p.evaluate(() => App.state.xp)) - xpStart, chunks: walked.length, marks: rec ? Number(rec[1]) || 0 : 0, badges: rec ? (JSON.stringify(rec).match(/bj1-b\d+=1/g) || []).length : 0 };
     console.log('  SHAPE ' + JSON.stringify(LEG.shape) + '  walked ' + walked.join(' ') + '  record ' + JSON.stringify(rec).slice(0, 160));
 

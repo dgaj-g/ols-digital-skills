@@ -118,8 +118,8 @@ async function look(page) {
 }
 const away = async page => { await page.goto(BASE + '/ks3-dt/platform/assets/pixels/hour/strings.js', { waitUntil: 'domcontentloaded' }); await sleep(800); };
 const wipeLocal = page => page.evaluate(() => { const k = Object.keys(localStorage).filter(k => /^j1l8-/.test(k)); k.forEach(x => localStorage.removeItem(x)); return k.length; });
-/* Her record without position 5, the minute she was last seen: opening a finished lesson
-   moves it, so comparing it failed whenever a minute turned over between the two reads. */
+/* Her record without position 5, the minute she was last seen: any save or reopening after
+   Finish moves it, so comparing it failed whenever a minute turned over between the two reads. */
 const workOf = a => JSON.stringify((a || []).map((v, i) => i === 5 ? 0 : v));
 const recOf = page => page.evaluate(([email, cls]) => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), r = db.pupils[cls + ':' + email]; return r && r.L && r.L['8'] || null; }, [EMAIL, CLASS]);
 const draftOf = page => page.evaluate(email => { const db = JSON.parse(localStorage.getItem('ks3dt-dev')), up = (db.userProps || {})[email]; return JSON.stringify(up && up.draft ? Object.keys(up.draft).filter(k => /:8:/.test(k)).map(k => [k, up.draft[k]]) : []); }, EMAIL);
@@ -215,8 +215,8 @@ async function main() {
     must(rec && Number(rec[0]) === 2, 'Lesson 8 is recorded as finished');
     must(!!(await page.$('#chunk-host iframe.see-frame')) && await chunkNow(page) === 'hour', 'the page stays open after Finish');
     await act(page, fr, '[data-act="more"]'); await sleep(200); must((await info(fr)).scr === 'x-menu', 'from the finished screen she goes back to the extras');
-    const rec1 = JSON.stringify(rec); await act(page, fr, '#endBtn'); await sleep(200); await toEnd(fr); await sleep(6500);
-    must(JSON.stringify(await recOf(page)) === rec1 && (await page.evaluate(() => window.__subs.length)) === 1, 'going to the end a second time files nothing new');
+    const rec1 = workOf(rec); await act(page, fr, '#endBtn'); await sleep(200); await toEnd(fr); await sleep(6500);
+    must(workOf(await recOf(page)) === rec1 && (await page.evaluate(() => window.__subs.length)) === 1, 'going to the end a second time files nothing new');
 
     must(LANDMARKS.length > 0 && !!EXPECT, 'LANDMARKS[\'8\'] and EXPECT[\'8\'] are declared');
     for (const [label] of LANDMARKS) must(!!stood[label], 'stood on: ' + label);
