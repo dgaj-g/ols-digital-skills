@@ -79,6 +79,13 @@ const CHROME_PINS = {
     'packet-more': { must: [/the party goes on\. now try these/i, /draw the cable!/i, /slam the door!/i, /not played yet/i], says: 'the ten games in More to try' }
   },
   /* J2 L10 Outbreak: the game runs in a page inside the hour page, and its words are read from there. */
+  'j3-11': {
+    'proto-hide': { must: [/start hiding cutting the corridor club night/i, /bridie got the right answer!/i], says: 'Hiding, the pupil inside the box with the first person answered' },
+    'proto-cut': { must: [/hands are feeling for a hole/i, /draw a ring round each hand/i], says: 'Cutting, the first hole' },
+    'proto-corridor': { must: [/the stairs by quarter past eight!/i, /click throws an extra at her/i], says: 'the corridor, with the cards of what people need' },
+    'proto-club': { must: [/got her! watch where she runs/i, /follow that box with your eyes/i], says: 'Club night, the first catch' },
+    'proto-more': { must: [/the club stays open\. now try these/i, /the biscuit tin/i, /not played yet/i], says: 'the games in More to try' }
+  },
   'j2-10': {
     'outbreak-night': { must: [/keep the words safe until morning/i, /2 copies/i], says: 'Night 2, with the backup shelf' },
     'outbreak-street': { must: [/get into seven houses/i, /the repair crew will chase you/i], says: 'the worm in the toy street' },

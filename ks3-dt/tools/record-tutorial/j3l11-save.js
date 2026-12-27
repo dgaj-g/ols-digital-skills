@@ -163,7 +163,7 @@ const TRACE = args.includes('--trace');
       must(inner[2] <= inner[1] && inner[3] <= inner[0] && g[0] >= 0 && g[1] >= 0 && g[2] <= g[5] && g[3] <= g[6] && g[4] <= g[6], W + 'x' + H + ': the game fits its frame with no scroll (' + g + ')');
     }
     await SIZE(page); await sleep(400);
-    let log = []; must(await play(page, { lose: true, until: s => { log = s.mine; return false; } }) === 'cut' && log.some(l => /^hunt.* (again|try \d)/.test(l)), 'Hiding: a pupil who does nothing loses, tries again and wins (' + log.join(', ') + ')');
+    let log = []; must(await play(page, { lose: true, until: s => { log = s.mine; return false; } }) === 'cut' && log.some(l => / try \d/.test(l)), 'Hiding: a pupil who does nothing loses, tries again and wins (' + log.join(', ') + ')');
     must(await play(page, { until: s => s.live }) === 'until', 'Cutting has begun'); await sleep(2500);
     await reload(page, 'in the middle of Cutting');
     must(await play(page) === 'chase', 'after the reload she plays Cutting to its end and goes on to the corridor');

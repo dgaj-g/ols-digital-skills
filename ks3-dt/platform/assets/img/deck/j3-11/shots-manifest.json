@@ -1,0 +1,65 @@
+{
+ "lesson": "j3-11",
+ "shots": {
+  "proto-hide": {
+   "name": "proto-hide",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hunt",
+   "textSnippet": "Bridie got the right answer!",
+   "cardText": "Start Hiding Cutting The corridor Club night More to try End questions Pause Bridie got the right answer! Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2026-12-27d",
+   "px": "2048x724"
+  },
+  "proto-cut": {
+   "name": "proto-cut",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "cut",
+   "textSnippet": "You are in the dark. Hands are feeling for a hole. Hold the mouse button down and draw a ring round each hand.",
+   "cardText": "Start Hiding Cutting The corridor Club night More to try End questions Pause You are in the dark. Hands are feeling for a hole. Hold the mouse button down and draw a ring round each hand. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2026-12-27d",
+   "px": "2048x724"
+  },
+  "proto-corridor": {
+   "name": "proto-corridor",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "chase",
+   "textSnippet": "The stairs by quarter past eight! Move the mouse. Click throws an extra at her.",
+   "cardText": "Start Hiding Cutting The corridor Club night More to try End questions Pause The stairs by quarter past eight! Move the mouse. Click throws an extra at her. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2026-12-27d",
+   "px": "2048x724"
+  },
+  "proto-club": {
+   "name": "proto-club",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "club",
+   "textSnippet": "Got her! Watch where she runs. Then follow that box with your eyes.",
+   "cardText": "Start Hiding Cutting The corridor Club night More to try End questions Pause Got her! Watch where she runs. Then follow that box with your eyes. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2026-12-27d",
+   "px": "2048x724"
+  },
+  "proto-more": {
+   "name": "proto-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Click a game.",
+   "cardText": "Start Hiding Cutting The corridor Club night More to try End questions Pause Go to the end questions Your job now: Click a game. Stuck? Show me The club stays open. Now try these. The biscuit tin Not played yet Creep up while she hums. Freeze when she stops. The knight’s jump Not played yet Jump like a knight. Beat the broom. Flick chess Not played yet Flick her pieces off. She does not wait her turn. The poster on the bus Not played yet The bus drives past. Draw the poster from memory. Spinning plates Not played yet Keep up what people need. Let the rest fall. Hands off! Not played yet Print your poster before Mrs Pringle spoils it. Ask Gerry Not played yet You cannot see. Ring the bell and he points. Eighteen hands Not played yet Cut holes and save the cardboard. The corridor again Not played yet Beat Mrs Pringle to the stage. One more look Not played yet They turn the box. They shake it. Hang on! Keep the lid down Not played yet Fool all seven in 45 seconds.",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2026-12-27d",
+   "px": "2049x941"
+  }
+ }
+}

@@ -28,9 +28,9 @@ async function seed(page) {
 const chunkNow = page => page.evaluate(() => { const s = App.state; return s.chunks && s.chunks[s.chunkIdx] ? s.chunks[s.chunkIdx].id : null; });
 /* what each picture must show before the shutter: s = the game's own view of itself */
 const READY = {
-  'proto-hide': s => s.scr === 'hunt' && s.view === 'hunt' && s.t > 9,
+  'proto-hide': s => s.scr === 'hunt' && s.view === 'hide' && s.t > 9,
   'proto-cut': s => s.scr === 'cut' && s.view === 'cut' && s.t > 6,
-  'proto-corridor': s => s.scr === 'chase' && s.view === 'stage' && s.t > 9,
+  'proto-corridor': s => s.scr === 'chase' && s.view === 'tower' && s.t > 9,
   'proto-club': s => s.scr === 'club' && s.t > 8,
   'proto-more': s => s.scr === 'x-menu'
 };

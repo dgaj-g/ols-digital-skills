@@ -24,19 +24,19 @@ const WANT = {
   'hour/game/glimpse.js': 'fdec2d394d18c33a2f03fdc320ec5bb5be11e08f78029d455a36774b543e9f27',
   'hour/game/glimpseview.js': 'b577926c200d13a974cccf507af282ac035ea11792526b5dc8ede97711eec81f',
   'hour/game/hall.js': '4da9705ef2e9e5f61e2eafd530f6a14b9b1aac67eb5f5c49e01ed2df19698052',
-  'hour/game/hallview.js': '90df2b1570fbafe0a36c1164c10a20e07597f58c84cfee2f0f695ecfb532517d',
+  'hour/game/hallview.js': '69f08bbb340ae5ff4bb4393dbf0d5bb8e7b96f46346840d10367641721a025e4', /* 27 Dec 2026: the person who runs after them is never one of the people who left; design had 90df2b15 */
   'hour/game/hide.js': '16089243a4da81c6596d18183d9a3082e46af3d6bb91b8a0097ba908435bb42e',
   'hour/game/hunt.js': '98688c083d429d1db7551332c2545a38dc94a43bcf8dbaa61796405051fe3ee5',
   'hour/game/knight.js': '2e74ac6a3a5ab4c01c91b2e4593dd5e94a589e9bcaa2facc891a575a735ad893',
   'hour/game/knightview.js': '737b854cce3f327d3092a4970496fe102ad24ba2bc011269604642f538e5804f',
   'hour/game/lid.js': 'f72e2daa5b157ef6f458b90d04eb63d7da12f413c6a1bcad4f98dbe817165dd8',
-  'hour/game/lidview.js': '46fda50e9e3d0d47b355fd8f913ee94697fabd309cd1b319f0a1930aee687826', /* 27 Dec 2026: a way back to More to try, the best score is kept, 1 person is not "1 people", and the help after the lid says what each button does; design had 2bb6288c */
-  'hour/game/new3.js': '6913f63d28ca961f2682e4cd6d610eb044593b4fc23d8b07882377abbc6dcf1c', /* 27 Dec 2026: a way back to More to try; design had 1fd0f0ff */
-  'hour/game/own.js': '985a211a8740d79b3b26e696e7395c54e35a5d68f8c26d74b4f11a07bf8ba9fd',
+  'hour/game/lidview.js': 'd64a21e5ae3262902a5a21c764a0e6e9db608816ad907a0bafe6cec48679426a', /* 27 Dec 2026: a way back to More to try, the best score is kept, 1 person is not "1 people", and the help after the lid says what each button does; design had 2bb6288c */
+  'hour/game/new3.js': '91ec1b00a295eccccfa933edb4d018d9c76aae6ebf50218079b30c04bf32cb06', /* 27 Dec 2026: a way back to More to try; the person who runs after them is never one of the people who left; design had 1fd0f0ff */
+  'hour/game/own.js': '6365dde6f509dedc160cdcde317f826e4536c332217979a50c237463a77c8b48', /* 27 Dec 2026: the help on an extra said to keep playing after the go had ended; design had 985a211a */
   'hour/game/paper.js': 'e9c1de5ba54611fbf59f137afa3eca951930d72bda3402386cc288b9a0d42b74',
   'hour/game/plates.js': '70b0dfcdc9d215d6ef66afa4cf724fb03b8d1dd24e6fb4b0d7c7546a71e8b0b7',
   'hour/game/platesview.js': '4eaf31b5e4eadc6296d5d0e8fa7dbcae3fc70594686022ec87452a3fc1499530', /* 27 Dec 2026: 1 person is not "1 people"; design had 3510fc5d */
-  'hour/game/play.js': '821bd3d63d8ed3fa4a86ca143d1adb2c1d69151fc470d6db750db165410f8315', /* 27 Dec 2026: the game fits its frame again when the size changes; it does not start when one of its files was lost; design had a6961ec6 */
+  'hour/game/play.js': 'a11656c3cc74bf1fded1e97b69817fd9d63ef5bb739fa8c8f14f8204b2795a13', /* 27 Dec 2026: the game fits its frame again when the size changes; it does not start when one of its files was lost; the person who runs after them is never one of the people who left; design had a6961ec6 */
   'hour/game/posters.js': 'bac8a9a1d60f1da316538dee5674401d4a08e5d7c1ab619231c3749657440386',
   'hour/game/shell.js': 'cd5f5f85abf5d67d81f7d64367007647cd583938d12162b0ba10b295331f3b6f', /* 27 Dec 2026: the game fits its frame again when the size changes, and two help lines say what the button does; design had e0d49316 */
   'hour/game/stage.js': 'a8133156e03be1265fb8d01b6633c2269ea5cb33683ba1399a02f5456ff6b959',

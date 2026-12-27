@@ -13,7 +13,7 @@ const see = gf => gf.evaluate(() => ({ done: !!G.done, view: S.scene, live: !!(C
 /* what the help says now: its words as they stand on the screen, the middle of the ring in the picture's own numbers, the place to drag to, and whether it points to the typing box */
 const help = gf => gf.evaluate(() => { const t = document.getElementById('tip'), h = window.HELP && HELP(), g = document.getElementById('ring'), on = g.style.display === 'block', r = g.getBoundingClientRect(), s = document.getElementById('s').getBoundingClientRect(), K = s.width / 1366; return { tip: t.style.display === 'block' ? t.textContent : '', ring: on ? [(r.left + r.width / 2 - s.left) / K, (r.top + r.height / 2 - s.top) / K] : null, to: h && h.to || null, inp: !!(h && h.el && h.el.tagName === 'INPUT') }; });
 const LOST = l => / try \d| again |^lost /.test(l + ' ');
-async function hands(gf, quick, lose, n0) { await gf.evaluate(`if(!window.PILOT)(${PIL.fn.toString()})(${!!quick});PILOT.lose=${!!lose};PILOT.q=${!!quick};PILOT.n0=${n0 || 0};`); }
+async function hands(gf, quick, lose, n0) { await gf.evaluate(`if(!window.PILOTX)(${PIL.fn.toString()})(${!!quick});PILOTX.lose=${!!lose};PILOTX.q=${!!quick};PILOTX.n0=${n0 || 0};`); }
 async function type(page, gf, w, cps) { const p = await mid(gf, '#row input'); if (!p) return; await page.mouse.click(p[0], p[1], { clickCount: 3 }); for (const ch of w) { await page.keyboard.type(ch); await zz(1000 / cps); } await page.keyboard.press('Enter'); }
 async function part(page, frameOf, o) {
   o = o || {}; const quick = o.quick !== false, think = o.think || (quick ? 350 : 1600), cps = quick ? 6 : 3, words = PIL.words(quick), t0 = Date.now(), cap = o.cap || 300000;

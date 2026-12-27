@@ -14,6 +14,7 @@ function judge(r){const f=[];
   if(wc(r.tip)>22)f.push('help too long ('+wc(r.tip)+'): '+r.tip);}
  if(!r.job)f.push('no job line');
  if(r.row.length&&!r.kind&&!r.live&&!/Which file can still be changed\?/.test(r.tip||''))f.push('buttons waiting but no button ringed: '+r.row.join(' | '));
+ if(r.row.length&&!r.live)[...String(r.tip||'').matchAll(/click "([^"]+)"/gi)].forEach(m=>{if(!r.row.includes(m[1]))f.push('help names a button that is not there: '+m[1]);});
  if(wc(r.job+' '+r.sub)>25)f.push('over 25 words: '+r.job+' / '+r.sub);
  words(r.job,f,'job');words(r.sub,f,'job');words(r.tip||'',f,'help');r.row.forEach(b=>words(b,f,'button'));
  return f.concat(r.bad||[]);}
@@ -22,7 +23,7 @@ function words(s,f,w){if(!s)return;sents(s).forEach(q=>{if(wc(q)>14)f.push(w+' s
 let fails=0;const gate=(n,bad,ctl,msg)=>{const ok=!bad.length&&ctl;if(!ok)fails++;console.log((ok?'PASS ':'FAIL ')+n+' '+msg+(ctl?'':' [CONTROL DID NOT FAIL]'));bad.slice(0,+process.env.MAX||60).forEach(b=>console.log('   - '+b.slice(0,230)));};
 const good={job:'Hide before she looks.',sub:'',tip:'Press the down arrow to duck.',kind:'at',row:[],bad:[]},V=o=>judge(Object.assign({},good,o)).length>0;
 const uniq={};let n=0;files.forEach(d=>d.states.forEach(r=>{n++;judge(r).forEach(m=>{const k=r.part+' ['+r.job.slice(0,46)+'] '+m;(uniq[k]=uniq[k]||new Set()).add(d.name);});}));
-gate('H1',Object.keys(uniq).sort().map(k=>k+'  <'+uniq[k].size+'>'),!V({})&&[V({tip:null}),V({tip:''}),V({tip:good.job}),V({tip:'Click here to go on.'}),V({job:''}),V({row:['Go'],kind:''}),V({tip:'Tap the door.'}),V({job:'One two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen.'}),V({bad:['x']}),V({tip:'Go undefined.'})].every(Boolean),n+' states: help, job line and words');
+gate('H1',Object.keys(uniq).sort().map(k=>k+'  <'+uniq[k].size+'>'),!V({})&&[V({tip:null}),V({tip:''}),V({tip:good.job}),V({tip:'Click here to go on.'}),V({job:''}),V({row:['Go'],kind:''}),V({tip:'Tap the door.'}),V({job:'One two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen.'}),V({bad:['x']}),V({tip:'Go undefined.'}),V({row:['Phew!'],tip:'Click "Carry on".'})].every(Boolean),n+' states: help, job line and words');
 const have=files.map(d=>d.name),need=[];PARTS.forEach(p=>['careful 1366x379','quick 1366x520','careful 1366x379 losing'].forEach(k=>need.push(p+' '+k)));
 const miss=h=>need.filter(k=>!h.some(x=>x.trim()===k));if(process.argv[3]==='extras')console.log('SKIP H2: a folder with only the extra games in it');else gate('H2',miss(have),miss(have.slice(1)).length>0,'every part walked three ways');
 const h3=F=>F.filter(d=>d.err.length||(d.errs||[]).length).map(d=>d.name+': '+d.err.concat(d.errs).join(' / '));gate('H3',h3(files),h3([{name:'z',err:['x'],errs:[]}]).length>0,'no page errors');
