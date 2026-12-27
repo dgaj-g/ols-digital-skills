@@ -165,7 +165,7 @@ if (!bodyOpen) { console.error('index.html: no <body>'); process.exit(1); }
 let body = index.slice(index.indexOf(bodyOpen) + bodyOpen.length);
 body = body.slice(0, body.lastIndexOf('</body>') > -1 ? body.lastIndexOf('</body>') : body.length).replace(/<script[\s\S]*?<\/script>/gi, '');
 const boot = '<script>window.OLS_BOOT = { classCode: "<?= classCode ?>", baseUrl: "<?= baseUrl ?>" };\n' +
-  'window.A2_VENDOR = ' + JSON.stringify([CDN, GH]) + ';\nwindow.A2_DEPLOY = ' + JSON.stringify('a2ssd-' + BUILD) + ';\nwindow.A2_CW = ' + JSON.stringify(GH.replace('platform/vendor/', 'content/coursework/')) + ';\nwindow.A2_DECKS = ' + JSON.stringify(GH.replace('platform/vendor/', 'decks/init/')) + ';</script>';
+  'window.A2_VENDOR = ' + JSON.stringify([CDN, GH]) + ';\nwindow.A2_DEPLOY = ' + JSON.stringify('a2ssd-' + BUILD) + ';\nwindow.A2_CW = ' + JSON.stringify(GH.replace('platform/vendor/', 'content/coursework/')) + ';\nwindow.A2_DECKS = ' + JSON.stringify(GH.replace('platform/vendor/', 'decks/reasons/')) + ';</script>';
 const frags = [boot, '<script>\n' + jsBlock(shim) + '\n</script>']
   .concat(scripts.map(([n, s]) => { const b = jsBlock(s); if (/<\/script/i.test(b)) { console.error(n + ': </script left'); process.exit(1); } return '<script>\n' + b + '\n</script>'; }))
   .concat(["<script>window.addEventListener('DOMContentLoaded', function () { App.boot(); });</script>"]);

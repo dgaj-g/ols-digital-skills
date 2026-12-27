@@ -171,7 +171,7 @@ for (const p of pubPapers) for (const q of p.parts) {
 function initPub() {
   const C = path.join(SRC, '..', 'content');
   const o = JSON.parse(fs.readFileSync(path.join(C, 'init.json'), 'utf8'));
-  o.deckStates = JSON.parse(fs.readFileSync(path.join(ROOT, 'decks', 'init', 'states.json'), 'utf8'));
+  o.deckStates = JSON.parse(fs.readFileSync(path.join(ROOT, 'decks', 'reasons', 'states.json'), 'utf8'));
   return o;
 }
 function normPub() {
