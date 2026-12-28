@@ -187,6 +187,10 @@
    "when": "shared",
    "seconds": 120
   },
+  "ring-gate": {
+   "when": "shared",
+   "seconds": 60
+  },
   "exit-resume": {
    "when": "shared",
    "seconds": 420
