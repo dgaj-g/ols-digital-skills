@@ -12,7 +12,7 @@ const WANT = {
   'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
   'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
-  'hour/strings.js': '8af8fdc7889cdf0cef565171cfa182335302a778816424ca15a6cf79a947e60d'
+  'hour/strings.js': 'fb2083b5cbe04d4a0a58153f568f8b6a084ae6424a635051f2a0a1fd508f3db1' /* 28 Dec 2026 (before: 8af8fdc7): the line about the minutes left also reads right for 1 */
 };
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 let bad = [];

@@ -11,7 +11,7 @@
     helpStuck: 'Still stuck? Ask the person beside you. Then put your hand up.',
     endBtn: 'Go to the end questions', endDone: 'See your result',
     next: 'Next', start: 'Start', nextJob: 'Read the line under the lock. Then click Next.',
-    words: { minsLeft: '{m} minutes of the lesson left', pause: 'Pause', paused: 'The lesson is paused. The clock has stopped.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you did is still here.' },
+    words: { minsLeft: 'Minutes of the lesson left: {m}', pause: 'Pause', paused: 'The lesson is paused. The clock has stopped.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you did is still here.' },
     aria: 'Switch {i}, {s}', on: 'on', off: 'off',
     doorsAria: 'Four doors. {n} of them are open.',
     nums: ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'],
