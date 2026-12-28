@@ -1260,7 +1260,9 @@
     var s = load_();
     var got = str_(p.passcode).trim().toLowerCase();
     var want = str_(s.passcode || 'demo').trim().toLowerCase();
-    if (!want || !got || got !== want) return Promise.resolve({ ok: false, error: 'bad-passcode' });
+    /* s.ownerSignedIn stands in for Code.gs isPlatformOwner_: off in the demo, so
+       the passcode box shows; a check turns it on to be the platform owner */
+    if (!s.ownerSignedIn && (!want || !got || got !== want)) return Promise.resolve({ ok: false, error: 'bad-passcode' });
     var me = STAFF_EMAIL;
     var sub = str_(p.sub);
     var className = str_(p.className || '');
