@@ -51,6 +51,7 @@
     { id: 'classes', label: 'Classes' },
     { id: 'lessons', label: 'Lessons' },
     { id: 'live', label: 'Live' },
+    { id: 'evaluations', label: 'Evaluations' },
     { id: 'absence', label: 'Absence' },
     { id: 'teams', label: 'Teams' },
     { id: 'options', label: 'Options' },
@@ -201,6 +202,7 @@
     classesData = null; dashData = null; locksData = null;
     keyinfoCache = {}; exitRightMap = {}; briefByNum = {}; liveByNum = {};
     pairAlerted = {}; pairResetArm = 0; lockNotice = '';
+    evReset(); evSort = 'speak';
     curTab = 'classes';
     var body = sb();
     if (body) body.innerHTML = '';
@@ -311,6 +313,7 @@
     if (curTab === 'classes') { renderClasses(); return; }
     if (curTab === 'lessons') { renderLessons(); return; }
     if (curTab === 'live') { renderLive(); return; }
+    if (curTab === 'evaluations') { renderEvaluations(); return; }
     if (curTab === 'absence') { renderAbsence(); return; }
     if (curTab === 'teams') { renderTeams(); return; }
     if (curTab === 'options') { renderOptions(); return; }
@@ -355,7 +358,9 @@
   function getKeyinfo(lessonId) {
     if (!keyinfoCache[lessonId]) {
       keyinfoCache[lessonId] = adminCall('keyinfo', { className: cls, lessonId: lessonId }).then(function (r) {
-        return (r && r.ok) ? r.items : null;
+        if (r && r.ok) return r.items;
+        delete keyinfoCache[lessonId];   /* a failed read is asked for again, never remembered */
+        return null;
       });
     }
     return keyinfoCache[lessonId];
@@ -1224,35 +1229,43 @@
           }
         });
         return f;
-      }).catch(function () { return blank; });
+      }).catch(function () { delete liveFeatureCache[id]; return blank; });
     }
     return liveFeatureCache[id];
   }
 
+  /* the class's records and its lessons, read once for the tab that asks (Live and Evaluations) */
+  function loadDash(busyWords, then) {
+    setPane(busyHtml(busyWords));
+    var token = ++dashSeq, tab = curTab;
+    function gone() { return token !== dashSeq || curTab !== tab; }
+    adminCall('dashboard', { className: cls }).then(function (r) {
+      if (gone()) return;
+      if (!r || !r.ok) { setPane(loadFailHtml('Could not load the dashboard for this class.')); return; }
+      dashData = r; year = r.year || year;
+      loadManifestForActiveClass().then(function (man) {
+        if (gone()) return;
+        if (!man) { setPane(loadFailHtml('Could not load the lesson list.')); return; }
+        liveByNum = {};
+        (man.lessons || []).forEach(function (le) { liveByNum[String(le.num)] = le; });
+        computeExitRightness(man, r.rows || []).then(function (rightMap) {
+          if (gone()) return;
+          exitRightMap = rightMap;
+          var delivered = deliveredNumsOf(dashData);
+          /* Refresh keeps the lesson he is looking at; a lesson that has since
+             been un-delivered falls back to the default. */
+          if (delivered.indexOf(liveLessonNum) === -1) liveLessonNum = delivered.length ? defaultLiveLesson(delivered) : '';
+          then(delivered);
+        });
+      });
+    });
+  }
+
   function renderLive() {
     requireClass(function () {
-      setPane(busyHtml('Loading the live dashboard'));
-      var token = ++dashSeq;
-      adminCall('dashboard', { className: cls }).then(function (r) {
-        if (token !== dashSeq) return;
-        if (!r || !r.ok) { setPane(loadFailHtml('Could not load the dashboard for this class.')); return; }
-        dashData = r; year = r.year || year;
-        loadManifestForActiveClass().then(function (man) {
-          if (token !== dashSeq) return;
-          if (!man) { setPane(loadFailHtml('Could not load the lesson list.')); return; }
-          liveByNum = {};
-          (man.lessons || []).forEach(function (le) { liveByNum[String(le.num)] = le; });
-          computeExitRightness(man, r.rows || []).then(function (rightMap) {
-            if (token !== dashSeq) return;
-            exitRightMap = rightMap;
-            var delivered = deliveredNumsOf(dashData);
-            if (!delivered.length) { setPane(liveEmptyHtml()); return; }
-            /* Refresh keeps the lesson he is looking at; a lesson that has since
-               been un-delivered falls back to the default. */
-            if (delivered.indexOf(liveLessonNum) === -1) liveLessonNum = defaultLiveLesson(delivered);
-            renderLiveTable();
-          });
-        });
+      loadDash('Loading the live dashboard', function (delivered) {
+        if (!delivered.length) { setPane(liveEmptyHtml()); return; }
+        renderLiveTable();
       });
     });
   }
@@ -1547,6 +1560,14 @@
   /* The class strip and the picker, which stay put while the lesson underneath
      them is loading. ONE source for both the loading screen and the finished
      one - two copies of this markup would drift apart (rule 144's family). */
+  /* the "Showing:" menu: id="live-lesson-sel" on the Live tab, id="eval-lesson-sel" on Evaluations */
+  function lessonPickHtml(id, delivered, num) {
+    return '<select id="' + id + '" class="staff-select">' + delivered.map(function (n) {
+      var l = liveByNum[n];
+      return '<option value="' + App.esc(n) + '"' + (String(n) === String(num) ? ' selected' : '') + '>' +
+        App.esc(lessonLabelFor(n)) + ' &mdash; ' + App.esc(l ? String(l.title || '') : '') + '</option>';
+    }).join('') + '</select>';
+  }
   function liveHeaderHtml(delivered, num) {
     var rows = dashData.rows || [];
     var joined = rows.length;
@@ -1558,11 +1579,7 @@
         '<button type="button" class="ghost-btn" data-action="live-csv" title="Copies every pupil and every delivered lesson &mdash; the whole marksheet, not just the lesson on screen.">Copy CSV</button>' +
       '</div>' +
       '<div class="live-pick"><label for="live-lesson-sel">Showing:</label>' +
-      '<select id="live-lesson-sel" class="staff-select">' + delivered.map(function (n) {
-        var l = liveByNum[n];
-        return '<option value="' + App.esc(n) + '"' + (String(n) === String(num) ? ' selected' : '') + '>' +
-          App.esc(lessonLabelFor(n)) + ' &mdash; ' + App.esc(l ? String(l.title || '') : '') + '</option>';
-      }).join('') + '</select></div>' +
+      lessonPickHtml('live-lesson-sel', delivered, num) + '</div>' +
       '<p class="pl-note">Everything below is about the lesson picked here. When you open this tab it starts on ' +
       'the newest lesson you have unlocked.</p>';
   }
@@ -1636,6 +1653,7 @@
         (bl && bl.le && bl.le.id) ? getKeyinfo(bl.le.id) : Promise.resolve(null)
       ]).then(function (res) {
         if (String(liveLessonNum) !== String(le ? le.num : '')) return;  // he changed it while we fetched
+        if (curTab !== 'live' || !dashData) return;                       // or left the tab
         paintLive(le, res[0], res[1], { feat: res[2], keys: res[3] });
       });
     });
@@ -2716,6 +2734,359 @@
   }
 
   /* ============================================================
+     EVALUATIONS tab (DFM 420, 28 Dec 2026) - his yes to the idea picture, for EVERY lesson.
+     Everything a pupil says at the end of a lesson, in words: what they said they can do, what they
+     wrote (always in full), and each pupil with the reason to speak to her. It reads the same data as
+     the Live tab and shares its lesson picker's choice, so the two tabs never show different lessons.
+     Older lessons ask "I can / Getting there / Not yet" and how the hour felt; from Lesson 7 it is
+     "Yes / Nearly / Not yet" and whether she enjoyed it. The page uses the words she pressed.
+     Whether she enjoyed it is class totals only, never beside a name.
+     ============================================================ */
+  /* The columns need a short name for each statement. A NEW LESSON ADDS ITS OWN HERE;
+     qa-evaluation-page.js fails until it does (the full statement shows meanwhile). */
+  /* EVAL_SHORT start */
+  var EVAL_SHORT = {
+    'I know what makes a password hard to guess.': 'Strong passwords',
+    'I know the rules of the DT rooms.': 'Room rules',
+    'I can find my saved work again.': 'Finding saved work',
+    'I can tell an input from an output.': 'Inputs and outputs',
+    'I can build code that reacts when something happens.': 'Code that reacts',
+    'I can test my code and spot a problem.': 'Testing code',
+    'I can create a variable and change its value.': 'Making a variable',
+    'I can check the score is right over several rounds.': 'Checking the score',
+    'I can explain my score variable in my own words.': 'Explaining it',
+    'I can say how forever loops differ from events.': 'Loops and events',
+    'I can work out what someone else\'s code should do.': 'Reading code',
+    'I can find a bug by testing, not guessing.': 'Finding a bug',
+    'I can explain what was wrong and what I changed.': 'Explaining the fix',
+    'I can use if/else so my game reacts differently.': 'Using if/else',
+    'I can check my game against a checklist before sharing.': 'Using a checklist',
+    'I can find bugs in a game that looks finished.': 'Finding bugs',
+    'I can name the seven main parts inside a computer.': 'Naming the parts',
+    'I can say each part\'s job in one sentence.': 'What each part does',
+    'I can say which part a broken computer needs.': 'Choosing the part',
+    'I can say what a bit and a byte are.': 'Bits and bytes',
+    'I can turn a row of lamps into a number.': 'Lamps to numbers',
+    'I can say why computers use only on and off.': 'Why on and off',
+    'I can explain what a pixel is.': 'Pixels',
+    'I can say how resolution affects file size.': 'Resolution',
+    'I can pick sensible image settings for a real job.': 'Image settings',
+    'I can say what sample rate and bit depth each do.': 'Rate and depth',
+    'I can tell when a sound has too few samples.': 'Too few samples',
+    'I can say what makes a sound file bigger.': 'File size',
+    'I can say what a packet is and why it needs an address.': 'Packets',
+    'I can name two pieces of hardware in a network.': 'Network hardware',
+    'I can say if a network is a LAN or a WAN.': 'LAN or WAN',
+    'I can open my Google Drive from any device.': 'Opening Drive',
+    'I built my School and DT Work folders for real.': 'Folders built',
+    'I know OneDrive and Google Drive are two different clouds.': 'Two clouds',
+    'I know my way around this website.': 'Using the website',
+    'I know the DT room rules from the inspection.': 'Room rules',
+    'I understand what the Snapshot was for.': 'The Snapshot',
+    'I can say what a Scratch block does.': 'Scratch blocks',
+    'I can match a Scratch block to its Python line.': 'Scratch to Python',
+    'I can read the console to see what really happened.': 'Reading the console',
+    'I can ask a question and keep the answer.': 'Asking a question',
+    'I can print a sentence with somebody\'s answer in it.': 'Printing an answer',
+    'When Python stops, I can read why and fix it.': 'Fixing errors',
+    'I can write if and else lines for two roads.': 'if and else',
+    'I can add a third road with elif.': 'Using elif',
+    'I can test both roads and one surprise answer.': 'Testing the roads',
+    'I can write a loop with for and range.': 'for and range',
+    'I can use i inside the loop.': 'Using i',
+    'I can name a loop bug when I see one.': 'Loop bugs',
+    'I can write a sum with box names.': 'Sums with box names',
+    'I know why box names move when I fill down.': 'Filling down',
+    'I know what $B$1 does.': '$B$1',
+    'I can spot the ways a chart can trick people.': 'Spotting tricks',
+    'I can choose a chart that suits the data.': 'Choosing a chart',
+    'I can make a chart that tells the truth.': 'Making a fair chart',
+    'I can spot repeated data and data that disagrees.': 'Repeated data',
+    'I can split one sheet into linked tables.': 'Linked tables',
+    'I can explain what a key field is for.': 'Key fields',
+    'I can build a search using AND, OR or BETWEEN.': 'Building a search',
+    'I can say how AND and OR change my results.': 'AND and OR',
+    'I can fix my own search when it gives too many or too few results.': 'Fixing a search',
+    'I can say what a virus, a worm, a Trojan, a keylogger and spyware each do.': 'Types of threat',
+    'I can pick the right way to stop an attack and say why.': 'Stopping an attack',
+    'I can say how a threat spreads if nobody stops it.': 'How threats spread',
+    'I know what this year is building towards.': 'The year ahead',
+    'I know the studio code, and I judged the cases.': 'The studio code',
+    'I know how to check my progress on this website.': 'Checking progress',
+    'I can print exactly the words I want.': 'Printing words',
+    'I can reuse a value stored in a variable.': 'Reusing a variable',
+    'I can use the console to explain what happened.': 'Using the console',
+    'I can make a list and get items by position.': 'Making a list',
+    'I can add, remove and sort items in a list.': 'Changing a list',
+    'I can read Python and say what it will print.': 'Reading Python',
+    'I can say why functions save retyping the same lines.': 'Why use functions',
+    'I can write a function with a gap in it.': 'Writing a function',
+    'I can call one function many times with different animals.': 'Calling a function',
+    'I can use Python\'s red lines to find each fault.': 'Finding faults',
+    'I can spot a function defined but never called.': 'Functions not called',
+    'I can say what return does, and why None appears.': 'return and None',
+    'I can write a rule with AND, OR or NOT.': 'AND, OR, NOT',
+    'I can say what BETWEEN keeps.': 'BETWEEN',
+    'I can say why a headline gets spiked.': 'Spiked headlines',
+    'I can teach a computer with examples.': 'Teaching a computer',
+    'I can say why it gets some drawings wrong.': 'Why it goes wrong',
+    'I can say when a person should check its answer.': 'When to check it',
+    'I can test AI-written code before I trust it.': 'Testing AI code',
+    'I can spot the ways AI code goes wrong.': 'Spotting AI faults',
+    'I can decide: ship the code, mend it or send it back.': 'Ship, mend or return',
+    'I can back up my verdict with specific evidence.': 'Using evidence',
+    'I can describe a real cost of AI.': 'A cost of AI',
+    'I listened to a view different from mine.': 'Listening to others',
+    'I can tell needs from wants.': 'Needs and wants',
+    'I can write a user story in the right format.': 'User stories',
+    'I can spot information that is not actually useful.': 'What is not useful',
+    'I can choose what to build first when I can\'t do everything.': 'What to build first',
+    'I can build something that matches a real user need.': 'Meeting a need',
+    'I can spot work that doesn\'t actually help the client.': 'Work that helps'
+  };
+  /* EVAL_SHORT end */
+  var evSort = 'speak', evAllQuotes = false, evOpen = '', evView = null;
+  var EV_QUOTES_MAX = 10, EV_QUOTES_FIRST = 8;
+  var EV_NUM = ['none', 'one', 'two', 'three', 'four', 'five', 'six'];
+
+  function evReset() { evAllQuotes = false; evOpen = ''; evView = null; }
+  function evShort(s) { return Object.prototype.hasOwnProperty.call(EVAL_SHORT, s) ? EVAL_SHORT[s] : s; }
+  function evNum(n) { return EV_NUM[n] || String(n); }
+  function evWords(se) { return (se && se.words) || ['Not yet', 'Getting there', 'I can']; }
+  function evLow(w) { return w === 'I can' ? w : w.toLowerCase(); }
+  function evByName(a, b) { return a.name.localeCompare(b.name) || (a.email < b.email ? -1 : 1); }
+  function evText(s) {   /* a question's own words: `code` stays code, its line breaks stay */
+    return App.esc(String(s || '')).replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+
+  function renderEvaluations() {
+    requireClass(function () {
+      loadDash('Loading the evaluations', function () {
+        if (!liveLessonNum) { setPane(liveEmptyHtml()); return; }
+        renderEvalPage();
+      });
+    });
+  }
+  function evHeaderHtml(num) {
+    return '<div class="live-pick ev-pick"><label for="eval-lesson-sel">Showing:</label>' +
+      lessonPickHtml('eval-lesson-sel', deliveredNumsOf(dashData), num) +
+      '<button type="button" class="ghost-btn" data-action="ev-refresh" title="Reads the class again, for pupils who have just finished.">Refresh</button></div>';
+  }
+  function evPick(num) {
+    liveLessonNum = num; evReset();
+    setPane(evHeaderHtml(num) + busyHtml('Loading ' + lessonNameFor(num)));
+    renderEvalPage();
+  }
+  function renderEvalPage() {
+    var le = liveByNum[liveLessonNum], mine = viewSeq;
+    if (!le) { setPane(evHeaderHtml(liveLessonNum) + '<p class="staff-status">This lesson could not be found.</p>'); return; }
+    /* the lesson the class had just before this one, for "last time" */
+    var order = deliveredNumsOf(dashData), at = order.indexOf(String(liveLessonNum));
+    var prev = (at > 0 && !isSideQuestNum(liveLessonNum)) ? liveByNum[order[at - 1]] : null;
+    Promise.all([lessonFeaturesFor(le), getKeyinfo(le.id), prev ? lessonFeaturesFor(prev) : Promise.resolve(null)]).then(function (res) {
+      if (mine !== viewSeq || curTab !== 'evaluations' || !dashData || String(liveLessonNum) !== String(le.num)) return;
+      evView = { le: le, feat: res[0], keys: res[1], prev: prev, prevFeat: res[2] };
+      paintEval();
+    });
+  }
+
+  /* one pupil, worked out once: what she said, how the questions went, why to speak to her */
+  function evPupil(r) {
+    var num = String(evView.le.num), a = (r.L || {})[num], n = evView.feat.selfeval.statements.length;
+    var parts = String((a && a[4]) || '').split('|');
+    var p = {
+      email: r.email, name: String(r.name || r.email || ''), a: a, L: r.L || {}, st: Number((a || [])[0] || 0),
+      conf: parts[0] || '', diff: parts[1] || '', comment: String((a && a[8]) || '').trim(),
+      rc: (a && a[3]) ? rightCountFor(String(a[3]), exitRightMap[num]) : null
+    };
+    var not = p.conf.split('0').length - 1, seen = ackAt(a, 'hv'), helped = ackAt(a, 'hf');
+    var allYes = p.conf.length > 0 && /^2+$/.test(p.conf);
+    /* the Live tab's own rule (DFM 162b): under half right */
+    var low = !!(p.rc && p.rc.total > 0 && p.rc.right / p.rc.total < 0.5);
+    var got = !low ? '' : (p.rc.total === 1 ? 'did not get the end question right' : 'got ' + p.rc.right + ' of ' + p.rc.total + ' questions right');
+    p.not = not; p.low = low;
+    p.share = p.rc && p.rc.total ? p.rc.right / p.rc.total : 1;
+    p.reason = !!(not || low || p.comment);
+    var needs = (not && !seen) || (low && !helped) || (p.comment && !seen);
+    p.spoken = p.reason && !needs ? Math.max(seen, helped) : 0;
+    if (p.spoken) { p.rank = 5; p.why = 'You spoke to her on ' + fmtDate(p.spoken) + '.'; return p; }
+    var out = '';
+    if (not && !seen) {
+      p.rank = 1;
+      out = 'Says not yet to ' + (not >= n ? 'all ' + evNum(n) : evNum(not) + ' of ' + evNum(n)) + (low && !helped ? ', and ' + got : '') + '.';
+    } else if (low && !helped) {
+      p.rank = allYes ? 2 : 3;
+      out = allYes ? 'Says she can do all ' + evNum(n) + ', but ' + got + '.' : 'She ' + got + '.';
+    }
+    if (p.comment && !seen) { out += out ? ' She wrote to you too.' : 'She wrote to you.'; p.rank = p.rank || 4; }
+    if (!p.rank) p.rank = p.st === 1 ? 6 : p.st === 2 ? 7 : 8;
+    p.why = out || (p.st === 1 ? 'Still working.' : p.st === 0 ? 'Not started yet.' : p.conf ? '' : 'Finished, but gave no evaluation.');
+    return p;
+  }
+  function evPupils() {
+    var list = (dashData.rows || []).map(evPupil).sort(evByName);
+    if (evSort === 'az') return list;
+    return list.sort(function (a, b) { return (a.rank - b.rank) || (a.rank === 1 ? b.not - a.not : 0) || (a.rank <= 3 ? a.share - b.share : 0) || evByName(a, b); });
+  }
+  /* "Dana Q.", or the whole name when two girls would look the same */
+  function evShortNames(list) {
+    function cut(n) { var w = n.split(/\s+/); return w.length > 1 ? w[0] + ' ' + w[w.length - 1].charAt(0) + '.' : n; }
+    var count = {}, out = {};
+    list.forEach(function (p) { var c = cut(p.name); count[c] = (count[c] || 0) + 1; });
+    list.forEach(function (p) { var c = cut(p.name); out[p.email] = count[c] > 1 ? p.name : c; });
+    return out;
+  }
+
+  function evTotalsHtml(list) {
+    var c = [0, 0, 0], felt = [0, 0, 0], feat = evView.feat, any;
+    list.forEach(function (p) {
+      c[p.st]++;
+      var m = feat.enjoy ? /^e([012])$/.exec(p.diff) : /^([012])$/.exec(p.diff);
+      if (m) felt[Number(m[1])]++;
+    });
+    any = felt[0] + felt[1] + felt[2];
+    var tail = '';
+    if (feat.enjoy) tail = 'Enjoyed today: ' + (any ? felt[2] + ' yes, ' + felt[1] + ' a bit, ' + felt[0] + ' no (no names shown)' : 'no answers yet') + '.';
+    else if (feat.selfeval.difficulty) tail = 'How it felt: ' + (any ? felt[0] + ' easy, ' + felt[1] + ' just right, ' + felt[2] + ' tricky' : 'no answers yet') + '.';
+    return '<p class="ev-totals">' + list.length + ' pupil' + (list.length === 1 ? '' : 's') + ': ' + c[2] + ' finished, ' + c[1] + ' still working, ' + c[0] + ' not started. ' + tail + '</p>';
+  }
+  function evCanHtml(list) {
+    var words = evWords(evView.feat.selfeval), names = evShortNames(list), KIND = ['no', 'mid', 'yes'];
+    return '<section class="ev-card ev-cans"><h4>What they said they can do</h4>' + evView.feat.selfeval.statements.map(function (s, i) {
+      var who = [[], [], []];
+      list.forEach(function (p) { var k = p.conf.charAt(i); if (k !== '' && who[k]) who[k].push(p); });
+      var total = who[0].length + who[1].length + who[2].length;
+      return '<div class="ev-can"><p class="ev-can-s">' + App.esc(s) + '</p>' + (total ? '<div class="ev-bar">' + [2, 1, 0].map(function (k) {
+        return who[k].length ? '<span class="ev-seg is-' + KIND[k] + '" style="flex-grow:' + who[k].length + '">' + who[k].length + ' ' + App.esc(evLow(words[k])) + '</span>' : '';
+      }).join('') + '</div>' : '<p class="ev-quiet">No answers yet.</p>') +
+        (who[0].length ? '<p class="ev-notyet"><b>Not yet:</b> ' + who[0].map(function (p) { return App.esc(names[p.email]); }).join(', ') + '</p>' : '') + '</div>';
+    }).join('') + '</section>';
+  }
+  function evQuotesHtml(list) {
+    var wrote = list.filter(function (p) { return p.comment; }).sort(evByName);
+    var many = wrote.length > EV_QUOTES_MAX, shown = many && !evAllQuotes ? wrote.slice(0, EV_QUOTES_FIRST) : wrote;
+    return '<section class="ev-card ev-quotes"><h4>What they wrote to you (' + wrote.length + ')</h4>' +
+      (wrote.length ? shown.map(function (p) {
+        return '<div class="ev-quote"><span class="ev-quote-name">' + App.esc(p.name) + '</span><span class="ev-quote-text">' + App.esc(p.comment) + '</span></div>';
+      }).join('') : '<p class="ev-quiet">Nobody has written to you in this lesson.</p>') +
+      (many ? '<button type="button" class="ev-btn" data-action="ev-quotes" aria-expanded="' + evAllQuotes + '">' + (evAllQuotes ? 'Show fewer' : 'Show all ' + wrote.length) + '</button>' : '') + '</section>';
+  }
+  function evChip(k, words) {
+    return words[k] ? '<span class="ev-chip is-' + ['no', 'mid', 'yes'][k] + '">' + App.esc(words[k]) + '</span>' : '<span class="ev-quiet">&ndash;</span>';
+  }
+  function evSpokeHtml(p) {
+    if (!p.reason) return '';
+    return '<div class="ev-spoke">' + (p.spoken
+      ? '<span>You spoke to her on ' + App.esc(fmtDate(p.spoken)) + '.</span> <button type="button" class="ev-btn" data-action="ev-spoke" data-on="0" data-email="' + App.esc(p.email) + '">Undo</button>'
+      : '<button type="button" class="ev-btn is-main" data-action="ev-spoke" data-on="1" data-email="' + App.esc(p.email) + '">I have spoken to her</button>') +
+      '<span class="ev-save" role="status"></span></div>';
+  }
+  function evMoreHtml(p, cols) {
+    var items = evView.feat.exitItems || [], keys = evView.keys, said = String((p.a && p.a[3]) || ''), html = '';
+    if (items.length && keys) {
+      html += '<h5>The end question' + (items.length === 1 ? '' : 's') + '</h5>' + (said ? '<ol class="ev-asks">' + items.map(function (it, i) {
+        var ch = said.charAt(i), k = keys[it.id];
+        var res = ch === '' || !k ? ['none', 'Not there yet'] : ch === 'x' ? ['wrong', 'No answer'] : Number(ch) === Number(k.a) ? ['right', 'Right'] : ['wrong', 'Wrong'];
+        return '<li class="ev-ask is-' + res[0] + '"><span class="ev-ask-r">' + res[1] + '</span><span class="ev-ask-q">' + evText(it.stem) + '</span></li>';
+      }).join('') + '</ol>' : '<p class="ev-quiet">She has not reached ' + (items.length === 1 ? 'it' : 'them') + ' yet.</p>');
+    }
+    html += '<h5>What she wrote to you</h5><p class="ev-hers">' + (p.comment ? App.esc(p.comment) : '<span class="ev-quiet">She did not write anything.</span>') + '</p>';
+    var felt = !evView.feat.enjoy && evView.feat.selfeval.difficulty ? ['easy', 'just right', 'tricky'][p.diff] : '';
+    if (felt) html += '<p>She said the lesson felt <b>' + felt + '</b>.</p>';
+    var old = evView.prev && String(((p.L[String(evView.prev.num)] || [])[4]) || '').split('|')[0], pse = evView.prevFeat && evView.prevFeat.selfeval;
+    if (old && pse) html += '<p><b>What she said in ' + App.esc(lessonLabelFor(evView.prev.num)) + ':</b> ' + pse.statements.map(function (s, i) {
+      var w = evWords(pse)[old.charAt(i)];
+      return old.charAt(i) && w ? App.esc(evShort(s)) + ': ' + App.esc(evLow(w)) : '';
+    }).filter(Boolean).join('; ') + '.</p>';
+    return '<tr class="ev-more-row"><td colspan="' + cols + '"><div class="ev-more" id="ev-more">' + html + evSpokeHtml(p) + '</div></td></tr>';
+  }
+  function evListHtml(list) {
+    var se = evView.feat.selfeval, words = evWords(se), items = evView.feat.exitItems || [], showQ = items.length > 0 && !!evView.keys;
+    var cols = se.statements.length + 2 + (showQ ? 1 : 0);
+    function sortBtn(id, w) { return '<button type="button" class="ev-btn" data-action="ev-sort" data-sort="' + id + '" aria-pressed="' + (evSort === id) + '">' + w + '</button>'; }
+    return '<section class="ev-card ev-list"><div class="ev-list-head"><h4>Each pupil</h4><div class="ev-sorts"><span>Sort by:</span>' +
+      sortBtn('speak', 'Who to speak to first') + sortBtn('az', 'A to Z') + '</div></div>' +
+      '<p class="ev-quiet">Click a name to see her questions and what she wrote.' + (items.length && !evView.keys ? ' The answers to the end questions could not be loaded. Click Refresh to try again.' : '') + '</p>' +
+      '<div class="ev-scroll"><table class="ev-table"><thead><tr><th scope="col">Name</th>' + se.statements.map(function (s) {
+        return '<th scope="col" title="' + App.esc(s) + '">' + App.esc(evShort(s)) + '</th>';
+      }).join('') + (showQ ? '<th scope="col">End question' + (items.length === 1 ? '' : 's') + '</th>' : '') + '<th scope="col">Why speak to her</th></tr></thead><tbody>' +
+      list.map(function (p) {
+        var open = p.email === evOpen;
+        return '<tr class="ev-row' + (open ? ' is-open' : '') + (p.rank <= 3 ? ' is-first' : '') + '" data-action="ev-open" data-email="' + App.esc(p.email) + '"><td>' +
+          '<button type="button" class="ev-name" data-action="ev-open" data-email="' + App.esc(p.email) + '" aria-expanded="' + open + '"' + (open ? ' aria-controls="ev-more"' : '') + '>' + App.esc(p.name) + '</button></td>' +
+          se.statements.map(function (s, i) { return '<td>' + evChip(p.conf.charAt(i), words) + '</td>'; }).join('') +
+          (showQ ? '<td class="ev-q' + (p.low ? ' is-low' : '') + '">' + (p.rc && p.rc.total ? p.rc.right + ' of ' + p.rc.total : '<span class="ev-quiet">&ndash;</span>') + '</td>' : '') +
+          '<td class="ev-why">' + (p.why ? App.esc(p.why) : '<span class="ev-quiet">&ndash;</span>') + '</td></tr>' + (open ? evMoreHtml(p, cols) : '');
+      }).join('') + '</tbody></table></div></section>';
+  }
+  function paintEval() {
+    var num = String(evView.le.num), head = evHeaderHtml(num);
+    if (!evView.feat.selfeval || !evView.feat.selfeval.statements.length) {
+      setPane(head + '<div class="ev-page" data-lesson="' + App.esc(num) + '"><p class="staff-status">The evaluation for this lesson could not be loaded. Click Refresh to try again.</p></div>');
+      return;
+    }
+    var list = evPupils(), any = list.some(function (p) { return p.conf || p.comment; });
+    setPane(head + '<div class="ev-page" data-lesson="' + App.esc(num) + '"><h3 class="ev-title">How did it go? ' + lessonHeadingFor(evView.le) + '</h3>' + evTotalsHtml(list) +
+      (any ? '<div class="ev-top">' + evCanHtml(list) + evQuotesHtml(list) + '</div>' : '<p class="staff-status">No pupil has sent an evaluation for this lesson yet. They do it at the end of the lesson.</p>') +
+      evListHtml(list) + '</div>');
+  }
+  /* only the card that changed is drawn again, so the page never jumps; `focus` finds the button again */
+  function evRedraw(sel, html, focus) {
+    var el = q(sel);
+    if (!el) return;
+    el.outerHTML = html;
+    var f = focus && q(focus);
+    if (f) f.focus({ preventScroll: true });
+  }
+  function evRedrawList(focus) { evRedraw('.ev-list', evListHtml(evPupils()), focus); }
+  function evFind(action, email) { return '[data-action="' + action + '"][data-email="' + (global.CSS && CSS.escape ? CSS.escape(email) : email) + '"]'; }
+  function evOpenRow(btn) {
+    var email = btn.getAttribute('data-email');
+    evOpen = evOpen === email ? '' : email;
+    evRedrawList('button' + evFind('ev-open', email));
+  }
+  function evSortBy(btn) {
+    evSort = btn.getAttribute('data-sort') === 'az' ? 'az' : 'speak';
+    evRedrawList('[data-action="ev-sort"][data-sort="' + evSort + '"]');
+  }
+  function evQuotesToggle() {
+    evAllQuotes = !evAllQuotes;
+    evRedraw('.ev-quotes', evQuotesHtml(evPupils()), '[data-action="ev-quotes"]');
+  }
+  /* Saves in the same place as the Live tab's flags (DFM 160), so the two tabs always agree: "heard" for what
+     she said, "helped" for the questions. Undo clears whichever of the two is set. */
+  function evSpoke(btn) {
+    var email = btn.getAttribute('data-email'), on = btn.getAttribute('data-on') === '1' ? 1 : 0, num = String(liveLessonNum), mine = viewSeq;
+    var p = evPupils().filter(function (x) { return x.email === email; })[0];
+    if (!p || btn.disabled) return;
+    var kinds = on ? (p.low ? (p.not || p.comment ? ['voice', 'red'] : ['red']) : ['voice'])
+      : [ackAt(p.a, 'hv') ? 'voice' : '', ackAt(p.a, 'hf') ? 'red' : ''].filter(Boolean);
+    var was = btn.textContent;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="pill-spinner"></span>Saving';
+    /* one after the other: both change the same record */
+    var ok = kinds.reduce(function (go, kind) {
+      return go.then(function (fine) {
+        if (!fine) return false;
+        return adminCall('flagHandled', { className: cls, email: email, lessonNum: num, kind: kind, on: on }).then(function (rr) {
+          if (!rr || !rr.ok) return false;
+          if (rr.detail != null) p.a[2] = String(rr.detail);
+          return true;
+        });
+      });
+    }, Promise.resolve(true));
+    ok.then(function (fine) {
+      if (mine !== viewSeq || !evView || String(evView.le.num) !== num) return;
+      if (fine) { evRedrawList('button' + evFind('ev-open', email)); return; }
+      /* she may have closed the row or sorted meanwhile: find the button as it is now */
+      var b = q(evFind('ev-spoke', email));
+      if (!b) return;
+      b.disabled = false; b.textContent = was;
+      plainStatus(b.parentNode.querySelector('.ev-save'), 'That did not save. Please try again.');
+    });
+  }
+
+  /* ============================================================
      ABSENCE tab
      ============================================================ */
   function renderAbsence() {
@@ -3391,8 +3762,8 @@
       'marks. At the end of every lesson she rates herself against three I-can statements and can leave you a ' +
       'private comment, which comes to you and nobody else. Up to Lesson 6 she also says whether the hour felt ' +
       'easy, just right or tricky. From Lesson 7 she says whether she enjoyed it, and you see that as class ' +
-      'totals with no names. The quiet pupils often say there what they would not say in the room. Hover over ' +
-      'a clipped comment to read all of it, and <b>Copy CSV</b> keeps every comment for your records.</p>' +
+      'totals with no names. The quiet pupils often say there what they would not say in the room. The ' +
+      '<b>Evaluations</b> tab shows every comment in full, and <b>Copy CSV</b> keeps them for your records.</p>' +
       '<p>A red <b>needs you</b> flag appears beside a pupil when her numbers say something went wrong, ' +
       'and hovering over the flag tells you exactly what: under half her exit answers were right; or under ' +
       'half her warm-up answers were right; or she started the lesson and nothing new has been saved for ' +
@@ -3454,6 +3825,17 @@
       're-teach and to whom. ' + baselineSentence() +
       ' Hover over a pupil&rsquo;s Baseline score in the table to see which question ' +
       'numbers she got wrong.</p>' +
+
+      '<h4>Evaluations</h4><p>What your pupils said at the end of a lesson, in their own words. Pick the ' +
+      'lesson beside <b>Showing</b>. The bars show how many said they can do each thing, and name every girl ' +
+      'who said not yet. Beside them is everything they wrote to you, in full. When more than ten have ' +
+      'written, you see the first eight and a button that shows the rest.</p>' +
+      '<p>Below is each pupil. <b>Who to speak to first</b> puts the girls who said not yet at the top, then ' +
+      'the girls who got under half the end questions right, then the girls who wrote to you. <b>A to Z</b> ' +
+      'puts the same list in order of name. Neither button hides anyone. Click a name to see her questions, ' +
+      'what she wrote and what she said the lesson before. When you have talked to her, click <b>I have ' +
+      'spoken to her</b>. She moves down the list, the Live tab shows it too, and Undo brings her back.</p>' +
+      '<p>From Lesson 7, whether they enjoyed the lesson is shown as class totals only. No names are shown.</p>' +
 
       '<h4>Absence</h4><p>A short list that is usually empty &mdash; and that is the good news it is ' +
       'designed to give you. A pupil appears here when a delivered lesson still has no meaningful work ' +
@@ -3609,7 +3991,7 @@
       case 'retry-tab': renderActiveTab(); break;
       case 'copy-link': App.copyText(App.classLink(btn.getAttribute('data-class'))); break;
       case 'show-qr': showQr(btn.getAttribute('data-class')); break;
-      case 'select-class': cls = btn.getAttribute('data-class'); year = btn.getAttribute('data-year') || year; liveLessonNum = ''; renderClassesFromCache(); break;
+      case 'select-class': cls = btn.getAttribute('data-class'); year = btn.getAttribute('data-year') || year; liveLessonNum = ''; evReset(); renderClassesFromCache(); break;
       case 'delete-class': deleteClass(btn); break;
       case 'add-class': addClass(); break;
       case 'toggle-lock': toggleLock(btn); break;
@@ -3628,6 +4010,11 @@
       case 'strip-jump': stripJump(btn); break;
       case 'live-refresh': renderLive(); break;
       case 'live-csv': liveCsv(btn); break;
+      case 'ev-refresh': renderEvaluations(); break;
+      case 'ev-open': evOpenRow(btn); break;
+      case 'ev-sort': evSortBy(btn); break;
+      case 'ev-quotes': evQuotesToggle(); break;
+      case 'ev-spoke': evSpoke(btn); break;
       case 'room-open': {
         var rlRoom = btn.closest('.rl-room');
         if (rlRoom) {
@@ -3667,6 +4054,7 @@
     /* one picker, whole tab (DFM 156a): re-paint from the dashboard we already
        hold - changing the lesson he is looking at must not cost a round trip */
     if (t.id === 'live-lesson-sel') { liveLessonNum = t.value; paintLiveLoading(liveLessonNum); renderLiveTable(); return; }
+    if (t.id === 'eval-lesson-sel') { evPick(t.value); return; }
     if (t.name === 'lb-mode') { var pub = q('#opt-public'); if (pub) pub.hidden = (t.value !== 'public'); return; }
     if (t.id === 'team-reveal') { teamReveal(t); return; }
     if (t.id === 'cover-pick') { coverPick = t.value; renderCoverPane(manifestCache[year]); return; }
