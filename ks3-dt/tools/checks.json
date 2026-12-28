@@ -490,6 +490,10 @@
    ],
    "seconds": 120
   },
+  "finish-close": {
+   "when": "shared",
+   "seconds": 40
+  },
   "lesson-restart": {
    "when": "shared",
    "seconds": 60
