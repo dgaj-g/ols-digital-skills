@@ -206,6 +206,15 @@ function isHod_(email) {
   if (!me) return false;
   return hodList_().indexOf(me) !== -1;
 }
+/* PLATFORM OWNER (28 Dec 2026, Damien's word: his own Google account opens the
+   staff side with no passcode; every other member of staff still types it).
+   The address comes from Google's own sign-in (userEmail_), never from anything
+   the page sends, so nobody can claim to be him. This only replaces the
+   passcode: what he can manage is still decided by isClassOwner_ and isHod_. */
+var PLATFORM_OWNER = 'dgartland021@c2ken.net';
+function isPlatformOwner_(email) {
+  return str_(email).trim().toLowerCase() === PLATFORM_OWNER;
+}
 /* Who may MANAGE a class: unlock/re-lock its lessons, reset one, run cover,
    and see it in the register. The class's own teacher, or a HoD. */
 function canManageClass_(cls, email) {
@@ -2469,8 +2478,8 @@ function apiAdmin(req) {
   req = req || {};
   var got = str_(req.passcode).trim().toLowerCase();
   var want = str_(sp_().getProperty('staffPasscode') || '').trim().toLowerCase();
-  if (!want || !got || got !== want) return { ok: false, error: 'bad-passcode' };
   var me = userEmail_();
+  if (!isPlatformOwner_(me) && (!want || !got || got !== want)) return { ok: false, error: 'bad-passcode' };
   var sub = str_(req.sub);
   var className = str_(req.className || '');
   var cls = className ? realClass_(className) : '';

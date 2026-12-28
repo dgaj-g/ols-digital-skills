@@ -664,6 +664,10 @@
    "when": "shared",
    "seconds": 120
   },
+  "owner-sign-in": {
+   "when": "shared",
+   "seconds": 60
+  },
   "staff-authority": {
    "when": "shared",
    "seconds": 120

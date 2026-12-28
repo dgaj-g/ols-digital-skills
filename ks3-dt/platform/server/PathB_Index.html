@@ -20784,7 +20784,7 @@ window.OLS_TRANSPORT = {
       var m = document.getElementById('staff-modal');
       if (!m || m.hidden) return;                       // closing already locked it
       if (Date.now() - lastTouch < IDLE_LOCK_MS) return;
-      lockPanel('Locked after 15 minutes without use -- enter the passcode again.');
+      lockPanel(pass === OWNER_PASS ? '' : 'Locked after 15 minutes without use -- enter the passcode again.');
       App.closeModal('staff-modal');
       App.toast('Staff panel locked itself &mdash; nobody was using it.');
     }, 30000);
@@ -20806,6 +20806,37 @@ window.OLS_TRANSPORT = {
     if (input) input.focus();
   }
 
+  /* THE PLATFORM OWNER NEEDS NO PASSCODE (28 Dec 2026, Damien's word). The gate
+     asks the server once whether this Google account is his. If it is, the panel
+     opens by itself; for everyone else the box is there all along and works as
+     before. The server decides on every call, so this only saves the typing.
+     pass holds a stand-in, because "pass is set" is what "unlocked" means here. */
+  var OWNER_PASS = 'owner-account', notOwner = false;
+  function tryOwner() {
+    if (notOwner) return;
+    var mine = viewSeq, msg = q('#sf-msg'), told = !!(msg && !msg.textContent);
+    if (told) busyStatus(msg, 'Checking your school account');
+    /* the line goes when the answer comes, or after PANE_SLOW_MS if none does;
+       the box works the whole time, and pressing Unlock takes the line over */
+    function quiet() { if (told && mine === viewSeq) plainStatus(msg, ''); }
+    var slowT = setTimeout(quiet, PANE_SLOW_MS);
+    App.call('admin', { passcode: '', sub: 'check' }).then(function (r) {
+      clearTimeout(slowT);
+      quiet();
+      if (r && r.error === 'bad-passcode') { notOwner = true; return; }
+      var m = document.getElementById('staff-modal');
+      if (!r || !r.ok || mine !== viewSeq || !m || m.hidden) return;
+      unlocked(OWNER_PASS, r);
+    }, function () { clearTimeout(slowT); quiet(); });
+  }
+  function unlocked(val, r) {
+    pass = val;
+    if (r.contentVersion && App.setContentVersion) App.setContentVersion(r.contentVersion);
+    manifestCache = {};
+    startIdleWatch();
+    renderPanel();
+  }
+
   function gateGo(btn) {
     if (btn.disabled) return;
     var input = q('#sf-pass'), msg = q('#sf-msg');
@@ -20825,7 +20856,7 @@ window.OLS_TRANSPORT = {
       clearTimeout(slowT);
       if (mine !== viewSeq) return;
       btn.disabled = false;
-      if (r && r.ok) { pass = val; if (r.contentVersion && App.setContentVersion) App.setContentVersion(r.contentVersion); manifestCache = {}; startIdleWatch(); renderPanel(); return; }
+      if (r && r.ok) { unlocked(val, r); return; }
       plainStatus(msg, (r && r.error === 'bad-passcode') ? 'That passcode was not recognised.' : 'Could not check the passcode -- please try again.');
     });
   }
@@ -24246,6 +24277,7 @@ window.OLS_TRANSPORT = {
       if (pass) { touch(); renderPanel(); return; }
       renderGate(lockMsg);
       lockMsg = '';
+      tryOwner();
     },
     /* called by App.closeModal for EVERY close path (the x, Escape, the idle
        clock), so the panel can never be re-opened without the passcode */
