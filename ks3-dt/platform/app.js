@@ -77,7 +77,7 @@
     var p = Object.assign({ action: action, classCode: App.state.classCode }, params || {});
     return _T.call(p).then(function (r) {
       // green only when THIS write succeeded and nothing is still queued
-      if (isSave && r && r.ok && outboxRead().length === 0 && !pendingDraft) App.saveStatus('saved');
+      if (isSave && r && r.ok && outboxRead().length === 0 && !pendingDraft && !finishing()) App.saveStatus('saved');
       if (r && r.error === 'restarted') onRestarted(params || {});
       return r;
     }).catch(function (err) {
@@ -179,6 +179,30 @@
   function outboxKey() { return 'ks3dt-outbox:' + (App.state.email || '_pending'); }
   function outboxRead() { try { return JSON.parse(localStorage.getItem(outboxKey()) || '[]'); } catch (e) { return []; } }
   function outboxWrite(q) { try { localStorage.setItem(outboxKey(), JSON.stringify(q)); } catch (e) {} }
+  /* V137, 28 Dec 2026 - A FINISH IS NEVER ONLY IN MEMORY. submitExit spreads a class
+     out over 5 seconds, so a pupil who clicked Finish and closed the page at once lost
+     her finish, her ratings and her comment, and a lesson that ends inside its own page
+     never sends them twice. The finish is kept on this computer from the click until the
+     server answers. Closing the page sends it there and then; if even that is cut off,
+     it goes the next time she opens the platform here. The server keeps the first copy
+     only, so sending it twice changes nothing. A finish the server will not take because
+     the lesson has been withdrawn since goes back to being kept: it never holds up her
+     other saves. Held by qa-finish-close.js. */
+  var waitingFinish = {};   // the finishes made on this page that the server has not answered yet
+  function finishing() { return Object.keys(waitingFinish).length > 0; }
+  function heldKey() { return 'ks3dt-finish:' + (App.state.email || '_pending'); }
+  function heldRead() { try { return JSON.parse(localStorage.getItem(heldKey()) || '[]'); } catch (e) { return []; } }
+  function heldWrite(q) { try { if (q.length) localStorage.setItem(heldKey(), JSON.stringify(q)); else localStorage.removeItem(heldKey()); } catch (e) {} }
+  function sameFinish(a, b) { return a.lessonId === b.lessonId && a.classCode === b.classCode; }
+  function keepFinish(p) { heldWrite(heldRead().filter(function (h) { return !sameFinish(h, p); }).concat([p])); }
+  function holdFinish(p) { waitingFinish[p.lessonId] = p; keepFinish(p); updateOutboxDot(); }
+  function dropFinish(p) { delete waitingFinish[p.lessonId]; heldWrite(heldRead().filter(function (h) { return !sameFinish(h, p); })); updateOutboxDot(); }
+  App.sendHeldFinish = function () {   // she is back: whatever was cut off goes into the queue
+    var h = heldRead();
+    if (!h.length) return;
+    heldWrite([]);
+    outboxWrite(outboxRead().concat(h.map(function (p) { return { action: 'submitExit', params: p, t: Date.now(), kept: 1 }; })));
+  };
   /* Errors a retry can never fix. Everything else keeps retrying with backoff -
      dropping on (say) a momentary 'locked' or 'not-joined' silently threw the
      pupil's work away while the chip still went green. */
@@ -221,6 +245,11 @@
         /* the lesson went back to the start after this was saved: let it go
            quietly, it is not lost work (onRestarted has told her if need be) */
         var qr = outboxRead(); qr.shift(); outboxWrite(qr);
+        backoff = 1000;
+        App.flushOutbox();
+      } else if (r && r.error === 'locked' && q[0].kept) {
+        var qk = outboxRead(); qk.shift(); outboxWrite(qk);
+        keepFinish(q[0].params);   // tried again the next time she opens the platform
         backoff = 1000;
         App.flushOutbox();
       } else if (r && r.error && PERMANENT_ERRORS[r.error] === 1) {
@@ -326,13 +355,16 @@
   };
   App.hasPendingDraft = function () { return !!pendingDraft; };
   document.addEventListener('visibilitychange', function () { if (document.hidden) App.flushDraft(); });
-  global.addEventListener('pagehide', function () { App.flushDraft(); });
+  global.addEventListener('pagehide', function () {
+    App.flushDraft();
+    Object.keys(waitingFinish).forEach(function (id) { App.call('submitExit', waitingFinish[id]); });   // still kept until the server answers
+  });
 
   function updateOutboxDot() {
     // queued writes keep the chip amber; an emptied queue means all saved
     var chip = $('#save-chip');
     if (!chip || chip.hidden) return;
-    if (outboxRead().length > 0 || pendingDraft) { App.saveStatus('saving'); return; }
+    if (outboxRead().length > 0 || pendingDraft || finishing()) { App.saveStatus('saving'); return; }
     // AUDIT FIX: an empty queue is NOT proof of a save if something was dropped
     if (lostWrite) { chip.hidden = false; chip.className = 'save-chip lost'; chip.innerHTML = 'Not saved &#9888;'; return; }
     App.saveStatus('saved');
@@ -843,6 +875,7 @@
         return;
       }
       if (r.name) App.state.name = String(r.name);
+      App.sendHeldFinish();
       App.flushOutbox(); // identity is known: this pupil's queue only (AUDIT FIX)
       guardStep(my);
       return App.refreshState().then(function (ok) {
@@ -2489,6 +2522,9 @@
   /* Exit submission: 0-5s random jitter (red team #3), retry, outbox fallback. */
   App.submitExit = function (payload, onDone) {
     payload.lessonId = App.state.lesson.id;
+    payload.classCode = App.state.classCode;
+    stampRun('submitExit', payload);
+    holdFinish(payload);
     App.flushDraft(); // V105: the resume point first, so the report never waits behind it
     var wait = Math.floor(Math.random() * 5000);
     setTimeout(function () {
@@ -2496,13 +2532,14 @@
       (function go() {
         attempts++;
         App.call('submitExit', payload).then(function (r) {
+          if (r && (r.ok || r.error === 'restarted')) dropFinish(payload);
           if (r && r.ok) {
             App.state.lessonFiled = true;
             if (r.xp != null) { App.state.xp = Number(r.xp); syncXp(); }
             onDone(r);
           } else if (r && r.error === 'restarted') { return;   // onRestarted takes her to the hub
           } else if (attempts < 3) setTimeout(go, 1200 * attempts);
-          else { App.enqueue('submitExit', payload); onDone(null); }
+          else { dropFinish(payload); App.enqueue('submitExit', payload); onDone(null); }
         });
       })();
     }, wait);

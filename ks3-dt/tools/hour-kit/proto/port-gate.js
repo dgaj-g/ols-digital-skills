@@ -38,7 +38,7 @@ const WANT = {
   'hour/game/platesview.js': '4eaf31b5e4eadc6296d5d0e8fa7dbcae3fc70594686022ec87452a3fc1499530', /* 27 Dec 2026: 1 person is not "1 people"; design had 3510fc5d */
   'hour/game/play.js': '7ddbd2380f3d05defa37042770b2360dc825f1b777d2403cc204bdd2f176374a', /* 27 Dec 2026: the game fits its frame again when the size changes; it does not start when one of its files was lost; the person who runs after them is never one of the people who left; 1 member has, not "1 members have"; design had a6961ec6 */
   'hour/game/posters.js': 'bac8a9a1d60f1da316538dee5674401d4a08e5d7c1ab619231c3749657440386',
-  'hour/game/shell.js': 'f83dfd53bf6810e6778a37ba3bceb218ec486c41dc43d0cc74eda839a8b51fc2', /* 28 Dec 2026: the help on "Try again" said she starts close to where she lost, but that half starts again; 27 Dec 2026: the game fits its frame again when the size changes, and two help lines say what the button does, and the help words never cover the job line or a button however crowded the picture is; design had e0d49316 */
+  'hour/game/shell.js': '16e89a09095c56620cf8447791fd4487452ca79dd054c18cce98300412af2053', /* 28 Dec 2026: the help pointer stays inside the picture when the thing it follows leaves it (ring-gate.js); 28 Dec 2026: the help on "Try again" said she starts close to where she lost, but that half starts again; 27 Dec 2026: the game fits its frame again when the size changes, and two help lines say what the button does, and the help words never cover the job line or a button however crowded the picture is; design had e0d49316 */
   'hour/game/stage.js': 'a8133156e03be1265fb8d01b6633c2269ea5cb33683ba1399a02f5456ff6b959',
   'hour/game/tin.js': 'b7eea563ca975c92371727f44cba5e21de893e66c1ce7aa184f1741829632da1',
   'hour/game/tinview.js': 'ad31fdd603073a6e6bfc5d50b54b73586f551f510504346ab0a6ac0d18a27e56', /* 27 Dec 2026: how many biscuits the other boxes have taken home is on white paper, not straight on the chessboard floor; 1 second is not "1 seconds"; design had 8f91b067 */
@@ -63,8 +63,8 @@ const WANT = {
   'hour/more/lid.jpg': 'f5aabcc665715a79ff5f4a9067f2ef80a066f476cf6239196f5e2ab2e6542db8',
   'hour/more/plates.jpg': 'adc8a09d77be7d215e4913929a78b40c6b3a6270d3a6ea2798114595b130edd3',
   'hour/more/tin.jpg': '40ac30f34b1624b987afd862396ed0590be6cdbf63fb9788e4877bf057100a98',
-  'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
-  'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
+  'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
+  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': 'b12cb0e87184edb66142c5e6a5e242dde94e66105c38b3665398441df585e734' /* 27 Dec 2026: the line about the minutes left also reads right for 1; design had ff1937b4 */
 };

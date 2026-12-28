@@ -96,7 +96,12 @@
      "extras": 10,
      "refusable": true
     },
-    "enjoy": 1
+    "enjoy": 1,
+    "felt": [
+     "I can test AI-written code before I trust it.",
+     "I can spot the ways AI code goes wrong.",
+     "I can decide: ship the code, mend it or send it back."
+    ]
    }
   }
  ],

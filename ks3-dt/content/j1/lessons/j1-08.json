@@ -96,7 +96,12 @@
      "extras": 10,
      "refusable": true
     },
-    "enjoy": 1
+    "enjoy": 1,
+    "felt": [
+     "I can explain what a pixel is.",
+     "I can say how resolution affects file size.",
+     "I can pick sensible image settings for a real job."
+    ]
    }
   }
  ],

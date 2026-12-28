@@ -96,7 +96,12 @@
      "extras": 11,
      "refusable": true
     },
-    "enjoy": 1
+    "enjoy": 1,
+    "felt": [
+     "I can say what sample rate and bit depth each do.",
+     "I can tell when a sound has too few samples.",
+     "I can say what makes a sound file bigger."
+    ]
    }
   }
  ],

@@ -96,7 +96,12 @@
      "extras": 10,
      "refusable": true
     },
-    "enjoy": 1
+    "enjoy": 1,
+    "felt": [
+     "I can spot the ways a chart can trick people.",
+     "I can choose a chart that suits the data.",
+     "I can make a chart that tells the truth."
+    ]
    }
   }
  ],

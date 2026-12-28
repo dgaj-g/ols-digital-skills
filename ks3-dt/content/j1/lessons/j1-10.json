@@ -96,7 +96,12 @@
      "extras": 10,
      "refusable": true
     },
-    "enjoy": 1
+    "enjoy": 1,
+    "felt": [
+     "I can say what a packet is and why it needs an address.",
+     "I can name two pieces of hardware in a network.",
+     "I can say if a network is a LAN or a WAN."
+    ]
    }
   }
  ],

@@ -21,7 +21,7 @@ const WANT = {
   'hour/game/own6.js': 'f87c4ad363e057bcaddc03af5c00190a010f01a7611ead2057339990f4c92c91',   /* changed on the platform: two result lines were not true at a score of 0 (the design's file was 8d1de8acdf9164644ceb4c45ca6a32a285edfb2ff689742817cbd42ec13a37a0) */   /* and 26 Dec: a count of one now reads "1 second", "1 point", "1 photo" */
   /* play.js: one change made in the build, 26 Dec: opening Stuck? Show me no longer drops the thing she has picked for a cable
      (the design's file was 0a1f10c6c73e4da6af5adfa5ee9f9ac1b91867f09c1cf86895f62fae6da606ac) */
-  'hour/game/play.js': '50dde25c2da31f17540f84ab8e5730a26ce9303a1f7218c0076522d289c29b3e',   /* 27 Dec (before: 6090fc4d…): each extra can be left from its first card, a best score is saved the moment a go ends, and the picture refits when the frame changes size */   /* changed on the platform, 26 Dec: a count of one now reads "1 second", "1 point", "1 photo" (the design's file was 96f137ade9a5905b18f39669d6bf6f61c420eae8d6bb133998266d5073fb95e4) */   /* and 27 Dec: it tells the room when Nan is home too early */
+  'hour/game/play.js': 'f9d0ca56c9a92090dba21ab3f18d6ed0828ba85b7abe5fe52097a3a7f928d80b',   /* 28 Dec 2026: the help pointer stays inside the picture when the thing it follows leaves it (ring-gate.js); 27 Dec (before: 6090fc4d…): each extra can be left from its first card, a best score is saved the moment a go ends, and the picture refits when the frame changes size */   /* changed on the platform, 26 Dec: a count of one now reads "1 second", "1 point", "1 photo" (the design's file was 96f137ade9a5905b18f39669d6bf6f61c420eae8d6bb133998266d5073fb95e4) */   /* and 27 Dec: it tells the room when Nan is home too early */
   'hour/game/room.js': 'deca50c687917bbfe3afb3c508f918f56fc4fef75b709ab03fab7c5143f73f34',   /* changed on the platform, 27 Dec: a pupil who lost because Nan got home first still saw "My best birthday ever!" and confetti; now Nan says "My party is not ready!" (the design's file was d65387b00a5e5002cced23dea595ec7160c79de68af496529c8e6f6ed5f29f66) */
   'hour/game/rules.js': 'a0d8e89ac44c287cfb8e3dbe0d2c3acabc3541b395d1b984e313e4a094b02bd4',
   'hour/game/signs.js': '66cb7dac0ee275af84a1a9e416cacf3774aeee48b81fbc344f4c29e299a0ef35',
@@ -43,8 +43,8 @@ const WANT = {
   'hour/more/swing.jpg': '89dfca6d57871c6d942496b2ddf69d92608ac939875ecf9eabec98135aeee46d',
   'hour/more/tangle.jpg': '6de6f8e26ea32f6c9e55a1c31e9ec3aa00a7ebeec3655fbe5f1840f84839e98e',
   'hour/more/up.jpg': '7cbfe434a631e4f25a443615d6234b1bf898876d884bd355d1c961200ac2b463',
-  'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
-  'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
+  'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
+  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': 'a88103c0705baba0c51bb3b58fdf6c5a89621c6cf7101cc7e20e9ff83c01cbc5'   /* 27 Dec (before: 2b033aeb…): "1 minutes of the lesson left" now reads "Minutes of the lesson left: 1" */
 };

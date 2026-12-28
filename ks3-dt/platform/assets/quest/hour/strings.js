@@ -186,7 +186,7 @@
         { stem: 'Which tickets does Day = Friday OR Day = Saturday light?', options: ['Every Friday ticket and every Saturday ticket.', 'Only tickets with both days on them.', 'No tickets, because a ticket has one day.', 'Only the Friday tickets.'], explain: 'OR widens. One true part is enough.' }
       ],
       toFelt: 'Next', feltJob: 'Click one answer on each line. Then click Finish.', feltHelp: ['Click one answer on each line.', 'Click Finish.'],
-      felt: ['I can build a search using AND, OR or BETWEEN.', 'I can explain the difference between what AND and OR do to my results.', 'I can fix my own search when it gives too many or too few results.'],
+      felt: ['I can build a search using AND, OR or BETWEEN.', 'I can say how AND and OR change my results.', 'I can fix my own search when it gives too many or too few results.'],
       feltOpts: ['Not yet', 'Nearly', 'Yes'], enjoy: 'Did you enjoy today?', enjoyOpts: ['No', 'A bit', 'Yes'], finish: 'Finish',
       doneBig: 'You have finished. Well done.', score: 'End questions: {r} of {of} right.', doneLines: ['Everything you did is saved.'],
       doneJob: 'Read your result. Then click See more to try.', doneHelp: ['You are done. Everything is saved.', 'Click See more to try.'],

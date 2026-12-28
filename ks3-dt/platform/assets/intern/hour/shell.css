@@ -54,6 +54,7 @@ input[type=text] { font:inherit; font-size:20px; font-weight:800; padding:10px 1
 .tile strong { display:block; font-size:19px; font-weight:900; color:var(--amber); margin-bottom:2px; } .tile small { display:block; color:var(--dim); font-size:14px; margin-top:4px; font-weight:800; }
 .tile .tag { color:var(--green); }
 .feltrow { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:12px 0; } .feltrow p { flex:1; min-width:280px; margin:0; }
+.sayrow input[type=text] { flex:1; min-width:300px; max-width:640px; font-weight:600; } .sayrow .sayleft { font-size:16px; min-width:165px; }
 #help { position:fixed; top:0; left:0; right:0; background:#0e3b31; border-bottom:4px solid var(--green); display:none; align-items:center; justify-content:space-between; gap:20px; padding:10px 24px; z-index:5; }
 #help .kicker { color:var(--chalk); margin:0 0 6px; font-size:17px; font-weight:800; text-transform:none; letter-spacing:0; }
 #helpText { margin:0; padding:0; list-style:none; display:flex; gap:8px 26px; flex-wrap:wrap; counter-reset:st; font-size:19px; font-weight:800; }
@@ -79,6 +80,7 @@ body.short .row { margin-top:8px; } body.short .opts { gap:6px; } body.short .op
 body.short .tiles { gap:8px; } body.short .tile { padding:6px 10px; } body.short .tile strong { font-size:17px; } body.short .tile small { margin-top:2px; }
 body.short #help { padding:4px 16px; } body.short #help .kicker { font-size:15px; margin-bottom:2px; } body.short #helpText { font-size:16px; gap:4px 22px; } body.short #helpStuck { font-size:13px; margin-top:2px; }
 body.short .feltrow { margin:6px 0; } body.short .pick { margin:6px 0; gap:8px; } body.short .pick button { padding:8px 16px; font-size:17px; }
+body.short .sayrow input[type=text] { padding:3px 12px; font-size:17px; }
 /* a screen that is still too tall closes up its own spacing */
 body.squeeze .card { padding:8px 14px; margin-bottom:8px; }
 body.squeeze .say { font-size:17px; margin:3px 0; line-height:1.3; } body.squeeze .big { font-size:24px; margin-bottom:4px; } body.squeeze .stem { font-size:21px; margin-bottom:10px; }

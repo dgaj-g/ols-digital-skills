@@ -9,10 +9,10 @@ const WANT = {
   'hour/engine.js': '06b08af3ad05a356049453ad08bece508513409491b46cb2d770c6c5405db501',
   'hour/lesson.css': '4e320436a3a8a69f0a6e58fe3735ee50c8b49b14f39e52346ecec95e0d8c52cf',
   'hour/lesson.js': 'b471c18e0359660d6edc5c4e87595482960d91c00a2f28b798d0b86cb380c174',
-  'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
-  'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
+  'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
+  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
-  'hour/strings.js': 'fb2083b5cbe04d4a0a58153f568f8b6a084ae6424a635051f2a0a1fd508f3db1' /* 28 Dec 2026 (before: 8af8fdc7): the line about the minutes left also reads right for 1 */
+  'hour/strings.js': '90971fa3fe3802639bf03613c3aea8dc0aa9bd79555322b66d9f615cf20ec9e6' /* 28 Dec 2026 (before: fb2083b5): one 'I can' line made plainer, two readers. Earlier: 28 Dec 2026 (before: 8af8fdc7): the line about the minutes left also reads right for 1 */
 };
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 let bad = [];

@@ -70,11 +70,12 @@ async function run(browser, src, CFG) {
     ok('a see-engine message is ignored', App.state.draft[CFG.key].door === 3 && LOG.saves === 1);
     window.parent.postMessage({ hour: 1, lesson: CFG.lesson, type: 'save', save: { door: 7 } }, '*'); await wait(80);
     ok('a message not from the frame is ignored', App.state.draft[CFG.key].door === 3);
-    post({ hour: 1, lesson: CFG.lesson, type: 'end', answers: [0, 1, 0, 2, 0, 9], felt: [2, 1, 5], enjoy: 2 }); await wait(80);
+    post({ hour: 1, lesson: CFG.lesson, type: 'end', answers: [0, 1, 0, 2, 0, 9], felt: [2, 1, 5], enjoy: 2, comment: '  ' + 'c'.repeat(70) }); await wait(80);
     post({ hour: 1, lesson: CFG.lesson, type: 'end', answers: [1, 1, 1, 1, 1], felt: [0, 0, 0], enjoy: 0 }); await wait(80);
     const x = LOG.exits[0] || {};
     ok('end is filed once', LOG.exits.length === 1);
     ok('end answers are the first five', JSON.stringify(x.answers) === '[0,1,0,2,0]');
+    ok('her private comment goes in, trimmed to the 60 letters the server keeps', x.selfEval && x.selfEval.comment === 'c'.repeat(60));
     ok('felt and enjoy go in as 210 and e2', x.selfEval && x.selfEval.conf === '210' && x.selfEval.diff === 'e2');
     post({ hour: 1, lesson: CFG.lesson, type: 'badge' }); await wait(60);
     ok('a badge message does nothing', LOG.next === 0 && LOG.exits.length === 1);

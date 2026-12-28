@@ -19,7 +19,7 @@ const WANT = {
   'hour/game/own4.js': '472e49a18a15d5f7b70a00828961c1d47f4da8ae470e3b91d24e7b184f0e816f',   // changed on the platform, 27 Dec 2026: just after a rope closed, the help ring in Fence them in could sit on floor already covered (the design's file was 817d9d2aa9db9f66a8dec573c53f11c2fc5a00f4e63cfdc6daf2db68d21787a9)
   'hour/game/own5.js': '55c3d3c88923163548b09c1364e2f045a2bf1b8c5170e37a0350c5fb4955b463',
   'hour/game/pet.js': 'c3144ead4a2250ccabf49393cc059b05a31522968ff04c3bc8e3f279f304712b',
-  'hour/game/play.js': '8bee133df9be7c44d76a52d54abc8bb9e2485870418130ff16eb33771c48d768', /* 27 Dec 2026: the game checks its own size on every frame (a missed resize drew it too tall, seen live); design had 25adee44 */
+  'hour/game/play.js': '0d4cd6f9a63d8717297846e9ccb239fdb996c76695ba06f9c5b2315cf40f69de', /* 28 Dec 2026: the help pointer stays inside the picture when the thing it follows leaves it (ring-gate.js); 27 Dec 2026: the game checks its own size on every frame (a missed resize drew it too tall, seen live); design had 25adee44 */
   'hour/game/start.js': '9f7d837083dc204a2efaa2ab78db1f34a4210b62461eabbd5bd2294ba082d67e',   // changed on the platform, 27 Dec 2026: the Start now shows its egg; boot.js had set the scene to the room, so the egg was never drawn (the design's file was acd7e64ad4a4f507fdbeaa81dcddfff192955ec7c7c0a036f99d3eda2c81e57e); and the last line said the hat never touched the creature after it had landed
   'hour/game/toy.js': '7fa3346e148d0d7082dd0ea1c2938302e1930d196e2ce4dd5918ce96a1db9832',
   'hour/game/tubes.js': '7c04095f357dbe26034ca0424cad073d77f89e26014046ef21d3814ab97c4eeb',
@@ -37,8 +37,8 @@ const WANT = {
   'hour/more/pipe.jpg': 'df4548e7be232774308d2e2daa8a0a38375c8ed2006432abcba4dc4b36beb7c3',
   'hour/more/roll.jpg': '6a036616b60516863c607cd83813743e18147e8cedd4ae5510ef077c625a9c8a',
   'hour/more/roofs.jpg': 'cda674a48632ce19b491693f34a49f46a4b70af4f39984feb6326104bec7c878',
-  'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
-  'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
+  'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
+  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': '5df3a2e3d0f8b7f1947ef9d897556e282ac8c91c11fc11e6aa2f89577342c1b5'   // changed on the platform, 27 Dec 2026: the minutes line said "1 minutes" (the design's file was 0424f30731cf98cc876fc50bb4b21853a7f7bef3bf462cb87f9071814dc4591b)
 };
