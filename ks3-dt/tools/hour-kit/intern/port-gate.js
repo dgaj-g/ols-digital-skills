@@ -12,7 +12,7 @@ const WANT = {
   'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
   'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
-  'hour/strings.js': 'eb1468563d2d0d4c63bfe0234910c1e75b3672da5da7443382bb1e6b66804a09'
+  'hour/strings.js': '3b1bb84d4599f84b54e6d8f861945a7cf5ca571a0e9957d8e985aa6f67217823' /* 28 Dec 2026 (before: eb146856): the line about the minutes left also reads right for 1 */
 };
 const VEN = path.join(A, '..', 'vendor', 'skulpt');
 const SK = { 'skulpt.min.js': '1a319d8eedf314dba5af2444313e3cf2ac072a335df0f5100277e8f49b64eae9', 'skulpt-stdlib.js': 'e3ecccbc17c6164d19ed3c5561aaaeb752c38c8efa2d88b62b5fb7a7e1b086a7' };

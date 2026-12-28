@@ -753,6 +753,6 @@
       doneJobBack: 'Read your result. Then click Back to where I was.', doneHelpBack: ['Your answers are saved.', 'Click Back to where I was.'],
       more: 'See more to try', backX: 'Back to More to try', backC: 'Back to where I was'
     },
-    words: { minsLeft: '{m} minutes of the lesson left', pause: 'Pause', paused: 'The lesson is paused. The clock has stopped.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you did is still here.' }
+    words: { minsLeft: 'Minutes of the lesson left: {m}', pause: 'Pause', paused: 'The lesson is paused. The clock has stopped.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you did is still here.' }
   };
 })(typeof window !== 'undefined' ? window : module.exports);

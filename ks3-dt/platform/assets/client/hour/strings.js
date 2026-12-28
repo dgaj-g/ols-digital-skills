@@ -9,7 +9,7 @@
     clickB: 'Click {b}.', tagChoose: 'Choose one', tagPress: 'Click this', tagLook: 'Look here',
     next: 'Next', start: 'Start',
     /* outside facts: none. The chess club, its members and Glint are made up (SOURCES.md S2). */
-    words: { minsLeft: '{m} minutes of the lesson left', pause: 'Pause', paused: 'The lesson is paused. The clock has stopped.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you did is still here.' },
+    words: { minsLeft: 'Minutes of the lesson left: {m}', pause: 'Pause', paused: 'The lesson is paused. The clock has stopped.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you did is still here.' },
 
     /* the ten members, by engine id */
     m: {
