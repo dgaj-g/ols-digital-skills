@@ -506,6 +506,13 @@
    "when": "shared",
    "seconds": 120
   },
+  "evaluation-page": {
+   "when": [
+    "content",
+    "shared"
+   ],
+   "seconds": 90
+  },
   "live-tab": {
    "when": [
     "content",

@@ -1285,6 +1285,70 @@ body.sm-on .help-beacon { display: none; }
   vertical-align: -1px; border: 2px solid rgba(26, 58, 107, 0.25); border-top-color: var(--ols-blue);
   animation: spin 0.7s linear infinite;
 }
+/* ---- the Evaluations tab (DFM 420) ----
+   Soft tints with dark words on them; every word wraps, nothing is ever cut off. */
+.ev-page { --ev-yes: #D0E9DB; --ev-yes-ink: #14532F; --ev-mid: #FDE8AE; --ev-mid-ink: #5E4600; --ev-no: #F7C9BC; --ev-no-ink: #7A1F0C; margin-top: 12px; }
+.ev-page h3.ev-title { margin: 0; font-family: var(--font-display); font-size: 1.24rem; color: var(--ols-blue); }
+.ev-totals { margin: 4px 0 14px; font-size: 0.9rem; color: var(--muted); }
+.ev-card { min-width: 0; background: #fff; border: 1px solid var(--line-l); border-radius: var(--r-md); padding: 14px 16px; }
+.ev-card h4 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1rem; color: var(--ols-blue); }
+.ev-top { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; margin-bottom: 14px; align-items: start; }
+.ev-quiet { color: var(--muted); font-weight: 400; }
+p.ev-quiet { margin: 0 0 8px; font-size: 0.86rem; }
+.ev-can + .ev-can { margin-top: 14px; }
+.ev-can p { margin: 0; }
+.ev-can .ev-can-s { margin-bottom: 5px; font-size: 0.9rem; font-weight: 700; color: var(--ink); }
+.ev-bar { display: flex; flex-wrap: wrap; border-radius: 6px; overflow: hidden; }
+/* the width is the number of girls; a small number still keeps room for its words */
+.ev-seg { flex: 1 0 0; min-width: max-content; padding: 4px 9px; font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+.ev-page .is-yes { background: var(--ev-yes); color: var(--ev-yes-ink); }
+.ev-page .is-mid { background: var(--ev-mid); color: var(--ev-mid-ink); }
+.ev-page .is-no { background: var(--ev-no); color: var(--ev-no-ink); }
+.ev-can .ev-notyet { margin-top: 5px; font-size: 0.84rem; color: var(--ink); overflow-wrap: anywhere; }
+.ev-notyet b { color: var(--ev-no-ink); }
+.ev-quote { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--line-l); font-size: 0.88rem; }
+.ev-quotes h4 + .ev-quote { border-top: 0; padding-top: 2px; }
+.ev-quote-name { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.ev-quote-text { color: var(--ink); overflow-wrap: anywhere; }
+.ev-btn { min-height: 34px; padding: 6px 13px; border: 1px solid #C7D0E2; border-radius: 9px; background: #fff; color: var(--ols-blue); font-family: inherit; font-size: 0.85rem; font-weight: 700; line-height: 1.3; cursor: pointer; }
+.ev-btn:hover { border-color: var(--ols-blue); }
+.ev-btn.is-main { border-color: var(--ols-blue); }
+.ev-btn[aria-pressed="true"] { background: var(--ols-blue); border-color: var(--ols-blue); color: #fff; }
+.ev-btn[disabled] { color: var(--muted); cursor: default; }
+.ev-quotes > .ev-btn { margin-top: 8px; }
+.ev-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 4px; }
+.ev-list-head h4 { margin: 0; }
+.ev-sorts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--muted); }
+.ev-scroll { overflow-x: auto; }
+.ev-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; color: var(--ink); }
+.ev-table th { padding: 6px 8px; text-align: left; vertical-align: bottom; font-size: 0.8rem; line-height: 1.25; color: var(--muted); border-bottom: 2px solid var(--line-l); }
+.ev-table td { padding: 8px; vertical-align: middle; border-bottom: 1px solid var(--line-l); }
+.ev-row { cursor: pointer; }
+.ev-row:hover td { background: #F6F8FC; }
+.ev-row.is-open td, .ev-more-row td { background: #FFFAEC; }
+.ev-row.is-open td { border-bottom: 0; }
+.ev-name { padding: 2px 0; border: 0; background: none; color: var(--ols-blue); font: inherit; font-weight: 700; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.ev-name:hover { text-decoration: underline; }
+.ev-chip { display: inline-block; min-width: 62px; padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-align: center; white-space: nowrap; }
+.ev-q { white-space: nowrap; }
+.ev-q.is-low { font-weight: 700; color: var(--ev-no-ink); }
+.ev-why { min-width: 150px; color: var(--muted); }
+.ev-row.is-first .ev-why { font-weight: 700; color: var(--ev-no-ink); }
+.ev-table .ev-more-row td { padding: 0 8px 12px; }
+.ev-more { border-left: 4px solid var(--gold); padding: 2px 0 2px 14px; }
+.ev-more h5 { margin: 8px 0 4px; font-size: 0.86rem; color: var(--ols-blue); }
+.ev-more p { margin: 0 0 6px; font-size: 0.88rem; overflow-wrap: anywhere; }
+.ev-asks { list-style: none; margin: 0; padding: 0; }
+.ev-ask { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 3px 0; font-size: 0.88rem; }
+.ev-ask-r { font-weight: 700; color: var(--muted); }
+.ev-ask.is-right .ev-ask-r { color: var(--ev-yes-ink); }
+.ev-ask.is-wrong .ev-ask-r { color: var(--ev-no-ink); }
+.ev-ask-q { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ev-spoke { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; font-size: 0.88rem; }
+.ev-save { font-weight: 700; color: var(--ev-no-ink); }
+@media (max-width: 900px) { .ev-chip.is-mid { white-space: normal; } }
+@media (max-width: 720px) { .ev-top { grid-template-columns: 1fr; } }
+
 /* DFM 159 - the pupil's own voice, beside the marks but never mistaken for them:
    red is what the marks say, amber is what she says. */
 .pill.voice { background: #FFF3CF; color: #8A6D00; white-space: nowrap; }
