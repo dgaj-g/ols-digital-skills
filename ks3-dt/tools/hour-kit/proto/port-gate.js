@@ -31,19 +31,19 @@ const WANT = {
   'hour/game/knightview.js': '737b854cce3f327d3092a4970496fe102ad24ba2bc011269604642f538e5804f',
   'hour/game/lid.js': 'f72e2daa5b157ef6f458b90d04eb63d7da12f413c6a1bcad4f98dbe817165dd8',
   'hour/game/lidview.js': 'dd7cce51d5f92726d5e11848b1112874eaca0a257d2cc05b543b765e884aba70', /* 27 Dec 2026: a way back to More to try, the best score is kept, 1 person is not "1 people", and the help after the lid says what each button does; 1 second is not "1 seconds"; design had 2bb6288c */
-  'hour/game/new3.js': '91ec1b00a295eccccfa933edb4d018d9c76aae6ebf50218079b30c04bf32cb06', /* 27 Dec 2026: a way back to More to try; the person who runs after them is never one of the people who left; design had 1fd0f0ff */
+  'hour/game/new3.js': 'daf1897422a072b95c45ea263ced35931886fe4dfefe281854f166a31dca201d', /* 28 Dec 2026: the help on "I am going again" gives the way she really lost; 27 Dec 2026: a way back to More to try; the person who runs after them is never one of the people who left; design had 1fd0f0ff */
   'hour/game/own.js': '6365dde6f509dedc160cdcde317f826e4536c332217979a50c237463a77c8b48', /* 27 Dec 2026: the help on an extra said to keep playing after the go had ended; design had 985a211a */
   'hour/game/paper.js': 'e9c1de5ba54611fbf59f137afa3eca951930d72bda3402386cc288b9a0d42b74',
   'hour/game/plates.js': '70b0dfcdc9d215d6ef66afa4cf724fb03b8d1dd24e6fb4b0d7c7546a71e8b0b7',
   'hour/game/platesview.js': '4eaf31b5e4eadc6296d5d0e8fa7dbcae3fc70594686022ec87452a3fc1499530', /* 27 Dec 2026: 1 person is not "1 people"; design had 3510fc5d */
   'hour/game/play.js': '7ddbd2380f3d05defa37042770b2360dc825f1b777d2403cc204bdd2f176374a', /* 27 Dec 2026: the game fits its frame again when the size changes; it does not start when one of its files was lost; the person who runs after them is never one of the people who left; 1 member has, not "1 members have"; design had a6961ec6 */
   'hour/game/posters.js': 'bac8a9a1d60f1da316538dee5674401d4a08e5d7c1ab619231c3749657440386',
-  'hour/game/shell.js': '3f9f33afff4594223f18aad237450c646114739d2eaad121a34df1fdbad8fab4', /* 27 Dec 2026: the game fits its frame again when the size changes, and two help lines say what the button does, and the help words never cover the job line or a button however crowded the picture is; design had e0d49316 */
+  'hour/game/shell.js': 'f83dfd53bf6810e6778a37ba3bceb218ec486c41dc43d0cc74eda839a8b51fc2', /* 28 Dec 2026: the help on "Try again" said she starts close to where she lost, but that half starts again; 27 Dec 2026: the game fits its frame again when the size changes, and two help lines say what the button does, and the help words never cover the job line or a button however crowded the picture is; design had e0d49316 */
   'hour/game/stage.js': 'a8133156e03be1265fb8d01b6633c2269ea5cb33683ba1399a02f5456ff6b959',
   'hour/game/tin.js': 'b7eea563ca975c92371727f44cba5e21de893e66c1ce7aa184f1741829632da1',
   'hour/game/tinview.js': 'ad31fdd603073a6e6bfc5d50b54b73586f551f510504346ab0a6ac0d18a27e56', /* 27 Dec 2026: how many biscuits the other boxes have taken home is on white paper, not straight on the chessboard floor; 1 second is not "1 seconds"; design had 8f91b067 */
   'hour/game/tower.js': '36c92f9583c2190c298e665a9e3ab488fd16b3dabc69a39cbdbbee93f8660ae9',
-  'hour/game/towerview.js': 'fd6f3704cabe48ad74aff7beb978931d304f54e018dfa3e454023c7b5ad86fd0', /* 27 Dec 2026: 1 second is not "1 seconds"; design had 34232d0a */
+  'hour/game/towerview.js': '11f345ea96436240ed777f4e4a9da92a0932b3634ca171db76950a61fffae9b2', /* 28 Dec 2026: the help on "Try that again" gives the way she really lost; 27 Dec 2026: 1 second is not "1 seconds"; design had 34232d0a */
   'hour/game/view.js': '27a28d8aeb43bc94da03069d667cb0ef2f964d27307583d2ffa1463cdbecba79',
   'hour/game/view2.js': '08ddccb4e51fb199010428c818adc12151bb30711950d975e7cb364c5a940611', /* 27 Dec 2026: what a tall member says on the way out is no longer hidden behind the score board; design had 6da8851d */
   'hour/game/view3.js': '513ebc6a3c67624fa6f8de36ae9ee0d19e7a99662b360527d43d9ab3412b06a5',
