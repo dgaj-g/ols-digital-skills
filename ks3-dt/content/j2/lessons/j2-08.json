@@ -96,7 +96,12 @@
      "extras": 12,
      "refusable": true
     },
-    "enjoy": 1
+    "enjoy": 1,
+    "felt": [
+     "I can spot repeated data and data that disagrees.",
+     "I can split one sheet into linked tables.",
+     "I can explain what a key field is for."
+    ]
    }
   }
  ],

@@ -100,6 +100,7 @@ input[type=text] { font:inherit; font-size:20px; font-weight:800; padding:10px 1
 button.pk:hover { border-color:var(--dim); } .pk.on { border-color:var(--amber); } .pk.hit { border-color:var(--green); } .pk.miss { border-color:var(--red); } .pk.wrong { border:3px dashed var(--dim); }
 .clock { font-size:24px; font-weight:900; color:var(--amber); }
 .feltrow { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:12px 0; } .feltrow p { flex:1; min-width:280px; margin:0; }
+.sayrow input[type=text] { flex:1; min-width:300px; max-width:640px; font-weight:600; } .sayrow .sayleft { font-size:16px; min-width:165px; }
 #help { position:fixed; top:0; left:0; right:0; background:#0e3b31; border-bottom:4px solid var(--green); display:none; align-items:center; justify-content:space-between; gap:20px; padding:10px 24px; z-index:5; }
 #help .kicker { color:var(--chalk); margin:0 0 6px; font-size:17px; font-weight:800; text-transform:none; letter-spacing:0; }
 #helpText { margin:0; padding:0; list-style:none; display:flex; gap:8px 26px; flex-wrap:wrap; counter-reset:st; font-size:19px; font-weight:800; }
@@ -178,7 +179,7 @@ var S0 = SeeStrings, S = S0, E = SeeEngine, P = SeePeople, Store = SeeStore;
 var PLACE = null, QS = new URLSearchParams(location.search), FLAG = QS.get('f') || '';
 try { var H0 = decodeURIComponent(location.hash.slice(1)); if (H0.charAt(0) === '{') PLACE = JSON.parse(H0); else FLAG += H0; } catch (e) {}
 var FRAMED = !!PLACE && window.parent !== window, SPEED = Math.max(1, +(QS.get('speed') || 1));
-var W = Object.assign({ minsLeft: '{m} minutes left', pause: 'Pause', paused: 'The lesson is paused.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you made is still here.' }, PLACE && PLACE.words || {});
+var W = Object.assign({ minsLeft: 'Minutes of the lesson left: {m}', sayLab: 'Anything you want your teacher to know?', sayHint: 'You can leave this empty.', sayLeft: 'Characters left: {n}', pause: 'Pause', paused: 'The lesson is paused.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you made is still here.' }, PLACE && PLACE.words || {});
 var KEY = 'see-j3l7-' + (PLACE && PLACE.who || 'me');
 function post(type, extra) { if (FRAMED) try { window.parent.postMessage(Object.assign({ see: 1, type: type }, extra || {}), '*'); } catch (e) {} }
 /* V116 (changes B and C): she chooses her two things; only pairs that pass the engine gate at NEED of each are offered (j3l7see-pairs.js reads these three lines) */
@@ -193,6 +194,13 @@ function pk(k) { var p = st && st.pair || ['sun', 'fish']; return k === 'sun' ? 
 function nTests() { return st.need >= 5 ? 5 : 4; }
 function applyWords() { var p = st.pair || ['sun', 'fish'], a = S0.things[p[0]], b = S0.things[p[1]], t = { A: a.n, As: a.pl, Aa: a.a, B: b.n, Bs: b.pl, Ba: b.a, Bt: b.turn || '', Bk: b.chk || '' };
   S = (function sub(o) { if (typeof o === 'string') return o.replace(/\{(As|Aa|A|Bs|Ba|Bt|Bk|B)\}/g, function (_, k) { return t[k]; }); if (Array.isArray(o)) return o.map(sub); if (o && typeof o === 'object') { var r = {}; for (var k in o) r[k] = sub(o[k]); return r; } return o; })(S0); }
+/* the private comment beside Finish (28 Dec 2026): hers to leave empty, read by her teacher on the Live tab. SAY_MAX is the server's own limit (qa-comment-limit.js holds them equal) */
+var SAY_MAX = 60;
+function sayBox() {
+  var v = st.say || '';
+  return '<label class="lab" for="sayBox">' + esc(W.sayLab) + '</label><input type="text" id="sayBox" autocomplete="off" maxlength="' + SAY_MAX + '" placeholder="' + esc(W.sayHint) + '" value="' + esc(v) + '"><span class="lab sayleft" id="sayLeft">' + esc(f(W.sayLeft, { n: SAY_MAX - v.length })) + '</span>';
+}
+function sayInput(el) { if (el.id !== 'sayBox') return; st.say = el.value.slice(0, SAY_MAX); $('sayLeft').textContent = f(W.sayLeft, { n: SAY_MAX - st.say.length }); save(); }
 function fresh() { return { rev: 0, scr: 'about', shown: 0, cls: two(), t1: [], f1: [], f2: [], odd: [], who: null, line: 0, name: '', gap: -1, kept: 0, x: {}, dn: { i: 0, pick: -1, right: 0 }, eq: { i: 0, pick: -1, right: 0 }, felt: [-1, -1, -1, -1], fin: 0, ret: null, retShown: 0, t0: Date.now(), pair: null, need: NEED, pk: null, dr: {} }; }
 var st = null, WELCOME = false, PAUSED = false, LIMIT = 7600, lastPack = 0;
 try { if (!/new/.test(FLAG)) st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
@@ -447,8 +455,8 @@ var SCREENS = {
   'e-q': function () { return quiz(S.end.qs, st.eq, S.end, 6, S.end.toFelt, function () { go('e-felt'); }); },
   'e-felt': function () {
     var all = st.felt.every(function (v) { return v >= 0; });
-    return { chip: 6, job: S.end.feltJob, help: S.end.feltHelp, stage: S.end.felt.concat([S.end.enjoy]).map(function (l, i) { return '<div class="feltrow"><p class="say">' + l + '</p><div class="pick" style="margin:0">' + (i === 3 ? S.end.enjoyOpts : S.end.feltOpts).map(function (o, j) { return '<button class="sm' + (st.felt[i] === j ? ' on' : '') + '" data-act="felt" data-arg="' + i + '-' + j + '"' + (j === 2 && st.felt[i] < 0 && st.felt.indexOf(-1) === i ? ' data-want="1"' : '') + '>' + o + '</button>'; }).join('') + '</div></div>'; }).join('') + '<div class="row">' + btn('go', S.end.finish, !all, all ? 1 : 0) + '</div>',
-      acts: { felt: function (a) { var q = a.split('-'); st.felt[+q[0]] = +q[1]; }, go: function () { if (!st.fin) post('end', { answers: S.end.qs.map(function (_, i) { var a = (st.eq.ans || [])[i]; return a == null ? -1 : a; }), felt: st.felt.slice(0, 3), enjoy: st.felt[3] }); st.fin = 1; snd('fanfare'); go('e-done'); } } };
+    return { chip: 6, job: S.end.feltJob, help: S.end.feltHelp, stage: S.end.felt.concat([S.end.enjoy]).map(function (l, i) { return '<div class="feltrow"><p class="say">' + l + '</p><div class="pick" style="margin:0">' + (i === 3 ? S.end.enjoyOpts : S.end.feltOpts).map(function (o, j) { return '<button class="sm' + (st.felt[i] === j ? ' on' : '') + '" data-act="felt" data-arg="' + i + '-' + j + '"' + (j === 2 && st.felt[i] < 0 && st.felt.indexOf(-1) === i ? ' data-want="1"' : '') + '>' + o + '</button>'; }).join('') + '</div></div>'; }).join('') + '<div class="row sayrow">' + sayBox() + btn('go', S.end.finish, !all, all ? 1 : 0) + '</div>', input: sayInput,
+      acts: { felt: function (a) { var q = a.split('-'); st.felt[+q[0]] = +q[1]; }, go: function () { if (!st.fin) post('end', { answers: S.end.qs.map(function (_, i) { var a = (st.eq.ans || [])[i]; return a == null ? -1 : a; }), felt: st.felt.slice(0, 3), enjoy: st.felt[3], comment: (st.say || '').trim() }); st.fin = 1; snd('fanfare'); go('e-done'); } } };
   },
   'e-done': function () {
     var back = backDest() === 'x-menu' ? S.end.backX : S.end.backC;

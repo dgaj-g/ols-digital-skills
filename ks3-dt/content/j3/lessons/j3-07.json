@@ -92,7 +92,12 @@
      "extras": 5,
      "refusable": true
     },
-    "enjoy": 1
+    "enjoy": 1,
+    "felt": [
+     "I can teach a computer with examples.",
+     "I can say why it gets some drawings wrong.",
+     "I can say when a person should check its answer."
+    ]
    }
   }
  ],

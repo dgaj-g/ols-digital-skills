@@ -9,8 +9,8 @@ const WANT = {
   'hour/engine.js': '2dc75628af265214ec7ffd586ed94a585908b372b47f4c494f27f6de3210c9b0',
   'hour/lesson.css': 'e023ac4c184e1f57e2a887e41d9b7fbb4669a4d309b6e933f4f43cf401b34d7a',
   'hour/lesson.js': '6bcc5f7a017f532dc5af58975eead3904247eadf4eeee5687570d209c09bb0ef',
-  'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
-  'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
+  'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
+  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': '5957069a6e69aaeb61255896e006bf79f38a37fa7e4e8f1dab13425f3ea75fbc' /* 28 Dec 2026 (before: 3056b683): the line about the minutes left also reads right for 1 */
 };

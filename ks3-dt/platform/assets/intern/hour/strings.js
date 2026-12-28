@@ -391,7 +391,7 @@
       ],
       toFelt: 'Next',
       feltJob: 'Click one answer on each line. Then click Finish.', feltHelp: ['Click one answer on each line.', 'Click Finish.'],
-      felt: ['I can test AI-written code before I trust it.', 'I can spot the ways AI code goes wrong.', 'I can decide to ship, mend or send back.'],
+      felt: ['I can test AI-written code before I trust it.', 'I can spot the ways AI code goes wrong.', 'I can decide: ship the code, mend it or send it back.'],
       feltOpts: ['Not yet', 'Nearly', 'Yes'], enjoy: 'Did you enjoy today?', enjoyOpts: ['No', 'A bit', 'Yes'], finish: 'Finish',
       doneBig: 'You have finished. Well done.', score: 'End questions: {r} of {of} right.', doneLines: ['Your lesson is saved.'],
       doneJob: 'Read your result. Then try something more.', doneHelp: ['You are done. Your lesson is saved.', 'Click See more to try.'],

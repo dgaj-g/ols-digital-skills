@@ -96,7 +96,12 @@
      "extras": 12,
      "refusable": true
     },
-    "enjoy": 1
+    "enjoy": 1,
+    "felt": [
+     "I can build a search using AND, OR or BETWEEN.",
+     "I can say how AND and OR change my results.",
+     "I can fix my own search when it gives too many or too few results."
+    ]
    }
   }
  ],

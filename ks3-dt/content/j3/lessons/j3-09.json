@@ -96,7 +96,12 @@
      "extras": 10,
      "refusable": true
     },
-    "enjoy": 1
+    "enjoy": 1,
+    "felt": [
+     "I can back up my verdict with specific evidence.",
+     "I can describe a real cost of AI.",
+     "I listened to a view different from mine."
+    ]
    }
   }
  ],

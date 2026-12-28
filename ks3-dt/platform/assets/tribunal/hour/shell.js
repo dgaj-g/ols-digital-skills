@@ -57,6 +57,13 @@
       nx: function () { if (q.i < items.length - 1) { q.i++; q.pick = -1; } else { q.done = 1; done(); } } },
       auto: function () { return q.pick < 0 ? ['.opt[data-arg="0"]'] : ['[data-act="nx"]']; } };
   }
+  /* the private comment beside Finish (28 Dec 2026): hers to leave empty, read by her teacher on the Live tab. SAY_MAX is the server's own limit (qa-comment-limit.js holds them equal) */
+  var SAY_MAX = 60;
+  function sayBox() {
+    var v = st.say || '';
+    return '<label class="lab" for="sayBox">' + esc(W.sayLab) + '</label><input type="text" id="sayBox" autocomplete="off" maxlength="' + SAY_MAX + '" placeholder="' + esc(W.sayHint) + '" value="' + esc(v) + '"><span class="lab sayleft" id="sayLeft">' + esc(f(W.sayLeft, { n: SAY_MAX - v.length })) + '</span>';
+  }
+  function sayInput(el) { if (el.id !== 'sayBox') return; st.say = el.value.slice(0, SAY_MAX); $('sayLeft').textContent = f(W.sayLeft, { n: SAY_MAX - st.say.length }); save(); }
   var STD = {
     'e-q': function () { return quiz(S.end.qs, st.eq, S.end, S.chips.length - 1, S.end.toFelt, function () { go('e-felt'); }); },
     'e-felt': function () {
@@ -65,10 +72,10 @@
         return '<div class="feltrow"><p class="lab">' + esc(t) + '</p><div class="pick" style="margin:0">' + opts.map(function (o, j) { return '<button data-act="felt" data-arg="' + i + '-' + j + '" class="' + (st.felt[i] === j ? 'on' : '') + '"' + (st.felt[i] < 0 && j === 0 && st.felt.slice(0, i).every(function (v) { return v >= 0; }) ? ' data-want="1"' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div></div>';
       }).join('');
       var all = st.felt.every(function (v) { return v >= 0; });
-      return { chip: S.chips.length - 1, job: S.end.feltJob, help: S.end.feltHelp, stage: '<div class="card">' + rows + '</div><div class="row">' + btn('go', S.end.finish, 0, all, null, !all) + '</div>',
+      return { chip: S.chips.length - 1, job: S.end.feltJob, help: S.end.feltHelp, stage: '<div class="card">' + rows + '</div><div class="row sayrow">' + sayBox() + btn('go', S.end.finish, 0, all, null, !all) + '</div>', input: sayInput,
         spot: all ? null : '.feltrow:nth-child(' + (st.felt.findIndex(function (v) { return v < 0; }) + 1) + ') .pick', spotTag: S.tagChoose,
         acts: { felt: function (a) { var q = a.split('-'); st.felt[+q[0]] = +q[1]; }, go: function () {
-          if (!st.fin) post('end', { answers: S.end.qs.map(function (_, i) { var a = (st.eq.ans || [])[i]; return a == null ? -1 : a; }), felt: st.felt.slice(0, 3), enjoy: st.felt[3] });
+          if (!st.fin) post('end', { answers: S.end.qs.map(function (_, i) { var a = (st.eq.ans || [])[i]; return a == null ? -1 : a; }), felt: st.felt.slice(0, 3), enjoy: st.felt[3], comment: (st.say || '').trim() });
           st.fin = 1; snd('fanfare'); go('e-done'); } },
         auto: function () { var i = st.felt.findIndex(function (v) { return v < 0; }); return i >= 0 ? ['[data-act="felt"][data-arg="' + i + '-2"]'] : ['[data-act="go"]']; } };
     },
@@ -207,7 +214,8 @@
 
   function start(lesson) {
     L = lesson; S = L.S;
-    W = Object.assign({ minsLeft: '{m} minutes of the lesson left', pause: 'Pause', paused: 'The lesson is paused.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you did is still here.' }, S.words || {}, PLACE && PLACE.words || {});
+    W = Object.assign({ minsLeft: '{m} minutes of the lesson left', pause: 'Pause', paused: 'The lesson is paused.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you did is still here.',
+      sayLab: 'Anything you want your teacher to know?', sayHint: 'You can leave this empty.', sayLeft: 'Characters left: {n}' }, S.words || {}, PLACE && PLACE.words || {});
     KEY = L.key + (PLACE && PLACE.who || 'me');
     try { if (!/new/.test(FLAG)) st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
     /* a copy started before the teacher's Start again is thrown away */

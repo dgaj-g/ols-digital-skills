@@ -65,6 +65,28 @@ check(box === preview, 'and exactly what the preview server keeps (' + box + ' =
 check(/class="se-comment" maxlength="' \+ SE_COMMENT_MAX \+ '"/.test(engines),
   'the box gets its limit from the one named constant, not a second hard-coded number');
 
+section('A2. LESSON 7 ONWARDS - the box and the three statements live in the lesson page (28 Dec 2026)');
+const sayMax = src => { const m = /var SAY_MAX = (\d+)/.exec(src); return m ? Number(m[1]) : null; };
+check(sayMax(fs.readFileSync(path.join(ROOT, 'ks3-dt/tools/hour-kit/shell.js'), 'utf8')) === live, 'the hour page box keeps the server limit');
+check(sayMax(fs.readFileSync(P('assets/see/hour.html'), 'utf8')) === live, 'the J3 Lesson 7 page box keeps the server limit');
+check((engines.match(/comment: String\(m\.comment \|\| ''\)\.trim\(\)\.slice\(0, SE_COMMENT_MAX\)/g) || []).length === 2, 'both lesson-page engines pass her comment on');
+/* the teacher reads the lesson file's copy of the statements; she reads the page's: they must be the same words */
+const feltOnPage = rel => { const g = {}; new Function('window', 'globalThis', 'self', fs.readFileSync(P(rel), 'utf8') + ';if(typeof S!=="undefined"&&!window.STRINGS)window.STRINGS=S;')(g, g, g); const S = g.STRINGS || Object.values(g).find(v => v && v.end); return S.end.felt; };
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+let feltLessons = 0;
+['j1', 'j2', 'j3'].forEach(y => fs.readdirSync(path.join(ROOT, 'ks3-dt/content', y, 'lessons')).filter(n => /\.json$/.test(n)).forEach(n => {
+  const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'ks3-dt/content', y, 'lessons', n), 'utf8'));
+  (L.chunks || []).filter(c => (c.engine === 'hour' || c.engine === 'see') && c.config && c.config.enjoy).forEach(c => {
+    feltLessons++;
+    const pg = String(c.config.page || c.config.src || (c.engine === 'see' ? 'assets/see/hour.html' : ''));
+    const rel = c.engine === 'see' ? 'assets/see/see/strings.js' : path.join(path.dirname(pg), /\/hour\//.test(pg) ? '' : 'hour', 'strings.js');
+    let onPage = null; try { onPage = feltOnPage(rel); } catch (e) {}
+    check(!!onPage && onPage.length === 3 && same(onPage, c.config.felt), n + ': the teacher sees the same three statements she rated (' + rel + ')');
+  });
+}));
+check(feltLessons === 13, 'every lesson that ends inside its own page was compared (' + feltLessons + ')');
+check(!same(['a', 'b', 'c'], ['a', 'b', 'x']), 'CONTROL: a changed statement is not called the same');
+
 section('B. CONTROL - the pre-fix source must FAIL that contract');
 const oldEngines = atPrefix('engines.js');
 if (!oldEngines) {

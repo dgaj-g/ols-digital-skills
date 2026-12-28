@@ -12867,7 +12867,7 @@
           var felt = [].concat(m.felt || []).slice(0, 3).map(function (v) { v = Number(v); return v >= 0 && v <= 2 ? String(v) : '0'; });
           /* V116: "Did you enjoy today?" goes in the self-check's second field as e0 / e1 / e2 (no server change; staff count it, never by name) */
           var joy = Number(m.enjoy), diff = joy >= 0 && joy <= 2 && m.enjoy !== null && m.enjoy !== undefined ? 'e' + joy : '';
-          App.submitExit({ answers: [].concat(m.answers || []).slice(0, 5).map(Number), selfEval: { conf: felt.join(''), diff: diff, comment: '' } }, function () {});
+          App.submitExit({ answers: [].concat(m.answers || []).slice(0, 5).map(Number), selfEval: { conf: felt.join(''), diff: diff, comment: String(m.comment || '').trim().slice(0, SE_COMMENT_MAX) } }, function () {});
         } else if (m.type === 'done') {
           window.removeEventListener('message', onMsg);
           ctx.next();
@@ -12925,7 +12925,7 @@
           filed = true;
           var felt = [].concat(m.felt || []).slice(0, 3).map(function (v) { v = Number(v); return v >= 0 && v <= 2 ? String(v) : '0'; });
           var joy = Number(m.enjoy), diff = joy >= 0 && joy <= 2 && m.enjoy !== null && m.enjoy !== undefined ? 'e' + joy : '';
-          App.submitExit({ answers: [].concat(m.answers || []).slice(0, 5).map(Number), selfEval: { conf: felt.join(''), diff: diff, comment: '' } }, function () {});
+          App.submitExit({ answers: [].concat(m.answers || []).slice(0, 5).map(Number), selfEval: { conf: felt.join(''), diff: diff, comment: String(m.comment || '').trim().slice(0, SE_COMMENT_MAX) } }, function () {});
         } else if (m.type === 'done') {
           window.removeEventListener('message', onMsg);
           ctx.next();

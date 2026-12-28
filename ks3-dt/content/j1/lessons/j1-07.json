@@ -96,7 +96,12 @@
      "extras": 10,
      "refusable": true
     },
-    "enjoy": 1
+    "enjoy": 1,
+    "felt": [
+     "I can say what a bit and a byte are.",
+     "I can turn a row of lamps into a number.",
+     "I can say why computers use only on and off."
+    ]
    }
   }
  ],

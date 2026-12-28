@@ -1141,6 +1141,11 @@
           if (ch.engine === 'parsons') f.parsons = { title: String(cfg.title || ch.title || 'Build puzzle') };
           /* V116 (J3 L7): "Did you enjoy today?" is shown to staff as COUNTS ONLY, never against a name */
           if ((ch.engine === 'see' || ch.engine === 'hour') && cfg.enjoy) f.enjoy = true;
+          /* 28 Dec 2026: from Lesson 7 the three I-can statements are asked inside the lesson's own page, so the
+             lesson file repeats them here (cfg.felt; qa-comment-limit.js holds the two lists equal) */
+          if ((ch.engine === 'see' || ch.engine === 'hour') && cfg.felt) {
+            f.selfeval = { statements: cfg.felt.map(String), difficulty: false, comment: true, words: ['Not yet', 'Nearly', 'Yes'] };
+          }
           /* DFM 191b: the lesson's MAIN activity earns its own column. Detected
              from content, never from a lesson number, so lessons 6+ inherit it
              the day they are written (DFM 156b). */
@@ -1944,9 +1949,10 @@
         '<span class="lc-no">&#10007;</span> not right &middot; <span class="lc-dash">&ndash;</span> not sent in.</p>');
     }
     if (feat.selfeval) {
+      var saidWords = feat.selfeval.words || ['Not yet', 'Getting there', 'I can'];
       out.push('<p><b>How did it go?</b> is the pupil&rsquo;s own rating of herself, not a mark: ' +
-        '<span class="lc-yes">&#10003;</span> I can &middot; <span class="lc-mid">&#8776;</span> Getting there &middot; ' +
-        '<span class="lc-no">&#10007;</span> Not yet &mdash; one mark for each statement below' +
+        '<span class="lc-yes">&#10003;</span> ' + App.esc(saidWords[2]) + ' &middot; <span class="lc-mid">&#8776;</span> ' + App.esc(saidWords[1]) + ' &middot; ' +
+        '<span class="lc-no">&#10007;</span> ' + App.esc(saidWords[0]) + ' &mdash; one mark for each statement below' +
         (feat.selfeval.difficulty ? ' &mdash; then how the hour felt: &#128994; Easy &middot; &#128993; Just right &middot; &#128308; Tricky' : '') +
         '.</p>' +
         '<ul class="live-legend-list">' + feat.selfeval.statements.map(function (s, i) {
@@ -3382,9 +3388,10 @@
       'This column is the answer to &ldquo;what is my class actually doing right now?&rdquo; during the ' +
       'longest part of either hour.</p>' +
       '<p>The <b>How did it go?</b> columns are different: they are the pupil&rsquo;s own words, not ' +
-      'marks. At the end of every lesson she rates herself against three I-can statements, says whether ' +
-      'the hour felt easy, just right or tricky, and can leave you a private comment, which comes to you ' +
-      'and nobody else. The quiet pupils often say there what they would not say in the room. Hover over ' +
+      'marks. At the end of every lesson she rates herself against three I-can statements and can leave you a ' +
+      'private comment, which comes to you and nobody else. Up to Lesson 6 she also says whether the hour felt ' +
+      'easy, just right or tricky. From Lesson 7 she says whether she enjoyed it, and you see that as class ' +
+      'totals with no names. The quiet pupils often say there what they would not say in the room. Hover over ' +
       'a clipped comment to read all of it, and <b>Copy CSV</b> keeps every comment for your records.</p>' +
       '<p>A red <b>needs you</b> flag appears beside a pupil when her numbers say something went wrong, ' +
       'and hovering over the flag tells you exactly what: under half her exit answers were right; or under ' +

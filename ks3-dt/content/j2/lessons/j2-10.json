@@ -96,7 +96,12 @@
      "extras": 10,
      "refusable": true
     },
-    "enjoy": 1
+    "enjoy": 1,
+    "felt": [
+     "I can say what a virus, a worm, a Trojan, a keylogger and spyware each do.",
+     "I can pick the right way to stop an attack and say why.",
+     "I can say how a threat spreads if nobody stops it."
+    ]
    }
   }
  ],

@@ -43,8 +43,8 @@ const WANT = {
   'hour/more/swing.jpg': '89dfca6d57871c6d942496b2ddf69d92608ac939875ecf9eabec98135aeee46d',
   'hour/more/tangle.jpg': '6de6f8e26ea32f6c9e55a1c31e9ec3aa00a7ebeec3655fbe5f1840f84839e98e',
   'hour/more/up.jpg': '7cbfe434a631e4f25a443615d6234b1bf898876d884bd355d1c961200ac2b463',
-  'hour/shell.css': '6363627505db09fcf6c9e7017d13576e5b0e2a35e7f818fdea6a850e1233f6c0',
-  'hour/shell.js': '29e8d83c8a7c3080996d79c645ec7a9f8c47aed6e84b788f139ac5007d8af4b9',
+  'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
+  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': 'a88103c0705baba0c51bb3b58fdf6c5a89621c6cf7101cc7e20e9ff83c01cbc5'   /* 27 Dec (before: 2b033aeb…): "1 minutes of the lesson left" now reads "Minutes of the lesson left: 1" */
 };

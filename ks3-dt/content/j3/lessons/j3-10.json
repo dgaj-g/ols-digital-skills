@@ -96,7 +96,12 @@
      "extras": 9,
      "refusable": true
     },
-    "enjoy": 1
+    "enjoy": 1,
+    "felt": [
+     "I can tell needs from wants.",
+     "I can write a user story in the right format.",
+     "I can spot information that is not actually useful."
+    ]
    }
   }
  ],

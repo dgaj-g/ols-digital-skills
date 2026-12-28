@@ -106,7 +106,12 @@
      "extras": 11,
      "refusable": true
     },
-    "enjoy": 1
+    "enjoy": 1,
+    "felt": [
+     "I can choose what to build first when I can't do everything.",
+     "I can build something that matches a real user need.",
+     "I can spot work that doesn't actually help the client."
+    ]
    }
   }
  ],
