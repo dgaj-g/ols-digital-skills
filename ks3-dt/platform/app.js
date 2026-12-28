@@ -77,7 +77,7 @@
     var p = Object.assign({ action: action, classCode: App.state.classCode }, params || {});
     return _T.call(p).then(function (r) {
       // green only when THIS write succeeded and nothing is still queued
-      if (isSave && r && r.ok && outboxRead().length === 0 && !pendingDraft && !heldRead().length) App.saveStatus('saved');
+      if (isSave && r && r.ok && outboxRead().length === 0 && !pendingDraft && !finishing()) App.saveStatus('saved');
       if (r && r.error === 'restarted') onRestarted(params || {});
       return r;
     }).catch(function (err) {
@@ -185,18 +185,23 @@
      never sends them twice. The finish is kept on this computer from the click until the
      server answers. Closing the page sends it there and then; if even that is cut off,
      it goes the next time she opens the platform here. The server keeps the first copy
-     only, so sending it twice changes nothing. Held by finish-close.js. */
+     only, so sending it twice changes nothing. A finish the server will not take because
+     the lesson has been withdrawn since goes back to being kept: it never holds up her
+     other saves. Held by qa-finish-close.js. */
+  var waitingFinish = {};   // the finishes made on this page that the server has not answered yet
+  function finishing() { return Object.keys(waitingFinish).length > 0; }
   function heldKey() { return 'ks3dt-finish:' + (App.state.email || '_pending'); }
   function heldRead() { try { return JSON.parse(localStorage.getItem(heldKey()) || '[]'); } catch (e) { return []; } }
   function heldWrite(q) { try { if (q.length) localStorage.setItem(heldKey(), JSON.stringify(q)); else localStorage.removeItem(heldKey()); } catch (e) {} }
   function sameFinish(a, b) { return a.lessonId === b.lessonId && a.classCode === b.classCode; }
-  function holdFinish(p) { heldWrite(heldRead().filter(function (h) { return !sameFinish(h, p); }).concat([p])); updateOutboxDot(); }
-  function dropFinish(p) { heldWrite(heldRead().filter(function (h) { return !sameFinish(h, p); })); updateOutboxDot(); }
-  App.sendHeldFinish = function () {   // she is back: whatever was cut off goes into the queue that never lets go
+  function keepFinish(p) { heldWrite(heldRead().filter(function (h) { return !sameFinish(h, p); }).concat([p])); }
+  function holdFinish(p) { waitingFinish[p.lessonId] = p; keepFinish(p); updateOutboxDot(); }
+  function dropFinish(p) { delete waitingFinish[p.lessonId]; heldWrite(heldRead().filter(function (h) { return !sameFinish(h, p); })); updateOutboxDot(); }
+  App.sendHeldFinish = function () {   // she is back: whatever was cut off goes into the queue
     var h = heldRead();
     if (!h.length) return;
     heldWrite([]);
-    outboxWrite(outboxRead().concat(h.map(function (p) { return { action: 'submitExit', params: p, t: Date.now() }; })));
+    outboxWrite(outboxRead().concat(h.map(function (p) { return { action: 'submitExit', params: p, t: Date.now(), kept: 1 }; })));
   };
   /* Errors a retry can never fix. Everything else keeps retrying with backoff -
      dropping on (say) a momentary 'locked' or 'not-joined' silently threw the
@@ -240,6 +245,11 @@
         /* the lesson went back to the start after this was saved: let it go
            quietly, it is not lost work (onRestarted has told her if need be) */
         var qr = outboxRead(); qr.shift(); outboxWrite(qr);
+        backoff = 1000;
+        App.flushOutbox();
+      } else if (r && r.error === 'locked' && q[0].kept) {
+        var qk = outboxRead(); qk.shift(); outboxWrite(qk);
+        keepFinish(q[0].params);   // tried again the next time she opens the platform
         backoff = 1000;
         App.flushOutbox();
       } else if (r && r.error && PERMANENT_ERRORS[r.error] === 1) {
@@ -347,14 +357,14 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) App.flushDraft(); });
   global.addEventListener('pagehide', function () {
     App.flushDraft();
-    heldRead().forEach(function (p) { App.call('submitExit', p); });   // still kept until the server answers
+    Object.keys(waitingFinish).forEach(function (id) { App.call('submitExit', waitingFinish[id]); });   // still kept until the server answers
   });
 
   function updateOutboxDot() {
     // queued writes keep the chip amber; an emptied queue means all saved
     var chip = $('#save-chip');
     if (!chip || chip.hidden) return;
-    if (outboxRead().length > 0 || pendingDraft || heldRead().length) { App.saveStatus('saving'); return; }
+    if (outboxRead().length > 0 || pendingDraft || finishing()) { App.saveStatus('saving'); return; }
     // AUDIT FIX: an empty queue is NOT proof of a save if something was dropped
     if (lostWrite) { chip.hidden = false; chip.className = 'save-chip lost'; chip.innerHTML = 'Not saved &#9888;'; return; }
     App.saveStatus('saved');

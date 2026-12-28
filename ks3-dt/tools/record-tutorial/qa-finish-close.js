@@ -7,6 +7,8 @@
      B  the same with every send cut off before she leaves (a crash, no internet): it still arrives when she is back
      C  she stays: it is sent once, the kept copy is cleared, and the chip says Saving until the server has it
      D  leaving the page sends it there and then
+     E  the lesson was withdrawn before she came back: her next save still goes, and the finish is kept, then lands
+        once the lesson is open again
    CONTROL: B with the kept copy deleted must NOT be recorded.
      export NODE_PATH=$(npm root -g); node ks3-dt/tools/record-tutorial/qa-finish-close.js [--base http://localhost:8147] */
 'use strict';
@@ -62,9 +64,15 @@ const right = r => !!r && r[0] === 2 && /^012\|e1$/.test(r[4]) && r[8] === SAY;
     part('B', async o => { await o.page.evaluate(() => { window._cut = 1; }); await finish(o); await sleep(300); must(!right(await stored(o.page)), 'B nothing has been sent yet'); await open(o.page); await sleep(2500); must(right(await stored(o.page)), 'B every send cut off: saved when she is back'); }),
     part('control', async o => { await o.page.evaluate(() => { window._cut = 1; }); await finish(o); await sleep(300); await o.page.evaluate(() => Object.keys(localStorage).filter(k => /^ks3dt-finish:/.test(k)).forEach(k => localStorage.removeItem(k))); await open(o.page); await sleep(2500); must(!right(await stored(o.page)), 'CONTROL (must not be saved): the kept copy deleted'); }),
     part('C', async o => { await finish(o); await sleep(3000); const chip = await o.page.evaluate(() => document.querySelector('#save-chip').textContent); must(!/Saved/.test(chip), 'C while it waits the chip does not say Saved ("' + chip.trim() + '")'); await o.page.waitForFunction(() => App.state.lessonFiled, { timeout: 12000 }); await sleep(600); must(right(await stored(o.page)) && await o.page.evaluate(() => window._calls) === 1, 'C she stays: sent once and saved'); must(await kept(o.page) === 0 && /Saved/.test(await o.page.evaluate(() => document.querySelector('#save-chip').textContent)), 'C then the kept copy is cleared and the chip says Saved'); }),
-    part('D', async o => { await finish(o); await sleep(300); await o.page.evaluate(() => window.dispatchEvent(new Event('pagehide'))); must(await o.page.evaluate(() => window._calls) === 1, 'D leaving the page sends it there and then'); })
+    part('D', async o => { await finish(o); await sleep(300); await o.page.evaluate(() => window.dispatchEvent(new Event('pagehide'))); must(await o.page.evaluate(() => window._calls) === 1, 'D leaving the page sends it there and then'); }),
+    part('E', async o => {
+      const lock = on => o.page.evaluate((c, v) => { const d = JSON.parse(localStorage.getItem('ks3dt-dev')); if (v) d.locks[c][8] = { u: 1, on: 1 }; else delete d.locks[c][8]; localStorage.setItem('ks3dt-dev', JSON.stringify(d)); }, CLS, on);
+      await o.page.evaluate(() => { window._cut = 1; }); await finish(o); await sleep(300); await lock(0); await open(o.page); await sleep(2500);
+      const s = await o.page.evaluate(() => ({ q: JSON.parse(localStorage.getItem('ks3dt-outbox:' + App.state.email) || '[]').length }));
+      must(!right(await stored(o.page)) && s.q === 0 && await kept(o.page) === 1, 'E lesson withdrawn: the finish is kept and nothing is held up behind it');
+      await lock(1); await open(o.page); await sleep(2500); must(right(await stored(o.page)) && await kept(o.page) === 0, 'E open again: the finish lands'); })
   ]);
   await browser.close();
   console.log(n + ' checks, ' + FAILS.length + ' failed');
-  process.exit(FAILS.length || n !== 9 ? 1 : 0);
+  process.exit(FAILS.length || n !== 11 ? 1 : 0);
 })().catch(e => { console.log('FAIL ' + e.message); process.exit(1); });
