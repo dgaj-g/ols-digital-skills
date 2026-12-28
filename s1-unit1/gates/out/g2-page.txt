@@ -1,4 +1,4 @@
-G2 render coverage + sit on the harness · 2026-11-22T13:02:47.132Z
+G2 render coverage + sit on the harness · 2026-12-28T22:47:08.470Z
 PASS class made
 PASS Digital Data opened for the class (a new class starts locked, DECISIONS §16)
 PASS sit run PASS (7 s)
@@ -59,15 +59,29 @@ PASS SPREADSHEETS · MARKS# hash matches node
 INFO SPREADSHEETS · round 1 · 18 of 110 marks · MARKS# 72bf05b3 · 42 sit checks passed
 PASS SPREADSHEETS every formula item shows the hint line and a monospace box
 PASS SPREADSHEETS every grid figure shows its row-number column
-PASS SPREADSHEETS PHONE 390x844 · sit run PASS (6 s)
+PASS SPREADSHEETS PHONE 390x844 · sit run PASS (7 s)
 PASS SPREADSHEETS PHONE 390x844 · no console errors or failed requests
 PASS SPREADSHEETS PHONE 390x844 · page marks = judge marks on all 72 questions
 PASS SPREADSHEETS PHONE 390x844 · total line
 PASS SPREADSHEETS PHONE 390x844 · MARKS# hash matches node
 INFO SPREADSHEETS PHONE 390x844 · round 1 · 18 of 110 marks · MARKS# 72bf05b3 · 42 sit checks passed
 PASS SPREADSHEETS PHONE formula and grid checks pass at 390 px
+PASS hardware opened for the class
+PASS HARDWARE the sit played Computer hardware
+PASS HARDWARE · sit run PASS (6 s)
+PASS HARDWARE · no console errors or failed requests
+PASS HARDWARE · page marks = judge marks on all 60 questions
+PASS HARDWARE · total line
+PASS HARDWARE · MARKS# hash matches node
+INFO HARDWARE · round 1 · 24 of 108 marks · MARKS# ab516404 · 40 sit checks passed
+PASS HARDWARE PHONE 390x844 · sit run PASS (6 s)
+PASS HARDWARE PHONE 390x844 · no console errors or failed requests
+PASS HARDWARE PHONE 390x844 · page marks = judge marks on all 60 questions
+PASS HARDWARE PHONE 390x844 · total line
+PASS HARDWARE PHONE 390x844 · MARKS# hash matches node
+INFO HARDWARE PHONE 390x844 · round 1 · 24 of 108 marks · MARKS# ab516404 · 40 sit checks passed
 PASS CONTROL formula boxes in serif: sit reports the formula-box check failing
 PASS CONTROL formula hint hidden: sit reports the hint check failing
 PASS CONTROL a 1400 px grid table on a phone: sit reports layout failures on the figure
 INFO v7 controls: 26 serif-box fails, 17 hidden-hint fails, 86 grid layout fails
-GREEN · 62 pass · 0 fail
+GREEN · 74 pass · 0 fail

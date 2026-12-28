@@ -1,0 +1,44 @@
+SIT PASS started · s1u1-d1d0cb6c77-d086309e
+SIT PASS fresh record · round 1
+SIT PASS home line · Round 1 · not started
+SIT PASS topic hardware is Computer hardware · hardware
+SIT PASS stage 1 button · Start
+SIT PASS stage 1 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 2 button · Start
+SIT PASS reload shows Carry on · Carry on
+SIT PASS reload lands on question 6 · Stage 2 of 5 · Registers and the fetch-execute cycle · Question 6 of 8
+SIT PASS stage 2 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 3 button · Start
+SIT PASS stage 3 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 4 button · Start
+SIT PASS stage 4 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 5 button · Start
+SIT PASS stage 5 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS 60 questions answered · 60
+SIT PASS summary total · You scored 24 of 108 marks (22%)
+SIT PASS summary flagged · 8 of 8
+SIT PASS flagged rows name the question · Riek is buying a new computer and is confused by some of the terminology the sales … | Complete the text using the words supplied. | The speed that the CPU operates at is measured in cycles per second. One cycle per … | Which term matches this definition? “A type of computer short-term memory.” | How does the clock speed impact on the performance of the central processing unit? | John owns a small engineering company. He uses a 3D printer to produce models of his … | John runs a small joinery business. He is going to change his PC to one which has a … | This is a section of the specification for John’s computer system. Give one advantage …
+TOTAL 24 of 108
+SIT PASS all marked questions restore · 60 seen
+SIT PASS look back ends with Back to the topic · every button right
+SIT PASS home line done · Round 1 · done · 24 of 108 marks
+SIT PASS repeat mark keeps the first · repeat true · 0 vs 0
+SIT PASS teacher opens round 2 · 2
+SIT PASS round 1 kept · 24 vs 24
+SIT PASS round 2 current
+SIT PASS home line round 2 · Round 2 open · not started
+SIT PASS round 2 new order
+SIT PASS no page errors
+MARKS HW1-01:0,HW1-02:0,HW1-03:1,HW1-04:0,HW1-05:0,HW1-06:0,HW1-07:0,HW1-08:1,HW1-09:0,HW1-10:0,HW1-11:0,HW2-01:1,HW2-02:1,HW2-03:1,HW2-04:0,HW2-05:0,HW2-N1:1,HW2-N2:1,HW2-N3:1,HW3-01:0,HW3-02:0,HW3-03:0,HW3-04:1,HW3-05:1,HW3-06:1,HW3-07:1,HW3-08:0,HW3-09:0,HW3-10:1,HW3-11:2,HW3-12:0,HW3-13:0,HW3-14:0,HW3-N1:0,HW3-N2:0,HW4-01:0,HW4-02:2,HW4-03:0,HW4-04:1,HW4-05:0,HW4-06:1,HW4-07:0,HW4-08:0,HW4-09:0,HW4-N1:1,HW4-N2:0,HW4-N3:0,HW4-N4:0,HW5-01:0,HW5-02:0,HW5-03:0,HW5-04:0,HW5-05:1,HW5-06:0,HW5-07:1,HW5-08:1,HW5-09:0,HW5-N1:0,HW5-N2:0,HW5-N3:1
+MARKS# ab516404 · 60 questions · flags 8
+SIT RESULT PASS

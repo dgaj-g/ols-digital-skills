@@ -1,5 +1,5 @@
-G0 server GREEN · 2026-11-22T13:06:43.301Z · build ea2ca1ed30-8482509a
-PASS A pack->unpack->judge == judge on 9720 answers across 243 questions (0 mismatches)
+G0 server GREEN · 2026-12-28T22:45:35.460Z · build d1d0cb6c77-d086309e
+PASS A pack->unpack->judge == judge on 12120 answers across 303 questions (0 mismatches)
 PASS A cleaning drops duplicate and unknown picks (S2-10)
 PASS A no view carries keys, accept lists, distractor lists or pair keys
 PASS C under the line (49 KB): the owner's visit moves nothing
@@ -28,7 +28,7 @@ PASS B owner admitted by email
 PASS B class made: 11A DT -> 11a-dt
 PASS B same class name refused
 PASS B blank class name refused
-PASS B v11 a new class starts with all nine topics locked, four of them with exam questions (digital-data:false software:false databases:false spreadsheets:false hardware:false networks:false cyberspace:false cloud:false impact:false)
+PASS B v11 a new class starts with all nine topics locked, five of them with exam questions (digital-data:false software:false databases:false spreadsheets:false hardware:false networks:false cyberspace:false cloud:false impact:false)
 PASS B pupil boot says the topic is locked
 PASS B locked: a stage will not load (locked)
 PASS B locked: nothing is marked (locked)
@@ -43,9 +43,10 @@ PASS B locked again: the stage refuses again
 PASS B opened again: the stage loads with the writing typed while locked
 PASS B a class made before topic locking stays open
 PASS B v6: on that old class Software starts locked (only Digital Data was ever open there)
-PASS B v7: on that old class Databases and Spreadsheets start locked too (the stays-open rule is Digital Data only)
+PASS B v7: on that old class Databases, Spreadsheets and Computer hardware start locked too (the stays-open rule is Digital Data only)
 PASS B v7 control: on the old class a databases stage will not load (locked)
 PASS B v7 control: on the old class a spreadsheets stage will not load (locked)
+PASS B v7 control: on the old class a hardware stage will not load (locked)
 PASS B pupil boot: name from the account, round 1, four stages
 PASS B no readable name -> needName
 PASS B name typed and kept
@@ -141,6 +142,11 @@ PASS v7 the owner opens Spreadsheet applications
 PASS v7 pupil boot: Spreadsheet applications (1.4) open, 5 stages · 72 questions · 110 marks
 PASS v7 spreadsheets stage 1 loads (18 questions)
 PASS v7 spreadsheets SS1-03: the right pick scores 1 of 1, a wrong pick scores 0
+PASS v7 hardware locked: stage, mark and stage card all refused to a pupil (locked locked locked)
+PASS v7 the owner opens Computer hardware
+PASS v7 pupil boot: Computer hardware (1.5) open, 5 stages · 60 questions · 108 marks
+PASS v7 hardware stage 1 loads (11 questions)
+PASS v7 hardware HW1-02: the right pick scores 1 of 1, a wrong pick scores 0
 PASS v7 formula SS2-02: "F4*D4" (no =) scores 1 of 1; rejected "=F4*C4" scores 0
 PASS v7 Spreadsheets carries 26 formula answers (26 designed: 24 type items, 2 gaps)
 PASS v7 a formula gap (SS4-09) reaches the page view as fml [true,true]
