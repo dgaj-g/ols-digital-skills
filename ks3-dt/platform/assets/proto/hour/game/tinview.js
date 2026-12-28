@@ -20,7 +20,7 @@ function drawTin(H,live){var t=S.t,left=Math.max(0,H.T-H.t),hot=left<13;S.clk=15
  if(!(H.out>0)){pp([H.x-24,y-2,H.x+24,y-2,H.x+24,y+18,H.x-24,y+18],'#1864ab',0);tx('You',H.x,y+8,15,'#fff');}
  if(H.pick>0){x.strokeStyle='#2f9e44';x.lineWidth=8;x.beginPath();x.arc(H.x,y-58,46,-1.57,-1.57+6.28*H.pick/.5);x.stroke();}
  /* the three boards */
- board9(660,186,'Biscuits home: '+H.got,'',18);board9(856,150,'Lives: '+H.lives,H.lives<2?'red':'',18);board9(1016,150,Math.ceil(left)+' seconds',hot?'red':'',18);fxs();}
+ board9(660,186,'Biscuits home: '+H.got,'',18);board9(856,150,'Lives: '+H.lives,H.lives<2?'red':'',18);board9(1016,150,Math.ceil(left)+(Math.ceil(left)===1?' second':' seconds'),hot?'red':'',18);fxs();}
 function evTin(H,v){var k=v[0],n=v[1];
  if(k==='warn'){TV.cry=['Who is there?','Did that box move?','I heard feet.','How many boxes were there?'][Math.floor(Math.random()*4)];snd(200,.12,'square',.09);job('The humming has stopped!','Let go. Stand still.');}
  else if(k==='look')snd(160,.35,'sawtooth',.1,120);
