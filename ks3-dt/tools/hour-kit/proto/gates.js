@@ -23,6 +23,11 @@ const wc = t => t.split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length;
   const chk = get => { const f = []; GAME.forEach(n => { for (const m of get(n).matchAll(/(.)([\w.]+|[\w.]+\([^()]*\))\+' (seconds|minutes|members|people|times)\b/g)) if (!/[?:]/.test(m[1]) && !NEVER1.test(m[2])) f.push(n + ': ' + m[0]); }); return f; };
   gate('W5 one is not many', chk(n => rd('game/' + n)), chk(n => n === 'lidview.js' ? "tx(lf+' seconds left',1)" : n === 'tinview.js' ? "b(Math.ceil(left)+' seconds',1)" : ''), 'no number that can be 1 sits beside a word for many'); }
 
+{ /* a part that can be lost in more than one way: the help on the "go again" button gives the way she really lost (28 Dec 2026: three people walked out and the help spoke about the light) */
+  const WAYS = [['new3.js', 'I am going again', ["w==='fell'", "w==='caught'"]], ['towerview.js', 'Try that again', ["T.over==='late'", 'cg']]];
+  const chk = get => { const f = []; WAYS.forEach(([n, b, ways]) => { const s = get(n), i = s.indexOf("await row([{t:'" + b + "'"), row = i < 0 ? '' : s.slice(i, s.indexOf('return', i)), tip = (row.match(/:\{t:.*/) || [''])[0]; if (!row) f.push(n + ': no "' + b + '" button'); ways.forEach(w => { if (!tip.includes(w)) f.push(n + ': the help on "' + b + '" does not look at ' + w); }); }); return f; };
+  gate('W6 help gives the real reason', chk(n => rd('game/' + n)), chk(n => rd('game/' + n).replace(/,(S\.cutx|L>0)\?null:\{t:[^}]*\}/, '')), 'each way of losing has its own help line'); }
+
 { const code = rd('lesson.js') + rd('shell.js') + rd('host.js');
   const chk = T => { const f = [], seen = {}; (function w(o) { if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach(k => { if (!seen[k]) { seen[k] = 1; if (!new RegExp('\\.\\s*' + k + '\\b|\'' + k + '\'').test(code)) f.push(k); } w(o[k]); }); else if (Array.isArray(o)) o.forEach(w); })(T); return f; };
   gate('W3 every string used', chk(S), chk({ noSuchKey: 'x' }), 'no word is left unused'); }
