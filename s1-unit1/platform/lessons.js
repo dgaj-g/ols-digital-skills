@@ -273,4 +273,17 @@ var S1L = {
     lockedTopic: "This topic is locked for this class. Open it on the Topics tab."
   }
 };
+// v25: which slides of a set she has opened, as a short hex string (each character is four slides, slide 1 first). The page and the
+// server both use this, so "Slides seen" is the number of slides opened: a slide she skips does not count, and counts once she opens it.
+S1L.seen = {
+  len: function (n) { return Math.ceil(n / 4); },
+  ok: function (v, n) { return typeof v === "string" && v.length === S1L.seen.len(n) && /^[0-9a-f]+$/.test(v) && S1L.seen.fit(v, n) === v; },
+  fit: function (v, n) { // the right length for a set of n slides, and nothing marked past the last slide
+    var out = "", k, c, b; for (k = 0; k < S1L.seen.len(n); k++) { c = parseInt(v.charAt(k) || "0", 16) || 0; b = n - 4 * k; if (b < 4) c = c & ((1 << b) - 1); out += c.toString(16); } return out; },
+  first: function (f, n) { var v = "", k; for (k = 0; k < S1L.seen.len(n); k++) v += Math.max(0, Math.min(15, (1 << Math.max(0, Math.min(4, f - 4 * k))) - 1)).toString(16); return S1L.seen.fit(v, n); },
+  add: function (v, i) { var k = (i - 1) >> 2; return v.slice(0, k) + (parseInt(v.charAt(k), 16) | (1 << ((i - 1) % 4))).toString(16) + v.slice(k + 1); },
+  or: function (a, b) { var out = "", k; for (k = 0; k < a.length; k++) out += (parseInt(a.charAt(k), 16) | parseInt(b.charAt(k), 16)).toString(16); return out; },
+  count: function (v) { var c = 0, k, x; for (k = 0; k < v.length; k++) for (x = parseInt(v.charAt(k), 16); x; x >>= 1) c += x & 1; return c; },
+  of: function (g, n) { return g && g[3] ? S1L.seen.fit(g[3], n) : S1L.seen.first((g && g[1]) || 1, n); } // a record from before v25 holds only the count, in order
+};
 if (typeof module !== "undefined" && module.exports) module.exports = S1L;

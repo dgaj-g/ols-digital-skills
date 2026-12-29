@@ -98,6 +98,21 @@ async function flows(ok, info) {
   r = await L([{ op: 'slide', deck: 'db', i: 4, f: 3, u: 'g7z2' }, { op: 'slide', deck: 'db', i: 2, f: 0, u: 'g7z3' }, { op: 'slide', deck: 'db', i: 2, f: T('databases').decks[0].n + 1, u: 'g7z4' }, { op: 'slide', deck: 'db', i: 2, f: '9', u: 'g7z5' }]);
   // v20: a furthest BELOW the slide is allowed (a jump ahead with All slides); it never lowers the furthest already kept (9)
   ok('slide-f-bad', r.ok && r.res.join(',') === 'ok,bad-slide,bad-slide,bad-slide' && r.lessons.s.db.slice(0, 2).join(',') === '4,9', 'a furthest below the slide is kept as a jump (v20: slide 4, furthest still 9); 0, past the end or not a number is refused: ' + (r.res || []).join(',') + ' ' + JSON.stringify(r.lessons && r.lessons.s.db));
+  // v25: slides seen is the number of slides opened: 1, 2, a jump to 4, then on to the end = all but slide 3; opening 3 completes it.
+  { await api('apiStaff', { op: 'setTopic', cls, topic: 'spreadsheets', open: true }, OWNER);
+    const X = T('spreadsheets').decks[0], S = S1L.seen, n = X.n; let v = S.first(1, n); const ops = [];
+    for (const k of [2].concat(Array.from({ length: n - 3 }, (_, q) => q + 4))) { v = S.add(v, k); ops.push({ op: 'slide', deck: X.id, i: k, v, u: 'g7v' + k }); }
+    r = await L(ops.slice(-1)); const a1 = r.lessons.s[X.id].slice();
+    r = await L([{ op: 'slide', deck: X.id, i: 3, v: S.add(S.first(1, n), 3), u: 'g7v3' }]); const a2 = r.lessons.s[X.id].slice();
+    ok('slide-v', a1[0] === n && a1[1] === n - 1 && a2[0] === 3 && a2[1] === n, 'one slide skipped: ' + a1.slice(0, 2) + ' (want ' + n + ',' + (n - 1) + '); opened later, from another computer: ' + a2.slice(0, 2) + ' (want 3,' + n + ')');
+    // a record from before v25 (db: 4,9) keeps its nine, and an old page (f only) still adds the slide it is on
+    const db = T('databases').decks[0]; r = await L([{ op: 'slide', deck: 'db', i: 12, v: S.add(S.first(1, db.n), 12), u: 'g7v40' }]); const b1 = r.lessons.s.db.slice();
+    r = await L([{ op: 'slide', deck: 'db', i: 14, f: 9, u: 'g7v41' }]); const b2 = r.lessons.s.db.slice();
+    ok('slide-v-old', b1[1] === 10 && b2[0] === 14 && b2[1] === 11, 'nine seen before v25 + slide 12 = 10, + slide 14 from an old page = 11: ' + b1[1] + ',' + b2[1]);
+    const bad = [S.first(1, n) + '0', 'zz', '', 7, S.first(1, n).toUpperCase().replace(/^./, 'F').slice(0, -1) + 'G', 'f'.repeat(S.len(db.n))];
+    r = await L(bad.slice(0, 5).map((x, k) => ({ op: 'slide', deck: X.id, i: 1, v: x, u: 'g7w' + k })).concat(db.n % 4 ? [{ op: 'slide', deck: 'db', i: 1, v: bad[5], u: 'g7w9' }] : []));
+    ok('slide-v-bad', r.ok && r.res.length >= 5 && r.res.every((x) => x === 'bad-slide') && r.lessons.s[X.id][1] === n, 'a set of the wrong length, not hex, not text or past the last slide is refused: ' + (r.res || []).join(',')); }
+  await api('apiStaff', { op: 'setTopic', cls, topic: 'spreadsheets', open: false }, OWNER);
   r = await L([{ op: 'at', id: 'sw2', u: 'g7e1' }]);
   ok('resume', r.ok && r.lessons.p.software === 'a:sw2', 'opening an activity moves the resume point to it: ' + (r.lessons && r.lessons.p.software));
   r = await L([{ op: 'finish', id: 'sw3', s: 4, m: 5, u: 'g7f1' }, { op: 'finish', id: 'sw3', s: 9, m: 5, u: 'g7f2' }, { op: 'finish', id: 'sw4', s: 1, m: 5, u: 'g7f3' }]);
@@ -216,6 +231,8 @@ const CONTROLS = [
   { name: 'best-keep', why: 'every go overwrites the best', from: 'else if (better_(s, m, e[2], e[3]))', to: 'else if (true)' },
   { name: 'ck-locked', why: 'the lock check left out of apiCheck', from: "if (!ltOpen_(x.c, t.id)) return err_('locked');", to: '' },
   { name: 'slide-f', why: 'the furthest slide ignores f', from: 'g[1] = Math.max(g[1] || 1, f);', to: 'g[1] = Math.max(g[1] || 1, i);' },
+  { name: 'slide-v', why: 'the count stops at the first slide skipped (v24)', from: 'if (g[3]) g[1] = S1L.seen.count(g[3]);', to: 'if (g[3]) { g[1] = 0; while (S1L.seen.add(g[3], g[1] + 1) === g[3] && g[1] < D.d.n - 1) g[1]++; }' },
+  { name: 'slide-v-bad', why: 'the set of slides is not checked', from: "if (o.v != null && !S1L.seen.ok(o.v, D.d.n)) return 'bad-slide';", to: '' },
   { name: 'full-check', why: 'a full store loses the whole topic check', from: 'E.c = E.c.slice(0, 120);', to: 'throw e;' },
   { name: 'full-score', why: 'a full store loses the score', from: 'catch (e) { L.u = L.u.slice(-8);', to: 'catch (e) { throw e;' },
   { name: 'delete', why: 'Delete class forgets the L: records', from: "'L:' + slugC + ':', ", to: '' }

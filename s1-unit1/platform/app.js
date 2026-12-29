@@ -24,6 +24,8 @@ var App = (function () {
   // v4 (his ruling 28 Sep 2026): the button or link that started a server call pulses until the answer is back, so a click never looks ignored
   var TAP = null, BUSY = null, PEND = 0;
   document.addEventListener("click", function (ev) { var b = ev.target && ev.target.closest ? ev.target.closest("button, .tab, .link") : null; TAP = b; setTimeout(function () { if (TAP === b) TAP = null; }, 0); }, true);
+  // v25: a drop-down list (the class, topic and round pickers on the staff page) starts a server call when it CHANGES, so it pulses too
+  document.addEventListener("change", function (ev) { var b = ev.target && ev.target.closest ? ev.target.closest("select") : null; if (!b) return; TAP = b; setTimeout(function () { if (TAP === b) TAP = null; }, 0); }, true);
   function unbusy() { if (BUSY) { BUSY.classList.remove("busy"); BUSY.removeAttribute("aria-busy"); BUSY = null; } }
   function busyOn() { PEND++; if (TAP && TAP !== BUSY) { unbusy(); BUSY = TAP; BUSY.classList.add("busy"); BUSY.setAttribute("aria-busy", "true"); } } // the latest click always pulses
   function busyOff() { PEND = Math.max(0, PEND - 1); if (!PEND) setTimeout(function () { if (!PEND) unbusy(); }, 60); }

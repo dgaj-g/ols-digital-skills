@@ -308,8 +308,8 @@ button.link{background:none;border:0;padding:0;font:inherit;font-size:14px;color
 
 </style>
 </head>
-<body data-build="s1u1-d1d0cb6c77-d086309e">
-<script>window.S1BOOT = { cls: "<?= classCode ?>", base: "<?= baseUrl ?>", sit: "<?= sit ?>", sb: "<?= showBuild ?>", build: "s1u1-d1d0cb6c77-d086309e" };</script>
+<body data-build="s1u1-f2a9319b85-811731c8">
+<script>window.S1BOOT = { cls: "<?= classCode ?>", base: "<?= baseUrl ?>", sit: "<?= sit ?>", sb: "<?= showBuild ?>", build: "s1u1-f2a9319b85-811731c8" };</script>
 <div class="app" id="app"></div>
 <script>
 /* strings.js \u2014 every pupil and staff string on the page. S is the prototype's S verbatim (SPEC \u00a73); X holds the guard,
@@ -633,6 +633,19 @@ var S1L = {
     lockedTopic: "This topic is locked for this class. Open it on the Topics tab."
   }
 };
+// v25: which slides of a set she has opened, as a short hex string (each character is four slides, slide 1 first). The page and the
+// server both use this, so "Slides seen" is the number of slides opened: a slide she skips does not count, and counts once she opens it.
+S1L.seen = {
+  len: function (n) { return Math.ceil(n / 4); },
+  ok: function (v, n) { return typeof v === "string" && v.length === S1L.seen.len(n) && /^[0-9a-f]+$/.test(v) && S1L.seen.fit(v, n) === v; },
+  fit: function (v, n) { // the right length for a set of n slides, and nothing marked past the last slide
+    var out = "", k, c, b; for (k = 0; k < S1L.seen.len(n); k++) { c = parseInt(v.charAt(k) || "0", 16) || 0; b = n - 4 * k; if (b < 4) c = c & ((1 << b) - 1); out += c.toString(16); } return out; },
+  first: function (f, n) { var v = "", k; for (k = 0; k < S1L.seen.len(n); k++) v += Math.max(0, Math.min(15, (1 << Math.max(0, Math.min(4, f - 4 * k))) - 1)).toString(16); return S1L.seen.fit(v, n); },
+  add: function (v, i) { var k = (i - 1) >> 2; return v.slice(0, k) + (parseInt(v.charAt(k), 16) | (1 << ((i - 1) % 4))).toString(16) + v.slice(k + 1); },
+  or: function (a, b) { var out = "", k; for (k = 0; k < a.length; k++) out += (parseInt(a.charAt(k), 16) | parseInt(b.charAt(k), 16)).toString(16); return out; },
+  count: function (v) { var c = 0, k, x; for (k = 0; k < v.length; k++) for (x = parseInt(v.charAt(k), 16); x; x >>= 1) c += x & 1; return c; },
+  of: function (g, n) { return g && g[3] ? S1L.seen.fit(g[3], n) : S1L.seen.first((g && g[1]) || 1, n); } // a record from before v25 holds only the count, in order
+};
 if (typeof module !== "undefined" && module.exports) module.exports = S1L;
 
 </script>
@@ -702,6 +715,8 @@ var App = (function () {
   // v4 (his ruling 28 Sep 2026): the button or link that started a server call pulses until the answer is back, so a click never looks ignored
   var TAP = null, BUSY = null, PEND = 0;
   document.addEventListener("click", function (ev) { var b = ev.target && ev.target.closest ? ev.target.closest("button, .tab, .link") : null; TAP = b; setTimeout(function () { if (TAP === b) TAP = null; }, 0); }, true);
+  // v25: a drop-down list (the class, topic and round pickers on the staff page) starts a server call when it CHANGES, so it pulses too
+  document.addEventListener("change", function (ev) { var b = ev.target && ev.target.closest ? ev.target.closest("select") : null; if (!b) return; TAP = b; setTimeout(function () { if (TAP === b) TAP = null; }, 0); }, true);
   function unbusy() { if (BUSY) { BUSY.classList.remove("busy"); BUSY.removeAttribute("aria-busy"); BUSY = null; } }
   function busyOn() { PEND++; if (TAP && TAP !== BUSY) { unbusy(); BUSY = TAP; BUSY.classList.add("busy"); BUSY.setAttribute("aria-busy", "true"); } } // the latest click always pulses
   function busyOff() { PEND = Math.max(0, PEND - 1); if (!PEND) setTimeout(function () { if (!PEND) unbusy(); }, 60); }
@@ -1066,7 +1081,10 @@ var Hub = (function () {
     if (o.op === "finish") { var A = actOf(o.id); if (!A) return; var s = o.s, m = o.m, e = Ls.a[o.id];
       if (!e) e = Ls.a[o.id] = [s, m, s, m, 0, now]; else if (m && (!e[3] || s * e[3] > e[2] * m || (s * e[3] === e[2] * m && m > e[3]))) { e[2] = s; e[3] = m; }
       e[4] = (e[4] || 0) + 1; e[5] = now; }
-    if (o.op === "slide") { var D = deckOf(o.deck); if (!D) return; var g = Ls.s[o.deck] || [1, 1, now]; g[0] = o.i; g[1] = Math.max(g[1] || 1, o.f || o.i); g[2] = now; Ls.s[o.deck] = g; Ls.p[D.t.id] = "d:" + o.deck; }
+    if (o.op === "slide") { var D = deckOf(o.deck); if (!D) return; var g = Ls.s[o.deck] || [1, 1, now]; g[0] = o.i;
+      if (o.v || g[3]) { g[3] = o.v ? S1L.seen.or(S1L.seen.of(g, D.d.n), S1L.seen.fit(o.v, D.d.n)) : S1L.seen.add(S1L.seen.of(g, D.d.n), o.i); g[1] = S1L.seen.count(g[3]); }
+      else g[1] = Math.max(g[1] || 1, o.f || o.i); // saved by a page from before v25 and still waiting to send
+      g[2] = now; Ls.s[o.deck] = g; Ls.p[D.t.id] = "d:" + o.deck; }
     if (o.op === "at") { var B = actOf(o.id); if (B) Ls.p[B.t.id] = "a:" + o.id; }
   }
   function push(o) {
@@ -1172,10 +1190,9 @@ var Hub = (function () {
       document.getElementById("sprev").disabled = i <= 1 && s === 0;
       var nx = document.getElementById("snext"); nx.textContent = i >= d.n && !more ? L.finish : L.next;
       if (more) pre.src = pic(i, s + 1); else if (i < d.n) pre.src = pic(i + 1, 0);
-      // f: furthest seen, kept even if she steps back before this saves. v20: furthest seen IN ORDER, so a jump ahead with All slides
-      // (or End) does not count the slides she skipped as seen; the server takes f below i from v20
-      var F = (LS().s[deck] || [1, 1])[1] || 1;
-      if (moved) push({ op: "slide", deck: deck, i: i, f: i <= F + 1 ? Math.max(F, i) : F });
+      // v25: v is every slide she has opened so far (S1L.seen), so the newest place in the queue carries them all, even if she steps
+      // back before it saves. A slide skipped with All slides (or End) does not count, and counts as soon as she opens it.
+      if (moved) push({ op: "slide", deck: deck, i: i, v: S1L.seen.add(S1L.seen.of(LS().s[deck], d.n), i) });
     }
     img.onload = function () { var f = document.getElementById("sfail"); if (f) f.hidden = true; }; // v18: a picture can finish loading after she has left the slide set
     img.onerror = function () { var f = document.getElementById("sfail"); if (!f) return; img.hidden = true; f.hidden = false; };

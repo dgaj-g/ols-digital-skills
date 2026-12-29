@@ -11,9 +11,12 @@
  *   the grid works in full screen and full screen stays after a jump;
  *   jumping ahead does NOT count as having seen the slides skipped: after slide 1 -> jump -> last slide, the topic page still says
  *   "Up to slide n of n", not "All n slides seen" (the staff tracker reads the same number), and this holds after a reload.
+ *   v25: the count is the number of slides OPENED, not how far she got in order: skip slide 3 only and go to the end, then the staff
+ *   page counts n - 1 (v24 stopped at 2 for good); open slide 3 later and the topic page says "All n slides seen".
  * COVERAGE: every slide set uses this one viewer (hub.js slides()); the smallest set is driven in full at four sizes, and EVERY slide
  * set in lessons.js has its grid opened and every small picture checked (count, order, labels, no answer shown).
- * CONTROL: the v19 page (origin/main before v20, commit 6590651c) must fail.
+ * CONTROL: the v19 page (origin/main before v20, commit 6590651c) must fail; the v24 page (commit 278285f3) must fail the
+ * skipped-slide walk.
  */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), { spawn, execSync } = require('child_process');
@@ -104,6 +107,28 @@ async function run(indexFile, store, vw, vh) {
   finally { if (browser) await browser.close(); if (srv) srv.kill(); await wait(300); }
   return out;
 }
+async function skip(indexFile, store) { // v25: open every slide but one, then that one
+  const out = { errs: [] }; let browser, srv;
+  try {
+    srv = await harness(indexFile, store);
+    browser = await puppeteer.launch({ headless: 'shell' });
+    const page = await browser.newPage(); await page.setViewport({ width: 1280, height: 800 });
+    page.on('pageerror', (e) => out.errs.push(e.message));
+    const seen = async () => { const r = await (await fetch(BASE + '/api/apiLessons', { method: 'POST', headers: { 'content-type': 'application/json', 'x-dev-user': P }, body: JSON.stringify({ cls: CLS, ops: [{ op: 'look', u: 'g14look' }] }) })).json(); return r.lessons && r.lessons.s[D.id] ? r.lessons.s[D.id][1] : null; };
+    const at = () => page.evaluate(() => +((document.getElementById('scount') || {}).textContent || '').replace(/\D+(\d+).*/, '$1'));
+    const upTo = async (k) => { for (let g = 0; g < 400 && (await at()) !== k; g++) { await page.keyboard.press('ArrowRight'); await wait(40); } };
+    const leave = async () => { await tap(page, '#cHub'); await wait(1800); await page.goto(URL0, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('[data-open="' + D.topic + '"]', { timeout: 15000 }); await page.click('[data-open="' + D.topic + '"]'); await page.waitForSelector('[data-deck="' + D.id + '"]', { timeout: 10000 });
+      return page.evaluate((id) => { const b = document.querySelector('[data-deck="' + id + '"]'), row = b && b.closest('.row'); return row ? (row.querySelector('.status') || {}).textContent : null; }, D.id); };
+    await openDeck(page, D); await upTo(2); await tap(page, '#sall'); await tap(page, '.sthumb[data-k="4"]'); await upTo(D.n);
+    out.at = await at(); out.row1 = await leave(); out.seen1 = await seen();
+    await page.click('[data-deck="' + D.id + '"]'); await page.waitForSelector('#simg', { timeout: 10000 }); await wait(500);
+    await tap(page, '#sall'); await tap(page, '.sthumb[data-k="3"]'); out.row2 = await leave(); out.seen2 = await seen();
+  } catch (e) { out.errs.push(String(e && e.message || e)); }
+  finally { if (browser) await browser.close(); if (srv) srv.kill(); await wait(300); }
+  return out;
+}
+const skipOk = (o) => o.at === D.n && o.row1 === fmt(L.deckAt, { i: D.n, n: D.n }) && o.seen1 === D.n - 1 && o.row2 === fmt(L.deckAll, { n: D.n }) && o.seen2 === D.n && !o.errs.length;
 async function every(indexFile, store) { // every slide set: open its grid, read every small picture
   const out = {}; let browser, srv;
   try {
@@ -140,6 +165,8 @@ const onSlide = (o, k, s0) => !!o && !o.open && o.slideVis && o.count === fmt(L.
     check('jumping ahead does not count the skipped slides as seen: the topic says "' + fmt(L.deckAt, { i: D.n, n: D.n }) + '" after a reload' + sz, v.row === fmt(L.deckAt, { i: D.n, n: D.n }), v.row);
     check('no page errors' + sz, !v.errs.length, v.errs.join(' | '));
   }
+  const sk = await skip(INDEX, path.join(DESIGN, 'gates', 'g14-skip-store.json'));
+  check('one slide skipped: every other slide still counts (' + (D.n - 1) + ' of ' + D.n + '), and opening it later says "' + fmt(L.deckAll, { n: D.n }) + '"', skipOk(sk), JSON.stringify(sk));
   const all = await every(INDEX, path.join(DESIGN, 'gates', 'g14-all-store.json'));
   check('every slide set opened its grid', !all.err, all.err);
   for (const d of decks) {
@@ -151,6 +178,10 @@ const onSlide = (o, k, s0) => !!o && !o.open && o.slideVis && o.count === fmt(L.
   fs.writeFileSync(CTL, execSync('git -C "' + ROOT + '" show 6590651c:s1-unit1/server/Index.html', { maxBuffer: 1 << 26 }));
   const c = await run(CTL, path.join(DESIGN, 'gates', 'g14-control-store.json'), 1280, 800);
   check('CONTROL the v19 page (no All slides) is caught', !(c.normal && c.normal.sallText === L.slidesAll && grid(c.p1, D, 1)), JSON.stringify(c.normal && c.normal.sallText));
+  const CTL2 = path.join(DESIGN, 'gates', 'g14-control-v24.html');
+  fs.writeFileSync(CTL2, execSync('git -C "' + ROOT + '" show 278285f3:s1-unit1/server/Index.html', { maxBuffer: 1 << 26 }));
+  const c2 = await skip(CTL2, path.join(DESIGN, 'gates', 'g14-control-v24-store.json'));
+  check('CONTROL the v24 page (the count stops at the first slide skipped) is caught', c2.at === D.n && !skipOk(c2) && c2.seen1 > 0 && c2.seen1 < D.n - 1, JSON.stringify(c2));
   stat.close();
   log.push((res.fail ? 'RED' : 'GREEN') + ' . ' + res.pass + ' pass . ' + res.fail + ' fail . slide set driven: ' + D.id + ' (' + D.n + ' slides), J = ' + J);
   fs.writeFileSync(path.join(DESIGN, 'gates', 'g14-run.log'), log.join('\n') + '\n');

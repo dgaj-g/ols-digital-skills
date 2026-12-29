@@ -201,6 +201,15 @@ async function clickTab(page, name) { await page.evaluate((n) => [...document.qu
     await page.waitForFunction(() => /Digital data · Round 1 open/.test(document.getElementById('app').innerText), { timeout: 15000 }); await wait(300);
     const after = await page.evaluate(() => document.querySelectorAll('.busy, [aria-busy]').length);
     check('Pulse: gone once the call lands', after === 0, after + ' still pulsing');
+    // v25: a drop-down pulses too while its answer is on the way (the topic picker, then back again)
+    { const other = await page.evaluate(() => { const s = document.querySelector('#tq'); if (!s) return null; const was = s.value, o = [...s.options].find((x) => x.value !== was); return o ? { was, to: o.value } : null; });
+      check('Pulse: the Rounds tab has a topic drop-down with another topic to pick', !!other);
+      if (other) { await page.select('#tq', other.to); await wait(400);
+        const b2 = await page.evaluate(() => { const b = document.querySelector('.busy'); return b ? { id: b.id, a: getComputedStyle(b).animationName, aria: b.getAttribute('aria-busy') } : null; });
+        check('Pulse: during a slow call the topic drop-down pulses', !!b2 && b2.id === 'tq' && b2.a === 'busy' && b2.aria === 'true', JSON.stringify(b2));
+        const still = async () => { await wait(1800); return page.waitForFunction(() => !document.querySelector('.busy, [aria-busy]'), { timeout: 8000 }).then(() => true, () => false); }; // the tab makes two calls, one after the other
+        check('Pulse: the drop-down stops once the calls land, on the topic picked', (await still()) && (await page.$eval('#tq', (s) => s.value)) === other.to);
+        await page.select('#tq', other.was); await still(); } }
     await page.evaluate(() => { window.fetch = window.__f; });
     await clickTab(page, 'Export');
     await page.click('#csv'); await page.waitForFunction('window.__blob', { timeout: 10000 });
