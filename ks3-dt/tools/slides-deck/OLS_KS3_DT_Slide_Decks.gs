@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-29 from contentVersion 2026-12-29d.
+ * Built 2026-12-29 from contentVersion 2026-12-30a.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -6125,6 +6125,153 @@ var DECKS = {
     ]
    }
   ]
+ },
+ "j3-13": {
+  "id": "j3-13.deck",
+  "lesson": "j3-13",
+  "driveFileId": "",
+  "year": "j3",
+  "theme": {
+   "id": "pearl-street",
+   "name": "Pearl Street",
+   "ground": "#E9F6FF",
+   "panel": "#FFFFFF",
+   "accent": "#B8430B",
+   "accent2": "#0F6E6A",
+   "text": "#17324D",
+   "dim": "#3F5A75",
+   "display": "Nunito",
+   "body": "Nunito"
+  },
+  "deckName": "KS3 DT · J3 Lesson 13 — Film Trailer (Teacher Deck)",
+  "sections": [
+   {
+    "id": "opening",
+    "chunk": "hour-first",
+    "slides": [
+     {
+      "kind": "title",
+      "bg": "title",
+      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+      "heading": "Film Trailer",
+      "sub": "You choose the best clips, put them in order, then add the music and the titles.",
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The Pearl is a small cinema with nobody inside. Pupils throw popcorn to hungry people to bring them to its door. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Today: the film trailer",
+      "bullets": [
+       "A trailer is a short film that makes people want to see a longer one.",
+       "You get lots of clips. You will not need them all.",
+       "You cut it, show it to a crowd, and change it."
+      ],
+      "notes": "WHEN: once most of the class has people in the street.\n\nSAY: The Pearl closes tomorrow if nobody comes tonight. Your trailer has to fill it.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "How the hour runs",
+      "bullets": [
+       "Bring people into the street. Then answer five warm-up questions.",
+       "Learn to cut, then make your own trailer before the doors open.",
+       "Then five more games to play.",
+       "Last, five end questions."
+      ],
+      "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: a big cinema called MegaMax is across the street, and it wants your crowd. If you are stuck, click Stuck? Show me. It shows you what to do."
+     }
+    ]
+   },
+   {
+    "id": "parts",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Pick, then cut",
+      "bullets": [
+       "Every clip gives people a feeling. Which one do they want?",
+       "Look for the dull bit at the start or the end.",
+       "Stop before the big moment, so people want more."
+      ],
+      "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are putting clips on the big screen for people in the street.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: read the feeling the person is asking for. Then look at the faces in the clips.\n\nTHE EXAMPLE: say it aloud. Somebody carries a very tall cake across a room, and trips. If the clip stops there, everybody wants to know what happened to the cake.",
+      "shot": "pearl-street"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Put it together",
+      "bullets": [
+       "Try four clips in one order. Watch who jumps.",
+       "Now swap two of them and watch again.",
+       "What will somebody who cannot hear need?"
+      ],
+      "notes": "WHERE THE CLASS IS: pupils are trying to scare Big Dez, cutting to a tune, or writing words for the cat and the dog.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: you do not need new clips. Change the order and look at Dez’s face.\n\nTHE EXAMPLE: ask the class. A door opens. A boy laughs. A cake falls. What story is that? Now start with the cake. Take two answers. Do not say what the order does, because an end question asks about this.",
+      "shot": "pearl-dez"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Fast and easy to read",
+      "bullets": [
+       "On a moving bus you get a second or two to read.",
+       "Big words. Few words. Nothing on top of them.",
+       "Whose clip is it? Put the name on."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils are keeping Button safe inside the film, making a poster, or putting names back on clips that MegaMax copied.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: read your poster the way somebody on a bus would. Can you read all of it before it goes past?\n\nTHE EXAMPLE: hold up a book cover for one second and put it down. Ask what the class could read.",
+      "shot": "pearl-poster"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Cut your trailer",
+      "bullets": [
+       "Who is it for? Pick clips for those people.",
+       "Test it. When does somebody leave?",
+       "Change that clip, then test it again."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils are cutting their own trailer before the doors open.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: a test costs nothing. Test early, fix one thing, and test again.\n\nTHE EXAMPLE: draw five boxes in a row on the board, with the third box twice as wide. Say: three people left during this one. Ask what the class would try. Take two answers.",
+      "shot": "pearl-trailer"
+     }
+    ]
+   },
+   {
+    "id": "more",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "More to try",
+      "bullets": [
+       "Keep a dance going, or put names on clips, for as long as you can.",
+       "Scare Big Dez again with new clips.",
+       "Mix both films to make a trailer for a film that does not exist."
+      ],
+      "notes": "WHERE THE CLASS IS: the trailer is finished. Quick pupils get here after about 30 minutes. Careful pupils have about ten minutes here.\n\nSAY: choose any game from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try the film that never was. You can use every clip from both films.",
+      "shot": "pearl-more"
+     }
+    ]
+   },
+   {
+    "id": "close",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "closer",
+      "bg": "closer",
+      "heading": "Before the bell",
+      "sub": "Click Go to the end questions.",
+      "bullets": [
+       "Five questions about what you did today.",
+       "Then say how it went and if you enjoyed it."
+      ],
+      "notes": "WHEN: ten minutes before the bell.\n\nSAY: everyone, click Go to the end questions now. It is at the top of your screen.\n\nIF THERE IS TIME: play two trailers on the board from the Live tab in the teacher tools. Ask the two pupils first. Ask the class who each trailer was for.\n\nNEXT TIME: they use these skills in a bigger job for a client."
+     }
+    ]
+   }
+  ]
  }
 };
 var CONSENT = {
@@ -6812,6 +6959,7 @@ function createJ3Lesson9Deck() { return createDeck_('j3-09'); }
 function createJ3Lesson10Deck() { return createDeck_('j3-10'); }
 function createJ3Lesson11Deck() { return createDeck_('j3-11'); }
 function createJ3Lesson12Deck() { return createDeck_('j3-12'); }
+function createJ3Lesson13Deck() { return createDeck_('j3-13'); }
 
 function rebuildLesson1Deck() { return rebuildDeck_('j1-01'); }
 function rebuildLesson2Deck() { return rebuildDeck_('j1-02'); }
@@ -6845,6 +6993,7 @@ function rebuildJ3Lesson9Deck() { return rebuildDeck_('j3-09'); }
 function rebuildJ3Lesson10Deck() { return rebuildDeck_('j3-10'); }
 function rebuildJ3Lesson11Deck() { return rebuildDeck_('j3-11'); }
 function rebuildJ3Lesson12Deck() { return rebuildDeck_('j3-12'); }
+function rebuildJ3Lesson13Deck() { return rebuildDeck_('j3-13'); }
 
 /* ===================== the proofs (DFM 225b, standing) ====================
    A deck is never handed over on the strength of the code that built it. Slide
@@ -6958,6 +7107,7 @@ function exportJ3Lesson9Proofs() { return exportDeckProofs_('j3-09'); }
 function exportJ3Lesson10Proofs() { return exportDeckProofs_('j3-10'); }
 function exportJ3Lesson11Proofs() { return exportDeckProofs_('j3-11'); }
 function exportJ3Lesson12Proofs() { return exportDeckProofs_('j3-12'); }
+function exportJ3Lesson13Proofs() { return exportDeckProofs_('j3-13'); }
 
 /* EVERY PROOF SET IN ONE RUN, and the list is DERIVED from the deck data rather
    than typed. It used to be a hardcoded array of five, which was true on the day

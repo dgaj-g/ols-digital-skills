@@ -11,7 +11,7 @@ function bg(n){S.bg=n;Clay.set(n);Clay.look(0);}
 async function ease(ms,f){var t=0;while(t<1){t=Math.min(1,t+S.dt*1000/ms);f(t*t*(3-2*t));await new Promise(requestAnimationFrame);}}
 function out(k){S.left=S.left.filter(function(q){return q!==k;});S.gulp.has(S.left);S.gulp.fade('Pip',0);}
 async function giggle(n){FX.laugh(n);for(var i=0;i<n;i++){S.gulp.set({k:.9,o:.95,l:.4});await wait(80);S.gulp.set({k:1.04,o:.8});await wait(80);}S.gulp.set({k:1,o:.2,l:0});}
-function lost(why,again){clockOff();FX.no();endPose();snap(0);return row([{t:again||'Try again',v:1,g:1}],why);}
+function lost(why,again){clockOff();FX.no();endPose();snap(0);strip(0);return row([{t:again||'Try again',v:1,g:1}],why);}
 function ringAt(x,y,r,c,f,d){dot(PX(x,y),r*U,f,c,d);}
 
 var SC={};

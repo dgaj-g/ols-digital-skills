@@ -325,6 +325,14 @@
    ],
    "seconds": 900
   },
+  "j3l13-save": {
+   "when": [
+    "pearl",
+    "j3-13",
+    "shared"
+   ],
+   "seconds": 900
+  },
   "j3l12-save": {
    "when": [
     "gulp",
@@ -548,6 +556,9 @@
    "seconds": 120
   },
   "outbreak/helpcheck": {
+   "seconds": 1500
+  },
+  "pearl/helpcheck": {
    "seconds": 1500
   },
   "gulp/helpcheck": {
