@@ -521,6 +521,10 @@
    ],
    "seconds": 90
   },
+  "film-escape": {
+   "when": "shared",
+   "seconds": 20
+  },
   "live-tab": {
    "when": [
     "content",

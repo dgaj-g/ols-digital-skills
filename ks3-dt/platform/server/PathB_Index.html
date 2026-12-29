@@ -23095,10 +23095,11 @@ window.OLS_TRANSPORT = {
     back.style.cssText = 'position:fixed;inset:0;z-index:9000;background:rgba(16,18,40,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px';
     back.innerHTML = '<iframe title="Film by ' + App.esc(f.name) + '" allow="autoplay" style="border:0;border-radius:14px;background:#fff;width:min(100%,1366px);height:min(80vh,560px)"></iframe>' +
       '<button type="button" class="primary-btn">Close the film</button>';
-    function shut() { back.remove(); document.removeEventListener('keydown', esc1); }
-    function esc1(e) { if (e.key === 'Escape') shut(); }
+    function shut() { back.remove(); window.removeEventListener('keydown', esc1, true); }
+    /* caught first, on the way down, so Escape closes the film and not the staff panel behind it as well */
+    function esc1(e) { if (e.key === 'Escape') { e.stopImmediatePropagation(); shut(); } }
     back.querySelector('button').onclick = shut;
-    document.addEventListener('keydown', esc1);
+    window.addEventListener('keydown', esc1, true);
     document.body.appendChild(back);
     back.querySelector('iframe').src = App.asset(filmsLensPage) + '#film=' + encodeURIComponent(f.film);
     back.querySelector('button').focus();
