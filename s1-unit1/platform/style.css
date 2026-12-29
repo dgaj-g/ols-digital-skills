@@ -44,6 +44,7 @@ header.bar .who{margin-left:auto;font-size:14px;color:#fff3e8}header.bar .staff{
 @keyframes glide{from{width:var(--from,0%)}}
 .work{overflow:auto;padding:22px 26px 60px;flex:1}
 .cols{display:grid;grid-template-columns:minmax(400px,min-content) minmax(360px,1fr);gap:22px;align-items:start} /* v7: a wide table (a database table, a spreadsheet grid) widens its column to its longest words, the card keeps at least 360 px; a figure that fits 400 px stays 400 px */
+.cols.picf{grid-template-columns:minmax(0,1.05fr) minmax(360px,1fr)} /* v25: room to read the words in a paper picture */
 h1{font-family:var(--disp);font-weight:700;font-size:30px;line-height:1.15;margin:0 0 6px;color:var(--plum);letter-spacing:-.005em}
 h1::after{content:"";display:block;width:72px;height:4px;border-radius:99px;margin:10px 0 4px;background:linear-gradient(90deg,#f2b544,#e88a3a,#e0574c,#9a4fc4);transform-origin:left;animation:rule .9s .15s var(--ease) both}
 @keyframes rule{from{transform:scaleX(0)}}
@@ -122,6 +123,7 @@ select:disabled,input[type=text]:disabled,textarea:disabled{color:var(--ink);-we
 .figure{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--lift)}
 .figure h4{margin:0;padding:9px 12px;font-family:var(--disp);font-weight:600;font-size:15px;letter-spacing:.01em;background:#fdf1e3;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 22%,#fff7ee),#fff7ee);border-bottom:1px solid var(--line);color:var(--plum)}
 .figure table{border-collapse:collapse;width:100%;font-size:14px}.figure th{text-align:left;padding:6px 10px;background:#fffaf3;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}.figure td{padding:5px 10px;border-bottom:1px solid #f3e7da}
+.figure.pic img{display:block;width:100%;height:auto;background:#fff;padding:12px} /* v25: a picture from the paper */
 .figure tr:nth-child(odd) td{background:rgba(253,241,227,.55)}
 /* v7: formula answer boxes and spreadsheet grid figures */
 .figure td,.figure th{overflow-wrap:break-word} /* v7: long cells wrap at their spaces */
@@ -174,7 +176,7 @@ table.list{border-collapse:collapse;width:100%;font-size:14px}.list th{text-alig
 /* ---- smaller screens (his question, 27 Sep 2026): the same page in one column; only the layout changes ---- */
 @supports (height:100dvh){.app{height:100dvh}}
 @media (max-width:900px){
-  .cols{grid-template-columns:minmax(0,1fr);gap:14px}
+  .cols,.cols.picf{grid-template-columns:minmax(0,1fr);gap:14px}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){

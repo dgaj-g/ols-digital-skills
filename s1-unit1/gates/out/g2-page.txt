@@ -1,4 +1,4 @@
-G2 render coverage + sit on the harness · 2026-12-28T23:58:39.705Z
+G2 render coverage + sit on the harness · 2026-12-29T01:44:57.058Z
 PASS class made
 PASS Digital Data opened for the class (a new class starts locked, DECISIONS §16)
 PASS sit run PASS (7 s)
@@ -80,8 +80,22 @@ PASS HARDWARE PHONE 390x844 · page marks = judge marks on all 60 questions
 PASS HARDWARE PHONE 390x844 · total line
 PASS HARDWARE PHONE 390x844 · MARKS# hash matches node
 INFO HARDWARE PHONE 390x844 · round 1 · 24 of 108 marks · MARKS# ab516404 · 40 sit checks passed
+PASS networks opened for the class
+PASS NETWORKS the sit played Network technologies
+PASS NETWORKS · sit run PASS (7 s)
+PASS NETWORKS · no console errors or failed requests
+PASS NETWORKS · page marks = judge marks on all 67 questions
+PASS NETWORKS · total line
+PASS NETWORKS · MARKS# hash matches node
+INFO NETWORKS · round 1 · 37 of 144 marks · MARKS# a0aaa44a · 40 sit checks passed
+PASS NETWORKS PHONE 390x844 · sit run PASS (6 s)
+PASS NETWORKS PHONE 390x844 · no console errors or failed requests
+PASS NETWORKS PHONE 390x844 · page marks = judge marks on all 67 questions
+PASS NETWORKS PHONE 390x844 · total line
+PASS NETWORKS PHONE 390x844 · MARKS# hash matches node
+INFO NETWORKS PHONE 390x844 · round 1 · 37 of 144 marks · MARKS# a0aaa44a · 40 sit checks passed
 PASS CONTROL formula boxes in serif: sit reports the formula-box check failing
 PASS CONTROL formula hint hidden: sit reports the hint check failing
 PASS CONTROL a 1400 px grid table on a phone: sit reports layout failures on the figure
 INFO v7 controls: 26 serif-box fails, 17 hidden-hint fails, 86 grid layout fails
-GREEN · 74 pass · 0 fail
+GREEN · 86 pass · 0 fail

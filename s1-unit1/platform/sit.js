@@ -49,7 +49,8 @@ var Sit = (function () {
   function rendered(v) { // every part the question asks about is on screen
     var miss = [], qt = $("#qcard > .qtext");
     if (v.q && !(qt && qt.textContent === v.q)) miss.push("wording");
-    if (v.figure && !($(".figure table") && $(".figure table").offsetHeight)) miss.push("figure");
+    if (v.figure && v.figure.img) { var im = $(".figure.pic img"); if (!(im && im.complete && im.naturalWidth && im.offsetHeight && im.alt)) miss.push("picture"); } // v25
+    else if (v.figure && !($(".figure table") && $(".figure table").offsetHeight)) miss.push("figure");
     if (v.form === "pairs") { var sels = all("select[data-k]"); if (sels.length !== v.left.length) miss.push("pairs"); sels.forEach(function (s) { if (s.options.length !== v.right.length + 1) miss.push("spare"); }); }
     if (v.form === "gaps" && all("[data-k]").length !== v.gapCount) miss.push("gaps");
     if (v.form === "type") v.items.forEach(function (it, k) { if (it.label && !all(".item label")[k]) miss.push("label " + k); });
@@ -61,7 +62,7 @@ var Sit = (function () {
       var hn = $("#qcard .hint");
       if (v.form === "type" && !(hn && hn.offsetHeight && hn.textContent === (v.items.some(function (it) { return it.formula && !it.ref; }) ? S.formulaHint : v.items.some(function (it) { return it.ref === "range"; }) ? S.rangeHint : S.refHint))) { FX.bad++; ok("formula hint shows " + v.id, false, hn ? "hidden or wrong words" : "no hint line"); }
     }
-    if (v.figure && v.figure.head[0] === "") {
+    if (v.figure && v.figure.head && v.figure.head[0] === "") {
       GX.n++; var rn = all(".figure.grid th.rn").filter(function (x) { return x.offsetWidth; });
       if (rn.length !== v.figure.rows.length || rn.some(function (x, k) { return x.textContent !== String(v.figure.rows[k][0]); })) { GX.bad++; ok("grid figure shows its row numbers " + v.id, false, rn.length + " of " + v.figure.rows.length); }
     }
@@ -74,6 +75,7 @@ var Sit = (function () {
     TID = "digital-data";
   function foot() { var b = $('[data-open="' + TID + '"]'), t = b && b.closest(".topic"); return (t && t.querySelector(".exl")) || {}; } // v11: the exam round line sits under the tile's activities line
   function sts() { var a = []; for (var i = 1; i <= K; i++) a.push(i); return a; }
+  async function picReady() { for (var i = 0; i < 80; i++) { var im = $(".figure.pic img"); if (!im || (im.complete && im.naturalWidth)) return; await wait(100); } } // v25: a paper picture has loaded before it is checked
   function answerOne() { // fills the question on screen the way a pupil would, then presses Check (or I don't know)
     var c = cur(), v = c.v, a = SitPolicy.answer(v, email + "|" + n), miss = rendered(v);
     if (miss.length) ok("rendered " + c.qid, false, miss.join(","));
@@ -96,10 +98,10 @@ var Sit = (function () {
     var b = $('button[data-st="' + st + '"]');
     ok("stage " + st + " button", b && b.textContent === S.start, b && b.textContent);
     b.click();
-    return until(function () { return cur().screen === "question" && cur().st === st; }, 30000, "stage " + st).then(function loop() {
+    return until(function () { return cur().screen === "question" && cur().st === st; }, 30000, "stage " + st).then(async function loop() {
       if (cur().screen !== "question") return;
       var c = cur(); G++;
-      answerOne();
+      await picReady(); answerOne();
       return until(function () { return $("#after .result") && cur().r; }, 45000, "marks " + c.qid).then(function () {
         var r = cur().r; MARKS[c.qid] = r.marks;
         var want = T.fmt(S.got, { m: r.marks, x: r.max, w: r.max === 1 ? S.mark : S.marks });

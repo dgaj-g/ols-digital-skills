@@ -1,0 +1,44 @@
+SIT PASS started · s1u1-f81228987e-0223849f
+SIT PASS fresh record · round 1
+SIT PASS home line · Round 1 · not started
+SIT PASS topic networks is Network technologies · networks
+SIT PASS stage 1 button · Start
+SIT PASS stage 1 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 2 button · Start
+SIT PASS reload shows Carry on · Carry on
+SIT PASS reload lands on question 6 · Stage 2 of 5 · The internet, the web, the IoT and intranets · Question 6 of 12
+SIT PASS stage 2 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 3 button · Start
+SIT PASS stage 3 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 4 button · Start
+SIT PASS stage 4 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 5 button · Start
+SIT PASS stage 5 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS 67 questions answered · 67
+SIT PASS summary total · You scored 37 of 144 marks (26%)
+SIT PASS summary flagged · 9 of 9
+SIT PASS flagged rows name the question · What is a Local Area Network? | Pick three examples of the Internet of Things. | What do the letters IoT stand for? | Write the term that matches this definition: “A short-range wireless technology which … | Which term matches this definition? “Communicates using radio frequencies” | Match each network resource to its job. (Not all jobs will be used.) | Describe the functions of the following network resources: a switch and a router. | The diagram shows the network topology used by an organisation. Identify one … | Decide whether each statement describes a bus, a star or a ring network.
+TOTAL 37 of 144
+SIT PASS all marked questions restore · 67 seen
+SIT PASS look back ends with Back to the topic · every button right
+SIT PASS home line done · Round 1 · done · 37 of 144 marks
+SIT PASS repeat mark keeps the first · repeat true · 0 vs 0
+SIT PASS teacher opens round 2 · 2
+SIT PASS round 1 kept · 37 vs 37
+SIT PASS round 2 current
+SIT PASS home line round 2 · Round 2 open · not started
+SIT PASS round 2 new order
+SIT PASS no page errors
+MARKS NW1-01:2,NW1-02:0,NW1-03:0,NW1-04:0,NW1-05:0,NW1-06:0,NW1-07:2,NW1-08:0,NW1-N1:2,NW1-N2:0,NW1-N3:0,NW1-N4:0,NW2-01:0,NW2-02:0,NW2-03:1,NW2-04:0,NW2-05:0,NW2-06:1,NW2-N1:1,NW2-N2:0,NW2-N3:0,NW2-N4:1,NW2-N5:0,NW2-N6:2,NW3-01:1,NW3-02:0,NW3-03:0,NW3-04:0,NW3-05:0,NW3-06:0,NW3-07:0,NW3-N1:1,NW3-N2:2,NW3-N3:1,NW3-N4:0,NW3-N5:0,NW3-N6:0,NW4-01:1,NW4-02:2,NW4-03:1,NW4-04:0,NW4-05:0,NW4-06:0,NW4-N1:1,NW4-N2:0,NW4-N3:0,NW4-N4:1,NW4-N5:0,NW4-N6:0,NW5-01:0,NW5-02:1,NW5-03:0,NW5-04:0,NW5-05:2,NW5-06:1,NW5-07:1,NW5-08:0,NW5-09:1,NW5-10:2,NW5-11:0,NW5-12:0,NW5-13:0,NW5-14:1,NW5-15:2,NW5-N1:2,NW5-N2:1,NW5-N3:0
+MARKS# a0aaa44a · 67 questions · flags 9
+SIT RESULT PASS

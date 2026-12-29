@@ -11,7 +11,7 @@
  * repeats a long chosen answer under its list, and must fail on both.
  * SOFTWARE (v6): the same sit on the Software topic at desktop and phone width; three controls must fail: answer options forced
  * onto one line on a phone, a drop-down held narrower than its chosen words, the answer-first line kept after answering, and a missed answer in smaller type.
- * DATABASES, SPREADSHEETS (v7) and HARDWARE (v24): the same sit on each at desktop and phone width (summary g2-summary-<topic>.png, lines
+ * DATABASES, SPREADSHEETS (v7), HARDWARE (v24) and NETWORKS (v25): the same sit on each at desktop and phone width (summary g2-summary-<topic>.png, lines
  * g2-sit-lines-<topic>.txt); every formula item shows the hint and a monospace box, every grid figure its row numbers.
  * Controls that must fail: formula boxes in serif, the hint hidden, a grid table forced to 1400 px on a phone with its scroll box opened up.
  * Run: node s1-unit1/gates/g2-page.js  (exit 0 = GREEN). Output: gates/out/g2-page.txt, gates/out/g2-summary.png */
@@ -29,6 +29,7 @@ const BANK_SW = vm.runInNewContext(fs.readFileSync(path.join(DESIGN, 'content', 
 const BANK_DB = vm.runInNewContext(fs.readFileSync(path.join(DESIGN, 'content', 'bank_databases.js'), 'utf8') + '\n;BANK_DATABASES', {}); // v7
 const BANK_SS = vm.runInNewContext(fs.readFileSync(path.join(DESIGN, 'content', 'bank_spreadsheets.js'), 'utf8') + '\n;BANK_SPREADSHEETS', {});
 const BANK_HW = vm.runInNewContext(fs.readFileSync(path.join(DESIGN, 'content', 'bank_hardware.js'), 'utf8') + '\n;BANK_HARDWARE', {}); // v24
+const BANK_NW = vm.runInNewContext(fs.readFileSync(path.join(DESIGN, 'content', 'bank_networks.js'), 'utf8') + '\n;BANK_NETWORKS', {}); // v25
 const Policy = require(path.join(ROOT, 'platform', 'sitpolicy.js'));
 const log = [], res = { pass: 0, fail: 0 };
 function check(name, good, detail) { good ? res.pass++ : res.fail++; log.push((good ? 'PASS ' : 'FAIL ') + name + (detail != null && !good ? ' · ' + detail : '')); }
@@ -130,8 +131,8 @@ function sitChecks(R, user, tag, bank) {
     const wkl = WH.out.lines.filter((l) => /marked answers all one size/.test(l));
     check('CONTROL a missed answer drawn in smaller type (same sit): sit reports it', wkl.length > 0, 'lines ' + wkl.length);
     // ---- v7: Databases and Spreadsheets, the same sit as Software at desktop and phone width
-    const TITLES = { databases: 'Database applications', spreadsheets: 'Spreadsheet applications', hardware: 'Computer hardware' };
-    for (const [id, B] of [['databases', BANK_DB], ['spreadsheets', BANK_SS], ['hardware', BANK_HW]]) {
+    const TITLES = { databases: 'Database applications', spreadsheets: 'Spreadsheet applications', hardware: 'Computer hardware', networks: 'Network technologies' };
+    for (const [id, B] of [['databases', BANK_DB], ['spreadsheets', BANK_SS], ['hardware', BANK_HW], ['networks', BANK_NW]]) {
       const o7 = await api('apiStaff', { op: 'setTopic', cls: '11a-dt', topic: id, open: true }, OWNER);
       check(id + ' opened for the class', o7.ok && o7.open === true, JSON.stringify(o7));
       const D = await sit(browser, OWNER, '11a-dt', false, null, id);

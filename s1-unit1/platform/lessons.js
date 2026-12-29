@@ -4,7 +4,7 @@
  * The same object is inlined into the page and put at the top of Code.gs, so the server checks every id against it.
  * An activity id is never reused for another activity: the scores are kept under it.
  * v13 (11 Nov 2026), HIS RULING: only the activity sets made with him for the new course are listed (Software HQ, Databases HQ,
- * Spreadsheets HQ; Digital Data HQ added 19 Nov 2026, v21; Computer Hardware HQ added 28 Dec 2026, v24). A new topic's HQ set is added here when he has it made. The older activities were taken off; their ids
+ * Spreadsheets HQ; Digital Data HQ added 19 Nov 2026, v21; Computer Hardware HQ added 28 Dec 2026, v24; Network Technologies HQ added 29 Dec 2026, v25). A new topic's HQ set is added here when he has it made. The older activities were taken off; their ids
  * are RETIRED and must never be given to a new activity, because pupils' old scores are still kept under them:
  * dh1-dh6 ns1-ns4 sw6 db6-db11 hw1 nt1-nt5 cy1-cy4 cl1-cl2 et1-et2 lg1-lg3 ap1-ap4 em1-em3. */
 var S1L = {
@@ -77,7 +77,7 @@ var S1L = {
         "Charts, modelling, print areas and macros"
       ] },
     { id: "hardware", spec: "1.5", title: "Computer hardware",
-      decks: [{ id: "hw", title: "Computer hardware", n: 77, steps: {"2":5,"5":2,"6":4,"7":4,"8":6,"9":3,"10":1,"11":3,"12":3,"13":3,"14":5,"15":4,"16":4,"17":6,"18":6,"19":2,"20":3,"21":2,"22":1,"23":2,"26":3,"27":5,"28":4,"29":3,"30":3,"31":6,"32":2,"33":3,"35":4,"36":3,"37":4,"38":5,"39":6,"40":1,"41":2,"42":1,"43":3,"45":4,"46":5,"47":5,"48":5,"49":5,"50":5,"51":5,"52":5,"53":5,"54":6,"55":2,"56":1,"57":2,"58":2,"61":4,"62":5,"63":5,"64":4,"65":5,"66":6,"67":6,"68":3,"69":3,"70":1,"72":4,"73":6} }],
+      decks: [{ id: "hw", title: "Computer hardware", n: 87, steps: { "2": 5, "5": 2, "6": 4, "7": 4, "8": 6, "9": 3, "10": 1, "11": 3, "12": 3, "13": 3, "14": 5, "15": 4, "16": 4, "17": 6, "18": 6, "19": 2, "20": 3, "21": 2, "22": 1, "23": 2, "25": 10, "26": 6, "27": 4, "28": 4, "30": 3, "31": 5, "32": 4, "33": 3, "34": 3, "35": 6, "36": 2, "37": 3, "39": 4, "40": 3, "41": 4, "42": 5, "43": 6, "44": 1, "45": 2, "46": 1, "47": 3, "49": 4, "50": 5, "51": 5, "52": 5, "53": 5, "54": 5, "55": 5, "56": 5, "57": 5, "58": 6, "59": 2, "60": 1, "61": 2, "62": 2, "64": 4, "65": 3, "67": 4, "68": 5, "69": 5, "70": 4, "71": 5, "72": 6, "73": 6, "74": 3, "75": 3, "76": 1, "78": 10, "79": 4, "80": 4, "81": 6, "84": 10, "85": 9 } }],
       acts: [
         { id: "ch1", title: "Name Detective", path: "computer_hardware_hq/activity1.html", scored: true },
         { id: "ch2", title: "Speed Lab", path: "computer_hardware_hq/activity2.html", scored: true },
@@ -94,8 +94,14 @@ var S1L = {
         "Finding what I need in the notes booklet"
       ] },
     { id: "networks", spec: "1.6", title: "Network technologies",
-      decks: [],
-      acts: [],
+      decks: [{ id: "nw", title: "Network technologies", n: 88, steps: { "2": 5, "5": 4, "6": 4, "7": 4, "8": 5, "9": 5, "10": 6, "11": 3, "12": 2, "14": 3, "15": 5, "16": 5, "17": 6, "18": 5, "19": 6, "20": 4, "21": 3, "22": 3, "24": 5, "25": 5, "26": 5, "27": 5, "28": 5, "29": 4, "30": 6, "31": 4, "32": 2, "33": 3, "35": 6, "36": 5, "37": 2, "39": 6, "40": 5, "41": 5, "42": 5, "43": 5, "44": 5, "45": 7, "46": 5, "47": 6, "48": 2, "49": 2, "50": 4, "52": 4, "53": 4, "55": 4, "56": 3, "57": 5, "58": 3, "59": 5, "60": 3, "61": 5, "62": 4, "63": 3, "64": 3, "65": 6, "66": 3, "67": 3, "68": 2, "69": 2, "70": 2, "71": 1, "72": 2, "74": 3, "75": 8, "77": 5, "78": 3, "79": 3, "80": 3, "81": 4, "82": 6, "85": 10, "86": 10 } }],
+      acts: [
+        { id: "nk1", title: "Group Chat", path: "network_technologies_hq/activity1.html", scored: true },
+        { id: "nk2", title: "Right Connection", path: "network_technologies_hq/activity2.html", scored: true },
+        { id: "nk3", title: "Sort the Traffic", path: "network_technologies_hq/activity3.html", scored: true },
+        { id: "nk4", title: "Cut the Cable", path: "network_technologies_hq/activity4.html", scored: true },
+        { id: "nk5", title: "The Pitch", path: "network_technologies_hq/activity5.html", scored: true }
+      ],
       parts: [
         "LANs and WANs",
         "The World Wide Web, the Internet of Things and intranets",

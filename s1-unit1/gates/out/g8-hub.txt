@@ -1,8 +1,8 @@
-PASS coverage: all 25 activities exist, load s1_platform/bridge.js and call OLSBridge
-PASS coverage: all 5 slide sets have exactly their n pictures (384 slides)
-INFO topics with no slide set: Network technologies, Cyberspace, network security and data transfer, Cloud computing, Ethical, legal and environmental impact
+PASS coverage: all 30 activities exist, load s1_platform/bridge.js and call OLSBridge
+FAIL coverage: all 6 slide sets have exactly their n pictures (472 slides) · nw has 0 of 88
+INFO topics with no slide set: Cyberspace, network security and data transfer, Cloud computing, Ethical, legal and environmental impact
 PASS CONTROL a catalogue entry for a missing activity is caught
-PASS HQ only (v13): the platform lists 25 activities, exactly the HQ sets of digital-data, software, databases, spreadsheets, hardware, titled as their pages, no retired id, none for any other topic
+FAIL HQ only (v13): the platform lists 30 activities, exactly the HQ sets of digital-data, software, databases, spreadsheets, hardware, networks, titled as their pages, no retired id, none for any other topic · 
 PASS CONTROL Database Showdown put back on Database applications is caught
 PASS CONTROL Data Detective put back on Digital data is caught
 PASS CONTROL an HQ set one short (Ski Trip left off Spreadsheet applications) is caught
@@ -68,5 +68,5 @@ PASS CONTROL with the server's record wiped, the resume check fails (it reads th
 PASS last slide with clicks: Next stays "Next" with the more line until the last click, then reads "Back to the topic" and goes back to the topic
 PASS CONTROL with the click steps taken out of the page, the reveal walk fails
 PASS CONTROL a bridge with no "back" message leaves the pupil on the old HQ inside the frame (the back check fails)
-PASS no console errors or failed requests on the page, its slides or the bridge
-GREEN · 70 pass · 0 fail
+FAIL no console errors or failed requests on the page, its slides or the bridge · pageerror: await is only valid in async functions and the top level bodies of modules | pageerror: await is only valid in async functions and the top level bodies of modules | pageerror: await is only valid in async functions and the top level bodies of modules | pageerror: await is only valid in async functions and the top level bodies of modules | pageerror: await is only valid in async functions and the top level bodies of modules
+RED · 67 pass · 3 fail
