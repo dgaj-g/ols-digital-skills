@@ -25,13 +25,14 @@
 | 19 Nov 2026 21:04 | 21 | cfbf6c2392-62b8454a | v21 S1 Unit 1 cfbf6c2392-62b8454a Digital data slides + HQ activities | his ask: Digital data had no slide set and no activities. One 93-slide set for the whole topic (click reveals) and the Digital Data HQ set of five activities (dd1 to dd5); g7 slide-f-bad expectation brought in line with v20 |
 | 22 Nov 2026 12:30 | 22 | a0d9725295-291f2a43 | v22 S1 Unit 1 a0d9725295-291f2a43 Digital data binary intro slide + 4 MB photo | his ask: slide 2 said one phone photo is about 34 MB, which would stick with a new pupil; it now says about 4 MB (34 MB stays only on slide 31, before the phone shrinks it). His ask: slide 10 threw pupils into switches with no introduction; a new slide 10 "Off or on, 0 or 1" (4 click reveals) comes first and the old slide 10 is now 11. Set is 94 slides; saved slide positions after slide 9 shift by one |
 | 22 Nov 2026 13:09 | 23 | ea2ca1ed30-8482509a | v23 S1 Unit 1 ea2ca1ed30-8482509a Digital data 93 slides: one topic evaluation, compression intro + 2 new slides | his ask: (1) the four mid-topic "How did that part go?" slides removed, only the final "How did this topic go?" stays; (2) compression needed the same treatment as binary: new intro slide 77 "Say the same thing in less space", slide 80 "How lossy compression makes a file smaller", slide 81 "Lossy or lossless: which one for the job?"; suitcase line now "fit your clothes into a smaller bag" (was "fit the same holiday into less space", too abstract). Deck 93 slides, 79 with clicks, 231 click pictures (s1 PR 49). Pupils' saved slide positions in Digital data shift. |
+| 28 Dec 2026 23:00 | 24 | d1d0cb6c77-d086309e | v24 S1 Unit 1 d1d0cb6c77-d086309e Computer hardware topic | New topic, Computer hardware (spec 1.5): 77 slides, five games, 60 exam questions (108 marks), topic evaluation. Locked in every class until staff open it. Token seen at the foot of /exec?build in the owner's browser at 23:01. |
 
 - Project: OLS Unit 1 Revision (owner dgartland021@c2ken.net)
 - Script ID: 1yS6ubuXCs4N05yeAESr_TpIaLaaNIIPHOH0XNTPZxXE_M_VOIPonBjvs
 - Deployment ID: AKfycbxI4chI8MnTziXAC3Y-QaMsguiP7nErsAb7JpkOhBNo3s8aMojYPMlCmTgoJ2qhdt6C7w
 - Web app: https://script.google.com/a/macros/c2ken.net/s/AKfycbxI4chI8MnTziXAC3Y-QaMsguiP7nErsAb7JpkOhBNo3s8aMojYPMlCmTgoJ2qhdt6C7w/exec
 - Runs as: the user accessing the web app. Access: anyone within c2ken.net.
-- Ground-truth token in the served page: s1u1-11f21d2131-6f84db94 (version 20; shown only when the link has ?build)
+- Ground-truth token in the served page: s1u1-d1d0cb6c77-d086309e (version 24; shown only when the link has ?build)
 
 ## How a new version goes out
 1. Build: node s1-unit1/tools/build-server.js (the private Code.gs is written to Claude Work/S1 Unit 1 Platform/deploy/, never to this repo).

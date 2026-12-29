@@ -4,7 +4,7 @@
  * The same object is inlined into the page and put at the top of Code.gs, so the server checks every id against it.
  * An activity id is never reused for another activity: the scores are kept under it.
  * v13 (11 Nov 2026), HIS RULING: only the activity sets made with him for the new course are listed (Software HQ, Databases HQ,
- * Spreadsheets HQ; Digital Data HQ added 19 Nov 2026, v21). A new topic's HQ set is added here when he has it made. The older activities were taken off; their ids
+ * Spreadsheets HQ; Digital Data HQ added 19 Nov 2026, v21; Computer Hardware HQ added 28 Dec 2026, v24). A new topic's HQ set is added here when he has it made. The older activities were taken off; their ids
  * are RETIRED and must never be given to a new activity, because pupils' old scores are still kept under them:
  * dh1-dh6 ns1-ns4 sw6 db6-db11 hw1 nt1-nt5 cy1-cy4 cl1-cl2 et1-et2 lg1-lg3 ap1-ap4 em1-em3. */
 var S1L = {
@@ -77,15 +77,21 @@ var S1L = {
         "Charts, modelling, print areas and macros"
       ] },
     { id: "hardware", spec: "1.5", title: "Computer hardware",
-      decks: [],
-      acts: [],
+      decks: [{ id: "hw", title: "Computer hardware", n: 77, steps: {"2":5,"5":2,"6":4,"7":4,"8":6,"9":3,"10":1,"11":3,"12":3,"13":3,"14":5,"15":4,"16":4,"17":6,"18":6,"19":2,"20":3,"21":2,"22":1,"23":2,"26":3,"27":5,"28":4,"29":3,"30":3,"31":6,"32":2,"33":3,"35":4,"36":3,"37":4,"38":5,"39":6,"40":1,"41":2,"42":1,"43":3,"45":4,"46":5,"47":5,"48":5,"49":5,"50":5,"51":5,"52":5,"53":5,"54":6,"55":2,"56":1,"57":2,"58":2,"61":4,"62":5,"63":5,"64":4,"65":5,"66":6,"67":6,"68":3,"69":3,"70":1,"72":4,"73":6} }],
+      acts: [
+        { id: "ch1", title: "Name Detective", path: "computer_hardware_hq/activity1.html", scored: true },
+        { id: "ch2", title: "Speed Lab", path: "computer_hardware_hq/activity2.html", scored: true },
+        { id: "ch3", title: "Power Cut", path: "computer_hardware_hq/activity3.html", scored: true },
+        { id: "ch4", title: "The Tech Shop", path: "computer_hardware_hq/activity4.html", scored: true },
+        { id: "ch5", title: "Storage Rescue", path: "computer_hardware_hq/activity5.html", scored: true }
+      ],
       parts: [
-        "What the CPU does: the ALU, control unit and immediate-access store",
-        "The fetch-execute cycle: PC, MAR, MDR, IAR and ALU",
-        "Clock speed, cache size and number of cores",
-        "Input and output devices: microphone, mouse, digitiser, touch screen, speakers, printers",
-        "Storage: hard disc drive, solid state drive and HD media",
-        "RAM, ROM and cache"
+        "The CPU: fetch, decode, execute, and what each part does",
+        "Clock speed, cache and cores",
+        "RAM, ROM and cache",
+        "Input and output devices, with advantages and disadvantages",
+        "Hard disk, solid state and HD storage media",
+        "Finding what I need in the notes booklet"
       ] },
     { id: "networks", spec: "1.6", title: "Network technologies",
       decks: [],

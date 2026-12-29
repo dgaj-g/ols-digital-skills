@@ -1,8 +1,8 @@
-PASS coverage: all 20 activities exist, load s1_platform/bridge.js and call OLSBridge
-PASS coverage: all 4 slide sets have exactly their n pictures (307 slides)
-INFO topics with no slide set: Computer hardware, Network technologies, Cyberspace, network security and data transfer, Cloud computing, Ethical, legal and environmental impact
+PASS coverage: all 25 activities exist, load s1_platform/bridge.js and call OLSBridge
+PASS coverage: all 5 slide sets have exactly their n pictures (384 slides)
+INFO topics with no slide set: Network technologies, Cyberspace, network security and data transfer, Cloud computing, Ethical, legal and environmental impact
 PASS CONTROL a catalogue entry for a missing activity is caught
-PASS HQ only (v13): the platform lists 20 activities, exactly the HQ sets of digital-data, software, databases, spreadsheets, titled as their pages, no retired id, none for any other topic
+PASS HQ only (v13): the platform lists 25 activities, exactly the HQ sets of digital-data, software, databases, spreadsheets, hardware, titled as their pages, no retired id, none for any other topic
 PASS CONTROL Database Showdown put back on Database applications is caught
 PASS CONTROL Data Detective put back on Digital data is caught
 PASS CONTROL an HQ set one short (Ski Trip left off Spreadsheet applications) is caught
