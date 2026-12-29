@@ -525,6 +525,8 @@ function resetLessonFor_(cls, rsNum, emails) {
     var rsRoomHd = roomHead_(cls, rsId);
     if (emails) {
       emails.forEach(function (e) { shardDel_(roomSBase_(cls, rsId), rsRoomHd.ns, e); });
+      var rsFilmNs = filmMap_(cls, rsId).ns;
+      emails.forEach(function (e) { shardDel_(filmSBase_(cls, rsId), rsFilmNs, e); });
       releasePairs_(cls, rsId, emails);
       return;
     }
@@ -546,6 +548,7 @@ function resetLessonFor_(cls, rsNum, emails) {
     sp_().deleteProperty(pqPKey_(cls, rsId));
     shardDrop_(roomSBase_(cls, rsId), rsRoomHd.ns);
     sp_().deleteProperty(roomKey_(cls, rsId));
+    filmDrop_(cls, rsId);
   });
   return rsCleared;
 }
@@ -2391,6 +2394,48 @@ function roomAuth_(req) {
   if (!readPupil_(cls, email)) return { err: { ok: false, error: 'not-member' } };
   return { email: email, cls: cls, lessonId: lessonId };
 }
+/* === THE FILM STORE (J3 L12, 29 Dec 2026) ===
+   A pupil's finished film (or trailer), as a short packed line of her own
+   poses, so her teacher can play it from the Live tab. Last film wins.
+     film:<cls>:<lessonId>       head    {v:1, ns}
+     films:<cls>:<lessonId>:<i>  shards  {email: {f, t}}
+   No pupil verb reads this store: a pupil can send her own film and nothing
+   else. It keeps the rooms' two rules: refused by name once the whole store is
+   past ROOM_STORE_CEILING, and gone seven days after the newest film. */
+var FILM_CODE_MAX = 1000;
+function filmKey_(cls, lessonId) { return 'film:' + cls + ':' + lessonId; }
+function filmSBase_(cls, lessonId) { return 'films:' + cls + ':' + lessonId; }
+function filmMap_(cls, lessonId) {
+  var h = jget_(sp_(), filmKey_(cls, lessonId), null) || {}, ns = num_(h.ns);
+  return { ns: ns, films: shardMap_(filmSBase_(cls, lessonId), ns) };
+}
+function filmDrop_(cls, lessonId) {
+  shardDrop_(filmSBase_(cls, lessonId), filmMap_(cls, lessonId).ns);
+  sp_().deleteProperty(filmKey_(cls, lessonId));
+}
+/* a film is a small JSON object with a version and a packed string, nothing else */
+function filmShape_(code) {
+  try { var o = JSON.parse(code); return o && o.v === 1 && typeof o.f === 'string' && o.f ? '' : 'not-a-film'; } catch (e) { return 'not-a-film'; }
+}
+function apiFilmPut(req) {
+  req = req || {};
+  var a = roomAuth_(req);
+  if (a.err) return a.err;
+  var code = str_(req.film);
+  if (!code) return { ok: false, error: 'empty' };
+  if (code.length > FILM_CODE_MAX) return { ok: false, error: 'too-big', max: FILM_CODE_MAX, was: code.length };
+  var bad = filmShape_(code);
+  if (bad) return { ok: false, error: bad };
+  if (num_(storeHealth_().bytes) > ROOM_STORE_CEILING) return { ok: false, error: 'store-full' };
+  return withLock_(function () {
+    var m = filmMap_(a.cls, a.lessonId);
+    try {
+      var ns = shardPut_(filmSBase_(a.cls, a.lessonId), m.ns, a.email, { f: code, t: tmin_() });   // shard first, then head
+      jset_(sp_(), filmKey_(a.cls, a.lessonId), { v: 1, ns: num_(ns) });
+    } catch (e) { return STORE_FULL_; }
+    return { ok: true, replaced: m.films[a.email] ? 1 : 0 };
+  });
+}
 function apiRoomPut(req) {
   req = req || {};
   var a = roomAuth_(req);
@@ -2608,7 +2653,7 @@ function apiAdmin(req) {
          were never caught by the p: prefix and survived a deleted class. Now
          that a gallery is a head PLUS shards, leaving them behind would leak
          several KB per lesson against the 500 KB script-wide quota. */
-      ['gal:', 'gals:', 'galr:', 'chat:', 'chats:', 'pair:', 'room:', 'rooms:'].forEach(function (p) {
+      ['gal:', 'gals:', 'galr:', 'chat:', 'chats:', 'pair:', 'room:', 'rooms:', 'film:', 'films:'].forEach(function (p) {
         var pre2 = p + cls + ':';
         Object.keys(props).forEach(function (k) { if (k.indexOf(pre2) === 0) spp.deleteProperty(k); });
       });
@@ -2926,6 +2971,18 @@ function apiAdmin(req) {
     });
     rmOut.sort(function (x, y) { return x.n - y.n; });
     return { ok: true, rooms: rmOut, count: num_(rmOut.length), plays: num_(rmPlays), unreached: num_(rmUnreached) };
+  }
+
+  /* ---------- the films (J3 L12): the teacher's read, with names. Read-only, lock-free. ---------- */
+  if (sub === 'films') {
+    if (!cls) return { ok: false, error: 'unknown-class' };
+    var fmMap = filmMap_(cls, str_(req.lessonId)).films;
+    var fmOut = Object.keys(fmMap).map(function (e) {
+      var fp = readPupil_(cls, e);
+      return { name: str_(fp && fp.n || ''), email: str_(e), film: str_(fmMap[e].f), t: num_(fmMap[e].t) };
+    });
+    fmOut.sort(function (x, y) { return x.name < y.name ? -1 : x.name > y.name ? 1 : 0; });
+    return { ok: true, films: fmOut, count: num_(fmOut.length) };
   }
 
   /* ---------- pairing lens (section 12): live queue / pairs / laggards ---------- */
@@ -3443,6 +3500,15 @@ function archiveSweep_() {
       meta.roomRows = num_(meta.roomRows) + roomRows.length;
       dropRooms();
     });
+    /* ---------- the films (J3 L12): same 7-day horizon, nothing archived ---------- */
+    Object.keys(allProps).forEach(function (k) {
+      if (k.indexOf('film:') !== 0) return;
+      var parts4 = k.split(':');
+      var fCls = str_(parts4[1]), fLesson = parts4.slice(2).join(':');
+      var fAll = filmMap_(fCls, fLesson).films, newest5 = 0;
+      Object.keys(fAll).forEach(function (e) { if (num_(fAll[e].t) > newest5) newest5 = num_(fAll[e].t); });
+      if (newest5 <= chatCutoff) filmDrop_(fCls, fLesson);
+    });
     /* Orphan pass: a shard whose head never landed (a crash between the two
        writes) would otherwise sit in the store forever, and the store-wide
        500 KB quota is the thing this whole sweep exists to protect. A shard is
@@ -3452,6 +3518,7 @@ function archiveSweep_() {
       if (k.indexOf('gals:') === 0 || k.indexOf('galr:') === 0) pre = 'gal:';
       else if (k.indexOf('chats:') === 0) pre = 'chat:';
       else if (k.indexOf('rooms:') === 0) pre = 'room:';
+      else if (k.indexOf('films:') === 0) pre = 'film:';
       else return;
       var rest = k.slice(k.indexOf(':') + 1);          // <cls>:<lessonId>:<i>
       var cut = rest.lastIndexOf(':');

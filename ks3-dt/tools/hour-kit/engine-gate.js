@@ -1,6 +1,6 @@
 /* ENGINE GATE (V117, J1 L7; V118 adds J2 L7 Chart Crimes): the platform's Engines.hour talks to a kit lesson page correctly.
    Loads platform/engines.js into a blank headless page with a small App stub, mounts Engines.hour
-   with the j1-07 config, then the j2-07, j3-08, j1-08, j2-08, j3-09, j1-09, j2-09, j3-10, j1-10, j2-10 and j3-11 configs, posts messages FROM the frame, and checks what the engine did.
+   with the j1-07 config, then the j2-07, j3-08, j1-08, j2-08, j3-09, j1-09, j2-09, j3-10, j1-10, j2-10, j3-11 and j3-12 configs, posts messages FROM the frame, and checks what the engine did.
    Controls (each must FAIL): engines.js with Engines.hour cut out; an engine that ignores the lesson filter; an engine that never carries, and one that waits for ever (the carry tests).
    Also checks staff.js counts the enjoy answers for 'hour' chunks.
    Run: NODE_PATH=$(npm root -g) node ks3-dt/tools/hour-kit/engine-gate.js */
@@ -20,7 +20,8 @@ const CFGS = [{ page: 'assets/switches/hour.html', key: 'switches', lesson: 'j1-
               { page: 'assets/client/hour.html', key: 'client', lesson: 'j3-10' },
               { page: 'assets/packet/hour.html', key: 'packet', lesson: 'j1-10' },
               { page: 'assets/outbreak/hour.html', key: 'outbreak', lesson: 'j2-10' },
-              { page: 'assets/proto/hour.html', key: 'proto', lesson: 'j3-11' }];
+              { page: 'assets/proto/hour.html', key: 'proto', lesson: 'j3-11' },
+              { page: 'assets/gulp/hour.html', key: 'gulp', lesson: 'j3-12' }];
 
 function cutHour(src) {
   const a = src.indexOf('  Engines.hour = {');
@@ -132,9 +133,36 @@ async function carryTests(browser) {
   return bad;
 }
 
+/* FILM (Version 139, J3 L12): a page may send its pupil's finished film, for her teacher to play from the Live tab.
+   It is sent once, with the lesson's own id; sent again once if the first call is lost; and never in review, never when too long, never by a lesson with no film setting. */
+async function filmCase(browser, src, kind) {
+  const page = await browser.newPage();
+  await page.setContent('<!doctype html><html><body><div id="host"></div></body></html>');
+  await page.evaluate(() => { window.App = { esc: String, state: { email: 'test.pupil@example.org', draft: {} }, asset: () => 'about:blank', submitExit: () => {} }; });
+  await page.addScriptTag({ content: src });
+  const r = await page.evaluate(async kind => {
+    const real = window.setTimeout.bind(window), calls = [], wait = ms => new Promise(z => real(z, ms));
+    window.setTimeout = (f, ms, ...a) => real(f, ms === 6000 ? 60 : ms, ...a);   /* the 6 second wait, made short */
+    const cfg = { page: 'assets/gulp/hour.html', key: 'gulp', lesson: 'j3-12' }; if (kind !== 'nofilm') cfg.film = { page: 'x', title: 'Finished films' };
+    Engines.hour.mount(document.getElementById('host'), { id: 'hour', engine: 'hour', title: 'x', config: cfg }, { review: kind === 'review', lesson: { id: 'j3-12' }, lessonEntry: { num: 12 }, saveEvent: () => {}, next: () => {},
+      call: (n, p) => { calls.push([n, p]); return kind === 'lost' ? Promise.reject(new Error('lost')) : Promise.resolve({ ok: true, replaced: 0 }); } });
+    await wait(120); const fr = document.querySelector('#host iframe');
+    fr.contentWindow.eval('parent.postMessage(' + JSON.stringify({ hour: 1, lesson: 'j3-12', type: 'film', film: kind === 'long' ? 'f'.repeat(1001) : '{"v":1}' }) + ', "*")'); await wait(400); return calls;
+  }, kind); await page.close(); return r;
+}
+const FILM_OK = { sent: c => c.length === 1 && c[0][0] === 'filmPut' && c[0][1].lessonId === 'j3-12' && c[0][1].film === '{"v":1}', lost: c => c.length === 2, review: c => c.length === 0, long: c => c.length === 0, nofilm: c => c.length === 0 };
+async function filmTests(browser) {
+  let bad = 0; const say = (p, t, r) => { console.log((p ? 'PASS  ' : 'FAIL  ') + 'j3-12 film ' + t + (p ? '' : ' ' + JSON.stringify(r).slice(0, 200))); if (!p) bad++; };
+  const once = SRC.replace('sendFilm(m.film, 1);', 'sendFilm(m.film, 0);'), always = SRC.replace("m.type === 'film' && cfg.film && !ctx.review &&", "m.type === 'film' &&");
+  const kinds = Object.keys(FILM_OK), got = await Promise.all(kinds.map(k => filmCase(browser, SRC, k)).concat([filmCase(browser, once, 'lost'), filmCase(browser, always, 'review'), filmCase(browser, always, 'nofilm')]));
+  kinds.forEach((k, i) => say(FILM_OK[k](got[i]), ({ sent: 'is sent once with the lesson id', lost: 'is sent one more time when the first call is lost', review: 'is not sent in review', long: 'is not sent when it is too long', nofilm: 'is not sent by a lesson with no film setting' })[k], got[i]));
+  say(once !== SRC && !FILM_OK.lost(got[5]), 'control: an engine that never tries again FAILS', got[5]); say(always !== SRC && !FILM_OK.review(got[6]) && !FILM_OK.nofilm(got[7]), 'control: an engine that always sends FAILS', got[7]);
+  return bad;
+}
+
 (async () => {
   const browser = await puppeteer.launch({ headless: 'shell' });
-  let bad = await carryTests(browser);
+  let bad = await carryTests(browser) + await filmTests(browser);
   const c2src = noFilter(SRC);   /* the lessons do not depend on each other, so they run side by side, four at a time */
   const runs = []; for (let i = 0; i < CFGS.length; i += 4) runs.push(...await Promise.all(CFGS.slice(i, i + 4).map(async CFG => [CFG].concat(await Promise.all([run(browser, SRC, CFG), run(browser, cutHour(SRC), CFG), c2src === SRC ? [['mutation applied', false]] : run(browser, c2src, CFG)])))));
   for (const [CFG, real, c1, c2] of runs) {

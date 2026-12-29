@@ -443,6 +443,8 @@
         var id = str_(le.id), hd = roomHeadD_(s, cls, id);
         if (emails) {
           emails.forEach(function (e) { shDel_(s, roomSBaseD_(cls, id), hd.ns, e); });
+          var fns = filmMapD_(s, cls, id).ns;
+          emails.forEach(function (e) { shDel_(s, filmSBaseD_(cls, id), fns, e); });
           releasePairsD_(s, cls, id, emails);
           return;
         }
@@ -452,6 +454,7 @@
         if (s.pq) delete s.pq[plKey_(cls, id)];
         shDrop_(s, roomSBaseD_(cls, id), hd.ns);
         pDel_(s, 'room:' + cls + ':' + id);
+        filmDropD_(s, cls, id);
       });
       return cleared;
     });
@@ -1620,6 +1623,18 @@
       return Promise.resolve({ ok: true });
     }
 
+    /* the films (J3 L12): the teacher's read, with names */
+    if (sub === 'films') {
+      if (!cls) return Promise.resolve({ ok: false, error: 'unknown-class' });
+      var fmMap = filmMapD_(s, cls, str_(p.lessonId)).films;
+      var fmOut = Object.keys(fmMap).map(function (e) {
+        var fp = readPupil_(s, cls, e);
+        return { name: str_(fp && fp.n || ''), email: str_(e), film: str_(fmMap[e].f), t: num_(fmMap[e].t) };
+      });
+      fmOut.sort(function (x, y) { return x.name < y.name ? -1 : x.name > y.name ? 1 : 0; });
+      return Promise.resolve({ ok: true, films: fmOut, count: num_(fmOut.length) });
+    }
+
     /* ---------- pairing lens mirror (section 12) ---------- */
     /* section 15: the teacher's read of the class adventure's rooms, WITH names */
     if (sub === 'rooms') {
@@ -2534,6 +2549,43 @@
       return { cls: cls, lessonId: lessonId, email: PUPIL_EMAIL };
     });
   }
+  /* ---- the film store (J3 L12): Code.gs.template's filmPut and the staff read, one for one ---- */
+  var FILM_CODE_MAX = 1000;
+  function filmKeyD_(cls, lessonId) { return 'film:' + cls + ':' + lessonId; }
+  function filmSBaseD_(cls, lessonId) { return 'films:' + cls + ':' + lessonId; }
+  function filmMapD_(s, cls, lessonId) {
+    var ns = num_((pGet_(s, filmKeyD_(cls, lessonId), null) || {}).ns);
+    return { ns: ns, films: shMap_(s, filmSBaseD_(cls, lessonId), ns) };
+  }
+  function filmDropD_(s, cls, lessonId) {
+    shDrop_(s, filmSBaseD_(cls, lessonId), filmMapD_(s, cls, lessonId).ns);
+    pDel_(s, filmKeyD_(cls, lessonId));
+  }
+  function filmShapeD_(code) {
+    try { var o = JSON.parse(code); return o && o.v === 1 && typeof o.f === 'string' && o.f ? '' : 'not-a-film'; } catch (e) { return 'not-a-film'; }
+  }
+  function doFilmPut(p) {
+    var s = load_();
+    return roomAuthD_(s, p).then(function (a) {
+      if (a.err) return a.err;
+      var code = str_(p.film);
+      if (!code) return { ok: false, error: 'empty' };
+      if (code.length > FILM_CODE_MAX) return { ok: false, error: 'too-big', max: FILM_CODE_MAX, was: code.length };
+      var bad = filmShapeD_(code);
+      if (bad) return { ok: false, error: bad };
+      var storeBytes = 0;
+      Object.keys(props_(s)).forEach(function (k) { storeBytes += k.length + props_(s)[k].length; });
+      Object.keys(s.pupils || {}).forEach(function (k) { storeBytes += k.length + 2 + JSON.stringify(s.pupils[k]).length; });
+      if (storeBytes > ROOM_STORE_CEILING) return { ok: false, error: 'store-full' };
+      var m = filmMapD_(s, a.cls, a.lessonId);
+      try {
+        var ns = shPut_(s, filmSBaseD_(a.cls, a.lessonId), m.ns, a.email, { f: code, t: tmin_() });
+        pSet_(s, filmKeyD_(a.cls, a.lessonId), { v: 1, ns: num_(ns) });
+      } catch (e) { if (e.ks3dtStoreFull) return { ok: false, error: 'store-full' }; throw e; }
+      save_(s);
+      return { ok: true, replaced: m.films[a.email] ? 1 : 0 };
+    });
+  }
   function doRoomPut(p) {
     var s = load_();
     return roomAuthD_(s, p).then(function (a) {
@@ -2910,6 +2962,7 @@
       case 'galleryPost': return doGalleryPost(p);
       case 'galleryFeed': return doGalleryFeed(p);
       case 'roomPut': return doRoomPut(p);
+      case 'filmPut': return doFilmPut(p);
       case 'roomList': return doRoomList(p);
       case 'roomGet': return doRoomGet(p);
       case 'admin': return doAdmin(p);

@@ -430,6 +430,64 @@ function mimic(as, mem) {
     check('mimic: Start again on the class drops the store', all && all.ok && l3.count === 0, JSON.stringify(l3));
   }
 
+  /* ========================================================= §F THE FILM STORE (J3 L12) */
+  section('§F  the film store (J3 L12) — one matrix, both homes');
+  {
+    const film = (t, n) => JSON.stringify({ v: 1, n: 'Gulp', t, c: 6, l: 'a', f: 'q'.repeat(n || 300) });
+    const F = { classCode: 'J2-9F', lessonId: 'j2-04' };
+    const wf = makeWorld(src, 'Code.gs.template');
+    seedClass(wf, 'J2-9F', 'j2', 30, ['4']);
+    seedClass(wf, 'J2-9G', 'j2', 3, ['4']);
+    const u = i => 'pupil' + i + '.j2-9f@c2ken.net';
+    const put = (who, f, x) => wf.as(who, `apiFilmPut(${JSON.stringify(Object.assign({ film: f }, F, x || {}))})`);
+    const adm = (sub, x) => wf.as('owner@c2ken.net', `apiAdmin(${JSON.stringify(Object.assign({ passcode: 'pc', sub, className: 'J2-9F' }, x || {}))})`);
+    const keys = re => Object.keys(wf.scriptProps).filter(k => re.test(k));
+    const read = () => adm('films', { lessonId: 'j2-04' });
+    const p1 = put(u(1), film('One')), p2 = put(u(2), film('Two')), p1b = put(u(1), film('One again'));
+    const r = read();
+    check('two pupils send films, the second film from one pupil replaces her first', p1.ok && p1.replaced === 0 && p2.ok && p1b.ok && p1b.replaced === 1 && r.ok && r.count === 2 && JSON.parse(r.films[0].film).t === 'One again', JSON.stringify([p1, p2, p1b, r]).slice(0, 300));
+    check('the teacher\'s read carries the pupil\'s name', /Pupil 1/.test(r.films[0].name));
+    check('no pupil verb hands a film back (the send answers ok and nothing else)', Object.keys(p2).sort().join() === 'ok,replaced');
+    const A2 = A, M = { classCode: 'Demo-9A', lessonId: 'j2-04' };
+    const mput = (f, x) => A2.call(Object.assign({ action: 'filmPut', film: f }, M, x || {}));
+    const m1 = await mput(film('One')), m2 = await B.call(Object.assign({ action: 'filmPut', film: film('Two') }, M)), m1b = await mput(film('One again'));
+    const madm = (sub, x) => A2.call(Object.assign({ action: 'admin', passcode: 'demo', sub, className: 'Demo-9A' }, x || {}));
+    const mr = await madm('films', { lessonId: 'j2-04' });
+    check('mimic: the same answers', JSON.stringify([m1, m2, m1b]) === JSON.stringify([p1, p2, p1b]) && mr.ok && mr.count === 2 && /Aoife/.test(mr.films[0].name) && Object.keys(mr.films[0]).join() === Object.keys(r.films[0]).join(), JSON.stringify([m1, m2, m1b, mr]).slice(0, 300));
+    const bad = [['empty', ''], ['too-big', film('x', 1200)], ['not-a-film', 'hello'], ['not-a-film', '{"v":1}'], ['locked', film('x'), { lessonId: 'j2-03' }]];
+    for (const [want, f, x] of bad) {
+      const t1 = put(u(3), f, x), t2 = await mput(f, x);
+      check('both homes refuse: ' + want, t1.error === want && t2.error === want, JSON.stringify([t1, t2]));
+    }
+    const st1 = put('nobody.else@c2ken.net', film('x')), st2 = await mput(film('x'), { classCode: 'Demo-9Z' });
+    check('both homes refuse a class she is not in', st1.error === 'not-member' && st2.error === 'not-member', JSON.stringify([st1, st2]));
+    /* a whole class at the ceiling fits the per-value cap */
+    const full = film('t', 1000 - film('t', 1).length + 1);
+    let good = 0; for (let i = 1; i <= 30; i++) if (put(u(i), full).ok) good++;
+    const bytes = keys(/^films?:/).reduce((n, k) => n + k.length + wf.scriptProps[k].length, 0);
+    check('30 films at the ceiling (' + full.length + ' characters) all fit: ' + Math.round(bytes / 1024) + ' KB a class', good === 30 && wf.world.rejected === 0 && read().count === 30, good + ' ' + wf.world.rejected);
+    adm('resetLesson', { lessonNum: '4', email: u(2) }); await madm('resetLesson', { lessonNum: '4', email: 'leah.donnelly@demo' });
+    const o1 = read(), o2 = await madm('films', { lessonId: 'j2-04' });
+    check('Start again on ONE pupil removes her film only (both homes)', o1.count === 29 && !o1.films.some(f => f.email === u(2)) && o2.count === 1, o1.count + ' ' + o2.count);
+    adm('resetLesson', { lessonNum: '4' }); await madm('resetLesson', { lessonNum: '4' });
+    check('Start again on the class drops every film (both homes)', keys(/^films?:J2-9F:/).length === 0 && (await madm('films', { lessonId: 'j2-04' })).count === 0);
+    put(u(1), film('Young')); wf.as('owner@c2ken.net', 'archiveSweep_()');
+    check('the weekly clean-up leaves a new film alone', read().count === 1);
+    keys(/^films:J2-9F:/).forEach(k => { const v = JSON.parse(wf.scriptProps[k]); Object.keys(v).forEach(e => { v[e].t = 1; }); wf.scriptProps[k] = JSON.stringify(v); });
+    wf.as('owner@c2ken.net', 'archiveSweep_()');
+    check('and drops films once the newest is past the horizon', keys(/^films?:/).length === 0);
+    wf.scriptProps['films:J2-9F:j2-04:0'] = '{"x@c2ken.net":{"f":"x","t":1}}'; wf.as('owner@c2ken.net', 'archiveSweep_()');
+    check('a films: shard with no head is reclaimed', keys(/^films:/).length === 0);
+    wf.as('pupil1.j2-9g@c2ken.net', `apiFilmPut(${JSON.stringify({ classCode: 'J2-9G', lessonId: 'j2-04', film: film('G') })})`);
+    const had = keys(/^films?:J2-9G:/).length; adm('deleteClass', { className: 'J2-9G' });
+    check('deleteClass leaves no film key behind', had === 2 && keys(/^films?:J2-9G:/).length === 0, had);
+    wf.scriptProps['big'] = 'z'.repeat(8000); for (let i = 0; i < 60; i++) wf.scriptProps['big' + i] = 'z'.repeat(8000);
+    check('past the store ceiling a film is refused by name', put(u(1), film('x')).error === 'store-full');
+    const old = makeWorld(execSync('git show ' + BASE_REF + ':ks3-dt/platform/server/Code.gs.template', { cwd: ROOT, maxBuffer: 16 * 1024 * 1024 }).toString(), 'old build');
+    const gone = old.as(u(1), 'typeof apiFilmPut') === 'undefined' && wf.as(u(1), 'typeof apiFilmPut') === 'function';
+    check('CONTROL: the old build has no film store', gone);
+  }
+
   /* ========================================================= §C THE MEASUREMENT */
   section('§C  THE STORAGE MEASUREMENT — the prototype gate\'s decision (spec §C2)');
   /* WHAT COEXISTS IN THE STORE IN THE WEEK THE L4s ARE TAUGHT, staged at class size

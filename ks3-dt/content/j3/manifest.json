@@ -178,9 +178,10 @@
    "tagline": "You make your own character and make it move, one picture at a time.",
    "block": "b4",
    "icon": "✏️",
-   "status": "soon",
+   "status": "ready",
    "coverSuitability": "ok",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j3/lessons/j3-12.json"
   },
   {
    "id": "j3-13",

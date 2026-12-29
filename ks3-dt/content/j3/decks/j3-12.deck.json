@@ -1,0 +1,147 @@
+{
+ "id": "j3-12.deck",
+ "lesson": "j3-12",
+ "driveFileId": "",
+ "year": "j3",
+ "theme": {
+  "id": "clay-stage",
+  "name": "Clay Stage",
+  "ground": "#FFF3E0",
+  "panel": "#FFFFFF",
+  "accent": "#D6246E",
+  "accent2": "#5B3FC4",
+  "text": "#2A2440",
+  "dim": "#5E5876",
+  "display": "Nunito",
+  "body": "Nunito"
+ },
+ "deckName": "KS3 DT · J3 Lesson 12 — Animation (Teacher Deck)",
+ "sections": [
+  {
+   "id": "opening",
+   "chunk": "hour-first",
+   "slides": [
+    {
+     "kind": "title",
+     "bg": "title",
+     "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+     "heading": "Animation",
+     "sub": "You make your own character and make it move, one picture at a time.",
+     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. A clay monster called Gulp has swallowed the cast of their film. Each pupil sticks flying clay together to make a character of their own, who will win the cast back. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Today: making things move",
+     "bullets": [
+      "You make a character out of computer clay.",
+      "You move it a little, take a picture, and do that again and again.",
+      "Then you watch it back and change what looks wrong."
+     ],
+     "notes": "WHEN: once most of the class has made a character.\n\nSAY: your character cannot move by itself. You make it move, one picture at a time. People make whole films this way, with real clay on a real table.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "How the hour runs",
+     "bullets": [
+      "Make your clay character. Then answer five warm-up questions.",
+      "Get your cast back from Gulp and finish your film.",
+      "Then five more things to make and play.",
+      "Last, five end questions."
+     ],
+     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: your film shows tonight and Gulp has eaten the cast. If you are stuck, click Stuck? Show me. It shows you what to do."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Bring it to life",
+     "bullets": [
+      "Move the character. Take a picture. Move it again.",
+      "A small change looks slow and calm.",
+      "A big change looks fast and wild."
+     ],
+     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are frightening Gulp with six poses.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: drag any dot to move that part of your character. Then take the picture.\n\nTHE EXAMPLE: say it or draw it on the board. No clay is needed. Think of a clay snail. Move the snail one finger-width between pictures and it creeps. Move it across the whole table and it shoots past.",
+     "shot": "gulp-make"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Timing tells a story",
+     "bullets": [
+      "Waiting makes people wonder what comes next.",
+      "The further something moves between two pictures (the gap), the faster it looks.",
+      "Watch it back. Does it look the way you meant?"
+     ],
+     "notes": "WHERE THE CLASS IS: pupils are making Gulp laugh, or fooling him with falling things.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: keep your character still for a few pictures before the joke. When you drop something, look at the gaps you are leaving.\n\nTHE EXAMPLE: draw a hill and a snail on the board. Ask the class: where would you draw the snail in each new picture if it is crawling up? And if it is rolling down? Take two answers. Do not say which gaps to use, because an end question asks about this.",
+     "shot": "gulp-drop"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Same pictures, new speed",
+     "bullets": [
+      "Your walk is four pictures, played again and again.",
+      "You choose how many pictures play each second.",
+      "Try it slow. Try it fast. What changes?"
+     ],
+     "notes": "WHERE THE CLASS IS: Gulp has the film, and pupils are sneaking past him with a walk they made.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: you do not need new pictures. Change the speed and look again.\n\nTHE EXAMPLE: ask pupils to try this. Draw a dot on the corner of about ten pages of an exercise book, in a slightly different place each time. Flick the pages slowly, then quickly. The pictures are the same both times.",
+     "shot": "gulp-sneak"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Finish the film",
+     "bullets": [
+      "Plan the scene: start, middle, end.",
+      "Show it to somebody and watch their face.",
+      "Change the picture that is not working. Then show it again."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils are making a scene with Gulp in it, then the last dance.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: click 1, 2 or 3 to go back to a picture and change it. In the scene, the cast scream when something surprises them. The same trick will not work twice, so try something new.\n\nTHE EXAMPLE: a snail sits by a leaf. The leaf is gone. The snail is asleep and very round. Three pictures tell the whole story.",
+     "shot": "gulp-scene"
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "More to try",
+     "bullets": [
+      "Run from Gulp, or climb a throat that never ends.",
+      "Roll everything into a sticky ball, and then roll up Gulp.",
+      "Build a cake faster than Gulp can eat it, or make a film of your own."
+     ],
+     "notes": "WHERE THE CLASS IS: the film is finished. Quick pupils get here after about 30 minutes. Careful pupils have about ten minutes here.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try your own film. It has eight dares to try and no time limit.",
+     "shot": "gulp-more"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "closer",
+     "bg": "title",
+     "heading": "Before the bell",
+     "sub": "Click Go to the end questions.",
+     "bullets": [
+      "Five questions about what you did today.",
+      "Then say how it went and if you enjoyed it."
+     ],
+     "notes": "WHEN: ten minutes before the bell.\n\nSAY: everyone, click Go to the end questions now. It is at the top of your screen.\n\nIF THERE IS TIME: ask two pupils what their film is called and what happens in it.\n\nNEXT TIME: they choose the best clips from a film and cut a trailer."
+    }
+   ]
+  }
+ ]
+}

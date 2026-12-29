@@ -255,6 +255,7 @@ window.OLS_TRANSPORT = {
         case 'galleryPost':    g.apiGalleryPost(p); break;
         case 'galleryFeed':    g.apiGalleryFeed(p); break;
         case 'roomPut':        g.apiRoomPut(p); break;
+        case 'filmPut':        g.apiFilmPut(p); break;
         case 'roomList':       g.apiRoomList(p); break;
         case 'roomGet':        g.apiRoomGet(p); break;
         case 'admin':          g.apiAdmin(p); break;
