@@ -1,0 +1,65 @@
+{
+ "lesson": "j3-12",
+ "shots": {
+  "gulp-make": {
+   "name": "gulp-make",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "make",
+   "textSnippet": "Now a very different pose. Big changes scare him. Picture 2 of 6",
+   "cardText": "Your star Dot Moss Biscuit Pip Your film More to try End questions Pause Now a very different pose. Big changes scare him. Picture 2 of 6 Take picture Gulp gets to Zuzu Stuck? Show me Stuck? Show me",
+   "chunkHash": "66d5a3f641a3",
+   "contentVersion": "2026-12-29b",
+   "px": "2048x646"
+  },
+  "gulp-drop": {
+   "name": "gulp-drop",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "drop",
+   "textSnippet": "Is it floating, or is it crashing down? Picture 3 of 5. Drag it down, then take a picture.",
+   "cardText": "Your star Dot Moss Biscuit Pip Your film More to try End questions Pause Is it floating, or is it crashing down? Picture 3 of 5. Drag it down, then take a picture. Take picture Biscuit is going soggy Stuck? Show me Stuck? Show me",
+   "chunkHash": "66d5a3f641a3",
+   "contentVersion": "2026-12-29b",
+   "px": "2048x646"
+  },
+  "gulp-sneak": {
+   "name": "gulp-sneak",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "sneak",
+   "textSnippet": "Hold the button to walk. Let go before his eye opens. Pictures a second: more is faster, but it makes more noise.",
+   "cardText": "Your star Dot Moss Biscuit Pip Your film More to try End questions Pause Hold the button to walk. Let go before his eye opens. Pictures a second: more is faster, but it makes more noise. 6 a second 12 a second 24 a second Hold to walk 6 a second 12 a second 24 a second Hold to walk Pip is turning purple Stuck? Show me Stuck? Show me",
+   "chunkHash": "66d5a3f641a3",
+   "contentVersion": "2026-12-29b",
+   "px": "2048x646"
+  },
+  "gulp-scene": {
+   "name": "gulp-scene",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "scene",
+   "textSnippet": "The middle of your scene. Drag any dot. Do something they have never seen. Then show it.",
+   "cardText": "Your star Dot Moss Biscuit Pip Your film More to try End questions Pause The middle of your scene. Drag any dot. Do something they have never seen. Then show it. Show it to the cast Show it to the cast The doors open soon Stuck? Show me Stuck? Show me",
+   "chunkHash": "66d5a3f641a3",
+   "contentVersion": "2026-12-29b",
+   "px": "2048x646"
+  },
+  "gulp-more": {
+   "name": "gulp-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Click a film or a game.",
+   "cardText": "Your star Dot Moss Biscuit Pip Your film More to try End questions Pause Go to the end questions Your job now: Click a film or a game. Stuck? Show me Your film is finished. Now try these. Run for ever Not played yet Gulp is behind you. How far can you get? Sticky ball Not played yet Roll up everything, and then roll up Gulp. Cake tower Not played yet Build a cake faster than Gulp can eat it. The endless throat Not played yet Jump up his throat. How high can you get? Your own film Not played yet Any film you like, shown to your friends.",
+   "chunkHash": "66d5a3f641a3",
+   "contentVersion": "2026-12-29b",
+   "px": "2049x941"
+  }
+ }
+}

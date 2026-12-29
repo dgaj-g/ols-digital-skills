@@ -393,6 +393,15 @@ const THEMES = {
     wash: '#FFFFFF',
     text: '#22303A', dim: '#54606A',
     motif: 'paperhall'        /* a chessboard floor, cut-paper chess pieces, and the cardboard box with somebody looking out of it */
+  },
+  /* J3 LESSON 12 — ANIMATION. A LIGHT deck: the lesson's own clay, rendered by
+     clay-strip.js, on a cream table. */
+  'j3-12': {
+    name: 'Clay Stage',
+    ground: '#FFF3E0', panel: '#FFFFFF', accent: '#D6246E', accent2: '#5B3FC4',
+    wash: '#FFFFFF',
+    text: '#2A2440', dim: '#5E5876',
+    motif: 'claystage'        /* a clay character in five pictures of one jump, and Gulp waiting with his mouth open */
   }
 };
 
@@ -1435,6 +1444,23 @@ const MOTIFS = {
         '<circle cx="-13" cy="-70" r="4.5" fill="' + t.text + '"/><circle cx="21" cy="-70" r="4.5" fill="' + t.text + '"/>' +
         '<circle cx="36" cy="-28" r="13" fill="' + t.text + '"/></g>';
       return out;
+    }
+  },
+  /* J3 LESSON 12 — one jump in five pictures, and Gulp. The clay is a render of
+     the lesson's own characters (clay-strip.js), laid on a pink clay table. */
+  claystage: {
+    dust: (t, o) => {
+      const r = rng(o.seed), C = ['#FFD166', '#FF9FB6', '#B9A5FF', '#8EDC9C'];
+      let out = '';
+      for (let i = 0; i < Math.round(o.starCount * 0.14); i++)
+        out += '<circle cx="' + Math.round(r() * W) + '" cy="' + Math.round(r() * H * 0.7) + '" r="' + (r() * 6 + 3).toFixed(1) + '" fill="' + C[i % 4] + '" opacity="' + (r() * 0.3 + 0.3).toFixed(2) + '"/>';
+      return out;
+    },
+    lines: (t, op, o) => {
+      const low = !!(o && o.low), k = Math.min(1, op * 10).toFixed(2), top = low ? 780 : 742, z = low ? 0.4 : 1;
+      const png = fs.readFileSync(path.join(__dirname, 'clay', 'strip.png')).toString('base64');
+      return '<path d="M0,' + (top + 8) + ' C300,' + (top - 10) + ' 560,' + (top + 14) + ' 900,' + top + ' S1300,' + (top + 10) + ' ' + W + ',' + (top - 2) + ' L' + W + ',' + H + ' L0,' + H + ' Z" fill="#FF9FB6" opacity="' + k + '"/>' +
+        '<image href="data:image/png;base64,' + png + '" x="' + (low ? W - 1440 * z - 20 : 0) + '" y="' + (top + 14 - 240 * z).toFixed(0) + '" width="' + (1440 * z) + '" height="' + (240 * z) + '" opacity="' + k + '"/>';
     }
   },
   iceland: {
