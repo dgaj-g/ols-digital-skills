@@ -79,6 +79,13 @@ const CHROME_PINS = {
     'packet-more': { must: [/the party goes on\. now try these/i, /draw the cable!/i, /slam the door!/i, /not played yet/i], says: 'the ten games in More to try' }
   },
   /* J2 L10 Outbreak: the game runs in a page inside the hour page, and its words are read from there. */
+  'j3-12': {
+    'gulp-make': { must: [/a very different pose\. big changes scare him/i, /take picture/i], says: 'the first poses in front of Gulp' },
+    'gulp-drop': { must: [/is it floating, or is it crashing down/i], says: 'something falling on his tongue, picture by picture' },
+    'gulp-sneak': { must: [/hold the button to walk\. let go before his eye opens/i], says: 'the walk she made, past Gulp asleep' },
+    'gulp-scene': { must: [/the middle of your scene/i], says: 'the middle picture of her scene' },
+    'gulp-more': { must: [/not played yet/i], says: 'the things to make and play in More to try' }
+  },
   'j3-11': {
     'proto-hide': { must: [/start hiding cutting the corridor club night/i, /bridie got the right answer!/i], says: 'Hiding, the pupil inside the box with the first person answered' },
     'proto-cut': { must: [/hands are feeling for a hole/i, /draw a ring round each hand/i], says: 'Cutting, the first hole' },

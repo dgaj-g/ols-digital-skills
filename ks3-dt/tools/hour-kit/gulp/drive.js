@@ -4,12 +4,14 @@
    until(gameFrame, hourFrame, part): called on every turn; answer true to stop there. Returns {scr: where she is now, size, lost, lines, helps}. */
 const sl=ms=>new Promise(r=>setTimeout(r,ms));
 exports.game=async hour=>{for(const f of hour.childFrames())if(/game\.html/.test(f.url())&&await f.evaluate(()=>!!(window.READY&&S.st)).catch(()=>0))return f;return null;};
-exports.part=async(g,hour,o={})=>{const mode=o.mode||'help',game=()=>exports.game(hour);let fr=null;
+const gone=f=>{try{return typeof f.isDetached==='function'?f.isDetached():!!f.detached;}catch(e){return true;}};
+exports.part=async(g,hour,o={})=>{try{return await part(g,hour,o);}catch(e){await sl(600);if(gone(hour))return {scr:'gone',lines:[]};throw e;}};
+const part=async(g,hour,o={})=>{const mode=o.mode||'help',game=()=>exports.game(hour);let fr=null;
  const at=await hour.evaluate(()=>App.info().scr);if(!/^[a-z]/.test(at)||at==='x-menu'||/^e-/.test(at))return {scr:at};
 let ended=0,dn=0,W_=0,N_=0,DR=0,CL=0,seen='',n=0,lost=0,same=0,lk='',lines=[],helps=0,t0=Date.now();const LOSE=mode==='lose';
 const off=async()=>{const e=await fr.frameElement(),o=await e.boundingBox();return[o.x,o.y];};const plus=async c=>{if(!c)return c;const o=await off();return[c[0]+o[0],c[1]+o[1]];};const to=async(x,y)=>{const r=await fr.evaluate(()=>{const r=$('s').getBoundingClientRect();return[r.left,r.top,K];});const o=await off();return[o[0]+r[0]+x*r[2],o[1]+r[1]+y*r[2]];};
 const drag=async(a,c)=>{a=await to(...a);c=await to(...c);await g.mouse.move(...a);await g.mouse.down();for(let i=1;i<=6;i++)await g.mouse.move(a[0]+(c[0]-a[0])*i/6,a[1]+(c[1]-a[1])*i/6);await g.mouse.up();};
-while(Date.now()-t0<(o.cap||400000)){fr=await game();if(!fr){await sl(150);continue;}
+while(Date.now()-t0<(o.cap||400000)){if(gone(hour))return {scr:'gone',lost,lines,helps};fr=await game();if(!fr){await sl(150);continue;}
  if(o.until&&await o.until(fr,hour,at))return {scr:at,lost};
  const s=await fr.evaluate(()=>{const j=$('job').innerText,v=e=>e.getBoundingClientRect().width>0;return{st:S.st,j,snap:v($('snap')),rows:[...$('row').children].map(e=>e.innerText||e.placeholder),play:!!(S.play&&act),hb:!!S.hb,walk:!!(S.st==='sneak'&&act&&S.sn&&$('row').children.length>3),mode:S.sn&&S.sn().mode,run:!!(S.st==='chase'&&act&&S.ch),pick:!!S.pick,help:!!HELP,ck:CK?Math.round(CK.left):null};});
  const inf=await hour.evaluate(()=>[App.info().scr,App.packSize()]).catch(()=>['',0]);if(await hour.evaluate(()=>App.veil())){await hour.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(b=>/Carry on/.test(b.textContent));b&&b.click();});await sl(200);continue;}if(inf[0]!==at)return {scr:inf[0],size:inf[1],lost,lines,helps};if(s.st!==at.replace('x-','')){await sl(40);continue;}
