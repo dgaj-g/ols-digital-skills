@@ -1,6 +1,6 @@
 # OLS Unit 1 Revision — S1 GCSE Digital Technology
 
-CCEA GCSE Digital Technology Unit 1 revision for S1 (Year 11), past-paper questions marked to the written-paper standard. Two topics are built: Digital Data (1.1) and Software (1.2, from version 6); the other seven show as "Comes later".
+CCEA GCSE Digital Technology Unit 1 revision for S1 (Year 11), past-paper questions marked to the written-paper standard. Six topics are built: 1.1 to 1.6 (Digital data, Software, Database applications, Spreadsheet applications, Computer hardware, Network technologies). 1.7 to 1.9 are still to build.
 
 ## Links
 - Pupils: https://script.google.com/a/macros/c2ken.net/s/AKfycbxI4chI8MnTziXAC3Y-QaMsguiP7nErsAb7JpkOhBNo3s8aMojYPMlCmTgoJ2qhdt6C7w/exec?class=11a-dt

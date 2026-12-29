@@ -1,5 +1,5 @@
-G9 slide click steps — 2026-12-28T23:59:10.624Z
-GREEN 25 pass, 0 fail
+G9 slide click steps — 2026-12-29T01:51:30.253Z
+GREEN 29 pass, 0 fail
 
 PASS dd: the source deck has 93 shown slides
 PASS dd: the steps in lessons.js equal the click animations in the source deck (79 slides)
@@ -21,12 +21,17 @@ PASS ss: the steps in lessons.js equal the click animations in the source deck (
 PASS ss: the picture folder holds exactly the 217 pictures
 PASS ss: every click shows something new, nothing else on the slide moves between clicks, all states the same size
 INFO ss smallest click change: 747 pixels
-PASS hw: the source deck has 77 shown slides
-PASS hw: the steps in lessons.js equal the click animations in the source deck (63 slides)
-PASS hw: the picture folder holds exactly the 313 pictures
+PASS hw: the source deck has 87 shown slides
+PASS hw: the steps in lessons.js equal the click animations in the source deck (73 slides)
+PASS hw: the picture folder holds exactly the 387 pictures
 PASS hw: every click shows something new, nothing else on the slide moves between clicks, all states the same size
 INFO hw smallest click change: 820 pixels
-INFO slides with clicks: 273, clicks: 664, pictures shown in all: 1048
+PASS nw: the source deck has 88 shown slides
+PASS nw: the steps in lessons.js equal the click animations in the source deck (73 slides)
+PASS nw: the picture folder holds exactly the 402 pictures
+PASS nw: every click shows something new, nothing else on the slide moves between clicks, all states the same size
+INFO nw smallest click change: 1012 pixels
+INFO slides with clicks: 356, clicks: 1042, pictures shown in all: 1524
 PASS CONTROL a steps map with slide 10 removed is caught
 PASS CONTROL a folder with 10-1.webp missing is caught
 PASS CONTROL a stray step picture (01-0.webp) is caught
