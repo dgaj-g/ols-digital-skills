@@ -398,7 +398,7 @@ const THEMES = {
      clay-strip.js, on a cream table. */
   'j3-12': {
     name: 'Clay Stage',
-    ground: '#FFF3E0', panel: '#FFFFFF', accent: '#D6246E', accent2: '#5B3FC4',
+    ground: '#FFF3E0', panel: '#FFFFFF', accent: '#CB1F66', accent2: '#5B3FC4',
     wash: '#FFFFFF',
     text: '#2A2440', dim: '#5E5876',
     motif: 'claystage'        /* a clay character in five pictures of one jump, and Gulp waiting with his mouth open */

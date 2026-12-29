@@ -1,0 +1,11 @@
+/* common.js: what the new parts share: live play, bars, stars */
+function slow(){return $('tip').style.display==='block'?.35:1;}
+function bar(x,y,w,t,f,c,dark){if(y<34){barX=Math.min(barX,x);y=topY(y);}f=Math.max(0,Math.min(1,f));ox.fillStyle=dark?'#2a2440':'#fff';ox.beginPath();ox.roundRect(x,y,w,28,14);ox.fill();if(f>.03){ox.fillStyle=c;ox.beginPath();ox.roundRect(x+3,y+3,Math.max(16,(w-6)*f),22,11);ox.fill();}ox.fillStyle=dark?'#fff':'#2a2440';var z=16;ox.font='800 16px Nunito';while(z>11&&ox.measureText(t).width>w-20){z--;ox.font='800 '+z+'px Nunito';}ox.textAlign='center';ox.textBaseline='middle';ox.fillText(t,x+w/2,y+15);}
+function num(x,y,t,c,s){y=topY(y);ox.font='900 '+(s||22)+'px Nunito';ox.textAlign='center';ox.textBaseline='middle';ox.lineWidth=5;ox.strokeStyle='#fff';ox.strokeText(t,x,y);ox.fillStyle=c||'#2a2440';ox.fillText(t,x,y);}
+var pops=[];function popUp(x,y,t,c){if(pops.some(function(q){return q.t===t&&t.length>3&&S.t-q.a<.6&&Math.abs(q.x-x)<120;}))return;for(var g=0;g<4&&pops.some(function(q){return S.t-q.a<.8&&Math.abs(q.x-x)<190&&Math.abs(q.y-(S.t-q.a)*46-y)<30;});g++)y+=32;pops.push({x:x,y:y,t:t,c:c,a:S.t});}
+function drawPops(){pops=pops.filter(function(q){return S.t-q.a<1;});pops.forEach(function(q){num(q.x,q.y-(S.t-q.a)*46,q.t,q.c||'#e8123c',26);});}
+/* a part played live. o: tick(dt,end) · over() · down(m) · move(m) · up() · key(space,e) · keyUp() · help() · play(good) for the walker */
+function run(o){return new Promise(function(res){function end(v){S.hint=null;act=null;over=null;S.play=null;help(null);res(v);}act={tick:function(dt){o.tick(dt*slow(),end);},down:o.down,move:o.move,up:o.up,key:o.key,keyUp:o.keyUp};over=function(){o.over&&o.over();aim();drawPops();};S.play=o.play;S.endRun=end;help(o.help);});}
+/* stars at the end of a part, and another go for more. n 1..3 */
+async function stars(k,n,line,more,fact){var old=(S.star=S.star||{})[k]||0;S.star[k]=Math.max(old,n);say=null;FX.win();
+ job(line,(n<3?more:'Three stars!')+(fact?' '+fact:''));var st=document.createElement('i');st.className='st s'+n;$('job').append(st);var v=await row([{t:'Next',v:0,g:1},{t:'Play it again',v:1}],'Click Next to go on. Or click Play it again for another go.');return v?'again':'';}

@@ -12914,6 +12914,11 @@
         }, openPage);
       }
       var filed = false;
+      /* one more try 6 seconds later if the first is lost. Her own copy is safe in her saved place either way. */
+      function sendFilm(film, again) {
+        function lost() { if (again) setTimeout(function () { sendFilm(film, 0); }, 6000); }
+        ctx.call('filmPut', { lessonId: ctx.lesson.id, film: film }).then(function (r) { if (!r || (!r.ok && r.error === 'busy')) lost(); }, lost);
+      }
       function onMsg(e) {
         if (!frame.isConnected) { window.removeEventListener('message', onMsg); return; }
         var m = e.data;
@@ -12921,6 +12926,8 @@
         if (m.type === 'save' && m.save && !ctx.review) {
           draft[key] = m.save;
           ctx.saveEvent({ draft: draft });
+        } else if (m.type === 'film' && cfg.film && !ctx.review && typeof m.film === 'string' && m.film.length <= 1000) {
+          sendFilm(m.film, 1);   // J3 L12: her finished film, for her teacher to play from the Live tab
         } else if (m.type === 'end' && !ctx.review && !filed) {
           filed = true;
           var felt = [].concat(m.felt || []).slice(0, 3).map(function (v) { v = Number(v); return v >= 0 && v <= 2 ? String(v) : '0'; });

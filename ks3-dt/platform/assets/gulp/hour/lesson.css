@@ -1,0 +1,43 @@
+/* a bright clay film set. The kit's dark colours are turned round here. */
+:root{--ground:#fff6e6;--panel:#ffffff;--panel2:#ffe9f0;--amber:#ff922b;--green:#2b8a3e;--chalk:#2a2440;--dim:#5a4f7c;--red:#e03131}
+html:has(body.gaming),body.gaming{overflow:hidden}
+.strip{background:#fff;color:#2a2440;border-bottom:0;box-shadow:0 3px 10px rgba(42,36,64,.16);position:relative;z-index:3;padding:3px 16px;min-height:0}
+.strip h1{font-size:17px}
+body.gaming .job,body.gaming #stage,body.gaming #help,body.gaming #tag{display:none!important}
+#game{display:none;border:0;position:absolute;left:0;right:0;bottom:0;width:100%;background:#fff6e6}
+#game.on{display:block}
+/* welcome back and pause: a light card, so the film set still shows behind it */
+#veil{background:rgba(255,246,230,.88)}
+#veil .card{background:#fff;border:0;border-radius:28px;padding:22px 34px;box-shadow:0 14px 34px rgba(42,36,64,.28)}
+#veil .say{color:#2a2440}
+.job{background:#fff;color:#2a2440}
+/* More to try: six film cards */
+.xs{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:9px 10px;max-width:1300px;height:calc(100vh - 138px);margin:0 auto}
+#stage h2{color:#2a2440;text-align:center;margin:0 0 6px;font-size:20px}
+.xs button{position:relative;display:block;background:#fff;color:#2a2440;text-align:left;border-radius:18px;padding:10px 12px 8px 172px;min-height:0;box-shadow:0 5px 0 #ffc9d8,0 9px 16px rgba(42,36,64,.16);font-size:20px;line-height:24px;white-space:normal}
+.xs button img{position:absolute;left:0;top:0;width:158px;height:100%;object-fit:cover;border-radius:18px 0 0 18px}
+.xs button span{display:block}
+.xs button small{display:block;font-size:16px;line-height:19px;font-weight:700;color:#5a4f7c}.xs button b{font-size:15px;line-height:20px;color:#5a4f7c}.xs button i{font-style:normal;color:#c2410c;letter-spacing:2px;font-size:14px;line-height:16px;float:right}
+/* the platform's middle heights: a bigger picture beside bigger words */
+@media (min-height:560px){.xs{height:calc(100vh - 146px)}}
+body.stack .xs{height:calc(100vh - 184px)}
+@media (min-height:720px){.xs{height:calc(100vh - 182px)}body.stack .xs{height:calc(100vh - 222px)}}
+@media (min-height:560px) and (min-width:1200px){.xs button{padding:14px 14px 10px 212px;font-size:22px;line-height:27px}.xs button img{width:196px}.xs button b,.xs button i{font-size:15px;line-height:20px}.xs button small{font-size:16px;line-height:19px}}
+/* taller screens: the picture sits on top and takes whatever height is left */
+@media (min-height:760px){.xs{gap:16px;height:calc(100vh - 190px)}body.stack .xs{height:calc(100vh - 232px)}#stage h2{font-size:24px;margin-bottom:12px}
+.xs button{display:grid;grid-template-columns:1fr auto;grid-template-rows:minmax(0,1fr) auto auto auto;padding:0 14px 8px;font-size:19px;line-height:24px}
+.xs button img{position:static;grid-column:1/3;width:calc(100% + 28px);height:100%;min-height:0;margin:0 -14px;border-radius:18px 18px 0 0}
+.xs button span{grid-column:1/3;margin-top:6px}.xs button i{float:none;grid-column:2;grid-row:3}.xs button b{grid-column:1;grid-row:3}.xs button b,.xs button i{font-size:15px;line-height:20px}.xs button small{grid-column:1/3;font-size:16px;line-height:19px}}
+.strip{height:38px;box-sizing:border-box;padding-top:0;padding-bottom:0;align-items:center}
+.strip button.sm{padding:3px 12px;font-size:15px}
+.strip button.end{color:#a33b00;border-color:#e8590c}
+body.stack .strip{height:auto;min-height:38px;padding-top:4px;padding-bottom:4px}
+#helpBtn{background:#2a2440;color:#fff}
+/* the rest of the kit's dark colours, turned round: the help panel, the marked answers and the small headings */
+#help{background:#fff;border-bottom-color:#2b8a3e;box-shadow:0 8px 20px rgba(42,36,64,.22)}
+#helpText li::before,#helpClose,#tag{background:#1e6b30;color:#fff}
+.opt.good{background:#d3f9d8}.opt.bad{background:#ffe3e3}
+.verdict.no{color:#c92a2a}.verdict.ok,.chip.done{color:#1e6b30}
+.kicker,.card h2{color:#a33b00}
+/* answers two by two, so Next question is always in view on a short screen */
+@media (min-width:900px){.opts{grid-template-columns:1fr 1fr}}

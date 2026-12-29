@@ -1129,12 +1129,12 @@
      part of what made this tab unreadable). Never rejects: a lesson with no
      content file yet still renders its progress column. */
   function lessonFeaturesFor(le) {
-    var blank = { exitItems: [], parsons: null, selfeval: null, paired: false, tournament: null, gallery: null, baseline: null, stretch: null, casework: null, studio: null, builds: [], relay: null };
+    var blank = { exitItems: [], parsons: null, selfeval: null, paired: false, tournament: null, gallery: null, baseline: null, stretch: null, casework: null, studio: null, builds: [], relay: null, film: null };
     if (!le || !le.file) return Promise.resolve(blank);
     var id = String(le.id);
     if (!liveFeatureCache[id]) {
       liveFeatureCache[id] = App.fetchContent(le.file).then(function (lesson) {
-        var f = { exitItems: exitItemsOf(lesson), parsons: null, selfeval: null, paired: false, tournament: null, gallery: null, baseline: null, stretch: null, casework: null, studio: null, builds: [], relay: null };
+        var f = { exitItems: exitItemsOf(lesson), parsons: null, selfeval: null, paired: false, tournament: null, gallery: null, baseline: null, stretch: null, casework: null, studio: null, builds: [], relay: null, film: null };
         (lesson.chunks || []).forEach(function (ch) {
           var cfg = ch.config || {};
           if (cfg.paired) f.paired = true;
@@ -1180,6 +1180,8 @@
              Rush (`orders`) write `classadventure=5/5` and `rush=4/4` the same
              way, and read here by the same content detection (156b). A lesson
              whose content declares a relay also grows the ROOMS panel. */
+          /* J3 L12: a lesson page that ends with a finished film names the page that plays it */
+          if (ch.engine === 'hour' && cfg.film) f.film = { page: String(cfg.film.page), title: String(cfg.film.title) };
           if (ch.engine === 'relay') f.relay = { id: String(ch.id), title: String(cfg.tab || cfg.kicker || ch.title || ch.id) };
           if (['pyrun', 'snap', 'duel', 'chatswap', 'relay', 'orders'].indexOf(ch.engine) !== -1 && ch.badge && !cfg.extrasMode) {
             /* ---- S11(b), his second sit: A COLUMN HEADER IS A NAME, NOT A
@@ -1826,6 +1828,7 @@
       liveHeaderHtml(delivered, num) +
       '<div id="pair-lens"></div>' +
       '<div id="rooms-lens"></div>' +
+      '<div id="films-lens"></div>' +
       '<div id="tourney-slot"></div>' +
       '<div id="gallery-lens"></div>' +
       '<h3 style="margin-top:18px">' + (le ? lessonHeadingFor(le) : 'Lesson ' + App.esc(num)) + '</h3>' +
@@ -1854,6 +1857,7 @@
     if (le) loadMisconceptions(le);
     initPairLens(le, feat);
     initRoomsLens(le, feat);
+    initFilmsLens(le, feat);
     initTourneySlot(le, feat);
     initGalleryLens(le, feat);
   }
@@ -2372,6 +2376,57 @@
     });
   }
 
+  /* ═══ THE FILMS PANEL (J3 L12, 29 Dec 2026) ═══
+     Only a lesson whose content names a film page grows it. One line for each
+     pupil who has finished a film, with a Play button. The film is a short line
+     of poses the lesson's own page can play, so nothing is ever downloaded. */
+  var filmsLensTimer = null, filmsLensLesson = '', filmsLensPage = '', filmsLensAll = {};
+  function initFilmsLens(le, feat) {
+    var slot = q('#films-lens');
+    if (filmsLensTimer) { clearInterval(filmsLensTimer); filmsLensTimer = null; }
+    if (!slot || !le || !feat || !feat.film) { if (slot) slot.innerHTML = ''; return; }
+    injectPairStyles();
+    filmsLensLesson = String(le.id); filmsLensPage = feat.film.page;
+    slot.innerHTML = '<div class="pair-lens-box films-lens-box"><div class="pl-head"><h3>' + App.esc(feat.film.title) + ' (' + App.esc(lessonLabelFor(le.num)) + ')</h3></div>' +
+      '<div id="films-lens-body">' + busyHtml('Looking for finished films') + '</div></div>';
+    filmsLensTick();
+    filmsLensTimer = setInterval(function () {
+      if (!document.getElementById('films-lens-body')) { clearInterval(filmsLensTimer); filmsLensTimer = null; return; }
+      filmsLensTick();
+    }, 15000);
+  }
+  function filmsLensTick() {
+    adminCall('films', { className: cls, lessonId: filmsLensLesson }).then(function (r) {
+      var bodyEl = q('#films-lens-body');
+      if (!bodyEl || !r || !r.ok) return;
+      filmsLensAll = {};
+      if (!Number(r.count)) { bodyEl.innerHTML = '<p class="pl-note">No finished films yet. A film appears here when a pupil reaches the show at the end.</p>'; return; }
+      bodyEl.innerHTML = '<p class="pl-note"><b>' + Number(r.count) + '</b> finished film' + (Number(r.count) === 1 ? '' : 's') + '. Films stay here for a week after the lesson.</p>' +
+        '<div class="rl-list">' + (r.films || []).map(function (f) {
+          filmsLensAll[f.email] = f;
+          var t = ''; try { t = String(JSON.parse(f.film).t || ''); } catch (e) { /* a film with no title still plays */ }
+          return '<div class="rl-room"><div class="rl-row"><b>' + App.esc(f.name) + '</b>' + (t ? ' <span class="rl-meta">&middot; ' + App.esc(t) + '</span>' : '') +
+            '<button type="button" class="ghost-btn rl-open" data-action="film-play" data-e="' + App.esc(f.email) + '">Play</button></div></div>';
+        }).join('') + '</div>';
+    });
+  }
+  function playFilm(email) {
+    var f = filmsLensAll[email]; if (!f) return;
+    var back = document.createElement('div');
+    back.className = 'film-play-back';
+    back.setAttribute('role', 'dialog'); back.setAttribute('aria-label', 'Film by ' + f.name);
+    back.style.cssText = 'position:fixed;inset:0;z-index:9000;background:rgba(16,18,40,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px';
+    back.innerHTML = '<iframe title="Film by ' + App.esc(f.name) + '" allow="autoplay" style="border:0;border-radius:14px;background:#fff;width:min(100%,1366px);height:min(80vh,560px)"></iframe>' +
+      '<button type="button" class="primary-btn">Close the film</button>';
+    function shut() { back.remove(); document.removeEventListener('keydown', esc1); }
+    function esc1(e) { if (e.key === 'Escape') shut(); }
+    back.querySelector('button').onclick = shut;
+    document.addEventListener('keydown', esc1);
+    document.body.appendChild(back);
+    back.querySelector('iframe').src = App.asset(filmsLensPage) + '#film=' + encodeURIComponent(f.film);
+    back.querySelector('button').focus();
+  }
+
   function pairLensTick() {
     adminCall('pairs', { className: cls, lessonId: pairLensLesson }).then(function (r) {
       var bodyEl = q('#pair-lens-body');
@@ -2842,7 +2897,10 @@
     'I can spot information that is not actually useful.': 'What is not useful',
     'I can choose what to build first when I can\'t do everything.': 'What to build first',
     'I can build something that matches a real user need.': 'Meeting a need',
-    'I can spot work that doesn\'t actually help the client.': 'Work that helps'
+    'I can spot work that doesn\'t actually help the client.': 'Work that helps',
+    'I can make a character move by changing it a little in each frame.': 'Frame by frame',
+    'I can explain how the number of frames each second changes the way movement looks.': 'Frames a second',
+    'I can watch my animation back, find what looks wrong and improve it.': 'Improving my film'
   };
   /* EVAL_SHORT end */
   var evSort = 'speak', evAllQuotes = false, evOpen = '', evView = null;
@@ -4015,6 +4073,7 @@
       case 'ev-sort': evSortBy(btn); break;
       case 'ev-quotes': evQuotesToggle(); break;
       case 'ev-spoke': evSpoke(btn); break;
+      case 'film-play': playFilm(String(btn.getAttribute('data-e') || '')); break;
       case 'room-open': {
         var rlRoom = btn.closest('.rl-room');
         if (rlRoom) {
