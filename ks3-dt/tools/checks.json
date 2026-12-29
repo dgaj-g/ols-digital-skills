@@ -325,6 +325,14 @@
    ],
    "seconds": 900
   },
+  "j3l12-save": {
+   "when": [
+    "gulp",
+    "j3-12",
+    "shared"
+   ],
+   "seconds": 900
+  },
   "j2l5-guess": {
    "when": "shared",
    "seconds": 120
@@ -536,6 +544,9 @@
    "seconds": 120
   },
   "outbreak/helpcheck": {
+   "seconds": 1500
+  },
+  "gulp/helpcheck": {
    "seconds": 1500
   },
   "packet/helpcheck": {

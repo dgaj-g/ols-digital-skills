@@ -6,7 +6,7 @@ const clickT=async t=>g.evaluate(t=>{const b=[...document.querySelectorAll('butt
 const game=async()=>{for(let i=0;i<100;i++){for(const f of g.frames())if(/game\.html/.test(f.url())&&await f.evaluate(()=>!!(window.READY&&S.st)).catch(()=>0))return f;await sl(100);}};
 await g.goto(u+'new,at_chase');await sl(800);await clickT('Carry on');let f=await game();await sl(2500);
 const st=()=>f.evaluate(()=>[S.t,CK?CK.left:null]);const a0=await st();await sl(600);const a1=await st();say('clock runs in play',a1[0]>a0[0],[a0,a1]);
-say('Pause button there',await clickT('Pause'));await sl(300);const a=await st();await sl(1500);const c=await st();say('nothing moves on Pause',Math.abs(c[0]-a[0])<.05,[a,c]);await g.screenshot({path:'shots2/pause.png'});
+say('Pause button there',await clickT('Pause'));await sl(300);const a=await st();await sl(1500);const c=await st();say('nothing moves on Pause',Math.abs(c[0]-a[0])<.05,[a,c]);await g.screenshot({path:require('path').join(process.env.SHOTS||(process.env.SHOTS=require('fs').mkdtempSync(require('path').join(require('os').tmpdir(),'gulp-shots-'))),'pause.png')});
 say('Carry on there',await clickT('Carry on'));await sl(700);const d=await st();say('moves again',d[0]>c[0]+.3,[c,d]);
 /* reload in the middle, with real saved work */
 await g.evaluate(()=>{const s=App.st();s.g={name:'Zuzu',look:{skin:1,body:1,hair:0,hc:1,eyes:1,top:2,extra:1,bits:[]},took:31,saved:2,star:{spit:3},film:{}};s.x={climb:44};s.scr='chase';Shell.save();App.flush();});await sl(1800);

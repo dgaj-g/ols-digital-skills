@@ -34,7 +34,7 @@ const WANT = {
   'hour/game/throw.js': 'b62ccce09664052162fbe43370ef75f23cd4a7bc13acea77c5b4b538018ce08a',
   'hour/host.js': '9b883768b23db5ea0fd6119a531cde0fa363b1eb82d2bfef8862a4800eef3d60',
   'hour/lesson.css': '3b1c18f7e9eb9ce5d3b3caa5983db07088f0b7bbb47ace47a51f41e24ab79790',
-  'hour/lesson.js': '4f31566f0bceb4c6d9808e06af2c9293be275a9a7e0e4b2834ffcac3c92cf6fe',
+  'hour/lesson.js': '78b2c9950e152266f9d749cc9b57b91a3d29a72b12e754dbf89cd2bdcae93b7a',
   'hour/more/cake.jpg': '2d3bb9bb2c13574e457f535bd1adbb6fbb85df5743ca533327d2f2acf669ecb3',
   'hour/more/climb.jpg': 'd6e8e4c30f00106431996f166860671aece843840e491588aae88f4c26155dcf',
   'hour/more/free.jpg': '74bc56cdad0471f194435520e3712bf26bcd6cab60a3fc1c11130f93fbd4edd7',
