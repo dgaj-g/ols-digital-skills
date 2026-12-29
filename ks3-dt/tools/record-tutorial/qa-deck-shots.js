@@ -239,10 +239,11 @@ function chunkStrings(chunk) {
 }
 /* The job line and the green Stuck? Show me bar (config job, showMe, soloJob,
    soloShowMe) draw in #job-wrap, outside the .chunk-host .card these shots photograph.
-   They never change a shot, so they are left out of the fingerprint. */
+   config felt is the list the TEACHER's Evaluations page reads (DFM 420); no pupil screen draws it.
+   None of them changes a shot, so they are left out of the fingerprint. */
 function photoPart(c) {
   const x = JSON.parse(JSON.stringify(c));
-  if (x.config) for (const k of ["job", "showMe", "soloJob", "soloShowMe"]) delete x.config[k];
+  if (x.config) for (const k of ["job", "showMe", "soloJob", "soloShowMe", "felt"]) delete x.config[k];
   return x;
 }
 function chunkHash(chunk) {
@@ -472,11 +473,11 @@ for (const year of fs.readdirSync(CONTENT)) {
   /* the third half: leaving out the help lines must not hide a change to the card */
   {
     const c0 = (lessonJson.chunks || []).find(c => c.config) || (lessonJson.chunks || [])[0];
-    const helped = JSON.parse(JSON.stringify(c0)); helped.config = Object.assign({}, helped.config, { job: "control job line", showMe: ["control step"] });
+    const helped = JSON.parse(JSON.stringify(c0)); helped.config = Object.assign({}, helped.config, { job: "control job line", showMe: ["control step"], felt: ["control teacher line"] });
     const reworded = JSON.parse(JSON.stringify(c0)); reworded.title = String(reworded.title || "") + " (control)";
-    if (chunkHash(helped) !== chunkHash(c0)) fail("THE HELP-LINE CONTROL FAILED. Adding a job line changed the fingerprint, though the job line is not in the photo.");
+    if (chunkHash(helped) !== chunkHash(c0)) fail("THE HELP-LINE CONTROL FAILED. Adding a job line or the teacher's felt list changed the fingerprint, though neither is in the photo.");
     else if (chunkHash(reworded) === chunkHash(c0)) fail("THE CARD-CHANGE CONTROL PASSED. A reworded card kept its old fingerprint, so a stale shot would be accepted.");
-    else notes.push("control: help lines leave the fingerprint alone; a reworded card changes it");
+    else notes.push("control: help lines and the teacher's felt list leave the fingerprint alone; a reworded card changes it");
   }
 })();
 
