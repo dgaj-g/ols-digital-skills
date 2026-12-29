@@ -174,10 +174,10 @@
   {
    "id": "j3-12",
    "num": 12,
-   "title": "The Accessibility Audit",
-   "tagline": "You test whether your work can be used by everybody, and fix what cannot.",
+   "title": "Animation",
+   "tagline": "You make your own character and make it move, one picture at a time.",
    "block": "b4",
-   "icon": "♿️",
+   "icon": "✏️",
    "status": "soon",
    "coverSuitability": "ok",
    "absenceInferenceEligible": true
@@ -185,10 +185,10 @@
   {
    "id": "j3-13",
    "num": 13,
-   "title": "Release Day",
-   "tagline": "You plan the tests a real release needs, then write up how it went.",
+   "title": "Film Trailer",
+   "tagline": "You choose the best clips, put them in order, then add the music and the titles.",
    "block": "b4",
-   "icon": "📦",
+   "icon": "🍿",
    "status": "soon",
    "coverSuitability": "ok",
    "absenceInferenceEligible": true

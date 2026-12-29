@@ -86,7 +86,7 @@ async function drive(page, fr, stop) {
 
 const lesson = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'j3', 'lessons', 'j3-10.json'), 'utf8'));
 const chunk = lesson.chunks.find(c => c.id === 'hour');
-const photoPart = c => { const x = JSON.parse(JSON.stringify(c)); if (x.config) for (const k of ['job', 'showMe', 'soloJob', 'soloShowMe']) delete x.config[k]; return x; };
+const photoPart = c => { const x = JSON.parse(JSON.stringify(c)); if (x.config) for (const k of ['job', 'showMe', 'soloJob', 'soloShowMe', 'felt']) delete x.config[k]; return x; };
 const chunkHash = crypto.createHash('md5').update(JSON.stringify(photoPart(chunk))).digest('hex').slice(0, 12);
 const contentVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'index.json'), 'utf8')).contentVersion;
 /* name -> the screen it must be, judged from the page's own state */

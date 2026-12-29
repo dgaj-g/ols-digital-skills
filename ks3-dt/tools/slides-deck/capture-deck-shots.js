@@ -67,10 +67,11 @@ function chunkOf(chunkId) {
 }
 /* The job line and the green Stuck? Show me bar (config job, showMe, soloJob,
    soloShowMe) draw in #job-wrap, outside the .chunk-host .card these shots photograph.
-   They never change a shot, so they are left out of the fingerprint. */
+   config felt is the list the TEACHER's Evaluations page reads (DFM 420); no pupil screen draws it.
+   None of them changes a shot, so they are left out of the fingerprint. */
 function photoPart(c) {
   const x = JSON.parse(JSON.stringify(c));
-  if (x.config) for (const k of ["job", "showMe", "soloJob", "soloShowMe"]) delete x.config[k];
+  if (x.config) for (const k of ["job", "showMe", "soloJob", "soloShowMe", "felt"]) delete x.config[k];
   return x;
 }
 function chunkHash(chunkId) {
