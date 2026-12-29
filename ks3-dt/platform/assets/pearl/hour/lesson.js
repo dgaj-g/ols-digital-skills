@@ -1,7 +1,7 @@
 /* lesson.js: the order of the film, More to try, and what is saved. The games are in hour/game/. */
 (function () {
   if (window.LOST) return;   /* a file was lost: the page is already loading itself again */
-  /* the first part opens with no Welcome back box */
+  /* these open with no Welcome back box: Fill the street joins the list the first time, straight from the warm-up */
   var QUIET = ['start'];
   var S = STRINGS, T = S.menu, MAIN = ['start', 'street', 'chop', 'dare', 'scary', 'beat', 'words', 'mine', 'poster', 'duel', 'trailer'], CHIP = [0, 1, 1, 1, 2, 3, 4, 4, 5, 5, 5], MENU = 6;
   function has(a, k) { return a.indexOf(k) >= 0; }
@@ -13,7 +13,7 @@
   Host.best = function (id, n) { if (!E.by(id)) return; st.x[id] = E.better(id, st.x[id], n); Shell.save(); };
   function part(id, chip, after) {
     return function () { return { chip: chip, job: '', help: [], stage: '', state: 'game', cls: 'game', acts: {}, auto: function () { return []; },
-      after: function () { lay(); Host.play(id, id, data(), function (o) { var sc = o.score, film = o.share; delete o.score; delete o.share; keep(o); if (film) Shell.post('film', { film: film }); after(sc); Shell.save(); Shell.render(); }); } }; };
+      after: function () { lay(); if (id === 'street' && !Shell.FIRST) keep({ met: 1 }); Host.play(id, id, data(), function (o) { var sc = o.score, film = o.share; delete o.score; delete o.share; keep(o); if (film) Shell.post('film', { film: film }); after(sc); Shell.save(); Shell.render(); }); } }; };
   }
   var SCREENS = {};
   MAIN.forEach(function (k, i) { SCREENS[k] = part(k, CHIP[i], function () { go(MAIN[i + 1] || 'x-menu'); if (!i) Shell.firstDone(); }); });
@@ -26,7 +26,7 @@
   Shell.start({ name: 'j3-13', key: 'j3l13-', S: S, first: 'start', firstScreens: ['start'], quiet: QUIET, menu: 'x-menu', screens: SCREENS, pic: function () { return ''; },
     fresh: function () { return { scr: 'start', g: {}, x: {} }; }, isMain: function (s) { return has(MAIN, s); }, isExtra: function (s) { return /^x-/.test(s); }, busy: function () { return false; },
     before: function () { if (!has(MAIN, st.scr) && !/^x-(?!menu)/.test(st.scr)) Host.stop(); }, noIdle: function () { return Host.id() !== null; }, onHelp: function () {},
-    onLoad: function (s) { var m = /at_([a-z0-9]+)/.exec(Shell.FLAG); s.g = s.g || {}; s.x = s.x || {}; if (m && has(MAIN, m[1])) s.scr = m[1]; if (m && E.by(m[1])) s.scr = 'x-' + m[1]; if (/xmenu/.test(Shell.FLAG)) s.scr = 'x-menu'; },
+    onLoad: function (s) { var m = /at_([a-z0-9]+)/.exec(Shell.FLAG); s.g = s.g || {}; s.x = s.x || {}; if (m && has(MAIN, m[1])) s.scr = m[1]; if (m && E.by(m[1])) s.scr = 'x-' + m[1]; if (/xmenu/.test(Shell.FLAG)) s.scr = 'x-menu'; if (s.scr === 'street' && !s.g.met) QUIET.push('street'); },
     onLeave: function () {}, info: function () { return { step: has(MAIN, st.scr) ? st.scr : '', x: st.x, g: st.g }; } });
   window.Lesson = { steps: MAIN.slice(1), firstScreens: ['start'], extras: E.X.map(function (x) { return x.id; }), mid: 'scary', wrong: function () { return null; }, lateAt: function (i) { return i.scr === 'trailer'; }, place: function () { return JSON.stringify([st.scr, st.g, st.x]); } };
 })();

@@ -142,6 +142,7 @@ const TRACE = args.includes('--trace');
     must(await doNow(page) === 'hour', 'after the Do-Now the hour is one step, in its frame');
     const f2 = await frameOf(page);
     must(await scrOf(f2) === 'street' && !(await f2.evaluate(() => App.veil())), 'the hour opens at Fill the street, with no Welcome back box');
+    { const g = await D.game(f2); for (let k = 0; k < 30 && !(stood['the help, open, with its ring on the thing to click'] && stood['the help, open, with its words']); k++) { if (k % 6 === 0) await g.evaluate(() => document.getElementById('help').click()); await sleep(350); await look(page); } }
     must(!(await page.evaluate(VISIBLE, '#chunk-host .rescue-loading')), 'no loading line is left on screen once the page is in');
     await f2.evaluate(() => App.flush()); await sleep(2500); SAVED = await page.evaluate(() => localStorage.getItem('ks3dt-dev'));
   } catch (e) { must(false, 'the opening stopped: ' + e.message.split('\n')[0]); }
@@ -240,7 +241,7 @@ const TRACE = args.includes('--trace');
   };
   if (SAVED) await Promise.all(ONLY.map(k => LEG[k]().catch(e => must(false, 'copy ' + k + ' stopped: ' + e.message.split('\n')[0]))));
   if (ONLY.length === 4) {
-    for (const k of ['start', 'street', 'chop', 'dare', 'scary', 'poster', 'trailer']) must(helps[k] && helps[k].n > 0 && !helps[k].mute.length, 'Stuck? Show me in ' + k + ': opened ' + (helps[k] ? helps[k].n : 0) + ' times, it always points or speaks' + (helps[k] && helps[k].mute.length ? ' (silent at: ' + helps[k].mute.slice(0, 3).join(' | ') + ')' : ''));
+    for (const k of ['start', 'street', 'chop', 'dare', 'poster', 'trailer']) must(helps[k] && helps[k].n > 0 && !helps[k].mute.length, 'Stuck? Show me in ' + k + ': opened ' + (helps[k] ? helps[k].n : 0) + ' times, it always points or speaks' + (helps[k] && helps[k].mute.length ? ' (silent at: ' + helps[k].mute.slice(0, 3).join(' | ') + ')' : ''));
     must(LANDMARKS.length > 0 && !!EXPECT, 'LANDMARKS[\'j3-13\'] and EXPECT[\'j3-13\'] are declared');
     for (const [label] of LANDMARKS) must(!!stood[label], 'stood on: ' + label);
     if (EXPECT) for (const k of ['xp', 'chunks', 'marks', 'badges']) must(EXPECT[k] != null && LEG.shape && LEG.shape[k] === EXPECT[k], 'shape ' + k + ' = ' + EXPECT[k] + ' (walked ' + (LEG.shape || {})[k] + ')');

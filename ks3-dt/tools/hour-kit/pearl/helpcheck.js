@@ -10,7 +10,7 @@ const LAZY=/^(Click here( to go on)?|Click (this|the) button|Go on|Click to go o
 /* with these lines there is nothing to click: they name a key, a wait, or what to look for */
 const WAITS=/^(Not yet|Wait|Watch|Nothing to|Get ready|Good\.|You need|This one is new|All four|Remember|More|People are|Hold|Press|He is talking|You have held|It is too busy|Now |Let go|Keep holding|Read your)/;
 function judge(r){const f=[];
- if(r.tip===null)f.push('no help');else if(!r.tip.trim())f.push('empty help');else{
+ if(r.tip===null){if(!/^It is (eight|ten) o.clock/.test(r.job))f.push('no help');/* that line stands for a 1.3 second title card, with nothing to click; the help is back with the first clip */}else if(!r.tip.trim())f.push('empty help');else{
   if(r.tip.trim()===r.job.trim()||r.tip.trim()===r.sub.trim())f.push('help only repeats the job line');
   if(LAZY.test(r.tip.trim()))f.push('help says nothing useful: '+r.tip);
   if(wc(r.tip)>22)f.push('help too long ('+wc(r.tip)+'): '+r.tip);}

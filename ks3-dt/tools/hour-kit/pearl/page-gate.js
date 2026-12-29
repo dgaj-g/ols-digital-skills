@@ -3,7 +3,7 @@
 const L=require('./lesson.js'),P=require('puppeteer'),pics=process.argv[2],zz=ms=>new Promise(r=>setTimeout(r,ms));
 const PARENT='<!doctype html><body style="margin:0"><iframe id="L" style="border:0;width:100vw;height:100vh;display:block" allow="autoplay"></iframe><script>window.M=[];addEventListener("message",function(e){if(e.data&&e.data.hour)M.push(e.data);});function open9(p,q){document.getElementById("L").src="about:blank";setTimeout(function(){document.getElementById("L").src="/hour.html"+(q||"")+"#"+encodeURIComponent(JSON.stringify(p));},60);}</script>';
 let bad=0;const ok=(n,v,x)=>{if(!v)bad++;console.log((v?'PASS ':'FAIL ')+n+(x===undefined?'':'  '+JSON.stringify(x).slice(0,220)));};
-const MAIN='start,street,chop,dare,scary,beat,words,mine,duel,trailer';
+const MAIN='start,street,chop,dare,scary,beat,words,mine,poster,duel,trailer';
 (async()=>{
  const s=await L.serve();s.listeners('request').slice().forEach(h=>{s.removeListener('request',h);s.on('request',(q,r)=>{if(q.url.split('?')[0]==='/parent'){r.writeHead(200,{'content-type':'text/html'});return r.end(PARENT);}h(q,r);});});
  const b=await P.launch({headless:'shell',args:L.ARGS}),errs=[];
@@ -16,7 +16,7 @@ const MAIN='start,street,chop,dare,scary,beat,words,mine,duel,trailer';
  const WHO={who:'k3f9'},p=await page(1366,379);
  let f=await open(p,WHO),a=await look(f);ok('opens on Start with the game up',a.scr==='start'&&a.id==='start'&&a.game,a);
  const seen=[],film='SHARED-FILM';
- for(let i=0;i<10;i++){a=await look(f);seen.push(a.scr);await f.evaluate((i,s)=>Host.done(Object.assign({studio:'Zuzu Films'},i===9?{share:s}:{})),i,film);await zz(500);}
+ for(let i=0;i<11;i++){a=await look(f);seen.push(a.scr);await f.evaluate((i,s)=>Host.done(Object.assign({studio:'Zuzu Films'},i===10?{share:s}:{})),i,film);await zz(500);}
  a=await look(f);ok('the film runs in order to the menu',seen.join()===MAIN&&a.scr==='x-menu'&&!a.game,[seen.length,a.scr]);
  const M=await p.evaluate(()=>M.map(m=>[m.type,m.film||'']));ok('her film is sent once, after opening night',M.filter(m=>m[0]==='film').length===1&&M.find(m=>m[0]==='film')[1]===film,M.filter(m=>m[0]!=='save'));ok('no early finish is sent when the platform did not ask for the opening only',!M.some(m=>m[0]==='done'),M.length);
  {const q=await page(1366,379),g=await open(q,{...WHO,first:1}),n=()=>q.evaluate(()=>M.filter(m=>m.type==='done').length),n0=await n();await g.evaluate(()=>Host.done({studio:'Zuzu Films'}));await zz(900);const n1=await n(),sv1=await q.evaluate(()=>M.some(m=>m.type==='save'));ok('the opening on its own saves, then tells the platform once when it ends',n0===0&&n1===1&&sv1,[n0,n1,sv1]);await q.close();}
