@@ -100,6 +100,11 @@
      "extras": 5,
      "refusable": true
     },
+    "felt": [
+     "I can make a character move by changing it a little in each frame.",
+     "I can explain how the number of frames each second changes the way movement looks.",
+     "I can watch my animation back, find what looks wrong and improve it."
+    ],
     "enjoy": 1
    }
   }

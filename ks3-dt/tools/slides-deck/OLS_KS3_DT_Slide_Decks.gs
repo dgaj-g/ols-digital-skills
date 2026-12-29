@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-29 from contentVersion 2026-12-29c.
+ * Built 2026-12-29 from contentVersion 2026-12-29d.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -5989,7 +5989,7 @@ var DECKS = {
    "name": "Clay Stage",
    "ground": "#FFF3E0",
    "panel": "#FFFFFF",
-   "accent": "#D6246E",
+   "accent": "#CB1F66",
    "accent2": "#5B3FC4",
    "text": "#2A2440",
    "dim": "#5E5876",

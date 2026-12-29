@@ -22,7 +22,7 @@ const WANT = {
   'hour/game/laugh.js': 'fc1d05fc84ea125f39a539db0d49edf104d2279dffd607a60692da14c886d7c6',
   'hour/game/launch.js': '76c767a5089aecd3fe0f6b1ec98714b38b465631d11e2df1cb336523e0b74009',
   'hour/game/leap.js': 'b5333a5a5a7fe85eac50c4791b898db5fc01fc23d4acf984a8db600b65431b43',
-  'hour/game/play.js': '2fc016e32a346a534a037e420f15421d2f2d3c2408e59320a426e003c6b0003b',
+  'hour/game/play.js': '6b59c39e6ea1be26686efce0220d9d3339992204d8989918750e55701bb5bc0d',
   'hour/game/scene.js': '744167f35dfc35a3891b26f57b9c2c389addd648f7d205ef679a30907a2270af',
   'hour/game/scenes.js': '82d8ad795c248a50454cde76f13df8dd8a59953ebafa170f4a674ea9fb3381ec',
   'hour/game/scream.js': 'fa86e900fdf29765f98287208af3d271f7ddaf86c7abbd0a67f08cbf89de784f',
