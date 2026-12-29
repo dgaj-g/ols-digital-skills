@@ -52,6 +52,7 @@ header.bar .who{margin-left:auto;font-size:14px;color:#fff3e8}header.bar .staff{
 @keyframes glide{from{width:var(--from,0%)}}
 .work{overflow:auto;padding:22px 26px 60px;flex:1}
 .cols{display:grid;grid-template-columns:minmax(400px,min-content) minmax(360px,1fr);gap:22px;align-items:start} /* v7: a wide table (a database table, a spreadsheet grid) widens its column to its longest words, the card keeps at least 360 px; a figure that fits 400 px stays 400 px */
+.cols.picf{grid-template-columns:minmax(0,1.05fr) minmax(360px,1fr)} /* v25: room to read the words in a paper picture */
 h1{font-family:var(--disp);font-weight:700;font-size:30px;line-height:1.15;margin:0 0 6px;color:var(--plum);letter-spacing:-.005em}
 h1::after{content:"";display:block;width:72px;height:4px;border-radius:99px;margin:10px 0 4px;background:linear-gradient(90deg,#f2b544,#e88a3a,#e0574c,#9a4fc4);transform-origin:left;animation:rule .9s .15s var(--ease) both}
 @keyframes rule{from{transform:scaleX(0)}}
@@ -130,6 +131,7 @@ select:disabled,input[type=text]:disabled,textarea:disabled{color:var(--ink);-we
 .figure{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--lift)}
 .figure h4{margin:0;padding:9px 12px;font-family:var(--disp);font-weight:600;font-size:15px;letter-spacing:.01em;background:#fdf1e3;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 22%,#fff7ee),#fff7ee);border-bottom:1px solid var(--line);color:var(--plum)}
 .figure table{border-collapse:collapse;width:100%;font-size:14px}.figure th{text-align:left;padding:6px 10px;background:#fffaf3;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}.figure td{padding:5px 10px;border-bottom:1px solid #f3e7da}
+.figure.pic img{display:block;width:100%;height:auto;background:#fff;padding:12px} /* v25: a picture from the paper */
 .figure tr:nth-child(odd) td{background:rgba(253,241,227,.55)}
 /* v7: formula answer boxes and spreadsheet grid figures */
 .figure td,.figure th{overflow-wrap:break-word} /* v7: long cells wrap at their spaces */
@@ -182,7 +184,7 @@ table.list{border-collapse:collapse;width:100%;font-size:14px}.list th{text-alig
 /* ---- smaller screens (his question, 27 Sep 2026): the same page in one column; only the layout changes ---- */
 @supports (height:100dvh){.app{height:100dvh}}
 @media (max-width:900px){
-  .cols{grid-template-columns:minmax(0,1fr);gap:14px}
+  .cols,.cols.picf{grid-template-columns:minmax(0,1fr);gap:14px}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
@@ -308,8 +310,8 @@ button.link{background:none;border:0;padding:0;font:inherit;font-size:14px;color
 
 </style>
 </head>
-<body data-build="s1u1-d1d0cb6c77-d086309e">
-<script>window.S1BOOT = { cls: "<?= classCode ?>", base: "<?= baseUrl ?>", sit: "<?= sit ?>", sb: "<?= showBuild ?>", build: "s1u1-d1d0cb6c77-d086309e" };</script>
+<body data-build="s1u1-f81228987e-0223849f">
+<script>window.S1BOOT = { cls: "<?= classCode ?>", base: "<?= baseUrl ?>", sit: "<?= sit ?>", sb: "<?= showBuild ?>", build: "s1u1-f81228987e-0223849f" };</script>
 <div class="app" id="app"></div>
 <script>
 /* strings.js \u2014 every pupil and staff string on the page. S is the prototype's S verbatim (SPEC \u00a73); X holds the guard,
@@ -364,7 +366,7 @@ var S1S = {
  * The same object is inlined into the page and put at the top of Code.gs, so the server checks every id against it.
  * An activity id is never reused for another activity: the scores are kept under it.
  * v13 (11 Nov 2026), HIS RULING: only the activity sets made with him for the new course are listed (Software HQ, Databases HQ,
- * Spreadsheets HQ; Digital Data HQ added 19 Nov 2026, v21; Computer Hardware HQ added 28 Dec 2026, v24). A new topic's HQ set is added here when he has it made. The older activities were taken off; their ids
+ * Spreadsheets HQ; Digital Data HQ added 19 Nov 2026, v21; Computer Hardware HQ added 28 Dec 2026, v24; Network Technologies HQ added 29 Dec 2026, v25). A new topic's HQ set is added here when he has it made. The older activities were taken off; their ids
  * are RETIRED and must never be given to a new activity, because pupils' old scores are still kept under them:
  * dh1-dh6 ns1-ns4 sw6 db6-db11 hw1 nt1-nt5 cy1-cy4 cl1-cl2 et1-et2 lg1-lg3 ap1-ap4 em1-em3. */
 var S1L = {
@@ -437,7 +439,7 @@ var S1L = {
         "Charts, modelling, print areas and macros"
       ] },
     { id: "hardware", spec: "1.5", title: "Computer hardware",
-      decks: [{ id: "hw", title: "Computer hardware", n: 77, steps: {"2":5,"5":2,"6":4,"7":4,"8":6,"9":3,"10":1,"11":3,"12":3,"13":3,"14":5,"15":4,"16":4,"17":6,"18":6,"19":2,"20":3,"21":2,"22":1,"23":2,"26":3,"27":5,"28":4,"29":3,"30":3,"31":6,"32":2,"33":3,"35":4,"36":3,"37":4,"38":5,"39":6,"40":1,"41":2,"42":1,"43":3,"45":4,"46":5,"47":5,"48":5,"49":5,"50":5,"51":5,"52":5,"53":5,"54":6,"55":2,"56":1,"57":2,"58":2,"61":4,"62":5,"63":5,"64":4,"65":5,"66":6,"67":6,"68":3,"69":3,"70":1,"72":4,"73":6} }],
+      decks: [{ id: "hw", title: "Computer hardware", n: 87, steps: { "2": 5, "5": 2, "6": 4, "7": 4, "8": 6, "9": 3, "10": 1, "11": 3, "12": 3, "13": 3, "14": 5, "15": 4, "16": 4, "17": 6, "18": 6, "19": 2, "20": 3, "21": 2, "22": 1, "23": 2, "25": 10, "26": 6, "27": 4, "28": 4, "30": 3, "31": 5, "32": 4, "33": 3, "34": 3, "35": 6, "36": 2, "37": 3, "39": 4, "40": 3, "41": 4, "42": 5, "43": 6, "44": 1, "45": 2, "46": 1, "47": 3, "49": 4, "50": 5, "51": 5, "52": 5, "53": 5, "54": 5, "55": 5, "56": 5, "57": 5, "58": 6, "59": 2, "60": 1, "61": 2, "62": 2, "64": 4, "65": 3, "67": 4, "68": 5, "69": 5, "70": 4, "71": 5, "72": 6, "73": 6, "74": 3, "75": 3, "76": 1, "78": 10, "79": 4, "80": 4, "81": 6, "84": 10, "85": 9 } }],
       acts: [
         { id: "ch1", title: "Name Detective", path: "computer_hardware_hq/activity1.html", scored: true },
         { id: "ch2", title: "Speed Lab", path: "computer_hardware_hq/activity2.html", scored: true },
@@ -454,8 +456,14 @@ var S1L = {
         "Finding what I need in the notes booklet"
       ] },
     { id: "networks", spec: "1.6", title: "Network technologies",
-      decks: [],
-      acts: [],
+      decks: [{ id: "nw", title: "Network technologies", n: 88, steps: { "2": 5, "5": 4, "6": 4, "7": 4, "8": 5, "9": 5, "10": 6, "11": 3, "12": 2, "14": 3, "15": 5, "16": 5, "17": 6, "18": 5, "19": 6, "20": 4, "21": 3, "22": 3, "24": 5, "25": 5, "26": 5, "27": 5, "28": 5, "29": 4, "30": 6, "31": 4, "32": 2, "33": 3, "35": 6, "36": 5, "37": 2, "39": 6, "40": 5, "41": 5, "42": 5, "43": 5, "44": 5, "45": 7, "46": 5, "47": 6, "48": 2, "49": 2, "50": 4, "52": 4, "53": 4, "55": 4, "56": 3, "57": 5, "58": 3, "59": 5, "60": 3, "61": 5, "62": 4, "63": 3, "64": 3, "65": 6, "66": 3, "67": 3, "68": 2, "69": 2, "70": 2, "71": 1, "72": 2, "74": 3, "75": 8, "77": 5, "78": 3, "79": 3, "80": 3, "81": 4, "82": 6, "85": 10, "86": 10 } }],
+      acts: [
+        { id: "nk1", title: "Group Chat", path: "network_technologies_hq/activity1.html", scored: true },
+        { id: "nk2", title: "Right Connection", path: "network_technologies_hq/activity2.html", scored: true },
+        { id: "nk3", title: "Sort the Traffic", path: "network_technologies_hq/activity3.html", scored: true },
+        { id: "nk4", title: "Cut the Cable", path: "network_technologies_hq/activity4.html", scored: true },
+        { id: "nk5", title: "The Pitch", path: "network_technologies_hq/activity5.html", scored: true }
+      ],
       parts: [
         "LANs and WANs",
         "The World Wide Web, the Internet of Things and intranets",
@@ -633,6 +641,19 @@ var S1L = {
     lockedTopic: "This topic is locked for this class. Open it on the Topics tab."
   }
 };
+// v25: which slides of a set she has opened, as a short hex string (each character is four slides, slide 1 first). The page and the
+// server both use this, so "Slides seen" is the number of slides opened: a slide she skips does not count, and counts once she opens it.
+S1L.seen = {
+  len: function (n) { return Math.ceil(n / 4); },
+  ok: function (v, n) { return typeof v === "string" && v.length === S1L.seen.len(n) && /^[0-9a-f]+$/.test(v) && S1L.seen.fit(v, n) === v; },
+  fit: function (v, n) { // the right length for a set of n slides, and nothing marked past the last slide
+    var out = "", k, c, b; for (k = 0; k < S1L.seen.len(n); k++) { c = parseInt(v.charAt(k) || "0", 16) || 0; b = n - 4 * k; if (b < 4) c = c & ((1 << b) - 1); out += c.toString(16); } return out; },
+  first: function (f, n) { var v = "", k; for (k = 0; k < S1L.seen.len(n); k++) v += Math.max(0, Math.min(15, (1 << Math.max(0, Math.min(4, f - 4 * k))) - 1)).toString(16); return S1L.seen.fit(v, n); },
+  add: function (v, i) { var k = (i - 1) >> 2; return v.slice(0, k) + (parseInt(v.charAt(k), 16) | (1 << ((i - 1) % 4))).toString(16) + v.slice(k + 1); },
+  or: function (a, b) { var out = "", k; for (k = 0; k < a.length; k++) out += (parseInt(a.charAt(k), 16) | parseInt(b.charAt(k), 16)).toString(16); return out; },
+  count: function (v) { var c = 0, k, x; for (k = 0; k < v.length; k++) for (x = parseInt(v.charAt(k), 16); x; x >>= 1) c += x & 1; return c; },
+  of: function (g, n) { return g && g[3] ? S1L.seen.fit(g[3], n) : S1L.seen.first((g && g[1]) || 1, n); } // a record from before v25 holds only the count, in order
+};
 if (typeof module !== "undefined" && module.exports) module.exports = S1L;
 
 </script>
@@ -702,6 +723,8 @@ var App = (function () {
   // v4 (his ruling 28 Sep 2026): the button or link that started a server call pulses until the answer is back, so a click never looks ignored
   var TAP = null, BUSY = null, PEND = 0;
   document.addEventListener("click", function (ev) { var b = ev.target && ev.target.closest ? ev.target.closest("button, .tab, .link") : null; TAP = b; setTimeout(function () { if (TAP === b) TAP = null; }, 0); }, true);
+  // v25: a drop-down list (the class, topic and round pickers on the staff page) starts a server call when it CHANGES, so it pulses too
+  document.addEventListener("change", function (ev) { var b = ev.target && ev.target.closest ? ev.target.closest("select") : null; if (!b) return; TAP = b; setTimeout(function () { if (TAP === b) TAP = null; }, 0); }, true);
   function unbusy() { if (BUSY) { BUSY.classList.remove("busy"); BUSY.removeAttribute("aria-busy"); BUSY = null; } }
   function busyOn() { PEND++; if (TAP && TAP !== BUSY) { unbusy(); BUSY = TAP; BUSY.classList.add("busy"); BUSY.setAttribute("aria-busy", "true"); } } // the latest click always pulses
   function busyOff() { PEND = Math.max(0, PEND - 1); if (!PEND) setTimeout(function () { if (!PEND) unbusy(); }, 60); }
@@ -836,6 +859,8 @@ var App = (function () {
   // a phone cannot show a long choice whole in the closed list, so the chosen words are repeated under it (shown by style.css on narrow screens only)
   function said(body) { body.querySelectorAll(".pairs select[data-k]").forEach(function (x) { var o = x.parentNode.querySelector(".said"); if (o) o.textContent = x.value ? x.options[x.selectedIndex].text : ""; }); }
   function figureHtml(f) {
+    // v25: a picture from the paper (it lives with the topic's activities on GitHub Pages; f.img is its path from the base)
+    if (f.img) return '<div class="figure pic"><h4>' + h(f.title) + '</h4><img src="' + h(S1L.base + f.img) + '" alt="' + h(f.alt) + '"></div>';
     // v7: a spreadsheet grid (head[0] is "") shows its column letters centred, each row's first cell as its row number, and a formula ("=...") in monospace
     if (f.head[0] === "") return '<div class="figure grid"><h4>' + h(f.title) + '</h4><div class="tscroll"><table><tr>' + f.head.map(function (x) { return '<th>' + h(x) + '</th>'; }).join("") + '</tr>' + f.rows.map(function (r) { var skip = 0; return '<tr>' + r.map(function (c, j) { if (j === 0) return '<th class="rn">' + h(c) + '</th>'; if (skip > 0) { skip--; return ""; } var m = /^(.*?)\s*\(across ([A-Z]+)\d+:([A-Z]+)\d+\)$/.exec(String(c)); if (m) { skip = m[3].charCodeAt(0) - m[2].charCodeAt(0); return '<td colspan="' + (skip + 1) + '" class="merged">' + h(m[1]) + '</td>'; } return '<td>' + (/^=/.test(String(c)) ? '<span class="f">' + h(c) + '</span>' : h(c)) + '</td>'; }).join("") + '</tr>'; }).join("") + '</table></div><div class="swipe">' + h(S.swipe) + '</div></div>'; // a cell "(across B9:D9)" is one merged cell spanning those columns, as on the paper (v7 cold read: SS1-07 must not print its answer)
     return '<div class="figure"><h4>' + h(f.title) + '</h4><div class="tscroll"><table><tr>' + f.head.map(function (x) { return '<th>' + h(x) + '</th>'; }).join("") + '</tr>' + f.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + h(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</table></div><div class="swipe">' + h(S.swipe) + '</div></div>';
@@ -865,7 +890,7 @@ var App = (function () {
     else if (v.form === "choose") ctl = '<div class="lead">' + S.chooseLine + '</div><div class="choose">' + v.items.map(function (it, k) { return '<div class="ch" data-k="' + k + '"><span>' + h(it.stem) + '</span>' + it.opts.map(function (o) { return '<button class="tog" data-t="' + h(o) + '">' + h(o) + '</button>'; }).join("") + '<span class="mk"></span></div>'; }).join("") + '</div>';
     else if (v.form === "gaps") { var k = 0; ctl = '<div class="lead">' + (v.pool ? S.gapsPool : S.gapsType) + '</div><p class="gapsent">' + v.text.split("___").map(h).reduce(function (acc, piece, idx) { if (idx === 0) return piece; var g = k++; return acc + (v.pool ? '<select data-k="' + g + '"><option value="">' + S.choose + '</option>' + v.pool.map(function (w) { return '<option>' + h(w) + '</option>'; }).join("") + '</select>' : '<input type="text"' + (v.fml && v.fml[g] ? FML : '') + ' maxlength="30" data-k="' + g + '" placeholder="' + h(v.labels[g] || '') + '">') + '<span class="mk" data-g="' + g + '"></span>' + piece; }, "") + '</p>'; }
     var card = '<div class="card" id="qcard"><div class="qhead"><span class="marks">' + v.marks + (v.marks === 1 ? ' mark' : ' marks') + '</span><span class="src">' + h(src) + '</span></div>' + (v.q ? '<p class="qtext">' + h(v.q) + '</p>' : '') + ctl + '<div class="actions"><button class="btn" id="check" disabled>' + S.check + '</button><span class="help" id="help">' + S.help + '</span></div><div id="after"></div></div>';
-    var body = el('<div>' + (v.figure ? '<div class="cols">' + figureHtml(v.figure) + card + '</div>' : '<div style="max-width:860px">' + card + '</div>') + '</div>');
+    var body = el('<div>' + (v.figure ? '<div class="cols' + (v.figure.img ? ' picf' : '') + '">' + figureHtml(v.figure) + card + '</div>' : '<div style="max-width:860px">' + card + '</div>') + '</div>');
     shell(crumbHub() + ' \u00b7 <a id="cTopic">' + h(LL.partExam) + '</a>', body, stagebar(st, i, n)); wireHub(); wire("cTopic", topic);
     var ans = { picks: [], parts: v.parts ? v.parts.map(function () { return { picks: [] }; }) : null, texts: [], map: [], choices: [], fills: [], text: "" };
     function refresh() { var a = collect(), ok = complete(v, a); document.getElementById("check").disabled = sending || !ok; document.getElementById("help").hidden = ok; } // the "Answer every part first." line goes once she has (live look, 14 Oct 2026)
@@ -1066,7 +1091,10 @@ var Hub = (function () {
     if (o.op === "finish") { var A = actOf(o.id); if (!A) return; var s = o.s, m = o.m, e = Ls.a[o.id];
       if (!e) e = Ls.a[o.id] = [s, m, s, m, 0, now]; else if (m && (!e[3] || s * e[3] > e[2] * m || (s * e[3] === e[2] * m && m > e[3]))) { e[2] = s; e[3] = m; }
       e[4] = (e[4] || 0) + 1; e[5] = now; }
-    if (o.op === "slide") { var D = deckOf(o.deck); if (!D) return; var g = Ls.s[o.deck] || [1, 1, now]; g[0] = o.i; g[1] = Math.max(g[1] || 1, o.f || o.i); g[2] = now; Ls.s[o.deck] = g; Ls.p[D.t.id] = "d:" + o.deck; }
+    if (o.op === "slide") { var D = deckOf(o.deck); if (!D) return; var g = Ls.s[o.deck] || [1, 1, now]; g[0] = o.i;
+      if (o.v || g[3]) { g[3] = o.v ? S1L.seen.or(S1L.seen.of(g, D.d.n), S1L.seen.fit(o.v, D.d.n)) : S1L.seen.add(S1L.seen.of(g, D.d.n), o.i); g[1] = S1L.seen.count(g[3]); }
+      else g[1] = Math.max(g[1] || 1, o.f || o.i); // saved by a page from before v25 and still waiting to send
+      g[2] = now; Ls.s[o.deck] = g; Ls.p[D.t.id] = "d:" + o.deck; }
     if (o.op === "at") { var B = actOf(o.id); if (B) Ls.p[B.t.id] = "a:" + o.id; }
   }
   function push(o) {
@@ -1172,10 +1200,9 @@ var Hub = (function () {
       document.getElementById("sprev").disabled = i <= 1 && s === 0;
       var nx = document.getElementById("snext"); nx.textContent = i >= d.n && !more ? L.finish : L.next;
       if (more) pre.src = pic(i, s + 1); else if (i < d.n) pre.src = pic(i + 1, 0);
-      // f: furthest seen, kept even if she steps back before this saves. v20: furthest seen IN ORDER, so a jump ahead with All slides
-      // (or End) does not count the slides she skipped as seen; the server takes f below i from v20
-      var F = (LS().s[deck] || [1, 1])[1] || 1;
-      if (moved) push({ op: "slide", deck: deck, i: i, f: i <= F + 1 ? Math.max(F, i) : F });
+      // v25: v is every slide she has opened so far (S1L.seen), so the newest place in the queue carries them all, even if she steps
+      // back before it saves. A slide skipped with All slides (or End) does not count, and counts as soon as she opens it.
+      if (moved) push({ op: "slide", deck: deck, i: i, v: S1L.seen.add(S1L.seen.of(LS().s[deck], d.n), i) });
     }
     img.onload = function () { var f = document.getElementById("sfail"); if (f) f.hidden = true; }; // v18: a picture can finish loading after she has left the slide set
     img.onerror = function () { var f = document.getElementById("sfail"); if (!f) return; img.hidden = true; f.hidden = false; };
@@ -1655,7 +1682,8 @@ var Sit = (function () {
   function rendered(v) { // every part the question asks about is on screen
     var miss = [], qt = $("#qcard > .qtext");
     if (v.q && !(qt && qt.textContent === v.q)) miss.push("wording");
-    if (v.figure && !($(".figure table") && $(".figure table").offsetHeight)) miss.push("figure");
+    if (v.figure && v.figure.img) { var im = $(".figure.pic img"); if (!(im && im.complete && im.naturalWidth && im.offsetHeight && im.alt)) miss.push("picture"); } // v25
+    else if (v.figure && !($(".figure table") && $(".figure table").offsetHeight)) miss.push("figure");
     if (v.form === "pairs") { var sels = all("select[data-k]"); if (sels.length !== v.left.length) miss.push("pairs"); sels.forEach(function (s) { if (s.options.length !== v.right.length + 1) miss.push("spare"); }); }
     if (v.form === "gaps" && all("[data-k]").length !== v.gapCount) miss.push("gaps");
     if (v.form === "type") v.items.forEach(function (it, k) { if (it.label && !all(".item label")[k]) miss.push("label " + k); });
@@ -1667,7 +1695,7 @@ var Sit = (function () {
       var hn = $("#qcard .hint");
       if (v.form === "type" && !(hn && hn.offsetHeight && hn.textContent === (v.items.some(function (it) { return it.formula && !it.ref; }) ? S.formulaHint : v.items.some(function (it) { return it.ref === "range"; }) ? S.rangeHint : S.refHint))) { FX.bad++; ok("formula hint shows " + v.id, false, hn ? "hidden or wrong words" : "no hint line"); }
     }
-    if (v.figure && v.figure.head[0] === "") {
+    if (v.figure && v.figure.head && v.figure.head[0] === "") {
       GX.n++; var rn = all(".figure.grid th.rn").filter(function (x) { return x.offsetWidth; });
       if (rn.length !== v.figure.rows.length || rn.some(function (x, k) { return x.textContent !== String(v.figure.rows[k][0]); })) { GX.bad++; ok("grid figure shows its row numbers " + v.id, false, rn.length + " of " + v.figure.rows.length); }
     }
@@ -1680,6 +1708,7 @@ var Sit = (function () {
     TID = "digital-data";
   function foot() { var b = $('[data-open="' + TID + '"]'), t = b && b.closest(".topic"); return (t && t.querySelector(".exl")) || {}; } // v11: the exam round line sits under the tile's activities line
   function sts() { var a = []; for (var i = 1; i <= K; i++) a.push(i); return a; }
+  async function picReady() { for (var i = 0; i < 80; i++) { var im = $(".figure.pic img"); if (!im || (im.complete && im.naturalWidth)) return; await wait(100); } } // v25: a paper picture has loaded before it is checked
   function answerOne() { // fills the question on screen the way a pupil would, then presses Check (or I don't know)
     var c = cur(), v = c.v, a = SitPolicy.answer(v, email + "|" + n), miss = rendered(v);
     if (miss.length) ok("rendered " + c.qid, false, miss.join(","));
@@ -1702,10 +1731,10 @@ var Sit = (function () {
     var b = $('button[data-st="' + st + '"]');
     ok("stage " + st + " button", b && b.textContent === S.start, b && b.textContent);
     b.click();
-    return until(function () { return cur().screen === "question" && cur().st === st; }, 30000, "stage " + st).then(function loop() {
+    return until(function () { return cur().screen === "question" && cur().st === st; }, 30000, "stage " + st).then(async function loop() {
       if (cur().screen !== "question") return;
       var c = cur(); G++;
-      answerOne();
+      await picReady(); answerOne();
       return until(function () { return $("#after .result") && cur().r; }, 45000, "marks " + c.qid).then(function () {
         var r = cur().r; MARKS[c.qid] = r.marks;
         var want = T.fmt(S.got, { m: r.marks, x: r.max, w: r.max === 1 ? S.mark : S.marks });

@@ -1,6 +1,6 @@
-G6 deploy log + token · 2026-12-28T23:01:13.691Z
+G6 deploy log + token · 2026-12-29T02:06:27.073Z
 PASS DEPLOY_LOG rows, served token, Code.gs header and the live /exec token agree
-INFO newest row: | 28 Dec 2026 23:00 | 24 | d1d0cb6c77-d086309e | v24 S1 Unit 1 d1d0cb6c77-d086309e Computer hardware topic | New topic, Computer hardware (spec 1.5): 77 slides,
+INFO newest row: | 29 Dec 2026 02:03 | 25 | f81228987e-0223849f | v25 S1 Unit 1 f81228987e-0223849f Network technologies topic | New topic, Network technologies (spec 1.6): 88 s
 PASS CONTROL newest row names another build: fails
 PASS CONTROL seen token from another build: fails
 GREEN · 3 pass · 0 fail

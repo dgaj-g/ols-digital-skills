@@ -45,7 +45,10 @@ var Hub = (function () {
     if (o.op === "finish") { var A = actOf(o.id); if (!A) return; var s = o.s, m = o.m, e = Ls.a[o.id];
       if (!e) e = Ls.a[o.id] = [s, m, s, m, 0, now]; else if (m && (!e[3] || s * e[3] > e[2] * m || (s * e[3] === e[2] * m && m > e[3]))) { e[2] = s; e[3] = m; }
       e[4] = (e[4] || 0) + 1; e[5] = now; }
-    if (o.op === "slide") { var D = deckOf(o.deck); if (!D) return; var g = Ls.s[o.deck] || [1, 1, now]; g[0] = o.i; g[1] = Math.max(g[1] || 1, o.f || o.i); g[2] = now; Ls.s[o.deck] = g; Ls.p[D.t.id] = "d:" + o.deck; }
+    if (o.op === "slide") { var D = deckOf(o.deck); if (!D) return; var g = Ls.s[o.deck] || [1, 1, now]; g[0] = o.i;
+      if (o.v || g[3]) { g[3] = o.v ? S1L.seen.or(S1L.seen.of(g, D.d.n), S1L.seen.fit(o.v, D.d.n)) : S1L.seen.add(S1L.seen.of(g, D.d.n), o.i); g[1] = S1L.seen.count(g[3]); }
+      else g[1] = Math.max(g[1] || 1, o.f || o.i); // saved by a page from before v25 and still waiting to send
+      g[2] = now; Ls.s[o.deck] = g; Ls.p[D.t.id] = "d:" + o.deck; }
     if (o.op === "at") { var B = actOf(o.id); if (B) Ls.p[B.t.id] = "a:" + o.id; }
   }
   function push(o) {
@@ -151,10 +154,9 @@ var Hub = (function () {
       document.getElementById("sprev").disabled = i <= 1 && s === 0;
       var nx = document.getElementById("snext"); nx.textContent = i >= d.n && !more ? L.finish : L.next;
       if (more) pre.src = pic(i, s + 1); else if (i < d.n) pre.src = pic(i + 1, 0);
-      // f: furthest seen, kept even if she steps back before this saves. v20: furthest seen IN ORDER, so a jump ahead with All slides
-      // (or End) does not count the slides she skipped as seen; the server takes f below i from v20
-      var F = (LS().s[deck] || [1, 1])[1] || 1;
-      if (moved) push({ op: "slide", deck: deck, i: i, f: i <= F + 1 ? Math.max(F, i) : F });
+      // v25: v is every slide she has opened so far (S1L.seen), so the newest place in the queue carries them all, even if she steps
+      // back before it saves. A slide skipped with All slides (or End) does not count, and counts as soon as she opens it.
+      if (moved) push({ op: "slide", deck: deck, i: i, v: S1L.seen.add(S1L.seen.of(LS().s[deck], d.n), i) });
     }
     img.onload = function () { var f = document.getElementById("sfail"); if (f) f.hidden = true; }; // v18: a picture can finish loading after she has left the slide set
     img.onerror = function () { var f = document.getElementById("sfail"); if (!f) return; img.hidden = true; f.hidden = false; };

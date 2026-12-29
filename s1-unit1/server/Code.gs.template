@@ -1,5 +1,5 @@
 /* OLS Unit 1 Revision - server (Apps Script, V8). Built by tools/build-server.js: the private banks (BANK_DIGITAL_DATA,
- * BANK_SOFTWARE, BANK_DATABASES, BANK_SPREADSHEETS (v7) and BANK_HARDWARE (v24)) and the judge (globalThis.Judge) are prepended; the placeholders below are filled. Runs as the user accessing the web app
+ * BANK_SOFTWARE, BANK_DATABASES, BANK_SPREADSHEETS (v7), BANK_HARDWARE (v24) and BANK_NETWORKS (v25)) and the judge (globalThis.Judge) are prepended; the placeholders below are filled. Runs as the user accessing the web app
  * (DOMAIN access), so Session.getActiveUser() is the pupil. Records live in Script Properties (ARCH.md "Storage").
  * The pupil path never touches a Sheet: the archive runs only on the owner's staff visit. */
 
@@ -18,7 +18,7 @@ var FLAG_LOW = "Doing fine, doesn't think so";
 
 // ---------- the banks, indexed (v6: one entry per built topic; a question's from/upto puts it in some rounds only) ----------
 var QBY = {}, TOPICS = {}, TOPIC_IDS = [];
-[BANK_DIGITAL_DATA, BANK_SOFTWARE, BANK_DATABASES, BANK_SPREADSHEETS, BANK_HARDWARE].forEach(function (B) {
+[BANK_DIGITAL_DATA, BANK_SOFTWARE, BANK_DATABASES, BANK_SPREADSHEETS, BANK_HARDWARE, BANK_NETWORKS].forEach(function (B) {
   TOPIC_IDS.push(B.id);
   TOPICS[B.id] = { id: B.id, title: B.title, spec: B.spec, memo: {}, stages: B.stages.map(function (s) {
     s.questions.forEach(function (q) { QBY[q.id] = { q: q, st: s.n, t: B.id }; });
@@ -406,7 +406,14 @@ function lOp_(c, L, o) {
     // before it saves would otherwise lose the furthest slide (G8). Optional, so a page loaded before v11.1 still saves.
     // v20: f may be below i: a jump ahead with All slides does not count the slides skipped as seen (furthest seen in order)
     var f = o.f == null ? i : int_(o.f); if (!(f >= 1 && f <= D.d.n)) return 'bad-slide';
-    var g = L.s[D.d.id] || [1, 1, now]; g[0] = i; g[1] = Math.max(g[1] || 1, f); g[2] = now; L.s[D.d.id] = g;
+    // v25: v is the set of slides she has opened (S1L.seen); g[3] keeps it and g[1] is how many. f is only from a page loaded before v25.
+    if (o.v != null && !S1L.seen.ok(o.v, D.d.n)) return 'bad-slide';
+    var g = L.s[D.d.id] || [1, 1, now]; g[0] = i;
+    if (o.v != null) g[3] = S1L.seen.or(S1L.seen.of(g, D.d.n), o.v);
+    else if (g[3]) g[3] = S1L.seen.add(S1L.seen.of(g, D.d.n), i);
+    else g[1] = Math.max(g[1] || 1, f);
+    if (g[3]) g[1] = S1L.seen.count(g[3]);
+    g[2] = now; L.s[D.d.id] = g;
     L.p[D.t] = 'd:' + D.d.id;
     return 'ok';
   }

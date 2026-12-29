@@ -144,7 +144,7 @@ async function clickTab(page, name) { await page.evaluate((n) => [...document.qu
     const h1 = () => page.evaluate(() => (document.querySelector('h1') || {}).innerText || '');
     const pk = await page.evaluate(() => { const q = document.getElementById('tq'); return q ? [...q.options].map((o) => o.value + '=' + o.text).join('|') : null; });
     let h1t = await h1();
-    check('Tracker: a Topic picker lists the five topics (v24); the heading names Digital data', pk === 'digital-data=Digital data|software=Software|databases=Database applications|spreadsheets=Spreadsheet applications|hardware=Computer hardware' && /· Digital data ·/.test(h1t) && !/Software/.test(h1t), pk + ' · ' + h1t);
+    check('Tracker: a Topic picker lists the six topics (v25); the heading names Digital data', pk === 'digital-data=Digital data|software=Software|databases=Database applications|spreadsheets=Spreadsheet applications|hardware=Computer hardware|networks=Network technologies' && /· Digital data ·/.test(h1t) && !/Software/.test(h1t), pk + ' · ' + h1t);
     await page.select('#tq', 'software'); await page.waitForFunction(() => /· Software ·/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 }).catch(() => {});
     h1t = await h1();
     const swRows = await trackerRows(page);
@@ -201,6 +201,15 @@ async function clickTab(page, name) { await page.evaluate((n) => [...document.qu
     await page.waitForFunction(() => /Digital data · Round 1 open/.test(document.getElementById('app').innerText), { timeout: 15000 }); await wait(300);
     const after = await page.evaluate(() => document.querySelectorAll('.busy, [aria-busy]').length);
     check('Pulse: gone once the call lands', after === 0, after + ' still pulsing');
+    // v25: a drop-down pulses too while its answer is on the way (the topic picker, then back again)
+    { const other = await page.evaluate(() => { const s = document.querySelector('#tq'); if (!s) return null; const was = s.value, o = [...s.options].find((x) => x.value !== was); return o ? { was, to: o.value } : null; });
+      check('Pulse: the Rounds tab has a topic drop-down with another topic to pick', !!other);
+      if (other) { await page.select('#tq', other.to); await wait(400);
+        const b2 = await page.evaluate(() => { const b = document.querySelector('.busy'); return b ? { id: b.id, a: getComputedStyle(b).animationName, aria: b.getAttribute('aria-busy') } : null; });
+        check('Pulse: during a slow call the topic drop-down pulses', !!b2 && b2.id === 'tq' && b2.a === 'busy' && b2.aria === 'true', JSON.stringify(b2));
+        const still = async () => { await wait(1800); return page.waitForFunction(() => !document.querySelector('.busy, [aria-busy]'), { timeout: 8000 }).then(() => true, () => false); }; // the tab makes two calls, one after the other
+        check('Pulse: the drop-down stops once the calls land, on the topic picked', (await still()) && (await page.$eval('#tq', (s) => s.value)) === other.to);
+        await page.select('#tq', other.was); await still(); } }
     await page.evaluate(() => { window.fetch = window.__f; });
     await clickTab(page, 'Export');
     await page.click('#csv'); await page.waitForFunction('window.__blob', { timeout: 10000 });
@@ -221,9 +230,9 @@ async function clickTab(page, name) { await page.evaluate((n) => [...document.qu
     await clickTab(page, 'Activities'); await page.waitForSelector('#lq', { timeout: 10000 });
     // v13: the tab opens on the first topic that has activities; a topic with no activities and no slides says so
     const lq0 = await page.$eval('#lq', (s) => s.value), NONE = require(path.join(ROOT, 'platform', 'lessons.js')).S.actsNone;
-    await page.select('#lq', 'networks'); await page.waitForFunction(() => /Activity scores · 11A DT · Network technologies/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 });
+    await page.select('#lq', 'cloud'); await page.waitForFunction(() => /Activity scores · 11A DT · Cloud computing/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 });
     const ntA = await page.evaluate(() => ({ none: ((document.getElementById('actsNone') || {}).innerText || '').trim(), table: !!document.querySelector('table.agrid'), csv: !!document.getElementById('acsv') }));
-    check('Activities (v21): opens on Digital data, the first topic with activities; Network technologies says "' + NONE + '" with no table and no CSV button', lq0 === 'digital-data' && ntA.none === NONE && !ntA.table && !ntA.csv, JSON.stringify([lq0, ntA]));
+    check('Activities (v21): opens on Digital data, the first topic with activities; Cloud computing says "' + NONE + '" with no table and no CSV button', lq0 === 'digital-data' && ntA.none === NONE && !ntA.table && !ntA.csv, JSON.stringify([lq0, ntA]));
     await page.select('#lq', 'software'); await page.waitForFunction(() => /Activity scores · 11A DT · Software/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 });
     const at = await page.evaluate(() => ({ heads: [...document.querySelectorAll('table.agrid tr:first-child th')].map((t) => t.innerText.trim()), rows: [...document.querySelectorAll('table.agrid tr')].slice(1).map((tr) => tr.innerText.replace(/\s+/g, ' ').trim()), avg: [...document.querySelectorAll('.hb')].map((b) => b.innerText.replace(/\s+/g, ' ').trim()), lock: !!document.querySelector('.lockn') }));
     const aoife = at.rows.find((r) => /^Aoife /.test(r)) || '';
@@ -246,7 +255,7 @@ async function clickTab(page, name) { await page.evaluate((n) => [...document.qu
     check('Topic checks: the CSV has class, pupil, email, sent, one column per line, what they wrote; "not sent" for the others', /what they wrote\r?\n/.test(ccsv) && /The slides on utilities helped\./.test(ccsv) && (ccsv.match(/not sent/g) || []).length === 3, ccsv.split(/\r?\n/)[0]);
     try { await page.screenshot({ path: path.join(OUT, 'g5-checks.png'), fullPage: true }); } catch (e) {}
     await fitAll('Topic checks');
-    await page.select('#lq', 'networks'); await page.waitForFunction(() => /Network technologies/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 });
+    await page.select('#lq', 'cloud'); await page.waitForFunction(() => /Cloud computing/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 });
     const nl = await page.evaluate(() => ({ lock: (document.querySelector('.lockn') || {}).innerText || '', big: (document.querySelector('.card .big') || {}).innerText || '' }));
     check('Topic checks: a locked topic says "This topic is locked for this class. Open it on the Topics tab." and nobody has sent it', nl.lock.trim() === 'This topic is locked for this class. Open it on the Topics tab.' && nl.big.trim() === '0 of 4 pupils have sent it', JSON.stringify(nl));
     await page.select('#lq', 'software'); await wait(400);
