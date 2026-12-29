@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-29 from contentVersion 2026-12-29b.
+ * Built 2026-12-29 from contentVersion 2026-12-29c.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -5982,7 +5982,7 @@ var DECKS = {
  "j3-12": {
   "id": "j3-12.deck",
   "lesson": "j3-12",
-  "driveFileId": "",
+  "driveFileId": "1MXE3n-XCdSEvrXy-tkeXROU2g6OWyNtYrKCSc9sa8Zg",
   "year": "j3",
   "theme": {
    "id": "clay-stage",
@@ -6113,7 +6113,7 @@ var DECKS = {
     "slides": [
      {
       "kind": "closer",
-      "bg": "title",
+      "bg": "closer",
       "heading": "Before the bell",
       "sub": "Click Go to the end questions.",
       "bullets": [

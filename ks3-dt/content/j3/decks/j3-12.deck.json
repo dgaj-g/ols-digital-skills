@@ -1,7 +1,7 @@
 {
  "id": "j3-12.deck",
  "lesson": "j3-12",
- "driveFileId": "",
+ "driveFileId": "1MXE3n-XCdSEvrXy-tkeXROU2g6OWyNtYrKCSc9sa8Zg",
  "year": "j3",
  "theme": {
   "id": "clay-stage",
@@ -132,7 +132,7 @@
    "slides": [
     {
      "kind": "closer",
-     "bg": "title",
+     "bg": "closer",
      "heading": "Before the bell",
      "sub": "Click Go to the end questions.",
      "bullets": [
