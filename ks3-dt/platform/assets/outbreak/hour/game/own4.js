@@ -56,8 +56,8 @@ XP.fence=function(){return D.xgo('fence','Fence the worms in before they reach y
    if(G.pal){var u=G.pal;Pet(x,{x:u.x,y:u.y+20,r:19,col:COL[u.c],t:t+1,ill:u.ill>0,sad:u.ill>0,look:[0,0]});tx(u.c===3?'Dot':'Friend',u.x,u.y+34,14);}
    G.w.forEach(function(w){Bug(x,w.x,w.y,25,'worm',w.n,{});});
    var m=px(G.me);if(!(G.hurt>0&&Math.floor(t*10)%2))Pet(x,{x:m[0],y:m[1]+17,r:21,col:COL[0],t:t,joy:!!G.tr.length,look:G.dir});
-   D.hearts(G.lives,5,1226,72);tx('Floor',1282,150,17);tx(Math.round(G.cov*100)+'%',1282,178,28,'#5f3dc4');tx('74% clears it',1282,204,14);tx('Friends safe',1282,246,16);tx(G.saved,1282,272,26,GRN);tx('Boxed in',1282,308,16);tx(G.got,1282,334,26,'#5f3dc4');
+   D.hearts(G.lives,5,1226,72);tx('Floor',1282,150,17);tx(Math.round(G.cov*100)+'%',1282,178,28,'#5f3dc4');tx('Fence off 74%',1282,204,14);tx('Friends safe',1282,246,16);tx(G.saved,1282,272,26,GRN);tx('Worms boxed in',1282,308,16);tx(G.got,1282,334,26,'#5f3dc4');
    if(G.over)big(G.over==='lost'?'The worms got through!':'Time! '+G.score+' points',700,220,42,G.over==='lost'?RED:GRN);}});
- return G.score;},function(n){return'You scored '+n+'. Fence a worm in and it cannot reach the next computer.';});};
+ return G.score;},function(n){return'You scored '+n+'. A fence keeps a worm away from the next computer.';});};
 
 })();
