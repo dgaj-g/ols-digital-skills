@@ -8,9 +8,9 @@
    "selector": "#chunk-host iframe.see-frame",
    "screen": "run",
    "textSnippet": "The swan is after her! Fill the next panel before she gets there. Fill the next",
-   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 59 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Pause The swan is after her! Fill the next panel before she gets there. Fill the next panel 3 Stuck? Show me Sorry again, sir. 4 5 6 sofa giraffe crocodile big Kevin umbrella",
-   "chunkHash": "28774e5d23f6",
-   "contentVersion": "2026-12-30z",
+   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 59 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Pause The swan is after her! Fill the next panel before she gets there. Fill the next panel 3 Stuck? Show me 2 4 5 giraffe crocodile octopus umbrella hippo",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2026-12-30g",
    "px": "2048x957"
   },
   "zadie-hide": {
@@ -21,8 +21,8 @@
    "screen": "hide",
    "textSnippet": "The swan is coming! Drag in something to hide Zadie behind. hide Zadie behind 1",
    "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 59 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Pause The swan is coming! Drag in something to hide Zadie behind. hide Zadie behind 1 Stuck? Show me You sat on me. THE SWAN sofa hippo pineapple moon snail umbrella octopus giraffe Bring to front Send to back Flip Read it",
-   "chunkHash": "28774e5d23f6",
-   "contentVersion": "2026-12-30z",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2026-12-30g",
    "px": "2048x957"
   },
   "zadie-bubbles": {
@@ -31,10 +31,10 @@
    "chunkId": "hour",
    "selector": "#chunk-host iframe.see-frame",
    "screen": "questions",
-   "textSnippet": "Zadie thinks the truth and says a lie. Give each one its own bubble. thinks says",
-   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 59 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Pause Zadie thinks the truth and says a lie. Give each one its own bubble. thinks says 0 Stuck? Show me \"Brenda\". Funny sort of name. QUESTION ONE He is in the bowl He is in France QUESTION TWO QUESTION THREE Speech Thought Shout Say it",
-   "chunkHash": "28774e5d23f6",
-   "contentVersion": "2026-12-30z",
+   "textSnippet": "Zadie thinks where Kevin really is, and says a lie. Pick a bubble for each. thin",
+   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 59 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Pause Zadie thinks where Kevin really is, and says a lie. Pick a bubble for each. thinks says 0 Stuck? Show me \"Brenda\". Funny sort of name. QUESTION ONE He is in the bowl He is in France QUESTION TWO QUESTION THREE Speech Thought Shout Say it",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2026-12-30g",
    "px": "2048x957"
   },
   "zadie-scream": {
@@ -43,10 +43,10 @@
    "chunkId": "hour",
    "selector": "#chunk-host iframe.see-frame",
    "screen": "peek",
-   "textSnippet": "Ready! Or can you leave a little clue in panel 1? a little clue Stuck? Show me 1",
-   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 58 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Pause Ready! Or can you leave a little clue in panel 1? a little clue Stuck? Show me 1 2 3 Reader 1 of 3 Read it",
-   "chunkHash": "28774e5d23f6",
-   "contentVersion": "2026-12-30z",
+   "textSnippet": "That is a scary strip. Click Read it! Read it Stuck? Show me Panel 1 Panel 2 Pan",
+   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 58 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Pause That is a scary strip. Click Read it! Read it Stuck? Show me Panel 1 Panel 2 Panel 3 Reader 1 of 3",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2026-12-30g",
    "px": "2048x957"
   },
   "zadie-more": {
@@ -57,8 +57,8 @@
    "screen": "x-menu",
    "textSnippet": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your pa",
    "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 58 Pause Go to the end questions Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Pause Go to the end questions Your job now: Pick what to play next. Stuck? Show me Your job now: Pick what to play next. Stuck? Show me Your pages are printed! What will you do next? Beat the swan Not played yet Glue the story down before he spoils the ending. Not played yet No words allowed Not played yet Can a stranger tell what is going on? The late bus Not played yet The same three readers. They are braver now. The big rubber Not played yet No four o’clock this time. How long can you last? Kevin’s own comic Not played yet He has been up there for years. What does he think? The swan’s own page Not played yet He says it is time for a better star.",
-   "chunkHash": "28774e5d23f6",
-   "contentVersion": "2026-12-30z",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2026-12-30g",
    "px": "2049x941"
   }
  }

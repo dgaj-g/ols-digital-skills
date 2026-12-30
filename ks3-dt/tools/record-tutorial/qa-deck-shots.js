@@ -80,22 +80,22 @@ const CHROME_PINS = {
   },
   /* J1 L11 Look at Walter!: the design editor runs in a page inside the hour page. */
   'j1-11': {
-    'walter-tug': { must: [/4 of 6 dogs look at walter/i, /which end is his face/i], says: 'the board next to the sausage advert, four dogs looking at Walter' },
+    'walter-tug': { must: [/[345] of 6 dogs look at walter/i, /show his face close up/i], says: 'the board next to the sausage advert, some dogs won and the others each asking for something' },
     'walter-words': { must: [/still waiting for you/i, /saturday 11 am/i], says: 'the board by the road, read from a passing car' },
     'walter-rush': { must: [/make it fit/i, /van leaves in/i], says: 'the same design made to fit a phone, with the van clock running' },
     'walter-sign': { must: [/walter.s sign/i, /five callers are coming/i], says: 'the sign for the front door' },
     'walter-more': { must: [/walter has a home! what will you do next/i, /the job machine/i], says: 'the games in More to try' }
   },
   'j2-12': {
-    'pinch-hover': { must: [/point at the board when a cat stands on it/i], says: 'a board on the pier that jumps while the pointer is on it' },
+    'pinch-hover': { must: [/when a cat steps on a board, point at it/i], says: 'a board on the pier that jumps while the pointer is on it' },
     'pinch-delay': { must: [/you are the ghosts/i], says: 'the ghost train, with one delay for each ghost' },
-    'pinch-phone': { must: [/when the page is this wide or less, the cats stack/i], says: 'a narrow page with the cats stacked, and the rule that stacks them' },
+    'pinch-phone': { must: [/on a page smaller than this number, the cats stack/i], says: 'a narrow page with the cats stacked, and the rule that stacks them' },
     'pinch-own': { must: [/your own pier/i, /open my pier/i], says: 'a pupil\'s own pier being built, with the code card for one thing on it' },
     'pinch-more': { must: [/your pier is open! what will you play next/i], says: 'the six games in More to try' }
   },
   'j2-11': {
-    'gert-dark': { must: [/every colour of sky/i], says: 'the sky colour being changed, with a new visitor for each colour' },
-    'gert-gap': { must: [/just as wide as the bear/i], says: 'the gap between the rooms being set for a falling bear' },
+    'gert-dark': { must: [/each colour brings a different visitor/i], says: 'the sky colour being changed, with a new visitor for each colour' },
+    'gert-gap': { must: [/as wide as each bear/i], says: 'the gap between the rooms being set for a falling bear' },
     'gert-door': { must: [/exactly what the button says/i], says: 'the words on the door being changed, with guests outside' },
     'gert-own': { must: [/open my doors/i], says: 'a pupil\'s own place, with three guests waiting for it to open' },
     'gert-more': { must: [/your place is open! what will you do next/i], says: 'the six games in More to try' }
