@@ -2803,7 +2803,7 @@
   /* EVAL_SHORT start */
   var EVAL_SHORT = {
     'I can make a poster that people can read from far away.': 'Posters you can read',
-    'I can use layers, crop and Remove background to build a design.': 'Layers, crop, cut out',
+    'I can use layers, flip and Remove background to build a design.': 'Layers, flip, cut out',
     'I can test my design, find what is wrong and fix it.': 'Testing a design',
     'I can tell a story in pictures, one panel at a time.': 'Story in panels',
     'I can use size, flip, layers and duplicate to build a picture.': 'Size, flip, layers, copy',

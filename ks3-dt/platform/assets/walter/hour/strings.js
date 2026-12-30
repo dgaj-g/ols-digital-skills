@@ -17,7 +17,7 @@
       { stem: 'Everybody loved the poster, but nobody came to meet the dogs. What was missing?', options: ['The day, the time and the place', 'Another big star behind the dogs', 'A bigger photo of all the dogs', 'A brighter colour on the page'], explain: 'A poster has to catch the eye. Then it has to tell people what to do.' }
     ],
     toFelt: 'Next', feltJob: 'Click one answer on each line. Then click Finish.', feltHelp: ['Click one answer on each line.', 'Click Finish.'],
-      felt: ['I can make a poster that people can read from far away.', 'I can use layers, crop and Remove background to build a design.', 'I can test my design, find what is wrong and fix it.'],
+      felt: ['I can make a poster that people can read from far away.', 'I can use layers, flip and Remove background to build a design.', 'I can test my design, find what is wrong and fix it.'],
       feltOpts: ['Not yet', 'Nearly', 'Yes'], enjoy: 'Did you enjoy today?', enjoyOpts: ['No', 'A bit', 'Yes'], finish: 'Finish',
       doneBig: 'You have finished. Well done.', score: 'End questions: {r} of {of} right.', doneLines: ['Everything you did is saved.'],
       doneJob: 'Read your result. Then click See more to try.', doneHelp: ['You are done. Everything is saved.', 'Click See more to try.'],

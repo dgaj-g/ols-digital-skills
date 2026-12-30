@@ -89,7 +89,23 @@ const ANCHORS = {
   'r-1002': ['reads the address on a packet'],
   'r-1003': [' are lost. click '],                  // the pupil clicks the lost piece to send it again
   'r-1004': ['join networks far apart'],
-  'r-1005': ['everything after it stopped']         // the goose bites the one long line
+  'r-1005': ['everything after it stopped'],        // the goose bites the one long line
+  /* J1 L11 Poster Design */
+  'r-j1-1101': ['three words or fewer', 'big words can be read from far away'],
+  'r-j1-1102': ['dark on pale stands out'],
+  'r-j1-1103': ['it keeps the dog and takes away what is behind'],
+  'r-j1-1104': ['to front puts his layer on top'],
+  'r-j1-1105': ['fewer, bigger words'],
+  'r-j1-1106': ['the day, the time and the place'],
+  'r-j1-1107': ['i can test my design'],            // she tests it on drivers from far back
+  /* J1 L12 Comic Design */
+  'r-j1-1201': ['readers go from left to right'],
+  'r-j1-1202': ['nobody in the story'],
+  'r-j1-1203': ['click <b>send to back</b>'],
+  'r-j1-1204': ['click <b>flip</b>'],
+  'r-j1-1205': ['duplicate makes a copy'],
+  'r-j1-1206': ['a close-up fills the panel'],
+  'r-j1-1207': ['of the surprise show in panel 1, as a clue']
 };
 
 let PASS = 0;
