@@ -2,9 +2,15 @@
    Host.play(id, part, data, done) starts one part; Host.stop() ends it cleanly (the frame is loaded again).
    The game asks Host.live() before it moves its clock. */
 (function (g) {
-  var F, ID = null, DONE = null, READY = 0, WANT = null, dirty = 0;
-  function fr() { return F || (F = document.getElementById('game')); }
-  function load() { READY = 0; dirty = 0; var q = '?speed=' + (g.Shell ? Shell.SPEED : 1); fr().contentWindow.location.replace('hour/game.html' + q); }
+  var F, ID = null, DONE = null, READY = 0, WANT = null, dirty = 0, ASKED = 0, TRIES = 0;
+  /* the game's own page lost on the way: ask for it again, up to six times, waiting a little longer each time */
+  function lost() {
+    if (!ASKED || READY) return; var ok = 0;
+    try { var w = fr().contentWindow; if (w.location.href === 'about:blank') return; ok = /game\.html$/.test(w.location.pathname) && !!w.document.querySelector('script'); } catch (e) {}
+    if (ok) { TRIES = 0; return; } if (TRIES > 5) return; ASKED = 0; setTimeout(load, 400 + 600 * TRIES++);
+  }
+  function fr() { if (!F) { F = document.getElementById('game'); F.addEventListener('load', lost); } return F; }
+  function load() { READY = 0; ASKED = 1; dirty = 0; var q = '?speed=' + (g.Shell ? Shell.SPEED : 1); fr().contentWindow.location.replace('hour/game.html' + q); }
   function start() {
     if (!READY || !WANT) return; var w = WANT, c = fr().contentWindow; WANT = null; dirty = 1;
     c.Play(w.part, JSON.parse(JSON.stringify(w.data || {}))); focus();

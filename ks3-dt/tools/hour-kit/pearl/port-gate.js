@@ -151,7 +151,7 @@ const WANT = {
   'hour/game/tune.js': 'acec09ee2590bb8128368d303b13c53445b92e0db57d84e96606f9922f31eeed',
   'hour/game/watch.js': 'd9d3c88e1661b762ddbf1d51fb419ab1102e7ac27d7f78a06d654504bcbb4535',
   'hour/game/words.js': 'd28d0828c4d78cb4d94a2eb9865394206a440feef01966047a00dd9b4bc077d8',
-  'hour/host.js': '9b883768b23db5ea0fd6119a531cde0fa363b1eb82d2bfef8862a4800eef3d60',
+  'hour/host.js': '32b37dbb3cc0d4153bf462ffe0cf3a85769b455d51cbec6987e17834de59e8a1',
   'hour/lesson.css': '749a2a6f3a5f56a2e594e1a17723f893c4e71df198615fa5952c3df4a719d09a',
   'hour/lesson.js': '1790a74404d3e25a69688bc5d26a3ff4c7e99b9b797350ebde3ecbc5d8c720b0',
   'hour/more/beat.jpg': '4bd2f4ecab7ee917a3bb324ee331135e9d457149e209f72bc15a7efcbfe9bda0',
