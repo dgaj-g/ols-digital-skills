@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-30 from contentVersion 2026-12-30a.
+ * Built 2026-12-30 from contentVersion 2026-12-30c.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -1942,6 +1942,300 @@ var DECKS = {
        "Your best scores are saved."
       ],
       "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone, click Go to the end questions now, even if you are in the middle of a game. Your best scores are saved.\n\nTHEN: once the class has finished the questions, ask one pupil what is written on the outside of a packet. Ask another what the silliest thing was that Uncle Barry did."
+     }
+    ]
+   }
+  ]
+ },
+ "j1-11": {
+  "id": "j1-11.deck",
+  "lesson": "j1-11",
+  "driveFileId": "1uL24KNP2VMuRQNcu-vz_VG08oHautQec9gZjnBYjQz0",
+  "year": "j1",
+  "theme": {
+   "id": "walters-board",
+   "name": "Walter's Board",
+   "ground": "#FFF1C9",
+   "panel": "#FFFFFF",
+   "accent": "#6D28D9",
+   "accent2": "#B3261E",
+   "text": "#1F1B3A",
+   "dim": "#4F4A6B",
+   "display": "Nunito",
+   "body": "Nunito"
+  },
+  "deckName": "KS3 DT · J1 Lesson 11 — Poster Design (Teacher Deck)",
+  "sections": [
+   {
+    "id": "opening",
+    "chunk": "hour-first",
+    "slides": [
+     {
+      "kind": "title",
+      "bg": "title",
+      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+      "heading": "Poster Design",
+      "sub": "Walter is 13 and he needs a home. You design his billboard.",
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. Orla runs a dog rescue. Walter has waited there longer than any other dog. Each pupil goes for a drive first and reads real boards as they come closer. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Today: a poster that works",
+      "bullets": [
+       "You design a billboard for a road.",
+       "You use the tools designers use: layers, flip, fonts and colour.",
+       "Then you test it on people who are driving past."
+      ],
+      "notes": "WHEN: once most of the class has finished the drive.\n\nSAY: these tools have the same names in Canva and other design programs. When you learn them here, you can use them there too.\n\nTHEN: read the three lines aloud. Do not explain more now, because the lesson teaches each tool when it is needed."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "How the hour runs",
+      "bullets": [
+       "Go for a drive. Then answer five warm-up questions.",
+       "Design Walter's billboard and get him a home.",
+       "Then there are more dogs, and a machine that gives you very strange jobs.",
+       "Last, five end questions."
+      ],
+      "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: Orla has the billboard until Saturday, so there is not long. If you are stuck, click Stuck? Show me. It shows you what to do."
+     }
+    ]
+   },
+   {
+    "id": "parts",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Make them look",
+      "bullets": [
+       "What would make YOU look up from your phone?",
+       "Change one thing on the board. Watch what the dogs do.",
+       "Undo is always there, so be brave."
+      ],
+      "notes": "WHERE THE CLASS IS: a sausage board has gone up across the road. Six dogs are looking at the sausages. Pupils change Walter's board until the dogs look at him.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: each dog likes something different. Change one thing at a time and watch what the dogs do.\n\nTHE EXAMPLE: hold up a sheet of paper with a tiny drawing in the corner, then one with the same drawing filling the page. Ask which one the back row noticed.",
+      "shot": "walter-tug"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Can a driver read it?",
+      "bullets": [
+       "Your board gets a red light test.",
+       "People in cars tell you what they saw.",
+       "Fix what they missed. Then test it again."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils are putting words on Walter's board and testing it on the street.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: read what the drivers say. They tell you what is wrong. Change that one thing and test it again.\n\nTHE EXAMPLE: write one word on the board as small as you can. Ask the back row to read it. Rub it out and write it again, bigger each time, until they can.",
+      "shot": "walter-words"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "The same dog, a new shape",
+      "bullets": [
+       "A phone is tall. A bus is long. A badge is round.",
+       "The design has to change to fit.",
+       "The van will not wait, so choose what matters most."
+      ],
+      "notes": "WHERE THE CLASS IS: the printer's van is leaving, and pupils are fitting Walter on to a phone and a badge. For the side of the bus, they also write what Walter says to the people in the queue.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: do the picture first, then the biggest words, then the small words.\n\nTHE EXAMPLE: hold a sheet of paper tall, then turn it on its side. Ask where they would put the dog each time.",
+      "shot": "walter-rush"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Words that make people act",
+      "bullets": [
+       "Write your sign in your own words.",
+       "Funny, kind or bossy. You choose.",
+       "Would they make somebody stop the car?"
+      ],
+      "notes": "WHERE THE CLASS IS: Sid from the sausage shop has spoiled Walter's board and pupils are putting it right, or they are choosing a family for Walter, or pupils are making a sign for a front door or a board for another dog.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: say your line in a quiet voice first. If it sounds like something you would really say, use it.\n\nTHE EXAMPLE: ask the class for three ways to say 'Please close the door': one funny, one kind and one bossy.",
+      "shot": "walter-sign"
+     }
+    ]
+   },
+   {
+    "id": "more",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "More to try",
+      "bullets": [
+       "Make six dogs look at Pepper's board, or put more of Sid's jokes right.",
+       "Spin the job machine and design for a pirate or a goat.",
+       "Go back on the road and read the boards from even further away."
+      ],
+      "notes": "WHERE THE CLASS IS: Walter has a home. Quick pupils get here after about 30 minutes. Careful pupils have about ten minutes here.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try the job machine. It gives you a different job every time.",
+      "shot": "walter-more"
+     }
+    ]
+   },
+   {
+    "id": "close",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "closer",
+      "bg": "closer",
+      "heading": "Before the bell",
+      "sub": "Click Go to the end questions.",
+      "bullets": [
+       "Five questions about what you did today.",
+       "Then say how it went and if you enjoyed it."
+      ],
+      "notes": "WHEN: ten minutes before the bell.\n\nSAY: everyone, click Go to the end questions now. It is at the top of your screen.\n\nIF THERE IS TIME: ask two pupils to read out the words on their last board, and which dog it was for.\n\nNEXT TIME: they make a comic, and whatever they draw in it comes to life on the screen."
+     }
+    ]
+   }
+  ]
+ },
+ "j1-12": {
+  "id": "j1-12.deck",
+  "lesson": "j1-12",
+  "driveFileId": "1YRz14dQcqVy9BKK5NTbeHu5gAG9-Pg6i409mSvlaMRI",
+  "year": "j1",
+  "theme": {
+   "id": "zadie-comic",
+   "name": "Zadie Never Looks Down",
+   "ground": "#FFF3C4",
+   "panel": "#FFFFFF",
+   "accent": "#C2185B",
+   "accent2": "#1B4FC4",
+   "text": "#17151F",
+   "dim": "#4A4658",
+   "display": "Nunito",
+   "body": "Nunito"
+  },
+  "deckName": "KS3 DT · J1 Lesson 12 — Comic Design (Teacher Deck)",
+  "sections": [
+   {
+    "id": "opening",
+    "chunk": "hour-first",
+    "slides": [
+     {
+      "kind": "title",
+      "bg": "title",
+      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+      "heading": "Comic Design",
+      "sub": "Whatever you put in a panel really happens. Get Zadie home by four o'clock.",
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. Zadie is in a comic. She walks everywhere with a goldfish called Kevin on her head, and she never looks down. The artist has gone home early, so each pupil makes the rest of the comic. First they catch her when she falls off a roof. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Today: tell a story in pictures",
+      "bullets": [
+       "You make a comic, one panel at a time.",
+       "You use the tools artists use: size, flip, layers and duplicate.",
+       "Then three readers on a bus read your comic."
+      ],
+      "notes": "WHEN: once most of the class has caught Zadie.\n\nSAY: flip, duplicate, bring to front and send to back are in Canva and other design programs too. When you learn them here, you can use them there.\n\nTHEN: read the three lines aloud. Do not explain more now, because the lesson teaches each tool when it is needed."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "How the hour runs",
+      "bullets": [
+       "Catch Zadie. Then answer five warm-up questions.",
+       "Get her past the swan, then make a page of your own.",
+       "Then there are six more comics to play with.",
+       "Last, five end questions."
+      ],
+      "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: this comic is printed at four o'clock, so there is not long. If you are stuck, click Stuck? Show me. It shows you what to do."
+     }
+    ]
+   },
+   {
+    "id": "parts",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Left to right",
+      "bullets": [
+       "Readers start on the left and go to the right.",
+       "What happens in one panel changes the next one.",
+       "Look at the next panel, not at the one Zadie is in."
+      ],
+      "notes": "WHERE THE CLASS IS: Zadie is running from a very cross swan, and pupils fill each panel before she gets to it.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: do not look at Zadie. Look at the empty panel that is coming next.\n\nTHE EXAMPLE: draw three boxes on the board. Put a person walking in box one, a banana skin in box two and a person on the floor in box three. Swap the first and last boxes and ask what happened to the story.",
+      "shot": "zadie-run"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Front and back",
+      "bullets": [
+       "Every picture sits on its own layer.",
+       "Bring to front puts a picture over the others.",
+       "Send to back puts a picture behind the others."
+      ],
+      "notes": "WHERE THE CLASS IS: the swan is looking for Zadie, and pupils hide her behind things.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: first click the thing you want to hide behind. Then click Bring to front.\n\nTHE EXAMPLE: hold a book in front of your face, then behind your head. Ask which one is Bring to front.",
+      "shot": "zadie-hide"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Which bubble?",
+      "bullets": [
+       "A speech bubble is for talking.",
+       "A thought bubble is a secret. Only the reader sees it.",
+       "A shout bubble is loud. Everybody hears it."
+      ],
+      "notes": "WHERE THE CLASS IS: the swan asks Zadie three questions, and pupils write what she says and what she thinks.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: type anything you like. Then decide who should hear it: nobody, the swan or the whole street.\n\nTHE EXAMPLE: say 'What a lovely present' to the class. Ask what you might be thinking.",
+      "shot": "zadie-bubbles"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Make them scream",
+      "bullets": [
+       "Start wide, so we know where we are.",
+       "Go close, so we see Zadie's face.",
+       "Keep the big surprise for the last panel."
+      ],
+      "notes": "WHERE THE CLASS IS: three readers on a bus read the comic, and pupils choose what each panel shows. Or pupils are making their own page.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: if your readers can see the surprise coming, nobody screams. Keep it hidden until the last panel.\n\nTHE EXAMPLE: make a frame with your fingers. Look at the whole room through it, then move it close to one pencil case.",
+      "shot": "zadie-scream"
+     }
+    ]
+   },
+   {
+    "id": "more",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "More to try",
+      "bullets": [
+       "Can a stranger understand your comic with no words at all?",
+       "Make the people on the late bus scream, or stop the swan spoiling the ending.",
+       "Give Kevin the goldfish a comic of his own."
+      ],
+      "notes": "WHERE THE CLASS IS: their pages are printed. Quick pupils get here after about 32 minutes. Careful pupils have only a few minutes here, and that is fine.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try No words allowed. It is harder than it looks.",
+      "shot": "zadie-more"
+     }
+    ]
+   },
+   {
+    "id": "close",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "closer",
+      "bg": "closer",
+      "heading": "Before the bell",
+      "sub": "Click Go to the end questions.",
+      "bullets": [
+       "Five questions about what you did today.",
+       "Then say how it went and if you enjoyed it."
+      ],
+      "notes": "WHEN: ten minutes before the bell.\n\nSAY: everyone, click Go to the end questions now. It is at the top of your screen. If you do not have the button yet, carry on until it appears.\n\nIF THERE IS TIME: ask two pupils what happened on their own page and which bubble they liked writing most.\n\nNEXT TIME: they look at what a stranger can find out from a profile online."
      }
     ]
    }
@@ -3985,6 +4279,276 @@ var DECKS = {
        "Your best scores are saved."
       ],
       "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone, click Go to the end questions now, even if you are in the middle of a game. Your best scores are saved.\n\nTHEN: once the class has finished the questions, ask one pupil what to do first if a computer in this room had a worm. The answer is to unplug it from the network. Ask another pupil which word made the best trick."
+     }
+    ]
+   }
+  ]
+ },
+ "j2-11": {
+  "id": "j2-11.deck",
+  "lesson": "j2-11",
+  "driveFileId": "1OoWL2JwKd2rgtWW-5BtWUWxpSl26Of4g8M6OSx5TMa0",
+  "year": "j2",
+  "theme": {
+   "id": "gert-hotel",
+   "name": "Gert’s Hotel",
+   "ground": "#FFEBD0",
+   "panel": "#FFFFFF",
+   "accent": "#B3123F",
+   "accent2": "#4B2A86",
+   "text": "#1C1230",
+   "dim": "#4F4563",
+   "display": "Nunito",
+   "body": "Nunito"
+  },
+  "deckName": "KS3 DT · J2 Lesson 11 — Web Design 1 (Teacher Deck)",
+  "sections": [
+   {
+    "id": "opening",
+    "chunk": "hour-first",
+    "slides": [
+     {
+      "kind": "title",
+      "bg": "title",
+      "kicker": "OUR LADY’S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+      "heading": "Web Design 1",
+      "sub": "This hotel is a web page. Change the page, and the guests come in.",
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. Gert used to be an Ugly Sister. Now Gert is sorry and has opened a hotel. The hotel is a web page: the sign is the heading, the rooms are boxes and the front door is a button. First, pupils make the sign big enough to read. Then come five warm-up questions from earlier lessons. The screen marks the answers.\n\nSAY: come in, sign in, open the class link and follow your screen."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Today: change a real web page",
+      "bullets": [
+       "You change the words, colours, corners and gaps.",
+       "Guests come in, or walk away.",
+       "Then you make a page that is all yours."
+      ],
+      "notes": "WHEN: once most of the class has made the sign big enough to read.\n\nSAY: every web page you have ever opened is made this way. Somebody chose the size of the words, the colours, the corners and the gaps. Today that is you.\n\nTHEN: read the three lines aloud. Do not explain more now, because the lesson teaches each change when it is needed."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "How the hour runs",
+      "bullets": [
+       "Open the hotel. Then answer five warm-up questions.",
+       "Win over the guests. Then make a page for a place you invent.",
+       "Then there are six more games to play.",
+       "Last, five end questions."
+      ],
+      "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: there is a witch across the road with a gingerbread inn. Any guest you lose goes there. If you are stuck, click Stuck? Show me. It shows you what to do."
+     }
+    ]
+   },
+   {
+    "id": "parts",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Can they read it?",
+      "bullets": [
+       "The words need a different colour from the background.",
+       "Dark on light is easy to read. So is light on dark.",
+       "Two colours that are nearly the same are hard to read."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils hide the sign from the witch by making the words match the sky. Then they make the words stand out again.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: do not only pick a different colour. Pick one that is much lighter or much darker than the colour behind it.\n\nTHE EXAMPLE: write one word on the board in a pale pen and one in a black pen. Ask who can read each one from the back of the room.",
+      "shot": "gert-dark"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Corners and gaps",
+      "bullets": [
+       "border-radius makes corners round. A bigger number is rounder.",
+       "gap is the space between the boxes.",
+       "px is short for pixels, the tiny dots on a screen."
+      ],
+      "notes": "WHERE THE CLASS IS: the cat will only sleep in round rooms, and bears are falling into the gap between the rooms.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: drag a slider and watch what moves. The name beside the slider is the name a web designer uses.\n\nTHE EXAMPLE: hold two books apart, then close together. The space between them is the gap.",
+      "shot": "gert-gap"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Buttons say what to do",
+      "bullets": [
+       "A good button is a short action, such as Come in.",
+       "In the code, the words of a button sit between two tags.",
+       "The visitor sees the words, not the tags."
+      ],
+      "notes": "WHERE THE CLASS IS: guests do exactly what the words on the door say, and pupils type new words.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: start with a doing word. What do you want the guests to do?\n\nTHE EXAMPLE: write <button>Come in</button> on the board. Cover the two tags with your hands. What is left is what a visitor sees.",
+      "shot": "gert-door"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Who is your page for?",
+      "bullets": [
+       "Decide who the page is for.",
+       "Find out what they like.",
+       "Then change the page to suit them."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils are making a page for somebody in the story, or a page of their own.\n\nWHEN: put this slide up when most of the class has started a page.\n\nSAY: a page that suits a giant does not suit a mouse. Read what your guests say, then change one thing at a time and watch what they do.\n\nTHE EXAMPLE: ask what a page for a skate park would look like. Then ask the same about a page for a library.",
+      "shot": "gert-own"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "More to try",
+      "bullets": [
+       "Can you copy the page in the magic mirror?",
+       "How many different things can your button make guests do?",
+       "Move your own place to a new town, with new guests."
+      ],
+      "notes": "WHERE THE CLASS IS: their own places are open. Quick pupils get here after about 40 minutes. Careful pupils have only a few minutes here, and that is fine.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try the magic mirror. You have to look very closely.",
+      "shot": "gert-more"
+     },
+     {
+      "kind": "closer",
+      "bg": "closer",
+      "heading": "Before the bell",
+      "sub": "Click Go to the end questions.",
+      "bullets": [
+       "Five questions about what you did today.",
+       "Then say how it went and if you enjoyed it."
+      ],
+      "notes": "WHEN: ten minutes before the bell.\n\nSAY: click Go to the end questions now. It is at the top of your screen. If you do not have the button yet, carry on. It shows 50 minutes after you started.\n\nIF THERE IS TIME: ask two pupils what they called their own place, who it was for and what they changed to suit those guests.\n\nNEXT TIME: the page comes to life. Things on it will move when somebody points at them."
+     }
+    ]
+   }
+  ]
+ },
+ "j2-12": {
+  "id": "j2-12.deck",
+  "lesson": "j2-12",
+  "driveFileId": "1ZnHkcTHq_rHCQIXHseGFKGnZvepQ4c0IlYtHsSAEavg",
+  "year": "j2",
+  "theme": {
+   "id": "cats-pier",
+   "name": "The Cats’ Pier",
+   "ground": "#FFF3D6",
+   "panel": "#FFFFFF",
+   "accent": "#B8291A",
+   "accent2": "#0F6673",
+   "text": "#14284A",
+   "dim": "#44536F",
+   "display": "Nunito",
+   "body": "Nunito"
+  },
+  "deckName": "KS3 DT · J2 Lesson 12 — Web Design 2 (Teacher Deck)",
+  "sections": [
+   {
+    "id": "opening",
+    "chunk": "hour-first",
+    "slides": [
+     {
+      "kind": "title",
+      "bg": "title",
+      "kicker": "OUR LADY’S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+      "heading": "Web Design 2",
+      "sub": "This pier is a web page. Today you make it move.",
+      "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. This web page is a seaside pier run by cats. It belongs to a cat called Tuppence, and nothing on it works. First, pupils make the big wheel turn. Then come five warm-up questions from earlier lessons. The screen marks the answers.\n\nSAY: come in, sign in, open the class link and follow your screen."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Today: make a web page move",
+      "bullets": [
+       "You make things spin, jump, wait and hide.",
+       "You decide what happens when a visitor points at something.",
+       "Then you build a pier that is all yours."
+      ],
+      "notes": "WHEN: once most of the class has made the wheel turn.\n\nSAY: last time you changed how a page looks. Today you make it move. Lots of pages that slide, spin or pop up are made this way.\n\nTHEN: read the three lines aloud. Do not explain more now, because the lesson teaches each change when it is needed."
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "How the hour runs",
+      "bullets": [
+       "Start the wheel. Then answer five warm-up questions.",
+       "Fix the pier and stop the thief. Then build your own.",
+       "Then there are six more games to play.",
+       "Last, five end questions."
+      ],
+      "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: a burglar called Pinch is after the hats, and nobody else will stop him. If you are stuck, click Stuck? Show me. It shows you what to do."
+     }
+    ]
+   },
+   {
+    "id": "parts",
+    "chunk": "hour",
+    "slides": [
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "What :hover means",
+      "bullets": [
+       ":hover works while the pointer is on top of a thing.",
+       "Take the pointer away and it stops.",
+       "transform can then move it, turn it or make it grow."
+      ],
+      "notes": "WHERE THE CLASS IS: cats are walking along a pier with gaps in it. Pupils point at a board and it throws the cat across.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: point when the cat is on the board, then move away so that the board goes down.\n\nTHE EXAMPLE: hold one hand flat above a book. That hand is the pointer. Lift the book with your other hand. Take the first hand away and put the book down. The book is only up while the pointer is there.",
+      "shot": "pinch-hover"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Duration and delay",
+      "bullets": [
+       "animation-duration is how long one go takes.",
+       "animation-delay is the wait before it starts.",
+       "A smaller duration is faster. A smaller delay starts sooner."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils are playing the ghosts on the ghost train. The page writes down when each ghost jumped out, then makes the ghosts jump out at the same times by itself.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: every ghost has its own delay. That is why they do not all jump out together.\n\nTHE EXAMPLE: ask three pupils to clap once each, one second apart. They wait 0 seconds, 1 second and 2 seconds.",
+      "shot": "pinch-delay"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "One page, two shapes",
+      "bullets": [
+       "On a big screen, boxes sit in a row.",
+       "On a phone, boxes stack up.",
+       "@media tells the page when to change."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils pull the edge of a page. When it gets narrow, the row of cats turns into a tower.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: max-width: 600px means that the boxes stack on any screen up to 600 pixels wide.\n\nTHE EXAMPLE: before the class, find a website with boxes that stack when the window is narrow. Show it on the board and make the window narrow.",
+      "shot": "pinch-phone"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "Make it yours",
+      "bullets": [
+       "Choose what goes on your pier.",
+       "Make something move on its own.",
+       "Choose what happens when somebody points at it."
+      ],
+      "notes": "WHERE THE CLASS IS: pupils are building a pier of their own. Then it opens for Hat Day, when visitors pay in hats and thieves try to take them.\n\nWHEN: put this slide up when most of the class has started a pier.\n\nSAY: if everything moves at once, nobody knows where to look. Pick one thing to be the star.\n\nTHE EXAMPLE: ask what would move on a pier for tired cats, and how fast. Then ask the same about a pier for kittens.",
+      "shot": "pinch-own"
+     },
+     {
+      "kind": "bullets",
+      "bg": "section",
+      "heading": "More to try",
+      "bullets": [
+       "Can you copy a dance after one look?",
+       "How many cats can you throw over the gap?",
+       "Can you get three Golden Hats in a row?"
+      ],
+      "notes": "WHERE THE CLASS IS: their own piers are open. Quick pupils get here early. Careful pupils have only a few minutes here, and that is fine.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try Copycats. You have to look very closely.",
+      "shot": "pinch-more"
+     },
+     {
+      "kind": "closer",
+      "bg": "closer",
+      "heading": "Before the bell",
+      "sub": "Click Go to the end questions.",
+      "bullets": [
+       "Five questions about what you did today.",
+       "Then say how it went and if you enjoyed it."
+      ],
+      "notes": "WHEN: ten minutes before the bell.\n\nSAY: click Go to the end questions now. It is at the top of your screen. If you do not have the button yet, carry on. The button appears 50 minutes after you started.\n\nIF THERE IS TIME: ask two pupils what moves on their pier and what happens when somebody points at it.\n\nNEXT TIME: it is launch day, and the class checks a web page before it is launched."
      }
     ]
    }
@@ -6937,6 +7501,8 @@ function createLesson7Deck() { return createDeck_('j1-07'); }
 function createLesson8Deck() { return createDeck_('j1-08'); }
 function createLesson9Deck() { return createDeck_('j1-09'); }
 function createLesson10Deck() { return createDeck_('j1-10'); }
+function createLesson11Deck() { return createDeck_('j1-11'); }
+function createLesson12Deck() { return createDeck_('j1-12'); }
 function createJ2Lesson1Deck() { return createDeck_('j2-01'); }
 function createJ2Lesson2Deck() { return createDeck_('j2-02'); }
 function createJ2Lesson3Deck() { return createDeck_('j2-03'); }
@@ -6947,6 +7513,8 @@ function createJ2Lesson7Deck() { return createDeck_('j2-07'); }
 function createJ2Lesson8Deck() { return createDeck_('j2-08'); }
 function createJ2Lesson9Deck() { return createDeck_('j2-09'); }
 function createJ2Lesson10Deck() { return createDeck_('j2-10'); }
+function createJ2Lesson11Deck() { return createDeck_('j2-11'); }
+function createJ2Lesson12Deck() { return createDeck_('j2-12'); }
 function createJ3Lesson1Deck() { return createDeck_('j3-01'); }
 function createJ3Lesson2Deck() { return createDeck_('j3-02'); }
 function createJ3Lesson3Deck() { return createDeck_('j3-03'); }
@@ -6971,6 +7539,8 @@ function rebuildLesson7Deck() { return rebuildDeck_('j1-07'); }
 function rebuildLesson8Deck() { return rebuildDeck_('j1-08'); }
 function rebuildLesson9Deck() { return rebuildDeck_('j1-09'); }
 function rebuildLesson10Deck() { return rebuildDeck_('j1-10'); }
+function rebuildLesson11Deck() { return rebuildDeck_('j1-11'); }
+function rebuildLesson12Deck() { return rebuildDeck_('j1-12'); }
 function rebuildJ2Lesson1Deck() { return rebuildDeck_('j2-01'); }
 function rebuildJ2Lesson2Deck() { return rebuildDeck_('j2-02'); }
 function rebuildJ2Lesson3Deck() { return rebuildDeck_('j2-03'); }
@@ -6981,6 +7551,8 @@ function rebuildJ2Lesson7Deck() { return rebuildDeck_('j2-07'); }
 function rebuildJ2Lesson8Deck() { return rebuildDeck_('j2-08'); }
 function rebuildJ2Lesson9Deck() { return rebuildDeck_('j2-09'); }
 function rebuildJ2Lesson10Deck() { return rebuildDeck_('j2-10'); }
+function rebuildJ2Lesson11Deck() { return rebuildDeck_('j2-11'); }
+function rebuildJ2Lesson12Deck() { return rebuildDeck_('j2-12'); }
 function rebuildJ3Lesson1Deck() { return rebuildDeck_('j3-01'); }
 function rebuildJ3Lesson2Deck() { return rebuildDeck_('j3-02'); }
 function rebuildJ3Lesson3Deck() { return rebuildDeck_('j3-03'); }
@@ -7085,6 +7657,8 @@ function exportLesson7Proofs() { return exportDeckProofs_('j1-07'); }
 function exportLesson8Proofs() { return exportDeckProofs_('j1-08'); }
 function exportLesson9Proofs() { return exportDeckProofs_('j1-09'); }
 function exportLesson10Proofs() { return exportDeckProofs_('j1-10'); }
+function exportLesson11Proofs() { return exportDeckProofs_('j1-11'); }
+function exportLesson12Proofs() { return exportDeckProofs_('j1-12'); }
 function exportJ2Lesson1Proofs() { return exportDeckProofs_('j2-01'); }
 function exportJ2Lesson2Proofs() { return exportDeckProofs_('j2-02'); }
 function exportJ2Lesson3Proofs() { return exportDeckProofs_('j2-03'); }
@@ -7095,6 +7669,8 @@ function exportJ2Lesson7Proofs() { return exportDeckProofs_('j2-07'); }
 function exportJ2Lesson8Proofs() { return exportDeckProofs_('j2-08'); }
 function exportJ2Lesson9Proofs() { return exportDeckProofs_('j2-09'); }
 function exportJ2Lesson10Proofs() { return exportDeckProofs_('j2-10'); }
+function exportJ2Lesson11Proofs() { return exportDeckProofs_('j2-11'); }
+function exportJ2Lesson12Proofs() { return exportDeckProofs_('j2-12'); }
 function exportJ3Lesson1Proofs() { return exportDeckProofs_('j3-01'); }
 function exportJ3Lesson2Proofs() { return exportDeckProofs_('j3-02'); }
 function exportJ3Lesson3Proofs() { return exportDeckProofs_('j3-03'); }

@@ -1,0 +1,65 @@
+{
+ "lesson": "j2-12",
+ "shots": {
+  "pinch-hover": {
+   "name": "pinch-hover",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "board",
+   "textSnippet": "Mind the gap Point at the board when a cat stands on it. Then point away. Stuck?",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 59 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Pause Mind the gap Point at the board when a cat stands on it. Then point away. Stuck? Show me .board:hover Not funny.",
+   "chunkHash": "e380952c13d9",
+   "contentVersion": "2026-12-30zc",
+   "px": "2048x957"
+  },
+  "pinch-delay": {
+   "name": "pinch-delay",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "ghost",
+   "textSnippet": "The ghost train You are the ghosts! Press space when the car is right at each do",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 59 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Pause The ghost train You are the ghosts! Press space when the car is right at each door. space Stuck? Show me ghost 1 ghost 2 ghost 3 0 .ghost1 .ghost2 .ghost3 BOO! space Is that it?",
+   "chunkHash": "e380952c13d9",
+   "contentVersion": "2026-12-30zc",
+   "px": "2048x957"
+  },
+  "pinch-phone": {
+   "name": "pinch-phone",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "phone",
+   "textSnippet": "The big squeeze This is a rule. When the page is this wide or less, the cats sta",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 59 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Pause The big squeeze This is a rule. When the page is this wide or less, the cats stack. Which number saves them? rule Stuck? Show me 360 px @media",
+   "chunkHash": "e380952c13d9",
+   "contentVersion": "2026-12-30zc",
+   "px": "2048x957"
+  },
+  "pinch-own": {
+   "name": "pinch-own",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "own",
+   "textSnippet": "Your own pier Thieves rob anything that does not move when you point at it. Fix",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 58 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Pause Your own pier Thieves rob anything that does not move when you point at it. Fix that, then open! point Stuck? Show me .grandad { Delete none spin swing bounce float shake .grandad:hover grow jump turn hide Day Sunset Night Open my pier",
+   "chunkHash": "e380952c13d9",
+   "contentVersion": "2026-12-30zc",
+   "px": "2048x957"
+  },
+  "pinch-more": {
+   "name": "pinch-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train Th",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 58 Pause Go to the end questions Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Pause Go to the end questions Your job now: Pick what to play next. Stuck? Show me Your job now: Pick what to play next. Stuck? Show me Your pier is open! What will you play next? All aboard! Not played yet Throw every cat into a boat before they sail. Not played yet Copycats Not played yet Make your cat move just like the boss cat. In the dark Not played yet Five ghost rides. No seconds on the track. Boing! Not played yet Bounce the cats across. Three wet cats ends it. Busload! Not played yet They all want something. Point the link fast. Hat trick Not played yet Twelve goes at the Golden Hat. The wall moves.",
+   "chunkHash": "e380952c13d9",
+   "contentVersion": "2026-12-30zc",
+   "px": "2049x941"
+  }
+ }
+}

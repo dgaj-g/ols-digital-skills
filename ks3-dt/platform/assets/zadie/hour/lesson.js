@@ -1,0 +1,34 @@
+/* lesson.js: the order of the story, More to try, and what is saved. The games are in hour/game/. */
+(function () {
+  if (window.LOST) return;   /* a file was lost: the page is already loading itself again */
+  /* these open with no Welcome back box: The gap comes the first time straight from the fall */
+  var QUIET = ['edge', 'bridge'];
+  var S = STRINGS, T = S.menu, MAIN = ['edge', 'bridge', 'run', 'hide', 'questions', 'peek', 'rubber', 'mine', 'two'], CHIP = [0, 1, 2, 3, 4, 5, 6, 7, 8], MENU = 9;
+  function has(a, k) { return a.indexOf(k) >= 0; }
+  function data() { var o = Object.assign({}, st.g || {}); o.x = st.x; return o; }
+  function keep(o) { st.g = st.g || {}; Object.keys(o).forEach(function (k) { st.g[k] = o[k]; }); }
+  function lay() { var s = document.querySelector('.strip').getBoundingClientRect(), f = document.getElementById('game'); f.style.top = Math.ceil(s.bottom) + 'px'; f.style.height = Math.max(200, innerHeight - Math.ceil(s.bottom)) + 'px'; }
+  addEventListener('resize', lay);
+  /* a score is saved the moment a go ends, so closing the page on the end card loses nothing */
+  Host.best = function (id, n) { if (!E.by(id)) return; st.x[id] = E.better(id, st.x[id], n); Shell.save(); };
+  /* a page she is still making is saved as she goes */
+  Host.draft = function (k, v) { st.g = st.g || {}; if (st.g[k] === v) return; st.g[k] = v; Shell.save(); };
+  function part(id, chip, after) {
+    return function () { return { chip: chip, job: '', help: [], stage: '', state: 'game', cls: 'game', acts: {}, auto: function () { return []; },
+      after: function () { lay(); Host.play(id, id, data(), function (o) { var sc = o.score, film = o.share; delete o.score; delete o.share; keep(o); if (film) Shell.post('film', { film: film }); after(sc); Shell.save(); Shell.render(); }); } }; };
+  }
+  var SCREENS = {};
+  MAIN.forEach(function (k, i) { SCREENS[k] = part(k, CHIP[i], function () { go(MAIN[i + 1] || 'x-menu'); if (!i) Shell.firstDone(); }); });
+  E.X.forEach(function (q) { SCREENS['x-' + q.id] = part('x-' + q.id, MENU, function (n) { if (n) st.x[q.id] = E.better(q.id, st.x[q.id], n); go('x-menu'); }); });
+  function card(q) { var b = st.x[q.id], n = E.stars(q.id, b); return '<button data-act="open" data-arg="' + q.id + '"><img src="hour/more/' + q.id + '.jpg" alt=""><span>' + esc(q.t) + '</span> <i>' + '★★★'.slice(0, n) + '</i><b>' + esc(b == null ? T.none : f(q.b, { n: b })) + '</b><small>' + esc(q.d) + '</small></button>'; }
+  SCREENS['x-menu'] = function () {
+    return { chip: MENU, job: T.job, help: T.help, state: 'menu', acts: { open: function (id) { go('x-' + id); } }, auto: function () { return ['#stage button']; },
+      stage: '<h2>' + esc(T.big) + '</h2><div class="xs">' + E.X.map(card).join('') + '</div><a class="cred" href="hour/credits.html" target="_blank" rel="noopener">' + esc(T.credits) + '</a>' };
+  };
+  Shell.start({ name: 'j1-12', key: 'j1l12-', S: S, first: 'edge', firstScreens: ['edge'], quiet: QUIET, menu: 'x-menu', screens: SCREENS, pic: function () { return ''; },
+    fresh: function () { return { scr: 'edge', g: {}, x: {} }; }, isMain: function (s) { return has(MAIN, s); }, isExtra: function (s) { return /^x-/.test(s); }, busy: function () { return false; },
+    before: function () { if (!has(MAIN, st.scr) && !/^x-(?!menu)/.test(st.scr)) Host.stop(); }, noIdle: function () { return Host.id() !== null; }, onHelp: function () {},
+    onLoad: function (s) { var m = /at_([a-z0-9]+)/.exec(Shell.FLAG); s.g = s.g || {}; s.x = s.x || {}; if (m && has(MAIN, m[1])) s.scr = m[1]; if (m && E.by(m[1])) s.scr = 'x-' + m[1]; if (/xmenu/.test(Shell.FLAG)) s.scr = 'x-menu'; },
+    onLeave: function () {}, info: function () { return { step: has(MAIN, st.scr) ? st.scr : '', x: st.x, g: st.g }; } });
+  window.Lesson = { steps: MAIN.slice(1), firstScreens: ['edge'], extras: E.X.map(function (x) { return x.id; }), mid: 'run', wrong: function () { return null; }, lateAt: function (i) { return i.scr === 'mine'; }, place: function () { return JSON.stringify([st.scr, st.g, st.x]); } };
+})();

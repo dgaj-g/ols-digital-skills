@@ -1,0 +1,65 @@
+{
+ "lesson": "j1-11",
+ "shots": {
+  "walter-tug": {
+   "name": "walter-tug",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "tug",
+   "textSnippet": "Templates Media Text Shapes Background ⌖ ↶ ↷ Position Duplicate Group Delete − +",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 59 Pause Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Pause Templates Media Text Shapes Background ⌖ ↶ ↷ Position Duplicate Group Delete − + 4 of 6 dogs look at Walter 2 FOR 1 TWO sausages! Got two? Is he a star? I see no star behind him. Which end is his face? I want to see his eyes. 4 of 6 dogs look at Walter TWO sausages! Got two? Is he a star? I see no star behind him. Which end is his face? I want to see his eyes. Stuck? Show me",
+   "chunkHash": "a7d6a206b5b6",
+   "contentVersion": "2026-12-30t",
+   "px": "2048x1100"
+  },
+  "walter-words": {
+   "name": "walter-words",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "words",
+   "textSnippet": "STILL WAITING FOR YOU Saturday 11 am Hillside Dog Rescue Stuck? Show me",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 58 Pause Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Pause STILL WAITING FOR YOU Saturday 11 am Hillside Dog Rescue Stuck? Show me",
+   "chunkHash": "a7d6a206b5b6",
+   "contentVersion": "2026-12-30t",
+   "px": "2048x1100"
+  },
+  "walter-rush": {
+   "name": "walter-rush",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "rush",
+   "textSnippet": "Templates Media Text Shapes Background Bebas Playfair Caveat Space Nunito 79 ⌖ B",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 58 Pause Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Pause Templates Media Text Shapes Background Bebas Playfair Caveat Space Nunito 79 ⌖ Bold Left Centre Right 0 100% ↶ ↷ Position Duplicate Group Delete − + STILL WAITING FOR YOU Saturday 11 am Hillside Dog Rescue MAKE IT FIT A phone STILL WAITING FOR YOU Saturday 11 am Hillside Dog Rescue Orla Lovely. Load it! A call always lands at the top of a phone. Load it on the van MAKE IT FIT Orla Load it on the van T 🔓 Stuck? Show me Van leaves in 3:26",
+   "chunkHash": "a7d6a206b5b6",
+   "contentVersion": "2026-12-30t",
+   "px": "2048x1100"
+  },
+  "walter-sign": {
+   "name": "walter-sign",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "door",
+   "textSnippet": "Templates Media Text Shapes Background WALTER BEWARE of being loved BEWARE of be",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 58 Pause Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Pause Templates Media Text Shapes Background WALTER BEWARE of being loved BEWARE of being loved Please ring twice I may be asleep Please ring twice I may be asleep ↶ ↷ Position Duplicate Group Delete − + FREE HUGS WALTER’S SIGN Put your own words on it. Five callers are coming. What will your sign make them do? Give me an ideaHang it on his door WALTER’S SIGN Put your own words on it. Five callers are coming. What will your sign make them do? Give me an idea Hang it on his door T 🔓 Stuck? Show me",
+   "chunkHash": "a7d6a206b5b6",
+   "contentVersion": "2026-12-30t",
+   "px": "2048x1100"
+  },
+  "walter-more": {
+   "name": "walter-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 58 Pause Go to the end questions Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Pause Go to the end questions Your job now: Pick what to play next. Stuck? Show me Your job now: Pick what to play next. Stuck? Show me Walter has a home! What will you do next? Pepper’s turn Not played yet New sausage tricks. Can you win all six dogs? Not played yet Sid wants a bad board Not played yet Make the worst board in town, on purpose. Sid is back Not played yet Five mornings. Beat the bus every time. The job machine Not played yet Spin for a mad customer, and make their board. The long road Not played yet Read the boards. Three misses and you stop.",
+   "chunkHash": "a7d6a206b5b6",
+   "contentVersion": "2026-12-30t",
+   "px": "2049x941"
+  }
+ }
+}

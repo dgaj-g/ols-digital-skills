@@ -1,0 +1,147 @@
+{
+ "id": "j1-12.deck",
+ "lesson": "j1-12",
+ "driveFileId": "1YRz14dQcqVy9BKK5NTbeHu5gAG9-Pg6i409mSvlaMRI",
+ "year": "j1",
+ "theme": {
+  "id": "zadie-comic",
+  "name": "Zadie Never Looks Down",
+  "ground": "#FFF3C4",
+  "panel": "#FFFFFF",
+  "accent": "#C2185B",
+  "accent2": "#1B4FC4",
+  "text": "#17151F",
+  "dim": "#4A4658",
+  "display": "Nunito",
+  "body": "Nunito"
+ },
+ "deckName": "KS3 DT · J1 Lesson 12 — Comic Design (Teacher Deck)",
+ "sections": [
+  {
+   "id": "opening",
+   "chunk": "hour-first",
+   "slides": [
+    {
+     "kind": "title",
+     "bg": "title",
+     "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+     "heading": "Comic Design",
+     "sub": "Whatever you put in a panel really happens. Get Zadie home by four o'clock.",
+     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. Zadie is in a comic. She walks everywhere with a goldfish called Kevin on her head, and she never looks down. The artist has gone home early, so each pupil makes the rest of the comic. First they catch her when she falls off a roof. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Today: tell a story in pictures",
+     "bullets": [
+      "You make a comic, one panel at a time.",
+      "You use the tools artists use: size, flip, layers and duplicate.",
+      "Then three readers on a bus read your comic."
+     ],
+     "notes": "WHEN: once most of the class has caught Zadie.\n\nSAY: flip, duplicate, bring to front and send to back are in Canva and other design programs too. When you learn them here, you can use them there.\n\nTHEN: read the three lines aloud. Do not explain more now, because the lesson teaches each tool when it is needed."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "How the hour runs",
+     "bullets": [
+      "Catch Zadie. Then answer five warm-up questions.",
+      "Get her past the swan, then make a page of your own.",
+      "Then there are six more comics to play with.",
+      "Last, five end questions."
+     ],
+     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: this comic is printed at four o'clock, so there is not long. If you are stuck, click Stuck? Show me. It shows you what to do."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Left to right",
+     "bullets": [
+      "Readers start on the left and go to the right.",
+      "What happens in one panel changes the next one.",
+      "Look at the next panel, not at the one Zadie is in."
+     ],
+     "notes": "WHERE THE CLASS IS: Zadie is running from a very cross swan, and pupils fill each panel before she gets to it.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: do not look at Zadie. Look at the empty panel that is coming next.\n\nTHE EXAMPLE: draw three boxes on the board. Put a person walking in box one, a banana skin in box two and a person on the floor in box three. Swap the first and last boxes and ask what happened to the story.",
+     "shot": "zadie-run"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Front and back",
+     "bullets": [
+      "Every picture sits on its own layer.",
+      "Bring to front puts a picture over the others.",
+      "Send to back puts a picture behind the others."
+     ],
+     "notes": "WHERE THE CLASS IS: the swan is looking for Zadie, and pupils hide her behind things.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: first click the thing you want to hide behind. Then click Bring to front.\n\nTHE EXAMPLE: hold a book in front of your face, then behind your head. Ask which one is Bring to front.",
+     "shot": "zadie-hide"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Which bubble?",
+     "bullets": [
+      "A speech bubble is for talking.",
+      "A thought bubble is a secret. Only the reader sees it.",
+      "A shout bubble is loud. Everybody hears it."
+     ],
+     "notes": "WHERE THE CLASS IS: the swan asks Zadie three questions, and pupils write what she says and what she thinks.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: type anything you like. Then decide who should hear it: nobody, the swan or the whole street.\n\nTHE EXAMPLE: say 'What a lovely present' to the class. Ask what you might be thinking.",
+     "shot": "zadie-bubbles"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Make them scream",
+     "bullets": [
+      "Start wide, so we know where we are.",
+      "Go close, so we see Zadie's face.",
+      "Keep the big surprise for the last panel."
+     ],
+     "notes": "WHERE THE CLASS IS: three readers on a bus read the comic, and pupils choose what each panel shows. Or pupils are making their own page.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: if your readers can see the surprise coming, nobody screams. Keep it hidden until the last panel.\n\nTHE EXAMPLE: make a frame with your fingers. Look at the whole room through it, then move it close to one pencil case.",
+     "shot": "zadie-scream"
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "More to try",
+     "bullets": [
+      "Can a stranger understand your comic with no words at all?",
+      "Make the people on the late bus scream, or stop the swan spoiling the ending.",
+      "Give Kevin the goldfish a comic of his own."
+     ],
+     "notes": "WHERE THE CLASS IS: their pages are printed. Quick pupils get here after about 32 minutes. Careful pupils have only a few minutes here, and that is fine.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try No words allowed. It is harder than it looks.",
+     "shot": "zadie-more"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "closer",
+     "bg": "closer",
+     "heading": "Before the bell",
+     "sub": "Click Go to the end questions.",
+     "bullets": [
+      "Five questions about what you did today.",
+      "Then say how it went and if you enjoyed it."
+     ],
+     "notes": "WHEN: ten minutes before the bell.\n\nSAY: everyone, click Go to the end questions now. It is at the top of your screen. If you do not have the button yet, carry on until it appears.\n\nIF THERE IS TIME: ask two pupils what happened on their own page and which bubble they liked writing most.\n\nNEXT TIME: they look at what a stranger can find out from a profile online."
+    }
+   ]
+  }
+ ]
+}

@@ -66,7 +66,8 @@ function problems(lesson, manifest, pool, src) {
   const ids = (pool.items || []).map(it => it.id);
   if (new Set(ids).size !== ids.length) p.push('two recap items share an id');
   /* the 49 items the pool held before this lesson are all still there */
-  if (ids.length - rec.length < 49) p.push('an earlier lesson has lost a recap item: ' + (ids.length - rec.length) + ' left of 49');
+  const early = pool.items.filter(i => !/^j1-1\d$/.test(i.lesson)).length; /* Lessons 1 to 9 only: later lessons add their own items */
+  if (early < 49) p.push('an earlier lesson has lost a recap item: ' + early + ' left of 49');
   return p;
 }
 
@@ -77,7 +78,7 @@ const c2 = clone(L); c2.chunks.pop();                                           
 const c3 = clone(M); (c3.lessons || c3).find(l => l.id === 'j1-10').status = 'soon';     // CONTROL 3: manifest not ready
 const c4 = clone(R); c4.items.find(i => i.lesson === 'j1-10').options.pop();              // CONTROL 4: a recap item with three options
 const c5 = clone(SL); delete c5.teacherBrief;                                              // CONTROL 5: no brief in the source
-const c6 = clone(R); c6.items.splice(c6.items.findIndex(i => i.lesson !== 'j1-10'), 1);     // CONTROL 6: an earlier lesson's item lost
+const c6 = clone(R); c6.items.splice(c6.items.findIndex(i => !/^j1-1\d$/.test(i.lesson)), 1);     // CONTROL 6: an earlier lesson's item lost
 const c7 = clone(SL); c7.teacherBrief = JSON.parse(JSON.stringify(c7.teacherBrief).replace(/ten ((extra |more )?games)/gi, 'nine $1')); // CONTROL 7: the brief miscounts the extras
 const ctl = [problems(c1, M, R, SL), problems(c2, M, R, SL), problems(L, c3, R, SL), problems(L, M, c4, SL), problems(L, M, R, c5), problems(L, M, c6, SL), problems(L, M, R, c7)].map(x => x.length > 0);
 
