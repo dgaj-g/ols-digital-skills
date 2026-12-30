@@ -20,7 +20,7 @@
       needTo: { night: 'to know which night we play', away: 'to know if the away match is on', table: 'to see the league table', subs: 'to know if my subs are paid' }
     },
     /* what can be built */
-    f: { nightApp: 'Club night on the app', nightTxt: 'Club night by text', awayApp: 'Away match news on the app', awayTxt: 'Away match news by text', table: 'League table', subs: 'Subs paid or owed',
+    f: { nightApp: 'Club night on the app', nightTxt: 'Club night by text', awayApp: 'Away match news on the app', awayTxt: 'Away match news by text', table: 'League table', subs: 'Club fee (subs) paid or owed',
       logo: 'Spinning logo', hoodie: 'Hoodie shop', dark: 'Dark mode', gallery: 'Photo gallery', chat: 'Chat room' },
     /* user story tiles */
     st: {
@@ -35,8 +35,8 @@
         notext: 'That does not fit in a text message.', again: 'You pitched that already. Nothing new was built.'
       },
       help: {
-        who: ['Start with who the story is for.', 'Click the marked tile.'], want: ['Now say what they want to do.', 'Click the marked tile.'],
-        why: ['End with the reason it helps them.', 'Click the marked tile.']
+        who: ['A user story starts with a person.', 'Who will use the app? Not the builder.', 'The marked tile is a user. Click it.'], want: ['What does that person want the app to do?', 'The marked tile says it. Click it.'],
+        why: ['So that… what gets better for them?', 'The marked tile says why. Click it.']
       }
     },
     /* what a member says when they need something, by member id + need */
@@ -50,7 +50,7 @@
 
     hook: {
       kick: 'Grab three',
-      say: 'The chess club wants an app. Grab three ideas before Glint Studio does.',
+      say: 'The chess club wants an app. You are making it. Glint Studio is your rival. Grab three ideas before Glint does.',
       goal: "Win: your app helps more members than Glint's", rival: 'Glint grabs three too.',
       got: 'Grabbed: {n} of {of}', gerry: 'Gerry, the club chair', gerrySays: '“Nearly half our members have no smartphone.”',
       note: { logo: 'A spinning logo!', hoodie: 'A hoodie shop!', dark: 'Dark mode!', gallery: 'A photo gallery!', chat: 'A chat room!',
@@ -60,7 +60,7 @@
         ready: ['Click Start.', 'Notes will land on the desk. Click three.'],
         wise: ['Small notes are what members asked for.', 'Click the marked note to keep it.'],
         wait: ['Small notes are what members asked for.', 'Wait for a small note. Then click it.'],
-        waitBad: ["That big note was Gerry's idea. No member needs it.", 'Wait for a small note. Then click it.'],
+        waitBad: ['Big notes are ideas from Gerry, the club chair.', 'No member asked for them.', 'Wait for a small note. Then click it.'],
         wiseBad: ['A member needs this one.', 'Click the marked note to keep it.', 'No member asked for the last one you clicked.'],
         try: ["Each member tries your app and Glint's app.", 'A face lights up if your app helps them.', 'Just watch. The result comes by itself.'],
         endw: ["Your app helps more members than Glint's.", 'Click Next.'],
@@ -75,15 +75,15 @@
       },
       sayMix: "New notes land on your desk. Now Gerry's ideas can be small. Read every note.", mixTag: 'Size is no clue now. Read the words.',
       loseMix: "Some of those were Gerry's ideas. No member asked for them.", drawMix: 'Level with Glint. Read the words, not the size.',
-      win: 'You listened to the members, not the loudest voice.', lose: "The loud ideas were Gerry's. No member asked for them.", draw: 'Level with Glint. The small notes were what members asked for.'
+      win: 'You kept what members asked for, not the big notes from Gerry.', lose: 'The big notes were ideas from Gerry, the club chair. No member asked for them.', draw: 'Level with Glint. The small notes were what members asked for.'
     },
-    about: { kick: 'What today is about', big: 'What a client wants is not always what users need.', say: 'Find the real needs. Write them as user stories.',
+    about: { kick: 'What today is about', big: 'What a client wants is not always what users need.', say: 'Find the real needs. Write them as user stories. A user story is one sentence. It says who, what they want and why.',
       job: 'Read this. Then click Next.', help: ['Read what today is about.', 'Click Next.'], btn: 'Next' },
 
     lots: {
       kick: 'Part one: The wishlist',
-      say: 'Gerry, the club chair, sells six ideas. You and Glint bid. Ask one member before each lot.',
-      goal: "Win: your app helps more members than Glint's", money: 'You and Glint have £{m} each.', rule: 'The price climbs. The last one in pays it.', prize: 'Prize: a Rush card for launch week',
+      say: 'Gerry, the club chair, sells six ideas. Each one is called a lot. You and Glint bid. Ask one member before each sale.',
+      goal: "Win: your app helps more members than Glint's", money: 'You and Glint have £{m} each.', rule: 'The price goes up. Whoever stays in longest buys it at that price.', prize: 'Prize: a Rush card. It speeds up a build in Launch week.',
       lot: 'Lot {i} of {of}', q: 'Would you use this?', price: 'Price: £{p}', me: 'You: £{m} left', co: 'Glint: £{m} left', inn: 'Glint is still in.', mineT: 'Your app', hisT: "Glint's app", none: 'nothing yet',
       begin: 'Start the bidding', drop: 'Drop out', nextLot: 'Next lot', open: 'Open both apps',
       use: 'Yes. I would use that.', useTxt: 'A text reaches my old phone. Yes!', block: 'I need that. But I have no smartphone.', no: 'Not for me. I need {need}.',
@@ -112,23 +112,23 @@
     hold: {
       kick: 'Part two: Hold on!',
       say: 'Gerry throws his notes on one desk. You and Glint both grab from it. Finish your app first.',
-      r1: 'Good note? Build it: one part.', clash: 'Clash: two notes that cannot both be true', r2: 'Clash? Ring Gerry: two parts.', r3: 'Beside the point? Give it to Glint. It jams him!', goal: 'Win: beat Glint to {n} parts', prize: 'Prize: a Rush card for launch week',
-      round: 'Round {i} of {of}', build: 'Build it', ring: 'Ring Gerry', give: 'Give it to Glint', back: 'Send it back!', parts: '{n} of {of} parts', backSay: 'Glint threw you this:', caught: 'Clashes caught: {n} of {of}', pinned: 'What Gerry told you', inRow: 'Right moves', r4: 'Three right moves in a row? Pull a part off his app!', nextRound: 'Next round', stuck: 'Jammed: {t}', busy: 'Building…', free: 'Builders free', phone: 'Gerry is choosing…', aim: 'Glint wants this',
-      fb: { junk: 'Beside the point! Your builders are jammed.', crash: 'That note had a clash. Your app crashed!', noring: 'No clash there. Gerry is cross.', pull: 'Three in a row! You pulled a part off his app!', gave: 'Glint is jammed!', sent: 'Right back at him. Glint is jammed!', gift: 'That was a good note. Glint got a part.', beat: 'You beat Glint to it!', gcrash: 'Glint built a clash. His app crashed!', two: 'Gerry chose one. Two parts!', hit: 'It got through. Your builders are jammed.', wait: 'Your builders are still busy.', line: 'Gerry is still on the phone.' },
+      r1: 'A fact the app needs? Build it. You get one part.', clash: 'Clash: two notes that cannot both be true', r2: 'Clash? Ring Gerry. You get two parts.', r3: 'Chat that does not help the app? Give it to Glint. It slows his builders.', goal: 'Win: beat Glint to {n} parts', prize: 'Prize: a Rush card. It speeds up a build in Launch week.',
+      round: 'Round {i} of {of}', build: 'Build it', ring: 'Ring Gerry', give: 'Give it to Glint', back: 'Send it back!', parts: '{n} of {of} parts', partsMe: 'You: {n} of {of} parts', partsHis: 'Glint: {n} of {of} parts', goalNext: 'Round two: first to {n} parts.', backSay: 'Glint threw you this:', caught: 'Clashes caught: {n} of {of}', pinned: 'What Gerry told you', inRow: 'Right moves', r4: 'Three right moves in a row? Pull a part off his app!', nextRound: 'Next round', stuck: 'Jammed: {t}', busy: 'Building…', free: 'Builders free', phone: 'Gerry is choosing…', aim: 'Glint wants this',
+      fb: { junk: 'That was only chat. Your builders are jammed.', crash: 'That note had a clash. Your app crashed!', noring: 'No clash there. Gerry is cross.', pull: 'Three in a row! You pulled a part off his app!', gave: 'Glint is jammed!', sent: 'Right back at him. Glint is jammed!', gift: 'That was a good note. Glint got a part.', beat: 'You beat Glint to it!', gcrash: 'Glint built a clash. His app crashed!', two: 'Gerry chose one. Two parts!', hit: 'It got through. Your builders are jammed.', wait: 'Your builders are still busy.', line: 'Gerry is still on the phone.' },
       job: { ready: 'Read the rules. Then click Start.', play: 'Click a note. Then click what to do with it.', back: 'Click Send it back! before it lands.', rend: 'Read your score. Then click Next round.' },
       help: {
         ready: ['Click Start.', 'Notes will land on the desk.'],
         ringP: ['Two notes on the desk clash.', 'Click the marked note. Then click Ring Gerry.'], ring: ['This note clashes with another note.', 'Click Ring Gerry. He picks one side.'],
-        giveP: ['One note is beside the point.', 'Click the marked note. Then give it to Glint.'], give: ['This note is no use to an app.', 'Click Give it to Glint. It jams his builders.'],
+        giveP: ['One note is only chat. It cannot help the app.', 'Click the marked note. Then give it to Glint.'], give: ['This note is no use to an app.', 'Click Give it to Glint. It jams his builders.'],
         buildP: ['Your builders are free, and this note is good.', 'Click the marked note. Then click Build it.'], build: ['This is a good note.', 'Click Build it.'],
-        line: ['This note clashes. Gerry is on the phone.', 'Click the marked note while you wait.'], wait: ['Your builders are busy.', 'Read the desk. Look for two notes that clash.'], none: ['There is no note to use yet.', 'Wait. A new note will land on the desk.'],
+        line: ['This note clashes. Gerry is on the phone.', 'Click the marked note while you wait.'], wait: ['Your builders are busy.', 'Read the desk. Look for two notes that clash.'], none: ['Wait. New notes will land on the desk.', 'Then look for two that cannot both be true.'],
         back: ['Glint threw a silly note at your builders.', 'Click Send it back! Glint gets jammed.'],
         rendw: ['You won this round. Glint throws notes next.', 'Click Next round.'],
         half: ['A Rush card needs both rounds won.', 'Click Play again. Or click Carry on.'],
         endl: ['Give Glint silly notes to slow him down.', 'Ring Gerry about clashes for two parts.', 'Click Play again. Or click Carry on.'],
         endw: ['Both rounds won. A Rush card is yours.', 'Click Next.']
       },
-      rendw: 'Your app is first. Now Glint throws notes back at you!', half: 'You won this round, but not the first. No Rush card yet.', win: 'You beat Glint twice. He built whatever he grabbed.', lose: 'Glint finished more than you. Jam him sooner next time.'
+      rendw: 'You finished first. Now Glint throws notes back at you!', half: 'You won this round, but not the first. No Rush card yet.', win: 'You beat Glint twice. He built whatever he grabbed.', lose: 'Glint finished more than you. Jam him sooner next time.'
     },
     /* the brief: clash pairs, how Gerry settles each, the note she pins, and what Glint built from the muddle */
     snap: {
@@ -182,9 +182,9 @@
 
     pitch: {
       kick: 'Part three: The pitch',
-      say: 'Glint has your client file too. Write one user story a round. Members join whichever app helps them first.',
+      say: 'Glint knows what the club told you. Write one user story a round: who, what they want and why. Members join whichever app helps them first.',
       first: 'Both stories help a member? The first pitch wins them.', score: 'Members: you {n}, Glint {c}',
-      goal: "Win: more members join your app than Glint's", budget: 'You have £{m} for all {r} rounds.', glintAt: 'Glint pitches after {s} seconds. Sooner every round.', prize: 'Prize: a Rush card for launch week',
+      goal: "Win: more members join your app than Glint's", budget: 'Each story costs money. The price depends on who it is for. You have £{m} for all {r} stories.', glintAt: 'Glint pitches after {s} seconds. Sooner every round.', prize: 'Prize: a Rush card. It speeds up a build in Launch week.',
       round: 'Round {i} of {of}', left: 'Left: £{m}', yours: 'Your story', glint: "Glint's story", glintWrites: 'Glint is writing…', glintIn: 'Glint pitches in {s} seconds', glintOne: 'Glint pitches in one second', glintDone: 'Glint has pitched.', youFirst: 'You pitched first.',
       go: 'Pitch it', nextRound: 'Next round', see: 'See who won', file: 'Your client file for next lesson', tidied: 'tidied by the builder', dear: 'You cannot afford that one.',
       job: { ready: 'Read the rules. Then click Start.', play: 'Build your story card. Then click Pitch it.', vote: 'Watch the members choose an app.', rend: 'Read what happened. Then click Next round.', rendLast: 'Read what happened. Then click See who won.' },
@@ -208,7 +208,7 @@
       say: 'Members arrive and wait {w} seconds. Then they walk to Glint. You choose what gets built next.',
       sayRush: 'Two builders this week, and more members. You still choose what gets built next.',
       goal: 'Win: more members use your app than walk to Glint', build: 'One build takes {b} seconds.', rushN: 'Rush cards: {n}', rushWhat: 'A Rush card finishes a build at once.', calls: 'Gerry will ring. Not every call is worth a build.',
-      building: 'Building', nextUp: 'Next', idle: 'nothing yet', builtT: 'Built', using: 'Using your app: {n}', gone: 'Gone to Glint: {n}', coming: 'Coming', waiting: 'Waiting', gerry: 'Gerry is ringing',
+      building: 'Building', nextUp: 'Next', idle: 'nothing yet', builtT: 'Built', nobody: '{f} (nobody needed it)', using: 'Using your app: {n}', gone: 'Gone to Glint: {n}', coming: 'Coming', waiting: 'Waiting', gerry: 'Gerry is ringing',
       fad: { logo: '“Build the spinning logo next!”', hoodie: '“Build the hoodie shop next!”', dark: '“Build dark mode next!”', gallery: '“Build the photo gallery next!”', chat: '“Build the chat room next!”' },
       real: '“{name} just rang me. Build this next: {f}.”',
       yes: 'OK, build it next', no: 'Not now, Gerry', rush: 'Use a Rush card',
@@ -229,14 +229,14 @@
 
     out: {
       kick: 'Your results', job: 'Read your results. Then click See more to try.', help: ['These are your scores.', 'Click See more to try.'],
-      lines: { grab: 'Grab three: your app {n}, Glint {c}', lots: 'The wishlist: your app {n}, Glint {c}', hold: 'Hold on! Clashes caught: {n} of {of}', pitch: 'The pitch: your app {n}, Glint {c}', week: 'Launch week: your app {n}, Glint {c}', rush: 'Rush cards won: {n}' },
+      lines: { grab: 'Grab three: your app {n}, Glint {c}', lots: 'The wishlist: your app {n}, Glint {c}', hold: 'Hold on!: rounds won {r} of {k}. Clashing pairs of notes you caught: {n} of {of}', pitch: 'The pitch: your app {n}, Glint {c}', week: 'Launch week: your app {n}, Glint {c}', rush: 'Rush cards won: {n}' },
       say: 'Nine more games are waiting. Each has three discs to win.', btn: 'See more to try'
     },
 
     /* shared game words */
     g: {
       job: { ready: 'Read the rules. Then click Start.', end: 'Read your score. Then choose a button.', hold: 'Watch what happens.' },
-      help: { endNext: 'Click {b} to go for the next disc.', endSilver: 'Silver disc ({g}): win one go.', endGold: 'One left ({g}). {t}.', endAll: 'All three discs won ({g}).', endBack: 'Click Back to More to try.' },
+      help: { endNext: 'Click {b} to go for the next disc.', endSilver: 'Next disc ({g}). {t}.', endGold: 'One left ({g}). {t}.', endAll: 'All three discs won ({g}).', endBack: 'Click Back to More to try.' },
       again: 'Play again', on: 'Carry on', score: 'Score: {s}', best: 'Best: {b}', pts: 'Points', plus: '+{s}', rushWon: 'You won a Rush card.', youN: 'You: {n}', glintN: 'Glint: {n}'
     },
     x: {
@@ -294,25 +294,25 @@
     door: {
       say: 'People walk up the street to Glint. Put the part they need in their way.',
       tw: ['Each part costs {n} coins. A new user pays one back.', "New: Glint's cats stamp on your parts. Click a cat three times.", 'New: some people need two parts in their lane.', 'New: Glint sticks posters over your parts. Click to rip them off.', 'New: longer crowds, cats, posters and two needs.', 'New: people swap lanes, and it never slows down.'],
-      goal: 'Lose {n} people and Glint wins', goalE: 'Win {n} users before you lose {m}.', sup: 'Same part on top? It covers the whole lane.', run: 'Three right parts in a row: free parts for {n} seconds.', runN: 'Right in a row: {p}', freeN: 'FREE PARTS: {n}', coins: 'Coins: {n}', in: 'Your users: {n}', left: 'Still to come: {n}', lost: 'Gone to Glint', crowd: 'Crowd coming: {w}', end: 'Glint', poster: 'GLINT', shoo: 'Shoo! ×{n}', march: 'Send a march',
+      goal: 'Lose {n} people and Glint wins', goalE: 'Win {n} users before you lose {m}.', sup: 'Put the same part on top. It then covers the whole lane.', run: 'Three right parts in a row: free parts for {n} seconds.', runN: 'Right in a row: {p}', freeN: 'FREE PARTS: {n}', coins: 'Coins: {n}', in: 'Your users: {n}', left: 'Still to come: {n}', lost: 'Gone to Glint', crowd: 'Crowd coming: {w}', end: 'Glint', poster: 'GLINT', shoo: 'Shoo! ×{n}', march: 'Send a march', marchR: 'When Send a march lights up, click it. Your users clear a whole lane.',
       fb: { 'super': 'Super part! It covers the whole lane.', free: 'Three in a row! Parts are free. Build, build, build!', worn: 'A part wore out. Build another.', stomp: 'A cat stamped on your part!', cat: 'Cat gone! You get a coin.', march: 'Your users march on Glint!', marched: 'They brought one back!', crowd: 'You won the crowd! Three more coins.', hop: 'Watch out! That one changed lane.' }, and: '{a} And: {b}',
       job: { play: 'Pick a part below. Then click a square in the street.' },
-      help: { ready: ['Click Start.', 'People will walk in. Read what they want.'], pick: ['Read what the nearest person wants.', 'Click the marked part.'], put: ['You are holding a part.', 'Click the marked square in front of them.'], sup: ['This lane needs more of this part.', 'Click the marked part to make it super.'], poor: ['You have too few coins for a part.', 'Each new user pays you a coin.'], wait: ['Nobody needs a new part yet.', 'Wait. New people walk in on the right.'], poster: ['Glint covered one of your parts.', 'Click the marked poster to rip it off.'], cat: ["That is Glint's cat. It stamps on parts.", 'Click the marked cat until it runs off.'], march: ['Your march is ready. It clears a whole lane.', 'Click Send a march.'] },
+      help: { ready: ['Click Start.', 'People will walk in. Read what they want.'], pick: ['Read what the nearest person wants.', 'Click the marked part.'], put: ['You are holding a part.', 'Click the marked square in front of them.'], sup: ['This lane needs more of this part.', 'Click the marked part, then the same square.', 'Two on one square cover the whole lane.'], poor: ['You have too few coins for a part.', 'Each new user pays you a coin.'], wait: ['Nobody needs a new part yet.', 'Wait. New people walk in on the right.'], poster: ['Glint covered one of your parts.', 'Click the marked poster to rip it off.'], cat: ["That is Glint's cat. It stamps on parts.", 'Click the marked cat until it runs off.'], march: ['Your march is ready. It clears a whole lane.', 'Click Send a march.'] },
       win: 'The street is yours. {n} people use your app.', lose: 'Too many walked on to Glint.'
     },
     drop: {
       say: 'Your wall is made of parts. Read your note. Fire it at the part it needs.',
       tw: ['Get three of one part side by side and they pop.', 'New note: a black phone card. It clears every part it lands beside.', 'New: four parts in the wall, not three.', 'New: Glint throws in silly ideas. Cut them off or phone them.', 'New: twice as many silly ideas in your wall.', 'New: you slide as you aim, and the wall never stops.'],
-      goal: 'Win: push Glint past the red line', goalE: 'Pop {n} parts before your wall hits the red line.', miss: 'Too many misses and a new row drops.', cut: 'Cut parts loose and they land on Glint.', chT: 'Three fast pops blow off your bottom row.', shots: 'Misses left: {n}', three: 'Aim with the mouse. Click to fire.', phone: 'CALL THEM ALL', aim: 'Fire here', next: 'Next: {t}', hisWall: "Glint's wall", me: 'Popped: {n}', co: "Glint's rows left: {n}", chain: 'CHAIN {n}',
+      goal: "Win: make Glint's wall drop past the red line before yours does", goalE: 'Pop {n} parts before your wall hits the red line.', miss: 'Too many misses and a new row drops.', cut: 'Cut parts loose and they land on Glint.', chT: 'Three fast pops blow off your bottom row.', shots: 'Misses left: {n}', three: 'Aim with the mouse. Click to fire.', phone: 'CALL THEM ALL', aim: 'Fire here', next: 'Next: {t}', hisWall: "Glint's wall", me: 'Popped: {n}', co: "Glint's rows left: {n}", chain: 'Pops in a row: {n}',
       fb: { pop: '{t}! Quick, pop again!', fall: 'Cut loose! They land on Glint.', blast: 'BOOM! Your bottom row is gone.', bomb: 'One call sorted them all!', row: 'A new row! Pop it before it grows.', none: 'It turned into {t}. Get three side by side.' },
       job: { play: 'Which part does your note need? Aim and fire.' },
-      help: { ready: ['Click Start.', 'Your note will be at the bottom. Aim upwards.'], hit: ['Read your note. The ring touches the part it needs.', 'Click the ring to fire there.'], near: ['Your note cannot pop three yet.', 'Click the ring to start a new group.'], phone: ['You hold the black card. It calls them all.', 'Click the ring. It clears every part around it.'] },
+      help: { ready: ['Click Start. Read the note at the bottom.', 'Which part would help? Fire it at that part.', 'Three of one part side by side pop.'], hit: ['Read your note. The ring touches the part it needs.', 'Click the ring to fire there.'], near: ['Your note cannot pop three yet.', 'Click the ring to start a new group.'], phone: ['You hold the black card. It calls them all.', 'Click the ring. It clears every part around it.'] },
       win: 'You buried Glint, one need at a time.', lose: 'Your wall came down past the red line.'
     },
     stack: {
       say: 'Build a tower of parts people need. A crane swings each one. Drop it dead on top.',
       tw: ['Hang over the edge and that bit snaps off.', 'New: the ice makes every part slide when it lands.', 'New: the lights go out. Remember where your tower is.', 'New: a gull steals parts that hit it.', 'New: the wind blows, so your tower sways.', 'New: the crane jerks, and three mistakes end it.'],
-      goal: 'First to {n} floors wins', bank: 'Dead on? You load a shot. Miss and you lose them all.', back: 'Glint shoots too. Fire first and you stop him.', fire: 'FIRE! {n} off Glint', load: 'No shots yet', dead: 'Dead on!', aims: 'GLINT AIMS!', goalE: 'Build higher than Glint. He has {n} floors.', silly: 'Read the part. Silly idea? Throw it at Glint.', meE: 'You: {n} floors', coE: 'Glint: {n} floors', me: 'You: {n} of {of}', co: 'Glint: {n} of {of}', mine: 'YOUR APP', his: 'GLINT', dark: 'Lights out!', drop: 'Drop it', thr: 'Throw at Glint',
+      goal: 'First to {n} floors wins', bank: 'Drop a part exactly on top to load a shot. Miss the tower and you lose all your shots.', back: 'Glint shoots too. Fire first and you stop him.', fire: 'FIRE! {n} off Glint', load: 'No shots yet', dead: 'Dead on!', aims: 'GLINT AIMS!', goalE: 'Build higher than Glint. He has {n} floors.', silly: 'Read the part. Silly idea? Throw it at Glint.', meE: 'You: {n} floors', coE: 'Glint: {n} floors', me: 'You: {n} of {of}', co: 'Glint: {n} of {of}', mine: 'YOUR APP', his: 'GLINT', dark: 'Lights out!', drop: 'Drop it', thr: 'Throw at Glint',
       fb: { near: 'Dead on! Shot loaded.', fire: 'Boom! Down come his floors.', stop: 'You stopped his shot!', shot: 'Glint shot your tower! Two floors gone.', on: 'It holds.', miss: 'Missed! Your shots are gone.', topple: 'Your tower toppled!', silly: 'Nobody needs that. A floor fell off.', gull: 'The gull took it!', hit: 'Direct hit! He loses a floor.', gift: 'People needed that! You gave him a floor.', slow: 'Too slow! The crane took it away.' },
       job: { play: 'Good part? Drop it. Silly idea? Throw it at Glint.', fire: 'Glint aims at you! Fire before he does.' },
       help: { ready: ['Click Start.', 'Read each part. Would anyone need it?'], good: ['People need this part.', 'Wait until it is over your tower.', 'Click Drop it.'], fire: ['Glint is about to shoot your tower.', 'Click the marked FIRE button to stop him.'], bad: ['Nobody needs this one. It would wreck your tower.', 'Click Throw at Glint.'] },
@@ -328,18 +328,18 @@
       win: 'They went where they needed to go.', lose: 'Glint got more past you.'
     },
     luck: {
-      say: 'Turn over parts and score their points. Two bugs in one turn crash the app. When do you stop?',
+      say: 'Turn over cards and score their points. Two bugs in one turn crash the app. When do you stop?',
       tw: ['Launch to keep your points. Crash and the turn scores nothing.', 'New card: a big idea doubles the turn. Dare Glint when he stops.', 'New card: a fix takes one bug away.', 'New card: Poach takes three points from the other app.', 'New: more bugs, and Glint pushes further.', 'New card: Swap. It swaps your score with his.'],
-      goal: 'First to {n} points wins', askT: 'Ask a user to see the next card first.', me: 'You {n}', co: 'Glint {n}', pot: 'This turn: {n}', to: 'First to {n}', bugs: 'Bugs', flip: 'One more', bank: 'Launch it', ask: 'Ask a user ({n} left)', next: 'Next card:', pts: '+{n}', bug: 'Bug', bugE: '🐛', dbl: 'Double it', dblE: '💡', fix: 'Bug fix', fixE: '🔧', steal: 'Poach', stealE: '🧲', swap: 'Swap', swapE: '🔀', dare: 'Dare him! ({n} left)', dareQ: 'Glint wants to stop…', dared: 'He takes your dare!', call: 'Call a bug!', callT: 'Watch his turn too. Call a bug and take his pile!', calling: 'You called a bug…', wrongCall: 'No bug! Two of your points go to him.', hisTurn: "Glint's turn", myTurn: 'Your turn',
+      goal: 'First to {n} points wins', askT: 'Ask a user to see the next card first.', me: 'You {n}', co: 'Glint {n}', pot: 'This turn: {n}', to: 'First to {n}', bugs: 'Bugs', flip: 'Turn a card', bank: 'Launch it', ask: 'Ask a user ({n} left)', next: 'Next card:', pts: '+{n}', bug: 'Bug', bugE: '🐛', dbl: 'Double it', dblE: '💡', fix: 'Bug fix', fixE: '🔧', steal: 'Poach', stealE: '🧲', swap: 'Swap', swapE: '🔀', dare: 'Dare him! ({n} left)', dareQ: 'Glint wants to stop…', dared: 'He takes your dare!', call: 'Call a bug!', callT: 'On his turn, is a bug next? Call it and take his pile. Wrong, and he gets two of your points.', calling: 'You called a bug…', wrongCall: 'No bug! Two of your points go to him.', hisTurn: "Glint's turn", myTurn: 'Your turn',
       rv: { crash: 'CRASH! Two bugs. {n} points gone.', bank: 'Launched! {n} points safe.', hcrash: 'Glint CRASHED! He never asks a user.', hbank: 'Glint launched. {n} points for him.', dcrash: 'He took your dare and CRASHED! {n} points for you.', called: 'You called it! His {n} points are yours.' },
-      job: { play: 'Click One more, or Launch it to keep your points.', dare: 'Dare Glint to turn one more. Or let him stop.', his: 'Is a bug next? Call it and take his pile.', hisd: 'Watch Glint push his luck.', rv: 'See what happened. The next turn starts by itself.' },
-      help: { ready: ['Click Start.', 'You go first.'], flip: ['No bug yet, or not enough points to stop.', 'Click One more.'], ask: ['You have one bug. Another one crashes the app.', 'Click Ask a user to see the next card.'], bank: ['Your points are at risk.', 'Click Launch it to keep them.'], safe: ['The next card is safe. You can see it.', 'Click One more.'], his: ['Glint turns over his own cards.', 'Wait. Let his points grow before you call.'], hisd: ['You made your call for this turn.', 'Just watch. Two bugs and he scores nothing.'], call: ['His pile is big enough to take.', 'Click Call a bug! before his next card.', 'Right? You take it. Wrong? You lose two points.'], dare: ['If he turns over two bugs, you take his points.', 'If not, he keeps going with more.', 'Click Dare him!'], rv: ['The turn is over.', 'Just watch. The next turn starts by itself.'] },
+      job: { play: 'Click Turn a card, or Launch it to keep your points.', dare: 'Dare Glint to turn one more. Or let him stop.', his: 'Is a bug next? Call it and take his pile.', hisd: 'Watch Glint push his luck.', rv: 'See what happened. The next turn starts by itself.' },
+      help: { ready: ['Click Start.', 'You go first.'], flip: ['No bug yet, or not enough points to stop.', 'Click Turn a card.'], ask: ['You have one bug. Another one crashes the app.', 'Click Ask a user to see the next card.'], bank: ['Your points are at risk.', 'Click Launch it to keep them.'], safe: ['The next card is safe. You can see it.', 'Click Turn a card.'], his: ['Glint turns over his own cards.', 'Wait. Let his points grow before you call.'], hisd: ['You made your call for this turn.', 'Just watch. Two bugs and he scores nothing.'], call: ['His pile is big enough to take.', 'Click Call a bug! before his next card.', 'Right? You take it. Wrong? You lose two points.'], dare: ['If he turns over two bugs, you take his points.', 'If not, he keeps going with more.', 'Click Dare him!'], rv: ['The turn is over.', 'Just watch. The next turn starts by itself.'] },
       win: 'You knew when to stop.', lose: 'Glint got there first.'
     },
     line: {
       say: 'Lead a line of users round the hall. Pick up people who need the card you hold.',
       tw: ['Use the arrow keys, or click the arrows.', 'New: grab the snowflake to freeze Glint.', 'New: stalls. Hit one and half your line runs off.', 'New: a runaway trolley cuts lines in two. Four needs now.', 'New: a faster hall, with a snowflake too.', 'New: your card changes after every person.'],
-      goal: 'Win: the longer line after {n} seconds', cut: 'Hit his line: you lose half of yours. It works on him too!', card: 'You need', me: 'You {n}', co: 'Glint {n}', keys: 'Arrow keys work too', up: 'Up', down: 'Down', left: 'Left', right: 'Right',
+      goal: 'Win: the longer line after {n} seconds', cut: 'Hit his line: you lose half of yours. It works on him too!', card: 'Your card', me: 'You {n}', co: 'Glint {n}', keys: 'Arrow keys work too', up: 'Up', down: 'Down', left: 'Left', right: 'Right',
       fb: { join: 'Joined your line!', swap: 'New card! Look who needs it.', wrong: 'Wrong need. Two people left.', crash: 'Crash! Half your line ran off.', gcrash: 'Glint crashed! Grab his people.', star: 'Glint is frozen! Go!', van: 'The trolley split your line!', gvan: 'The trolley hit Glint!' },
       job: { play: 'Steer to people who show the same picture as your card.' },
       help: { ready: ['Click Start.', 'You will be the teal line. Glint is pink.'], play: ['Look at your card. Find that picture in the hall.', 'Click the marked arrow to go that way.'], keep: ['Steer to the person in the ring.', 'Go straight on for now. Turn when you are level.'], near: ['The person in the ring is straight ahead.', 'Keep going. Then read your card again.'] },
@@ -348,13 +348,13 @@
     why: {
       kick: 'Why?',
       say: 'A member asks for something odd. Click Why? to dig for the real need. Then pitch.',
-      walk: 'One Why? too many and they walk off.', txt: 'No smartphone? Pitch a text.', goal: 'Win: more votes than Glint over {n} rounds',
+      rule: 'Dig down to the real need for the most votes. Glint takes votes every round too.', clk: 'Pitch before the bar at the top runs out.', walk: 'Ask Why? once too often and they walk off.', txt: 'No smartphone? Pitch a text.', goal: 'Win: more votes than Glint over {n} rounds',
       round: 'Round {i} of {of}', ask: 'Why?', app: 'Pitch an app', text: 'Pitch a text', nextRound: 'Next member', see: 'See who won', votes: 'Votes: {n}', glint: "Glint's votes: {n}",
       walked: '“I just told you!” They walk off.', soon: 'You pitched before you found the real need.', chan: 'That member has no smartphone and cannot open an app.', chanTxt: 'A text was not what that member needed.', full: 'You found the real need. Full votes.', slow: 'Too slow. The member went home.',
       job: { ready: 'Read the rules. Then click Start.', play: 'Click Why? to dig. Or pitch an app or a text.', rend: 'Read what happened. Then click Next member.', rendLast: 'Read what happened. Then click See who won.' },
       help: {
         ready: ['Click Start.', 'The first member will ask for something.'],
-        dig: ['This is a want. The real need is hidden.', 'Click Why?'],
+        dig: ['This is a want. The real need is hidden.', 'Click Why? until they tell you the real problem.', 'Then stop. One Why? too many and they walk off.'],
         app: ['This is the real need.', 'Click Pitch an app.'],
         text: ['This is the real need. They have no smartphone.', 'Click Pitch a text.'],
         rend: ['The deeper you dig, the more votes.', 'Dig once too often and they walk off.', 'Click {b}.']
@@ -377,10 +377,10 @@
     end: {
       job: 'Click the right answer.', help: ['Read the question.', 'Think back to the games you played.', 'Click the answer you think is right.'],
       qs: [
-        { stem: 'Gerry says, “We want a flashy modern app.” What is that?', options: ['A want.', 'A need.', 'A user story.', 'A clash in the brief.'], explain: 'A want is what the client asks for. A need is what users must have.' },
+        { stem: 'Gerry says, “We want a flashy modern app.” What is that?', options: ['A want.', 'A need.', 'A user story.', "A clash in the client's notes."], explain: 'A want is what the client asks for. A need is what users must have.' },
         { stem: 'Which is a complete user story a builder could build from?', options: ['As a member, I want match news, so that I never travel for nothing.', 'As a builder, I want match news, so that the app looks modern.', 'The app must send match news to every single member, every single week.', 'As a member, I want match news, a hoodie shop and a logo.'], explain: 'A user story names a user, a want and a reason.' },
-        { stem: 'Gerry writes, “The car park is a disgrace.” What do you do with it?', options: ['Set it aside. It is beside the point.', 'Write a user story about the car park.', 'Ask the builder to fix the car park.', 'Put a car park page on the app first.'], explain: 'Some notes in a brief have nothing to do with the job.' },
-        { stem: 'Two notes in a brief cannot both be true. What do you do?', options: ['Ask the client which one is right.', 'Build both and hope that it all works.', 'Pick the one you like best.', 'Bin both notes and carry on.'], explain: 'Only the client can settle a clash. Guessing builds the wrong thing.' },
+        { stem: 'Gerry writes, “The car park is a disgrace.” What do you do with it?', options: ['Set it aside. It is only chat.', 'Write a user story about the car park.', 'Ask the builder to fix the car park.', 'Put a car park page on the app first.'], explain: "Some of a client's notes have nothing to do with the job." },
+        { stem: "Two of the client's notes cannot both be true. What do you do?", options: ['Ask the client which one is right.', 'Build both and hope that it all works.', 'Pick the one you like best.', 'Bin both notes and carry on.'], explain: 'Only the client can settle a clash. Guessing builds the wrong thing.' },
         { stem: 'Nearly half the members have no smartphone. What does that mean for the app?', options: ['Send their news another way, such as a text.', 'Nothing changes. Everyone will buy a smartphone soon enough.', 'Build it for smartphones only, as Gerry said.', 'Leave those members out of the user stories.'], explain: 'Four of the ten members cannot open an app. A text reaches them.' }
       ],
       toFelt: 'Next', feltJob: 'Click one answer on each line. Then click Finish.', feltHelp: ['Click one answer on each line.', 'Click Finish.'],
