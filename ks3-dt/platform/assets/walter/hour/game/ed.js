@@ -34,7 +34,7 @@
   }
   /* draws one layer. Used by the editor and by the finished poster, so both are always the same. */
   function paint(e, i, o) {
-    var s = e.style; e.className = 'ly ' + i.t; s.width = i.w + 'px'; s.transform = 'translate(' + i.x + 'px,' + i.y + 'px) rotate(' + i.r + 'deg)'; s.opacity = i.o / 100;
+    var s = e.style; e.className = 'ly ' + i.t + (e.classList.contains('typing') ? ' typing' : ''); s.width = i.w + 'px'; s.transform = 'translate(' + i.x + 'px,' + i.y + 'px) rotate(' + i.r + 'deg)'; s.opacity = i.o / 100;
     if (i.t === 't') {
       if (!e.firstChild || e.firstChild.nodeName !== 'P') { e.textContent = ''; el('p', '', e); } var p = e.firstChild, q = p.style; if (p.textContent !== i.x_) p.textContent = i.x_;
       s.height = 'auto'; q.fontFamily = o.fonts[i.f].css; q.fontSize = i.s + 'px'; q.color = i.c; q.fontWeight = i.b ? 900 : (o.fonts[i.f].w || 400); q.textAlign = ['left', 'center', 'right'][i.a]; q.letterSpacing = i.ls / 100 + 'em'; q.lineHeight = i.lh / 100;
@@ -71,9 +71,9 @@
     function snap() { return JSON.stringify({ d: d, s: ED.sel }); }
     var last = '';
     /* what: one word for the step just taken, so the lesson can tell what she used */
-    function commit(what) { var s = snap(), was = last && JSON.parse(last).d; if (was && JSON.stringify(was) === JSON.stringify(d)) return; if (last) U.push(last); if (U.length > 60) U.shift(); V.length = 0; last = s; draw(); if (o.onchange) o.onchange(what || '', ED); }
+    var typed = 0; function commit(what) { var s = snap(), was = last && JSON.parse(last).d; if (was && JSON.stringify(was) === JSON.stringify(d)) return; if (last) U.push(last); if (U.length > 60) U.shift(); V.length = 0; last = s; draw(); var ty = typed && what !== 'type'; typed = 0; if (o.onchange) { if (ty) o.onchange('type', ED); o.onchange(what || '', ED); } }
     function back(s) { var j = JSON.parse(s); d = j.d; ED.sel = j.s; ED.crop = null; last = s; draw(); }
-    ED.undo = function () { if (!U.length) return 0; V.push(last); back(U.pop()); if (o.onchange) o.onchange('undo', ED); return 1; };
+    ED.undo = function () { endText(); if (!U.length) return 0; V.push(last); back(U.pop()); if (o.onchange) o.onchange('undo', ED); return 1; };
     ED.redo = function () { if (!V.length) return 0; U.push(last); back(V.pop()); if (o.onchange) o.onchange('redo', ED); return 1; };
     ED.can = function () { return [U.length, V.length]; };
     function fit() { var a = view.clientWidth - 28, b = view.clientHeight - 28; ED.z = Math.min(a / o.w, b / o.h) * ED.zoom; wrap.style.width = o.w * ED.z + 'px'; wrap.style.height = o.h * ED.z + 'px'; pg.style.transform = 'scale(' + ED.z + ')'; frame(); }
@@ -136,7 +136,7 @@
     view.addEventListener('dblclick', function (e) { var n = e.target.closest('.ly') || (ED.sel.length === 1 && nodes[ED.sel[0]]); if (!n || ED.off) return; var i = find(+n.dataset.id); if (!i || i.k) return; if (i.t === 't') ED.type(i.id); if (i.t === 'p') ED.startCrop(i.id); });
     /* typing on the page itself */
     ED.type = function (id) { ED.pick([id]); var n = nodes[id], p = n.firstChild; ED.edit = id; n.classList.add('typing'); p.contentEditable = 'plaintext-only'; p.focus(); getSelection().selectAllChildren(p); frame();
-      p.oninput = function () { if (p.innerText.length > 200) p.textContent = p.innerText.slice(0, 200); }; };
+      p.oninput = function () { if (p.innerText.length > 200) p.textContent = p.innerText.slice(0, 200); /* her words are kept as she types, so the size and colour tools can never put the old ones back */ var i = find(id), t = p.innerText.replace(/\n$/, ''); if (i && t.trim()) { i.x_ = t; typed = 1; } }; };
     function endText() { if (!ED.edit) return; var i = find(ED.edit), n = nodes[ED.edit], p = n && n.firstChild; ED.edit = null; if (!i) return; var t = p.innerText.replace(/\n$/, '').slice(0, 200); p.contentEditable = 'false'; p.oninput = null; p.blur(); getSelection().removeAllRanges(); n.classList.remove('typing'); if (!t.trim()) d.L = d.L.filter(function (q) { return q !== i; }); else i.x_ = t; commit('type'); draw(); }
     ED.endText = endText;
     ED.startCrop = function (id) { ED.pick([id]); if (find(id).t !== 'p') return; ED.crop = id; draw(); if (o.onpick) o.onpick(ED); }; ED.endCrop = function () { ED.crop = null; draw(); if (o.onpick) o.onpick(ED); };

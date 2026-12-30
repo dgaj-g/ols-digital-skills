@@ -50,7 +50,7 @@ const WANT = {
   'hour/game/scenes.js': 'a2ec45c222f102e694d2841f9061a3471ef959b4a6e370005e71b8c21286ee28',
   'hour/host.js': '32b37dbb3cc0d4153bf462ffe0cf3a85769b455d51cbec6987e17834de59e8a1',
   'hour/lesson.css': 'd01b4c11adecf03b5e4a38ed4d01c8d95ef9bff07e2b3950cfad1c2579d13e56',
-  'hour/lesson.js': '1207fb0ccdbe1ed9b1ff0303e2a77771fe7080d0823f5e87a273325da3a37f12',
+  'hour/lesson.js': '076debc82a305d1edcca5f391fbbcc6d07cca66085dbddbb3a1362a340eec896',
   'hour/more/big.jpg': '485cafe7f19844ddd962b5b99f8e6487f5a73f76e7be1ea9f6fb3fe3ed826cb2',
   'hour/more/bus.jpg': '8dbfefb6af82b200ad525b13e5b3b8e239b8b0d0d853ade024b4d73c0eefe8a5',
   'hour/more/duel.jpg': 'cd8748d2059d8f88a76161201c3685ecfa9f7bee433df3354795c627dc5fce43',
