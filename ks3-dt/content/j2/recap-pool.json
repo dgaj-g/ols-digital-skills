@@ -760,7 +760,7 @@
   {
    "id": "r-j2-1103",
    "lesson": "j2-11",
-   "topic": "Round corners",
+   "topic": "Shapes",
    "thread": "kp-web",
    "stem": "A box on a page has square corners. You set border-radius to 50px. What happens?",
    "options": [
@@ -773,7 +773,7 @@
   {
    "id": "r-j2-1104",
    "lesson": "j2-11",
-   "topic": "Gap",
+   "topic": "Spacing",
    "thread": "kp-web",
    "stem": "Three photos on a page are squashed against each other. Which property gives them space?",
    "options": [

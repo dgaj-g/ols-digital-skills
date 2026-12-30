@@ -9,7 +9,7 @@ async function queenie(o,g){ttl('Faster!');const HX=-230;let kind=0,X=0,v=0,dur=
  const P=pup('throw',V.r+300,{z:5,h:92});P.hid=1;const HT=[1,2,3,1,2],pile=[];
  const mkpile=()=>{pile.forEach(p=>PUPS.includes(p)&&p.gone());pile.length=0;HT.slice(0,n).forEach(h=>pile.push(pup('hat'+h,P.x,{z:6,h:28})))};
  let pv=0,gone=0;
- const chips=()=>chip(`Hats Pinch still has: ${n}`,`Crashes: ${crash} of ${3+kind}`);
+ const chips=()=>chip(`Hats Pinch still has: ${n}`,`Crashes: ${Math.min(crash,3+kind)} of ${3+kind}`);
  const haz=()=>{const k=H.length&&H[H.length-1].k==='gap'?(Math.random()<.75?'band':'gap'):(Math.random()<.75?'gap':'band');const h={k,x:next,m:[]};
   if(k==='gap'){h.w=104;h.e=el('gp8');h.e.style.left=next+'px';h.s=el('sn8','GAP<b>go fast</b>')}else{h.w=0;h.s=el('sn8 sl','CATS<b>go slow</b>');h.m=['tuba','drum','pipe'].map((c,i)=>{const p=pup(c,next+i*52,{z:4,h:c==='drum'?56:76});return p})}
   h.s.style.left=next-(k==='gap'?250:300)+'px';H.push(h);next+=ran(610,720)+kind*90};
