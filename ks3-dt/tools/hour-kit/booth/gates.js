@@ -115,7 +115,7 @@ const GRIDS = grids(200);
 // G11 the words: plain, short, UK, click not tap
 { const BAN = /\b(tap|tapping|trackpad|laptop|touch|swipe|your teacher will|awesome|click here|color|center|gray)\b/i, COLOURBTN = /\b(green|yellow|amber|red|blue|white|pink) (button|box)\b/i;
   const wc = t => t.split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length, sents = t => t.split(/(?<=[.?!])\s+/);
-  const LABEL = /aria|tag|^words\.|title|^data\.|chips|\.names\.|^names\.|\.layers\.|\.files\.|\.exts\.|\.jobs\.|\.options\.|\.rows\.|\.key\.|feltOpts|\.tiles\.\d+\.t$|\.(now|stream|drops|rises|row|uses|worth|size)$|Btn$|^(next|start|helpBtn|helpBack|endBtn)$/i;
+  const LABEL = /aria|tag|^words\.|title|^data\.|chips|\.names\.|^names\.|\.layers\.|\.files\.|\.exts\.|\.jobs\.|\.options\.|\.rows\.|\.key\.|feltOpts|\.tiles\.\d+\.t$|\.(now|stream|drops|rises|row|uses|worth|size|seen)$|Btn$|^(next|start|helpBtn|helpBack|endBtn)$/i;
   const chk = T => { const f = []; let lists = 0; (function w(o, p) { const parts = p.split('.'), last = parts[parts.length - 1];
       if (Array.isArray(o) && parts.indexOf('help') >= 0 && o.every(x => typeof x === 'string')) { lists++; if (o.length < 1 || o.length > 3) f.push(p + ': ' + o.length + ' help steps'); }
       if (typeof o === 'string') { sents(o).forEach(s => { if (wc(s) > 14) f.push(p + ': sentence of ' + wc(s) + ' words'); }); if (parts.indexOf('help') >= 0 && /^\d+$/.test(last) && wc(o) > 10) f.push(p + ': help step of ' + wc(o) + ' words');

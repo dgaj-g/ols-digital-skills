@@ -160,5 +160,5 @@ XP.lift=function(){return D.xgo('lift','They are ill! Lift them out before it sp
    x.restore();
    if(G.over)big(G.over==='time'?'Time! The town is safe!':'Six are ill. It spread too fast!',683,200,44,G.over==='time'?GRN:RED);}});
  function lbl2(s,a,b){tx(s,a,b,17,'#1b2a41');}
- return G.score;},function(n){return'You scored '+n+'. Cut an ill computer off and it cannot make the others ill.';});};
+ return G.score;},function(n){return'You scored '+n+'. Unplug an ill computer and it cannot pass the worm on.';});};
 })();

@@ -315,13 +315,18 @@ async function settled(pg, el, name) {
      waits until two readings of the card's height, a third of a second apart,
      agree — up to six seconds, and then it says so rather than shooting a
      screen that is still moving. */
-  const grew = Date.now() + 6000;
+  const grew = Date.now() + 15000;
   let last = -1;
   for (;;) {
-    const h = await el.evaluate(node => Math.round(node.getBoundingClientRect().height));
+    /* A HEADLINE STILL TYPING IS THE SAME HEIGHT TWICE (30 Dec 2026): Lesson 5's
+       briefing was shot at "Today you mak". A briefing card is read by its words
+       as well, over a beat longer than the 900 ms between its lines. */
+    const h = await el.evaluate(node => Math.round(node.getBoundingClientRect().height) +
+      (node.querySelector('.dossier-headline') || /▍/.test(node.textContent) ? '|' + node.textContent : ''));
     if (h === last) break;
     last = h;
-    if (Date.now() > grew) { console.log('    note: "' + name + '" was still changing height after 6s — photographed anyway, READ THIS ONE.'); break; }
+    if (typeof h === 'string' && h.indexOf('|') !== -1) await pg.waitForTimeout(700);
+    if (Date.now() > grew) { console.log('    note: "' + name + '" was still changing after 15s — photographed anyway, READ THIS ONE.'); break; }
     await pg.waitForTimeout(350);
   }
 }

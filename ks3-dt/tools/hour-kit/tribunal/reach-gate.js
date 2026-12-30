@@ -34,6 +34,7 @@ const PLACES = [
   { n: 'last-evidence', at: 'c2why', go: Array(5).fill(q('pass')), want: S.rest.helpLast },
   { n: 'quick-changed', x: 'quick', go: ['AUTO', q('pick', 0), q('chg')], want: S.quick.helpChg },
   { n: 'judge-all', x: 'judge', set: "App.st().x.judge.ph = 1", go: [], want: S.judge.helpAll },
+  { n: 'stop-late', x: 'stop', set: "Object.assign(App.st().x.stop, { ph: 1, g: 1, t: 3400 })", go: [], want: S.stop.helpLate },   /* she let the clip run past three seconds */
   { n: 'fell-strong', at: 'ap1', again: 'strong', stop: 1, want: S.ap.helpOverStrong },   /* she gave in on strong evidence */
   { n: 'again-strong', at: 'ap1', again: 'strong', want: S.ap.helpAgainStrong },
   { n: 'again-open', at: 'ap1', again: 'open', want: S.ap.helpAgainOpen }   /* weak evidence fell, then she changed to a verdict it does back: nothing is faded */

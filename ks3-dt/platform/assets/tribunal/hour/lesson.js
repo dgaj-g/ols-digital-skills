@@ -168,7 +168,7 @@
         }
         var two2 = out.length >= 2;
         return { chip: 3, job: two2 ? K.jobCull2 : K.jobCull, help: two2 ? K.helpCull2 : K.helpCull, state: 'k' + ko.r + 'c' + out.length + 'm' + (ko.cm || 0), spot: '#trCull', spotTag: S.tagChoose,
-          stage: head + devB(S.ap.who, two2 ? K.cullMore : K.cullSays.join(' '), 'tr-wide') + stem(K.cullStem) + '<div id="trCull"><div class="tr-cards tr-evs tr-cull">' + ordK.map(function (i) { return kCard(i, 'cull', has(out, i) ? 'tr-out' : '', has(out, i)); }).join('') + '</div>' +
+          stage: head + devB(S.ap.who, two2 ? K.cullMore : K.cullSays.join(' '), 'tr-wide') + '<div class="tr-factrow">' + stem(two2 ? K.cullStem2 : K.cullStem) + lab(K.cullRule, 'tr-dim') + '</div>' + '<div id="trCull"><div class="tr-cards tr-evs tr-cull">' + ordK.map(function (i) { return kCard(i, 'cull', has(out, i) ? 'tr-out' : '', has(out, i)); }).join('') + '</div>' +
             '<div class="row tr-cullr">' + (two2 ? '<button class="tr-bluff" data-act="bluff">' + esc(K.cullBtn) + '</button>' : '') + msg(ko.cm ? say(ko.cm === 3 ? K.cullStay : K.cullOut[ko.cm - 1], 'new verdict ' + (ko.cm === 3 ? 'no' : 'ok')) : '') + '</div></div>',
           acts: { cull: function (i) {
               i = +i; if (has(out, i) || !items[i]) return;
@@ -207,7 +207,7 @@
     var line = a.gut >= 0 && E.moved(a.gut, a.v) ? f(CS.why.moved, { g: S.verdicts[a.gut], v: vName }) : f(CS.why.held, { v: vName });
     var how = k === 1 && d.done ? lab(d.i > 1 ? f(T.dealLine, { n: d.i }) : d.i ? T.dealLine1 : T.dealFirst, 'tr-dim') : k === 2 && ko.i >= 4 && ko.b ? lab(f(T.ko.line, { n: ko.cb || 0, b: ko.b }), 'tr-dim') : '';
     return { chip: k + 1, job: f(T.jobSealed, { b: S.next }), help: f(T.helpSealed, { b: S.next, c: CS.look.chC }), state: 'done', spot: '#trStk', spotTag: S.tagChoose,
-      stage: two(lab(T.sealed, 'tr-case') + rulCard(k) + say(line, 'new') + how, devB(T.who, st.m.hard === k ? T.hardSay : T.taunts[k]) + '<div class="tr-bench">' + S.cases.map(function (c, i) { return '<div class="tr-bf' + (i <= k ? ' on' : '') + '"><b class="words">' + esc(c.name) + '</b><span class="words">' + esc(i <= k ? T.benchOn : T.benchOff) + '</span></div>'; }).join('') + '</div>' + (k === 0 ? lab(CS.why.tell, 'tr-dim') : '') + '<div class="row tr-stk" id="trStk"><span class="words tr-stkl">' + esc(T.stakeLab) + '</span>' + T.stakes.map(function (t, i) { return btn('next', t, 0, 1, i + 1); }).join('') + btn('chc', CS.look.chC, 1) + '</div>', 'tr-cs'),
+      stage: two(lab(T.sealed, 'tr-case') + rulCard(k) + say(line, 'new') + how, devB(T.who, st.m.hard === k ? T.hardSay : T.taunts[k]) + '<div class="tr-bench">' + S.cases.map(function (c, i) { return '<div class="tr-bf' + (i <= k ? ' on' : '') + '"><b class="words">' + esc(c.name) + '</b><span class="words">' + esc(i <= k ? T.benchOn : T.benchOff) + '</span></div>'; }).join('') + '</div>' + (k === 0 ? lab(CS.why.tell, 'tr-dim') : '') + lab(T.stakeSay, 'tr-dim') + '<div class="row tr-stk" id="trStk"><span class="words tr-stkl">' + esc(T.stakeLab) + '</span>' + T.stakes.map(function (t, i) { return btn('next', t, 0, 1, i + 1); }).join('') + btn('chc', CS.look.chC, 1) + '</div>', 'tr-cs'),
       acts: { next: function (n) { a.stake = +n || 1; go(['c1guard', 'c3file', 'ap1'][k]); },
         chc: function () { a.why = -1; if (k === 1) M.deal = { r: d.r + 1, i: 0, done: 0 }; if (k === 2) M.ko = { r: ko.r + 1, i: 1, out: E.koFakes(2), win: [], b: ko.b || 0, cb: ko.cb || 0, f: ko.f || 0 }; } }, auto: autoNext };
   }
@@ -363,7 +363,7 @@
       var C = S.cases[0], a = st.c[0], H = S.hook, m = st.m.hook, T = CS.file, head = kick(f(CS.caseOf, { n: 1, of: S.cases.length, c: C.name }));
       if (m.g < 0) {
         return { chip: 0, job: clip.on ? H.jobRun : H.job, help: clip.on ? H.helpRun : H.help, state: clip.on ? 'run' : 'g', focus: clip.on ? '[data-act="stop"]' : '',
-          stage: two('<div class="card tr-file">' + head + big(H.big) + stem(H.ask) + '</div>' + row(clip.on ? btn('stop', H.stop, 0, 1) : btn('play', H.play, 0, 1)), clipBox(clip.on ? Date.now() - clip.t0 : 0, -1), 'tr-cs'),
+          stage: two('<div class="card tr-file">' + head + big(H.big) + say(H.who) + stem(H.ask) + '</div>' + row(clip.on ? btn('stop', H.stop, 0, 1) : btn('play', H.play, 0, 1)), clipBox(clip.on ? Date.now() - clip.t0 : 0, -1), 'tr-cs'),
           spot: clip.on ? '[data-act="stop"]' : '[data-act="play"]', spotTag: S.tagPress,
           acts: { play: function () { clipEnd(); snd('tick'); clipGo(); },
             stop: function () { var ms = Date.now() - clip.t0; clipEnd(); m.g = ms < E.clipMin ? 2 : E.clipCall(ms); m.t = Math.min(ms, E.clipMs); if (!m.g && m.t > (m.best || 0)) m.best = m.t; snd(m.g ? 'clunk' : 'ding'); } },
@@ -371,7 +371,7 @@
           auto: function () { var s = [], i; if (!clip.on) return ['[data-act="play"]']; for (i = 0; i < 80; i++) s.push('#trClip'); s.push('[data-act="stop"]'); return s; } };
       }
       return { chip: 0, job: m.g === 2 ? H.jobSoon : T.job, help: m.g === 2 ? H.helpSoon : H.helpGut, state: 'f' + m.g,
-        stage: two('<div class="card tr-file">' + head + '<div class="tr-res"><span class="words tr-stamp tr-v' + [0, 2, 1][m.g] + '">' + esc(H.stamps[m.g]) + '</span></div>' + big(m.g === 1 ? H.loseBig : f(m.g === 2 ? H.soonBig : H.winBig, { s: secs(m.t) }), 'new') + srcLine(C.cards[4].by) + C.lines.map(function (l) { return say(l, 'new'); }).join('') + '</div>' +
+        stage: two('<div class="card tr-file">' + head + '<div class="tr-res"><span class="words tr-stamp tr-v' + [0, 2, 1][m.g] + '">' + esc(H.stamps[m.g]) + '</span></div>' + big(m.g === 1 ? H.loseBig : f(m.g === 2 ? H.soonBig : H.winBig, { s: secs(m.t) }), 'new') + (m.g === 2 ? '' : srcLine(C.cards[4].by)) + C.lines.map(function (l) { return say(l, 'new'); }).join('') + lab(H.defs, 'tr-dim') + '</div>' +
           pickOf('trPick', vBtns('gut', -1)) + row(btn('again', H.again, 1)), clipBox(m.t, m.g), 'tr-cs'),
         spot: m.g === 2 ? '[data-act="again"]' : '#trPick', spotTag: m.g === 2 ? S.tagPress : S.tagChoose,
         acts: { gut: function (j) { a.gut = +j; snd('tick'); go('about'); }, again: function () { m.g = -1; m.t = 0; clipEnd(); } },
@@ -488,7 +488,7 @@
       return { chip: 1, job: T.job, help: show ? T.helpShow : T.help, state: 'q' + m.i + 'b' + m.bad.length,
         stage: two(head + bubble + lab(T.handLab, 'tr-dim') + '<div class="tr-hand" id="trHand">' + P.hand.map(function (ci) {
           return '<button class="tr-cb" data-act="card" data-arg="' + ci + '"' + (has(m.bad, ci) ? ' disabled' : '') + (show && ci === cl.card ? ' id="trRight"' : '') + '><strong class="words">' + esc(T.hand[ci]) + '</strong></button>';
-        }).join('') + '</div>' + msg(lastBad >= 0 ? say(f(T.aboutNo, { a: T.about[lastBad] }), 'new verdict no') + lab(T.lost, 'tr-dim') : ''), duelK(scale(C, { sides: E.cxSides(m.i) }, 0)), 'tr-cs'),
+        }).join('') + '</div>' + msg(lastBad >= 0 ? say(f(T.aboutNo, { a: T.about[lastBad] }), 'new verdict no') + lab(T.lost, 'tr-dim') : m.i === 0 ? lab(T.rules, 'tr-dim') : ''), duelK(scale(C, { sides: E.cxSides(m.i) }, 0)), 'tr-cs'),
         spot: show ? '#trRight' : '#trHand', spotTag: S.tagCard,
         acts: { card: function (ci) { ci = +ci; if (E.cxRight(m.i, ci)) { m.hit = 1; snd('tick'); } else { if (!has(m.bad, ci)) m.bad.push(ci); snd('thud'); } } },
         auto: function () { return ['[data-act="card"][data-arg="' + cl.card + '"]']; } };
@@ -685,7 +685,7 @@
     'x-quick': function () {
       var T = S.quick, x = xs('quick'), n = T.items.length, t;
       if (x.ph) { t = E.tally(x.picks); var mx = Math.max(t[0], t[1], t[2]), si = mx * 2 > n ? t.indexOf(mx) : 3; var e = endScr(f(T.endCh, { n: x.chd || 0, of: n }), 'quick', say(T.styleSay[si])); e.stage = lab(T.endLab) + '<p class="tr-res"><span class="words tr-stamp tr-bigs tr-v' + si + '">' + esc(T.styles[si]) + '</span></p>' + lab(f(T.end, { a: t[0], b: t[1], c: t[2] }), 'tr-run') + lab((x.bet === (x.chd || 0) ? T.endBet[0] : f(T.endBet[1], { b: T.betOpts[x.bet || 0].toLowerCase(), n: x.chd || 0 })) + ' ' + f(T.endDev, { n: x.dg || 0, of: n }), 'tr-dim') + e.stage; return e; }
-      if (x.bp !== (x.play || 0)) return { chip: XC, job: T.betJob, help: T.betHelp, state: 'bet', stage: kick(T.betK) + stem(T.betStem) + pickOf('trPick', T.betOpts.map(function (o, j) { return '<button data-act="bet" data-arg="' + j + '">' + esc(o) + '</button>'; })) + backRow(''), spot: '#trPick', spotTag: S.tagChoose,
+      if (x.bp !== (x.play || 0)) return { chip: XC, job: T.betJob, help: T.betHelp, state: 'bet', stage: kick(T.betK) + say(T.betSay) + stem(T.betStem) + pickOf('trPick', T.betOpts.map(function (o, j) { return '<button data-act="bet" data-arg="' + j + '">' + esc(o) + '</button>'; })) + backRow(''), spot: '#trPick', spotTag: S.tagChoose,
         acts: { bet: function (j) { x.bet = +j; x.bp = x.play || 0; snd('tick'); }, back: back }, auto: function () { return ['[data-act="bet"][data-arg="1"]']; } };   /* the stake: she bets how many of her own verdicts will move */
       var it = T.items[order(n, P.quick, x.play)[x.i]], kk = kick(f(T.count, { i: x.i + 1, of: n })), head = (x.sh ? '<div class="tr-vh">' + kk + '<span class="words tr-quip new">' + esc(T.dev[x.lg][x.lr]) + '</span></div>' : kk) + stem(it.cap), weigh = '<div class="card tr-weigh">' + kick(T.weighK) + say(it.w, 'new') + '</div>';
       var tally = x.dg || x.df ? '<span class="words tr-stkl">' + esc(f(T.devScore, { a: x.df || 0, b: x.dg || 0 })) + '</span>' : '';
@@ -791,7 +791,7 @@
       var bestL = rec.stop ? lab(f(T.best, { s: (rec.stop / 1000).toFixed(2) }), 'tr-run') : '';
       if (x.ph) {
         var late = x.g === 1;
-        return { chip: XC, job: T.jobEnd, help: T.helpEnd, state: 'end', spot: '[data-act="again"]', spotTag: S.tagPress,
+        return { chip: XC, job: T.jobEnd, help: late ? T.helpLate : T.helpEnd, state: 'end', spot: '[data-act="again"]', spotTag: S.tagPress,
           stage: two(box(x.t), (late ? big(T.over, 'new') : big(f(T.res, { s: (x.t / 1000).toFixed(2) }), 'new') + say(f(T.gap, { g: (E.stopGap(x.t) / 1000).toFixed(2) }), 'new')) + (x.nb ? say(T.newBest, 'new verdict ok') : '') + bestL + backRow(btn('again', X.again, 0, 1)), 'tr-cs'),
           acts: { again: function () { replayX('stop'); }, back: back }, auto: function () { return []; } };
       }
@@ -818,7 +818,7 @@
       return { chip: XC, job: T.job, help: T.help, state: x.i + 'l' + x.l, spot: '#trPick', spotTag: S.tagChoose,
         stage: two(head + lab(who, 'tr-dim') + '<div class="tr-claim"><span>' + esc(T.voice) + '</span><p>' + esc(c.lines[x.l]) + '</p></div>' +
             pickOf('trPick', ['<button data-act="listen">' + esc(T.listen) + '</button>', '<button data-act="hang">' + esc(T.hang) + '</button>']) + backRow(''),
-          '<div class="tr-heard">' + lab(T.heardLab, 'tr-dim') + c.lines.slice(0, x.l).map(function (l) { return '<p class="words tr-old">' + esc(l) + '</p>'; }).join('') + '</div>', 'tr-cs'),
+          '<div class="tr-heard">' + lab(T.signs, 'tr-run') + lab(T.heardLab, 'tr-dim') + c.lines.slice(0, x.l).map(function (l) { return '<p class="words tr-old">' + esc(l) + '</p>'; }).join('') + '</div>', 'tr-cs'),
         acts: { listen: function () { if (x.l >= c.lines.length - 1) { x.out = 0; snd(c.sign < 0 ? 'ding' : 'thud'); } else { x.l++; snd('tick'); } },
           hang: function () { x.out = 1; snd(c.sign < 0 ? 'thud' : x.l === c.sign ? 'ding' : 'clunk'); }, back: back },
         auto: function () { return [c.sign >= 0 && x.l >= c.sign ? '[data-act="hang"]' : '[data-act="listen"]']; } };
@@ -891,7 +891,7 @@
       }).join('');
       var m = x.ok ? say(T.yes, 'new verdict ok') : x.bad.map(function (s) { return say(f(T.no, { w: x.w[s] }), 'new verdict no'); }).join('');
       return { chip: XC, job: x.ok ? R.job : fix ? T.jobFix : open < 0 ? T.jobAll : T.job, help: x.ok ? R.help : fix ? T.helpFix : open < 0 ? T.helpAll : T.help, state: 'h' + r + x.sel.join('') + (x.ok ? 'k' : '') + 'b' + x.bad.join(''),
-        stage: kick(f(T.count, { i: r + 1, of: n })) + '<div class="tr-factrow">' + lab(T.factLab) + say(H.fact) + '</div>' + srcLine(H.by) + rows + lab(T.yoursLab, 'tr-dim') + '<p class="tr-head">' + esc(E.headlineText(r, x.sel)) + '</p>' + msg(m) +
+        stage: '<div class="tr-factrow">' + kick(f(T.count, { i: r + 1, of: n })) + lab(T.aim, 'tr-run') + '</div><div class="tr-factrow">' + lab(T.factLab) + say(H.fact) + '</div>' + srcLine(H.by) + rows + lab(T.yoursLab, 'tr-dim') + '<p class="tr-head">' + esc(E.headlineText(r, x.sel)) + '</p>' + msg(m) +
           backRow(x.ok ? btn('next', S.next, 0, 1) : '<button id="trCheck" data-act="check"' + (open < 0 ? '' : ' disabled') + '>' + esc(S.check) + '</button>'),
         spot: x.ok ? null : open >= 0 ? '#trRow' + open : '#trCheck', spotTag: open >= 0 ? S.tagChoose : S.tagPress,
         acts: { piece: function (arg) { var p = String(arg).split(','), s = +p[0]; x.sel[s] = +p[1]; x.bad = x.bad.filter(function (b) { return b !== s; }); snd('tick'); },

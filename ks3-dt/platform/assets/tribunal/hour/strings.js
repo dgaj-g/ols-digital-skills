@@ -27,18 +27,19 @@
       helpGut: ['The stamp says how your stop went.', 'The lines under it are the case.', 'Click the verdict that feels fair to you.'],
       helpSoon: ['You stopped with lots of time to spare.', 'Try again: let the bar fill further.', 'Stop just before the bar is full.'],
       jobSoon: 'Click Try again. Or click your first verdict.',
-      soonBig: 'Stopped at {s} seconds. Safe, but no dare. Go closer.',
-      big: "Conor plays Maeve's voice to an AI app.", ask: 'How long dare you let it listen?',
-      job: 'Click Play the clip. Stop it in time.', jobRun: 'Click Stop the clip just before the bar is full.',
+      soonBig: 'Stopped at {s} seconds. Safe, but very early. Let it listen longer.',
+      big: "Conor plays Maeve's voice to an AI app.", who: 'They are classmates. The app can copy a voice.', ask: 'How long dare you let it listen?',
+      job: 'Click Play the clip. Stop it before the bar is full.', jobRun: 'Click Stop the clip just before the bar is full.',
       help: ['Click Play the clip.', 'A bar fills up on the right.', 'Click the button again before it is full.'],
       helpRun: ['The clip is playing now.', 'The bar fills as the AI listens.', 'Click Stop the clip before the bar is full.'],
-      wave: "Maeve's voice message", need: 'What the AI needs', secs: '{s} seconds', play: 'Play the clip', stop: 'Stop the clip', again: 'Try again', best: 'Your closest stop: {s} seconds',
+      wave: "Maeve's voice message", need: 'What the AI has heard', secs: '{s} seconds', play: 'Play the clip', stop: 'Stop the clip', again: 'Try again', best: 'Your closest stop: {s} seconds',
       stamps: ['Stopped in time', 'Voice copied', 'Too soon'],
-      winBig: 'Stopped at {s} seconds. It needs about three.', loseBig: 'Too late. It needed about three seconds.'
+      winBig: 'Stopped at {s} seconds. It needs about three.', loseBig: 'Too late. It needed about three seconds.',
+      defs: 'A verdict is your decision. A safeguard is a rule that makes something safer.'
     },
     about: {
       kicker: 'What today is about',
-      tease: ['A copied voice. Joke or harm?', 'An AI homework helper. Help or harm?', 'A data centre. Yes or no?'],
+      tease: ['A copied voice. Joke or harm?', 'An AI homework helper. Help or harm?', 'A giant building of computers for AI. Build it?'],
       lines: ['You are the judge today. Three cases about AI.', 'Test the evidence. Then give your verdict, your decision.', 'A safeguard is a rule that makes something safer.'],
       ask: 'Which case will be hardest to judge?',
       job: 'Click the case that looks hardest.', help: ['These are the three cases for today.', 'Which one sounds hardest to judge?', 'Click it. No answer is wrong.']
@@ -114,14 +115,15 @@
         jobRes: 'Read how you caught him. Then click {b}.',
         helpRes: ['The stamp shows you caught his lie.', 'The line under it shows the times.', 'Click {b} for the final score.'] },
       duel: 'Rounds: you {a}, Conor {b}', duelEnd: ['You beat Conor, {a} rounds to {b}.', 'A draw: {a} rounds each.', 'Conor beat you, {a} rounds to {b}.'], ptYou: 'Right card first time. Round to you.', ptHim: 'Not first time. Round to Conor.',
-      lost: 'No first-time point for this claim.',
+      lost: 'Not first time, so Conor wins this round.',
+      rules: 'Right card first time: you win the round. If not, Conor wins it.',
       aboutNo: 'That card is about {a}. It does not test this claim.',
       about: ['what Maeve posted', 'his words under the clip', 'whether he asked her', 'what he did that evening', 'how easy copying is', 'voice scams'],
       hand: ["Maeve's page", 'Under the clip', 'The messages', 'That evening', 'A company test', 'A survey'],
       kicker: 'Claim {i} of {of}', saysLab: 'Conor says', handLab: 'Your evidence',
       job: 'Click the evidence that tests his claim.',
       help: ['Read what Conor says.', 'Where would proof of that be found?', 'Click the card from that place.'],
-      helpShow: ['This card is about his claim.', 'Click it.'],
+      helpShow: ['Read what Conor says.', 'The ringed card can prove him right or wrong.', 'Click the ringed card.'],
       stamps: ['The claim stands', 'The claim breaks'],
       toSide: 'This card goes on the {s} side.',
       claims: [
@@ -142,7 +144,7 @@
       helpCallMiss: ['Read the evidence card once more.', 'It does not match what you clicked.', 'Click the other one.'],
       streak: 'Called first time in a row: {n}',
       conor: ['OK. I never asked her.', 'See? She did it to me too.', 'Fine. It only took me seconds.', 'Told you. I wrote fake.', 'I did say sorry. That counts.', 'OK. Some fakes do hurt people.'],
-      prize: 'Beat Conor: win 2 bonus bet points.', prizeEnd: ['+2 bonus bet points', 'No bonus bet points'],
+      prize: 'Win more rounds than Conor: 2 extra points.', prizeEnd: ['+2 extra points', 'No extra points'],
       quip: ['Conor: "Yes! Told you it was a joke."', 'Conor: "Safeguards? So am I in trouble?"', 'Conor: "Harmful? It was one short clip!"'],
       endBig: 'The scale is level.', endSay: 'The evidence will not decide for you.',
       bestRun: 'Your longest run of right calls: {n}'
@@ -175,7 +177,7 @@
     term: {
       helpV: ['Read what the study found, on the right.', 'Think how your own term went.', 'Click the verdict that fits both.'],
       sawK: 'What the study found', saw: 'Without their chatbot, pupils in one study scored 17% lower than other pupils.', tease: ['Two things to weigh, judge.', 'The study, and your own term.'],
-      dare: ['My term got two of four.', 'Beat that, judge.'], vs: ['You beat Ms Devlin.', 'Level with Ms Devlin.', 'Ms Devlin is ahead.'], vsTop: 'You win. Three is the most.',
+      dare: ['In my term, only two of four things went well.', 'Beat that, judge.'], vs: ['You beat Ms Devlin.', 'Level with Ms Devlin.', 'Ms Devlin is ahead.'], vsTop: 'You win. Three is the most.',
       ask: 'Run the helper for one term.', rule: 'The school allows two rules.',
       helperLab: 'The AI helper', onOff: ['Switched on', 'Switched off'], rulesLab: 'Rules for the helper',
       run: 'Run the term', keep: 'Keep this term',
@@ -211,9 +213,9 @@
           show: 'Lower. In 2015 it was 5% of the electricity.', src: 'S2', by: 'Central Statistics Office, Ireland. All data centres, not only AI.' },
         { lab: 'Ireland: 22% of its electricity in 2024.', labSrc: 'S2', ask: 'One year earlier, in 2023: higher or lower?', vals: [22, 21],
           show: 'Lower, just. In 2023 it was 21% of the electricity.', src: 'S2', by: 'Central Statistics Office, Ireland. All data centres, not only AI.' },
-        { lab: 'In England, 51% of the sites surveyed cool with no water.', labSrc: 'S5', ask: 'The share that use little water: higher or lower?', vals: [51, 64],
-          show: 'Higher. 64% used under 10,000 cubic metres of water a year.', src: 'S5', by: 'techUK with the Environment Agency, 2025. A survey of 73 sites.',
-          labOwn: 'Share of the 73 sites surveyed', own: [{ cap: 'Cool with no water', txt: '51%', v: 51 }, { cap: 'Use little water', txt: '64%', v: 64 }] }
+        { lab: 'A survey asked 73 data centres in England. 51% use no water for cooling.', labSrc: 'S5', ask: 'The share that use little water, or none: higher or lower?', vals: [51, 64],
+          show: 'Higher. 64% used under 10 million litres in a year. For a data centre, that is little.', src: 'S5', by: 'techUK with the Environment Agency, 2025. A survey of 73 data centres.',
+          labOwn: 'Share of the 73 data centres', own: [{ cap: 'Use no water for cooling', txt: '51%', v: 51 }, { cap: 'Use little water, or none', txt: '64%', v: 64 }] }
       ],
       bars: [{ cap: 'The world, 2024', txt: 'about 1.5%', v: 1.5, at: 0, src: 'S1' }, { cap: 'The world, 2030', txt: 'may double', v: 3, at: 1, src: 'S1' }, { cap: 'Ireland, 2015', txt: '5%', v: 5, at: 3, src: 'S2' }, { cap: 'Ireland, 2023', txt: '21%', v: 21, at: 4, src: 'S2' }, { cap: 'Ireland, 2024', txt: '22%', v: 22, at: 2, src: 'S2' }],
       labChart: 'Share of electricity used by data centres', streak: 'Right in a row: {n}',
@@ -222,24 +224,24 @@
         ['Read the number for the whole world.', 'Does Ireland have many data centres, or few?', 'A wrong guess only ends your run.'],
         ['Read the number for Ireland in 2024.', 'Were there more data centres in 2015, or fewer?', 'A wrong guess only ends your run.'],
         ['Look at Ireland in 2015 and in 2024.', 'Is its share growing or shrinking?', 'A wrong guess only ends your run.'],
-        ['Read the number of sites using no water.', 'Would those sites count as little water too?', 'A wrong guess only ends your run.']
+        ['Read the share that use no water for cooling.', 'Do those count as using little water too?', 'A wrong guess only ends your run.']
       ]
     },
     /* ---------- Case 3, game 2: two numbers that both describe AI and water ---------- */
     two: {
-      helpRes: ['Both numbers are real.', 'One counts a prompt. One counts a whole data centre.', 'Click {b} to vote for the town.'],
+      helpRes: ['Both numbers are real.', 'One counts a question. One counts a whole data centre.', 'Click {b} to vote for the town.'],
       jobRes: 'Read why. Then click {b}.',
       kicker: 'Two numbers about water',
       nums: [
-        { who: 'Google says', text: 'One AI text prompt: about five drops of water.', name: 'Five drops', src: 'S3', by: 'Google, 2025. Its own measure.' },
+        { who: 'Google says', text: 'Asking an AI one typed question: about five drops of water.', name: 'Five drops', src: 'S3', by: 'Google, 2025. Its own measure.' },
         { who: 'A study institute says', text: 'One large data centre: up to 19 million litres a day.', name: '19 million litres', src: 'S4', by: 'Environmental and Energy Study Institute, 2025.' }
       ],
       opts: ['Google', 'The institute', 'Neither'],
-      job: 'Click who has it wrong.', help: ['Read what each number counts.', 'One prompt, or a whole site for a day?', 'Then decide if either must be wrong.'],
+      job: 'Click who has it wrong.', help: ['Read what each number counts.', 'One question, or a whole data centre for a day?', 'Then decide if either must be wrong.'],
       hitBig: 'Right. Neither.', missBig: 'Neither has.', both: 'Both numbers are real. They count different things.', twoDev: 'Ms Devlin: "Two true numbers. I shall use whichever suits me."'},
     /* ---------- Case 3, game 3: she is the council. pages: 0 let them build, 1 refuse, 2 to 5 the four conditions in order ---------- */
     vote: {
-      kicker: 'You are the town council', ask: 'The company asks to build. How do you vote?',
+      kicker: 'You are the town council', ask: 'The company says the data centre will bring 120 jobs. How do you vote?',
       opts: ['Let them build', 'Build, with one condition', 'Refuse'],
       job: 'Click your vote.', help: ['You decide for the town.', 'No vote is wrong.', 'Click one of the three votes.'],
       condAsk: 'Which one condition do you set?', jobCond: 'Click one condition.', helpCond: ['A condition is a rule the company must follow.', 'Click the one you want.'],
@@ -300,8 +302,8 @@
         ask: 'What is your verdict on the data centre?',
         cards: [
           { title: 'Jobs for the town', text: 'The company says the site will bring 120 jobs to the town.', made: 1, side: 0 },
-          { title: 'Five drops', text: 'Google measured a typical text prompt. It used about 0.24 watt-hours of electricity and five drops of water.', src: 'S3', by: 'Google, 2025. Its own measure. It leaves out training: teaching the AI before anyone uses it.', note: 'A watt-hour is a unit for measuring electricity.', side: 0 },
-          { title: 'Cooling without water', text: 'A survey covered 73 sites in England. About half used cooling that needs no water.', src: 'S5', by: 'techUK with the Environment Agency, 2025.', side: 0 },
+          { title: 'Five drops', text: 'Google measured one typed question to its AI. It used 0.24 watt-hours of electricity and five drops of water.', src: 'S3', by: 'Google, 2025. Its own measure. It leaves out training: teaching the AI before anyone uses it.', note: 'A watt-hour measures electricity. Google says 0.24 is under nine seconds of television.', side: 0 },
+          { title: 'Cooling without water', text: 'A survey covered 73 data centres in England. About half used cooling that needs no water.', src: 'S5', by: 'techUK with the Environment Agency, 2025.', side: 0 },
           { title: "The world's electricity", text: "Data centres used about 1.5% of the world's electricity in 2024. That may double by 2030.", src: 'S1', by: 'International Energy Agency, 2025. All data centres, not only AI.', side: 1 },
           { title: 'Ireland', text: 'In Ireland, data centres used 22% of the electricity in 2024. In 2015 it was 5%.', src: 'S2', by: 'Central Statistics Office, Ireland. All data centres, not only AI.', side: 1 },
           { title: 'Water each day', text: 'A large data centre can use up to 19 million litres of water daily.', src: 'S4', by: 'Environmental and Energy Study Institute, 2025.', side: 1 }
@@ -333,13 +335,13 @@
     ],
     rest: {
       /* round 9, the knockout of Case 3: a cull (she says three fakes, there are two), two duels and a final. After every pick the screen says whether she bluffed. */
-      ko: { line: 'Bluffs caught: {n} of {b}.',
+      ko: { line: "Ms Devlin's bluffs you caught: {n} of {b}.",
         cullSays: ['I slipped three fakes into your evidence.', 'Throw them out, judge.'], cullMore: 'Two out. Where is my third fake, judge?',
-        cullStem: 'Which cards are not evidence at all?', cullOut: ['Out. That was only a feeling.', 'Out. That is not about this case.'],
+        cullStem: 'Which cards are fakes?', cullRule: 'A fake is just an opinion, or it would change nothing.', cullStem2: 'Is there a third fake, or is she bluffing?', cullOut: ['Out. That was only an opinion.', 'Out. The colour of a building does no harm or good.'],
         cullStay: 'That one is real evidence. It stays.', cullBtn: 'There is no third fake',
         cullWhy: ['There were only two fakes. The four left are real.', 'That card is real evidence. There were only two fakes.'],
         jobCull: 'Throw out the cards that are not evidence.', jobCull2: 'Throw out a third card, or call her bluff.',
-        helpCull: ['Evidence can be checked. It is about this case.', 'A card that is only a feeling is not evidence.', 'Nor is a card about something else. Click those.'],
+        helpCull: ['Read each card. Could somebody check it?', 'Nobody can check an opinion. That is a fake.', 'Would the colour of a building matter? Click those.'],
         helpCull2: ['Ms Devlin said three fakes. You found two.', 'Read the four cards left. Can each be checked?', 'No fake left? Click There is no third fake.'],
         helpCullRes: ['The stamp shows if you caught her bluff.', 'The line beside it says how many fakes.', 'Click {b}.'],
         round: ['Duel 1 of 3', 'Duel 2 of 3', 'The final'],
@@ -379,7 +381,7 @@
       sealed: 'Ruling sealed', benchOn: 'Sealed', benchOff: 'Still to come', restsOn: 'It rests on: {t}.', who: 'Ms Devlin',
       hardSay: 'You called this case the hardest. Was it?',
       taunts: ['I will read that evidence very closely.', 'Is that the best you have, judge?', 'Three rulings. I only need one weak one.'],
-      stakeLab: 'Your bet:', stakes: ['1 point', '2 points', '3 points'],
+      stakeSay: 'Bet on this ruling. If it stands first time at the appeal, you win the points. If it is thrown out, you lose them.', stakeLab: 'Your bet:', stakes: ['1 point', '2 points', '3 points'],
       jobSealed: 'How sure are you? Click a bet.', helpSealed: ['Ms Devlin will attack this ruling soon.', 'Very sure of it? Bet more points.', 'Click a bet, or click {c} instead.']
     },
     ap: {
@@ -392,7 +394,7 @@
       come: [['It is not just talk. Anyone can check it.', 'It is about this very case.', 'It backs my verdict, not yours.'],
         ['It is a fact. It can be checked.', 'It is about exactly this case.', 'It backs my verdict. Read it again.'],
         ['It was measured. It is not a view.', 'It tells us plenty about this case.', 'It argues for me, Ms Devlin.']],
-      koTell: [['I bluffed you in those duels.', 'You never fell for it.'], ['I bluffed you in those duels.', 'You fell for it once.'], ['I bluffed you in those duels.', 'You fell for it more than once.']],
+      koTell: [['Some of my advice on your cards was a bluff.', 'You never fell for it.'], ['Some of my advice on your cards was a bluff.', 'You fell for it once.'], ['Some of my advice on your cards was a bluff.', 'You fell for it more than once.']],
       kicker: 'The appeal: ruling {n} of {of}', yourV: 'Your verdict', yourE: 'Your evidence', who: 'Ms Devlin',
       /* one set of objections and one set of replies for each ruling, so the three appeals do not read alike */
       obj: [['', 'Objection! Who says so? That is just talk.', 'Objection! What has that to do with this case?', 'Objection! That card helps MY side, judge.'],
@@ -426,9 +428,9 @@
       helpAgainOpen: ['Read your verdict at the top.', 'Pick evidence that can be checked.', 'It must back your verdict.'],
       chV: 'Change my verdict', vStem: 'What is your verdict now?', jobV: 'Click your verdict now.', helpV: ['Your verdict is your own view.', 'It is never marked.', 'Click one of the three.'],
       lim: {
-        lead: 'One more thing, judge.', replies: ['True. I note that limit. It still counts.', 'No. That figure has no limits.', 'Then I drop that evidence.'],
-        job: 'Click the reply that deals with the limit.',
-        help: ['Ms Devlin names a limit of your figure.', 'Is her limit true? Check your card.', 'Does a true limit wipe out a fact?'],
+        lead: 'Your figure does not tell you everything, judge.', replies: ['True. But the figure still counts.', 'No. That figure has no limits.', 'Then I drop that evidence.'],
+        job: 'Click the best reply to Ms Devlin.',
+        help: ['Ms Devlin says what your figure leaves out.', 'Is she right? Check your card.', 'If she is, is your figure still true?'],
         miss: ['', 'Every figure has limits. Hers is true.', 'No need. A limit does not make it worthless.'],
         jobMiss: 'Read your evidence card. Click another reply.',
         helpMiss: ['That reply did not answer her.', 'Her limit is true. Look at your card.', 'A fact with a limit is still a fact.'],
@@ -438,10 +440,10 @@
       first: 'Stood first time', later: 'Stood after a new ruling', shook: 'Shaken, but it stood', shaken: ['Shaken', 'Cracking'], nextAp: 'Next ruling', toEnd: 'See how you did'
     },
     out: {
-      big: 'The appeals are over.', stakes: 'Your bet points: {n}.', stood: 'Rulings that stood first time: {n} of {of}.',
+      big: 'The appeals are over.', stakes: 'Your points: {n}.', stood: 'Rulings that stood first time: {n} of {of}.',
       bet: 'You guessed {b}.', betHit: 'You called it.', betLow: 'You beat your own guess.', betHigh: 'Ms Devlin did better than you thought.',
       betWords: ['three', 'two', 'one', 'none'], who: 'Ms Devlin',
-      dev: ['None stood first time. Come back when you are ready.', 'One stood. I expected none.', 'Two stood. You made me work.', 'All three stood. I have never lost like this.'],
+      dev: ['None stood first time. I win this one, judge.', 'One stood. I expected none.', 'Two stood. You made me work.', 'All three stood. I have never lost like this.'],
       job: 'Click Next for more to try.', help: ['Under the three cards: rulings that stood first time.', 'The next line checks your guess from the start.', 'Click Next for games and more cases.']
     },
 
@@ -468,7 +470,8 @@
       job: 'Click Play the clip. Count to three.', jobRun: 'Click Stop the clip just before three seconds.',
       help: ['Click Play the clip.', 'Count the seconds in your head.', 'Click Stop the clip just before three.'],
       helpRun: ['The clip is playing now.', 'Count: one, two, then stop.', 'Click Stop the clip just before three.'],
-      jobEnd: 'Click Go again, or click Back to the list.', helpEnd: ['The line shows how far from three you were.', 'Count one thousand, two thousand, three thousand.', 'Click Go again to get closer.']
+      jobEnd: 'Click Go again, or click Back to the list.', helpEnd: ['The line shows how far from three you were.', 'Count one thousand, two thousand, three thousand.', 'Click Go again to get closer.'],
+      helpLate: ['You went past three seconds, so nothing was scored.', 'Next time, stop a little sooner.', 'Click Go again.']
     },
 
     /* ---------- More to try ---------- */
@@ -498,12 +501,12 @@
       jobRes: 'Read how the case closed. Then click {b}.',
       end: 'Case 4 is closed. Your verdict: {v}.',
       c: { name: 'The shop camera',
-        lab: 'Case 4: a shop wants cameras that check every face against a list.',
+        lab: 'Case 4: a shop is trying out face cameras. They look for people caught stealing before.',
         ask: 'What is your verdict on the shop camera?',
         cards: [
           { title: 'Stock stolen', text: 'The shop lost £9,000 of stock to theft last year.', made: 1 },
           { title: 'Staff feel safer', text: 'Staff say they feel safer since the cameras went in.', made: 1 },
-          { title: 'Wrong matches', text: 'Face systems can match the wrong person. For some groups of people, 10 to 100 times more often.', src: 'S11', by: 'US National Institute of Standards and Technology tests, 2019. Compared with other groups.' },
+          { title: 'Wrong matches', text: 'Face systems can match the wrong person. For Asian and Black faces, often 10 to 100 times more.', src: 'S11', by: 'US National Institute of Standards and Technology tests, 2019. Compared with white faces.' },
           { title: 'Wrongly stopped', text: 'A woman was wrongly stopped at the door. Nobody told her why.', made: 1 }
         ] }
     },
@@ -518,7 +521,7 @@
       jobChg: 'Click your new verdict.',
       helpKeep: ['Read the question in the box.', 'Ms Devlin has guessed what you will do.', 'Does it change your mind? Keep or change.'],
       jobKeep: 'Read the thing to weigh. Keep or change your verdict.',
-      betK: 'A bet on yourself', betStem: 'How many of your five verdicts will you change?', betOpts: ['None', 'One', 'Two', 'Three', 'Four', 'All five'],
+      betK: 'A bet on yourself', betStem: 'How many of your five verdicts will you change?', betSay: 'After each verdict, you get one more thing to think about.', betOpts: ['None', 'One', 'Two', 'Three', 'Four', 'All five'],
       betJob: 'Click your bet. Then judge five situations.', betHelp: ['Five situations are coming.', 'Each one has a thing to weigh.', 'Guess how often you will change. Click it.'],
       endBet: ['Bet won. You know your own mind.', 'Bet lost. You bet {b} and changed {n}.'],
       count: 'Situation {i} of {of}', weighK: 'One thing to weigh',
@@ -564,8 +567,8 @@
 
     scam: {
       count: 'Call {i} of {of}', like: 'The voice sounds just like {w}.', voice: 'The caller', listen: 'Keep listening', hang: 'Hang up', heardLab: 'Heard so far',
-      job: 'Click Keep listening or Hang up.',
-      help: ['Read the newest line of the call.', 'Signs: a rush, a secret, money, codes, no checking.', 'A sign? Hang up. No sign? Keep listening.'],
+      job: 'Click Keep listening or Hang up.', signs: 'Signs of a scam: a rush, a secret, money, codes, or no checking allowed.',
+      help: ['Read the newest line of the call.', 'Is it one of the signs on the screen?', 'A sign? Hang up. No sign? Keep listening.'],
       jobRes: 'Read how you did. Then click {b}.',
       helpRes: ['The stamp says how you did.', 'The line on the right was the first sign.', 'Click {b} to go on.'],
       helpResReal: ['The stamp says how you did.', 'This call had no sign at all.', 'Click {b} to go on.'],
@@ -680,11 +683,11 @@
         { title: 'Sorting one message as spam or not spam', rank: 1 },
         { title: 'Writing one text answer', rank: 2 },
         { title: 'Making one image', rank: 3 },
-        { title: 'Training one large AI model', rank: 4 }
+        { title: 'Teaching one large AI system before anyone can use it', rank: 4 }
       ],
       end: 'All four are in order.',
-      facts: ['Researchers measured these jobs. Images used far more energy than text.', 'Training one large model used about 1,287 million watt-hours of electricity.'],
-      srcs: ['S8', 'S7'], by: 'Sources: Luccioni and others, 2024. Patterson and others, 2021.'
+      facts: ['Researchers measured these jobs. Images used far more energy than text.', 'Teaching one large AI system used about 1,287 million watt-hours of electricity.'],
+      srcs: ['S8', 'S7'], by: 'That could power about 120 homes in the United States for a year. Sources: Luccioni and others, 2024. Patterson and others, 2021. MIT News, 2025.'
     },
 
     headline: {
@@ -692,7 +695,7 @@
       jobEnd: 'Click Go again, or click Back to the list.',
       helpRes: ['Your headline matches the figure now.', 'A fair headline says what was counted.', 'Click {b}.'],
       jobRes: 'Read the fair headline. Then click {b}.',
-      count: 'Headline {i} of {of}', factLab: 'The fact:', yoursLab: 'Your headline',
+      count: 'Headline {i} of {of}', aim: 'Build a fair headline. State the fact. Use no word that tells the reader what to feel.', factLab: 'The fact:', yoursLab: 'Your headline',
       job: 'Click one piece in each row. Then click Check.', help: ['Click one piece in the marked row.', 'Choose words that only state the fact.', 'Fill every row. Then click Check.'],
       jobAll: 'Read your headline. Then click Check.', helpAll: ['Read your headline.', 'Does it only state the fact?', 'If it does, click Check.'],
       jobFix: 'Change the marked row. Then click Check.', helpFix: ['A marked row has a word that pushes the reader.', 'Click a calmer piece in that row.', 'Click Check.'],
@@ -728,7 +731,7 @@
         ['Read all four answers. Two go much too far.', 'Would a fair judge throw evidence away?', 'Would a fair judge trust it without checking?'],
         ['The chatbot did the hard thinking in practice.', 'In the test, the pupils were on their own.', 'Click what you think happened then.']],
       qs: [
-        { stem: 'What do big AI models use up when they run?',
+        { stem: 'What do big AI systems use up when they run?',
           options: ['Electricity and water in data centres', 'Nothing. It all happens in the cloud', 'Only the battery in your phone', 'Only the time it takes to type'],
           explain: 'Data centres use electricity, and many use water for cooling.' },
         { stem: 'A verdict is strongest when it is backed by what?',
@@ -740,7 +743,7 @@
         { stem: 'A company measures its own AI and reports good news. What should you do?',
           options: ['Use it, but note who measured it', 'Ignore it completely', 'Believe it without question', 'Assume the opposite is true'],
           explain: "A company's own figure is still evidence. Note who measured it." },
-        { stem: 'In a study, pupils with a plain AI chatbot did better in practice. What happened in the test without it?',
+        { stem: 'In a study, a chatbot gave pupils full answers. They did better in practice. What happened in the test without it?',
           options: ['They did worse than pupils with no AI', 'They did far better again', 'They did exactly the same as before', 'They did the same as pupils with no AI'],
           explain: 'They scored about 17% worse in the test taken without it.' }
       ],

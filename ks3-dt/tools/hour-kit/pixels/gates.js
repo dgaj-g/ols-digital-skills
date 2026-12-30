@@ -23,7 +23,7 @@ const isPerm = (a, n) => a.length === n && a.slice().sort().join() === Array.fro
     D.weigh[1].l[0] < D.weigh[1].r[0] && D.weigh[1].l[1] === 24 && has(S.weigh.after[1], 24) && table['40/24'] > table['80/4'] && /blurry toad is bigger/i.test(S.weigh.after[1]),
     E.pixels(D.weigh[2].r[0]) * 4 === E.pixels(D.weigh[2].l[0]) && D.weigh[2].r[1] === 4 * D.weigh[2].l[1] && table['80/2'] === table['40/8'] && /quarter of the pixels/i.test(S.weigh.after[2]) && /four times the bits/i.test(S.weigh.after[2]),
     /* the wink: an eye is the 3 and the 1 side by side in row 3, and skin is number 2 */
-    D.wink.eyes.length === 2 && D.wink.eyes.every(c => c.length === 2 && c[1] === c[0] + 1 && Math.floor(c[0] / 8) === 2 && E.flat(D.pics4.toad)[c[0]] === '3' && E.flat(D.pics4.toad)[c[1]] === '1') && D.wink.skin === '2' && has(S.trick.wink.help[0], 3) && has(S.trick.wink.help[0], 1) && has(S.trick.wink.tell, 2) && has(S.trick.wink.ok, 2) && has(S.trick.wink.colSay, 2),
+    D.wink.eyes.length === 2 && D.wink.eyes.every(c => c.length === 2 && c[1] === c[0] + 1 && Math.floor(c[0] / 8) === 2 && E.flat(D.pics4.toad)[c[0]] === '3' && E.flat(D.pics4.toad)[c[1]] === '1') && D.wink.skin === '2' && has(S.trick.wink.help[0], 2) && has(S.trick.wink.help[1], 3) && has(S.trick.wink.help[1], 1) && has(S.trick.wink.tell, 2) && has(S.trick.wink.ok, 2) && has(S.trick.wink.colSay, 2),
     /* the orders: the colours, bits and limits in the words are the ones the judge uses */
     [0, 1].every(i => { const J = D.jobs[i], L = S.job.list[i]; return has(L.needs[0], E.colours(J.minBits)) && has(L.needs[1], J.max) && has(L.big, J.max) && has(L.blur, J.max) && has(L.flat, E.colours(J.minBits)) && has(L.help[0], E.colours(J.minBits)) && has(L.help[0], J.minBits); }),
     has(S.job.list[2].needs[0], D.jobs[2].max) && has(S.job.list[2].big, D.jobs[2].max) && has(S.out.say, 9) && /^Nine stars/.test(S.out.sayBest) && has(S.job.starsAria, 3),
@@ -90,7 +90,7 @@ const isPerm = (a, n) => a.length === n && a.slice().sort().join() === Array.fro
       const fit = D.across.filter(a => a * a * J.minBits / 8 <= J.max); if (J.minAcross !== fit[fit.length - 1] || !L.blur || !L.flat || !L.ok || !L.big || L.help.length !== 3) bad++; }
     else if (!L.big || !L.beaten || L.oks.length !== ways.length || L.caps.length !== ways.length || new Set(L.oks).size !== ways.length || !ways.some(w => w[0] === J.tell[0] && w[1] === J.tell[1]) || L.help.length !== 3) bad++; });
   /* the three best toads are in order: most colours first, sharpest last, as their captions say */
-  const w3 = E.jobWays(2); if (!(w3[0][1] > w3[1][1] && w3[1][1] > w3[2][1] && w3[0][0] < w3[1][0] && w3[1][0] < w3[2][0]) || !/colours/i.test(S.job.list[2].caps[0]) || !/sharp/i.test(S.job.list[2].caps[2])) bad++;
+  const w3 = E.jobWays(2); if (!(w3[0][1] > w3[1][1] && w3[1][1] > w3[2][1] && w3[0][0] < w3[1][0] && w3[1][0] < w3[2][0]) || !/colours/i.test(S.job.list[2].caps[0]) || !/most squares/i.test(S.job.list[2].caps[2])) bad++;
   if (D.jobs.filter(J => J.best).length !== 1 || !D.jobs[2].best || D.hintAfter >= D.tellAfter) bad++;
   /* the hint for a beaten toad is true: from every beaten setting, one slider can go one step right and still fit */
   D.across.forEach((a, ai) => D.bits.forEach((b, bi) => { if (!E.judgeJob(2, ai, bi).beaten) return; const up = [[ai + 1, bi], [ai, bi + 1]].filter(x => x[0] < 5 && x[1] < 5 && !E.judgeJob(2, x[0], x[1]).big); if (!up.length) bad++; }));

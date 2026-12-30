@@ -46,7 +46,7 @@
          Order 3 (best): any toad that fits and that no other fitting toad beats on both sliders; tell = the stops shown after too many tries */
       jobs: [{ minAcross: 40, minBits: 4, max: 2000 }, { minAcross: 160, minBits: 8, max: 30000 }, { max: 5000, best: true, tell: [2, 2] }],
       hintAfter: 2, tellAfter: 3, kb: 1000,
-      /* the pixel budget: three free orders, the boss's order (the slider is locked) and the customer's order (pick the pixels) */
+      /* the pixel budget: three free orders, the helper's order (the slider is locked) and the customer's order (pick the pixels) */
       budget: [{ n: 400, start: 2 }, { n: 1600, start: 0 }, { n: 3200, lock: 80 }, { order: 320, opts: [51200, 64000, 102400, 320000] }],
       /* which file is bigger: each round is two toads, [squares across, bits] */
       weigh: [{ l: [80, 4], r: [80, 8] }, { l: [40, 24], r: [80, 4] }, { l: [80, 2], r: [40, 8] }],
@@ -60,7 +60,7 @@
     },
 
     hook: {
-      say0: 'This photograph is only {a} squares across.', ask: 'What is it?', sharper: 'Sharper',
+      say0: 'This photograph is only {a} squares across.', ask: 'What is it?', sharper: 'Sharper', sum: '{a} across and {a} down makes {p} squares.',
       names: ['A toad on a leaf', 'A goldfish in a pond', 'An orange on grass', 'A fox in a field'],
       job0: 'Click Sharper until you can name the picture.', help0: ['Click Sharper to add more squares.', 'Click a name when you know what it is.'],
       jobMax: 'Click the name of the picture.', helpMax: ['Look at the shape and the colours.', 'Click the name that fits.'],
@@ -82,7 +82,7 @@
       wink: {
         say: ['Make the toad wink.', 'Change numbers on the sheet to shut one eye.'],
         job: 'Click a number on the sheet to change it.', jobTry: 'Click Check when one eye is shut.',
-        help: ['An eye is the 3 and 1 in row 3.', 'Click each one until it says 2.', 'Click Check.'],
+        help: ['Number 2 is orange skin. It covers an eye up.', 'Each eye is a 3 and 1 in row 3.', 'Click both numbers of one eye until they say 2.'],
         other: 'You changed {n} squares that are not an eye. They are marked.', other1: 'You changed one square that is not an eye. It is marked.',
         jobOther: 'Click Start again. Then change one eye only.', helpOther: ['Click Start again.', 'Change only the 3 and 1 of one eye.', 'Click Check.'],
         both: 'Both eyes are shut. That toad is asleep.', bothSay: 'A wink shuts one eye only.', two: 'You changed both eyes.', twoSay: 'A wink shuts one eye only.',
@@ -94,7 +94,7 @@
       key: {
         say: ['The customer wants a toad that is not orange.', 'Change the key. The numbers stay the same.'],
         job0: 'Click a number in the key.', job1: 'Click a new colour for number {k}.', jobTry: 'Click Check, or change another number.',
-        help0: ['Find the colour of the toad in the key.', 'Click its number.'], help1: ['Click one of the eight colours.', 'Watch the picture change.'], helpTry: ['Click Check to show the customer.'],
+        help0: ['Find the colour of the toad in the key.', 'Click its number.'], help1: ['Click a colour under New colour.', 'Watch the picture change.', 'Then click Check.'], helpTry: ['Click Check to show the customer.'],
         labKey: 'The key', labCols: 'New colour for number {k}', labCols0: 'New colour', names: ['Green', 'Black', 'Orange', 'White', 'Red', 'Yellow', 'Blue', 'Brown'],
         still: 'The toad is still orange.', stillSay: 'The skin of the toad is number 2. Change that one.',
         gone: 'The toad has vanished.', goneSay: 'Its skin is now the same colour as the leaf.',
@@ -116,13 +116,13 @@
       best: 'The sharpest toad the machine could finish.', bestSum: '{a} × {a} = {p} pixels.', next: 'Next order',
       idea0: 'A picture with fewer pixels leaves out fine detail.', idea1: 'Leaving out detail you do not need is called abstraction.',
       boss: {
-        say: ['Now the boss wants 80 across, not 40.', 'So the boss orders twice the pixels, 3,200.'], job: 'Click Paint it to test the boss.', help: ['Click Paint it.', 'Watch how far the machine gets.'],
+        say: ['This toad must be 80 across, not 40.', 'Your helper orders twice the pixels, 3,200. Is that enough?'], job: 'Click Paint it to find out.', help: ['Click Paint it.', 'Watch how far down the machine gets.'],
         half: 'The machine stopped half way.', cap: '3,200 pixels painted 40 of the 80 rows.',
         q: 'How many pixels does 80 across and 80 down need?', a: 6400, how: 'Multiply 80 by 80.', work: '80 × 80 = 6,400', ok: 'Right. 80 × 80 = 6,400 pixels.',
         idea: 'Twice as many across and down needs 4 times the pixels.'
       },
       order: {
-        say: ['The customer wants the full photograph, 320 across.', 'Order the pixels for it.'], job: 'Click the number of pixels to order.', jobBad: 'Click a different number of pixels.',
+        say: ['The customer wants the full photograph, 320 across and 320 down.', 'Order the pixels for it.'], job: 'Click the number of pixels to order.', jobBad: 'Click a different number of pixels.',
         help: ['Multiply 320 by 320.', 'Click the button with that number.'], opt: '{n} pixels',
         short: 'The machine ran out after {r} of 320 rows.', waste: 'It is painted, but {n} pixels were wasted.', hint: 'Multiply 320 by 320.',
         ok: 'Right. 320 × 320 = 102,400 pixels.', idea: 'The number of pixels in a picture is its resolution.', score: 'You got {n} of 4 orders right first go.'
@@ -136,11 +136,11 @@
       bet3: { q: '3 switches. How many colours will they unlock?', bits: 3, a: 8, opts: [5, 6, 8, 9], after: 'Each extra bit doubles the colours.' },
       bet8: { q: 'A photograph can use 8 bits. How many colours is that?', bits: 8, a: 256, opts: [32, 64, 128, 256], after: 'Each extra bit doubled the colours again.' },
       jobBet: 'Click the number you think is right.', helpBet: ['Look at how the colours grew.', 'Click the number you think is right.'], optAt: '{n} colours',
-      won: 'You won the bet. {b} bits give {a} colours.', lost: 'You said {n}. The machine found {a}.',
+      won: 'You guessed right. {b} bits give {a} colours.', lost: 'You said {n}. The machine found {a}.',
       four: { q: '3 bits gave 8 colours. How many colours do 4 bits give?', a: 16, how: 'Double 8.', work: '8 × 2 = 16', ok: 'Right. 8 × 2 = 16 colours.' },
       all: {
-        say: ['This toad uses 8 bits, so 256 colours.', 'A camera uses 24 bits for each pixel.'], job: 'Click the button to switch on all 24 bits.', help: ['Click Switch on all 24 bits.'],
-        go: 'Switch on all 24 bits', big: 'Over 16 million colours.', idea: 'The bits for each pixel are called the colour depth.', score: 'Bets won: {n} of 2'
+        say: ['Each pixel here uses 8 bits. It can be one of 256 colours.', 'A camera uses 24 bits for each pixel.'], job: 'Click the button to switch on all 24 bits.', help: ['Click Switch on all 24 bits.'],
+        go: 'Switch on all 24 bits', big: 'Over 16 million colours.', idea: 'The bits for each pixel are called the colour depth.', score: 'Guesses right: {n} of 2'
       }
     },
     weigh: {
@@ -148,31 +148,31 @@
       capA: 'Toad A', capB: 'Toad B', same: 'The same', picAt: '{a} across, {b} bits for each pixel',
       job: 'Click the file you think is bigger.', help: ['Each file is pixels × bits.', 'More pixels or more bits makes it bigger.', 'Click the one you think is bigger.'],
       sum: '{p} pixels × {b} bits ÷ 8', bytes: '{n} bytes',
-      won: 'You called it.', lost: 'Not this time.', isSame: 'They are exactly the same size.', bigger: '{x} is the bigger file.',
+      won: 'You were right.', lost: 'Not this time.', isSame: 'They are exactly the same size.', bigger: '{x} is the bigger file.',
       after: ['Same pixels, twice the bits. Twice the file.', 'The blurry toad is bigger. Its 24 bits cost more.', 'A quarter of the pixels, but four times the bits.'],
-      next: 'Next round', score: 'You called {n} of 3',
-      end: { say: 'Big files are counted in kilobytes. 1 KB is about 1,000 bytes.', idea: 'File size = pixels × bits for each pixel.' }
+      next: 'Next round', score: 'Rounds you got right: {n} of 3',
+      end: { say: 'Big files are counted in kilobytes. 1 KB is about 1,000 bytes.', idea: 'File size in bytes = pixels × bits for each pixel ÷ 8.', sum: 'The full toad: {p} × {b} ÷ 8 = {n} bytes.' }
     },
     job: {
-      count: 'Order {i} of 3', needs: 'The customer needs', labAcross: 'Squares across', labBits: 'Bits for each pixel',
+      count: 'Order {i} of 3', needs: 'The customer needs', labAcross: 'Squares across', labBits: 'Bits for each pixel', starsWhy: '3 stars if it is right first time. You lose a star each time it comes back.',
       list: [
         { name: 'A phone icon', needs: ['The icon needs 16 colours.', 'Send the sharpest toad under 2,000 bytes.'],
           blur: 'A sharper toad fits under 2,000 bytes.', flat: 'Too few colours. The icon needs 16.', big: 'Too big. The limit is 2,000 bytes.', ok: 'A clear icon in a tiny file.',
-          help: ['16 colours need 4 bits.', 'Drag Squares across as high as will fit.', 'Click Send it.'] },
+          help: ['16 colours need 4 bits.', 'Drag Squares across right. Stop before you pass the limit.', 'Click Send it.'] },
         { name: 'A website picture', needs: ['The page needs 256 colours.', 'Send the sharpest toad under 30,000 bytes.'],
           blur: 'A sharper toad fits under 30,000 bytes.', flat: 'Too few colours. The page needs 256.', big: 'Too big. The limit is 30,000 bytes.', ok: 'Sharp, full of colour, and the page loads fast.',
-          help: ['256 colours need 8 bits.', 'Drag Squares across as high as will fit.', 'Click Send it.'] },
+          help: ['256 colours need 8 bits.', 'Drag Squares across right. Stop before you pass the limit.', 'Click Send it.'] },
         { name: 'An old phone', needs: ['This old phone holds only 5,000 bytes.', 'Send the best toad that fits. You choose how.'],
           big: 'Too big. The phone holds 5,000 bytes.', beaten: 'It fits, but a better toad fits too.',
           oks: ['Lovely colours, but blurry. Like a painting.', 'A fair toad. Some detail and some colour.', 'Very sharp, but only 2 colours. Like a newspaper.'],
-          caps: ['Most colours', 'Some of both', 'Sharpest'],
-          help: ['Drag one slider up until the file is too big.', 'Go back one stop.', 'Click Send it.'] }
+          caps: ['Most colours', 'Some of both', 'Most squares'],
+          help: ['Too big? Drag a slider left until the file fits.', 'It fits? Drag one right, one stop at a time.', 'Click Send it.'] }
       ],
-      limit: 'Limit: {n} bytes', bitsAt: '{b} bits for each pixel', bitAt: '1 bit for each pixel',
+      limit: 'Limit: {n} bytes',
       job0: 'Set both sliders. Then click Send it.',
       send: 'Send it', sending: 'Sending…', sent: 'The customer is happy.', back: 'The customer sent it back.',
       jobBad: 'Read what went wrong. Change the sliders. Click Send it.',
-      hint: 'With {b} bits, {a} squares across is the sharpest that fits.', hintBest: 'One slider can still go right and fit. Try each one.', hintBig: 'Drag a slider left until the file fits.',
+      hint: 'With {b} bits, {a} squares across is the sharpest that fits.', hintBest: 'You can still move one slider right and stay under 5,000 bytes. Try each one.', hintBig: 'Drag a slider left until the file fits.',
       starsAria: '{n} of 3 stars', tell: 'One answer that works: {a} across and {b} bits.',
       nextOrder: 'Next order', lastOrder: 'Finish the orders'
     },
@@ -230,7 +230,7 @@
     },
     fix: {
       count: 'Picture {i} of 3', say0: 'One pixel does not match the number sheet.',
-      job0: 'Find the pixel that does not match its number. Click it.', help0: ['Check the picture against the sheet, row by row.', 'Click the square that does not match.'],
+      job0: 'Find the pixel that does not match its number. Click it.', help0: ['Each number on the sheet means one colour.', 'Look along row 1. Does each square match its number?', 'Then try row 2. Click the square that is wrong.'],
       no: 'That square matches its number. Look again.', row: 'Look in row {r}.',
       found: 'Found it. Now click the colour the sheet asks for.', job1: 'Click the colour that the sheet asks for.', help1: ['Find the marked square on the number sheet.', 'Click the colour with that number.'],
       noCol: 'Not that colour. Read the number on the sheet.',

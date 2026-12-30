@@ -45,7 +45,7 @@
   /* the ten members: a round face, a first name, and a badge on the four with no smartphone */
   function face(i, cls) { var np = !E.M[i].phone; return '<span class="cf-face' + (np ? ' np' : '') + (cls ? ' ' + cls : '') + '"><b>' + S.m.face[i] + '</b><em class="words">' + esc(S.m.name[i]) + '</em>' + (np ? '<small class="words">' + esc(S.m.nophone) + '</small>' : '') + '</span>'; }
   function faces(cls) { return '<div class="cf-faces' + (cls ? ' ' + cls : '') + '">' + E.M.map(function (m, i) { return face(i); }).join('') + '</div>'; }
-  function chips(list, plain) { return list.length ? list.map(function (k) { return '<span class="cf-chip' + (E.F[k] || plain ? '' : ' fad') + '">' + esc(S.f[k]) + '</span>'; }).join('') : '<span class="cf-chip none">' + esc(S.lots.none) + '</span>'; }
+  function chips(list, plain) { return list.length ? list.map(function (k) { var ok = E.F[k] || plain; return '<span class="cf-chip' + (ok ? '' : ' fad') + '">' + esc(ok ? S.f[k] : f(S.week.nobody, { f: S.f[k] })) + '</span>'; }).join('') : '<span class="cf-chip none">' + esc(S.lots.none) + '</span>'; }
   /* two phones side by side: hers and Glint's. A face lights when that app really helps that member. */
   function phone(who, list, done) {
     var ids = E.usersIds(list), h = '', i;
@@ -193,7 +193,7 @@
     var SAY = { hit: 'hit', beat: 'beat', gcrash: 'gcrash', two: 'two', rung: 'noring' };
     function endRound() { var won = E.raceWin(R); stop(); G.rs[rd] = { me: R.me, co: R.co, won: won ? 1 : 0, got: R.got.length }; G.got = G.got.concat(R.got);
       if (!rd) { G.ph = 'rend'; snd(won ? 'ding' : 'thud'); return; }
-      w = !!(won && G.rs[0] && G.rs[0].won); G.ph = 'end'; done(G, w, R.me); st.res.hold = { n: G.got.length, of: E.raceDeal(seedFor('hold', G.play), 0).pairs.length + D.pairs.length }; if (w) st.rush.hold = 1; }
+      w = !!(won && G.rs[0] && G.rs[0].won); G.ph = 'end'; done(G, w, R.me); st.res.hold = { r: (won ? 1 : 0) + (G.rs[0] && G.rs[0].won ? 1 : 0), k: 2, n: G.got.length, of: E.raceDeal(seedFor('hold', G.play), 0).pairs.length + D.pairs.length }; if (w) st.rush.hold = 1; }
     function step(dt) { var ev = E.raceStep(D, R, dt), big = 0; ev.forEach(function (x) { if (SAY[x]) G.fb = SAY[x]; big = 1; snd(x === 'land' ? 'tick' : x === 'two' || x === 'part' ? 'ding' : x === 'hit' ? 'buzz' : 'toggle'); }); if (E.raceOver(D, R)) { endRound(); big = 1; } return big; }
     function act(what) { return function () { var x, s = R.s; if (G.ph !== 'play') return; if (what !== 'back' && s < 0) return; x = E.raceAct(D, R, what, s); G.fb = R.pl ? 'pull' : x === 'busy' ? (what === 'ring' ? 'line' : 'wait') : x === 'ok' || x === 'rang' ? '' : x; snd(x === 'gave' || x === 'sent' ? 'on' : x === 'ok' || x === 'rang' ? 'toggle' : 'buzz'); if (E.raceOver(D, R)) endRound(); }; }
     function paint() { setBar('cf-clk', C.secs - R.t, C.secs); var b = $('cf-aim'), k; if (b) b.style.width = Math.max(0, 100 - 100 * R.gt / C.aim[rd]) + '%';
@@ -210,7 +210,7 @@
     if (G.ph === 'play') {
       clock('hold' + G.play + '-' + rd, function (dt) { if (step(dt / 1000)) soon(); else paint(); });
       nx = (function () { var s = R.s, id = R.d[s], K = E.raceKind(id); if (R.inc) return { k: 'back', a: 'bk' }; if (s >= 0 && id) { if (K === 'junk') return { k: 'give', a: 'give' }; if (E.raceMate(R, s) >= 0) { if (R.r <= 0) return { k: 'ring', a: 'ring' }; } else if (R.b <= 0 && R.j <= 0) return { k: 'build', a: 'build' }; }
-        var n = E.raceNext(R); return n ? { k: n[0] + 'P', a: 'note', g: n[1] } : { k: R.b > 0 || R.j > 0 ? 'wait' : 'none' }; })();
+        var n = E.raceNext(R); return n ? { k: n[0] + 'P', a: 'note', g: n[1] } : { k: (R.b > 0 || R.j > 0) && R.d.some(Boolean) ? 'wait' : 'none' }; })();
       return { chip: 2, job: nx.k === 'back' ? T.job.back : T.job.play, help: T.help[nx.k], state: 'play' + rd + nx.k, spot: nx.a ? sel(nx.a, nx.g) : '.cf-rdesk', spotTag: nx.a ? S.tagPress : S.tagLook, cls: 'cf-wide',
         stage: '<div class="cf-top">' + lab(f(T.round, { i: rd + 1, of: 2 })) + '<span class="cf-pat cf-inrow solid">' + esc(T.inRow) + [0, 1, 2].map(function (i) { return '<i' + (i < (R.sk || 0) ? ' class="on"' : '') + '></i>'; }).join('') + '</span>' + bar('cf-clk', FAST ? 'tick' : null) + (G.fb ? lab(T.fb[G.fb], 'fb ' + (OKS[G.fb] ? 'ok' : 'no')) : '') + '</div><div class="cf-race">' + side('me') + '<div><div class="cf-rdesk">' +
           R.d.map(function (id, i) { return id ? '<button class="cf-rnote cf-k' + noteCol(id) + (R.s === i ? ' on' : '') + (R.ga === i ? ' aim' : '') + '" data-act="note" data-arg="' + i + '"><span class="words">' + esc(noteTxt(id)) + '</span>' + (R.ga === i ? '<small class="words">' + esc(T.aim) + '</small><i id="cf-aim"></i>' : '') + '</button>' : '<div class="cf-rnote none"></div>'; }).join('') + '</div>' +
@@ -218,7 +218,7 @@
             '<div class="cf-ract">' + btn('build', T.build, 0, 0, null, R.s < 0) + '<button data-act="ring"' + (R.s < 0 ? ' disabled' : '') + ' class="cf-ringb"><span class="words">' + esc(R.r > 0 ? T.phone : T.ring) + '</span><i id="cf-rb"></i></button><button data-act="give"' + (R.s < 0 ? ' disabled' : '') + ' class="cf-giveb"><span class="words">' + esc(T.give) + '</span></button></div>') + '</div>' + side('co') + '</div>',
         acts: acts, after: paint, auto: function () { return [nx.a ? sel(nx.a, nx.g) : sel('tick')]; } };
     }
-    h = G.rs[rd] || { me: 0, co: 0, won: 0 }; e = labs([lab(f(T.parts, { n: h.me, of: goal }), 'me'), lab(f(S.g.glintN, { n: h.co }), 'co')]);
+    h = G.rs[rd] || { me: 0, co: 0, won: 0 }; e = labs([lab(f(T.partsMe, { n: h.me, of: goal }), 'me'), lab(f(T.partsHis, { n: h.co, of: goal }), 'co'), G.ph === 'rend' ? lab(f(T.goalNext, { n: C.goal[1] }), 'goal') : '']);
     if (G.ph === 'rend') { w = !!h.won;
       return { chip: 2, job: w ? T.job.rend : S.g.job.end, help: w ? T.help.rendw : T.help.endl, state: 'rend' + (w ? 'w' : 'l'), spot: sel(w ? 'round' : 'again'), spotTag: S.tagPress,
         stage: two(say(w ? T.rendw : T.lose) + e + row(w ? btn('round', T.nextRound, 0, 1) : btn('again', S.g.again, 0, 1) + btn('round', S.g.on, 1), 'cf-endrow'), pinned(), 'cf-end'), acts: acts, auto: function () { return [sel('round')]; } }; }
@@ -362,7 +362,7 @@
       next: function () { go(o.next); }, back: back
     };
     if (G.ph === 'ready') return { chip: o.chip, job: T.job.ready, help: T.help.ready, state: 'ready', spot: sel('start'), spotTag: S.tagPress,
-      stage: two(kick(o.rw ? T.kickRush : o.x ? X.tiles[4].t : T.kick) + say(o.rw ? T.sayRush : f(T.say, { w: L.wait })) + row(btn('start', S.start, 0, 1)),
+      stage: two(kick(o.rw ? T.kickRush : o.x ? tileOf('week').t : T.kick) + say(o.rw ? T.sayRush : f(T.say, { w: L.wait })) + row(btn('start', S.start, 0, 1)),
         labs([lab(f(T.build, { b: L.build })), lab(f(T.rushN, { n: cards }), 'rush'), lab(T.rushWhat), lab(T.calls), lab(T.goal, 'goal')])), acts: acts, auto: function () { return [sel('start')]; } };
     if (G.ph === 'play') {
       clock('week' + o.scr + G.play, function (dt) { var was = sig(); if (step(dt / 1000)) return redraw(); if (sig() !== was) return redraw(); paint(); });
@@ -379,9 +379,10 @@
   }
   SCREENS.week = function () { return weekScr(st.wk, { scr: 'week', chip: 4, next: 'out' }); };
 
-  SCREENS.out = function () { var T = S.out, L = T.lines, r = st.res, z = { n: 0, c: 0, of: 0 };
+  SCREENS.out = function () { var T = S.out, L = T.lines, r = st.res, z = { n: 0, c: 0, of: 0, r: 0, k: 2 }, hd = r.hold || z;
+    if (hd.r == null) hd = { n: hd.n, of: hd.of, k: 2, r: (st.hd.rs || []).filter(function (x) { return x && x.won; }).length };   /* a lesson saved before 30 Dec 2026 has no rounds won in it */
     return { chip: 4, job: T.job, help: T.help, state: 'out', spot: sel('more'), spotTag: S.tagPress,
-      stage: '<div class="cf-out">' + kick(T.kick) + '<div class="cf-outl">' + [f(L.grab, r.grab || z), f(L.lots, r.lots || z), f(L.hold, r.hold || z), f(L.pitch, r.pitch || z), f(L.week, r.week || z), f(L.rush, { n: rushN() })].map(function (t) { return lab(t, 'sc'); }).join('') + '</div>' + say(T.say) + row(btn('more', T.btn, 0, 1)) + '</div>',
+      stage: '<div class="cf-out">' + kick(T.kick) + '<div class="cf-outl">' + [f(L.grab, r.grab || z), f(L.lots, r.lots || z), f(L.hold, hd), f(L.pitch, r.pitch || z), f(L.week, r.week || z), f(L.rush, { n: rushN() })].map(function (t) { return lab(t, 'sc'); }).join('') + '</div>' + say(T.say) + row(btn('more', T.btn, 0, 1)) + '</div>',
       acts: { more: function () { go('x-menu'); } }, auto: function () { return [sel('more')]; } };
   };
 
@@ -398,7 +399,7 @@
   function endHelp(id, b) {
     var n = E.discNext(id, st.x[id]), H = S.g.help, g = tileOf(id).t;
     if (n < 0) return { k: 'a', help: [f(H.endAll, { g: g }), H.endBack], spot: sel('back') };
-    return { k: n < 2 ? 's' : 'g', spot: sel('again'), help: [f(H.endNext, { b: b || S.g.again }), n < 2 ? f(H.endSilver, { g: g }) : f(H.endGold, { g: g, t: f(S.x.gold[id], { g: E.GOLD[id] }) })] };
+    return { k: n < 2 ? 's' : 'g', spot: sel('again'), help: [f(H.endNext, { b: b || S.g.again }), n < 2 ? f(H.endSilver, { g: g, t: f(S.x.silver[id], { n: E.SILVER[id] }) }) : f(H.endGold, { g: g, t: f(S.x.gold[id], { g: E.GOLD[id] }) })] };
   }
   function discPill(id) { return '<span class="cf-discs solid">' + pips(id) + esc(tileOf(id).t + ' · ' + discNote(id)) + '</span>'; }
   function endRow(id) { return row(discPill(id) + btn('again', S.g.again, 0, 1) + btn('back', X.back, 1), 'cf-endrow'); }
@@ -441,7 +442,7 @@
       nx: function () { if (G.ph !== 'rend') return; if (last) return xFinish(G, G.me > G.co, G.me); G.i++; G.k = 0; G.t = 0; G.res = null; G.ph = 'play'; snd('on'); },
       back: back
     };
-    if (G.ph === 'ready') return xReady(T, acts, [lab(T.walk), lab(T.txt), lab(f(T.goal, { n: W.rounds }), 'goal')]);
+    if (G.ph === 'ready') return xReady(T, acts, [lab(T.rule), lab(T.walk), lab(T.clk), lab(T.txt), lab(f(T.goal, { n: W.rounds }), 'goal')]);
     if (G.ph === 'play') {
       clock('why' + G.play + '-' + G.i, function (dt) { G.t += dt / 1000; paint(); if (G.t >= W.secs) { close(0, 'slow'); redraw(); } });
       nd = G.k < L.d ? { h: T.help.dig, s: 'ask' } : L.tx ? { h: T.help.text, s: 'text' } : { h: T.help.app, s: 'app' };
@@ -490,7 +491,7 @@
     var acts = { start: function () { G.lv = lv; G.D = E.doorNew(); G.ph = 'play'; snd('on'); }, tool: function (a) { D.tool = +a; snd('tick'); }, put: function (a) { var x = E.doorPut(D, D.tool, a); snd(x === 'put' || x === 'wipe' ? 'on' : x === 'super' || x === 'free' ? 'fanfare' : 'buzz'); if (x === 'super' || x === 'free') { G.fb = x; G.ft = D.t; } },
       cat: function (a) { var x = E.doorCat(D, +a); snd(x === 'cat' ? 'ding' : 'on'); if (x === 'cat') { G.fb = 'cat'; G.ft = D.t; } }, march: function () { if (E.doorMarch(D, E.doorLane(D))) { snd('fanfare'); G.fb = 'march'; G.ft = D.t; } },
       tick: function () { if (FAST && G.ph === 'play') for (var i = 0; i < 12 && G.ph === 'play'; i++) step(0.1); }, back: back };
-    if (G.ph === 'ready') return lvReady('door', G, T, acts, [lab(f(L.end ? T.goalE : T.goal, L.end ? { n: L.rec, m: C.lose } : { n: C.lose }), 'goal'), lab(T.sup), lab(f(T.run, { n: C.free }))]);
+    if (G.ph === 'ready') return lvReady('door', G, T, acts, [lab(f(L.end ? T.goalE : T.goal, L.end ? { n: L.rec, m: C.lose } : { n: C.lose }), 'goal'), lab(T.sup), lab(f(T.run, { n: C.free })), lab(T.marchR)]);
     if (G.ph === 'play') {
       clock('door' + G.play, function (dt) { if (step(dt / 1000)) soon(); else paint(); });
       nx = E.doorNext(D); nx = nx && nx[0] === 'cat' ? { k: 'cat', s: sel('cat', nx[1]) } : nx && nx[0] === 'march' ? { k: 'march', s: sel('march') } : !nx ? { k: D.c < C.cost && !(D.fr > 0) ? 'poor' : 'wait', s: '.cf-street' } : D.b ? { k: 'poster', s: sel('put', D.b) } : D.tool === nx[2] ? { k: D.g[nx[1]] ? 'sup' : 'put', s: sel('put', nx[1]) } : { k: 'pick', s: sel('tool', nx[2]) };
@@ -545,7 +546,7 @@
       if (wait) { var tot = 0, seg = [], q = s.t / s.d, j; for (j = 1; j < s.path.length; j++) { seg.push(Math.hypot(s.path[j][0] - s.path[j - 1][0], s.path[j][1] - s.path[j - 1][1])); tot += seg[j - 1]; } q *= tot; for (j = 0; j < seg.length && q > seg[j]; j++) q -= seg[j]; j = Math.min(j, seg.length - 1); q = seg[j] ? Math.min(1, q / seg[j]) : 1; tile(s.id, (s.path[j][0] + (s.path[j + 1][0] - s.path[j][0]) * q) * sx, (s.path[j][1] + (s.path[j + 1][1] - s.path[j][1]) * q) * sy, 1); }
       else tile(E.dropId(D), x0, v.H - th / 2 - 3, 1);
       /* the chain: it dies if she stops popping */
-      if (D.ch > 0) { rr(g, 10, v.H - 34, 128, 28, 14, '#fff', css('--teal', '#00897B'), 2); rr(g, 12, v.H - 32, Math.max(8, 124 * D.cht / C.win), 24, 12, '#8FE0C8'); txt(g, f(T.chain, { n: D.ch }) + ' ' + '●'.repeat(D.ch % 3 || 3), 74, v.H - 20, 15, '#1D2433', 118, 900); }
+      if (D.ch > 0) { rr(g, 10, v.H - 34, 178, 28, 14, '#fff', css('--teal', '#00897B'), 2); rr(g, 12, v.H - 32, Math.max(8, 174 * D.cht / C.win), 24, 12, '#8FE0C8'); txt(g, f(T.chain, { n: D.ch }) + ' ' + '●'.repeat(D.ch % 3 || 3), 99, v.H - 20, 15, '#1D2433', 168, 900); }
       fxPaint(g, F); g.restore();
       /* Glint's wall, small, on the right */
       g.fillStyle = css('--magt', '#F6DCE6'); g.fillRect(W + 6, 0, side - 6, v.H); var hh = C.line * C.th * sy, n = Math.min(C.line + 0.5, L.end ? D.me / L.rec * C.line : D.his) * hh / C.line; g.fillStyle = css('--mag', '#C2185B'); for (i = 0; i < n; i += 13) { for (var c2 = 0; c2 < 4; c2++) g.fillRect(W + 14 + c2 * 33 + (Math.floor(i / 13) % 2 ? 5 : 0), i, 29, Math.min(11, n - i)); } g.fillStyle = css('--red', '#C8402A'); g.fillRect(W + 6, hh, side - 6, 3); txt(g, T.hisWall, W + 6 + (side - 6) / 2, v.H - 22, 15, '#1D2433', side - 14, 900);

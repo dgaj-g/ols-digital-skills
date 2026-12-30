@@ -352,7 +352,7 @@
   function weighScr() {
     var W = S.weigh, w = st.w, last = w.i >= D.weigh.length - 1, nl = last ? S.next : W.next, R = readOn(w.i >= D.weigh.length ? S.next : nl);
     if (w.i >= D.weigh.length) return { chip: 3, job: R.job, help: R.help, state: 'wend',
-      stage: two(pic(D.full, 24) + '<p class="px-size">' + esc(sizeText(E.bytes(D.full, 24))) + '</p>', kick(f(W.score, { n: w.won })) + idea(W.end.idea) + say(W.end.say, 'new') + row(btn('next', S.next, 0, 1))),
+      stage: two(pic(D.full, 24) + '<p class="px-size">' + esc(sizeText(E.bytes(D.full, 24))) + '</p>', kick(f(W.score, { n: w.won })) + idea(W.end.idea) + say(f(W.end.sum, { p: E.num(E.pixels(D.full)), b: 24, n: E.num(E.bytes(D.full, 24)) }), 'new') + say(W.end.say, 'new') + row(btn('next', S.next, 0, 1))),
       acts: { next: function () { openJob(st, 0); go('job'); } }, auto: function () { return ['[data-act="next"]']; } };
     var r = D.weigh[w.i], flip = P.flips[w.i], sides = flip ? [r.r, r.l] : [r.l, r.r], size = sides.map(function (x) { return E.bytes(x[0], x[1]); }), max = Math.max(size[0], size[1]);
     var ans = size[0] > size[1] ? 'l' : size[1] > size[0] ? 'r' : 's', caps = [W.capA, W.capB], done = w.pick !== '', won = done && E.weighJudge(w.i, w.pick, flip), g = grow;
@@ -380,7 +380,7 @@
     hook: function () {
       var H = S.hook, a = D.hook[st.hk], max = st.hk >= D.hook.length - 1, R = readOn(S.next), credit = '<p class="px-credit">' + esc(H.credit) + '</p>';
       if (st.hok) return { chip: 0, job: R.job, help: R.help, state: 'k',
-        stage: two(pic(a, 24, 'pxPhoto') + credit, big(f(H.big, { p: E.num(E.pixels(a)) }), 'new') + say(f(H.say1, { full: E.num(E.pixels(D.full)) }), 'new') + row(btn('next', S.next, 0, 1))),
+        stage: two(pic(a, 24, 'pxPhoto') + credit, big(f(H.big, { p: E.num(E.pixels(a)) }), 'new') + say(f(H.sum, { a: a, p: E.num(E.pixels(a)) }), 'new') + say(f(H.say1, { full: E.num(E.pixels(D.full)) }), 'new') + row(btn('next', S.next, 0, 1))),
         acts: { next: function () { go('about'); } }, auto: function () { return ['[data-act="next"]']; } };
       return { chip: 0, job: max ? H.jobMax : H.job0, help: max ? H.helpMax : H.help0, state: 'h' + st.hk + (st.hm ? 'n' : ''),
         stage: two(pic(a, 24, 'pxPhoto'), say(f(H.say0, { a: a })) + row('<button id="pxSharp" data-act="sharp"' + (max ? ' disabled' : '') + '>' + esc(H.sharper) + '</button>') + lab(H.ask) +
@@ -422,9 +422,9 @@
     weigh: weighScr,
     job: function () {
       var J = S.job, it = J.list[st.j], Q = D.jobs[st.j], lim = Q.max, v = E.judgeJob(st.j, st.ja[0], st.ja[1]), nl = st.j < 2 ? J.nextOrder : J.lastOrder, R = readOn(nl), ans = E.jobAnswer(st.j), m = '';
-      var jb = function (b) { return b === 1 ? J.bitAt : f(J.bitsAt, { b: b }); };
+      var jb = bitsText;
       var wayAt = function () { var k = -1; E.jobWays(st.j).forEach(function (w, i) { if (w[0] === st.ja[0] && w[1] === st.ja[1]) k = i; }); return k; };
-      if (st.jok) m = say(J.sent, 'new verdict ok') + say(Q.best ? it.oks[st.j3] : it.ok, 'new') + starsOf(st.stars[st.j]);
+      if (st.jok) m = say(J.sent, 'new verdict ok') + say(Q.best ? it.oks[st.j3] : it.ok, 'new') + starsOf(st.stars[st.j]) + (st.j ? '' : lab(J.starsWhy));
       else if (st.jr) m = say(J.back, 'new verdict no') + (st.jt >= D.tellAfter ? say(f(J.tell, { a: ans.across, b: ans.bits }), 'new') : st.jt >= D.hintAfter && !Q.best ? say(f(J.hint, { a: Q.minAcross, b: Q.minBits }), 'new') :
         ['blur', 'flat', 'big', 'beaten'].map(function (k) { return v[k] ? say(it[k], 'new') : ''; }).join('') + (Q.best && st.jt >= D.hintAfter ? say(v.big ? J.hintBig : J.hintBest, 'new') : ''));
       return { chip: 4, job: st.jok ? R.job : st.jr ? J.jobBad : J.job0, help: st.jok ? R.help : it.help, state: st.j + (st.jok ? 'k' : st.jr ? 'n' + Math.min(st.jt, D.tellAfter) : '') + (sending ? 'w' : ''),
@@ -585,7 +585,7 @@
       var m = x.ok ? say(F.ok, 'new verdict ok') : x.said === 'noCol' ? say(F.noCol, 'new verdict no') : x.found ? say(F.found, 'new verdict ok') :
         x.said === 'no' ? say(F.no, 'new verdict no') + (x.miss >= D.fixRowAfter ? say(f(F.row, { r: ft.row }), 'new') : '') : say(F.say0);
       return { chip: 5, job: x.ok ? R.job : x.found ? F.job1 : F.job0, help: x.ok ? R.help : x.found ? F.help1 : F.help0, state: x.i + (x.ok ? 'k' : x.found ? 'f' + (x.said === 'noCol' ? 'n' : '') : x.said ? 'n' + Math.min(x.miss, D.fixRowAfter) : ''),
-        stage: kick(f(F.count, { i: x.i + 1 })) + two(pair(sheet(rows), grid(x.ok ? E.flat(rows) : ft.grid, { act: x.found ? '' : 'cell', marks: mk })), msg(m) + (x.found && !x.ok ? pal(4, -1) : '') + backRow(x.ok ? btn('next', nl, 0, 1) : '')),
+        stage: kick(f(F.count, { i: x.i + 1 })) + two(pair(sheet(rows), grid(x.ok ? E.flat(rows) : ft.grid, { act: x.found ? '' : 'cell', marks: mk })), msg(m) + (x.ok ? '' : x.found ? pal(4, -1) : keyList(4)) + backRow(x.ok ? btn('next', nl, 0, 1) : '')),
         spot: x.ok ? null : x.found ? '#pxPal' : '#pxGrid', spotTag: x.found ? S.tagChoose : S.tagPaint,
         acts: { cell: function (i) { if (+i === ft.i) { x.found = 1; x.said = ''; snd('ding'); } else { x.miss++; x.said = 'no'; snd('thud'); } },
           col: function (k) { if (+k === ft.was) { x.ok = 1; x.said = ''; snd('fanfare'); } else { x.said = 'noCol'; snd('thud'); } },
