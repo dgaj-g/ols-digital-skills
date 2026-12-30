@@ -89,7 +89,7 @@ const CHROME_PINS = {
   'j2-12': {
     'pinch-hover': { must: [/when a cat steps on a board, point at it/i], says: 'a board on the pier that jumps while the pointer is on it' },
     'pinch-delay': { must: [/you are the ghosts/i], says: 'the ghost train, with one delay for each ghost' },
-    'pinch-phone': { must: [/on a page smaller than this number, the cats stack/i], says: 'a narrow page with the cats stacked, and the rule that stacks them' },
+    'pinch-phone': { must: [/it works on a phone! now test it on a big screen/i], says: 'a narrow page with the cats stacked, and the rule that stacks them' },
     'pinch-own': { must: [/your own pier/i, /open my pier/i], says: 'a pupil\'s own pier being built, with the code card for one thing on it' },
     'pinch-more': { must: [/your pier is open! what will you play next/i], says: 'the six games in More to try' }
   },
