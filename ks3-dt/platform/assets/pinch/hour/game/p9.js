@@ -17,7 +17,7 @@ async function heist(o,g,X11){ttl(X11?'Hat trick':'The Golden Hat');let H=80,X=1
  job('Tuppence wants the Golden Hat before Pinch gets it. Set three numbers, then press <b>Go</b>.');
  for(lv=0;lv<3;lv++){[H,X]=L[lv];left=6;AT=0;calc();setup();row(1);if(lv)job(['','A low wall, and a long way.','The last one. Everything has moved.'][lv]);
   for(;;){sc();row();await press();const ok=await shot9();if(ok){Z9.say(rnd(['NO!','That was MINE.','Not fair!']),1500);snd('win');fx('Got it!',X+110,150,'#c98a12');T0.say(['MINE! Oh. It is a chocolate one.','Another one? Who DOES this?','THE GOLDEN HAT!'][lv],0);await wait(1700);T0.say('');break}
-   left--;row();if(!left){Z9.say('MINE! Ha ha!',0);snd('yowl');await wait(1200);Z9.say('');await card('Pinch has the Golden Hat!','He dropped it again. Fix one number at a time. The flags tell you which.');left=6;row(1)}else job('So close. Change <b>one</b> number and go again.')}}
+   left--;row();sc();if(!left){Z9.say('MINE! Ha ha!',0);snd('yowl');await wait(1200);Z9.say('');await card('Pinch has the Golden Hat!','He dropped it again. Fix one number at a time. The flags tell you which.');left=6;row(1)}else job('So close. Change <b>one</b> number and go again.')}}
  sc();chip('Golden Hat 3 of 3');job('Three numbers, one perfect plan. Tuppence keeps the real one.');T0.hat(2);HINT=null;o.p9=1;await go('Next');
  async function shot9(){const p=T0;p.x=-430;p.y=0;p.rot=0;clk=0;run=1;[t1,t2,t3].forEach(t=>{t.lock(1);t.d.style.opacity=.2});let ok=0;
    await p.walk(J0,230);bd.firstChild.style.transform=`translateY(${-Math.min(40,A*.3)}px)`;snd('boing');const top=A,vy=Math.sqrt(2*900*top),tt=vy/900;
