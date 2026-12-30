@@ -41,3 +41,6 @@ body.stack .strip{height:auto;min-height:38px;padding-top:4px;padding-bottom:4px
 .kicker,.card h2{color:#a33b00}
 /* answers two by two, so Next question is always in view on a short screen */
 @media (min-width:900px){.opts{grid-template-columns:1fr 1fr}}
+
+/* inside an extra game: one way out, back to the list, so the strip stays on one line */
+#backX:not([hidden]) ~ #endBtn { display: none; }

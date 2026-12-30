@@ -9,9 +9,9 @@ brolly:{f:'W',n:2.2,t:'An umbrella?',m:{f:3}},panic:{f:'W',n:2.6,t:'Panic!',m:{s
 squash:{f:'W',n:.9,t:'Squashed cat',m:{f:3}},wings:{f:'W',n:1.6,t:'Dragon wings',m:{w:3,s:1}},flap:{f:'W',n:3.3,t:'Flapping',m:{f:1,w:1}},rip:{f:'W',n:5.8,t:'The wing rips',m:{s:3}},team:{f:'W',n:4.5,t:'Best friends',m:{l:2,f:1}},
 high:{f:'W',n:1.25,t:'Flying high',m:{w:2}},crash:{f:'W',n:3.5,t:'The crash',m:{w:3},end:1},tick:{f:'W',n:4.5,t:'How it ends',m:{f:2},end:1},
 ice:{f:'S',n:3,t:'Icy trees',m:{s:1}},peak:{f:'S',n:4,t:'Mountain top',m:{w:3}},dog:{f:'S',n:4.7,t:'Little dog',m:{l:3,f:1}},laugh:{f:'S',n:3.4,t:'She laughs',m:{l:2,f:2}},sniff:{f:'S',n:3.5,t:'Good dog',m:{l:2,f:1}},
-think:{f:'S',n:4,t:'She thinks',m:{}},cloud:{f:'S',n:4,t:'Sea of cloud',m:{w:3}},wood:{f:'S',n:4,t:'Dark wood',m:{s:2}},lost:{f:'S',n:4,t:'Lost',m:{s:2,d:1}},foot:{f:'S',n:3,t:'What is that?',m:{s:3}},above:{f:'S',n:1.9,t:'Something above',m:{s:2}},
+think:{f:'S',n:4,t:'She thinks',m:{l:1}},cloud:{f:'S',n:4,t:'Sea of cloud',m:{w:3}},wood:{f:'S',n:4,t:'Dark wood',m:{s:2}},lost:{f:'S',n:4,t:'Lost',m:{s:2,d:1}},foot:{f:'S',n:3,t:'What is that?',m:{s:3}},above:{f:'S',n:1.9,t:'Something above',m:{s:2}},
 face:{f:'S',n:5.6,t:'It looks down',m:{s:3,w:2}},giant:{f:'S',n:4.5,t:'The giant',m:{s:2,w:3}},bow:{f:'S',n:3,t:'She bows',m:{w:1,d:1}},ribs:{f:'S',n:2.9,t:'Under the giant',m:{w:3}},blow:{f:'S',n:4,t:'Blue breath',m:{w:3}},
-fire:{f:'S',n:3.6,t:'Fire!',m:{w:2,s:1}},glow:{f:'S',n:2.1,t:'She smiles',m:{l:2}},paw:{f:'S',n:3.5,t:'Run!',m:{s:3}},angry:{f:'S',n:3.6,t:'Not happy',m:{s:1,f:1}},sprite:{f:'S',n:2.5,t:'Dog and light',m:{f:2,w:1}},legs:{f:'S',n:2.5,t:'Shapes in fog',m:{s:3}},
+fire:{f:'S',n:3.6,t:'Fire!',m:{w:2,s:1}},glow:{f:'S',n:2.1,t:'She smiles',m:{l:2}},paw:{f:'S',n:3.5,t:'Run!',m:{s:3}},angry:{f:'S',n:3.6,t:'Not happy',m:{s:1,f:1}},sprite:{f:'S',n:2.5,t:'Dog and light',m:{f:2,w:1,l:2}},legs:{f:'S',n:2.5,t:'Shapes in fog',m:{s:3}},
 valley:{f:'S',n:2.8,t:'Winter ends',m:{w:3},end:1},bloom:{f:'S',n:2.9,t:'Flowers open',m:{l:1,w:1},end:1},sun:{f:'S',n:4,t:'Home in the sun',m:{l:2,w:2},end:1}};
 var Clips=(function(){
  var V={},base='clips/';

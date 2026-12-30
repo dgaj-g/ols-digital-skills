@@ -1,4 +1,4 @@
-var FEAR={barn:1,side:1,dogin:1,list:0,weld:1,window:2,wings:2,panic:2,spin:2,alarm:3,rip:3,scream:3,dog:-1,laugh:-1,think:1,ice:1,lost:2,foot:2,above:2,face:3,legs:3,paw:3,goose:-1,brolly:-1,heart:-1,wave:-1,squash:-1,horn:-1,slide:-1};
+var FEAR={barn:1,side:1,dogin:1,list:0,weld:1,window:2,wings:2,panic:2,spin:2,alarm:3,rip:3,scream:4,dog:-1,laugh:-1,think:1,ice:1,lost:2,foot:2,above:2,face:4,legs:3,paw:3,goose:-1,brolly:-1,heart:-1,wave:-1,squash:-1,horn:-1,slide:-1};
 /* 4 SCARE BIG DEZ: choose four clips, then hold the dark and let go. */
 SC.scary=function(){return dez();};
 async function dez(o){o=o||{};

@@ -26,8 +26,8 @@ SC.poster=async function(){
  /* step 3 and 4: dress it, then the bus. The second time a van is parked in front. The third time the street is dark and one lamp is left. */
  var got=[0,0,0];
  for(var b=0;b<3;b++){van=b===1?1:0;night=b===2?1:0;if(night){if(vg)Toy.rem(vg);Toy.view([-1.2,2.15,9,-1.2,2.1,.3,4.6]);job('MegaMax switched off the street lights!','One small lamp still works, and the last bus is coming.');await wait(700);LP.x=wd.x<300?520:80;LP.y=wd.y<168?300:40;fit();show_();Toy.night(1);FX.bad();await wait(2500);}if(van){job('MegaMax parked a van in front of it!','The next bus is coming, and it is faster.');Toy.view(0);vanIn();FX.bad();await wait(2600);}
-  for(var tr=0;;tr++){blobs=[];await dress(b?35:tr?40:60);if(b)await guard();var r=await ride(b);got[b]=r;if(r>=5){FX.win();break;}
-   $('job').className='';job('Only '+r+' of 8 people could read it all.',why());await next('Fix my poster');}
+  for(var tr=0;;tr++){blobs=[];await dress(b?35:tr?40:60);if(b)await guard(tr);var r=await ride(b);got[b]=r;if(r>=5){FX.win();break;}
+   $('job').className='';job(r?'Only '+r+' of 8 people could read it all.':'Nobody could read it all.',why());await next('Fix my poster');}
   if(!b){job(got[0]+' of 8 people are coming to The Pearl!','');await wait(1700);}}
  Toy.night(0);things.forEach(function(m){Toy.rem(m);});Street.clear();Toy.view(0);
  var n=got[0]+got[1]+got[2];S.rate=n>=22?3:n>=16?2:1;$('job').className='';
@@ -78,12 +78,12 @@ SC.poster=async function(){
    X.innerHTML='';if(out!=='w')break;clockOff();await say();if(left<12)left=12;}
   clockOff();}
  /* the poster is up and the bus is on its way. The van throws paint at it. In the dark a seagull keeps knocking the lamp. */
- async function guard(){blobs=[];var DUR=night?11:12,t=0,nx=.5,vx=0,vy=0,gull=0,gx=0,gy=0,wiped=0,drag=0,CO=['#8a5cd0','#ffd23f','#e8123c','#19a7a3'];sel=null;$('x').innerHTML='';$('job').className='po';
+ async function guard(tr){/* each go after a lost bus gives more time between throws */var ea=1+.35*Math.min(3,tr||0);blobs=[];var DUR=night?11:12,t=0,nx=.5,vx=0,vy=0,gull=0,gx=0,gy=0,wiped=0,drag=0,CO=['#8a5cd0','#ffd23f','#e8123c','#19a7a3'];sel=null;$('x').innerHTML='';$('job').className='po';
   job(night?'A seagull is after the lamp!':'MegaMax is throwing paint!',night?'Keep the light on your words.':'Click the paint off your words.');clock(DUR,night?'Last bus in':'Next bus in',null);
   await run({tick:function(d,end){t+=d;nx-=d;
      if(night){LP.x+=vx*d;LP.y+=vy*d;vx*=Math.exp(-d*1.1);vy*=Math.exp(-d*1.1);if(LP.x<0||LP.x>PW)vx=-vx;if(LP.y<0||LP.y>PH)vy=-vy;LP.x=Math.max(0,Math.min(PW,LP.x));LP.y=Math.max(0,Math.min(PH,LP.y));if(gull>0)gull-=d;
-      if(nx<=0&&t<DUR-1.8){nx=1.5;var g=LP.x>PW/2?-1:1;vx=g*(230+Math.random()*120);vy=(Math.random()-.5)*220;gull=.8;gx=LP.x-g*70;gy=LP.y;FX.bad();}}
-     else if(nx<=0&&t<DUR-1.2){nx=Math.max(.42,.95-t*.05);var on=Math.random()<.75;blobs.push({x:on?wd.x+(Math.random()-.5)*wd.bw:40+Math.random()*520,y:on?wd.y+(Math.random()-.5)*wd.bh*.8:30+Math.random()*(VY-40),r:27+Math.random()*15,c:CO[Math.floor(Math.random()*4)]});if(blobs.length>9)blobs.shift();FX.pop();}
+      if(nx<=0&&t<DUR-1.8){nx=1.5*ea;var g=LP.x>PW/2?-1:1;vx=g*(230+Math.random()*120);vy=(Math.random()-.5)*220;gull=.8;gx=LP.x-g*70;gy=LP.y;FX.bad();}}
+     else if(nx<=0&&t<DUR-2){nx=Math.max(.42,.95-t*.05)*ea;var on=Math.random()<.75;blobs.push({x:on?wd.x+(Math.random()-.5)*wd.bw:40+Math.random()*520,y:on?wd.y+(Math.random()-.5)*wd.bh*.8:30+Math.random()*(VY-40),r:27+Math.random()*15,c:CO[Math.floor(Math.random()*4)]});if(blobs.length>9)blobs.shift();FX.pop();}
      if(t>=DUR)end(1);},
    down:function(m){var x=m[0]-X0,y=m[1]-Y0();if(night){if(x>-6&&x<PW+6&&y>-6&&y<PH+6){LP.x=x;LP.y=y;vx=vy=0;drag=1;FX.tick();}return;}for(var i=blobs.length-1;i>=0;i--){var p=blobs[i];if(Math.hypot(p.x-x,p.y-y)<p.r*1.35){blobs.splice(i,1);wiped++;FX.cut();pop(['Wiped!','Gone!','Clean!'][wiped%3],m[0],m[1]-10,'#17a673',22);return;}}},
    move:function(m,bt){if(!night||!drag)return;if(!bt){drag=0;return;}LP.x=Math.max(0,Math.min(PW,m[0]-X0));LP.y=Math.max(0,Math.min(PH,m[1]-Y0()));vx=vy=0;},up:function(){drag=0;},

@@ -11,6 +11,6 @@ window.Play=async function(p,d){d=JSON.parse(JSON.stringify(d||{}));var x=p.repl
 window.J3={probe:function(){return{st:S.st,done:S.done,live:LIVE(),help:!!$('help').offsetParent,job:$('job').innerText};},S:S,ORDER:ORDER,XS:XS,HOST:HOST};
 (async function(){if(document.readyState!=='complete')await new Promise(function(r){addEventListener('load',r);});if(window.LOST)return;try{await Promise.all(['800 19px Nunito','40px Chewy','40px Creepster'].map(function(f){return document.fonts.load(f);}));}catch(e){}
  Toy.init($('c'));S.rdy=1;fit();Toy.tune();S.ms=Toy.tune();if(S.ms>24){PR=.7;fit();if(Toy.tune()>24)Toy.easy();}requestAnimationFrame(frame);window.READY=1;
- var fm=/^#film=(.*)$/.exec(location.hash);if(fm){try{fm=decodeURIComponent(fm[1]);}catch(e){fm='';}watch(fm);return;}if(HOST){HOST.ready();return;}
+ var fm=/^#film=(.*)$/.exec(location.hash);if(fm){try{fm=decodeURIComponent(fm[1]);}catch(e){fm='';}/* after a click in the film the keys go back to the page it is shown on, so Escape there still closes it */addEventListener('pointerup',function(){setTimeout(function(){var w=window;try{while(w.parent!==w&&w.parent.document)w=w.parent;}catch(e){}try{w.parent.focus();}catch(e){}},0);});watch(fm);return;}if(HOST){HOST.ready();return;}
  var from=Q.get('at')||ORDER[0],i=ORDER.indexOf(from),g={x:{}};if(i<0){await Play('x-'+from.replace(/^x-?/,''),{});S.st='end';job('End');return;}
  for(;i<ORDER.length;i++){Object.assign(g,await Play(ORDER[i],g));if(Q.get('one'))break;}S.st='end';job('End');})();
