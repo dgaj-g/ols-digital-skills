@@ -3,7 +3,7 @@ var Toy=(function(){
 var T=THREE,R,scene,cam,sun,W=1366,H=379,look=new T.Vector3(),want=null,shad=1,ms=0;
 function cv(w,h,f){var c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t;}
 /* wood grain: pale streaks laid over the paint */
-var grain;function mkGrain(){grain=cv(256,256,function(x,w,h){x.fillStyle='#fff';x.fillRect(0,0,w,h);for(var i=0;i<90;i++){x.strokeStyle='rgba(90,50,20,'+(.03+Math.random()*.07)+')';x.lineWidth=.6+Math.random()*2.4;var y=Math.random()*h,a=Math.random()*5;x.beginPath();for(var k=0;k<=w;k+=16)x.lineTo(k,y+Math.sin(k/50+i)*a);x.stroke();}});grain.wrapS=grain.wrapT=T.RepeatWrapping;}
+var grain;function mkGrain(){grain=cv(256,256,function(x,w,h){x.fillStyle='#fff';x.fillRect(0,0,w,h);for(var i=0;i<90;i++){x.strokeStyle='rgba(90,50,20,'+(.03+Math.random()*.07)+')';x.lineWidth=.6+Math.random()*2.4;var y=Math.random()*h,a=Math.random()*5;x.beginPath();for(var k=0;k<=w;k+=16)x.lineTo(k,y+Math.sin(k/50+i)*a);x.stroke();}});grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.grain=1;}
 var MC={};function mat(c,rough){var k=c+'/'+rough;return MC[k]||(MC[k]=new T.MeshStandardMaterial({color:c,map:grain,roughness:rough||.62,metalness:0}));}
 /* a block with soft edges */
 var BG={};function box(w,h,d,c,r){var k=[w,h,d,r].join();if(!BG[k]){r=Math.min(r==null?.08:r,w/2.01,h/2.01,d/2.01);var s=new T.Shape(),a=w/2-r,b=h/2-r;s.moveTo(-a,-h/2);s.lineTo(a,-h/2);s.absarc(a,-b,r,-Math.PI/2,0);s.lineTo(w/2,b);s.absarc(a,b,r,0,Math.PI/2);s.lineTo(-a,h/2);s.absarc(-a,b,r,Math.PI/2,Math.PI);s.lineTo(-w/2,-b);s.absarc(-a,-b,r,Math.PI,Math.PI*1.5);var g=new T.ExtrudeGeometry(s,{depth:d-r*2,bevelEnabled:true,bevelThickness:r,bevelSize:r*.6,bevelOffset:-r*.6,bevelSegments:2,curveSegments:3});g.translate(0,0,-(d-r*2)/2);BG[k]=g;}
@@ -93,7 +93,7 @@ var cur=null,goal=null;function view(n,snap){goal=typeof n==='object'?n:(VW[n]||
 /* the last number is half the width of the picture at the thing looked at, so every window shape shows the same things across */
 function aim(d){var k=Math.min(1,d*3.2);for(var i=0;i<7;i++)cur[i]+=(goal[i]-cur[i])*k;cam.position.set(cur[0],cur[1],cur[2]);look.set(cur[3],cur[4],cur[5]);cam.aspect=W/H;var ds=cam.position.distanceTo(look),hw=cur[6];if(goal[7])hw=Math.max(hw,goal[7]*W/H);cam.fov=2*Math.atan(hw/ds*H/W)*180/Math.PI;cam.updateProjectionMatrix();cam.lookAt(look);}
 var tt=0;return{
- init:function(c){R=new T.WebGLRenderer({canvas:c,antialias:true,powerPreference:'high-performance'});R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;mkGrain();peg();build();},
+ init:function(c){try{if(/flat/.test(location.search))throw 0;R=new T.WebGLRenderer({canvas:c,antialias:true,powerPreference:'high-performance'});}catch(e){R=window.Flat(c);}R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;mkGrain();peg();build();},
  size:function(w,h,pr){W=w;H=h;R.setPixelRatio(1);R.setSize(Math.round(w*pr),Math.round(h*pr),false);},
  /* a slow computer: smaller picture, then no shadows */
  tune:function(){var f=performance.now();for(var i=0;i<4;i++)R.render(scene,cam);R.getContext().finish();ms=(performance.now()-f)/4;return ms;},easy:function(){R.shadowMap.enabled=false;sun.castShadow=false;scene.traverse(function(m){if(m.material)m.material.needsUpdate=true;});},
