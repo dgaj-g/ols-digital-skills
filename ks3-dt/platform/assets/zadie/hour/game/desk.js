@@ -30,7 +30,7 @@ function desk(P,o){o=Object.assign({items:KINDS.slice(0,17),hero:'zadie',tabs:['
  const room=n=>JSON.stringify({v:1,t:'',f:pack(P)}).length+n<FILMMAX;
  function put1(k,p,pt){if(p.L.length>=o.max+1){say1('That panel is full. Delete something first.');return}if(!room(12)){say1('The whole page is full. Delete something first.');return}const l=p.add({k,x:pt.x,y:Math.min(212,Math.max((HT[k]||60)*.6,pt.y+(HT[k]||60)/2)),h:Math.min(140,HT[k])});jig(l,'pop',200);UI.cur=p;pick(l);after()}
  const who=()=>{const p=UI.cur;return SEL&&SEL.P===p?SEL:heroOf(p)||p.L[p.L.length-1]||null};
- const nm=l=>!l?'':l.k==='zadie'?'Zadie':l.k==='bowl'?'Kevin':'the '+NAME[l.k].replace('big Kevin','big fish');
+ const nm=l=>!l?'':l.k==='zadie'?'Zadie':l.k==='bowl'?'Kevin':'the '+NAME[l.k];
  const FILL={Elements(){shelf(o.items,put1);[...shelfE.querySelectorAll('.it')].forEach(b=>{b.title=cap1(NAME[b.dataset.k]);b.setAttribute('aria-label',b.title)})},
  Zadie(){const a=H('pz',shelfE),f=H('fz',shelfE);POSES.forEach(k=>{const b=btnE(a,'pic',`<img src="game/a/z-${k}.png" alt="" draggable="false">`,()=>{const z=heroOf(UI.cur);if(z){pose(z,k);snd('pop');after()}},{walk:'Walking',arms:'Arms up',point:'Pointing',cross:'Arms folded',sit:'Sitting',floor:'On the floor'}[k]);b.dataset.p=k});
   FACES.forEach(k=>{const b=btnE(f,'pic f','',()=>{const z=heroOf(UI.cur);if(z){pose(z,z.pose,k);snd('pop');after()}},'Face: '+({smile:'happy',big:'very happy',lol:'laughing',grin:'grinning',love:'in love',awe:'amazed',calm:'calm',explain:'talking',gap:'gappy smile',eat:'eating',tired:'tired',shock:'shocked',fear:'scared',angry:'angry',monster:'furious'}[k]));b.dataset.f=k;b.append(headSvg(k))})},
@@ -90,5 +90,5 @@ async function mine(o,g){const P=strip([0,1,2,3].map(i=>({c:SKY[i]}))),ST0=[['wa
    if(n===4)return HP.bring('crocodile',p,240,205,'Drag <b>the crocodile</b> into panel 4. He always says something.');
    if(!P.some(p=>p.L.some(l=>l.t)))return HP.tab('Text','Open <b>Text</b> to give somebody words.')||HP.type('#wd','Hold on, Kevin!','Click in the box and type some words. Anything you like.');
    return HP.hit('#go','Your page is ready. Click <b>Print it</b>. Or try things out first!')},ready:first?'It is ready to print. Change anything you like first.':'Change anything you like. Then print it again.'});first=0;
-  job('Printed! It is on the bus, in the shop and at the dentist.');snd('ding');await perform(P,'zadie');snd('hooray');job('The letters are in. Every one is about <b>your</b> page.');await post(letters(P,'zadie',3));const again=await press2('Finished','Change it');$('#shelf').replaceChildren();$('#bot').classList.remove('post');layout();if(!again)break}
+  job('Printed! It is on the bus, in the shop and at the dentist.');snd('ding');await perform(P,'zadie');snd('hooray');job('Readers have sent you letters. Every one is about <b>your</b> page.');await post(letters(P,'zadie',3));const again=await press2('Finished','Change it');$('#shelf').replaceChildren();$('#bot').classList.remove('post');layout();if(!again)break}
  o.page=pack(P);o.share=filmOf(P)}

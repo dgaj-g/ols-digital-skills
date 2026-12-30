@@ -12,7 +12,7 @@
       qs: [
       { stem: 'A rule on a page starts with .cake:hover. When does it work?', options: ['When somebody points at the cake', 'As soon as the page opens', 'When nobody is looking at it', 'All day and all night'], explain: ':hover means the pointer is on top of it.' },
       { stem: 'A gate has transition: 2s. It opens too slowly. What do you change the 2s to?', options: ['0.3s', '4s', '20s', '2px'], explain: 'The number is how long the move takes. A smaller number is quicker.' },
-      { stem: 'A cat must start to dance 3 seconds after the others. Which property do you change?', options: ['animation-delay', 'animation-duration', 'opacity', 'font-size'], explain: 'animation-delay is how long it waits before it starts.' },
+      { stem: 'A cat must start to dance 3 seconds after the others. Which line of code do you change?', options: ['animation-delay', 'animation-duration', 'opacity', 'font-size'], explain: 'animation-delay is how long it waits before it starts.' },
       { stem: 'The code for a link is <a href="#tea">Bath time</a>. Where does it take you?', options: ['To the part called tea', 'To the part called bath', 'To a page about time', 'Nowhere at all'], explain: 'A link goes to the place in href. The words on it can say anything.' },
       { stem: 'The rule @media (max-width: 600px) stacks the boxes on a page. On which screen do they stack?', options: ['On a phone 400px wide', 'On a big screen 1400px wide', 'On a television 1900px wide', 'On every screen'], explain: 'max-width: 600px means screens up to 600px wide.' }
     ],

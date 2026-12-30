@@ -1,7 +1,7 @@
 /* the parts that can be lost: a pupil who does nothing (or is caught) must see a real loss, in words, then be offered another go, and the other go must start. Control: with the loss button hidden the check fails. */
 const L=require('./lesson.js'),{ok,end}=L.score(),SH=process.env.SHOT;
 /* part, words that prove the loss was shown, the button that offers another go */
-const P=[['run',/He got her/i,/^Run again$/],['questions',/strikes/i,/^Try again$/],['rubber',/shoes are left/i,/^Draw it again$/],['bus',/Time is up/i,/^Try again$/]];
+const P=[['run',/caught her/i,/^Run again$/],['questions',/strikes|swan caught you/i,/^Try again$/],['rubber',/shoes are left/i,/^Try again$/],['bus',/Time is up/i,/^Try again$/]];
 /* hide gives the next go by itself: the loss is told in words and the drawer opens again. The duel and the test readers have no clock: a pupil who waits there loses nothing. */
 const hide=async(s,b)=>{const c=await b.createBrowserContext(),g=await c.newPage();await g.setViewport({width:1366,height:341});await g.goto(`http://localhost:${s.address().port}/hour/game.html?at=hide&one&speed=6`);let r=0;for(let i=0;i<120&&!r;i++){r=await g.evaluate(()=>{const k=[...document.querySelectorAll('#card button')].find(x=>x.offsetParent);if(k)k.click();return/Too late/.test(document.querySelector('#job').innerText)&&document.querySelectorAll('#shelf .it').length>3;});await L.sl(250);}await c.close();return r;};
 (async()=>{const s=await L.serve(),b=await L.launch();

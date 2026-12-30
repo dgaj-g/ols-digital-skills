@@ -19,6 +19,8 @@
   MAIN.forEach(function (k, i) { SCREENS[k] = part(k, CHIP[i], function () { go(MAIN[i + 1] || 'x-menu'); if (!i) Shell.firstDone(); }); });
   E.X.forEach(function (q) { SCREENS['x-' + q.id] = part('x-' + q.id, MENU, function (n) { if (n) st.x[q.id] = E.better(q.id, st.x[q.id], n); go('x-menu'); }); });
   function card(q) { var b = st.x[q.id], n = E.stars(q.id, b); return '<button data-act="open" data-arg="' + q.id + '"><img src="hour/more/' + q.id + '.jpg" alt=""><span>' + esc(q.t) + '</span> <i>' + '★★★'.slice(0, n) + '</i><b>' + esc(b == null ? T.none : f(q.b, { n: b })) + '</b><small>' + esc(q.d) + '</small></button>'; }
+  /* the cards' pictures are fetched early, so no card is ever blank */
+  setTimeout(function () { E.X.forEach(function (q) { new Image().src = 'hour/more/' + q.id + '.jpg'; }); }, 4000);
   SCREENS['x-menu'] = function () {
     return { chip: MENU, job: T.job, help: T.help, state: 'menu', acts: { open: function (id) { go('x-' + id); } }, auto: function () { return ['#stage button']; },
       stage: '<h2>' + esc(T.big) + '</h2><div class="xs">' + E.X.map(card).join('') + '</div><a class="cred" href="hour/credits.html" target="_blank" rel="noopener">' + esc(T.credits) + '</a>' };

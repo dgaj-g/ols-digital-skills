@@ -36,7 +36,7 @@
    },
    {
     "id": "j2x12-3",
-    "stem": "A cat must start to dance 3 seconds after the others. Which property do you change?",
+    "stem": "A cat must start to dance 3 seconds after the others. Which line of code do you change?",
     "options": [
      "animation-delay",
      "animation-duration",
