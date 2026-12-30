@@ -1,0 +1,147 @@
+{
+ "id": "j1-11.deck",
+ "lesson": "j1-11",
+ "driveFileId": "1uL24KNP2VMuRQNcu-vz_VG08oHautQec9gZjnBYjQz0",
+ "year": "j1",
+ "theme": {
+  "id": "walters-board",
+  "name": "Walter's Board",
+  "ground": "#FFF1C9",
+  "panel": "#FFFFFF",
+  "accent": "#6D28D9",
+  "accent2": "#B3261E",
+  "text": "#1F1B3A",
+  "dim": "#4F4A6B",
+  "display": "Nunito",
+  "body": "Nunito"
+ },
+ "deckName": "KS3 DT · J1 Lesson 11 — Poster Design (Teacher Deck)",
+ "sections": [
+  {
+   "id": "opening",
+   "chunk": "hour-first",
+   "slides": [
+    {
+     "kind": "title",
+     "bg": "title",
+     "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+     "heading": "Poster Design",
+     "sub": "Walter is 13 and he needs a home. You design his billboard.",
+     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. Orla runs a dog rescue. Walter has waited there longer than any other dog. Each pupil goes for a drive first and reads real boards as they come closer. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Today: a poster that works",
+     "bullets": [
+      "You design a billboard for a road.",
+      "You use the tools designers use: layers, flip, fonts and colour.",
+      "Then you test it on people who are driving past."
+     ],
+     "notes": "WHEN: once most of the class has finished the drive.\n\nSAY: these tools have the same names in Canva and other design programs. When you learn them here, you can use them there too.\n\nTHEN: read the three lines aloud. Do not explain more now, because the lesson teaches each tool when it is needed."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "How the hour runs",
+     "bullets": [
+      "Go for a drive. Then answer five warm-up questions.",
+      "Design Walter's billboard and get him a home.",
+      "Then there are more dogs, and a machine that gives you very strange jobs.",
+      "Last, five end questions."
+     ],
+     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: Orla has the billboard until Saturday, so there is not long. If you are stuck, click Stuck? Show me. It shows you what to do."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Make them look",
+     "bullets": [
+      "What would make YOU look up from your phone?",
+      "Change one thing on the board. Watch what the dogs do.",
+      "Undo is always there, so be brave."
+     ],
+     "notes": "WHERE THE CLASS IS: a sausage board has gone up across the road. Six dogs are looking at the sausages. Pupils change Walter's board until the dogs look at him.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: each dog likes something different. Change one thing at a time and watch what the dogs do.\n\nTHE EXAMPLE: hold up a sheet of paper with a tiny drawing in the corner, then one with the same drawing filling the page. Ask which one the back row noticed.",
+     "shot": "walter-tug"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Can a driver read it?",
+     "bullets": [
+      "Your board gets a red light test.",
+      "People in cars tell you what they saw.",
+      "Fix what they missed. Then test it again."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils are putting words on Walter's board and testing it on the street.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: read what the drivers say. They tell you what is wrong. Change that one thing and test it again.\n\nTHE EXAMPLE: write one word on the board as small as you can. Ask the back row to read it. Rub it out and write it again, bigger each time, until they can.",
+     "shot": "walter-words"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "The same dog, a new shape",
+     "bullets": [
+      "A phone is tall. A bus is long. A badge is round.",
+      "The design has to change to fit.",
+      "The van will not wait, so choose what matters most."
+     ],
+     "notes": "WHERE THE CLASS IS: the printer's van is leaving, and pupils are fitting Walter on to a phone and a badge. For the side of the bus, they also write what Walter says to the people in the queue.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: do the picture first, then the biggest words, then the small words.\n\nTHE EXAMPLE: hold a sheet of paper tall, then turn it on its side. Ask where they would put the dog each time.",
+     "shot": "walter-rush"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Words that make people act",
+     "bullets": [
+      "Write your sign in your own words.",
+      "Funny, kind or bossy. You choose.",
+      "Would they make somebody stop the car?"
+     ],
+     "notes": "WHERE THE CLASS IS: Sid from the sausage shop has spoiled Walter's board and pupils are putting it right, or they are choosing a family for Walter, or pupils are making a sign for a front door or a board for another dog.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: say your line in a quiet voice first. If it sounds like something you would really say, use it.\n\nTHE EXAMPLE: ask the class for three ways to say 'Please close the door': one funny, one kind and one bossy.",
+     "shot": "walter-sign"
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "More to try",
+     "bullets": [
+      "Make six dogs look at Pepper's board, or put more of Sid's jokes right.",
+      "Spin the job machine and design for a pirate or a goat.",
+      "Go back on the road and read the boards from even further away."
+     ],
+     "notes": "WHERE THE CLASS IS: Walter has a home. Quick pupils get here after about 30 minutes. Careful pupils have about ten minutes here.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try the job machine. It gives you a different job every time.",
+     "shot": "walter-more"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "closer",
+     "bg": "closer",
+     "heading": "Before the bell",
+     "sub": "Click Go to the end questions.",
+     "bullets": [
+      "Five questions about what you did today.",
+      "Then say how it went and if you enjoyed it."
+     ],
+     "notes": "WHEN: ten minutes before the bell.\n\nSAY: everyone, click Go to the end questions now. It is at the top of your screen.\n\nIF THERE IS TIME: ask two pupils to read out the words on their last board, and which dog it was for.\n\nNEXT TIME: they make a comic, and whatever they draw in it comes to life on the screen."
+    }
+   ]
+  }
+ ]
+}

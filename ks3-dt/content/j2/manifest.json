@@ -30,6 +30,11 @@
    "color": "#D97C4F"
   },
   {
+   "id": "b7",
+   "name": "Keep It Safe",
+   "color": "#2FA3A0"
+  },
+  {
    "id": "b6",
    "name": "Real or Not?",
    "color": "#7C6FD9"
@@ -162,44 +167,45 @@
   {
    "id": "j2-11",
    "num": 11,
-   "title": "Cipher School",
-   "tagline": "You hide a message in code, then break somebody else's.",
-   "block": "b4",
-   "icon": "🔐",
-   "status": "soon",
+   "title": "Web Design 1",
+   "tagline": "Gert was an Ugly Sister. Now she has a hotel, and you change its web page.",
+   "block": "b5",
+   "icon": "🌐",
+   "status": "ready",
    "coverSuitability": "ok",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j2/lessons/j2-11.json"
   },
   {
    "id": "j2-12",
    "num": 12,
-   "title": "The Courtroom",
-   "tagline": "You meet the real UK laws about computers, and see how they are used.",
-   "block": "b4",
-   "icon": "⚖️",
-   "status": "soon",
+   "title": "Web Design 2",
+   "tagline": "Cats run this pier, and nothing on it works. You make the page move.",
+   "block": "b5",
+   "icon": "🎡",
+   "status": "ready",
    "coverSuitability": "ok",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j2/lessons/j2-12.json"
   },
   {
    "id": "j2-13",
    "num": 13,
-   "title": "Con Artist Files",
-   "tagline": "You learn to spot the tricks people use to con others online.",
-   "block": "b4",
-   "icon": "🎣",
+   "title": "Launch Day",
+   "tagline": "You finish your site, publish it for your class and find out what they think of it.",
+   "block": "b5",
+   "icon": "🚀",
    "status": "soon",
-   "coverSuitability": "caution",
-   "coverNote": "Most of this hour is class discussion, which is much harder to lead without knowing the class. If cover cannot be avoided, the on-screen work stands on its own and the discussion can be picked up next lesson.",
+   "coverSuitability": "ok",
    "absenceInferenceEligible": true
   },
   {
    "id": "j2-14",
    "num": 14,
-   "title": "Skeleton Crew",
-   "tagline": "You build the skeleton of a real web page in HTML.",
-   "block": "b5",
-   "icon": "🧱",
+   "title": "Cipher School",
+   "tagline": "You hide a message in code, then break somebody else's.",
+   "block": "b7",
+   "icon": "🔐",
    "status": "soon",
    "coverSuitability": "ok",
    "absenceInferenceEligible": true
@@ -207,10 +213,10 @@
   {
    "id": "j2-15",
    "num": 15,
-   "title": "Style Salon",
-   "tagline": "You style your web page with CSS until it looks the way you want it.",
-   "block": "b5",
-   "icon": "🎨",
+   "title": "The Courtroom",
+   "tagline": "You meet the real UK laws about computers, and see how they are used.",
+   "block": "b7",
+   "icon": "⚖️",
    "status": "soon",
    "coverSuitability": "ok",
    "absenceInferenceEligible": true
@@ -218,12 +224,13 @@
   {
    "id": "j2-16",
    "num": 16,
-   "title": "Launch Day",
-   "tagline": "You finish your site, publish it for your class and find out what they think of it.",
-   "block": "b5",
-   "icon": "🚀",
+   "title": "Con Artist Files",
+   "tagline": "You learn to spot the tricks people use to con others online.",
+   "block": "b7",
+   "icon": "🎣",
    "status": "soon",
-   "coverSuitability": "ok",
+   "coverSuitability": "caution",
+   "coverNote": "Most of this hour is class discussion, which is much harder to lead without knowing the class. If cover cannot be avoided, the on-screen work stands on its own and the discussion can be picked up next lesson.",
    "absenceInferenceEligible": true
   },
   {
