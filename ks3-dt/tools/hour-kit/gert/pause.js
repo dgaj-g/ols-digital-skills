@@ -1,0 +1,13 @@
+/* Pause stops the game's clock; Carry on starts it again; a reload comes back to the same part with everything kept */
+const L=require('./lesson.js'),{ok,end}=L.score(),sl=L.sl;(async()=>{const s=await L.serve(),u='http://localhost:'+s.address().port+'/hour.html?speed=1&f=',b=await L.launch(),g=await b.newPage();g.on('pageerror',e=>ok('page error '+e.message.slice(0,150),false));await g.setViewport({width:1366,height:379});
+const say=t=>g.evaluate(t=>{const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent!==null&&b.textContent.trim()===t);if(b)b.click();return!!b;},t),game=async()=>{for(let i=0;i<100;i++){for(const f of g.frames())if(/game\.html/.test(f.url())&&await f.evaluate(()=>!!(window.READY&&window.PART)).catch(()=>0))return f;await sl(100);}};
+await g.goto(u+'new,at_race');await sl(900);await say('Carry on');let f=await game();const now=()=>f.evaluate(()=>performance.now());
+const a0=await now();await sl(700);const a1=await now();ok('the clock runs in play',a1>a0+300,[a0,a1]);ok('Pause button there',await say('Pause'));await sl(300);const a=await now();await sl(1500);const c=await now();ok('nothing moves on Pause',Math.abs(c-a)<1,[a,c]);ok('Carry on there',await say('Carry on'));await sl(900);const d=await now();ok('moves again',d>c+300,[c,d]);
+await g.evaluate(()=>{const s=App.st();s.x={mirror:4};s.scr='mine';Shell.save();App.flush();});await g.goto(u.replace('&f=',''));await sl(900);await say('Carry on');f=await game();await sl(1200);
+const E=f=>f.evaluate(()=>{const c=document.querySelector('#card button, #over button, .pickc');return!!c});
+for(let i=0;i<40&&await f.evaluate(()=>!document.querySelector('#site h1')||!window.PICKED&&document.querySelectorAll('#card .big, #card button').length>0);i++){await f.evaluate(()=>{const b=[...document.querySelectorAll('#card button')].find(x=>x.offsetParent);if(b)b.click()});await sl(400)}
+await f.evaluate(()=>{const b=document.querySelector('#pick button');if(b)b.click()});await sl(1500);
+await f.evaluate(()=>{put('sky','background','#336699');put('sign','text','The Swamp Spa');if(window.onset)onset('sky','background','#336699')});await sl(2500);
+const K=await g.evaluate(()=>App.st().g.dmine);ok('her half made page is saved as she goes',/336699/.test(K||''),K);
+await g.goto(u.replace('&f=',''));await sl(900);ok('welcome back shown',await say('Carry on'));f=await game();await sl(1800);const B=await f.evaluate(()=>[PART,ST.sky.background,ST.sign.text]);ok('same part, same page',B[0]==='mine'&&B[1]==='#336699'&&B[2]==='The Swamp Spa',B);ok('best kept',await g.evaluate(()=>App.st().x.mirror===4));
+await b.close();s.close();process.exit(end());})();

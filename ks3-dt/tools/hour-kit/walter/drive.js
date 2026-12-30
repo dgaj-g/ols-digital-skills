@@ -24,7 +24,7 @@ exports.part = async (g, getHour, o = {}) => {
       if (k !== last) { last = k; since = Date.now(); if (o.onHelp) await o.onHelp(d, s, fr); } else if (Date.now() - since > 60000) return 'stuck: ' + k;
       const q = await offs(fr); for (const a of ['x', 'x2']) if (d[a] != null) d[a] += q.x; for (const a of ['y', 'y2']) if (d[a] != null) d[a] += q.y;
       if (d.k === 'wait' || d.k === 'until') {
-        if (!s.ed) { await fr.evaluate(() => HELP.shut()); if (d.k === 'until') { for (let i = 0; i < 900; i++) { const m = await fr.evaluate(() => [window.DRV && DRV.m, !!document.querySelector('.snap')]); if (m[0] <= d.m || !m[1]) break; await sl(15); } await g.keyboard.press('Space'); } }
+        if (!s.ed && process.env.SHUT) { await fr.evaluate(() => HELP.shut()); if (d.k === 'until') { for (let i = 0; i < 900; i++) { const m = await fr.evaluate(() => [window.DRV && DRV.m, !!document.querySelector('.snap')]); if (m[0] <= d.m || !m[1]) break; await sl(15); } await g.keyboard.press('Space'); } }
         await sl(d.k === 'wait' ? 600 : 200); continue;
       }
       if (d.k === 'click') await g.mouse.click(d.x, d.y);
