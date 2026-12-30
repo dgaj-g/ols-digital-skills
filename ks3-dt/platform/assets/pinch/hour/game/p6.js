@@ -10,14 +10,14 @@ async function toms(o,g){ttl('The Three Toms');deck(-900,900);bunt(-430,430,196)
   tm.slice().forEach(m=>{m.x+=m.v*dt;m.e.style.transform=`translate(${m.x-15}px,0) rotate(${m.x*3.6}deg)`;T.forEach(q=>{if(!m.hit[q.i]&&Math.abs(m.x-q.p.x)<25&&q.p.y<25){m.hit[q.i]=1;m.dead=1;hits++;snd('splat');shake();q.p.say(rnd(['SPLAT!','My FUR!','Not the face!','Cold!']),900);fx('SPLAT',q.p.x,60,'#e5432f');chips()}});if(m.dead||Math.abs(m.x)>Math.max(620,V.r+30)){if(!m.dead)snd('pop');m.e.remove();tm=tm.filter(z=>z!==m);if(!m.dead)done++;chips()}});
   if(ph===1){const a=clk6%LP;clk6+=dt;const b=clk6%LP;if(b<a)loops++;const n=Math.floor(clk6/.6);if(n!==beat){beat=n;tone(n%4?96:130,.13,{to:50,v:n%4?.09:.16});if(n%2)noise(.04,3200,.03)}
    T.forEach(q=>{if(!q.set)return;const d=q.dl;if(a<=b?d>=a&&d<b:d>=a||d<b){if(q.sk){q.sk=0}else hop(q)}});hd6.style.left=b/LP*100+'%'}};
- const chips=()=>{if(ph===0)chip(`Tomato hits: ${hits} of 4`)};
+ const chips=()=>{if(ph===0)chip(`Tomato hits: ${Math.min(hits,4)} of 4`)};
  const intro=pup('throw',V.r+40,{h:88,z:4});
  job('Meet the <b>Three Toms</b>, your pier’s dancers. Press <b>1</b>, <b>2</b> and <b>3</b> to make each one jump. Try them all!');const tried=[0,0,0];HINT=()=>{const i=T.findIndex((q,i)=>!tried[i]);return i<0?null:HP.hit(T[i].b,`Click this Tom, or press <b>${i+1}</b>. He jumps!`)};
  await until(()=>{T.forEach((q,i)=>{if(q.t<JT)tried[i]=1});return tried.every(Boolean)});HINT=null;T[1].p.say('We are STARS!',1200);await wait(900);
  intro.say('Stars? You are LUNCH!',1700);snd('yowl');await intro.walk(Math.min(V.r-60,430),260);intro.d=-1;await wait(700);
  HINT=()=>{let best=null;for(const m of tm)for(const q of T){const d=(q.p.x-m.x)/m.v;if(d>JT*.26&&d<JT*.62&&q.t>JT-.1&&(!best||d<best.d))best={d,q}}return best?HP.hit(best.q.b,`Now! Click Tom ${best.q.i+1}, or press <b>${best.q.i+1}</b>.`):HP.wait('Wait until a tomato is close to a Tom.')};
  let tries=0;for(;;){JT=.78*EA();hits=done=0;tm.forEach(m=>m.e.remove());tm=[];chips();job('Pinch is throwing tomatoes! Make each Tom jump just before one reaches him.');
-  const L=[[1,200],[1,230],[-1,230],[1,270],[0,215],[-1,300],[1,330],[0,240],[1,360],[-1,380],[0,270]].slice(0,Math.max(5,11-3*tries));let n=0;
+  const L=[[1,200],[1,230],[-1,230],[1,270],[0,215],[-1,300],[1,330],[0,240],[1,360],[-1,380],[0,270]].slice(0,Math.max(3,11-4*tries));let n=0;
   for(const [s,v] of L){if(hits>=4)break;n++;const X=Math.max(500,Math.min(V.r-20,600));if(n===5)job('Now the tomatoes come from both sides!');intro.say(n%3===1?rnd(['Tomato!','Ripe ones!','Catch!']):'',600);if(s>=0)roll(X,-v/EA());if(s<=0)roll(-X,v/EA());const w=performance.now();await until(()=>hits>=4||!tm.length||(n>5&&performance.now()-w>1500*EASE&&tm.length<2&&Math.abs(tm[0].x)<120))}
   await until(()=>!tm.length||hits>=4);if(hits<4)break;tries++;HINT2=HINT;await card('The Toms are covered in tomato','Wait until the tomato is close. Then press the number under that Tom.')}
  HINT=null;JT=.78;o.p6=11-hits;snd('win');intro.say('I am out of tomatoes!',1300);await wait(700);intro.walk(V.r+80,320).then(()=>intro.gone());T[1].p.say('Now, our BIG dance.',1500);await wait(1500);

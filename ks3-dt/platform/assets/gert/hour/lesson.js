@@ -33,7 +33,7 @@
   Shell.start({ name: 'j2-11', key: 'j2l11-', S: S, first: 'sign', firstScreens: ['sign'], quiet: QUIET, menu: 'x-menu', screens: SCREENS, pic: function () { return ''; },
     fresh: function () { return { scr: 'sign', g: {}, x: {} }; }, isMain: function (s) { return has(MAIN, s); }, isExtra: function (s) { return /^x-/.test(s); }, busy: function () { return false; },
     before: function () { if (!has(MAIN, st.scr) && !/^x-(?!menu)/.test(st.scr)) Host.stop(); }, noIdle: function () { return Host.id() !== null; }, onHelp: function () {},
-    onLoad: function (s) { var m = /at_([a-z0-9]+)/.exec(Shell.FLAG); s.g = s.g || {}; s.x = s.x || {}; if (m && has(MAIN, m[1])) s.scr = m[1]; if (m && E.by(m[1])) s.scr = 'x-' + m[1]; if (/xmenu/.test(Shell.FLAG)) s.scr = 'x-menu'; },
+    onLoad: function (s) { /* back another day: a new lesson, so the clock starts again */ if (Date.now() - (s.t0 || 0) > 75 * 60000) s.t0 = Date.now(); var m = /at_([a-z0-9]+)/.exec(Shell.FLAG); s.g = s.g || {}; s.x = s.x || {}; if (m && has(MAIN, m[1])) s.scr = m[1]; if (m && E.by(m[1])) s.scr = 'x-' + m[1]; if (/xmenu/.test(Shell.FLAG)) s.scr = 'x-menu'; },
     onLeave: function () {}, info: function () { return { step: has(MAIN, st.scr) ? st.scr : '', x: st.x, g: st.g }; } });
   window.Lesson = { round: ROUND, steps: MAIN.slice(1), firstScreens: ['sign'], extras: E.X.map(function (x) { return x.id; }), mid: 'bears', wrong: function () { return null; }, lateAt: function (i) { return i.scr === 'mine'; }, place: function () { return JSON.stringify([st.scr, st.g, st.x]); } };
 })();

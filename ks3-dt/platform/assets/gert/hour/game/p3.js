@@ -23,7 +23,7 @@ async function button(o,g){ttl('The door');hotel({sky:{background:'#f2a541'},sig
   const ln=[],ord=['ball1','witch','giant','bow1','witch','ball2','witch','bear','witch','giantg1','bow2'];let k=0,to=0;const spd=()=>1;window.onenter=null;
   while(N<5&&W<2&&k<ord.length+4){const q=pup(ord[k%ord.length],start(),{});k++;ln.push(q);if(q.k==='witch')q.say(rnd(['I am a princess. Honest.','Room for one? Hee hee.','I am just the postman.']),0);else q.say(rnd(['A room, please!','Ooh, nice door.','My feet hurt.']),1800);await q.walk(DX-30,q.k==='witch'?105:125);const v=verb(ST.door.text);if(!v){q.say(`"${ST.door.text}"? What?`,1200);await wait(900)}
    let a=(v||['stop'])[0],old=0;if(q.k==='witch'&&a!=='in'){if(used[a]){old=1;q.say('That trick again? I am ready for it!',1500);await wait(1300);a='in'}used[a]=1}if(a==='in'){q.say(q.k==='witch'?'Hee hee hee!':'Lovely!',700);if(q.k==='witch'){W++;snd('witch');shake($('#site'))}else N++;ln.shift();await checkin(q,N+W)}else{await act(q,v||DO[11]);ln.shift();if(PUPS.includes(q)){q.say(q.k==='witch'?'Curses!':'Rude!',900);q.walk(start(),300).then(q.gone)}if(q.k==='witch')fx('Ha!',DX,150,'#fff')}sc();await wait(250)}
-  HINT=null;if(N>=5&&W<2){snd('win');break}await card(W>=2?'She is in the kitchen':'Too many went home',W>=2?'The witch got in twice. She ate the curtains.':'Guests only come in if the button says so.','Try again')}
+  HINT=null;if(N>=5&&W<2){snd('win');break}await card(W>=2?'She is in the kitchen':'Too many went home',W>=2?'The witch got in twice. She ate the curtains.<br>When she is next, type a trick she has not seen, like Swim.':'Guests only come in if the button says so.','Try again')}
  allow({});await go('Every trick learned')}
 /* part 7: the witch is in the page. she changes it, you put it back */
 async function haunt(o,g){for(;;){wipe();ttl('The witch is in the page');const R={sign:{'font-size':42,color:'#fff6df'},sky:{background:'#2f6fd0'},room:{'border-radius':25},hotel:{gap:24},door:{text:'Come in',background:'#d81f4a'}};hotel({cls:'wide',...R});V.need=780;const G=pup('gert',196,{d:-1});layout();document.querySelectorAll('.room').forEach((r,i)=>lodger(i,['cat','bear','giantg2'][i]));
@@ -40,4 +40,4 @@ async function haunt(o,g){for(;;){wipe();ttl('The witch is in the page');const R
  function set2(e,p,v){put(e,p,v)}
  let bad=0;while(fixed<NEED_&&bad<5){await wait(100);bad=wrong().length>=3?bad+.1:Math.max(0,bad-.2);if(bad>.2)G.say(`Your guests leave in ${Math.ceil(5-bad)}`,400)}on=0;HINT=null;onset=null;
  if(fixed>=NEED_){snd('slam');w.say('Your page is TOO GOOD! Waaaah!',0);allow({});for(let j=0;j<=30;j++){w.rot=j*24;w.x+=14;w.y+=6;await wait(30)}w.gone();snd('win');await go('The witch is out of the page');return}
- snd('witch');await card('The guests ran','Three things were wrong for too long.','Try again')}}
+ snd('witch');await card('The guests ran','Three things were wrong for too long.<br>Find what looks wrong, click it, and put it right.','Try again')}}

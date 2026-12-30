@@ -17,7 +17,7 @@ async function phone(o,g){ttl('The big squeeze');V.need=1000;deck(-900,900,{nora
  HINT=()=>fell?null:toW(360,'This is the edge of the page. Drag it to the left.');await until(()=>fell);HINT=null;job('They fell off! Three cats in a row need <b>480 px</b> (pixels). A phone is only 360 px wide.');await wait(2300);
  /* 2: the rule */
  lim=300;const TP=()=>V.r<600?{x:V.r-214,y:232}:{x:352,y:150};const t=tag('media',{sel:'@media',p:'max-width',u:'px',a:300,b:900,s:10,v:300,...TP(),c:'#1f8fa0',ends:['small page','wide page'],on:v=>{lim=v}});{const L=t.d.querySelector('.ln'),n=L.childNodes,s=L.querySelector('span');n[1].textContent=' (';s.lastChild.textContent='px)';L.lastChild.textContent=' { stack }'}
- job('Three cats in a row need <b>480 px</b>. Set this rule a bit bigger than 480, so they stack in a tower before they fall.');let seenS=0,seenB=0,f0=fell;
+ job('On a page smaller than this number, the cats stack in a tower. Set it a bit bigger than <b>480</b>.');let seenS=0,seenB=0,f0=fell;
  const tk=TICK;TICK=dt=>{tk(dt);if(fell!==f0){f0=fell;seenS=seenB=0;C[1].p.say('We fell before we stacked! Bigger number!',1800)}if(!row&&W<=370&&lim>=NEED-5)seenS=1;if(row&&W>=860)seenB=1;chip(`Works on a phone: ${seenS?'✓':'not yet'}`,`Works on a big screen: ${seenB?'✓':'not yet'}`)};
  HINT=()=>{const h=HP.tag('media',560,'The cats need 480 px to stand in a row. Pick a slightly bigger number.',60);if(h&&h.do.k!=='wait')return h;if(!seenS)return toW(350,'Now squeeze the page and test your rule.');return toW(900,'Now make it wide again.')};
  let told=0;await until(()=>{if(lim>=NEED&&!told&&!seenS){told=1;job('Now test your rule. Squeeze the page to phone size, then make it wide again.')}if(row===0&&W>=860&&told<2){told=2;C[1].p.say('We never get to spread out! Smaller number.',2200)}return seenS&&seenB});
@@ -35,7 +35,7 @@ async function phone(o,g){ttl('The big squeeze');V.need=1000;deck(-900,900,{nora
  const LO=(k=1)=>({x:CX+k*ran(140,236),y:54}),HI=()=>({x:CX,y:176,hi:1});
  for(;;){got=miss=0;hats=[];C.forEach(c=>c.p.hat(0));sc();job('Pinch is throwing hats. Each <b>ring</b> shows where one will land. Get a cat there! Wide page: a row. Small page: a tower.');const f1=fell;
   const L=[LO(-1),HI(),LO(1),[LO(1)],HI(),[LO(-1)],HI(),[LO(1)]];let n=0;
-  for(const q of L){if(miss>=4)break;const two=Array.isArray(q),h=two?q[0]:q,sp=Math.max(.62,1-n*.045)*EASE;h.k=1+n%3;h.w=1350*sp;n++;if(n===4)job('Two hats at once! One for each end of the row.');
+  for(const q of L){if(miss>=4)break;const two=Array.isArray(q),h=two?q[0]:q,sp=Math.max(.62,1-n*.045)*EASE;h.k=1+n%3;h.w=1350*sp;n++;if(n===4)job('Two hats at once! One for each end of the row.');if(n===5)job('Red ring, low down: make a row. Purple ring, high up: make a tower.');
    const a=[thr(h,1.15*Math.max(.8,sp))];if(two){const m={x:2*CX-h.x,y:h.y,k:1+n%3,w:h.w};a.push(thr(m,1.15*Math.max(.8,sp)))}await Promise.all(a);await wait(380)}
   if(miss<4)break;HINT2=HINT;P.say('Butterfingers! Ha ha!',1500);await card('Four hats fell in the sea','Look at the ring first. Red ring, low down: make a row. Purple ring, high up: make a tower.')}
  /* his last throw is himself */

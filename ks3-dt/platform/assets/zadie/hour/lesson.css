@@ -66,3 +66,5 @@ body{background-color:#fff3c9;background-image:radial-gradient(#ffd34e55 22%,tra
 body.short .strip h1{font-size:19px}body.short .chip{padding:3px 6px;font-size:12.5px;letter-spacing:-.1px}body.short .steps{gap:3px}
 #go,.go,#veil button{color:#fff}
 .xs button[data-arg=swan] img{object-position:78% 0}.xs button[data-arg=duel] img{object-position:52% 0}.xs button[data-arg=guess] img{object-position:24% 100%}.xs button[data-arg=bus] img{object-position:62% 100%}.xs button[data-arg=big] img{object-position:88% 100%}.xs button[data-arg=kevin] img{object-position:50% 30%}
+/* white words on every dark main button */
+button{color:#fff}.pick button.on{color:#fff}

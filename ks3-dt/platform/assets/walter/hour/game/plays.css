@@ -1,8 +1,12 @@
 /* beat the sausages */
 .tug .right{width:236px}.tug .lays{display:none}.tug .job{flex:1;padding:7px 9px;background:#fff6dc;border:0;display:flex;flex-direction:column;gap:5px;min-height:0}
 .tg b{font-size:13.5px!important;color:var(--ink)!important}.bar2{display:block;height:8px;border-radius:9px;background:#eadfb9;overflow:hidden}.bar2 i{display:block;height:100%;background:#d62839;border-radius:9px;transition:width .3s linear}
+/* the job of this screen, said on the screen */
+.tug .ask{font-size:13.5px;line-height:1.1;color:var(--ink)}
 .camp{border-radius:12px;display:flex;align-items:center;gap:6px;padding:4px 7px;min-height:54px;box-sizing:border-box;position:relative}.camp.us{background:#ffd166}.camp.them{background:#7a2e1d;color:#fff;order:4;margin-top:auto;overflow:hidden}.camp .hero{width:62px;height:46px;object-fit:contain;flex:none}.camp.them .hero{object-fit:cover;border-radius:8px}.camp em{font:400 27px/1 Bebas;letter-spacing:.02em}.camp.zap{animation:zap .6s 3}@keyframes zap{50%{background:#ff5d1d;scale:1.05}}
 .dogs{display:flex;flex-wrap:wrap;gap:0 3px;flex:1}.dogs .dg{width:46px}.dg{display:flex;align-items:center;gap:6px;animation:hop .5s}.dg img{width:42px;height:36px;object-fit:contain;flex:none}.dogs .dg p{display:none}.dg p{margin:0;background:#fff;border-radius:10px;padding:4px 8px;font-size:13.5px;line-height:1.2;flex:1}@keyframes hop{0%{transform:translateY(26px)}55%{transform:translateY(-12px)}}
+/* a short screen: smaller won dogs, so they never slide over the words below */
+@media (max-height:480px){.dogs .dg{width:32px}.dogs .dg img{width:30px;height:23px}}
 .need{display:flex;flex-wrap:wrap;gap:3px}.need .dg{width:100%}.need .dg:nth-child(n+4){width:46px}.need .dg:nth-child(n+4) p{display:none}
 /* everywhere */
 .thing{position:relative;transform-origin:50% 50%}.thing>img{position:absolute;left:0;top:0}.thing .face.mul{mix-blend-mode:multiply}.thing.badge{filter:drop-shadow(0 14px 18px rgba(20,20,60,.4))}.thing .round{border-radius:50%}.thing .shine{position:absolute;inset:40px;border-radius:50%;box-shadow:inset 0 0 0 10px #ffffffb0,inset 0 -26px 50px rgba(0,0,0,.35),inset 0 30px 60px rgba(255,255,255,.45)}
@@ -24,7 +28,7 @@
 
 
 .clock4 i.no{background:#ffb703}
-.note{background:#fffbe6;border-radius:3px 12px 12px 12px;padding:7px 10px;margin:5px 0;font-size:14.5px;line-height:1.28;box-shadow:0 3px 8px rgba(60,50,10,.18)}.note u{text-decoration-color:#ffb703;text-decoration-thickness:3px}.note i{font:700 19px/1 Caveat;color:#6c35de;margin-left:3px}.hnt{margin:0;font-size:13.5px;color:#8a4b00}.hnt:empty{display:none}
+.note{background:#fffbe6;border-radius:3px 12px 12px 12px;padding:7px 10px;margin:5px 0;font-size:14.5px;line-height:1.28;box-shadow:0 3px 8px rgba(60,50,10,.18)}.note u{text-decoration-color:#ffb703;text-decoration-thickness:3px}.note i{font:700 19px/1 Caveat;color:#6c35de;margin-left:3px}.hnt{margin:0;font-size:13.5px;color:#8a4b00}.hnt:empty{display:none}.hnt:not(:empty){line-height:18px;min-height:36px}
 .orl{background:#fffbe6;border-radius:10px;padding:5px 9px;margin:4px 0;font-size:14px;line-height:1.25}.orl b{display:block;font-size:12px!important}.orl.ok{background:#d9f7e2}
 .thing .ovr{position:absolute;z-index:3;background:#101418;color:#fff;border-radius:44px;font:700 62px Nunito;display:flex;align-items:center;justify-content:center;gap:16px;animation:drop .5s both}@keyframes drop{from{transform:translateY(-300px)}}
 .thing .lpost{position:absolute;z-index:3;top:-120px;bottom:-60px;background:linear-gradient(90deg,#2b3038,#70798a 45%,#23272e);border-radius:8px;animation:sweep .6s both}@keyframes sweep{from{transform:translateX(-700px)}}
