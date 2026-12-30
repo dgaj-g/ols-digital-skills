@@ -1,0 +1,8 @@
+/* the bus comes before she has put anything right: the callers must be funny, the board must come back as she left it, and she must be able to finish. */
+const L=require('./lesson.js'),{ok,end}=L.score();(async()=>{const s=await L.serve(),b=await L.launch(),g=await b.newPage(),e=[];g.on('pageerror',x=>e.push(x.message));await g.setViewport({width:1366,height:341});
+await g.goto(`http://localhost:${s.address().port}/hour/game.html?at=prank&one&speed=10`);let shot=0,seen=[],t0=Date.now(),second=0;
+while(Date.now()-t0<90000){const r=await g.evaluate(()=>{const t=document.querySelector('#ui').innerText.replace(/\s+/g,' '),B=[...document.querySelectorAll('#ui .go')].filter(x=>x.offsetParent);const ed=window.FIXT&&FIXT.ed&&document.querySelector('.fx');if(!ed&&B[0])B[0].click();return{t:t.slice(0,260),ed:!!ed,n:ed?document.querySelector('.tt').textContent:'',v:[...document.querySelectorAll('.voices .v')].map(x=>x.innerText.replace(/\n/g,' '))}});
+ if(r.v.length&&seen.length<r.v.length){seen=r.v;await g.screenshot({path:'/private/tmp/claude-501/s/940624338083/scratchpad/late.png'});}
+ if(seen.length&&r.ed&&!second){second=1;await L.sl(500);const q=await g.evaluate(()=>{const n0=FIXT.A.length;const d=FIXT.ed.doc();d.L=d.L.filter(i=>!(i.t==='p'&&i.n===22));FIXT.ed.load(Ed.pack(d));return[n0,FIXT.A.length]});ok('second go opens with every fault still there',q[0]===9,q);}
+ if(second&&!r.ed)break;await L.sl(120);}
+ok('callers react to what is wrong',seen.length>=3,seen);ok('a second go is offered',!!second);ok('no page errors',!e.length,e);await b.close();s.close();process.exit(end());})();

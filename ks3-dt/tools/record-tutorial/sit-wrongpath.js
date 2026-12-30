@@ -95,6 +95,8 @@ if (/^(j1-)?10$/i.test(LESSON)) { console.log('sit-wrongpath.js: J1 Lesson 10 is
 if (/^j2-9$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 9 is Query Quest; walk it with hour-kit/walk.js and j2l9-save.js.'); process.exit(0); }
 /* J3 Lesson 11 is PROTOTYPE SPRINT (V134, 27 Dec 2026): the hour is walked by hour-kit/proto/recwalks.sh, the lesson around it by j3l11-save.js, which stands on LANDMARKS['j3-11'] and measures EXPECT['j3-11']. */
 if (/^j3-11$/i.test(LESSON)) { console.log('sit-wrongpath.js: J3 Lesson 11 is Prototype Sprint; walk it with hour-kit/proto/recwalks.sh and j3l11-save.js.'); process.exit(0); }
+/* J1 Lesson 11 is POSTER DESIGN: the hour is walked by hour-kit/walter/helps.sh and hour.js, the lesson around it by j1l11-save.js, which stands on LANDMARKS['11'] and measures EXPECT['11']. */
+if (/^(j1-)?11$/i.test(LESSON)) { console.log('sit-wrongpath.js: J1 Lesson 11 is Poster Design; walk it with hour-kit/walter/hour.js and j1l11-save.js.'); process.exit(0); }
 /* J2 Lesson 10 is OUTBREAK (V132, 27 Dec 2026): the hour is walked by hour-kit/outbreak/recwalks.sh, the lesson around it by j2l10-save.js, which stands on LANDMARKS['j2-10'] and measures EXPECT['j2-10']. */
 if (/^j2-10$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 10 is Outbreak; walk it with hour-kit/outbreak/recwalks.sh and j2l10-save.js.'); process.exit(0); }
 /* J3 Lesson 10 is CLIENT FILES (V128, 24 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j3l10-save.js, which stands on LANDMARKS['j3-10'] and measures EXPECT['j3-10']. */
@@ -129,6 +131,7 @@ const TILE = {
   'j3-8': /Lesson\s*8(?!\d)/i,
   '9': /Lesson\s*9(?!\d)/i,
   '10': /Lesson\s*10(?!\d)/i,
+  '11': /Lesson\s*11(?!\d)/i,
   'j2-9': /Lesson\s*9(?!\d)/i,
   'j3-11': /Lesson\s*11(?!\d)/i,
   'j3-12': /Lesson\s*12(?!\d)/i,
@@ -603,6 +606,20 @@ const LANDMARKS = {
     ['the help, open, with its words', '#tip', 'hour'],
     ['Take picture', '#snap', 'hour'],
     ['the five films and games', '#stage .xs button', 'hour'],
+    ['the welcome back screen', '#veil #veilBtn', 'hour'],
+    ['the way to the end questions', '#endBtn', 'hour'],
+    ['an end question', '#stage .opt', 'hour'],
+  ],
+  /* J1 Lesson 11 POSTER DESIGN: the hour page in its frame and the game inside it; stood on by j1l11-save.js */
+  '11': [
+    ['the Do-Now', '.q-opt', '_recap'],
+    ['the drive, with the road drawn', '#road', 'hour-first'],
+    ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
+    ['the design editor', '#studio', 'hour'],
+    ['the green Stuck? Show me button in the game', '#help', 'hour'],
+    ['the help, open, with its ring on the thing to use', '#ring', 'hour'],
+    ['the help, open, with its words', '#tip', 'hour'],
+    ['the five extras', '#stage .xs button', 'hour'],
     ['the welcome back screen', '#veil #veilBtn', 'hour'],
     ['the way to the end questions', '#endBtn', 'hour'],
     ['an end question', '#stage .opt', 'hour'],

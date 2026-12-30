@@ -78,6 +78,14 @@ const CHROME_PINS = {
     'packet-rush': { must: [/the chairs are coming/i, /get them to 90/i], says: 'Rush hour, a van on the road with one road dug up' },
     'packet-more': { must: [/the party goes on\. now try these/i, /draw the cable!/i, /slam the door!/i, /not played yet/i], says: 'the ten games in More to try' }
   },
+  /* J1 L11 Look at Walter!: the design editor runs in a page inside the hour page. */
+  'j1-11': {
+    'walter-tug': { must: [/4 of 6 dogs look at walter/i, /which end is his face/i], says: 'the board next to the sausage advert, four dogs looking at Walter' },
+    'walter-words': { must: [/still waiting for you/i, /saturday 11 am/i], says: 'the board by the road, read from a passing car' },
+    'walter-rush': { must: [/make it fit/i, /van leaves in/i], says: 'the same design made to fit a phone, with the van clock running' },
+    'walter-sign': { must: [/walter.s sign/i, /five callers are coming/i], says: 'the sign for the front door' },
+    'walter-more': { must: [/walter has a home! what will you do next/i, /the job machine/i], says: 'the games in More to try' }
+  },
   /* J2 L10 Outbreak: the game runs in a page inside the hour page, and its words are read from there. */
   'j3-12': {
     'gulp-make': { must: [/a very different pose\. big changes scare him/i, /take picture/i], says: 'the first poses in front of Gulp' },

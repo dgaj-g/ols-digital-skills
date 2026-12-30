@@ -70,6 +70,8 @@ if (/^(j1-)?9$/i.test(NUM)) { console.log('sit-review.js: J1 Lesson 9 is Sound B
 if (/^(j1-)?10$/i.test(NUM)) { console.log('sit-review.js: J1 Lesson 10 is The Packet Journey; walk it with hour-kit/packet/recwalks.sh and j1l10-save.js.'); process.exit(0); }
 /* J3 Lesson 11 is PROTOTYPE SPRINT (V134, 27 Dec 2026): the hour is walked by hour-kit/proto/recwalks.sh, the lesson around it by j3l11-save.js, which stands on LANDMARKS['j3-11'] and measures EXPECT['j3-11']. */
 if (/^j3-11$/i.test(NUM)) { console.log('sit-review.js: J3 Lesson 11 is Prototype Sprint; walk it with hour-kit/proto/recwalks.sh and j3l11-save.js.'); process.exit(0); }
+/* J1 Lesson 11 is POSTER DESIGN: the hour is walked by hour-kit/walter/helps.sh and hour.js, the lesson around it by j1l11-save.js, which stands on LANDMARKS['11'] and measures EXPECT['11']. */
+if (/^(j1-)?11$/i.test(NUM)) { console.log('sit-review.js: J1 Lesson 11 is Poster Design; walk it with hour-kit/walter/hour.js and j1l11-save.js.'); process.exit(0); }
 /* J2 Lesson 10 is OUTBREAK (V132, 27 Dec 2026): the hour is walked by hour-kit/outbreak/recwalks.sh, the lesson around it by j2l10-save.js, which stands on LANDMARKS['j2-10'] and measures EXPECT['j2-10']. */
 if (/^j2-10$/i.test(NUM)) { console.log('sit-review.js: J2 Lesson 10 is Outbreak; walk it with hour-kit/outbreak/recwalks.sh and j2l10-save.js.'); process.exit(0); }
 /* J2 Lesson 9 is QUERY QUEST (V127, 24 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j2l9-save.js, which stands on LANDMARKS['j2-9'] and measures EXPECT['j2-9']. */
@@ -238,6 +240,7 @@ const EXPECT = {
   'j3-8': { xp: 10, chunks: 3, marks: 10, badges: 0 },          // measured by j3l8-save.js, V119: the cafe till + What today is about, Do-Now, then the whole hour in one page
   '9': { xp: 10, chunks: 3, marks: 10, badges: 0 },          // measured by j1l9-save.js, V126: Fool the sampler + What today is about, Do-Now, then the whole hour in one page
   '10': { xp: 10, chunks: 3, marks: 10, badges: 0 },         // measured by j1l10-save.js, V130: Start (the party plan, sent twice), Do-Now, then the whole hour in one page
+  '11': { xp: 10, chunks: 3, marks: 10, badges: 0 },         // measured by j1l11-save.js: the drive, Do-Now, then the whole hour in one page
   'j3-12': { xp: 10, chunks: 3, marks: 10, badges: 0 },         // measured by j3l12-save.js, 29 Dec 2026: Start (the clay), Do-Now, then the whole hour in one page
   'j3-11': { xp: 10, chunks: 3, marks: 10, badges: 0 },         // measured by j3l11-save.js, V134: Start (inside the box), Do-Now, then the whole hour in one page
   'j2-10': { xp: 10, chunks: 3, marks: 10, badges: 0 },         // measured by j2l10-save.js, V132: Start (the egg, the name, the hat), Do-Now, then the whole hour in one page

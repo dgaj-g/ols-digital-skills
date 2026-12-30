@@ -2802,6 +2802,9 @@
      qa-evaluation-page.js fails until it does (the full statement shows meanwhile). */
   /* EVAL_SHORT start */
   var EVAL_SHORT = {
+    'I can make a poster that people can read from far away.': 'Posters you can read',
+    'I can use layers, crop and Remove background to build a design.': 'Layers, crop, cut out',
+    'I can test my design, find what is wrong and fix it.': 'Testing a design',
     'I know what makes a password hard to guess.': 'Strong passwords',
     'I know the rules of the DT rooms.': 'Room rules',
     'I can find my saved work again.': 'Finding saved work',

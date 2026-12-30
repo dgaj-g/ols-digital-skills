@@ -277,6 +277,14 @@
    "when": "shared",
    "seconds": 1800
   },
+  "j1l11-save": {
+   "when": [
+    "walter",
+    "j1-11",
+    "shared"
+   ],
+   "seconds": 900
+  },
   "j1l10-save": {
    "when": [
     "packet",
@@ -551,6 +559,9 @@
    "seconds": 1500
   },
   "gulp/helpcheck": {
+   "seconds": 1500
+  },
+  "walter/helpcheck": {
    "seconds": 1500
   },
   "packet/helpcheck": {

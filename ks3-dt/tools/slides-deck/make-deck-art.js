@@ -374,6 +374,15 @@ const THEMES = {
     text: '#1F2A37', dim: '#4C5B66',
     motif: 'iceland'          /* snowy hills, tin-roofed houses, and numbered pieces on a cable under the sea */
   },
+  /* J1 LESSON 11 — LOOK AT WALTER! A LIGHT deck: the lesson's own dogs in a row
+     at the foot, looking up at the yellow board (walter-strip.py). */
+  'j1-11': {
+    name: 'Walter\'s Board',
+    ground: '#FFF1C9', panel: '#FFFFFF', accent: '#6D28D9', accent2: '#B3261E',
+    wash: '#FFFFFF',
+    text: '#1F1B3A', dim: '#4F4A6B',
+    motif: 'dogrow'           /* six dogs along the pavement and one billboard */
+  },
   /* J2 LESSON 10 — OUTBREAK. A LIGHT deck: the soft plastic toy box of the pupil
      page, peach and white, with the orange and violet of its buttons darkened
      so small words in them read on the peach. */
@@ -1444,6 +1453,22 @@ const MOTIFS = {
         '<circle cx="-13" cy="-70" r="4.5" fill="' + t.text + '"/><circle cx="21" cy="-70" r="4.5" fill="' + t.text + '"/>' +
         '<circle cx="36" cy="-28" r="13" fill="' + t.text + '"/></g>';
       return out;
+    }
+  },
+  /* J1 LESSON 11 — the dogs on the pavement by the board (walter-strip.py). */
+  dogrow: {
+    dust: (t, o) => {
+      const r = rng(o.seed), C = ['#FFD166', '#C9B6FF', '#A8E6CF', '#FF9A8B'];
+      let out = '';
+      for (let i = 0; i < Math.round(o.starCount * 0.12); i++)
+        out += '<circle cx="' + Math.round(r() * W) + '" cy="' + Math.round(r() * H * 0.68) + '" r="' + (r() * 6 + 3).toFixed(1) + '" fill="' + C[i % 4] + '" opacity="' + (r() * 0.3 + 0.3).toFixed(2) + '"/>';
+      return out;
+    },
+    lines: (t, op, o) => {
+      const low = !!(o && o.low), k = Math.min(1, op * 10).toFixed(2), top = low ? 784 : 752, z = low ? 0.4 : 1;
+      const png = fs.readFileSync(path.join(__dirname, 'walter', 'strip.png')).toString('base64');
+      return '<rect x="0" y="' + top + '" width="' + W + '" height="' + (H - top) + '" fill="#D9D3EE" opacity="' + k + '"/>' +
+        '<image href="data:image/png;base64,' + png + '" x="' + (low ? W - 1440 * z - 20 : 0) + '" y="' + (top + 12 - 240 * z).toFixed(0) + '" width="' + (1440 * z) + '" height="' + (240 * z) + '" opacity="' + k + '"/>';
     }
   },
   /* J3 LESSON 12 — one jump in five pictures, and Gulp. The clay is a render of
