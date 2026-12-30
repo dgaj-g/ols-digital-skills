@@ -21,7 +21,7 @@ window.HINT=null;window.FOLLOW=0;window.HELPDO=null;window.HP={};
  HP.tab=(n,t)=>{const b=Z(`#tabs [data-tab=${n}]`);return vis(b)&&!b.classList.contains('on')?HP.hit(b,t||`Open <b>${n}</b>.`):null};
  HP.cur=(P,t)=>{if(UI.cur===P)return null;const r=rc(P.el);return{r,tip:t||'Click this panel to work on it.',do:{k:'click',x:r.x+r.w*.94,y:r.y+r.h*.4}}};
  HP.panel=(P,Q,t)=>{const a=rc(P.el),b=rc(Q.el),m=mid(a),n=mid(b);return{r:a,gh:b,tip:t,do:{k:'drag',x:m.x,y:m.y,x2:n.x,y2:n.y}}};
- function step(){const c=Z('#card');if(c.classList.contains('on')){const b=[...c.querySelectorAll('button')].pop();return HP.hit(b,`Read this, then click <b>${b.textContent}</b>.`)}
+ function step(){const c=Z('#card');if(c.classList.contains('on')){const B=[...c.querySelectorAll('button')],b=B.pop();return HP.hit(b,B.length?`Click <b>${B[0].textContent}</b> to play again. Click <b>${b.textContent}</b> to go on.`:`Read this, then click <b>${b.textContent}</b>.`)}
   let s=null;if(g.HINT)s=HINT();if(s)return s;const b=Z('#go');if(vis(b))return HP.hit(b,`This one is done. Click <b>${b.textContent}</b>.`);return HP.wait('Just watch this bit. Your turn is coming.')}
  function box(e,r,p){if(!r){e.style.display='none';return}const x=Math.max(2,r.x-p),y=Math.max(2,r.y-p),X=Math.min(innerWidth-2,r.x+r.w+p),Y=Math.min(innerHeight-2,r.y+r.h+p);e.style.cssText=`display:block;left:${x}px;top:${y}px;width:${Math.max(12,X-x)}px;height:${Math.max(12,Y-y)}px`}
  function hide(){RING.style.display=GH.style.display=TIP.style.display='none'}

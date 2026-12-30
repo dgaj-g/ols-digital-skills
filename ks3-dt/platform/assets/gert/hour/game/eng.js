@@ -18,16 +18,16 @@ function to(h){const[r,g,b]=rgb(h).map(v=>v/255),M=Math.max(r,g,b),d=M-Math.min(
 const lum=h=>{const[a,b,c]=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*a+.7152*b+.0722*c},contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 /* the parts of the page and the lines each one has */
 const E={sign:{tag:'h1',nm:'the sign'},sky:{tag:'body',nm:'the sky'},room:{tag:'.room',nm:'the rooms'},hotel:{tag:'.hotel',nm:'the hotel'},door:{tag:'button',nm:'the door'}};
-const L={'font-size':{k:'n',u:'px',a:8,b:90,m:'how big the letters are'},color:{k:'c',m:'the colour of the letters'},background:{k:'c',m:'the colour behind'},'border-radius':{k:'n',u:'%',a:0,b:50,m:'how round the corners are'},gap:{k:'n',u:'px',a:0,b:100,m:'the space between the rooms'},text:{k:'t',m:'the words on it'},'font-family':{k:'f',m:'the style of the letters'}};
+const L={'font-size':{k:'n',u:'px',a:8,b:90,m:'how big the letters are, in tiny dots called px'},color:{k:'c',m:'the colour of the letters'},background:{k:'c',m:'the colour behind'},'border-radius':{k:'n',u:'%',a:0,b:50,m:'how round the corners are'},gap:{k:'n',u:'px',a:0,b:100,m:'the space between the rooms'},text:{k:'t',m:'the words on it'},'font-family':{k:'f',m:'the style of the letters'}};
 const ST={};let ON={},SEL=null,HIST=[];
-const EL=e=>e==='sign'?[$('#site h1')]:e==='room'?[...document.querySelectorAll('.room')]:e==='hotel'?[$('#site .body')]:e==='door'?[$('#site .dr button')]:[$('#stage')];
+const EL=e=>e==='sign'?[$('#site h1')]:e==='room'?[...document.querySelectorAll('#site .room')]:e==='hotel'?[$('#site .body')]:e==='door'?[$('#site .dr button')]:[$('#stage')];
 function put(e,p,v){(ST[e]=ST[e]||{})[p]=v;const u=L[p].u||'';EL(e).forEach(x=>{if(!x)return;if(e==='sky'){$('#stage').style.setProperty('--sky',v);const l=lum(v);$('#stage').style.setProperty('--dark',cl((.16-l)/.12,0,1));$('#glow').style.opacity=cl(l*2.2+.12,0,1)}else if(p==='text')x.textContent=v||' ';else if(p==='background'&&e==='room'){if(!x.classList.contains('off'))x.style.background=v}else x.style.setProperty(p,p==='font-family'?`'${v}'`:v+u)})}
 let onset=null;function set(e,p,v){put(e,p,v);if(onset)onset(e,p,v)}
 function mark(){const j=JSON.stringify(ST);if(HIST[HIST.length-1]!==j)HIST.push(j)}
 function undo(){const now=JSON.stringify(ST);while(HIST.length&&HIST[HIST.length-1]===now)HIST.pop();const j=HIST.pop();if(!j)return;const o=JSON.parse(j);for(const e in o)for(const p in o[e])if(ST[e][p]!==o[e][p])set(e,p,o[e][p]);panel()}
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}});
 /* what she may change now: allow({sign:['font-size']}) */
-function allow(o){ON=o;if(SEL&&!ON[SEL])SEL=null;V.pan=Object.keys(o).length?1:0;layout();for(const e in E)EL(e).forEach(x=>{if(x)x.classList.toggle('pe',!!o[e]&&e!=='sky')});panel()}
+function allow(o){ON=o;if(o.room&&o.room.includes('background'))EL('room').forEach(x=>{if(x&&x.classList.contains('off')){x.classList.remove('off');x.style.background=(ST.room&&ST.room.background)||'#ffc94d'}});if(SEL&&!ON[SEL])SEL=null;V.pan=Object.keys(o).length?1:0;layout();for(const e in E)EL(e).forEach(x=>{if(x)x.classList.toggle('pe',!!o[e]&&e!=='sky')});panel()}
 function pick(e){if(!ON[e])return;SEL=e;panel();snd('tick');if(window.onpick)onpick(e)}
 function panel(){const P=$('#panel');for(const e in E)EL(e).forEach(x=>x&&x.classList.toggle('sel',SEL===e&&e!=='sky'));P.hidden=!V.pan;if(!V.pan)return;
  if(!SEL){P.innerHTML='<div class=hd>Click a part of the page</div><div class=mean>'+Object.keys(ON).map(e=>`<b>${E[e].nm}</b>`).join(', ')+'</div>';P._k=null;if(!P.classList.contains('un'))return}

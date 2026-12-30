@@ -10,10 +10,10 @@
     end: {
       job: 'Click the right answer.', help: ['Read the question.', 'Think back to what you changed.', 'Click the answer you think is right.'],
       qs: [
-      { stem: 'The giant cannot read the sign. The letters are tiny. Which property do you change?', options: ['font-size', 'color', 'gap', 'border-radius'], explain: 'font-size is how big the letters are.' },
-      { stem: 'The cat will only sleep in round rooms. Which property do you change?', options: ['border-radius', 'font-size', 'color', 'gap'], explain: 'border-radius is how round the corners are.' },
+      { stem: 'The giant cannot read the sign. The letters are tiny. Which line of code do you change?', options: ['font-size', 'color', 'gap', 'border-radius'], explain: 'font-size is how big the letters are.' },
+      { stem: 'The cat will only sleep in round rooms. Which line of code do you change?', options: ['border-radius', 'font-size', 'color', 'gap'], explain: 'border-radius is how round the corners are.' },
       { stem: 'The letters are pale yellow on a white page. Nobody can read them. What is the best fix?', options: ['Make the letters much darker', 'Make the letters a brighter yellow', 'Make the corners rounder', 'Make the gap wider'], explain: 'Words are easy to read when they stand out from the colour behind.' },
-      { stem: 'The page has gap: 40px. You change it to gap: 5px. What do you see?', options: ['The boxes move closer together', 'The letters get smaller', 'The corners go square', 'The background gets darker'], explain: 'gap is the space between the boxes. A smaller number means less space.' },
+      { stem: 'The hotel has gap: 40px. You change it to gap: 5px. What do you see?', options: ['The rooms move closer together', 'The letters get smaller', 'The corners go square', 'The background gets darker'], explain: 'gap is the space between the rooms. A smaller number means less space.' },
       { stem: 'The code for a button is <button>Come in</button>. Which part does a visitor see?', options: ['Come in', '<button>', '</button>', 'All of it'], explain: 'The parts in pointed brackets are for the browser. The visitor sees the words between them.' }
     ],
     toFelt: 'Next', feltJob: 'Click one answer on each line. Then click Finish.', feltHelp: ['Click one answer on each line.', 'Click Finish.'],
