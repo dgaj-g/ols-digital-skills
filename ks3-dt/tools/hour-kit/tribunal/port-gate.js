@@ -8,11 +8,11 @@ const WANT = {
   'hour/Nunito.ttf': 'bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207',
   'hour/engine.js': '73883dc0825a2073b27852d3b81444d9f13a332dbecc4ac98eb0cf29c96c85a8',
   'hour/lesson.css': '7408569df3e2865c1e2122d3f83e7bc3d52805d12f8b822aaef58d2f06ac6a36',
-  'hour/lesson.js': '0479513dac4c315d082c8d1ac4252af5fc8bd09b4f21b5c04b6ac78256e00818',
+  'hour/lesson.js': 'd22f1271685e5fe395a8c82b1c8f570d4d7cb11cba4ffbcb3fbb50618212a62e', /* 30 Dec 2026 (before: 0479513d): clearer words for a newcomer */
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
   'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
-  'hour/strings.js': '99c9c3a0327cf1744ce75f5fd24527d74790ced1eee23b2ca69ee348fadd9e77' /* 28 Dec 2026 (before: b038301e): the line about the minutes left also reads right for 1 */
+  'hour/strings.js': '3fe9cf29b554646fd3c693de8b4cfc493c0348bf51852be88e196e2a071d3ef0' /* 30 Dec 2026 (before: 99c9c3a0): clearer words for a newcomer */
 };
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 let bad = [];

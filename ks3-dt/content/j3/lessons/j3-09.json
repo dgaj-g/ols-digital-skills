@@ -16,7 +16,7 @@
   "items": [
    {
     "id": "j3x9-1",
-    "stem": "What do big AI models use up when they run?",
+    "stem": "What do big AI systems use up when they run?",
     "options": [
      "Electricity and water in data centres",
      "Nothing. It all happens in the cloud",
@@ -56,7 +56,7 @@
    },
    {
     "id": "j3x9-5",
-    "stem": "In a study, pupils with a plain AI chatbot did better in practice. What happened in the test without it?",
+    "stem": "In a study, a chatbot gave pupils full answers. They did better in practice. What happened in the test without it?",
     "options": [
      "They did worse than pupils with no AI",
      "They did far better again",
