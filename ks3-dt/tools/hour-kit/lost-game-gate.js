@@ -1,7 +1,7 @@
 /* node lost-game-gate.js : the game's own page (hour/game.html) is lost on the first load, once and three times, cut off or answered "busy".
    The game must come up by itself. Control: with the old loader, which never asks again, the check must see the empty screen. */
 const p=require('puppeteer'),fs=require('fs'),path=require('path'),http=require('http');
-const A=path.join(__dirname,'../../platform/assets'),L=['pearl','gulp','proto','packet','outbreak'];let bad=0;
+const A=path.join(__dirname,'../../platform/assets'),L=['pearl','gulp','proto','packet','outbreak','walter','zadie','gert','pinch'];let bad=0;
 const T={html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',json:'application/json',png:'image/png',jpg:'image/jpeg',webp:'image/webp',ttf:'font/ttf',woff2:'font/woff2',mp4:'video/mp4',mp3:'audio/mpeg'};
 const serve=(how,times,old)=>new Promise(go=>{let n=0;const s=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]);
  if(/\/hour\/game\.html$/.test(u)&&n++<times){if(how==='cut')return q.socket.destroy();r.writeHead(503);return r.end('busy');}
