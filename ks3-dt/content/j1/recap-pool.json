@@ -492,7 +492,7 @@
   {
    "id": "r-701",
    "lesson": "j1-07",
-   "topic": "Bits and bytes",
+   "topic": "Measuring storage",
    "thread": "kp-binary",
    "stem": "What is one switch that is on or off called?",
    "options": [
@@ -726,7 +726,7 @@
   {
    "id": "r-1004",
    "lesson": "j1-10",
-   "topic": "LAN and WAN",
+   "topic": "Types of network",
    "thread": "kp-network",
    "stem": "A bank joins its offices in Belfast, London and New York. What kind of network is that?",
    "options": [

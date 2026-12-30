@@ -14,7 +14,7 @@ SC.start=async function(){
   for(var i=0;i<kept;i++)seat({now:1});people=kept;
   job('Nora needs a queue. Fire popcorn at hungry people!','Click a little in front of them. Feed four in a row for a BIG POP!');
   if(!hits)for(i=0;i<3;i++)walker(i*3.4-5);
-  clock(60,'Doors open in',function(){out=1;});
+  clock(60+12*ez(),'Doors open in',function(){out=1;});
   var r=await run({tick:function(d,end){if(out)end(0);if(people>=NEED)end(1);step(d*slow());},down:fire,over:over,
    help:function(){var g=gulls[0],p=pick();if(g&&g.p)return{at:[g.x-34,g.y,34,28],t:'A gull is after somebody in the queue. Hit it first.'};return p?{at:aim(p).concat([34,30]),t:big?'You have a BIG POP. Click where the most hungry people are.':'This person is walking. Click inside the ring, just in front of them.'}:{t:shots.length?'Your popcorn is in the air. Now find the next hungry person.':'Nobody hungry is near. Wait a moment for the next one.'};},
    auto:function(){if(S.t-steal<.42)return;var g=gulls[0],p=pick();if(g&&g.p){steal=S.t;fire([g.x+g.vx*FLY,g.y+g.vy*FLY]);}else if(p){steal=S.t;fire(aim(p));}}});
