@@ -3,24 +3,25 @@ SC.duel=async function(o){o=o||{};
  var MY=(S.scaryLine||['barn','dogin','window','scream']).slice(0,4),NAME='BY '+String(S.studio||'My Studio').toUpperCase().slice(0,22),
   PO=['goose','slide','brolly','panic','alarm','tumble','spin','wings','horn','shock','heart','rip','scream','window','side','flap','team','button'].filter(function(k){return MY.indexOf(k)<0;}).slice(0,10),ALL=MY.concat(PO),T=Toy.T;
  job('Loading the film','');await Clips.load(ALL);ALL.forEach(im);Toy.pearl.grade(null);Toy.pearl.words(null);
+ /* a lost wall is played again from that wall, never from the first one */var FROM=1,KT=0;
  for(;;){if(await go())break;}
- if(o.free){best_('duel',S.duelN);if(await stars('duel',S.rate,'You put your studio’s name on '+many(S.duelN,'time','times')+'.','Do it 40 times for three stars.'))return SC.duel(o);return;}
+ if(o.free){best_('duel',S.duelN);if(await stars('duel',S.rate,S.duelN?'You put your studio’s name on '+many(S.duelN,'time','times')+'.':'You put your name on none of them this time.','Do it 40 times for three stars.'))return SC.duel(o);return;}
  if(await stars('duel',S.rate,'MegaMax sold '+many(S.duelT,'ticket','tickets')+' with your film.','Keep it under 18 for three stars.'))return SC.duel(o);
  function own(){megaAd();clearInterval(megaAd.i);Toy.mega.words(function(x){x.fillStyle='#fff';x.fillRect(0,0,640,360);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#17324d';x.font='800 40px Nunito,Arial,sans-serif';x.fillText('SORRY. THIS WAS MADE',278,195);x.fillStyle='#e8123c';x.font='900 '+Math.min(76,780/NAME.length)+'px Nunito,Arial,sans-serif';x.fillText(NAME,278,275);});}
  function cam(sn){var g=Toy.mega.g,a=new T.Vector3(1.75,2.95,10),b=new T.Vector3(1.75,2.95,0);g.localToWorld(a);g.localToWorld(b);Toy.view([a.x,a.y-.55,a.z,b.x,b.y-.55,b.z,5.5],sn);$('job').className='rt';}
  function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
  async function go(){Street.clear();cam(1);megaAd();for(var i=0;i<9;i++){var p=Street.add({x:0,z:0,st:'stay'});var v=new T.Vector3(2.5+i%5*.8-(i>4?.4:0),0,1.6+(i>4?.9:0));Toy.mega.g.localToWorld(v);p.x=v.x;p.z=v.z;p.g.position.set(v.x,0,v.z);p.ry=0;p.face('happy');}var fans=Street.P.slice();
-  job('MegaMax stole the film you made for Big Dez!','It says MegaMax made it. Take it back: put your studio’s name on it.');
+  if(FROM>1)job('Back to wall '+FROM+'.','These four are yours. Put your studio’s name back on them.');else job('MegaMax stole the film you made for Big Dez!','It says MegaMax made it. Take it back: put your studio’s name on it.');
   await run({tick:function(){},over:function(){MY.forEach(function(k,j){var x=36+j%2*300,y=18+Math.floor(j/2)*176;rr(x-6,y-6,296,172,10,'#ffc21a');cell(k,2,x,y,284,160);txt('YOURS',x+48,y+18,18,'#fff','#17324d');});},help:function(){return{el:$('row').querySelector('button'),t:'MegaMax has disguised these four. Remember what happens in each one, then click I know my clips.',x:690,y:190};},auto:function(){act&&S.endRun(1);},down:function(){}},ready());
   $('row').innerHTML='';
-  var CW=204,CH=115,G=8,X0=24,Y0=Math.max(9,(H-3*CH-2*G)/2),TOP=o.free?45:55,tix=0,lv=0,named=0,wrong=0,lost=0,look=-9,mess=[];
+  var CW=204,CH=115,G=8,X0=24,Y0=Math.max(9,(H-3*CH-2*G)/2),TOP=o.free?45:55,tix=FROM>1?Math.max(18,Math.min(28,KT)):0,lv=FROM-1,named=0,wrong=0,lost=0,look=-9,mess=[];
   function xy(s){return[X0+s%3*(CW+G),Y0+Math.floor(s/3)*(CH+G)];}
-  for(;;){lv++;if(!o.free&&lv>4)break;
+  for(;;){lv++;if(!o.free&&lv>4)break;var t0=tix;
    job(lv===1?'Click your four clips to put your studio’s name on them.':lv===2?'They have a sponge now. Knock it back at them!':lv===3?'A seagull! And now the screens swap places!':lv===4&&!o.free?'Last wall. MegaMax has a pen, to sign their own name!':'Wall '+lv+'. Anything could fly in!',lv===1?'Then keep it on all four for 3 seconds.':lv===3?'Click the seagull before it pecks your name off.':lv===4&&!o.free?'Knock it away, or click the clip to put your name back.':'Keep your name on all four for 3 seconds.');
    if(!await wall())lost=1;if(lost)break;fans.filter(function(p){return!p.gone;}).slice(0,3).forEach(function(p){p.gone=1;p.face('cross');Street.go(p,p.x-9,p.z+.6,function(){});});Street.P.forEach(function(p){p.jump=.3;});FX.win();own();job(['“Hold on. MegaMax did not make this!”','“They stole it? I want my money back!”','“'+S.studio+' made it! Take us to The Pearl!”','“Boo, MegaMax!”'][Math.min(3,lv-1)],o.free?'':'Three people walk out of MegaMax.');await wait(2100);megaAd();}
   S.duelN=named;S.duelT=Math.round(tix);
-  if(o.free){S.rate=named>=40?3:named>=20?2:1;return 1;}
-  if(lost){job('MegaMax sold 55 tickets with your film.',wrong>3?'You named films that were not yours. Look before you click.':'Your clips had no name on them for too long. Look for what happens, not the colours.');await next('Take it back');return 0;}
+  if(o.free){S.rate=named>=40?3:named>=20?2:named?1:0;return 1;}
+  if(lost){FROM=lv;KT=t0;job('MegaMax sold 55 tickets with your film.',wrong>3?'You named films that were not yours. Look before you click.':'Your clips had no name on them for too long. Look for what happens, not the colours.');await next('Take it back');return 0;}
   S.rate=tix<18?3:tix<34?2:1;job('“It was on the internet. I thought it was free!”','Nora: “Finding it does not make it yours. Ask, and name the maker.”');own();await next('Good. Say my name!');return 1;
 
   function wall(){var tiles_=sh(MY.concat(sh(PO).slice(0,5))).map(function(k,s){var e={},E=sh(['flip','up','col','zoom','grey']);for(var j=0;j<(lv<3?1:2);j++)e[E[j]]=1;if(lv===1&&e.up){e={flip:1};}var p=xy(s);return{k:k,s:s,x:p[0],y:p[1],mine:MY.indexOf(k)>=0,e:e,c:['#19a7a3','#e8123c','#8a5cd0','#17a673'][Math.floor(Math.random()*4)],zx:Math.random()*.4,zy:Math.random()*.4,n:0,no:-9};});
