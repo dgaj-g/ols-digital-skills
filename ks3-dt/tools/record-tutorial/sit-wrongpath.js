@@ -132,6 +132,7 @@ const TILE = {
   'j2-9': /Lesson\s*9(?!\d)/i,
   'j3-11': /Lesson\s*11(?!\d)/i,
   'j3-12': /Lesson\s*12(?!\d)/i,
+  'j3-13': /Lesson\s*13(?!\d)/i,
   'j2-10': /Lesson\s*10(?!\d)/i,
   'j3-10': /Lesson\s*10(?!\d)/i,
   'j3-9': /Lesson\s*9(?!\d)/i,
@@ -593,6 +594,20 @@ const LANDMARKS = {
     ['an end question', '#stage .opt', 'hour'],
   ],
   /* J3 Lesson 12 ANIMATION (29 Dec 2026): the hour page in its frame and the clay game inside it; stood on by j3l12-save.js */
+  'j3-13': [
+    ['the Do-Now', '.q-opt', '_recap'],
+    ['the popcorn queue, with the game drawn', '#c', 'hour-first'],
+    ['the Your job now line of the game', '#job', 'hour-first'],
+    ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
+    ['the Stuck? Show me button in the game', '#help', 'hour'],
+    ['the help, open, with its ring on the thing to click', '#ring', 'hour'],
+    ['the help, open, with its words', '#tip', 'hour'],
+    ['the clip tiles and buttons', '#tiles', 'hour'],
+    ['the five games', '#stage .xs button', 'hour'],
+    ['the welcome back screen', '#veil #veilBtn', 'hour'],
+    ['the way to the end questions', '#endBtn', 'hour'],
+    ['an end question', '#stage .opt', 'hour'],
+  ],
   'j3-12': [
     ['the Do-Now', '.q-opt', '_recap'],
     ['the table, with the clay drawn', '#c', 'hour-first'],

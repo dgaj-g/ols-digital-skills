@@ -2901,7 +2901,10 @@
     'I can spot work that doesn\'t actually help the client.': 'Work that helps',
     'I can make a character move by changing it a little in each frame.': 'Frame by frame',
     'I can explain how the number of frames each second changes the way movement looks.': 'Frames a second',
-    'I can watch my animation back, find what looks wrong and improve it.': 'Improving my film'
+    'I can watch my animation back, find what looks wrong and improve it.': 'Improving my film',
+    'I can choose clips and put them in an order that makes people want to see the film.': 'Choosing and ordering',
+    'I can trim clips and match them to music, titles and captions.': 'Trimming and matching',
+    'I can explain why makers are named, and why captions matter.': 'Names and captions'
   };
   /* EVAL_SHORT end */
   var evSort = 'speak', evAllQuotes = false, evOpen = '', evView = null;

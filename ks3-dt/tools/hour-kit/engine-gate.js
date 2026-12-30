@@ -21,7 +21,8 @@ const CFGS = [{ page: 'assets/switches/hour.html', key: 'switches', lesson: 'j1-
               { page: 'assets/packet/hour.html', key: 'packet', lesson: 'j1-10' },
               { page: 'assets/outbreak/hour.html', key: 'outbreak', lesson: 'j2-10' },
               { page: 'assets/proto/hour.html', key: 'proto', lesson: 'j3-11' },
-              { page: 'assets/gulp/hour.html', key: 'gulp', lesson: 'j3-12' }];
+              { page: 'assets/gulp/hour.html', key: 'gulp', lesson: 'j3-12' },
+              { page: 'assets/pearl/hour.html', key: 'pearl', lesson: 'j3-13' }];
 
 function cutHour(src) {
   const a = src.indexOf('  Engines.hour = {');

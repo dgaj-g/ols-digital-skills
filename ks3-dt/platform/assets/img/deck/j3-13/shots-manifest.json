@@ -1,0 +1,65 @@
+{
+ "lesson": "j3-13",
+ "shots": {
+  "pearl-street": {
+   "name": "pearl-street",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "street",
+   "textSnippet": "Make them laugh, then make them jump. Yes! Four more people for that one.",
+   "cardText": "The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Pause Make them laugh, then make them jump. Yes! Four more people for that one. Last bus in Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2026-12-30a",
+   "px": "2048x712"
+  },
+  "pearl-dez": {
+   "name": "pearl-dez",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "scary",
+   "textSnippet": "Last one. Make it count. Let go the moment his popcorn jumps.",
+   "cardText": "The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Pause Last one. Make it count. Let go the moment his popcorn jumps. Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2026-12-30a",
+   "px": "2048x712"
+  },
+  "pearl-poster": {
+   "name": "pearl-poster",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "poster",
+   "textSnippet": "Make it mad and easy to read. Click things to stick them on.",
+   "cardText": "The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Pause Bigger Smaller ▲ ▼ Turn Take off Words Words Words New words Put it up Make it mad and easy to read. Click things to stick them on. First bus in Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2026-12-30a",
+   "px": "2048x712"
+  },
+  "pearl-more": {
+   "name": "pearl-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Click a game to play.",
+   "cardText": "The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Pause Go to the end questions Your job now: Click a game to play. Stuck? Show me The Pearl is saved. Now try these. Dance for ever Not played yet The tune gets faster. Keep the street dancing. How late dare you? Not played yet A new film, and the big moment comes sooner. Big Dez is back Not played yet Scare him with a girl and her dog. Name it for ever Not played yet MegaMax never stops. Keep your name on your clips. The film that never was Not played yet Mix both films into a new one.",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2026-12-30a",
+   "px": "2049x941"
+  },
+  "pearl-trailer": {
+   "name": "pearl-trailer",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "trailer",
+   "textSnippet": "Make them laugh 😂 Click clips to add them. Drag an orange edge to trim.",
+   "cardText": "The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Pause Bouncy Racing Creepy Dreamy My tune ✓ Name the makers ✓ Captions Title Title Title Test it on the street Open the doors First clips Make them laugh 😂 Click clips to add them. Drag an orange edge to trim. Doors open in Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2026-12-30a",
+   "px": "2048x712"
+  }
+ }
+}

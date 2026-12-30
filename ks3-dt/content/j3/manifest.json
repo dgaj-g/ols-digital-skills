@@ -190,9 +190,10 @@
    "tagline": "You choose the best clips, put them in order, then add the music and the titles.",
    "block": "b4",
    "icon": "🍿",
-   "status": "soon",
+   "status": "ready",
    "coverSuitability": "ok",
-   "absenceInferenceEligible": true
+   "absenceInferenceEligible": true,
+   "file": "j3/lessons/j3-13.json"
   },
   {
    "id": "j3-14",
