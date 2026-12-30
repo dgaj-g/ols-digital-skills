@@ -1,0 +1,39 @@
+/* part 3: the catapult. transition: a short time throws further */
+async function cata(o,g,X){ttl(X?'All aboard!':'Special delivery');deck(-900,-230);const T=tup(-440);lamp(-330);bunt(-560,-330,92);
+ let tm=1,busy=0,wet=0,done=0;const X0=-262,dist=t=>70+62/t;
+ const C=el('cat','<div class=st></div><div class=plk></div>');C.style.left=X0-70+'px';const pl=C.querySelector('.plk');
+ const t=tag('cat',{sel:'.catapult',p:'transition',pre:'transform ',u:'s',a:.1,b:2,s:.05,v:2,x:-352,y:250,c:'#1f8fa0',ends:['quick','slow'],on:v=>tm=v});tm=2;
+ const b=document.createElement('button');b.className='let';b.textContent='Let go!';$('#over').append(b);const at=()=>{b.style.left=sx(-150)-b.offsetWidth/2+'px';b.style.top=sy(66)-b.offsetHeight+'px'};at();
+ const boats=[];const boat=(k,x,w,c,mv)=>{const e=el('boat',`<div class=hull></div><div class=mast></div><div class=sail></div>`);e.style.cssText=`width:${w}px;--c:${c}`;const q={e,x,x0:x,w,mv,k,ph:0};boats.push(q);return q};
+ TICK=(dt,n)=>{at();boats.forEach(q=>{if(q.mv){q.ph+=dt*q.mv[1];q.x=q.x0+Math.sin(q.ph)*q.mv[0]}q.e.style.transform=`translate(${q.x-q.w/2}px,${Math.sin(n/600+q.x0)*2}px) rotate(${Math.sin(n/800+q.x0)*1.5}deg)`;if(q.p){q.p.x=q.x;q.p.y=SEA+22}})};
+ let who=null;const load=async(k,hat,h,say)=>{who=pup(k,-420,{z:5,hat,h});if(say)who.say(say,2600);await who.walk(X0-52,X?430:190);who.y=12;busy=0};
+ let ev=null;b.onclick=async()=>{if(busy||!who)return;busy=1;b.blur();const p=who,v=tm;pl.style.transition=`transform ${v}s cubic-bezier(.5,0,.9,.5)`;pl.style.transform='rotate(-58deg)';snd(v<.5?'boing':'creak');const t0=performance.now(),du=Math.min(v,1.2)*1000/HOSTV();while(performance.now()-t0<du){const a=((performance.now()-t0)/du)**2*58*Math.PI/180;p.x=X0-52*Math.cos(a);p.y=12+Math.sin(a)*70;await wait(20)}
+  const D=dist(v),vy=v<.25?560:v<.6?470:360,Y=p.y+36,T0=(vy+Math.sqrt(vy*vy+1800*Math.max(0,Y-22)))/900;p.say(v<.35?'AAAAAH!':v<.8?'WHEEE!':'Ooh. Lovely.',1100);if(v<.35)p.lift(1);const from=p.x;let hit=null;
+  const r=await p.fly((X0+D-from)/T0,vy,{spin:v<.35?500:v<.8?360:0,land:q=>{if(q.air.vy>0||q.y>SEA+26)return 0;hit=boats.find(s=>Math.abs(s.x-q.x)<s.w/2+8&&!s.p);return hit?'boat':0}});
+  pl.style.transition='transform .4s';pl.style.transform='';p.lift(0);if(r!=='boat'){const f=el('flg',`<b>${v}s</b>`);f.style.left=p.x-1+'px';setTimeout(()=>f.animate([{opacity:1},{opacity:0}],{duration:900}).onfinish=()=>f.remove(),9000/HOSTV());p.swim=1}
+  who=null;ev={r,p,v,hit,x:p.x}};
+ const shot=async()=>{ev=null;await until(()=>ev);return ev};
+ const aim=(q,tip)=>()=>{const D=(q.x)-X0,v=Math.round(62/Math.max(20,D-70)*20)/20;const V1=cl(Math.round(62/Math.max(20,(q.mv?q.x0:q.x)-X0-70)*20)/20,.1,2);if(busy||!who)return HP.wait('Watch where the cat lands.');if(Math.abs(TAG('cat').v-V1)>.02)return HP.tag('cat',V1,tip,.02);
+  if(q.mv){const vy=V1<.25?560:V1<.6?470:360,fl=Math.min(V1,1.2)+2*vy/900+.06,nx=q.x0+Math.sin(q.ph+q.mv[1]*fl)*q.mv[0];if(Math.abs(nx-q.x0)>q.w*.3)return HP.wait('Wait. The boat is not in the right place yet.');}return HP.hit(b,q.mv?'Now! Click before the boat gets there.':'Click to let go.')};
+ const sc=()=>chip(`Delivered ${done} of 5`,`In the sea ${wet} of 4`);
+ const J=[{b:()=>boat('raft',-60,120,'#c4874c'),c:['tab',2,86,'My boat is over there. Throw me!'],j:'Get each cat into a boat. A <b>shorter</b> time throws further.',h:'A shorter time throws further.'},
+  {b:()=>boat('raft',255,120,'#8b4fb8'),c:['pale',1,86,'Mine is miles away.'],j:'This boat is far away. Use the flags to see where you landed.',h:'Far away needs a very short time.'},
+  {b:()=>boat('raft',-112,96,'#f6b73c'),c:['cold',3,100,'I am 94. GENTLY, please.'],j:'Near, and gentle. That needs a <b>longer</b> time.',h:'Close and gentle needs a longer time.'},
+  {b:()=>boat('raft',110,120,'#e5432f',[120,.9]),c:['blue',2,86,'My boat will not stay still!'],j:'The boat moves. Click <b>before</b> it gets there.',h:'Aim for the middle of where it sails.'},
+  {b:()=>boat('raft',215,110,'#2f7d4f',[150,1.25]),c:['tab',1,86,'Quick! It is leaving!'],j:'This one is faster. Pick your moment.',h:'Aim for the middle of where it sails.'}];
+ if(X){let pt=0,out=0,nb=0;const SL=[[-112,-66,0,.9,'#1f8fa0'],[35,105,30,.8,'#e5432f'],[212,232,34,1.1,'#8b4fb8']],mk=i=>{const L=SL[i],q=boat('raft',ran(L[0],L[1]),92,L[4],L[2]?[L[2],L[3]]:0);q.pt=i+1;q.sl=i;q.e.insertAdjacentHTML('beforeend',`<b class=pt11>${i+1}</b>`);return q},gone=async q=>{q.e.style.transition='opacity .4s';q.e.style.opacity=0;q.p=q.p||1;await wait(450);boats.splice(boats.indexOf(q),1);q.e.remove()};
+  [0,1,2].forEach(mk);const s1=()=>chip(`Points ${pt}`,gold11('boats'));s1();job('Everybody wants a boat! Far boats give more points. The <b>gold</b> boat gives 5.');const ck=clock(75,'Boats leave in',()=>out=1);TICK=(t0=>(dt,n)=>{t0(dt,n);if(out)return;const gb=boats.find(q=>q.sl===3);if(gb){gb.tl-=dt;if(gb.tl<0&&!gb.p)gone(gb)}})(TICK);
+  HINT=()=>{const q=boats.find(q=>q.sl===3&&!q.p)||boats.find(q=>q.sl===2&&!q.p)||boats.find(q=>!q.p);return q?aim(q,'A shorter time throws further.')():HP.wait('Wait for the next boat.')};let hot=0;
+  while(!out){await load(rnd(['tab','pale','blue','cold']),1+nb++%3,86);if(nb===4||nb%6===0&&!boats.some(q=>q.sl===3)){const q=boat('raft',425,96,'#f6b73c');q.pt=5;q.sl=3;q.tl=14;q.e.insertAdjacentHTML('beforeend','<b class=pt11>5</b>');fx('Gold boat!',400,120,'#c98a12',1400);snd('in')}
+   ev=null;await until(()=>ev||out);if(out)break;const e=ev;if(e.r==='boat'){const q=e.hit;hot++;pt+=q.pt;q.p=e.p;fx('+'+q.pt+(hot>2?'  '+hot+' in a row!':''),q.x,90,'#2f7d4f');if(hot>2)pt++;snd('in');e.p.say(rnd(['Home!','Again!','Perfect!','I flew!']),700);s1();wait(500).then(()=>{e.p.gone();gone(q);if(q.sl<3&&!out)wait(500).then(()=>!out&&mk(q.sl))})}else{hot=0;e.p.say(rnd(['Blub.','Missed!','WET.']),900);const z=e.p;setTimeout(()=>z.fade(),1000/HOSTV())}}
+  ck.stop();b.remove();return end11(o,pt,'points')}
+ T.say('These guests missed their boats. Can you throw?',2300);await wait(2700);
+ for(let i=0;i<J.length;){const q=J[i];boats.forEach(s=>{s.e.remove();s.p&&s.p.gone()});boats.length=0;const s=q.b();if(q.mv);s.w=s.w*(1+(EASE-1)*.35);s.e.style.width=s.w+'px';if(s.mv)s.mv=[s.mv[0],s.mv[1]/EASE];job(q.j);sc();let first=1;
+  for(;;){HINT=aim(s,q.h);await load(q.c[0],q.c[1],q.c[2],first?q.c[3]:rnd(['Again. Less wet, please.','I believe in you. A bit.','My fur was nice once.']));first=0;const e=await shot();
+   if(e.r==='boat'){if(i===2&&e.v<.6){e.p.say('That was NOT gentle!',1800)}else e.p.say(rnd(['Perfect landing!','Again!','Home!','I am a bird!']),1800);s.p=e.p;e.p.lift(0);done++;snd('win');fx('In the boat!',e.p.x,70,'#2f7d4f');sc();await wait(1700);break}
+   wet++;sc();e.p.say(e.x<s.x?'Too short! Blub.':'Too far! Blub.',1700);const z=e.p;setTimeout(()=>z.fade(),1700/HOSTV());await wait(900);if(wet>=4){HINT=null;await card('Four wet cats','Look at the flags. Shorter time, further throw.');wet=0;sc()}}
+  i++}
+ boats.forEach(s=>{const q=s;q.mv=null;s.p&&s.p.say('Goodbye!',900)});await wait(700);boats.forEach(s=>{s.p&&s.p.gone();s.e.remove()});boats.length=0;
+ job('Pinch wants a boat too. Throw him as <b>far</b> as he will go.');T.say('That is MY hat. And MY boat.',2400);HINT=()=>busy||!who?HP.wait('Watch him go.'):Math.abs(TAG('cat').v-.1)>.02?HP.tag('cat',.1,'The shortest time of all.',.02):HP.hit(b,'Click <b>Let go</b>. Goodbye, Pinch!');
+ let best=0;for(;;){await load('throw',3,104,'One ticket. I will not pay.');const e=await shot();best=Math.max(best,Math.round(dist(e.v)));if(dist(e.v)>600){job(`Pinch flew <b>${best} px</b>. That is a pier record.`);e.p.gone();break}e.p.say('Ha! Is that it?',1500);T.say('Further! A shorter time!',2000);const z=e.p;await wait(1300);z.fade()}
+ HINT=null;snd('win');T.say('Lovely throw.',0);b.remove();o.p3=best;await go('Fix the next bit')}

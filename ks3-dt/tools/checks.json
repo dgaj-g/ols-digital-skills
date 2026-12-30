@@ -285,6 +285,30 @@
    ],
    "seconds": 900
   },
+  "j2l11-save": {
+   "when": [
+    "gert",
+    "j2-11",
+    "shared"
+   ],
+   "seconds": 900
+  },
+  "j2l12-save": {
+   "when": [
+    "pinch",
+    "j2-12",
+    "shared"
+   ],
+   "seconds": 900
+  },
+  "j1l12-save": {
+   "when": [
+    "zadie",
+    "j1-12",
+    "shared"
+   ],
+   "seconds": 900
+  },
   "j1l10-save": {
    "when": [
     "packet",
@@ -562,6 +586,15 @@
    "seconds": 1500
   },
   "walter/helpcheck": {
+   "seconds": 1500
+  },
+  "gert/helpcheck": {
+   "seconds": 1500
+  },
+  "pinch/helpcheck": {
+   "seconds": 1500
+  },
+  "zadie/helpcheck": {
    "seconds": 1500
   },
   "packet/helpcheck": {

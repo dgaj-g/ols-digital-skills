@@ -97,6 +97,12 @@ if (/^j2-9$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 9 is Quer
 if (/^j3-11$/i.test(LESSON)) { console.log('sit-wrongpath.js: J3 Lesson 11 is Prototype Sprint; walk it with hour-kit/proto/recwalks.sh and j3l11-save.js.'); process.exit(0); }
 /* J1 Lesson 11 is POSTER DESIGN: the hour is walked by hour-kit/walter/helps.sh and hour.js, the lesson around it by j1l11-save.js, which stands on LANDMARKS['11'] and measures EXPECT['11']. */
 if (/^(j1-)?11$/i.test(LESSON)) { console.log('sit-wrongpath.js: J1 Lesson 11 is Poster Design; walk it with hour-kit/walter/hour.js and j1l11-save.js.'); process.exit(0); }
+/* J2 Lesson 12 is WEB DESIGN 2: the hour is walked by hour-kit/pinch/helps.sh and hour.js, the lesson around it by j2l12-save.js, which stands on LANDMARKS['j2-12'] and measures EXPECT['j2-12']. */
+if (/^j2-12$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 12 is Web Design 2; walk it with hour-kit/pinch/hour.js and j2l12-save.js.'); process.exit(0); }
+/* J2 Lesson 11 is WEB DESIGN 1: the hour is walked by hour-kit/gert/helps.sh and hour.js, the lesson around it by j2l11-save.js, which stands on LANDMARKS['j2-11'] and measures EXPECT['j2-11']. */
+if (/^j2-11$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 11 is Web Design 1; walk it with hour-kit/gert/hour.js and j2l11-save.js.'); process.exit(0); }
+/* J1 Lesson 12 is COMIC DESIGN: the hour is walked by hour-kit/zadie/helps.sh and hour.js, the lesson around it by j1l12-save.js, which stands on LANDMARKS['12'] and measures EXPECT['12']. */
+if (/^(j1-)?12$/i.test(LESSON)) { console.log('sit-wrongpath.js: J1 Lesson 12 is Comic Design; walk it with hour-kit/zadie/hour.js and j1l12-save.js.'); process.exit(0); }
 /* J2 Lesson 10 is OUTBREAK (V132, 27 Dec 2026): the hour is walked by hour-kit/outbreak/recwalks.sh, the lesson around it by j2l10-save.js, which stands on LANDMARKS['j2-10'] and measures EXPECT['j2-10']. */
 if (/^j2-10$/i.test(LESSON)) { console.log('sit-wrongpath.js: J2 Lesson 10 is Outbreak; walk it with hour-kit/outbreak/recwalks.sh and j2l10-save.js.'); process.exit(0); }
 /* J3 Lesson 10 is CLIENT FILES (V128, 24 Dec 2026): the hour is walked by hour-kit/walk.js, the lesson around it by j3l10-save.js, which stands on LANDMARKS['j3-10'] and measures EXPECT['j3-10']. */
@@ -132,9 +138,12 @@ const TILE = {
   '9': /Lesson\s*9(?!\d)/i,
   '10': /Lesson\s*10(?!\d)/i,
   '11': /Lesson\s*11(?!\d)/i,
+  '12': /Lesson\s*12(?!\d)/i,
   'j2-9': /Lesson\s*9(?!\d)/i,
   'j3-11': /Lesson\s*11(?!\d)/i,
   'j3-12': /Lesson\s*12(?!\d)/i,
+  'j2-12': /Lesson\s*12(?!\d)/i,
+  'j2-11': /Lesson\s*11(?!\d)/i,
   'j2-10': /Lesson\s*10(?!\d)/i,
   'j3-10': /Lesson\s*10(?!\d)/i,
   'j3-9': /Lesson\s*9(?!\d)/i,
@@ -620,6 +629,50 @@ const LANDMARKS = {
     ['the help, open, with its ring on the thing to use', '#ring', 'hour'],
     ['the help, open, with its words', '#tip', 'hour'],
     ['the five extras', '#stage .xs button', 'hour'],
+    ['the welcome back screen', '#veil #veilBtn', 'hour'],
+    ['the way to the end questions', '#endBtn', 'hour'],
+    ['an end question', '#stage .opt', 'hour'],
+  ],
+  /* J2 Lesson 12 WEB DESIGN 2: the hour page in its frame and the game inside it; stood on by j2l12-save.js */
+  'j2-12': [
+    ['the Do-Now', '.q-opt', '_recap'],
+    ['the big wheel, on its pier page', '#world *', 'hour-first'],
+    ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
+    ['the web page that is a pier', '#world *', 'hour'],
+    ['a line of the page\'s code, with a value she changes', '.tag', 'hour'],
+    ['the green Stuck? Show me button in the game', '#help', 'hour'],
+    ['the help, open, with its ring on the thing to use', '#ring', 'hour'],
+    ['the help, open, with its words', '#tip', 'hour'],
+    ['the six extras', '#stage .xs button', 'hour'],
+    ['the welcome back screen', '#veil #veilBtn', 'hour'],
+    ['the way to the end questions', '#endBtn', 'hour'],
+    ['an end question', '#stage .opt', 'hour'],
+  ],
+  /* J2 Lesson 11 WEB DESIGN 1: the hour page in its frame and the game inside it; stood on by j2l11-save.js */
+  'j2-11': [
+    ['the Do-Now', '.q-opt', '_recap'],
+    ['the roof sign, on its hotel page', '#world *', 'hour-first'],
+    ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
+    ['the web page that is a hotel', '#world *', 'hour'],
+    ['the panel with the values she changes', '#panel', 'hour'],
+    ['the green Stuck? Show me button in the game', '#help', 'hour'],
+    ['the help, open, with its ring on the thing to use', '#ring', 'hour'],
+    ['the help, open, with its words', '#tip', 'hour'],
+    ['the six extras', '#stage .xs button', 'hour'],
+    ['the welcome back screen', '#veil #veilBtn', 'hour'],
+    ['the way to the end questions', '#endBtn', 'hour'],
+    ['an end question', '#stage .opt', 'hour'],
+  ],
+  /* J1 Lesson 12 COMIC DESIGN: the hour page in its frame and the game inside it; stood on by j1l12-save.js */
+  '12': [
+    ['the Do-Now', '.q-opt', '_recap'],
+    ['the fall, with its panels drawn', '#strip .p', 'hour-first'],
+    ['the parts of the hour, with the part she is in', '#steps .chip.on', 'hour'],
+    ['the comic, with its panels', '#strip .p', 'hour'],
+    ['the green Stuck? Show me button in the game', '#help', 'hour'],
+    ['the help, open, with its ring on the thing to use', '#ring', 'hour'],
+    ['the help, open, with its words', '#tip', 'hour'],
+    ['the six extras', '#stage .xs button', 'hour'],
     ['the welcome back screen', '#veil #veilBtn', 'hour'],
     ['the way to the end questions', '#endBtn', 'hour'],
     ['an end question', '#stage .opt', 'hour'],

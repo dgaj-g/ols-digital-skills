@@ -1,0 +1,25 @@
+/* the parts that can be lost: a pupil who does nothing (or is caught) must see a real loss, in words, then be offered another go, and the other go must start. Control: with the loss button hidden the check fails. */
+const L=require('./lesson.js'),{ok,end}=L.score(),SH=process.env.SHOT;
+/* the first step or two are done by the game's own help; then the pupil is careless: she leaves everything at one end of its slider and only clicks the big button */
+const STEP=()=>{if(!HELP.on){const h=document.querySelector('#help');if(h.getClientRects().length)h.click();return 0}const d=window.HELPDO;return d?JSON.parse(JSON.stringify(d)):0};
+const K={ride:2,board:+(process.env.KB||4),fling:2,signs:2,heist:0};
+const help=async(g,at)=>{let n=0;for(let i=0;i<900;i++){if(await g.evaluate(()=>/Splats|Yawns|In the sea|In sea|Wrong|Lost|Missed|Crashes|Goes left/.test(document.querySelector('#top').innerText)))break;const d=await g.evaluate(STEP);if(!d||d.k==='wait'){await L.sl(80);continue}
+ n++;if(process.env.DBG)console.log(at,d.k,d.tip,await g.evaluate(()=>document.querySelector('#top').innerText.replace(/\s+/g,' ')));if(d.x!=null)await g.mouse.move(d.x,d.y);if(d.k==='hover')await g.mouse.move(d.x,d.y,{steps:4});if(d.k==='click')await g.mouse.click(d.x,d.y);if(d.k==='key')await g.keyboard.press(d.key);if(d.k==='type'){await g.evaluate(()=>{const e=document.activeElement;if(e.select)e.select()});await g.keyboard.type(d.text)}
+ if(d.k==='drag'){await g.mouse.down();for(let i=1;i<=8;i++){await g.mouse.move(d.x+(d.x2-d.x)*i/8,d.y+(d.y2-d.y)*i/8);await L.sl(12)}await g.mouse.up()}await L.sl(300)}await g.evaluate(()=>HELP.on&&HELP.shut());await g.mouse.move(700,20)};
+const CARELESS=at=>{for(const r of document.querySelectorAll('.tag input[type=range]')){if(r.disabled||at==='signs'||at==='board')continue;const v=at==='queenie'?r.max:r.min;if(r.value!==v){r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}))}}const b=[...document.querySelectorAll('#over button')].find(x=>x.offsetParent&&!x.disabled&&/let|boo/.test(x.className+x.id));if(b)b.click();if(at==='signs'){const s=document.querySelector('.sg4');if(s)s.click()}};
+/* 'own' is not here on purpose: making her own pier cannot be lost; her opening night is a score she may beat */
+/* part, words that prove the loss was shown, the button that offers another go */
+const P=[['ride',/Three wet cats/,/^Try again$/],['board',/Three cats in the sea/,/^Try again$/],['fling',/Four wet cats/,/^Try again$/],['signs',/Three lost cats/,/^Try again$/],['ghost',/Nobody screamed/,/^Try again$/],['toms',/Covered in tomato/,/^Try again$/],['phone',/Four hats in the sea/,/^Try again$/],['queenie',/One broken scooter|His boat got away/,/^Try again$/],['heist',/still there/,/^Try again$/]];
+(async()=>{const s=await L.serve(),b=await L.launch();
+const SPD=+(process.env.SPEED||6);const go=async([at,say,btn],blind)=>{const c=await b.createBrowserContext(),g=await c.newPage(),e=[];g.on('pageerror',x=>e.push(x.message));await g.setViewport({width:1366,height:341});await g.goto(`http://localhost:${s.address().port}/hour/game.html?at=${at}&one&speed=${SPD}`);
+ await g.waitForFunction('window.READY');await L.sl(500);await help(g,at);let lost=0,words='',back=0,t0=Date.now(),pre=0;while(Date.now()-t0<(blind?20000:+(process.env.LIMIT||60)*1000)){const r=await g.evaluate((src,fl)=>{const B=[...document.querySelectorAll('button')].filter(x=>x.offsetParent&&!x.disabled&&x.id!=='help'),re=new RegExp(src,fl),a=B.find(x=>re.test(x.textContent.trim())),t=document.body.innerText.replace(/\s+/g,' ');
+  /* cards that only open the part are passed by their own button */
+  const k=[...document.querySelectorAll('#card button')].find(x=>x.offsetParent);return{t:t.slice(0,1500),a:!!a,an:a&&a.textContent.trim(),k:!!k,kn:k&&k.textContent.trim(),done:!!window.ALLDONE}},btn.source,btn.flags);
+  if(r.a&&!blind&&!lost&&say.test(r.t)){lost=1;words=r.an;await L.sl(300);if(SH)await g.screenshot({path:SH+'/'+at+'.png'});await g.evaluate((src,fl)=>[...document.querySelectorAll('button')].find(x=>x.offsetParent&&new RegExp(src,fl).test(x.textContent.trim())).click(),btn.source,btn.flags);await L.sl(1500);continue;}
+  if(lost&&!r.a){back=1;await L.sl(1500);break;}
+  if(!lost&&r.k&&!blind&&!r.a){pre++;await g.evaluate(()=>[...document.querySelectorAll('#card button')].find(x=>x.offsetParent).click());}
+  if(!lost)await g.evaluate(CARELESS,at);await L.sl(250);}
+ const top=await g.evaluate(()=>document.querySelector('#top').innerText.replace(/\s+/g,' ').slice(0,110));if(SH&&!lost)await g.screenshot({path:SH+'/'+at+'_none.png'});await c.close();const z={at,lost,words,back,pre,e,top};if(!blind)console.log('..',JSON.stringify(z));return z;};
+const want=process.argv[2]?P.filter(p=>p[0]===process.argv[2]):P,R=[];for(let i=0;i<want.length;i+=3)R.push(...await Promise.all(want.slice(i,i+3).map(x=>go(x))));
+R.forEach(r=>ok(`${r.at}: lost, told so, another go by “${r.words}”, and it starts`,r.lost&&r.back&&!r.e.length,r));if(!process.argv[2]){const c=await go(P[0],1);ok('control: with no answer to the loss the check fails',!(c.lost&&c.back));}
+await b.close();s.close();process.exit(end());})();
