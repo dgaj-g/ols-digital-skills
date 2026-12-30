@@ -1466,7 +1466,7 @@ const MOTIFS = {
       return out;
     },
     lines: (t, op, o) => {
-      const low = !!(o && o.low), k = Math.min(1, op * 10).toFixed(2), top = low ? 780 : 742, z = low ? 0.4 : 1;
+      const low = !!(o && o.low), k = Math.min(1, op * 10).toFixed(2), top = low ? 780 : 742, z = low ? 0.3 : 1;
       const png = fs.readFileSync(path.join(__dirname, 'pearl', 'strip.png')).toString('base64');
       return '<path d="M0,' + (top + 8) + ' C300,' + (top - 10) + ' 560,' + (top + 14) + ' 900,' + top + ' S1300,' + (top + 10) + ' ' + W + ',' + (top - 2) + ' L' + W + ',' + H + ' L0,' + H + ' Z" fill="#F6DDAE" opacity="' + k + '"/>' +
         '<image href="data:image/png;base64,' + png + '" x="' + (low ? W - 1440 * z - 20 : 0) + '" y="' + (top + 14 - 240 * z).toFixed(0) + '" width="' + (1440 * z) + '" height="' + (240 * z) + '" opacity="' + k + '"/>';
