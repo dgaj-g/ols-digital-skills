@@ -35,7 +35,7 @@ const WANT = {
   'hour/game/game.css': '2836391d236226e736ab10a0f4661f9c83ea80bdc6c2086df1ddd5511d8fcd4b',
   'hour/game/help.js': 'ae9e3db9e379c365f9bb2fccb364d90d875db642a8abd2ac00c99164626d1c2c',
   'hour/game/p1.js': '4731c72a3b8ac271437a8aa490553a64e20d28f621094c95fead713ef97d6435',
-  'hour/game/p10.js': '5152f15537dc339076d04a3e87cfe2607c0fb1cdf1d3c7b6f86f307f9a140673',
+  'hour/game/p10.js': 'afc472fce9a5ed333eabce188a5ab3f829c7bddb9e7c2783a14fda2d6bb2cdc1',
   'hour/game/p11.js': 'f7d9013c1635d064554fa47d289273d5aff211ce97f18c0b70e0de023449c745',
   'hour/game/p2.js': '9de32f16c886e0f02e71818d0c7d50a2b45c0dca9395f007364eb0bf5b767032',
   'hour/game/p3.js': '59fc544b790346a3a7f227d4bd91644f87a3b8e77482fa22575b7efb9ceb75f6',
