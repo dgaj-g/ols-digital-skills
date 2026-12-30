@@ -4,7 +4,7 @@
    Returns the screen she is on afterwards: 'gone' when the frame has gone (the platform moved on), 'until', or 'stuck: ...'. */
 const sl = ms => new Promise(r => setTimeout(r, ms));
 exports.inner = hour => (hour.childFrames() || []).find(f => /game\.html/.test(f.url())) || null;
-const STATE = () => ({ ed: !!document.querySelector('#help.ed'), done: !!window.ALLDONE, on: HELP.on, part: window.PART, err: window.HELPERR || '', vis: !!document.querySelector('#help').getClientRects().length, d: HELP.on ? window.HELPDO : null, m: window.DRV && DRV.m, say: ((document.querySelector('.say') || {}).innerText || '').slice(0, 400), ring: !!(document.querySelector('#ring') || {}).offsetWidth });
+const STATE = () => ({ ed: !!document.querySelector('#help.ed'), done: !!window.ALLDONE, on: HELP.on, part: window.PART, err: window.HELPERR || ((document.body.innerText.match(/.{0,20}(?:undefined|\bNaN\b|\[object).{0,20}/)||[''])[0]), vis: !!document.querySelector('#help').getClientRects().length, d: HELP.on ? window.HELPDO : null, m: window.DRV && DRV.m, say: ((document.querySelector('.say') || {}).innerText || '').slice(0, 400), ring: !!(document.querySelector('#ring') || {}).offsetWidth });
 exports.state = f => f.evaluate(STATE);
 exports.part = async (g, getHour, o = {}) => {
   const t0 = Date.now(); let at = null, last = '', since = Date.now();

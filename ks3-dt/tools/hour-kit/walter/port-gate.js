@@ -60,7 +60,7 @@ const WANT = {
   'hour/game/ui.css': '0545cf62a2d49a4bccaac40b45c3b8bbc70fd48daf3c9f361d49b66bce91abf0',
   'hour/game/ui.js': '198f6f3e5a0af669f9cef68b9d67197ebed4c2589272879050c147b44019ab98',
   'hour/host.js': '9b883768b23db5ea0fd6119a531cde0fa363b1eb82d2bfef8862a4800eef3d60',
-  'hour/lesson.css': '25d5a9104496d27f42d14518420a98df0cd320f86772c60689bbabbf6d857b63',
+  'hour/lesson.css': '3595ceb2752931faf1b6cbaaad961abad5f8756cd13e2632e8293b0fbcf05ccd',
   'hour/lesson.js': '3f23c0a7202e83126f217940ced265afdf239a5a88378e056e309a17383e45ed',
   'hour/more/dawn.jpg': '95c2e8c12f1b689989419ba8aa0529b5326ee45cea7ad156e764d052b225e412',
   'hour/more/job.jpg': '77ddeff65585e850190ab80ed2a2ef0c1752dab42940f9fb416d5da0c4b42acc',

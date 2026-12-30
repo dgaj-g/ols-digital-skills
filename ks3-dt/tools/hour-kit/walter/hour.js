@@ -12,7 +12,7 @@ while(Date.now()-t0<(+(process.env.MAX||900))*1000){
   if(scr==='x-menu'){const nx=['pepper','sid','dawn','job','long'].find(k=>!seen.has(k));if(nx){seen.add(nx);await p.click(`[data-act="open"][data-arg="${nx}"]`)}else await p.evaluate(()=>document.getElementById('endBtn').click());await raw(400);continue}
   if(scr==='e-done'){ok=1;break}
   const a=await p.evaluate(()=>{const l=App.auto();const e=l.length&&document.querySelector(l[0]);if(e)e.click();return l[0]||''});await raw(250);if(!a&&++same>30){why='stuck '+scr;break}continue}
- const s=await E(()=>({ed:!!document.querySelector('#help.ed'),done:window.ALLDONE,on:HELP.on,part:window.PART,err:window.HELPERR,vis:!!document.querySelector('#help').getClientRects().length,d:HELP.on?window.HELPDO:null,ring:document.querySelector('#ring').style.cssText,m:window.DRV&&DRV.m,say:(document.querySelector('.say')||{}).innerText||''}));
+ const s=await E(()=>({ed:!!document.querySelector('#help.ed'),done:window.ALLDONE,on:HELP.on,part:window.PART,err:window.HELPERR||((document.body.innerText.match(/.{0,20}(?:undefined|\bNaN\b|\[object).{0,20}/)||[''])[0]),vis:!!document.querySelector('#help').getClientRects().length,d:HELP.on?window.HELPDO:null,ring:document.querySelector('#ring').style.cssText,m:window.DRV&&DRV.m,say:(document.querySelector('.say')||{}).innerText||''}));
  if(cur==='x-long'){/* three misses end it: stop answering */await raw(400);if(++longN>LONGMAX){why='long never ends';break}} if(s.err){console.log('HELPERR',s.err.slice(0,300));why='error';break}
  if(!s.on){if(s.vis)await E(()=>document.querySelector('#help').click());await raw(260);continue}
  if(!s.d){await raw(120);continue}
