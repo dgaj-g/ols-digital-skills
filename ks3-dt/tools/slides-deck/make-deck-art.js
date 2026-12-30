@@ -427,6 +427,15 @@ const THEMES = {
     text: '#22303A', dim: '#54606A',
     motif: 'paperhall'        /* a chessboard floor, cut-paper chess pieces, and the cardboard box with somebody looking out of it */
   },
+  /* J3 LESSON 13 — FILM TRAILER. A LIGHT deck: the queue outside The Pearl, the
+     lesson's own wooden people rendered by pearl-strip.js, on the promenade. */
+  'j3-13': {
+    name: 'Pearl Street',
+    ground: '#E9F6FF', panel: '#FFFFFF', accent: '#B8430B', accent2: '#0F6E6A',
+    wash: '#FFFFFF',
+    text: '#17324D', dim: '#3F5A75',
+    motif: 'pearlstreet'      /* the queue for The Pearl, stood along the foot of the slide */
+  },
   /* J3 LESSON 12 — ANIMATION. A LIGHT deck: the lesson's own clay, rendered by
      clay-strip.js, on a cream table. */
   'j3-12': {
@@ -1531,6 +1540,23 @@ const MOTIFS = {
       return '<rect x="0" y="' + top + '" width="' + W + '" height="' + (H - top) + '" fill="#1B4FC4" opacity="' + k + '"/>' +
         '<rect x="0" y="' + (top - 4) + '" width="' + W + '" height="6" fill="#17151F" opacity="' + k + '"/>' +
         '<image href="data:image/png;base64,' + png + '" x="' + (low ? W - 1440 * z - 20 : (W - 1440 * z) / 2).toFixed(0) + '" y="' + (top + 2 - 240 * z).toFixed(0) + '" width="' + (1440 * z) + '" height="' + (240 * z) + '" opacity="' + k + '"/>';
+    }
+  },
+  /* J3 LESSON 13 — the queue for The Pearl. A render of the lesson's own wooden
+     people (pearl-strip.js), stood on a sandy promenade. */
+  pearlstreet: {
+    dust: (t, o) => {
+      const r = rng(o.seed), C = ['#FFD166', '#FF9A7A', '#7FD8D0', '#9CCBFF'];
+      let out = '';
+      for (let i = 0; i < Math.round(o.starCount * 0.14); i++)
+        out += '<circle cx="' + Math.round(r() * W) + '" cy="' + Math.round(r() * H * 0.7) + '" r="' + (r() * 6 + 3).toFixed(1) + '" fill="' + C[i % 4] + '" opacity="' + (r() * 0.3 + 0.3).toFixed(2) + '"/>';
+      return out;
+    },
+    lines: (t, op, o) => {
+      const low = !!(o && o.low), k = Math.min(1, op * 10).toFixed(2), top = low ? 780 : 742, z = low ? 0.3 : 1;
+      const png = fs.readFileSync(path.join(__dirname, 'pearl', 'strip.png')).toString('base64');
+      return '<path d="M0,' + (top + 8) + ' C300,' + (top - 10) + ' 560,' + (top + 14) + ' 900,' + top + ' S1300,' + (top + 10) + ' ' + W + ',' + (top - 2) + ' L' + W + ',' + H + ' L0,' + H + ' Z" fill="#F6DDAE" opacity="' + k + '"/>' +
+        '<image href="data:image/png;base64,' + png + '" x="' + (low ? W - 1440 * z - 20 : 0) + '" y="' + (top + 14 - 240 * z).toFixed(0) + '" width="' + (1440 * z) + '" height="' + (240 * z) + '" opacity="' + k + '"/>';
     }
   },
   /* J3 LESSON 12 — one jump in five pictures, and Gulp. The clay is a render of

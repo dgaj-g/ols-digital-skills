@@ -108,6 +108,13 @@ const CHROME_PINS = {
     'zadie-more': { must: [/no words allowed/i, /beat the swan/i], says: 'the six comics in More to try' }
   },
   /* J2 L10 Outbreak: the game runs in a page inside the hour page, and its words are read from there. */
+  'j3-13': {
+    'pearl-street': { must: [/make them laugh, then make them jump/i], says: 'picking clips for the street, with the queue outside The Pearl' },
+    'pearl-dez': { must: [/last one\. make it count/i], says: 'a frightened Big Dez' },
+    'pearl-poster': { must: [/make it mad and easy to read/i, /put it up/i], says: 'the poster being made, First bus in' },
+    'pearl-trailer': { must: [/make them laugh/i, /test it on the street/i], says: 'the trailer desk with clips, words and captions in place' },
+    'pearl-more': { must: [/not played yet/i], says: 'the games in More to try' }
+  },
   'j3-12': {
     'gulp-make': { must: [/a very different pose\. big changes scare him/i, /take picture/i], says: 'the first poses in front of Gulp' },
     'gulp-drop': { must: [/is it floating, or is it crashing down/i], says: 'something falling on his tongue, picture by picture' },

@@ -248,6 +248,7 @@ const EXPECT = {
   '10': { xp: 10, chunks: 3, marks: 10, badges: 0 },         // measured by j1l10-save.js, V130: Start (the party plan, sent twice), Do-Now, then the whole hour in one page
   '11': { xp: 10, chunks: 3, marks: 10, badges: 0 },         // measured by j1l11-save.js: the drive, Do-Now, then the whole hour in one page
   '12': { xp: 10, chunks: 3, marks: 10, badges: 0 },         // measured by j1l12-save.js: the fall, Do-Now, then the whole hour in one page
+  'j3-13': { xp: 10, chunks: 3, marks: 10, badges: 0 },         // measured by j3l13-save.js, 30 Dec 2026: Start (the popcorn queue), Do-Now, then the whole hour in one page
   'j3-12': { xp: 10, chunks: 3, marks: 10, badges: 0 },         // measured by j3l12-save.js, 29 Dec 2026: Start (the clay), Do-Now, then the whole hour in one page
   'j3-11': { xp: 10, chunks: 3, marks: 10, badges: 0 },         // measured by j3l11-save.js, V134: Start (inside the box), Do-Now, then the whole hour in one page
   'j2-12': { xp: 10, chunks: 3, marks: 10, badges: 0 },         // measured by j2l12-save.js: the big wheel, Do-Now, then the whole hour in one page
