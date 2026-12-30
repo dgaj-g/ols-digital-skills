@@ -14,7 +14,7 @@ const ROOT = path.join(__dirname, '..', '..'), OUT = argOf('--out', path.join(RO
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* the part to play, the step of its help to stop at (the nth time it is met), and how long to wait first */
 const SHOTS = {
-  'walter-tug': { part: 'tug', tip: /Click .{0,5}Shapes/, n: 1, wait: 300 },
+  'walter-tug': { part: 'tug', tip: /Click .{0,5}Shapes/, n: 1, wait: 1600 },
   'walter-words': { part: 'words', tip: /Just watch this part/, n: 1, wait: 1500 },
   'walter-rush': { part: 'rush', tip: /Ready! Click/, n: 2, wait: 200 },
   'walter-sign': { part: 'door', tip: /Hang it/, n: 1, wait: 200 },

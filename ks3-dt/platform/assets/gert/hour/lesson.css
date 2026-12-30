@@ -71,3 +71,5 @@ body:not(.gaming) #stage:not(:has(.xs)) .card{box-shadow:none;padding-left:0;pad
 /* twelve steps on one line at 1366 wide */
 body.short .strip h1{font-size:18px}body.short .chip{padding:3px 6px;font-size:12.5px;letter-spacing:-.1px}body.short .steps{gap:3px}
 #go,.go,#veil button{color:#fff}
+/* white words on every dark main button */
+button{color:#fff}.pick button.on{color:#fff}
