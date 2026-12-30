@@ -14,7 +14,7 @@ SC.words=async function(){
  lau+=one;rec=rec1.concat(rec);S.rate=lau>=160?3:lau>=120?2:1;Toy.pearl.words(null);S.caps=rec;if(await stars('words',S.rate,'Rose read every word. The street laughed '+lau+' times.','Get 160 laughs for three stars.'))return SC.words();
  /* two of them talking: the moving bars show who. Her caption has to go to the right one. */
  async function chat(){lau=0;rec=[];Street.clear();Toy.view('pearl');var bad=0,q;job('Press 1 when the dog talks. Press 2 when the cat talks.','Rose has to know who said what.');await next('Show the film');
-  for(q=0;q<DU.length;q++){bad+=await pair(q);if(bad>3){job('Rose is lost. Who said that?','She got the wrong words four times. Look at the shape of the voice.');Toy.pearl.words(null);await next('Try again');return 0;}}
+  for(q=0;q<DU.length;q++){bad+=await pair(q);if(bad>3+ez()){job('Rose is lost. Who said that?','She got the wrong words too many times. Look at the shape of the voice.');Toy.pearl.words(null);await next('Try again');return 0;}}
   Toy.pearl.words(null);return 1;}
  async function pair(q){var s=DU[q],L=[fill(s[2]),fill(s[3])],ord=[s[1],1-s[1]],t=0,n=0,miss=0,st=.7+Math.random()*.9,show=null,till=0,res='',rT=-9,done=0;Toy.pearl.loop=1;Toy.pearl.words(null);Toy.pearl.cut(s[0],0,1);FX.cut();job('Chat '+(q+1)+' of 5','Who is that? Fat, slow bars: dog. Thin, fast bars: cat.');
   await run({tick:function(d,end){t+=d;if(done){done-=d;if(done<=0)end();return;}if(n>1){if(t>till)done=.4;return;}if(t>st&&Math.floor(t*9)!==Math.floor((t-d)*9))snd((ord[n]?420:190)+Math.random()*130,.07,'sawtooth',.05,150);if(t>st+1.5)land(-1);},
@@ -31,8 +31,8 @@ SC.words=async function(){
  function capt(s,frac){return function(x){x.clearRect(0,0,640,360);x.font='800 27px Nunito';x.textAlign='left';var L=wrap(x,s,560),n=0,tot=s.length,y=344-(L.length-1)*34;L.forEach(function(l){var wd=x.measureText(l).width,x0=320-wd/2;x.fillStyle='rgba(8,12,24,.86)';x.fillRect(x0-10,y-27,wd+20,36);var done=Math.max(0,Math.min(1,(frac*tot-n)/l.length));x.fillStyle='#fff';x.fillText(l,x0,y);if(frac<1.01){x.save();x.beginPath();x.rect(x0-4,y-30,(wd+8)*done,42);x.clip();x.fillStyle='#ffc21a';x.fillText(l,x0,y);x.restore();}n+=l.length+1;y+=34;});};}
  async function go(){lau=0;rec=[];Street.clear();Toy.view('pearl');var bad=0,ro=Toy.person?null:null;
   job('Now you see. Those are the dog’s words!','When he talks, press 1 for the short line. Press 2 for the long one.');await next('Show the film');
-  for(var i=0;i<SH.length;i++){var g=await shot(i);if(!g)bad++;if(bad>2){job('Rose lost the story.','“He was talking. There was nothing to read!” Start again.');Toy.pearl.words(null);await next('Try again');return 0;}}
-  if(lau<45){job('Only '+many(lau,'laugh','laughs')+'. The street needs 45.','Long lines get more laughs, but only if you press the moment he talks.');Toy.pearl.words(null);await next('Try again');return 0;}
+  for(var i=0;i<SH.length;i++){var g=await shot(i);if(!g)bad++;if(bad>2+ez()){job('Rose lost the story.','“He was talking. There was nothing to read!” Start again.');Toy.pearl.words(null);await next('Try again');return 0;}}
+  var LN=45-5*ez();if(lau<LN){job('Only '+many(lau,'laugh','laughs')+'. The street needs '+LN+'.','Long lines get more laughs, but only if you press the moment he talks.');Toy.pearl.words(null);await next('Try again');return 0;}
   /* the whole scene with her words */
   job('Here is the whole scene, in your words.','');Toy.view('near');crowd(12,{now:1});turn(function(){return 0;});for(i=0;i<rec.length;i++){Toy.pearl.loop=1;Toy.pearl.cut(rec[i][0],0,1);FX.cut();Toy.pearl.words(capt(rec[i][1],2));await wait(500);watching().forEach(function(p){p.face('laugh');p.jump=.4;});await wait(1500);}
   return 1;}

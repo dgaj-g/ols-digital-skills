@@ -16,7 +16,7 @@ SC.street=async function(){
  async function go(){Street.clear();K=K0.slice();var fresh={},swapped=0;var prev='',cur='',at=0,seen={},nf=0,people=0,ask=0,over=0,saying='',sayT=0,face='plain',same=0,call=null,cw=1.2,streak=0,FOUND={},lastM='';S.mixF=0;S.run=0;Toy.pearl.loop=1;Toy.pearl.cut('launch');
   for(var i=0;i<4;i++)seat({now:1});people=4;
   job('The Pearl shuts tomorrow if this street stays empty.','Put one clip after another. People shout at the change between them.');await next();
-  job(ASK[0][0],'Fill the street with '+NEED+' people before the last bus.');clock(118,'Last bus in',function(){over=1;});
+  job(ASK[0][0],'Fill the street with '+NEED+' people before the last bus.');clock(118+20*ez(),'Last bus in',function(){over=1;});
   tiles(K,play);
   var r=await run({tick:function(d,end){if(over)end(0);if(!swapped&&people>=NEED*.5&&!call&&ask>=ASK.length)swap();if(people>=NEED)end(1);if(cur&&S.t-at>6){at=S.t;lose(1,'Nothing is changing.');}if(ask>=ASK.length&&!call){cw-=d;if(cw<=0)shout();}if(call&&S.t-call.t>10){var c=call;call=null;cw=1;streak=0;leave(c.p,'Too slow!');lose(3,'We are off.');}},
    over:function(){meter(mx(230),jb(),230,30,people/NEED,'#17a673','People: '+people+' of '+NEED);if(S.t-sayT<1.7)bub(saying,mx(0),jb()+92,28);if(call){var q=Toy.px(call.p.x,2.9,call.p.z),f=1-(S.t-call.t)/10,pu=1+.05*Math.sin(S.t*9);bub(CRY[call.m][1]+' '+CRY[call.m][0],q[0],q[1]-26,24*pu,'#ffe27a');rr(q[0]-60,q[1]+2,120,12,6,'#fff','#17324d',2);rr(q[0]-58,q[1]+4,Math.max(8,116*f),8,4,f<.35?'#e8123c':'#17a673');}if(streak>1)txt(streak+' in a row!',mx(0),jb()+48,24,'#ff7a3d','#fff');},

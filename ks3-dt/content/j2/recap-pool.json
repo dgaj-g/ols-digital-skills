@@ -557,7 +557,7 @@
   {
    "id": "r-j2-802",
    "lesson": "j2-08",
-   "topic": "Inconsistent data",
+   "topic": "Checking data",
    "thread": "kp-database",
    "stem": "One row says a pupil is in 9B. Another row says 9C. What is this called?",
    "options": [

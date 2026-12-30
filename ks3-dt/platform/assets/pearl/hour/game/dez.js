@@ -7,7 +7,7 @@ async function dez(o){o=o||{};
  S.scaryLine=line.slice();if(!o.free)for(;;){if(await mum()>=70)break;}
  S.rate=best>=95?3:best>=82?2:1;best_('scary',best);if(await stars('scary',S.rate,o.free?'Big Dez screamed. Nora is still holding him.':'Same clips, new order. Dez screamed and his mum laughed.','Reach 95 on the scream meter for three stars.'))return dez(o);
  /* his mum: the same clips in a new order make somebody laugh */
- async function mum(){var ln=[],sum=0,M,i;S.auto=null;Toy.pearl.grade(null);Toy.pearl.words(null);Street.clear();Toy.view('near');M=Street.add({x:-2.9,z:4.2,st:'stay',look:{coat:'#c2337a',hair:'#5a2d1a',kind:1,s:1.4}});M.ry=0;M.face('cross');
+ async function mum(){var ln=[],sum=8*ez(),M,i;S.auto=null;Toy.pearl.grade(null);Toy.pearl.words(null);Street.clear();Toy.view('near');M=Street.add({x:-2.9,z:4.2,st:'stay',look:{coat:'#c2337a',hair:'#5a2d1a',kind:1,s:1.4}});M.ry=0;M.face('cross');
   job('“Who made my Dezzie cry?”','It is his mum. Make her laugh, fast, or she shuts the cinema.');await next();Toy.view(0);await pickM();
   Toy.view([M.x-2,1.75,M.z+7,M.x-2,1.66,M.z,4.2],1);$('job').className='rt';Toy.pearl.loop=1;M.face('cross');
   for(i=0;i<3;i++)sum+=await sip(i);
@@ -37,7 +37,7 @@ async function dez(o){o=o||{};
   job('Big Dez falls asleep in every horror film.','Make him scream and the whole street will want a ticket.');await next();
   Toy.view(0);line=[];job('Pick four clips to scare him. Order matters.','Each one must be worse than the one before.');await pick();
   Toy.view([D.x-2,1.95,D.z+7,D.x-2,1.86,D.z,4.4],1);$('job').className='rt';Toy.pearl.loop=1;D.face('bored');D.st='stay';
-  var sum=0,top=-9,i;for(i=0;i<line.length;i++){var g=await shot(i);sum+=g;}
+  var sum=8*ez(),top=-9,i;for(i=0;i<line.length;i++){var g=await shot(i);sum+=g;}
   best=Math.min(100,Math.round(sum));
   if(best>=70){job('','');S.auto=null;D.face('scared');D.jump=.42;FX.gasp();[0,.1,.25].forEach(function(a){snd(900,.5,'sawtooth',.08,300,a);});Toy.view([-2.3,2.1,12,-2.3,1.55,4.2,4.6]);var N=Street.add({x:.85,z:4.4,st:'stay',look:{coat:'#e8483f',hair:'#e9e4da',kind:0}});N.ry=0;N.face('happy');N.say=null;D.z=4.1;Street.go(D,-1.75,4.3,function(){D.st='stay';D.ry=0;D.upW=1;D.face('scared');});Street.say(D,'MUMMY!',2600);await wait(1300);D.say=null;Street.say(N,'There, there, Dez.',2300);await wait(1700);return best;}
   D.face('bored');job('Dez scored it '+best+' out of 100. He needs 70 to scream.','“I had worse in my lunch box.”');await next('Try again');return best;
