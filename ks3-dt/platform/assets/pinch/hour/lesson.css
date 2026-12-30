@@ -77,3 +77,5 @@ body.short .strip h1{font-size:18px}body.short .chip{padding:3px 6px;font-size:1
 #go,.go,#veil button{color:#fff}
 #stage button.go,#stage .card>button:not(.sm):not(.ghost),#stage button#more{color:#fff}
 #stage button[data-act="more"],#stage button[data-act="fin"],#stage button[data-act="finish"]{color:#fff}
+/* white words on every dark main button */
+button{color:#fff}.pick button.on{color:#fff}

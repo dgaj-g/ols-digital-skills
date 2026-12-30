@@ -46,7 +46,7 @@ const WANT = {
   'hour/game/p8.js': '11455995d3691d32ebbcf69d45c1097715527f9ca6594da0259ffe90648381e6',
   'hour/game/p9.js': 'c922ef88de37694ae06c96fb5ffabab7effbef9a33d5aae56b19e418696414d0',
   'hour/host.js': '32b37dbb3cc0d4153bf462ffe0cf3a85769b455d51cbec6987e17834de59e8a1',
-  'hour/lesson.css': '901c56667e85039013d52ff3a46cc12f29d4133e62d1d94de44381ee79060c71',
+  'hour/lesson.css': 'b020f6a89696104a11e04cb0961d53625c259b6e8d740a1d926b8136ceaf63d0',
   'hour/lesson.js': '53979f9f5892f3c475e91a64d0be918f3a9c47ebf3e87b96fa7688ee06f6f64f',
   'hour/more/boards.jpg': 'e37ba392da9e320b49cb64e5479bf3dd9112b485d09d2974a4bed842db72e164',
   'hour/more/boats.jpg': '0cfc137c11424d8e4047bae6791229d25ca5ff3b2300b003953ab16799ec4417',

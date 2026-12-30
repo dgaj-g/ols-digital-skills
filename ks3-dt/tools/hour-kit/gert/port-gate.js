@@ -47,7 +47,7 @@ const WANT = {
   'hour/game/p7.js': '2d1f4b4ca7761c170248a40d82102074454d137489f7e4bc9ad6b135d0ff6de9',
   'hour/game/p8.js': '9aeb402e1fe315dbe5f01a344fa155b7965f412d03ed9f07964b06f938d287d8',
   'hour/host.js': '32b37dbb3cc0d4153bf462ffe0cf3a85769b455d51cbec6987e17834de59e8a1',
-  'hour/lesson.css': 'a6c1dde91e84cbc8e8454217ba0a25262861732ea511834a156d7bf77bf26629',
+  'hour/lesson.css': 'c668c42d34cb7258cb2f42e9e4e297c6efd023e0567d5c7ad24a3000cbef5a67',
   'hour/lesson.js': '028fbaf65603906608c966a21577662566a98a93e133c9ede967d210f0a643a3',
   'hour/more/bonk.jpg': '76875bf5a67e05ec9f52e16f24d93e388b82742243a8838ad48a4484477e73ce',
   'hour/more/boo.jpg': 'd13dc20c45453dac8e0d06eb6cd4872ec243a4473bdeeaa42d74bbed851d9860',
