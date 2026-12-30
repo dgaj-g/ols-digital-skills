@@ -44,7 +44,7 @@ const WANT = {
   'hour/game/f/Bangers.woff2': 'd37507cc3862404b3f67db10e94e6e2036052a40fc16ab559c7201edf4a77da4',
   'hour/game/f/ComicNeue.woff2': '18e9d8e67a65aed631e25fd649b8a10293ac607a0c3a55a55de909da7d64386e',
   'hour/game/help.js': 'c0227d1e9ffbde08af858c57f2ad3f2160b6aab76de174399aafad042bf3d1e7',
-  'hour/game/parts2.js': '2afc079241651f2f649fe172e44390e497a8ac5c2deac1451502bd882f347902',
+  'hour/game/parts2.js': '49a4089baa3338eff9e6fc4841e197c3d790e613decdd73eac2fe074ba971d86',
   'hour/game/parts3.js': 'a6dd150a47000598380bb82687a3d7b128f3ba9b5c81a7a30c49b8e07db3c371',
   'hour/game/parts4.js': 'e115e7598005b1ac7a0ebe4e5450682824beac83144c52eb2a758a0dcc7663c8',
   'hour/game/scenes.js': 'f17a6deddad50cc0b0c59915ae251e6eaa6c5085a374ba20f1b328f7b7bb6dbb',
