@@ -49,7 +49,7 @@ const WANT = {
   'hour/game/view3.js': '513ebc6a3c67624fa6f8de36ae9ee0d19e7a99662b360527d43d9ab3412b06a5',
   'hour/game/warmer.js': '4f2b0b4b2cbfb483f1ac1e3284560aa1f086cc1aa61315a5acf33d9b5e1e2486',
   'hour/game/warmerview.js': '4cd9611a5ac70f8cd6cff3cea9e3980ee6e89b64ac02cb65acaa1aeac7aa9ecd',
-  'hour/host.js': '9b883768b23db5ea0fd6119a531cde0fa363b1eb82d2bfef8862a4800eef3d60',
+  'hour/host.js': '32b37dbb3cc0d4153bf462ffe0cf3a85769b455d51cbec6987e17834de59e8a1',
   'hour/lesson.css': '1fa29b2d6814093aae6c131e043312bf51a71636f36d243aa21b95944164b9a6', /* 27 Dec 2026: words outside the games readable on what is behind them; every button in view at 13 sizes; design had a3eb7a57 */
   'hour/lesson.js': 'f21aa2173924118c9445dd667615f573912204497a40090fc90aed65d46ed052', /* 27 Dec 2026: best scores saved as they happen; stories from Lesson 10; the last minute is not "1 minutes"; design had 435360b4 */
   'hour/more/bell.jpg': 'a00887fe1a22290a976f44ec4b0ffbcdec1e310d43b2a680c5b42b6adba37ad3',
