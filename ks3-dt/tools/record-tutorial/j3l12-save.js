@@ -172,7 +172,7 @@ const TRACE = args.includes('--trace');
   LEG.D = async () => {
     const p = await copy('scene'); must(await play(p) === 'show', 'the last scene is played to its end'); must(await play(p) === 'x-menu', 'the film show is played to its end and leads to More to try'); await look(p);
     let film = ''; for (let k = 0; k < 30 && !film; k++) { film = await filmOf(p); await sleep(400); } must(film.length > 40, 'her finished film reached the teacher\'s list (' + film.length + ' characters)');
-    let fr = await frameOf(p); const open = async id => { await press(p, fr, 'button[data-arg="' + id + '"]'); await sleep(900); await look(p); };
+    let fr = await frameOf(p); const open = async id => { await press(p, fr, 'button[data-arg="' + id + '"]'); for (let k = 0; k < 120 && await scrOf(fr) === 'x-menu'; k++) await sleep(500); await sleep(900); await look(p); };
     const cards = await fr.evaluate(() => [...document.querySelectorAll('#stage .xs button')].map(e => e.innerText.replace(/\s+/g, ' ')));
     must(cards.length === 5 && cards.every(c => /Not played yet/.test(c)), 'five extras are on the menu, none played yet (' + cards.length + ')');
     await open('cake'); must(await fr.evaluate(() => { const e = document.getElementById('endBtn'); return !e.hidden && e.offsetWidth > 0; }), 'Go to the end questions is there inside an extra');

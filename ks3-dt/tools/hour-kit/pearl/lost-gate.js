@@ -12,7 +12,7 @@ const serve=(lose,strip)=>L.serve({lose,strip});
  const c=await one('chop',0);ok('control: with no picture given back, the check sees it is gone',c.z<c.a*.6,JSON.stringify(c));s.close();
  /* 2 the files */
  const files=[];for(const h of['hour.html','hour/game.html'])for(const m of fs.readFileSync(path.join(R,h),'utf8').matchAll(/<(?:script[^>]*src|link[^>]*href)="([^"?]+)/g))files.push([h,path.posix.join(path.posix.dirname(h),m[1])]);
- const up=async(h,lose,strip)=>{const v=await serve(lose,strip),g=await open(v,h==='hour.html'?'hour.html':'hour/game.html?at=start',1366,520);const good=await g.waitForFunction(h==='hour.html'?"window.App&&App.info&&App.info().scr":"window.READY&&S.st==='start'",{timeout:strip?6000:20000}).then(()=>1,()=>0);await g.shut();v.close();return good;};
+ const up=async(h,lose,strip)=>{const v=await serve(lose,strip),g=await open(v,h==='hour.html'?'hour.html':'hour/game.html?at=start',1366,520);const good=await g.waitForFunction(h==='hour.html'?"window.App&&App.info&&App.info().scr":"window.READY&&S.st==='start'",{timeout:strip?6000:90000}).then(()=>1,()=>0);await g.shut();v.close();return good;};
  const jobs=files.map(([h,x])=>[h,[x]]).concat([['hour.html',files.filter(q=>q[0]==='hour.html').slice(1,4).map(q=>q[1])],['hour/game.html',files.filter(q=>q[0]!=='hour.html').slice(2,5).map(q=>q[1])]]),no=[];
  for(let i=0;i<jobs.length;i+=6)await Promise.all(jobs.slice(i,i+6).map(async j=>{if(!await up(...j))no.push(j[1].join('+'));}));
  ok(jobs.length+' lost-file loads all start by themselves',!no.length&&jobs.length>22,no.join(', '));

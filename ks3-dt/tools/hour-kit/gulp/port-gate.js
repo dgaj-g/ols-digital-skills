@@ -32,7 +32,7 @@ const WANT = {
   'hour/game/strip.js': 'ec74bf70344388bdbabae480c591a65097e50cca0ba060295a560d5b40aa68d2',
   'hour/game/three.min.js': '8a5f7249903b54d30f79f708699d2fed2d6a1d0741a4cd41377d1f01bb5a2271',
   'hour/game/throw.js': 'b62ccce09664052162fbe43370ef75f23cd4a7bc13acea77c5b4b538018ce08a',
-  'hour/host.js': '9b883768b23db5ea0fd6119a531cde0fa363b1eb82d2bfef8862a4800eef3d60',
+  'hour/host.js': '32b37dbb3cc0d4153bf462ffe0cf3a85769b455d51cbec6987e17834de59e8a1',
   'hour/lesson.css': '3b1c18f7e9eb9ce5d3b3caa5983db07088f0b7bbb47ace47a51f41e24ab79790',
   'hour/lesson.js': '1188fe46d744113c34a639e2ba4f54b41979880fd115f8917a7a3e9ac856bce7',
   'hour/more/cake.jpg': '2d3bb9bb2c13574e457f535bd1adbb6fbb85df5743ca533327d2f2acf669ecb3',
