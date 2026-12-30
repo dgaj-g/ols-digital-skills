@@ -1,7 +1,7 @@
 {
  "lesson": "j1-05",
  "kind": "brief",
- "contentVersion": "2026-12-01c",
+ "contentVersion": "2026-12-30l",
  "shots": {
   "01-do-now.jpg": {
    "name": "01-do-now.jpg",
@@ -10,7 +10,7 @@
    "textSnippet": "Not unlocked yet — your teacher controls it",
    "contentAnchor": null,
    "says": "the Do-Now, mid-question",
-   "contentVersion": "2026-12-01c",
+   "contentVersion": "2026-12-30l",
    "chunkHash": null
   },
   "02-briefing.jpg": {
@@ -19,17 +19,17 @@
    "textSnippet": "YEAR 8 · LESSON 5 OF 17",
    "contentAnchor": "YEAR 8 · LESSON 5 OF 17",
    "says": "the briefing pupils read at the start of the hour",
-   "contentVersion": "2026-12-01c",
-   "chunkHash": "02093725bf5c"
+   "contentVersion": "2026-12-30l",
+   "chunkHash": "05f7acdeb936"
   },
   "03-contracts.jpg": {
    "name": "03-contracts.jpg",
    "chunkId": "sign",
-   "textSnippet": "React: an if/else chooses",
-   "contentAnchor": "React: an if/else chooses",
+   "textSnippet": "Track: a variable counts. A variable is a number the game remembers, like the score.",
+   "contentAnchor": "Track: a variable counts. A variable is a number the game remembers, like the score.",
    "says": "the contracts desk, all three still open",
-   "contentVersion": "2026-12-01c",
-   "chunkHash": "0b8a320a8cbc"
+   "contentVersion": "2026-12-30l",
+   "chunkHash": "145fc874d179"
   },
   "04-film.jpg": {
    "name": "04-film.jpg",
@@ -37,44 +37,44 @@
    "textSnippet": "This film teaches only the if/else block. Next, your blueprint lists the blocks to add to your game.",
    "contentAnchor": "This film teaches only the if/else block. Next, your blueprint lists the blocks to add to your game.",
    "says": "the masterclass film — part one plays here",
-   "contentVersion": "2026-12-01c",
-   "chunkHash": "b1d1132905f8"
+   "contentVersion": "2026-12-30l",
+   "chunkHash": "eae27461490d"
   },
   "05-sprint.jpg": {
    "name": "05-sprint.jpg",
    "chunkId": "build",
-   "textSnippet": "Your kit cannot choose, count or end. Its STUDIO NOTE, a programmer's sticky-note, marks your spot.",
-   "contentAnchor": "Your kit cannot choose, count or end. Its STUDIO NOTE, a programmer's sticky-note, marks your spot.",
+   "textSnippet": "Your kit cannot choose, count or end yet. A yellow note in it, the STUDIO NOTE, shows where your blocks go.",
+   "contentAnchor": "Your kit cannot choose, count or end yet. A yellow note in it, the STUDIO NOTE, shows where your blocks go.",
    "says": "the Studio Desk — the kit, the blueprint and the four QA checks",
-   "contentVersion": "2026-12-01c",
-   "chunkHash": "d9410b0a155e"
+   "contentVersion": "2026-12-30l",
+   "chunkHash": "425deb86bf69"
   },
   "06-press.jpg": {
    "name": "06-press.jpg",
    "chunkId": "press",
-   "textSnippet": "Unlocks when your press pass is spent — reviews first, your V2 note second.",
-   "contentAnchor": "Unlocks when your press pass is spent — reviews first, your V2 note second.",
+   "textSnippet": "Unlocks when you have written one review and your press pass is spent — reviews first, your V2 note second.",
+   "contentAnchor": "Unlocks when you have written one review and your press pass is spent — reviews first, your V2 note second.",
    "says": "the marquee at Press Night",
-   "contentVersion": "2026-12-01c",
-   "chunkHash": "59f736c80e1a"
+   "contentVersion": "2026-12-30l",
+   "chunkHash": "b2dca8262dd5"
   },
   "08-ship.jpg": {
    "name": "08-ship.jpg",
    "chunkId": "ship",
-   "textSnippet": "Save your game to Drive. Then it follows you home.",
-   "contentAnchor": "Save your game to Drive. Then it follows you home.",
+   "textSnippet": "Find your saved game in Downloads (its name ends .sb3). Drag it into DT Work.",
+   "contentAnchor": "Find your saved game in Downloads (its name ends .sb3). Drag it into DT Work.",
    "says": "Ship your game — the same save-to-Drive routine as every build this term",
-   "contentVersion": "2026-12-01c",
-   "chunkHash": "f3f1a8fb4e96"
+   "contentVersion": "2026-12-30l",
+   "chunkHash": "4b6e5db34d36"
   },
   "09-exit.jpg": {
    "name": "09-exit.jpg",
    "chunkId": "exit",
-   "textSnippet": "In an if/else block, what happens when the condition is false?",
-   "contentAnchor": "In an if/else block, what happens when the condition is false?",
+   "textSnippet": "In an if/else block, what happens when the answer to its question is false (no)?",
+   "contentAnchor": "In an if/else block, what happens when the answer to its question is false (no)?",
    "says": "an exit-check question, verdict held back until the report is filed",
-   "contentVersion": "2026-12-01c",
-   "chunkHash": "c33812163db6"
+   "contentVersion": "2026-12-30l",
+   "chunkHash": "83e7be2c0781"
   }
  },
  "reused": {
