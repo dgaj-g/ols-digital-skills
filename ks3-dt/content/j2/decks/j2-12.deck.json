@@ -1,0 +1,135 @@
+{
+ "id": "j2-12.deck",
+ "lesson": "j2-12",
+ "driveFileId": "1ZnHkcTHq_rHCQIXHseGFKGnZvepQ4c0IlYtHsSAEavg",
+ "year": "j2",
+ "theme": {
+  "id": "cats-pier",
+  "name": "The Cats’ Pier",
+  "ground": "#FFF3D6",
+  "panel": "#FFFFFF",
+  "accent": "#B8291A",
+  "accent2": "#0F6673",
+  "text": "#14284A",
+  "dim": "#44536F",
+  "display": "Nunito",
+  "body": "Nunito"
+ },
+ "deckName": "KS3 DT · J2 Lesson 12 — Web Design 2 (Teacher Deck)",
+ "sections": [
+  {
+   "id": "opening",
+   "chunk": "hour-first",
+   "slides": [
+    {
+     "kind": "title",
+     "bg": "title",
+     "kicker": "OUR LADY’S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+     "heading": "Web Design 2",
+     "sub": "This pier is a web page. Today you make it move.",
+     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. This web page is a seaside pier run by cats. It belongs to a cat called Tuppence, and nothing on it works. First, pupils make the big wheel turn. Then come five warm-up questions from earlier lessons. The screen marks the answers.\n\nSAY: come in, sign in, open the class link and follow your screen."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Today: make a web page move",
+     "bullets": [
+      "You make things spin, jump, wait and hide.",
+      "You decide what happens when a visitor points at something.",
+      "Then you build a pier that is all yours."
+     ],
+     "notes": "WHEN: once most of the class has made the wheel turn.\n\nSAY: last time you changed how a page looks. Today you make it move. Lots of pages that slide, spin or pop up are made this way.\n\nTHEN: read the three lines aloud. Do not explain more now, because the lesson teaches each change when it is needed."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "How the hour runs",
+     "bullets": [
+      "Start the wheel. Then answer five warm-up questions.",
+      "Fix the pier and stop the thief. Then build your own.",
+      "Then there are six more games to play.",
+      "Last, five end questions."
+     ],
+     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: a burglar called Pinch is after the hats, and nobody else will stop him. If you are stuck, click Stuck? Show me. It shows you what to do."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "What :hover means",
+     "bullets": [
+      ":hover works while the pointer is on top of a thing.",
+      "Take the pointer away and it stops.",
+      "transform can then move it, turn it or make it grow."
+     ],
+     "notes": "WHERE THE CLASS IS: cats are walking along a pier with gaps in it. Pupils point at a board and it throws the cat across.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: point when the cat is on the board, then move away so that the board goes down.\n\nTHE EXAMPLE: hold one hand flat above a book. That hand is the pointer. Lift the book with your other hand. Take the first hand away and put the book down. The book is only up while the pointer is there.",
+     "shot": "pinch-hover"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Duration and delay",
+     "bullets": [
+      "animation-duration is how long one go takes.",
+      "animation-delay is the wait before it starts.",
+      "A smaller duration is faster. A smaller delay starts sooner."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils are playing the ghosts on the ghost train. The page writes down when each ghost jumped out, then makes the ghosts jump out at the same times by itself.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: every ghost has its own delay. That is why they do not all jump out together.\n\nTHE EXAMPLE: ask three pupils to clap once each, one second apart. They wait 0 seconds, 1 second and 2 seconds.",
+     "shot": "pinch-delay"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "One page, two shapes",
+     "bullets": [
+      "On a big screen, boxes sit in a row.",
+      "On a phone, boxes stack up.",
+      "@media tells the page when to change."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils pull the edge of a page. When it gets narrow, the row of cats turns into a tower.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: max-width: 600px means that the boxes stack on any screen up to 600 pixels wide.\n\nTHE EXAMPLE: before the class, find a website with boxes that stack when the window is narrow. Show it on the board and make the window narrow.",
+     "shot": "pinch-phone"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Make it yours",
+     "bullets": [
+      "Choose what goes on your pier.",
+      "Make something move on its own.",
+      "Choose what happens when somebody points at it."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils are building a pier of their own. Then it opens for Hat Day, when visitors pay in hats and thieves try to take them.\n\nWHEN: put this slide up when most of the class has started a pier.\n\nSAY: if everything moves at once, nobody knows where to look. Pick one thing to be the star.\n\nTHE EXAMPLE: ask what would move on a pier for tired cats, and how fast. Then ask the same about a pier for kittens.",
+     "shot": "pinch-own"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "More to try",
+     "bullets": [
+      "Can you copy a dance after one look?",
+      "How many cats can you throw over the gap?",
+      "Can you get three Golden Hats in a row?"
+     ],
+     "notes": "WHERE THE CLASS IS: their own piers are open. Quick pupils get here early. Careful pupils have only a few minutes here, and that is fine.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try Copycats. You have to look very closely.",
+     "shot": "pinch-more"
+    },
+    {
+     "kind": "closer",
+     "bg": "closer",
+     "heading": "Before the bell",
+     "sub": "Click Go to the end questions.",
+     "bullets": [
+      "Five questions about what you did today.",
+      "Then say how it went and if you enjoyed it."
+     ],
+     "notes": "WHEN: ten minutes before the bell.\n\nSAY: click Go to the end questions now. It is at the top of your screen. If you do not have the button yet, carry on. The button appears 50 minutes after you started.\n\nIF THERE IS TIME: ask two pupils what moves on their pier and what happens when somebody points at it.\n\nNEXT TIME: it is launch day, and the class checks a web page before it is launched."
+    }
+   ]
+  }
+ ]
+}

@@ -84,7 +84,7 @@ let feltLessons = 0;
     check(!!onPage && onPage.length === 3 && same(onPage, c.config.felt), n + ': the teacher sees the same three statements she rated (' + rel + ')');
   });
 }));
-check(feltLessons === 15, 'every lesson that ends inside its own page was compared (' + feltLessons + ')');
+check(feltLessons === 19, 'every lesson that ends inside its own page was compared (' + feltLessons + ')');
 check(!same(['a', 'b', 'c'], ['a', 'b', 'x']), 'CONTROL: a changed statement is not called the same');
 
 section('B. CONTROL - the pre-fix source must FAIL that contract');

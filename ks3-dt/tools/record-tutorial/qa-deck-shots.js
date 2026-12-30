@@ -78,6 +78,35 @@ const CHROME_PINS = {
     'packet-rush': { must: [/the chairs are coming/i, /get them to 90/i], says: 'Rush hour, a van on the road with one road dug up' },
     'packet-more': { must: [/the party goes on\. now try these/i, /draw the cable!/i, /slam the door!/i, /not played yet/i], says: 'the ten games in More to try' }
   },
+  /* J1 L11 Look at Walter!: the design editor runs in a page inside the hour page. */
+  'j1-11': {
+    'walter-tug': { must: [/4 of 6 dogs look at walter/i, /which end is his face/i], says: 'the board next to the sausage advert, four dogs looking at Walter' },
+    'walter-words': { must: [/still waiting for you/i, /saturday 11 am/i], says: 'the board by the road, read from a passing car' },
+    'walter-rush': { must: [/make it fit/i, /van leaves in/i], says: 'the same design made to fit a phone, with the van clock running' },
+    'walter-sign': { must: [/walter.s sign/i, /five callers are coming/i], says: 'the sign for the front door' },
+    'walter-more': { must: [/walter has a home! what will you do next/i, /the job machine/i], says: 'the games in More to try' }
+  },
+  'j2-12': {
+    'pinch-hover': { must: [/point at the board when a cat stands on it/i], says: 'a board on the pier that jumps while the pointer is on it' },
+    'pinch-delay': { must: [/you are the ghosts/i], says: 'the ghost train, with one delay for each ghost' },
+    'pinch-phone': { must: [/when the page is this wide or less, the cats stack/i], says: 'a narrow page with the cats stacked, and the rule that stacks them' },
+    'pinch-own': { must: [/your own pier/i, /open my pier/i], says: 'a pupil\'s own pier being built, with the code card for one thing on it' },
+    'pinch-more': { must: [/your pier is open! what will you play next/i], says: 'the six games in More to try' }
+  },
+  'j2-11': {
+    'gert-dark': { must: [/every colour of sky/i], says: 'the sky colour being changed, with a new visitor for each colour' },
+    'gert-gap': { must: [/just as wide as the bear/i], says: 'the gap between the rooms being set for a falling bear' },
+    'gert-door': { must: [/exactly what the button says/i], says: 'the words on the door being changed, with guests outside' },
+    'gert-own': { must: [/open my doors/i], says: 'a pupil\'s own place, with three guests waiting for it to open' },
+    'gert-more': { must: [/your place is open! what will you do next/i], says: 'the six games in More to try' }
+  },
+  'j1-12': {
+    'zadie-run': { must: [/swan is after her/i], says: 'the panels ahead of Zadie being filled, with the swan close behind' },
+    'zadie-hide': { must: [/bring to front/i, /read it/i], says: 'Zadie hidden behind the moon, with Bring to front beside it' },
+    'zadie-bubbles': { must: [/thought/i, /say it/i], says: 'one secret in a thought bubble and one lie in a speech bubble' },
+    'zadie-scream': { must: [/read it/i], says: 'three frames on one big picture: wide, close-up and the surprise' },
+    'zadie-more': { must: [/no words allowed/i, /beat the swan/i], says: 'the six comics in More to try' }
+  },
   /* J2 L10 Outbreak: the game runs in a page inside the hour page, and its words are read from there. */
   'j3-13': {
     'pearl-street': { must: [/make them laugh, then make them jump/i], says: 'picking clips for the street, with the queue outside The Pearl' },

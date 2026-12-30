@@ -1,0 +1,135 @@
+{
+ "id": "j2-11.deck",
+ "lesson": "j2-11",
+ "driveFileId": "1OoWL2JwKd2rgtWW-5BtWUWxpSl26Of4g8M6OSx5TMa0",
+ "year": "j2",
+ "theme": {
+  "id": "gert-hotel",
+  "name": "Gert’s Hotel",
+  "ground": "#FFEBD0",
+  "panel": "#FFFFFF",
+  "accent": "#B3123F",
+  "accent2": "#4B2A86",
+  "text": "#1C1230",
+  "dim": "#4F4563",
+  "display": "Nunito",
+  "body": "Nunito"
+ },
+ "deckName": "KS3 DT · J2 Lesson 11 — Web Design 1 (Teacher Deck)",
+ "sections": [
+  {
+   "id": "opening",
+   "chunk": "hour-first",
+   "slides": [
+    {
+     "kind": "title",
+     "bg": "title",
+     "kicker": "OUR LADY’S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
+     "heading": "Web Design 1",
+     "sub": "This hotel is a web page. Change the page, and the guests come in.",
+     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. Gert used to be an Ugly Sister. Now Gert is sorry and has opened a hotel. The hotel is a web page: the sign is the heading, the rooms are boxes and the front door is a button. First, pupils make the sign big enough to read. Then come five warm-up questions from earlier lessons. The screen marks the answers.\n\nSAY: come in, sign in, open the class link and follow your screen."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Today: change a real web page",
+     "bullets": [
+      "You change the words, colours, corners and gaps.",
+      "Guests come in, or walk away.",
+      "Then you make a page that is all yours."
+     ],
+     "notes": "WHEN: once most of the class has made the sign big enough to read.\n\nSAY: every web page you have ever opened is made this way. Somebody chose the size of the words, the colours, the corners and the gaps. Today that is you.\n\nTHEN: read the three lines aloud. Do not explain more now, because the lesson teaches each change when it is needed."
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "How the hour runs",
+     "bullets": [
+      "Open the hotel. Then answer five warm-up questions.",
+      "Win over the guests. Then make a page for a place you invent.",
+      "Then there are six more games to play.",
+      "Last, five end questions."
+     ],
+     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: there is a witch across the road with a gingerbread inn. Any guest you lose goes there. If you are stuck, click Stuck? Show me. It shows you what to do."
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "chunk": "hour",
+   "slides": [
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Can they read it?",
+     "bullets": [
+      "The words need a different colour from the background.",
+      "Dark on light is easy to read. So is light on dark.",
+      "Two colours that are nearly the same are hard to read."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils hide the sign from the witch by making the words match the sky. Then they make the words stand out again.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: do not only pick a different colour. Pick one that is much lighter or much darker than the colour behind it.\n\nTHE EXAMPLE: write one word on the board in a pale pen and one in a black pen. Ask who can read each one from the back of the room.",
+     "shot": "gert-dark"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Corners and gaps",
+     "bullets": [
+      "border-radius makes corners round. A bigger number is rounder.",
+      "gap is the space between the boxes.",
+      "px is short for pixels, the tiny dots on a screen."
+     ],
+     "notes": "WHERE THE CLASS IS: the cat will only sleep in round rooms, and bears are falling into the gap between the rooms.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: drag a slider and watch what moves. The name beside the slider is the name a web designer uses.\n\nTHE EXAMPLE: hold two books apart, then close together. The space between them is the gap.",
+     "shot": "gert-gap"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Buttons say what to do",
+     "bullets": [
+      "A good button is a short action, such as Come in.",
+      "In the code, the words of a button sit between two tags.",
+      "The visitor sees the words, not the tags."
+     ],
+     "notes": "WHERE THE CLASS IS: guests do exactly what the words on the door say, and pupils type new words.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: start with a doing word. What do you want the guests to do?\n\nTHE EXAMPLE: write <button>Come in</button> on the board. Cover the two tags with your hands. What is left is what a visitor sees.",
+     "shot": "gert-door"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "Who is your page for?",
+     "bullets": [
+      "Decide who the page is for.",
+      "Find out what they like.",
+      "Then change the page to suit them."
+     ],
+     "notes": "WHERE THE CLASS IS: pupils are making a page for somebody in the story, or a page of their own.\n\nWHEN: put this slide up when most of the class has started a page.\n\nSAY: a page that suits a giant does not suit a mouse. Read what your guests say, then change one thing at a time and watch what they do.\n\nTHE EXAMPLE: ask what a page for a skate park would look like. Then ask the same about a page for a library.",
+     "shot": "gert-own"
+    },
+    {
+     "kind": "bullets",
+     "bg": "section",
+     "heading": "More to try",
+     "bullets": [
+      "Can you copy the page in the magic mirror?",
+      "How many different things can your button make guests do?",
+      "Move your own place to a new town, with new guests."
+     ],
+     "notes": "WHERE THE CLASS IS: their own places are open. Quick pupils get here after about 40 minutes. Careful pupils have only a few minutes here, and that is fine.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try the magic mirror. You have to look very closely.",
+     "shot": "gert-more"
+    },
+    {
+     "kind": "closer",
+     "bg": "closer",
+     "heading": "Before the bell",
+     "sub": "Click Go to the end questions.",
+     "bullets": [
+      "Five questions about what you did today.",
+      "Then say how it went and if you enjoyed it."
+     ],
+     "notes": "WHEN: ten minutes before the bell.\n\nSAY: click Go to the end questions now. It is at the top of your screen. If you do not have the button yet, carry on. It shows 50 minutes after you started.\n\nIF THERE IS TIME: ask two pupils what they called their own place, who it was for and what they changed to suit those guests.\n\nNEXT TIME: the page comes to life. Things on it will move when somebody points at them."
+    }
+   ]
+  }
+ ]
+}

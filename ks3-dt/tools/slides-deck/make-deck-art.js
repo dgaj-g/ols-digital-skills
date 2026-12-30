@@ -374,6 +374,39 @@ const THEMES = {
     text: '#1F2A37', dim: '#4C5B66',
     motif: 'iceland'          /* snowy hills, tin-roofed houses, and numbered pieces on a cable under the sea */
   },
+  /* J1 LESSON 11 — LOOK AT WALTER! A LIGHT deck: the lesson's own dogs in a row
+     at the foot, looking up at the yellow board (walter-strip.py). */
+  'j1-11': {
+    name: 'Walter\'s Board',
+    ground: '#FFF1C9', panel: '#FFFFFF', accent: '#6D28D9', accent2: '#B3261E',
+    wash: '#FFFFFF',
+    text: '#1F1B3A', dim: '#4F4A6B',
+    motif: 'dogrow'           /* six dogs along the pavement and one billboard */
+  },
+  /* J1 LESSON 12 — COMIC DESIGN. A LIGHT deck: newspaper cream, magenta and blue, the comic's own cast along the foot. */
+  'j1-12': {
+    name: 'Zadie Never Looks Down',
+    ground: '#FFF3C4', panel: '#FFFFFF', accent: '#C2185B', accent2: '#1B4FC4',
+    wash: '#FFFFFF',
+    text: '#17151F', dim: '#4A4658',
+    motif: 'comicstrip'       /* printed dots and the cast walking along the foot */
+  },
+  /* J2 LESSON 11 — WEB DESIGN 1. A LIGHT deck: a warm sky, with the lesson's own black paper cut-outs along the foot. */
+  'j2-11': {
+    name: 'Gert\'s Hotel',
+    ground: '#FFEBD0', panel: '#FFFFFF', accent: '#B3123F', accent2: '#4B2A86',
+    wash: '#FFFFFF',
+    text: '#1C1230', dim: '#4F4563',
+    motif: 'papercut'         /* a low sun and the storybook guests, cut from black paper, on their way to the hotel */
+  },
+  /* J2 LESSON 12 — WEB DESIGN 2. A LIGHT deck: seaside cream, tomato red and sea green, with the pier's own cats along the foot. */
+  'j2-12': {
+    name: 'The Cats\u2019 Pier',
+    ground: '#FFF3D6', panel: '#FFFFFF', accent: '#B8291A', accent2: '#0F6673',
+    wash: '#FFFFFF',
+    text: '#14284A', dim: '#44536F',
+    motif: 'catspier'         /* a wooden pier over a green sea, with the lesson's cats on it */
+  },
   /* J2 LESSON 10 — OUTBREAK. A LIGHT deck: the soft plastic toy box of the pupil
      page, peach and white, with the orange and violet of its buttons darkened
      so small words in them read on the peach. */
@@ -1453,6 +1486,60 @@ const MOTIFS = {
         '<circle cx="-13" cy="-70" r="4.5" fill="' + t.text + '"/><circle cx="21" cy="-70" r="4.5" fill="' + t.text + '"/>' +
         '<circle cx="36" cy="-28" r="13" fill="' + t.text + '"/></g>';
       return out;
+    }
+  },
+  /* J1 LESSON 11 — the dogs on the pavement by the board (walter-strip.py). */
+  dogrow: {
+    dust: (t, o) => {
+      const r = rng(o.seed), C = ['#FFD166', '#C9B6FF', '#A8E6CF', '#FF9A8B'];
+      let out = '';
+      for (let i = 0; i < Math.round(o.starCount * 0.12); i++)
+        out += '<circle cx="' + Math.round(r() * W) + '" cy="' + Math.round(r() * H * 0.68) + '" r="' + (r() * 6 + 3).toFixed(1) + '" fill="' + C[i % 4] + '" opacity="' + (r() * 0.3 + 0.3).toFixed(2) + '"/>';
+      return out;
+    },
+    lines: (t, op, o) => {
+      const low = !!(o && o.low), k = Math.min(1, op * 10).toFixed(2), top = low ? 784 : 752, z = low ? 0.34 : 0.78; /* clear of the title's last line and the closer's last line */
+      const png = fs.readFileSync(path.join(__dirname, 'walter', 'strip.png')).toString('base64');
+      return '<rect x="0" y="' + top + '" width="' + W + '" height="' + (H - top) + '" fill="#D9D3EE" opacity="' + k + '"/>' +
+        '<image href="data:image/png;base64,' + png + '" x="' + (low ? W - 1440 * z - 20 : (W - 1440 * z) / 2).toFixed(0) + '" y="' + (top + 12 - 240 * z).toFixed(0) + '" width="' + (1440 * z) + '" height="' + (240 * z) + '" opacity="' + k + '"/>';
+    }
+  },
+  /* J2 LESSON 11 — the hotel's guests, cut from black paper (gert-strip.py). */
+  papercut: {
+    dust: (t, o) => '<circle cx="' + (W - 190) + '" cy="150" r="210" fill="#FFC46B" opacity="0.35"/><circle cx="' + (W - 190) + '" cy="150" r="130" fill="#FF9E5E" opacity="0.32"/>',
+    lines: (t, op, o) => {
+      const low = !!(o && o.low), k = Math.min(1, op * 10).toFixed(2), top = low ? 788 : 762, z = low ? 0.34 : 0.78;
+      const png = fs.readFileSync(path.join(__dirname, 'gert', 'strip.png')).toString('base64');
+      return '<rect x="0" y="' + top + '" width="' + W + '" height="' + (H - top) + '" fill="#140C26" opacity="' + k + '"/>' +
+        '<image href="data:image/png;base64,' + png + '" x="' + (low ? W - 1440 * z - 20 : (W - 1440 * z) / 2).toFixed(0) + '" y="' + (top + 2 - 240 * z).toFixed(0) + '" width="' + (1440 * z) + '" height="' + (240 * z) + '" opacity="' + k + '"/>';
+    }
+  },
+  /* J2 LESSON 12 — the pier's cats on their planks (pinch-strip.py). */
+  catspier: {
+    dust: (t, o) => { let out = ''; for (let i = 0; i < 9; i++) out += '<rect x="' + (W - 40 - i * 64) + '" y="0" width="32" height="' + (150 - i * 13) + '" fill="#F2B632" opacity="0.32"/>'; return out; },
+    lines: (t, op, o) => {
+      const low = !!(o && o.low), k = Math.min(1, op * 10).toFixed(2), top = low ? 780 : 744, z = low ? 0.34 : 0.78;
+      const png = fs.readFileSync(path.join(__dirname, 'pinch', 'strip.png')).toString('base64');
+      let planks = ''; for (let x = 0; x < W; x += 80) planks += '<rect x="' + (x + 78) + '" y="' + top + '" width="2" height="16" fill="#7A3F1D" opacity="' + k + '"/>';
+      return '<rect x="0" y="' + (top + 16) + '" width="' + W + '" height="' + (H - top) + '" fill="#0F6673" opacity="' + k + '"/>' +
+        '<rect x="0" y="' + top + '" width="' + W + '" height="16" fill="#C9803F" opacity="' + k + '"/>' + planks +
+        '<image href="data:image/png;base64,' + png + '" x="' + (low ? W - 1440 * z - 20 : (W - 1440 * z) / 2).toFixed(0) + '" y="' + (top + 2 - 240 * z).toFixed(0) + '" width="' + (1440 * z) + '" height="' + (240 * z) + '" opacity="' + k + '"/>';
+    }
+  },
+  /* J1 LESSON 12 — the comic's cast on a printed page (zadie-strip.py). */
+  comicstrip: {
+    dust: (t, o) => {
+      let out = '';
+      for (let y = 0; y < 12; y++) for (let x = 0; x < 34 - y * 2; x++)
+        out += '<circle cx="' + (W - 14 - x * 28 - (y % 2) * 14) + '" cy="' + (16 + y * 24) + '" r="' + (7 - y * 0.5).toFixed(1) + '" fill="#F5C518" opacity="0.42"/>';
+      return out;
+    },
+    lines: (t, op, o) => {
+      const low = !!(o && o.low), k = Math.min(1, op * 10).toFixed(2), top = low ? 784 : 752, z = low ? 0.34 : 0.78;
+      const png = fs.readFileSync(path.join(__dirname, 'zadie', 'strip.png')).toString('base64');
+      return '<rect x="0" y="' + top + '" width="' + W + '" height="' + (H - top) + '" fill="#1B4FC4" opacity="' + k + '"/>' +
+        '<rect x="0" y="' + (top - 4) + '" width="' + W + '" height="6" fill="#17151F" opacity="' + k + '"/>' +
+        '<image href="data:image/png;base64,' + png + '" x="' + (low ? W - 1440 * z - 20 : (W - 1440 * z) / 2).toFixed(0) + '" y="' + (top + 2 - 240 * z).toFixed(0) + '" width="' + (1440 * z) + '" height="' + (240 * z) + '" opacity="' + k + '"/>';
     }
   },
   /* J3 LESSON 13 — the queue for The Pearl. A render of the lesson's own wooden

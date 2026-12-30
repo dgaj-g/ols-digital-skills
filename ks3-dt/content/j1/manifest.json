@@ -30,6 +30,11 @@
    "color": "#D97C4F"
   },
   {
+   "id": "b7",
+   "name": "Staying Safe Online",
+   "color": "#2FA3A0"
+  },
+  {
    "id": "b6",
    "name": "The Big Picture",
    "color": "#C94F6D"
@@ -168,9 +173,33 @@
   {
    "id": "j1-11",
    "num": 11,
+   "title": "Poster Design",
+   "tagline": "Walter is 13 and he needs a home. You design his billboard.",
+   "block": "b5",
+   "icon": "🐕",
+   "status": "ready",
+   "coverSuitability": "ok",
+   "absenceInferenceEligible": true,
+   "file": "j1/lessons/j1-11.json"
+  },
+  {
+   "id": "j1-12",
+   "num": 12,
+   "title": "Comic Design",
+   "tagline": "Zadie has stepped off a roof. Draw the next panel. Quickly.",
+   "block": "b5",
+   "icon": "💥",
+   "status": "ready",
+   "coverSuitability": "ok",
+   "absenceInferenceEligible": true,
+   "file": "j1/lessons/j1-12.json"
+  },
+  {
+   "id": "j1-13",
+   "num": 13,
    "title": "The Profile Detectives",
    "tagline": "What does a profile really give away?",
-   "block": "b4",
+   "block": "b7",
    "icon": "🕵️",
    "status": "soon",
    "coverSuitability": "sensitive",
@@ -178,35 +207,12 @@
    "absenceInferenceEligible": true
   },
   {
-   "id": "j1-12",
-   "num": 12,
-   "title": "Fortress",
-   "tagline": "Defend your account like a castle.",
-   "block": "b4",
-   "icon": "🏰",
-   "status": "soon",
-   "coverSuitability": "ok",
-   "absenceInferenceEligible": true
-  },
-  {
-   "id": "j1-13",
-   "num": 13,
-   "title": "Group Chat",
-   "tagline": "The chat that went wrong — you decide where.",
-   "block": "b4",
-   "icon": "💬",
-   "status": "soon",
-   "coverSuitability": "sensitive",
-   "coverNote": "Discussion-led wellbeing lesson — defer under cover.",
-   "absenceInferenceEligible": true
-  },
-  {
    "id": "j1-14",
    "num": 14,
-   "title": "Poster Doctor",
-   "tagline": "Diagnose design crimes. Prescribe fixes.",
-   "block": "b5",
-   "icon": "🩺",
+   "title": "Fortress",
+   "tagline": "Defend your account like a castle.",
+   "block": "b7",
+   "icon": "🏰",
    "status": "soon",
    "coverSuitability": "ok",
    "absenceInferenceEligible": true
@@ -214,12 +220,13 @@
   {
    "id": "j1-15",
    "num": 15,
-   "title": "The Brief",
-   "tagline": "A real client. A real deadline. Your design.",
-   "block": "b5",
-   "icon": "📋",
+   "title": "Group Chat",
+   "tagline": "The chat that went wrong — you decide where.",
+   "block": "b7",
+   "icon": "💬",
    "status": "soon",
-   "coverSuitability": "ok",
+   "coverSuitability": "sensitive",
+   "coverNote": "Discussion-led wellbeing lesson — defer under cover.",
    "absenceInferenceEligible": true
   },
   {
@@ -227,7 +234,7 @@
    "num": 16,
    "title": "The Gallery",
    "tagline": "Ship it. Show it. Judge like a pro.",
-   "block": "b5",
+   "block": "b6",
    "icon": "🖼️",
    "status": "soon",
    "coverSuitability": "ok",
