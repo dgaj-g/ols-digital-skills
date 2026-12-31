@@ -30,6 +30,7 @@
 | 31 Dec 2026 19:46 | 26 | edab51f80e-4d1a54c7 | v26 S1 Unit 1 edab51f80e-4d1a54c7 slide viewer plays the movement | The slide viewer plays the movement from the slideshow (see-through picture layers with PowerPoint's own times); Show it again repeats it; ordinary pictures if the layers do not load. First slides: Network technologies 42, 46, 56, 58 and 60. Token seen at the foot of /exec?build in the owner's browser at 19:47. |
 | 31 Dec 2026 20:05 | 27 | edab51f80e-dec18dab | v27 S1 Unit 1 edab51f80e-dec18dab | Show it again goes away while All slides is open and comes back after; on a phone, short answer lists are wider. Token seen at the foot of /exec?build in the owner's browser at 20:06. |
 | 31 Dec 2026 20:12 | 28 | edab51f80e-b803cfa8 | v28 S1 Unit 1 edab51f80e-b803cfa8 | On a phone, Previous and Next stay still while a slide is moving. Token seen at the foot of /exec?build in the owner's browser at 20:13. |
+| 31 Dec 2026 21:42 | 29 | c6f181ec1f-b3e1d401 | v29 S1 Unit 1 c6f181ec1f-b3e1d401 | A slide can play right through by itself, with Pause, Play and Play from the start. First set made this way: Topologies, the shorter set (sample), 9 slides, in the demo classes only until it is approved. Token seen at the foot of /exec?build in the owner's browser; all 9 slides walked live in Demo2. |
 
 - Project: OLS Unit 1 Revision (owner dgartland021@c2ken.net)
 - Script ID: 1yS6ubuXCs4N05yeAESr_TpIaLaaNIIPHOH0XNTPZxXE_M_VOIPonBjvs
