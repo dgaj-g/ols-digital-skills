@@ -123,10 +123,11 @@ function md5(s) { return crypto.createHash('md5').update(s).digest('hex'); }
 /* The job line and the green Stuck? Show me bar (config job, showMe, soloJob,
    soloShowMe) draw in #job-wrap, outside the .chunk-host .card these shots photograph.
    config felt is the list the TEACHER's Evaluations page reads (DFM 420); no pupil screen draws it.
+   config again is the line on the "the lesson did not open" button; no picture shows it.
    None of them changes a shot, so they are left out of the fingerprint. */
 function photoPart(c) {
   const x = JSON.parse(JSON.stringify(c));
-  if (x.config) for (const k of ["job", "showMe", "soloJob", "soloShowMe", "felt"]) delete x.config[k];
+  if (x.config) for (const k of ["job", "showMe", "soloJob", "soloShowMe", "felt", "again"]) delete x.config[k];
   return x;
 }
 function chunkHash(lj, id) {

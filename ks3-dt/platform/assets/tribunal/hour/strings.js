@@ -20,7 +20,7 @@
 
     verdicts: ['Clearly fine', 'Needs safeguards', 'Clearly harmful'],
     sides: ['Fine', 'Harmful'],
-    called: 'You called {n} of {of}.', hit: 'You called it.', miss: 'Not what you predicted.',
+    called: 'You predicted {n} of {of} right.', hit: 'You were right.', miss: 'Not what you predicted.',
 
     /* ---------- the first two minutes: a guess, the surprise, her first verdict ---------- */
     hook: {
@@ -30,7 +30,7 @@
       soonBig: 'Stopped at {s} seconds. Safe, but very early. Let it listen longer.',
       big: "Conor plays Maeve's voice to an AI app.", who: 'They are classmates. The app can copy a voice.', ask: 'How long dare you let it listen?',
       job: 'Click Play the clip. Stop it before the bar is full.', jobRun: 'Click Stop the clip just before the bar is full.',
-      help: ['Click Play the clip.', 'A bar fills up on the right.', 'Click the button again before it is full.'],
+      help: ['Click Play the clip.', 'A bar fills up on the right.', 'Click Stop the clip before the bar is full.'],
       helpRun: ['The clip is playing now.', 'The bar fills as the AI listens.', 'Click Stop the clip before the bar is full.'],
       wave: "Maeve's voice message", need: 'What the AI has heard', secs: '{s} seconds', play: 'Play the clip', stop: 'Stop the clip', again: 'Try again', best: 'Your closest stop: {s} seconds',
       stamps: ['Stopped in time', 'Voice copied', 'Too soon'],
@@ -105,7 +105,7 @@
         job: 'Click the card that proves his claim.',
         help: ['Read his claim again.', 'One card is about something else.', 'Click the card about his claim.'],
         helpMiss: ['That card was the trick.', 'It is about something else.', 'Click the card that is left.'] },
-      last: { kicker: "Conor's last words: 2 rounds", ask: 'Conor says three things. Which one is a lie?',
+      last: { kicker: 'Last words: worth 2 rounds', ask: 'Conor says three things. Which one is a lie?',
         lines: ['I posted it just after four.', 'It was gone within the hour.', 'I said sorry two minutes after deleting it.'], lie: 1,
         no: 'That line is true. Check the times again.', job: 'Click the line that is a lie.',
         help: ['Each line can be checked on the card.', 'Take one line. Find its fact on the card.', 'The line the card does not back is the lie.'],
@@ -114,9 +114,9 @@
         pts: ['Lie caught first time. 2 rounds to you.', 'Not first time. 2 rounds to Conor.'],
         jobRes: 'Read how you caught him. Then click {b}.',
         helpRes: ['The stamp shows you caught his lie.', 'The line under it shows the times.', 'Click {b} for the final score.'] },
-      duel: 'Rounds: you {a}, Conor {b}', duelEnd: ['You beat Conor, {a} rounds to {b}.', 'A draw: {a} rounds each.', 'Conor beat you, {a} rounds to {b}.'], ptYou: 'Right card first time. Round to you.', ptHim: 'Not first time. Round to Conor.',
+      duel: 'Rounds: you {a}, Conor {b}', duelEnd: ['You beat Conor, {a} rounds to {b}.', 'A draw: {a} rounds each.', 'Conor beat you, {a} rounds to {b}.'], ptYou: 'Right first time. Round to you.', ptHim: 'Not first time. Round to Conor.',
       lost: 'Not first time, so Conor wins this round.',
-      rules: 'Right card first time: you win the round. If not, Conor wins it.',
+      rules: 'Right first time: you win the round. If not, Conor wins it.',
       aboutNo: 'That card is about {a}. It does not test this claim.',
       about: ['what Maeve posted', 'his words under the clip', 'whether he asked her', 'what he did that evening', 'how easy copying is', 'voice scams'],
       hand: ["Maeve's page", 'Under the clip', 'The messages', 'That evening', 'A company test', 'A survey'],
@@ -142,12 +142,12 @@
       jobCall: 'Read the card. Click It stands or It breaks.',
       helpCall: ['Read the evidence card.', 'Does it agree with what Conor says?', 'If it agrees, his claim stands.'],
       helpCallMiss: ['Read the evidence card once more.', 'It does not match what you clicked.', 'Click the other one.'],
-      streak: 'Called first time in a row: {n}',
+      streak: 'Right first time in a row: {n}',
       conor: ['OK. I never asked her.', 'See? She did it to me too.', 'Fine. It only took me seconds.', 'Told you. I wrote fake.', 'I did say sorry. That counts.', 'OK. Some fakes do hurt people.'],
       prize: 'Win more rounds than Conor: 2 extra points.', prizeEnd: ['+2 extra points', 'No extra points'],
       quip: ['Conor: "Yes! Told you it was a joke."', 'Conor: "Safeguards? So am I in trouble?"', 'Conor: "Harmful? It was one short clip!"'],
       endBig: 'The scale is level.', endSay: 'The evidence will not decide for you.',
-      bestRun: 'Your longest run of right calls: {n}'
+      bestRun: 'Your longest run of right answers: {n}'
     },
     /* ---------- Case 1, game 2: Conor tries again, with one safeguard in his way ---------- */
     again: {
@@ -163,12 +163,12 @@
       helpRes: ['The bars show what the study found.', 'Compare the two bars.', 'Click {b} for the next part of the study.'],
       helpLast: ['The bars show what the study found.', 'Compare the two bars.', 'Click {b} to run the helper for one term.'],
       jobRes: 'Look at the two bars. Then click {b}.',
-      kicker: 'A real study, {i} of {of}', lab: 'Some pupils practised maths with an AI chatbot.',
+      kicker: 'A real study, {i} of {of}', lab: 'Some pupils practised maths with an AI chatbot. The rest had no chatbot.',
       opts: ['Better than the rest', 'About the same', 'Worse than the rest'],
       rounds: [
         { ask: 'On practice questions, how did the chatbot pupils do?', right: 0, show: 'They did 48% better than the rest.', bars: [100, 148], cap: 'Chatbot pupils, practice' },
         { ask: 'Then a test, with no chatbot. How did they do?', right: 2, show: 'They did 17% worse than the rest.', bars: [100, 83], cap: 'Chatbot pupils, test' },
-        { ask: 'Another group got hints, never answers. How was their test?', right: 1, show: 'About the same as the rest. Hints did no harm.', bars: [100, 100], cap: 'Hints pupils, test' }
+        { ask: "Another group's chatbot gave hints, never answers. How was their test?", right: 1, show: 'About the same as the rest. Hints did no harm.', bars: [100, 100], cap: 'Hints pupils, test' }
       ],
       restCap: 'The rest', src: 'S9', by: 'Bastani and others, 2025. About 1,000 pupils in Turkey.',
       job: 'Click what you predict.', help: ['This is a prediction. You are not meant to know.', 'Click what you think happened.']
@@ -237,11 +237,11 @@
         { who: 'A study institute says', text: 'One large data centre: up to 19 million litres a day.', name: '19 million litres', src: 'S4', by: 'Environmental and Energy Study Institute, 2025.' }
       ],
       opts: ['Google', 'The institute', 'Neither'],
-      job: 'Click who has it wrong.', help: ['Read what each number counts.', 'One question, or a whole data centre for a day?', 'Then decide if either must be wrong.'],
-      hitBig: 'Right. Neither.', missBig: 'Neither has.', both: 'Both numbers are real. They count different things.', twoDev: 'Ms Devlin: "Two true numbers. I shall use whichever suits me."'},
+      job: 'Is one of them wrong? Click who, or click Neither.', help: ['Read what each number counts.', 'One question, or a whole data centre for a day?', 'Then decide if either must be wrong.'],
+      hitBig: 'Right. Neither.', missBig: 'Neither has.', both: 'Both numbers are real. One counts a single question. One counts a whole data centre.', twoDev: 'Ms Devlin: "Two true numbers. I shall use whichever suits me."'},
     /* ---------- Case 3, game 3: she is the council. pages: 0 let them build, 1 refuse, 2 to 5 the four conditions in order ---------- */
     vote: {
-      kicker: 'You are the town council', ask: 'The company says the data centre will bring 120 jobs. How do you vote?',
+      kicker: 'You are the town council. You decide what gets built.', ask: 'The company says the data centre will bring 120 jobs. How do you vote?',
       opts: ['Let them build', 'Build, with one condition', 'Refuse'],
       job: 'Click your vote.', help: ['You decide for the town.', 'No vote is wrong.', 'Click one of the three votes.'],
       condAsk: 'Which one condition do you set?', jobCond: 'Click one condition.', helpCond: ['A condition is a rule the company must follow.', 'Click the one you want.'],
@@ -264,7 +264,7 @@
     /* ---------- the three cases ---------- */
     cases: [
       { name: 'The voice clip',
-        big: "Conor copied Maeve's voice with AI.", lines: ['He posted a fake clip of her insulting a teacher.', 'A joke, he says.'],
+        big: "Conor copied Maeve's voice with AI.", lines: ['He posted a fake clip of Maeve insulting a teacher.', 'He calls it a joke.'],
         lab: "Case 1: Conor copied Maeve's voice with AI and posted a fake clip.",
         ask: 'What is your verdict on the voice clip?',
         cards: [
@@ -278,7 +278,7 @@
         guards: { options: ['Ask the person before you copy a voice', 'A "Made with AI" label that cannot be removed', 'The app checks that the voice is yours', 'A longer password on the app'],
           stamps: ['Never made', 'Labelled fake', 'App refused', 'Posted again'],
           plays: [['Conor has to ask Maeve first.', 'Maeve says no.', 'No clip is ever made.'],
-            ['Conor posts the clip. The label is on it.', 'Someone sends it on. The label goes too.', 'Everyone can see it is fake.'],
+            ['Conor posts the clip. The label is on it.', 'Someone sends it on. The label stays on it.', 'Everyone can see it is fake.'],
             ["Conor gives the app Maeve's voice.", 'The app asks him to speak. No match.', 'The app refuses. No clip is made.'],
             ['Conor types his longer password.', 'It is his own account. He is in.', 'The clip is posted, just as before.']] } },
 
@@ -355,7 +355,7 @@
           'Both cards back your verdict. Your pick is good too.', 'That card is good evidence. She wanted it gone.',
           'The card she attacked was good evidence too.', 'Both cards back your verdict. This one is now your evidence.',
           'Neither card backs your verdict. You can still change it.'],
-        job: 'Click the card that backs your verdict.', jobMid: 'Click the card you trust more.', jobRes: 'Read what her move was. Then click {b}.',
+        job: 'Click the card that backs your verdict.', jobMid: 'Click the card you trust more.', jobRes: 'Read the result. Then click {b}.',
         helpBack: ['Ms Devlin backs one card. She may be bluffing.', 'Read both cards. Which side does each help?', 'Click the one that backs your verdict.'],
         helpMid: ['Needs safeguards means you see good and bad.', 'So either card can back your verdict.', 'Click the one you trust more.'],
         helpAttack: ['Ms Devlin wants one card gone. She may be bluffing.', 'Read the card she attacks. Can it be checked?', 'Good evidence is worth keeping. Click your pick.'],
@@ -379,17 +379,17 @@
       job: 'Click your strongest piece of evidence.',
       help: ['Strong evidence can be checked.', 'It is about this case.', 'It backs your verdict. Click one.'],
       sealed: 'Ruling sealed', benchOn: 'Sealed', benchOff: 'Still to come', restsOn: 'It rests on: {t}.', who: 'Ms Devlin',
-      hardSay: 'You called this case the hardest. Was it?',
+      hardSay: 'You said this case would be the hardest. Was it?',
       taunts: ['I will read that evidence very closely.', 'Is that the best you have, judge?', 'Three rulings. I only need one weak one.'],
-      stakeSay: 'Bet on this ruling. If it stands first time at the appeal, you win the points. If it is thrown out, you lose them.', stakeLab: 'Your bet:', stakes: ['1 point', '2 points', '3 points'],
+      stakeSay: 'Bet on this ruling. If it stands first time at the appeal, you win the points. If not, you lose them.', stakeLab: 'Your bet:', stakes: ['1 point', '2 points', '3 points'],
       jobSealed: 'How sure are you? Click a bet.', helpSealed: ['Ms Devlin will attack this ruling soon.', 'Very sure of it? Bet more points.', 'Click a bet, or click {c} instead.']
     },
     ap: {
-      stakeWon: ['Your bet of 1 point is safe.', 'Your bet of 2 points is safe.', 'Your bet of 3 points is safe.'], stakeLost: ['Your bet of 1 point is lost.', 'Your bet of 2 points is lost.', 'Your bet of 3 points is lost.'],
-      stakeWon2: ['Your doubled bet of 2 points is safe.', 'Your doubled bet of 4 points is safe.', 'Your doubled bet of 6 points is safe.'], stakeLost2: ['Your doubled bet of 2 points is lost.', 'Your doubled bet of 4 points is lost.', 'Your doubled bet of 6 points is lost.'],
+      stakeWon: ['You win 1 point.', 'You win 2 points.', 'You win 3 points.'], stakeLost: ['You lose 1 point.', 'You lose 2 points.', 'You lose 3 points.'],
+      stakeWon2: ['Your doubled bet wins 2 points.', 'Your doubled bet wins 4 points.', 'Your doubled bet wins 6 points.'], stakeLost2: ['Your doubled bet loses 2 points.', 'Your doubled bet loses 4 points.', 'Your doubled bet loses 6 points.'],
       /* round 9: double or nothing before the last ruling */
       dnd: { says: ['Last ruling, judge. Feeling brave?', 'Double your bet on it.'], opts: ['Double my bet', 'Keep my bet'], job: 'Choose: double your bet, or keep it.',
-        help: ['Is your evidence good enough to stand?', 'Stands first time: double wins twice the points.', 'Overturned: double loses twice the points.'] },
+        help: ['Is your evidence good enough to stand?', 'Stands first time: double wins twice the points.', 'If not: double loses twice the points.'] },
       /* round 9: a comeback for each kind of objection, in the judge's own voice. Comeback j answers objection j + 1. */
       come: [['It is not just talk. Anyone can check it.', 'It is about this very case.', 'It backs my verdict, not yours.'],
         ['It is a fact. It can be checked.', 'It is about exactly this case.', 'It backs my verdict. Read it again.'],
@@ -405,12 +405,12 @@
       helpProof: ['Read her objection again.', 'What does she say is wrong with it?', 'Click the comeback that answers exactly that.'],
       helpO1: ['Could a stranger check your evidence card?', 'Nobody could? She is right. Click Sustained.', 'Somebody could? She is bluffing. Click Overruled.'],
       helpO2: ['Does your card name something from this case?', 'It does not? She is right. Click Sustained.', 'It does? She is bluffing. Click Overruled.'],
-      helpO3: ['Does the card make your verdict more likely?', 'It points away? She is right. Click Sustained.', 'It does? She is bluffing. Click Overruled.'],
+      helpO3: ['Does the card make your verdict more likely?', 'No? Then she is right. Click Sustained.', 'Yes? Then she is bluffing. Click Overruled.'],
       flip: { cardLab: "Ms Devlin's card", says: [['Then I play a card of my own!', 'Beat this, judge.'], ['Bah! Then try this one, judge.']],
         opts: ['Objection! Only an opinion.', 'Objection! Not about this case.', 'No objection. It is a fair card.'], out1: 'Her first card: thrown out.',
-        job: 'Find the hole in her card. Click one.', jobMiss: 'Read why. Then click another answer.',
+        job: 'What is wrong with her card? Click one.', jobMiss: 'Read why. Then click another answer.',
         help: ['Read the card Ms Devlin played.', 'Could anyone check it? Is it about homework?', 'Click an objection that fits. Fair card? Click No objection.'],
-        helpMiss: ['That was not the hole in this card.', 'Read the line under the three answers.', 'Click another answer.'],
+        helpMiss: ['That is not what is wrong with it.', 'Read the line under the three answers.', 'Click another answer.'],
         miss: [['', 'It is about homework. That is this case.', 'Nobody could check or measure that card.'], ['It was measured. That makes it a fact.', '', 'It is true. But which case is it about?']] },
       miss: 'That does not answer her point.', jobMiss: 'Read her objection again. Click another comeback.',
       helpMiss: ['That comeback answered a different objection.', 'Read hers again. What is her complaint?', 'Click a comeback that answers it.'],
@@ -437,13 +437,13 @@
         noted: 'Limit noted. The evidence still counts.'
       },
       jobEnd: 'Your ruling stands. Click {b}.', helpEnd: ['The stamp shows your ruling stood.', 'Ms Devlin answers on the right.', 'Click {b}.'],
-      first: 'Stood first time', later: 'Stood after a new ruling', shook: 'Shaken, but it stood', shaken: ['Shaken', 'Cracking'], nextAp: 'Next ruling', toEnd: 'See how you did'
+      first: 'Stood first time', later: 'Stood after a new ruling', shook: 'Stood, but not first time', shaken: ['Shaken', 'Cracking'], nextAp: 'Next ruling', toEnd: 'See how you did'
     },
     out: {
       big: 'The appeals are over.', stakes: 'Your points: {n}.', stood: 'Rulings that stood first time: {n} of {of}.',
-      bet: 'You guessed {b}.', betHit: 'You called it.', betLow: 'You beat your own guess.', betHigh: 'Ms Devlin did better than you thought.',
+      bet: 'You guessed {b}.', betHit: 'Your guess was right.', betLow: 'You beat your own guess.', betHigh: 'Ms Devlin did better than you thought.',
       betWords: ['three', 'two', 'one', 'none'], who: 'Ms Devlin',
-      dev: ['None stood first time. I win this one, judge.', 'One stood. I expected none.', 'Two stood. You made me work.', 'All three stood. I have never lost like this.'],
+      dev: ['None stood first time. I win this one, judge.', 'One stood first time. I expected none.', 'Two stood first time. You made me work.', 'All three stood first time. I have never lost like this.'],
       job: 'Click Next for more to try.', help: ['Under the three cards: rulings that stood first time.', 'The next line checks your guess from the start.', 'Click Next for games and more cases.']
     },
 
@@ -485,7 +485,7 @@
         { id: 'quick', t: 'Quick verdicts', d: 'Five short situations. Can Ms Devlin guess what you do?' },
         { id: 'fact', t: 'Fact or opinion sprint', d: 'Sixty seconds. Sort as many as you can.' },
         { id: 'scam', t: 'Hang up in time', d: 'Six calls. Some are scams. Hang up at the first sign.' },
-        { id: 'mind', t: 'Change my mind', d: 'Four loud views. Find the evidence that stops each one.' },
+        { id: 'mind', t: 'Change my mind', d: 'Four loud views. Find the evidence that challenges each one.' },
         { id: 'label', t: 'Label it', d: 'Which of these need a "Made with AI" label?' },
         { id: 'order', t: 'Put them in order', d: 'Four AI jobs. Put the least energy first.' },
         { id: 'headline', t: 'Fair headline', d: 'Build a headline that does not push the reader.' }
@@ -739,7 +739,7 @@
           explain: 'A verdict needs evidence that other people can check.' },
         { stem: 'Which of these is a fact, not an opinion?',
           options: ["Data centres used about 1.5% of the world's electricity in 2024", 'AI is bad for the planet', 'AI homework tools are cheating', 'Voice copying is always just a joke'],
-          explain: 'Only the electricity figure can be checked. The others are views.' },
+          explain: 'Only the electricity figure can be checked. The others are opinions.' },
         { stem: 'A company measures its own AI and reports good news. What should you do?',
           options: ['Use it, but note who measured it', 'Ignore it completely', 'Believe it without question', 'Assume the opposite is true'],
           explain: "A company's own figure is still evidence. Note who measured it." },

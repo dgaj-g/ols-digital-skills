@@ -277,7 +277,7 @@
         auto: function () { return ['[data-act="lim"][data-arg="0"]']; } };
     }
     return { chip: chip, job: f(T.jobEnd, { b: nextLab }), help: f(T.helpEnd, { b: nextLab }), state: 'stands', spot: '[data-act="next"]', spotTag: S.tagPress,
-      stage: head + two(rulCard(k) + '<p class="tr-res"><span class="words tr-stamp tr-bigs tr-v0">' + esc(T.stamps[0]) + '</span></p>', say(T.standsSay, 'new') + devB(T.who, k === 2 && st.m.ko && st.m.ko.b ? T.koTell[Math.min(2, st.m.ko.f || 0)] : T.dev[k]) + lab(A.first ? T.first : A.re ? T.later : T.shook, 'tr-dim') + (A.lim ? lab(L.noted, 'tr-dim') : '') + row(btn('next', nextLab, 0, 1) + (A.first ? '<span class="words tr-stkl">' + esc((a.dbl ? T.stakeWon2 : T.stakeWon)[(a.stake || 1) - 1]) + '</span>' : '')), 'tr-cs'),
+      stage: head + two(rulCard(k) + '<p class="tr-res"><span class="words tr-stamp tr-bigs tr-v0">' + esc(T.stamps[0]) + '</span></p>', say(T.standsSay, 'new') + devB(T.who, k === 2 && st.m.ko && st.m.ko.b ? T.koTell[Math.min(2, st.m.ko.f || 0)] : T.dev[k]) + lab(A.first ? T.first : A.re ? T.later : T.shook, 'tr-dim') + (A.lim ? lab(L.noted, 'tr-dim') : '') + row(btn('next', nextLab, 0, 1) + (A.re ? '' : '<span class="words tr-stkl">' + esc((A.first ? (a.dbl ? T.stakeWon2 : T.stakeWon) : (a.dbl ? T.stakeLost2 : T.stakeLost))[(a.stake || 1) - 1]) + '</span>')), 'tr-cs'),
       acts: { next: function () { go(k < n - 1 ? 'ap' + (k + 2) : 'out'); } }, auto: autoNext };
   }
   function ctx(k) {

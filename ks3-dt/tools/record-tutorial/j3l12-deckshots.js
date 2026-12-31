@@ -46,7 +46,7 @@ const READY = {
   const frameOf = async () => { const h = await page.waitForSelector('#chunk-host iframe.see-frame', { timeout: 60000 }), f = await h.contentFrame(); await f.waitForFunction(() => window.App && App.info && App.info().scr, { timeout: 60000 }); return f; };
   const contentVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'index.json'), 'utf8')).contentVersion, hashOf = id => {
     const les = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'j3', 'lessons', 'j3-12.json'), 'utf8')), c = JSON.parse(JSON.stringify((les.chunks || []).find(x => x.id === id)));
-    for (const k of ['job', 'showMe', 'soloJob', 'soloShowMe', 'felt']) if (c.config) delete c.config[k];
+    for (const k of ['job', 'showMe', 'soloJob', 'soloShowMe', 'felt', 'again']) if (c.config) delete c.config[k];
     return crypto.createHash('md5').update(JSON.stringify(c)).digest('hex').slice(0, 12);
   };
   const FROM = argOf('--from', ''), MF = path.join(OUT, 'shots-manifest.json'), shots = {};

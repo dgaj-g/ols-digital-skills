@@ -71,7 +71,7 @@ function chunkOf(chunkId) {
    None of them changes a shot, so they are left out of the fingerprint. */
 function photoPart(c) {
   const x = JSON.parse(JSON.stringify(c));
-  if (x.config) for (const k of ["job", "showMe", "soloJob", "soloShowMe", "felt"]) delete x.config[k];
+  if (x.config) for (const k of ["job", "showMe", "soloJob", "soloShowMe", "felt", "again"]) delete x.config[k];
   return x;
 }
 function chunkHash(chunkId) {

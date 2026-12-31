@@ -149,7 +149,7 @@
       job: 'Click the file you think is bigger.', help: ['Each file is pixels × bits.', 'More pixels or more bits makes it bigger.', 'Click the one you think is bigger.'],
       sum: '{p} pixels × {b} bits ÷ 8', bytes: '{n} bytes',
       won: 'You were right.', lost: 'Not this time.', isSame: 'They are exactly the same size.', bigger: '{x} is the bigger file.',
-      after: ['Same pixels, twice the bits. Twice the file.', 'The blurry toad is bigger. Its 24 bits cost more.', 'A quarter of the pixels, but four times the bits.'],
+      after: ['Same pixels, twice the bits. Twice the file.', 'The blurry toad is bigger. Its 24 bits cost more.', 'Toad B has a quarter of the pixels, but four times the bits.'],
       next: 'Next round', score: 'Rounds you got right: {n} of 3',
       end: { say: 'Big files are counted in kilobytes. 1 KB is about 1,000 bytes.', idea: 'File size in bytes = pixels × bits for each pixel ÷ 8.', sum: 'The full toad: {p} × {b} ÷ 8 = {n} bytes.' }
     },
@@ -158,7 +158,7 @@
       list: [
         { name: 'A phone icon', needs: ['The icon needs 16 colours.', 'Send the sharpest toad under 2,000 bytes.'],
           blur: 'A sharper toad fits under 2,000 bytes.', flat: 'Too few colours. The icon needs 16.', big: 'Too big. The limit is 2,000 bytes.', ok: 'A clear icon in a tiny file.',
-          help: ['16 colours need 4 bits.', 'Drag Squares across right. Stop before you pass the limit.', 'Click Send it.'] },
+          help: ['16 colours need 4 bits.', 'Too big? Drag Squares across left until it fits.', 'Click Send it.'] },
         { name: 'A website picture', needs: ['The page needs 256 colours.', 'Send the sharpest toad under 30,000 bytes.'],
           blur: 'A sharper toad fits under 30,000 bytes.', flat: 'Too few colours. The page needs 256.', big: 'Too big. The limit is 30,000 bytes.', ok: 'Sharp, full of colour, and the page loads fast.',
           help: ['256 colours need 8 bits.', 'Drag Squares across right. Stop before you pass the limit.', 'Click Send it.'] },

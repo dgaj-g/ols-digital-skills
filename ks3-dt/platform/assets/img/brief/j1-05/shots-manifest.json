@@ -1,16 +1,16 @@
 {
  "lesson": "j1-05",
  "kind": "brief",
- "contentVersion": "2026-12-30l",
+ "contentVersion": "2026-12-31b",
  "shots": {
   "01-do-now.jpg": {
    "name": "01-do-now.jpg",
    "chunkId": "_recap",
    "synthetic": true,
-   "textSnippet": "Not unlocked yet — your teacher controls it",
+   "textSnippet": "Where should your DT work live so you can open it anywhere, even at home?",
    "contentAnchor": null,
    "says": "the Do-Now, mid-question",
-   "contentVersion": "2026-12-30l",
+   "contentVersion": "2026-12-31b",
    "chunkHash": null
   },
   "02-briefing.jpg": {
@@ -19,7 +19,7 @@
    "textSnippet": "YEAR 8 · LESSON 5 OF 17",
    "contentAnchor": "YEAR 8 · LESSON 5 OF 17",
    "says": "the briefing pupils read at the start of the hour",
-   "contentVersion": "2026-12-30l",
+   "contentVersion": "2026-12-31b",
    "chunkHash": "05f7acdeb936"
   },
   "03-contracts.jpg": {
@@ -28,7 +28,7 @@
    "textSnippet": "Track: a variable counts. A variable is a number the game remembers, like the score.",
    "contentAnchor": "Track: a variable counts. A variable is a number the game remembers, like the score.",
    "says": "the contracts desk, all three still open",
-   "contentVersion": "2026-12-30l",
+   "contentVersion": "2026-12-31b",
    "chunkHash": "145fc874d179"
   },
   "04-film.jpg": {
@@ -37,7 +37,7 @@
    "textSnippet": "This film teaches only the if/else block. Next, your blueprint lists the blocks to add to your game.",
    "contentAnchor": "This film teaches only the if/else block. Next, your blueprint lists the blocks to add to your game.",
    "says": "the masterclass film — part one plays here",
-   "contentVersion": "2026-12-30l",
+   "contentVersion": "2026-12-31b",
    "chunkHash": "eae27461490d"
   },
   "05-sprint.jpg": {
@@ -46,8 +46,8 @@
    "textSnippet": "Your kit cannot choose, count or end yet. A yellow note in it, the STUDIO NOTE, shows where your blocks go.",
    "contentAnchor": "Your kit cannot choose, count or end yet. A yellow note in it, the STUDIO NOTE, shows where your blocks go.",
    "says": "the Studio Desk — the kit, the blueprint and the four QA checks",
-   "contentVersion": "2026-12-30l",
-   "chunkHash": "425deb86bf69"
+   "contentVersion": "2026-12-31b",
+   "chunkHash": "388122827fa5"
   },
   "06-press.jpg": {
    "name": "06-press.jpg",
@@ -55,8 +55,8 @@
    "textSnippet": "Unlocks when you have written one review and your press pass is spent — reviews first, your V2 note second.",
    "contentAnchor": "Unlocks when you have written one review and your press pass is spent — reviews first, your V2 note second.",
    "says": "the marquee at Press Night",
-   "contentVersion": "2026-12-30l",
-   "chunkHash": "b2dca8262dd5"
+   "contentVersion": "2026-12-31b",
+   "chunkHash": "ddea6c845c04"
   },
   "08-ship.jpg": {
    "name": "08-ship.jpg",
@@ -64,7 +64,7 @@
    "textSnippet": "Find your saved game in Downloads (its name ends .sb3). Drag it into DT Work.",
    "contentAnchor": "Find your saved game in Downloads (its name ends .sb3). Drag it into DT Work.",
    "says": "Ship your game — the same save-to-Drive routine as every build this term",
-   "contentVersion": "2026-12-30l",
+   "contentVersion": "2026-12-31b",
    "chunkHash": "4b6e5db34d36"
   },
   "09-exit.jpg": {
@@ -73,7 +73,7 @@
    "textSnippet": "In an if/else block, what happens when the answer to its question is false (no)?",
    "contentAnchor": "In an if/else block, what happens when the answer to its question is false (no)?",
    "says": "an exit-check question, verdict held back until the report is filed",
-   "contentVersion": "2026-12-30l",
+   "contentVersion": "2026-12-31b",
    "chunkHash": "83e7be2c0781"
   }
  },

@@ -8,11 +8,11 @@ const WANT = {
   'hour/Nunito.ttf': 'bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207',
   'hour/engine.js': '2dc75628af265214ec7ffd586ed94a585908b372b47f4c494f27f6de3210c9b0',
   'hour/lesson.css': '78d54ab33dfc3052e9627d5223e698d250bc3a62e6fbe2f93ed4124b0addd492', /* 30 Dec 2026 (before: e023ac4c): clearer words for a newcomer */
-  'hour/lesson.js': 'fd89f3fc80884387b5e063eb70f517101867a934607ab4f47daadbdcfe0a26d3', /* 30 Dec 2026 (before: 6bcc5f7a): clearer words for a newcomer */
+  'hour/lesson.js': 'e84666273e4f4201ddf7560185e2f29bf332b3e6d43d5f3acd0bd2a3931d84de', /* 30 Dec 2026 (before: 6bcc5f7a): clearer words for a newcomer */
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
   'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
-  'hour/strings.js': 'ed2a067ac6ccf454a90ef3923f07d383e57bb87394c558a91908982db0814429' /* 30 Dec 2026 (before: 5957069a): clearer words for a newcomer */
+  'hour/strings.js': '3f53beed0761ffc696dc846d2122901c5962ac216e8aa0e6273d733eb99a4dcc' /* 30 Dec 2026 (before: 5957069a): clearer words for a newcomer */
 };
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 let bad = [];

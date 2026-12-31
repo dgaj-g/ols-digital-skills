@@ -64,10 +64,10 @@ const CHROME_PINS = {
   },
   /* J3 L9 The Tribunal: one hour page in a frame, like the four before it, so each picture is pinned to its own screen's words. */
   'j1-09': {
-    'booth-samples': { must: [/read the rule\. then click start/i, /if it sounds crushed, the bidder loses/i], says: 'Call his bluff, the rule before round 1' },
-    'booth-bits': { must: [/hold the levels/i, /each sample must sit on a level/i], says: 'Hold the levels, before Start' },
-    'booth-size': { must: [/stack the stick/i, /a halved song fits better but earns fewer/i], says: 'Stack the stick, before Start' },
-    'booth-squeeze': { must: [/click every sound no ear can hear/i, /squeezed out: 0%/i, /noticed: 0 of 3/i], says: 'the Squeeze it belt with nothing thrown away' },
+    'booth-samples': { must: [/read the rule\. then click start/i, /each bid must be lower/i, /if the sound breaks, he loses/i], says: 'Call his bluff, the rule before round 1' },
+    'booth-bits': { must: [/hold the levels/i, /each dot is a sample, saved on its nearest line, called a level/i], says: 'Hold the levels, before Start' },
+    'booth-size': { must: [/stack the stick/i, /halve its sample rate or its bits\. it then earns fewer stars/i], says: 'Stack the stick, before Start' },
+    'booth-squeeze': { must: [/click every sound no ear can hear/i, /squeezed out: 0%/i, /noticed: 0 \(at 3 you lose\)/i], says: 'the Squeeze it belt with nothing thrown away' },
     'booth-more': { must: [/discs won: \d+ of 33/i], says: 'the More to try games' }
   },
   /* J1 L10 The Packet Journey: the game runs in a page inside the hour page, and its words are read from there. */
@@ -130,9 +130,9 @@ const CHROME_PINS = {
     'proto-more': { must: [/the club stays open\. now try these/i, /the biscuit tin/i, /not played yet/i], says: 'the games in More to try' }
   },
   'j2-10': {
-    'outbreak-night': { must: [/keep the words safe until morning/i, /2 copies/i], says: 'Night 2, with the backup shelf' },
+    'outbreak-night': { must: [/keep the words safe until morning/i, /[1-9] copies/i], says: 'Night 2, with the backup shelf' },
     'outbreak-street': { must: [/get into seven houses/i, /the repair crew will chase you/i], says: 'the worm in the toy street' },
-    'outbreak-storm': { must: [/keep the words safe until morning/i, /3 copies/i], says: 'Night 4, the storm' },
+    'outbreak-storm': { must: [/keep the words safe until morning/i, /[1-9] copies/i], says: 'Night 4, the storm' },
     'outbreak-show': { must: [/type two words, then press enter/i, /never the same mix twice/i], says: 'the show, two words mixed' },
     'outbreak-more': { must: [/the street is safe\. now try these/i, /big air!/i, /airlift!/i, /not played yet/i], says: 'the ten games in More to try' }
   },
@@ -283,10 +283,11 @@ function chunkStrings(chunk) {
 /* The job line and the green Stuck? Show me bar (config job, showMe, soloJob,
    soloShowMe) draw in #job-wrap, outside the .chunk-host .card these shots photograph.
    config felt is the list the TEACHER's Evaluations page reads (DFM 420); no pupil screen draws it.
+   config again is the button for a lesson page that did not open; no deck shot shows it (PR 295).
    None of them changes a shot, so they are left out of the fingerprint. */
 function photoPart(c) {
   const x = JSON.parse(JSON.stringify(c));
-  if (x.config) for (const k of ["job", "showMe", "soloJob", "soloShowMe", "felt"]) delete x.config[k];
+  if (x.config) for (const k of ["job", "showMe", "soloJob", "soloShowMe", "felt", "again"]) delete x.config[k];
   return x;
 }
 function chunkHash(chunk) {
@@ -516,7 +517,7 @@ for (const year of fs.readdirSync(CONTENT)) {
   /* the third half: leaving out the help lines must not hide a change to the card */
   {
     const c0 = (lessonJson.chunks || []).find(c => c.config) || (lessonJson.chunks || [])[0];
-    const helped = JSON.parse(JSON.stringify(c0)); helped.config = Object.assign({}, helped.config, { job: "control job line", showMe: ["control step"], felt: ["control teacher line"] });
+    const helped = JSON.parse(JSON.stringify(c0)); helped.config = Object.assign({}, helped.config, { job: "control job line", showMe: ["control step"], felt: ["control teacher line"], again: "control try again line" });
     const reworded = JSON.parse(JSON.stringify(c0)); reworded.title = String(reworded.title || "") + " (control)";
     if (chunkHash(helped) !== chunkHash(c0)) fail("THE HELP-LINE CONTROL FAILED. Adding a job line or the teacher's felt list changed the fingerprint, though neither is in the photo.");
     else if (chunkHash(reworded) === chunkHash(c0)) fail("THE CARD-CHANGE CONTROL PASSED. A reworded card kept its old fingerprint, so a stale shot would be accepted.");

@@ -28,9 +28,9 @@ async function seed(page) {
 const chunkNow = page => page.evaluate(() => { const s = App.state; return s.chunks && s.chunks[s.chunkIdx] ? s.chunks[s.chunkIdx].id : null; });
 /* what each picture must show before the shutter: s = the game's own view of itself */
 const READY = {
-  'outbreak-night': s => s.scr === 'night2' && s.t > 14 && s.at,
+  'outbreak-night': s => s.scr === 'night2' && s.t > 14 && s.at && s.calm,
   'outbreak-street': s => s.scr === 'street' && s.t > 9,
-  'outbreak-storm': s => s.scr === 'night4' && s.t > 14 && s.at,
+  'outbreak-storm': s => s.scr === 'night4' && s.t > 14 && s.at && s.calm,
   'outbreak-show': s => s.scr === 'show' && s.t > 6,
   'outbreak-more': s => s.scr === 'x-menu'
 };
@@ -46,7 +46,7 @@ const READY = {
   const frameOf = async () => { const h = await page.waitForSelector('#chunk-host iframe.see-frame', { timeout: 60000 }), f = await h.contentFrame(); await f.waitForFunction(() => window.App && window.Host && window.st && st.scr, { timeout: 60000 }); return f; };
   const { chunkHash, contentVersion } = await page.evaluate(() => 0).then(() => {
     const les = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'j2', 'lessons', 'j2-10.json'), 'utf8')), c = JSON.parse(JSON.stringify((les.chunks || []).find(x => x.id === 'hour')));
-    for (const k of ['job', 'showMe', 'soloJob', 'soloShowMe', 'felt']) if (c.config) delete c.config[k];
+    for (const k of ['job', 'showMe', 'soloJob', 'soloShowMe', 'felt', 'again']) if (c.config) delete c.config[k];
     return { chunkHash: crypto.createHash('md5').update(JSON.stringify(c)).digest('hex').slice(0, 12), contentVersion: JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'index.json'), 'utf8')).contentVersion };
   });
   const FROM = argOf('--from', ''), MF = path.join(OUT, 'shots-manifest.json'), shots = {};
@@ -76,7 +76,8 @@ const READY = {
     const running = s.live, k = s.scr + s.mine.filter(l => / lost/.test(l)).length; if (k !== key) { key = k; t = 0; at0 = 0; }
     const now = Date.now(); if (running && at0) t += (now - at0) / 1000; at0 = running ? now : 0;
     const at = await gf.evaluate(() => { const h = window.J2 && J2.probe().h; return !!(h && h.at); }).catch(() => false);   /* something is coming at the creature now */
-    for (const n of Object.keys(READY)) if (!shots[n] && n !== 'outbreak-more' && running && READY[n](Object.assign({ t, at }, s))) { await shoot(n, fr, gf); at0 = Date.now(); }
+    const calm = await gf.evaluate(() => /keep the words safe until morning[^]*[1-9] copies/i.test(document.body.innerText)).catch(() => false);   /* the job bar says the night's own job, and a copy is on the shelf */
+    for (const n of Object.keys(READY)) if (!shots[n] && n !== 'outbreak-more' && running && READY[n](Object.assign({ t, at, calm }, s))) { await shoot(n, fr, gf); at0 = Date.now(); }
     return false;
   })();
   await D.part(page, frameOf, { think: 120 });   /* Start: the egg, the name, three words and the hat */
