@@ -330,6 +330,7 @@ const OPENING_PINS = {
   },
   'j3-10': {
     'grab': { must: [/click three notes before the clock runs out/i], says: 'the first screen' },
+    'ask': { must: [/lot 1 of 6/i, /click one member to ask about this lot/i], says: 'The wishlist, before a question is asked' },
     'bid': { must: [/too dear\? click drop out/i], says: 'The wishlist' },
     'hold': { must: [/click a note\. then click what to do with it/i], says: 'Hold on!' },
     'pitch': { must: [/build your story card/i], says: 'The pitch' },
