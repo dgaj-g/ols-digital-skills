@@ -28,7 +28,7 @@ async function seed(page) {
 const chunkNow = page => page.evaluate(() => { const s = App.state; return s.chunks && s.chunks[s.chunkIdx] ? s.chunks[s.chunkIdx].id : null; });
 /* what each picture must show before the shutter: s = the game's own view of itself */
 const READY = {
-  'outbreak-night': s => s.scr === 'night2' && s.t > 14 && s.at && s.calm,
+  'outbreak-night': s => s.scr === 'night2' && s.t > 6 && s.at && s.calm,
   'outbreak-street': s => s.scr === 'street' && s.t > 9,
   'outbreak-storm': s => s.scr === 'night4' && s.t > 14 && s.at && s.calm,
   'outbreak-show': s => s.scr === 'show' && s.t > 6,
@@ -76,7 +76,7 @@ const READY = {
     const running = s.live, k = s.scr + s.mine.filter(l => / lost/.test(l)).length; if (k !== key) { key = k; t = 0; at0 = 0; }
     const now = Date.now(); if (running && at0) t += (now - at0) / 1000; at0 = running ? now : 0;
     const at = await gf.evaluate(() => { const h = window.J2 && J2.probe().h; return !!(h && h.at); }).catch(() => false);   /* something is coming at the creature now */
-    const calm = await gf.evaluate(() => /keep the words safe until morning[^]*[1-9] copies/i.test(document.body.innerText)).catch(() => false);   /* the job bar says the night's own job, and a copy is on the shelf */
+    const calm = await gf.evaluate(() => /keep the words safe\. click any bug[^]*[1-9] copies/i.test(document.body.innerText)).catch(() => false);   /* the job bar says the night's own job, and a copy is on the shelf */
     for (const n of Object.keys(READY)) if (!shots[n] && n !== 'outbreak-more' && running && READY[n](Object.assign({ t, at, calm }, s))) { await shoot(n, fr, gf); at0 = Date.now(); }
     return false;
   })();

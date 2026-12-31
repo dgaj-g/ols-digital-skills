@@ -80,7 +80,7 @@
     trick: {
       count: 'Trick {i} of 2', reset: 'Start again', tagNum: 'Click a number',
       wink: {
-        say: ['Make the toad wink.', 'Change numbers on the sheet to shut one eye.'],
+        say: ['Make the toad wink.', 'Shut one eye: turn its white and black squares orange.'],
         job: 'Click a number on the sheet to change it.', jobTry: 'Click Check when one eye is shut.',
         help: ['Number 2 is orange skin. It covers an eye up.', 'Each eye is a 3 and 1 in row 3.', 'Click both numbers of one eye until they say 2.'],
         other: 'You changed {n} squares that are not an eye. They are marked.', other1: 'You changed one square that is not an eye. It is marked.',

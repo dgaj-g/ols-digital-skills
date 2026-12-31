@@ -13,7 +13,7 @@ const WANT = {
   'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   /* 24 Dec 2026 (PR 255): the hook's opening screen cut from 32 words to 25 or fewer (say + rival lines); no other line changed */
-  'hour/strings.js': 'af0d665dc49d9190185dbcb37818596f40e66a42f1b7da429fff08dc5a56e6a0' /* 30 Dec 2026 (before: c6777f6e): clearer words for a newcomer */
+  'hour/strings.js': '3d63355276d10dfe86184ff9f6cfdd4a3d774751e724238f1fd791b154c907ba' /* 31 Dec 2026 (before: 9e7c14d8): reworded after a fresh read */
 };
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 let bad = [];
