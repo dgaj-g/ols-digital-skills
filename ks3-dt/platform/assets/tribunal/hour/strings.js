@@ -177,7 +177,7 @@
     term: {
       helpV: ['Read what the study found, on the right.', 'Think how your own term went.', 'Click the verdict that fits both.'],
       sawK: 'What the study found', saw: 'Without their chatbot, pupils in one study scored 17% lower than other pupils.', tease: ['Two things to weigh, judge.', 'The study, and your own term.'],
-      dare: ['In my term, only two of four things went well.', 'Beat that, judge.'], vs: ['You beat Ms Devlin.', 'Level with Ms Devlin.', 'Ms Devlin is ahead.'], vsTop: 'You win. Three is the most.',
+      dare: ['I ran this term too. Only 2 of my 4 results were good.', 'Beat that, judge.'], vs: ['You beat Ms Devlin.', 'Level with Ms Devlin.', 'Ms Devlin is ahead.'], vsTop: 'You win. Three is the most.',
       ask: 'Run the helper for one term.', rule: 'The school allows two rules.',
       helperLab: 'The AI helper', onOff: ['Switched on', 'Switched off'], rulesLab: 'Rules for the helper',
       run: 'Run the term', keep: 'Keep this term',
@@ -238,7 +238,7 @@
       ],
       opts: ['Google', 'The institute', 'Neither'],
       job: 'Is one of them wrong? Click who, or click Neither.', help: ['Read what each number counts.', 'One question, or a whole data centre for a day?', 'Then decide if either must be wrong.'],
-      hitBig: 'Right. Neither.', missBig: 'Neither has.', both: 'Both numbers are real. One counts a single question. One counts a whole data centre.', twoDev: 'Ms Devlin: "Two true numbers. I shall use whichever suits me."'},
+      hitBig: 'Right. Neither number is wrong.', missBig: 'Neither number is wrong.', both: 'Both numbers are real. One counts a single question. One counts a whole data centre.', twoDev: 'Ms Devlin: "Two true numbers. I shall use whichever suits me."'},
     /* ---------- Case 3, game 3: she is the council. pages: 0 let them build, 1 refuse, 2 to 5 the four conditions in order ---------- */
     vote: {
       kicker: 'You are the town council. You decide what gets built.', ask: 'The company says the data centre will bring 120 jobs. How do you vote?',
@@ -394,7 +394,7 @@
       come: [['It is not just talk. Anyone can check it.', 'It is about this very case.', 'It backs my verdict, not yours.'],
         ['It is a fact. It can be checked.', 'It is about exactly this case.', 'It backs my verdict. Read it again.'],
         ['It was measured. It is not a view.', 'It tells us plenty about this case.', 'It argues for me, Ms Devlin.']],
-      koTell: [['Some of my advice on your cards was a bluff.', 'You never fell for it.'], ['Some of my advice on your cards was a bluff.', 'You fell for it once.'], ['Some of my advice on your cards was a bluff.', 'You fell for it more than once.']],
+      koTell: [['I told you which cards to pick. Some of that was a bluff.', 'You never fell for it.'], ['I told you which cards to pick. Some of that was a bluff.', 'You fell for it once.'], ['I told you which cards to pick. Some of that was a bluff.', 'You fell for it more than once.']],
       kicker: 'The appeal: ruling {n} of {of}', yourV: 'Your verdict', yourE: 'Your evidence', who: 'Ms Devlin',
       /* one set of objections and one set of replies for each ruling, so the three appeals do not read alike */
       obj: [['', 'Objection! Who says so? That is just talk.', 'Objection! What has that to do with this case?', 'Objection! That card helps MY side, judge.'],

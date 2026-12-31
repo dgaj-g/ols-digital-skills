@@ -130,9 +130,9 @@ const CHROME_PINS = {
     'proto-more': { must: [/the club stays open\. now try these/i, /the biscuit tin/i, /not played yet/i], says: 'the games in More to try' }
   },
   'j2-10': {
-    'outbreak-night': { must: [/keep the words safe until morning/i, /[1-9] copies/i], says: 'Night 2, with the backup shelf' },
+    'outbreak-night': { must: [/keep the words safe\. click any bug/i, /[1-9] copies/i], says: 'Night 2, with the backup shelf' },
     'outbreak-street': { must: [/get into seven houses/i, /the repair crew will chase you/i], says: 'the worm in the toy street' },
-    'outbreak-storm': { must: [/keep the words safe until morning/i, /[1-9] copies/i], says: 'Night 4, the storm' },
+    'outbreak-storm': { must: [/keep the words safe\. click any bug/i, /[1-9] copies/i], says: 'Night 4, the storm' },
     'outbreak-show': { must: [/type two words, then press enter/i, /never the same mix twice/i], says: 'the show, two words mixed' },
     'outbreak-more': { must: [/the street is safe\. now try these/i, /big air!/i, /airlift!/i, /not played yet/i], says: 'the ten games in More to try' }
   },

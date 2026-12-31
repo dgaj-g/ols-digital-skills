@@ -44,7 +44,7 @@
 
     bluff: {
       kick: 'Call his bluff', him: 'Crusher',
-      job: { ready: 'Read the rule. Then click Start.', open: 'You bid first. Pick the fewest samples that still play it.', bid: 'Bid lower than Crusher, or call his bluff.', wait: 'Crusher is thinking. Watch what he does.', rev: 'See what came out. Click Carry on.', end: 'Read the result. Then choose a button.' },
+      job: { ready: 'Read the rule. Then click Start.', open: 'You bid first. Pick the fewest samples that still play it.', bid: 'Bid lower than Crusher, or click Call it.', wait: 'Crusher is thinking. Watch what he does.', rev: 'See what came out. Click Carry on.', end: 'Read the result. Then choose a button.' },
       help: { floor: ['Crusher bid the lowest number there is.', 'Click Call it: make him play.'], ready: ['You and Crusher take turns to bid a number.', 'Each bid must be lower than the last one.', 'Think he went too low? Call his bluff.'], open: ['Find a strip like the mystery sound. Read its Hz.', 'Double it. You need more samples than that.', 'Click a number of samples.'], bid: ['Find a strip like the mystery sound. Read its Hz.', 'Double it. You need more samples than that.', 'Is his bid already too low? Call his bluff.'], openK: ['Read the Hz of your highest sound.', 'Double it. You need more samples than that.', 'Click a number of samples.'], bidK: ['Read the Hz of your highest sound.', 'Double it. You need more samples than that.', 'Is his bid already too low? Call his bluff.'], wait: ['Crusher is deciding: bid lower, or call you.', 'Click Got it. Then watch his card.'], rev: ['The green line kept its shape: enough samples.', 'Click Carry on.'], revBad: ['The red line lost its shape: too few samples.', 'Click Carry on.'], revS: ['The clock ran out before you bid.', 'Click Carry on.'], end: ['Read who took the match.', 'Click Next.', 'Or click Play Crusher again for new sounds.'], endX: ['Click Play Crusher again for new sounds.', 'Or click Back to More to try.'] },
       rule: 'Crusher is your rival. You take turns to bid: how few samples a second can play a sound?',
       ruleCall: 'Each bid must be lower. Think his is too low? Call his bluff. If the sound breaks, he loses.',
@@ -72,7 +72,7 @@
       say: 'Dots slide in. Each dot is a sample, saved on its nearest line, called a level.',
       say2: 'Each extra bit doubles the levels. Last longer than Crusher\u2019s grey catcher.',
       start: 'Start', hud: '{b} bits = {l} levels', hud1: '{b} bit = {l} levels', lives: 'Lives', held: 'Held: {n} levels', ghost: 'Crusher', gout: 'Crusher is out',
-      flash: '{l} levels', crash: 'Dots missed: {n}. The recording stopped at {l} levels.',
+      flash: '{l} levels', crash: 'Dots missed: {n}. That ended your go at {l} levels.',
       res: 'You held {l} levels. That is {b} bits for each sample.', res1: 'You held {l} levels. That is {b} bit for each sample.', res0: 'Next time, put the pink square on the line nearest each dot.',
       beat: 'You outlasted Crusher.', under: 'Crusher held {n} levels.', depth: 'The number of bits for each sample is called the bit depth.', song: 'A real song has a bit depth of {b} bits: {l} levels.',
       again: 'Try again', againAt: 'Try {l} levels again', next: 'Next', keys: 'Keys: ↑ and ↓ also move the catcher.'
@@ -80,7 +80,7 @@
 
     stick: {
       kick: 'Stack the stick',
-      job: { ready: 'Click Start. Then pack songs onto the stick for stars.', play: 'Move the song to a gap. Too tall? Halve it. Then click Send.', end: 'Read your result. Then choose a button.' },
+      job: { ready: 'Click Start. Then pack songs onto the stick for stars.', play: 'Line the song up with a space. Too tall? Halve it. Then click Send.', end: 'Read your result. Then choose a button.' },
       help: { ready: ['Click Start.', 'Then songs slide in one at a time.', 'A halved song takes less space, so more songs fit.'], play: ['Up and Down move the song.', 'Halve the rate or the bits to shrink it.', 'Click Send to drop it in.'],
         rate: ['A halved song takes less space, so more songs fit.', 'Click Halve the rate.', 'Then move it level with a space. Click Send ▶.'], rate1: ['A full-size song earns the most stars.', 'This first one fits. Click Send ▶.'], bits: ['This song still takes too much space.', 'Click Halve the bits.'], up: ['A better space for this song is higher up.', 'Click ▲ Up. Clicks needed: {n}.', 'Then click Send ▶.'], down: ['A better space for this song is lower down.', 'Click ▼ Down. Clicks needed: {n}.', 'Then click Send ▶.'],
         send: ['This song is lined up with a good gap.', 'Click Send ▶.'], stuck: ['No gap is left for this song.', 'Click Send ▶.'], end: ['Read how many stars you packed.', 'Click Next.', 'Or click Pack it again to beat your stars.'], endx: 'New songs give you a new chance at more stars.' },
@@ -117,7 +117,7 @@
     },
     live: {
       kick: 'Live show',
-      job: { intro: 'Read this. Then click Go live.', play: 'Never send more than the line can carry. Keep your listeners.', end: 'Read your result. Then choose a button.' },
+      job: { intro: 'Read this. Then click Go live.', play: 'Line drops? Click smaller numbers. Line rises? Click bigger ones.', end: 'Read your result. Then choose a button.' },
       help: { intro: ['The line is how much the internet can carry.', 'Your stream is how much your show sends.', 'Send more than the line and the show stutters.'], play: ['You are sending more than the line can carry.', 'Make one setting lower: samples, bits or speakers.', 'Each cut halves your stream.'], playWarn: ['The line is about to drop.', 'Shrink your stream before it does.', 'Make one setting lower: samples, bits or speakers.'], playTop: ['Your stream fits the line. Nobody is leaving.', 'Click Got it. Change nothing until the line drops.'], playHold: ['Your stream is the right size for now.', 'Click Got it. Change nothing until the line changes.'], playCut: ['The line has room for a bigger stream.', 'Put back one setting you cut.'], end: ['Read how many listeners you kept.', 'Click See my results.', 'Or click Run the show again to beat it.'], endX: ['Click Run the show again to beat it.', 'Or click Back to More to try.'] },
       intro1: 'Your music goes over the internet. The line is how much it can carry.',
       intro2: 'Your stream is what you send. Too big for the line, and it stutters.',
@@ -234,7 +234,7 @@
         end: ['Click Play again for new dares.', 'Or click Back to More to try.'] },
       rateL: 'Samples a second', bitsL: 'Bits', play: 'Play', stop: 'Stop', size: 'File: {kb} KB', gone: 'gone',
       go: 'Start the dares', intro: 'Crusher did {n} dares in {s} seconds. Beat him.',
-      no: 'Dare {i}:', kb: 'Get the file to {kb} KB or less.', keep: 'Keep the {x} alive.', min: 'Use {b} bits or more.',
+      no: 'Dare {i}:', kb: 'Get the file to {kb} KB or less.', keep: 'Do not lose the {x} sound.', min: 'Use {b} bits or more.',
       done: 'Dares done: {n}', him: 'Crusher: {n}', clock: 'Clock',
       win: 'You did {n} dares. Crusher did {r}. You win.', draw: 'You did {n} dares. Crusher did {r}. A draw.', lose: 'You did {n} dares. Crusher did {r}. He wins.',
       best: 'Best: {n} dares', again: 'Play again'

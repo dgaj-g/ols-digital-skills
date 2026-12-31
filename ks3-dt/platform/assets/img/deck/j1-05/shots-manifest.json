@@ -11,7 +11,7 @@
    "ring": null,
    "inset": null,
    "says": "the real if/else block on the neutral demo, both parts labelled",
-   "contentVersion": "2026-12-31c",
+   "contentVersion": "2026-12-31d",
    "px": "1440x768"
   },
   "contracts": {
@@ -23,7 +23,7 @@
    "contentAnchor": "Track: a variable counts. A variable is a number the game remembers, like the score.",
    "cardText": "OLS GAMES · COMMISSIONS · One brief for every game · React: an if/else chooses · Track: a variable counts. A variable is a number the game remembers, like the score. · End: the game finishes · Works: passes four tests · Catch It · Catch the falling apples. · OPEN · Maze Escape · Get the beetle out. · OPEN · Quiz Master · Host a quiz show. · OPEN",
    "says": "the contracts desk, all three still open",
-   "contentVersion": "2026-12-31c",
+   "contentVersion": "2026-12-31d",
    "crop": null,
    "chunkHash": "145fc874d179",
    "px": "1892x1024"
@@ -37,7 +37,7 @@
    "contentAnchor": "This film teaches only the if/else block. Next, your blueprint lists the blocks to add to your game.",
    "cardText": "Masterclass: Making Your Game React · From sequence to selection · The if/else block · This film teaches only the if/else block. Next, your blueprint lists the blocks to add to your game. · Done watching",
    "says": "the masterclass player and its two chapters",
-   "contentVersion": "2026-12-31c",
+   "contentVersion": "2026-12-31d",
    "crop": null,
    "chunkHash": "eae27461490d",
    "px": "1748x1484"
@@ -47,33 +47,33 @@
    "kind": "app",
    "chunkId": "build",
    "selector": ".chunk-host .std-tool",
-   "textSnippet": "Your kit cannot choose, count or end yet. A yellow note in it, the STUDIO NOTE, shows where your blocks go.",
-   "contentAnchor": "Your kit cannot choose, count or end yet. A yellow note in it, the STUDIO NOTE, shows where your blocks go.",
-   "cardText": "1 · THE KIT · Start here. · Your kit cannot choose, count or end yet. A yellow note in it, the STUDIO NOTE, shows where your blocks go. · ⬇️ Download the Catch It kit · Open the Scratch editor ↗ · 📍 Find it on the Apple sprite. · The kit is open in Scratch, and I found its STUDIO NOTE comment",
+   "textSnippet": "📍 In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite.",
+   "contentAnchor": "📍 In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite.",
+   "cardText": "1 · THE KIT · Start here. · Your kit cannot choose, count or end yet. A yellow note in it, the STUDIO NOTE, shows where your blocks go. · ⬇️ Download the Catch It kit · Open the Scratch editor ↗ · 📍 In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite. · The kit is open in Scratch, and I found its STUDIO NOTE comment",
    "says": "the Studio Desk at the top of the sprint, QA checks still locked",
-   "contentVersion": "2026-12-31c",
+   "contentVersion": "2026-12-31d",
    "crop": null,
-   "chunkHash": "1654f6531bdf",
-   "px": "912x960"
+   "chunkHash": "415a455de764",
+   "px": "912x1054"
   },
   "press": {
    "name": "press",
    "kind": "app",
    "chunkId": "press",
    "selector": ".chunk-host .gal-floor",
-   "textSnippet": "🙈 Touring? First, go to 2 classmates' desks and play their games. Remember each studio name, so you can find the games. Then come back to this page. Choose those games from the marquee and write your",
-   "contentAnchor": "🙈 Touring? First, go to 2 classmates' desks and play their games. Remember each studio name, so you can find the games. Then come back to this page. Choose those games from the marquee and write your reviews.",
-   "cardText": "OLS GAMES · PRESS NIGHT · The gallery floor · Press passes: 2 to spend · Two rounds — your teacher calls the swap. · 🎪 Exhibiting? Keep this page open beside Scratch. Run your game full screen. Welcome players and show them the controls. Reviews of your game appear below. Is your game not finished? Show it anyway. · 🙈 Touring? First, go to 2 classmates' desks and play their games. Remember each studio name, so you can find the games. Then come back to this page. Choose those games from the mar",
+   "textSnippet": "🙈 Touring? This means you are playing other games. First, go to 2 classmates' desks and play their games. Remember each studio name, so you can find the games. Then come back to this page. Click thos",
+   "contentAnchor": "🙈 Touring? This means you are playing other games. First, go to 2 classmates' desks and play their games. Remember each studio name, so you can find the games. Then come back to this page. Click those games on the marquee, the board of games below, and write your reviews.",
+   "cardText": "OLS GAMES · PRESS NIGHT · The gallery floor · Press passes: 2 to spend · Half the class shows first. The other half plays. Your teacher says which half you are in, and when to swap. · 🎪 Exhibiting? This means you are showing your game. Keep this page open beside Scratch. Run your game full screen. Welcome players and show them the controls. Reviews of your game appear below. Is your game not finished? Show it anyway. · 🙈 Touring? This means you are playing other games. First, go to 2 classmate",
    "says": "Press Night down to the first studio really on the marquee",
-   "contentVersion": "2026-12-31c",
+   "contentVersion": "2026-12-31d",
    "crop": {
     "to": ".gal-marquee-grid .gal-marquee-card",
-    "keepFrac": 0.754,
+    "keepFrac": 0.76,
     "from": null,
     "fromFrac": 0
    },
-   "chunkHash": "ddea6c845c04",
-   "px": "1892x1421"
+   "chunkHash": "2c6aaef86f10",
+   "px": "1892x1466"
   },
   "selfeval": {
    "name": "selfeval",
@@ -84,7 +84,7 @@
    "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
    "cardText": "How did it go? · I can use if/else so my game reacts differently. · ✓ I can · ≈ Getting there · ✗ Not yet · I can check my game against a checklist before sharing. · ✓ I can · ≈ Getting there · ✗ Not yet · I can find bugs in a game that looks finished. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
    "says": "the top of the compulsory How did it go? screen: its heading and the first rating row, untouched",
-   "contentVersion": "2026-12-31c",
+   "contentVersion": "2026-12-31d",
    "crop": {
     "to": ".se-row .se-chips",
     "keepFrac": 0.222,

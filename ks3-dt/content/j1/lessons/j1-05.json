@@ -256,7 +256,7 @@
     "templates": {
      "catch": {
       "name": "Catch It",
-      "noteWhere": "Find it on the Apple sprite.",
+      "noteWhere": "In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite.",
       "file": "assets/games/catch-it-starter.sb3",
       "blueprint": {
        "title": "The Catch It blueprint",
@@ -445,7 +445,7 @@
      },
      "maze": {
       "name": "Maze Escape",
-      "noteWhere": "Find it on the Door sprite.",
+      "noteWhere": "In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Door sprite.",
       "file": "assets/games/maze-escape-starter.sb3",
       "blueprint": {
        "title": "The Maze Escape blueprint",
@@ -618,7 +618,7 @@
      },
      "quiz": {
       "name": "Quiz Master",
-      "noteWhere": "Find it on the True Tile sprite.",
+      "noteWhere": "In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the True Tile sprite.",
       "file": "assets/games/quiz-master-starter.sb3",
       "blueprint": {
        "title": "The Quiz Master blueprint",
@@ -1045,9 +1045,9 @@
      "banner": "Your teacher reads every signed review."
     },
     "rounds": {
-     "note": "Two rounds — your teacher calls the swap.",
-     "exhibitTip": "Keep this page open beside Scratch. Run your game full screen. Welcome players and show them the controls. Reviews of your game appear below. Is your game not finished? Show it anyway.",
-     "tourTip": "First, go to 2 classmates' desks and play their games. Remember each studio name, so you can find the games. Then come back to this page. Choose those games from the marquee and write your reviews."
+     "note": "Half the class shows first. The other half plays. Your teacher says which half you are in, and when to swap.",
+     "exhibitTip": "This means you are showing your game. Keep this page open beside Scratch. Run your game full screen. Welcome players and show them the controls. Reviews of your game appear below. Is your game not finished? Show it anyway.",
+     "tourTip": "This means you are playing other games. First, go to 2 classmates' desks and play their games. Remember each studio name, so you can find the games. Then come back to this page. Click those games on the marquee, the board of games below, and write your reviews."
     },
     "deskNote": "Play this game at its maker's desk first. Then check it against the brief. Does it use an if/else to choose? Does a variable keep count? Does the game end?",
     "likePlaceholder": "name the exact bit you liked, and why it works",

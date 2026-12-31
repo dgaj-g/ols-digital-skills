@@ -4,7 +4,7 @@ var D=window.D2,rnd=D.rnd,clamp=D.clamp,tx=D.tx,pop=D.pop,XP=window.XP;
 function houseAt(a,y,w,h,c,rc,t){Toy.box(x,a,y-h,w,h,8,c);x.fillStyle=rc;x.beginPath();x.moveTo(a-12,y-h+4);x.lineTo(a+w/2,y-h-34);x.lineTo(a+w+12,y-h+4);x.fill();}
 
 /* ---- blanket: the house is ill, so everybody has to come out. Bounce them across to the van. ---- */
-XP.blanket=function(){return D.xgo('blanket','That house is full of worms. Get them out!',['Neighbours jump from the window. Bounce them to the van.','More of them jump at once now. Bounce them to the van.'],async function(l){
+XP.blanket=function(){return D.xgo('blanket','That house is full of worms. Get the neighbours out!',['They jump from the window. Bounce them to the van.','More of them jump at once now. Bounce them to the van.'],async function(l){
  var FL=306,G={t:0,b:683,to:683,p:[],nx:.6,score:0,lives:3,n:0,w:96,ev:[]};var UP=465,PER=2*UP/520,FALL=(90+Math.sqrt(8100+1040*(FL-14-150)))/520;
  /* a new neighbour only jumps when the landings are far enough apart to reach them all */
  function gapOk(g){return G.p.every(function(q){if(q.dead!=null)return true;var u=((due(q).t-FALL)%PER+PER)%PER;return Math.min(u,PER-u)>=g;});}
@@ -16,7 +16,7 @@ XP.blanket=function(){return D.xgo('blanket','That house is full of worms. Get t
    else if(q.y>346){q.y=346;q.dead=0;G.lives--;G.ev.push(['ouch',q.x]);if(G.lives<=0)G.over='lost';}return true;});if(G.dip>0)G.dip-=d;};
  function due(q){var a=260,b=q.vy,c=q.y-(FL-14),u=(-b+Math.sqrt(Math.max(0,b*b-4*a*c)))/(2*a);return{t:u,x:q.x+q.vx*u};}
  function next(){var b=null;G.p.forEach(function(q){if(q.dead!=null)return;var z=due(q);if(z.x<1165&&(!b||z.t<b.t))b=z;});return b;}
- await D.owngame({G:G,job:['Move the blanket with your mouse. Bounce them to the van!','Three bumps on the ground and it is over.'],
+ await D.owngame({G:G,job:['Move the blanket with your mouse. Bounce the neighbours to the van!','If three neighbours hit the ground, the game is over.'],
   move:function(p){G.to=clamp(p[0],240,1130);},pilot:function(G,P){var z=next();if(!z||z===G.pz)return;var k=Math.round(z.x/12);if(k!==G.pk){G.pk=k;var u=z.x+rnd(-1,1)*P.e*2.4;setTimeout(function(){G.to=clamp(u,240,1130);},P.r*420);}},
   ev:function(e){if(e[0]==='boing')snd(300+e[1]*110,.2,'sine',.12,620+e[1]*110);if(e[0]==='safe'){snd(760,.25,'triangle',.12,1250);pop('Safe!',1235,170);if(G.score===5)job('Five are out! The ill house is cut off from the rest.','The go ends when all three hearts are gone.');}if(e[0]==='ouch'){snd(130,.4,'sawtooth',.12,60);pop('Ouch!',e[1],270,'#c92a2a');}},
   at:function(){var z=next();return z?{at:[clamp(z.x,240,1130),FL],r:46,t:'The next one lands here. Move the blanket under it.'}:{t:'Somebody is about to jump. Move your mouse to put the blanket near the house.'};},
@@ -39,7 +39,7 @@ XP.cannon=function(){return D.xgo('cannon',S.name+' wants to fly across the town
   G.th.forEach(function(q){if(q.u||Math.abs(q.x-G.x)>46)return;if(q.k==='kite'){if(Math.abs(q.y-G.y)<44){q.u=1;G.vx+=150;G.vy=-330;G.fl=Math.min(3,G.fl+1);G.ev.push(['kite']);}}else if(G.y>GR-46&&G.vy>0){q.u=1;if(q.k==='mud'){G.vx=0;G.y=GR;land('mud');}else{G.vy=q.k==='big'?-560:-430;G.vx=G.vx*.98+(q.k==='big'?110:60);G.ev.push(['boing',q.k]);}}});
   if(G.ph==='fly'&&G.y>=GR){G.y=GR;if(G.vx>120&&Math.abs(G.vy)>90){G.vy*=-.48;G.vx*=.66;G.ev.push(['bump']);}else land('stop');}};
  function land(w){var n=m();G.d.push(n);G.ph='end';G.t=0;G.vx=0;var r=n>G.best;G.best=Math.max(G.best,n);G.ev.push(['land',w,n,r]);}
- await D.owngame({G:G,job:['Click to set the angle. Click again to fire!','In the air, each click is a flap. You get three.'],linger:.3,down:press,key:function(k){if(k===' ')press();},
+ await D.owngame({G:G,job:['Click to set the angle. Click again when Power is high!','In the air, each click is a flap. You get three.'],linger:.3,down:press,key:function(k){if(k===' ')press();},
   pilot:function(G,P,d){if(G.ph==='ang'){if(Math.abs(ang()-.78)<.03+P.e*.004&&G.t>.5)press();}else if(G.ph==='pow'){if(pw()>.97-P.e*.016&&G.t>.4)press();}else if(G.ph==='fly'&&G.vy>0&&G.y>GR-90&&G.fl>0&&!G.th.some(function(q){return q.k!=='mud'&&q.k!=='kite'&&Math.abs(q.x-G.x-G.vx*.15)<44;}))press();},
   ev:function(e){if(e[0]==='bang'){flash();snd(110,.5,'square',.14,40);job('Fly! Click to flap.','Flap when it is about to hit the mud.');}if(e[0]==='flap')snd(500,.15,'sine',.12,900);if(e[0]==='boing'){snd(240,.3,'sine',.14,820);pop(e[1]==='big'?'BOING!':'Boing!',G.x-G.cam,240);}if(e[0]==='kite'){snd(800,.3,'triangle',.12,1400);pop('Whee! One more flap',G.x-G.cam,150);}if(e[0]==='bump')snd(170,.12,'sine',.12,90);
    if(e[0]==='land'){snd(e[3]?700:160,.4,'triangle',.12,e[3]?1200:80);pop(e[2]+' metres!',G.x-G.cam,200,e[3]?'#2b8a3e':'#e8590c');job(e[1]==='mud'?'Splat! The mud stopped it at '+e[2]+(e[2]===1?' metre.':' metres.'):'It stopped at '+e[2]+(e[2]===1?' metre.':' metres.'),G.shot<3?(3-G.shot===1?'One more shot.':'Two more shots.'):'That was the last shot.');}},
