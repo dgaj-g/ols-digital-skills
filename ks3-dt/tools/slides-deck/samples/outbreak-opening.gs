@@ -12,6 +12,15 @@ function badge_(slide, d, n, cx, cy) {
   t.getParagraphStyle().setParagraphAlignment(SlidesApp.ParagraphAlignment.CENTER);
   c.setContentAlignment(SlidesApp.ContentAlignment.MIDDLE);
 }
+/* one white panel with soft corners, so no word or gap ever sits on the picture behind it */
+function panel_(slide, n, cw, gap, top, h) {
+  for (var i = 0; i <= n; i++) {
+    var last = i === n;   /* the last shape is square and fills the gaps between the rounded ones */
+    var b = last ? slide.insertShape(SlidesApp.ShapeType.RECTANGLE, 32 + cw / 2, top, W - 64 - cw, h)
+      : slide.insertShape(SlidesApp.ShapeType.ROUND_RECTANGLE, 32 + i * (cw + gap), top, cw, h);
+    b.getFill().setSolidFill('#FFFFFF'); b.getBorder().setTransparent();
+  }
+}
 function sampleHead_(slide, d, s) {
   var th = themeOf_(d);
   bgImage_(slide, d, 'section');
@@ -27,21 +36,21 @@ function slideLook_(slide, d, s) {
   img.setWidth(PW).setHeight(PH).setLeft(PX).setTop(PY);
   img.getBorder().setWeight(1); img.getBorder().getLineFill().setSolidFill(th.dim);
   var cw = (W - 64) / s.marks.length;
+  panel_(slide, s.marks.length, cw, 0, PY + PH + 6, 84);
   s.marks.forEach(function (m, i) {
     badge_(slide, d, i + 1, PX + m[0] * PW / 2048, PY + m[1] * PW / 2048);
     var x = 32 + i * cw;
-    badge_(slide, d, i + 1, x + 13, PY + PH + 21);
-    text_(slide, m[2], x + 24, PY + PH + 5, cw - 26, 80, { size: 12.5, color: th.text, font: th.body, spacing: 100 });
+    badge_(slide, d, i + 1, x + 17, PY + PH + 25);
+    text_(slide, m[2], x + 28, PY + PH + 9, cw - 30, 78, { size: 12.5, color: th.text, font: th.body, spacing: 100 });
   });
 }
 /* "if you see this, do this": a picture cut from the game, its name, and what to do */
 function slideCards_(slide, d, s) {
   var th = themeOf_(d), n = s.cards.length, gap = 12, cw = (W - 64 - gap * (n - 1)) / n, top = 88, ph = cw * 0.8;
   sampleHead_(slide, d, s);
+  panel_(slide, n, cw, gap, top, 292);
   s.cards.forEach(function (c, i) {
     var x = 32 + i * (cw + gap);
-    var box = slide.insertShape(SlidesApp.ShapeType.ROUND_RECTANGLE, x, top, cw, 292);
-    box.getFill().setSolidFill('#FFFFFF'); box.getBorder().setTransparent();
     var img = slide.insertImage(Utilities.newBlob(Utilities.base64Decode(SAMPLE_PICS[c[0]]), 'image/png', c[0] + '.png'));
     img.setWidth(cw - 16).setHeight((cw - 16) * 0.8).setLeft(x + 8).setTop(top + 8);
     text_(slide, c[1], x + 4, top + ph + 4, cw - 8, 28, { size: 17, bold: true, color: th.accent, font: th.display });
@@ -55,8 +64,8 @@ function slideRows_(slide, d, s) {
     var y = top + i * (rh + 4);
     var box = slide.insertShape(SlidesApp.ShapeType.ROUND_RECTANGLE, 32, y, W - 64, rh);
     box.getFill().setSolidFill('#FFFFFF'); box.getBorder().setTransparent();
-    text_(slide, r[0], 44, y + 8, 236, rh - 8, { size: 16, bold: true, color: th.accent, font: th.body });
-    text_(slide, r[1], 292, y + 8, 384, rh - 8, { size: 17, color: th.text, font: th.body });
+    text_(slide, r[0], 44, y + 4, 236, rh - 8, { size: 16, bold: true, color: th.accent, font: th.body }).setContentAlignment(SlidesApp.ContentAlignment.MIDDLE);
+    text_(slide, r[1], 292, y + 4, 384, rh - 8, { size: 17, color: th.text, font: th.body }).setContentAlignment(SlidesApp.ContentAlignment.MIDDLE);
   });
 }
 function sampleSlide_(pres, d, s) {
