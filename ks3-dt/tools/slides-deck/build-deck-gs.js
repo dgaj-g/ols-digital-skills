@@ -19,6 +19,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const sceneLayout = require('./scene-layout.js');
 
 const ROOT = path.join(__dirname, '..', '..');
 /* Both roots are overridable, and ONLY so that qa-staff-docs.js can prove this
@@ -32,6 +33,17 @@ const PACKED = process.env.KS3DT_DECK_ROOT || path.join(ROOT, 'content');
 const OUT = process.env.KS3DT_DECK_GS_OUT || path.join(__dirname, 'OLS_KS3_DT_Slide_Decks.gs');
 const PAGES = 'https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/';
 
+/* An opening slide (kind 'scene') is laid out HERE, by scene-layout.js, so the
+   .gs only draws a finished list and the preview and the geometry gate see the
+   very same list. A slide that does not fit stops the build. */
+function drawScenes(d) {
+  if (!d.sections.some(x => x.slides.some(s => s.kind === 'scene'))) return;
+  const man = path.join(ROOT, 'platform', 'assets', 'img', 'deck', d.lesson, 'shots-manifest.json');
+  const faults = [], draw = sceneLayout(d.theme, sceneLayout.sizes(fs.existsSync(man) ? JSON.parse(fs.readFileSync(man, 'utf8')) : null), faults);
+  for (const x of d.sections) x.slides = x.slides.map(s => s.kind === 'scene' ? { kind: 'scene', p: draw(s), notes: s.notes } : s);
+  if (faults.length) { console.error(d.lesson + ': ' + faults.length + ' opening slide fault(s)\n  ' + faults.join('\n  ')); process.exit(1); }
+}
+
 function decks() {
   const out = {};
   for (const year of fs.readdirSync(PACKED)) {
@@ -40,6 +52,7 @@ function decks() {
     for (const f of fs.readdirSync(dir)) {
       if (!f.endsWith('.deck.json')) continue;
       const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      drawScenes(d);
       out[d.lesson] = d;
     }
   }
@@ -485,6 +498,41 @@ function slideCloser_(slide, d, s, label) {
   }
 }
 
+/* ============ an opening slide: a finished list of boxes, pictures, lines and words ============ */
+/* Slides rounds a big box so much that a picture's corners stick out, so a big card is built with small corners */
+function sceneCard_(slide, p) {
+  var T = SlidesApp.ShapeType, R = 10, x = p[1], y = p[2], w = p[3], h = p[4];
+  [[T.RECTANGLE, x + R, y, w - 2 * R, h], [T.RECTANGLE, x, y + R, w, h - 2 * R],
+    [T.ELLIPSE, x, y, 2 * R, 2 * R], [T.ELLIPSE, x + w - 2 * R, y, 2 * R, 2 * R],
+    [T.ELLIPSE, x, y + h - 2 * R, 2 * R, 2 * R], [T.ELLIPSE, x + w - 2 * R, y + h - 2 * R, 2 * R, 2 * R]].forEach(function (q) {
+    var b = slide.insertShape(q[0], q[1], q[2], q[3], q[4]);
+    b.getFill().setSolidFill(p[5]); b.getBorder().setTransparent();
+  });
+}
+function slideScene_(slide, d, s) {
+  var th = themeOf_(d), T = SlidesApp.ShapeType;
+  bgImage_(slide, d, 'section');
+  s.p.forEach(function (p) {
+    if (p[0] === 'box' && p[8] && !p[6] && Math.min(p[3], p[4]) > 110) { sceneCard_(slide, p); }
+    else if (p[0] === 'box') {
+      var b = slide.insertShape(p[8] ? T.ROUND_RECTANGLE : T.RECTANGLE, p[1], p[2], p[3], p[4]);
+      if (p[5]) b.getFill().setSolidFill(p[5]); else b.getFill().setTransparent();
+      if (p[6]) { b.getBorder().setWeight(p[7]); b.getBorder().getLineFill().setSolidFill(p[6]); }
+      else b.getBorder().setTransparent();
+    } else if (p[0] === 'img') {
+      try { slide.insertImage(shotUrl_(d, p[1])).setWidth(p[4]).setHeight(p[5]).setLeft(p[2]).setTop(p[3]); }
+      catch (e) { MISSING_.push(d.lesson + ' ' + p[1]); }
+    } else if (p[0] === 'line') {
+      var l = slide.insertLine(SlidesApp.LineCategory.STRAIGHT, p[1], p[2], p[3], p[4]);
+      l.setWeight(p[6]); l.getLineFill().setSolidFill(p[5]);
+    } else {
+      var t = text_(slide, p[1], p[2], p[3], p[4], p[5], { size: p[6], bold: !!p[8], color: p[7],
+        font: p[10] === 'd' ? th.display : th.body, spacing: 100 });
+      if (p[9] === 'm') t.setContentAlignment(SlidesApp.ContentAlignment.MIDDLE);
+    }
+  });
+}
+
 function renderSlide_(pres, d, s, label) {
   var slide = pres.appendSlide(SlidesApp.PredefinedLayout.BLANK);
   if (s.kind === 'title') slideTitle_(slide, d, s);
@@ -492,6 +540,7 @@ function renderSlide_(pres, d, s, label) {
   else if (s.kind === 'step') slideStep_(slide, d, s, label);
   else if (s.kind === 'stop') slideStop_(slide, d, s, label);
   else if (s.kind === 'closer') slideCloser_(slide, d, s, label);
+  else if (s.kind === 'scene') slideScene_(slide, d, s);
   else slideBullets_(slide, d, s, label);
   /* THE SCRIPT: the teacher's own words, in presenter view, on every slide
      (DFM 220b — one source, two renderings; the brief prints the same text) */

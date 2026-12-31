@@ -26,31 +26,301 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Client Files",
-     "sub": "You turn what a client asks for into user stories you can build from.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a short game called Grab three. Ideas for an app land on a desk, and each pupil grabs three in fifteen seconds. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "A chess club wants an app. You find out what it should do.",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about seven minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today you work for a client. A client is a person who asks you to make something for them. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: working for a client",
-     "bullets": [
-      "A client is the person you build for.",
-      "What a client wants is not always what the users need.",
-      "Today you find the real needs and write them down."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is the job?",
+         "A chess club wants an app for its ten members. You run a small company that makes apps."
+        ],
+        [
+         "What is the problem?",
+         "Gerry runs the club. He has lots of ideas for the app, but the members might not use them."
+        ],
+        [
+         "What will you do about it?",
+         "Find out what the members really need. Then write it down clearly for the builders. Builders are the people who make the app."
+        ],
+        [
+         "Who is against you?",
+         "Glint wants the job too. He runs another company, and he is making his own app for the club."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has played Grab three.\n\nSAY: you have just picked ideas for an app. The club members then showed you which ones they use.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+     "notes": "SAY: before anybody clicks anything, I will tell you what this lesson is about. Read each question aloud. Then read its answer.\n\nASK: have you ever been given something you never used? Take one or two answers.\n\nTHEN SAY: that happens with apps too. Somebody pays for a clever idea, and then nobody uses it. Today you find out how to stop that happening.\n\nALSO SAY: this is the first of four lessons about making an app. What you write today is saved for the next one."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Grab three, then five warm-up questions.",
-      "Four games at the studio desk.",
-      "Then nine more games, in any order.",
-      "Last, five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Who is who",
+     "sub": "You meet these people on almost every screen.",
+     "show": [
+      {
+       "label": 150,
+       "rows": [
+        [
+         "Gerry",
+         "He is your **client**. That means that he is the person who asked for the app."
+        ],
+        [
+         "The ten members",
+         "They are the **users**. That means that they are the people who will use the app."
+        ],
+        [
+         "Glint",
+         "He runs a company called Glint Studio. He is your rival. He goes after the same ideas as you."
+        ],
+        [
+         "You",
+         "You decide what goes in your app. You win if your app helps more members than his."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: a chess club wants an app, and a rival studio wants the job. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: there are three kinds of people here, and it is easy to mix them up. Read each row aloud.\n\nASK: who asked for the app? The answer is Gerry. Who will use it? The answer is the ten members.\n\nTHEN SAY: Gerry likes his own ideas. Before you take one, ask yourself if any member said that they need it.\n\nALSO SAY: some members have a label under their face that says \"no smartphone\". Look out for it. You have to work out what it means for your app."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Is it a want or a need?",
+     "sub": "Here is an example from a different club. It is a swimming club.",
+     "show": [
+      {
+       "label": 200,
+       "rows": [
+        [
+         "The coach says",
+         "\"We want a giant video wall beside the pool.\""
+        ],
+        [
+         "The swimmers say",
+         "\"We need to know what time our race starts.\""
+        ],
+        [
+         "**A want**",
+         "It is something that a person asks for. They could manage without it. The video wall is a want."
+        ],
+        [
+         "**A need**",
+         "It is something that the users must have. If they do not get it, they have a problem."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this example is not in the lesson. Read the first two rows aloud. Then stop.\n\nASK: which one would you build first, and why? Take one or two answers. A good answer is the race times, because swimmers could miss a race without them.\n\nTHEN: read the last two rows aloud.\n\nASK: is a spinning logo on an app a want or a need? The answer is a want. Nobody has a problem if the logo stays still."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your four main games",
+     "sub": "There is a quick warm-up first, called Grab three. Then you play these in order.",
+     "show": [
+      {
+       "label": 170,
+       "rows": [
+        [
+         "1. The wishlist",
+         "Gerry sells ideas for the app. You buy the ones that members need."
+        ],
+        [
+         "2. Hold on!",
+         "Gerry leaves notes all over the desk. You decide what to do with each one."
+        ],
+        [
+         "3. The pitch",
+         "You write what the members need, one sentence at a time."
+        ],
+        [
+         "4. Launch week",
+         "Your app opens. You choose what to build next while members wait."
+        ]
+       ]
+      },
+      {
+       "bar": "Each time you win one of the first three games, you get a **Rush card**. You use it in Launch week."
+      }
+     ],
+     "notes": "SAY: these are the four main games. Read each row aloud.\n\nTHEN SAY: I will stop the class before each new kind of game and show you how it works. So you do not have to remember it all now.\n\nALSO SAY: a Rush card finishes a building job straight away. That helps a lot in the last game."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your first screen: Grab three",
+     "sub": "Ideas for the app land on a desk. Take three before the time is up.",
+     "show": [
+      {
+       "labels": "open-grab",
+       "up": [
+        [
+         "Your job now",
+         "This bar always tells you what to do. It changes, so keep reading it.",
+         "job",
+         1.2
+        ],
+        [
+         "Your time",
+         "When this bar is empty, the time is up.",
+         "clock",
+         0.9,
+         [
+          880,
+          880,
+          220
+         ]
+        ],
+        [
+         "Stuck? Show me",
+         "Click it if you do not know what to do.",
+         "help"
+        ]
+       ],
+       "down": [
+        [
+         "The ideas",
+         "Click a note to take that idea. New notes keep landing here.",
+         "notes"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the first thing you will see. It is quick. The game does not tell you which ideas are good. That is on purpose.\n\nDO: point to each thing first. Then read its label aloud.\n\nTHEN SAY: when you have three ideas, the ten members try your app. Watch how many of them it helps.\n\nALSO SAY: do not worry if it goes badly. You can play it again. After it, there are five quick questions about earlier lessons.\n\nDo not say which notes are the good ones. Pupils find that out when the members try the app."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Then: The wishlist",
+     "sub": "Gerry sells six ideas. You and Glint have £200 each to spend.",
+     "show": [
+      {
+       "label": 190,
+       "rows": [
+        [
+         "1. Ask a member",
+         "Click one member. They tell you if they would use this idea."
+        ],
+        [
+         "2. Watch the price",
+         "It goes up by itself. You do not have to click anything to stay in."
+        ],
+        [
+         "3. Stop if it is too dear",
+         "Click **Drop out**. Then Glint has to pay for it, and you keep your money."
+        ],
+        [
+         "4. Or wait for Glint",
+         "If he drops out first, you buy the idea at that price."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is a kind of sale called an auction. Read each step aloud.\n\nASK: the price of an idea is going up, and you do not want it. What do you click? The answer is Drop out.\n\nASK: you do want it. What do you click? The answer is nothing. You wait, and hope that Glint drops out first.\n\nTHEN SAY: you cannot buy all six ideas. Your money will run out. So think about which ones the members need."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The wishlist: first you ask a member",
+     "sub": "Do this before the price starts to go up.",
+     "show": [
+      {
+       "labels": "open-ask",
+       "up": [
+        [
+         "The idea for sale",
+         "Each idea is called a lot. There are six lots.",
+         "lot"
+        ],
+        [
+         "Both apps",
+         "This shows your money and Glint's money, and what each of you has bought.",
+         "money",
+         1.2
+        ]
+       ],
+       "down": [
+        [
+         "Three of the members",
+         "Click one, and read what they say. Look for the label **no smartphone**.",
+         "members"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the screen before each idea is sold. Point to each thing first. Then read its label aloud.\n\nTHEN SAY: you can ask only one member about each idea. When you have read the answer, click Start the bidding.\n\nASK: which of these three members do not have a smartphone? The answer is Declan and Tom.\n\nDo not say what that means for the app. Pupils work it out."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The wishlist: four things to look for",
+     "sub": "The price is going up here. You have to decide if you want to stay in.",
+     "show": [
+      {
+       "labels": "open-bid",
+       "up": [
+        [
+         "Your job now",
+         "Look here first.",
+         "job"
+        ],
+        [
+         "Both apps",
+         "This shows the money that you and Glint have left, and what each of you has bought.",
+         "money",
+         2
+        ]
+       ],
+       "down": [
+        [
+         "Drop out",
+         "Click it if you do not want this idea.",
+         "drop"
+        ],
+        [
+         "The price",
+         "When the bar beside it is empty, the price goes up. It also tells you if Glint is still in.",
+         "price",
+         1.8
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is what the sale looks like. Point to each thing first. Then read its label aloud.\n\nTHEN SAY: the yellow note at the top is the idea for sale. This one is lot 1 of 6.\n\nASK: how much money do you have left in this picture? The answer is £200."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 236,
+       "rows": [
+        [
+         "You do not know what to do next.",
+         "Read the bar that says **Your job now**. If that is not enough, click **Stuck? Show me** beside it."
+        ],
+        [
+         "You do not know if an idea is good.",
+         "Think about the ten members. Did one of them say that they need it?"
+        ],
+        [
+         "You lost a game.",
+         "Click **Play again** to try once more, or **Carry on** to go to the next game."
+        ],
+        [
+         "Your teacher tells you to stop and look.",
+         "Click **Pause** at the top right. Click **Carry on** to go back to your game."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,53 +329,222 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The wishlist · wants and needs",
-     "bullets": [
-      "A want is what the client says.",
-      "A need is what the users cannot do without.",
-      "How do you find out which is which?"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: Hold on!",
+     "sub": "Each app is built from parts. You win parts by sorting notes. Here are three from the swimming club.",
+     "show": [
+      {
+       "cards": [
+        [
+         null,
+         "\"We have 40 swimmers.\"",
+         "It is a fact about the club. A builder can use it. Click **Build it**."
+        ],
+        [
+         null,
+         "\"Open at 6.\" \"No, open at 8.\"",
+         "They cannot both be true. That is called a **clash**. Click **Ring Gerry**."
+        ],
+        [
+         null,
+         "\"I had fish for my tea.\"",
+         "It is only chat. It has nothing to do with the app. Click **Give it to Glint**."
+        ]
+       ],
+       "size": 18
+      },
+      {
+       "bar": "Three right moves in a row? You pull a part off Glint's app."
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are playing The wishlist.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: six ideas are for sale and you have two hundred pounds. Ask a member before every lot.\n\nTHE EXAMPLE: use a swimming club, not the chess club. The coach asks for a video wall. The swimmers want to know their lane times. The video wall is a want. The lane times are a need.",
-     "shot": "client-lots"
+     "notes": "WHEN: when most of the class has finished The wishlist.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: in this game you read notes from the client. For each one, you choose one of three buttons. Read each box aloud and point to the button.\n\nASK: why do you ring Gerry about the second note? The answer is that both times cannot be true, and only Gerry knows which one is right.\n\nALSO SAY: you get one part of your app for a fact. You get two parts for a clash. In the game, a clash is one note that says two things. The colour of a note means nothing, so read the words.\n\nTHEN: go straight to the next slide, which shows the screen."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Hold on! · reading a brief",
-     "bullets": [
-      "A brief is what the client asks for.",
-      "Two notes that cannot both be true are a clash. Ask the client.",
-      "A note that changes nothing in the app is beside the point."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Hold on! Four things to look for",
+     "sub": "Click a note first. Then click one of the three buttons under the notes.",
+     "show": [
+      {
+       "labels": "open-hold",
+       "up": [
+        [
+         "Your app",
+         "Fill it with parts before Glint does.",
+         "me"
+        ],
+        [
+         "The notes",
+         "Be quick if one says \"Glint wants this\". He will take it.",
+         "notes",
+         1.9
+        ],
+        [
+         "Glint's app",
+         "See how many parts he has.",
+         "his"
+        ]
+       ],
+       "down": [
+        [
+         "The three buttons",
+         "They light up when you have clicked a note.",
+         "acts"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished The wishlist.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: read before you grab. If two notes cannot both be true, ring Gerry. Gerry is the chair of the club, so he is your client.",
-     "shot": "client-hold"
+     "notes": "SAY: point to each thing first. Then read its label aloud.\n\nASK: what do you click first, a note or a button? The answer is a note.\n\nTHEN SAY: there are two rounds. In round two, Glint throws notes at you. A button called Send it back! appears. Click it before the note lands. You need to win both rounds to get a Rush card.\n\nTHEN: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The pitch · user stories",
-     "bullets": [
-      "As a… (who is it for?)",
-      "I want to… (what do they want to do?)",
-      "so that… (why?)",
-      "“As a swimmer, I want to see my times, so that I can beat them.”"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: The pitch",
+     "sub": "You write a **user story**. It is one sentence that tells a builder what to make.",
+     "show": [
+      {
+       "label": 150,
+       "rows": [
+        [
+         "As a…",
+         "Say **who** it is for. In this example, it is for a swimmer."
+        ],
+        [
+         "I want to…",
+         "Say **what** they want to do. This swimmer wants to see their race times."
+        ],
+        [
+         "so that…",
+         "Say **why** it helps them. This swimmer does not want to miss a race."
+        ]
+       ]
+      },
+      {
+       "bar": "“As a swimmer, I want to see my race times, so that I do not miss my race.”"
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Hold on!\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: write one story a round. Read it back before you pitch it.\n\nTHE EXAMPLE: the last line on the slide is a whole user story for a swimming club. Ask the class which words say who, which say what, and which say why.",
-     "shot": "client-pitch"
+     "notes": "WHEN: when most of the class has finished Hold on!\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: a builder cannot make something from \"Gerry wants a good app\". A builder needs a clear sentence. That sentence is called a user story. Read each row aloud. Then read the whole sentence at the bottom.\n\nASK: which words say who it is for? The answer is \"a swimmer\". Which words say why? The answer is \"so that I do not miss my race\".\n\nASK: what is wrong with \"so that the pool looks good\"? The answer is that it does not say why the swimmer needs to see their race times.\n\nTHEN: go straight to the next slide, which shows the screen."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Launch week · who is waiting?",
-     "bullets": [
-      "The app is live and the members are queuing.",
-      "You choose what is built next.",
-      "The client will ring with new ideas. You can say no."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The pitch: four things to look for",
+     "sub": "You make the sentence by clicking tiles. Glint is writing one too.",
+     "show": [
+      {
+       "labels": "open-pitch",
+       "up": [
+        [
+         "Your story",
+         "Fill each gap: who, what and why.",
+         "card",
+         1.2
+        ],
+        [
+         "Glint's story",
+         "He pitches when his time runs out. Try to be first.",
+         "his",
+         1.2
+        ]
+       ],
+       "down": [
+        [
+         "The tiles",
+         "Click one to put it in the gap. Click the gap to change it.",
+         "tiles",
+         1.3
+        ],
+        [
+         "Pitch it",
+         "To pitch means to show your idea. Click it when your story is finished.",
+         "go",
+         1.3
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished The pitch.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: build for the members who are waiting. A Rush card finishes a build at once. You win Rush cards in The wishlist, Hold on! and The pitch.",
-     "shot": "client-week"
+     "notes": "SAY: point to each thing first. Then read its label aloud.\n\nTHEN SAY: when both stories are pitched, the members join the app that helps them. If both stories help the same member, the first one wins them.\n\nALSO SAY: you have £200 for three stories. Later on, some tiles have a price on them, so look at how much you have left.\n\nASK: what should you do before you click Pitch it? The answer is read the whole sentence again.\n\nTHEN: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: Launch week",
+     "sub": "Your app is open, but it is not finished. Members come to the club and ask for things.",
+     "show": [
+      {
+       "label": 210,
+       "rows": [
+        [
+         "1. See who is coming",
+         "Read what each member is asking for."
+        ],
+        [
+         "2. Choose what to build",
+         "It takes 10 seconds to build. So start before the member gets to you."
+        ],
+        [
+         "3. Be quick",
+         "A member waits for 8 seconds. After that they go to Glint."
+        ],
+        [
+         "4. Gerry will ring you",
+         "He has new ideas. You can say yes, or click **Not now, Gerry**."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when most of the class has finished The pitch.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: this is the last main game. Read each step aloud.\n\nASK: a build takes 10 seconds and a member waits for 8. So when do you have to start? The answer is before they get to you.\n\nASK: Gerry rings and asks for something that no member needs. What could you do? The answer is click Not now, Gerry.\n\nTHEN: go straight to the next slide, which shows the screen."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Launch week: five things to look for",
+     "sub": "There is a lot on this screen. Look at the members first.",
+     "show": [
+      {
+       "labels": "open-week",
+       "up": [
+        [
+         "The members",
+         "They come in under Coming. Then they wait under Waiting.",
+         "lane",
+         1.2,
+         [
+          467,
+          467,
+          200
+         ]
+        ],
+        [
+         "Rush card",
+         "Click it to finish a build at once.",
+         "rush"
+        ],
+        [
+         "Building",
+         "This is what your builders are making now.",
+         "bld"
+        ]
+       ],
+       "down": [
+        [
+         "What you can build",
+         "Click one. A tick means that it is built.",
+         "things",
+         1.2
+        ],
+        [
+         "Gerry is ringing",
+         "Think about the members. Then answer him.",
+         "call",
+         1,
+         "edge"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: point to each thing first. Then read its label aloud.\n\nTHEN SAY: some things can be built in two ways, on the app or by text. Look at the members before you choose.\n\nTHEN: tell pupils to click Carry on.\n\nDo not say which way is better. Pupils work that out, and an end question asks about it."
     }
    ]
   },
@@ -138,11 +577,11 @@
      "heading": "Before the bell",
      "sub": "See you in a fortnight.",
      "bullets": [
-      "Click Go to the end questions now. It is at the top of the screen.",
+      "Click **Go to the end questions**. It is at the top of the screen.",
       "Answer the five questions. Then say how it went and if you enjoyed it.",
       "Your three user stories are saved for next lesson."
      ],
-     "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone, click Go to the end questions now, even if you are in the middle of a game. Your work is saved.\n\nTHEN: once the class has finished the questions, ask one pupil for a want and a need from today. Ask another to say a user story aloud, with its who, its what and its why."
+     "notes": "WHEN: six minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of something. Your work is saved.\n\nTHEN: when the class has finished the questions, ask one pupil for a want and a need from today. Ask another pupil to say a user story aloud, with its who, its what and its why."
     }
    ]
   }

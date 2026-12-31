@@ -1,65 +1,402 @@
 {
- "lesson": "j2-10",
- "shots": {
-  "outbreak-night": {
-   "name": "outbreak-night",
-   "kind": "app",
-   "chunkId": "hour",
-   "selector": "#chunk-host iframe.see-frame",
-   "screen": "night2",
-   "textSnippet": "Keep the words safe. Click any bug that gets in. 6 of 6 words with Pip · 3 copies",
-   "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Keep the words safe. Click any bug that gets in. 6 of 6 words with Pip · 3 copies Stuck? Show me",
-   "chunkHash": "7777f5424e03",
-   "contentVersion": "2026-12-31c",
-   "px": "2048x718"
-  },
-  "outbreak-street": {
-   "name": "outbreak-street",
-   "kind": "app",
-   "chunkId": "hour",
-   "selector": "#chunk-host iframe.see-frame",
-   "screen": "street",
-   "textSnippet": "Get into seven houses. Then get into Dot's. Use the arrow keys, or click where to go. The repair crew will chase you.",
-   "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Get into seven houses. Then get into Dot's. Use the arrow keys, or click where to go. The repair crew will chase you. Stuck? Show me",
-   "chunkHash": "7777f5424e03",
-   "contentVersion": "2026-12-31c",
-   "px": "2048x718"
-  },
-  "outbreak-storm": {
-   "name": "outbreak-storm",
-   "kind": "app",
-   "chunkId": "hour",
-   "selector": "#chunk-host iframe.see-frame",
-   "screen": "night4",
-   "textSnippet": "Keep the words safe. Click any bug that gets in. 8 of 8 words with Pip · 6 copies",
-   "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Keep the words safe. Click any bug that gets in. 8 of 8 words with Pip · 6 copies Stuck? Show me",
-   "chunkHash": "7777f5424e03",
-   "contentVersion": "2026-12-31c",
-   "px": "2048x718"
-  },
-  "outbreak-show": {
-   "name": "outbreak-show",
-   "kind": "app",
-   "chunkId": "hour",
-   "selector": "#chunk-host iframe.see-frame",
-   "screen": "show",
-   "textSnippet": "Type two words, then press Enter. Never the same mix twice, unless they shout \"Again!\"",
-   "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Type two words, then press Enter. Never the same mix twice, unless they shout \"Again!\" Stuck? Show me",
-   "chunkHash": "7777f5424e03",
-   "contentVersion": "2026-12-31c",
-   "px": "2048x718"
-  },
-  "outbreak-more": {
-   "name": "outbreak-more",
-   "kind": "app",
-   "chunkId": "hour",
-   "selector": "#chunk-host iframe.see-frame",
-   "screen": "x-menu",
-   "textSnippet": "Your job now: Click a game.",
-   "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Go to the end questions Your job now: Click a game. Stuck? Show me The street is safe. Now try these. Tower climb Not played yet Better badges bounce you higher. Mind the thief! Save all eight Not played yet Stop the worm before anybody gets it. Fence them in Not played yet Box the worms in before they reach your friends. Fly! Not played yet Fire your creature across the town. Roll them up! Not played yet Roll over small worms. Run from big ones. Big air! Not played yet Spin your tricks to cheer up the ill neighbours. Catch them! Not played yet Bounce the neighbours to safety. Shove off! Not played yet Knock the worms off Dot's tray. Over the roofs Not played yet Jump the gaps. The worms are behind you. Airlift! Not played yet Fly ill friends out before it spreads.",
-   "chunkHash": "7777f5424e03",
-   "contentVersion": "2026-12-31c",
-   "px": "2049x941"
+  "lesson": "j2-10",
+  "shots": {
+    "outbreak-night": {
+      "name": "outbreak-night",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night2",
+      "textSnippet": "Keep the words safe. Click any bug that gets in. 6 of 6 words with Pip · 3 copies",
+      "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Keep the words safe. Click any bug that gets in. 6 of 6 words with Pip · 3 copies Stuck? Show me",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31c",
+      "px": "2048x718"
+    },
+    "outbreak-street": {
+      "name": "outbreak-street",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "street",
+      "textSnippet": "Get into seven houses. Then get into Dot's. Use the arrow keys, or click where to go. The repair crew will chase you.",
+      "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Get into seven houses. Then get into Dot's. Use the arrow keys, or click where to go. The repair crew will chase you. Stuck? Show me",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31c",
+      "px": "2048x718"
+    },
+    "outbreak-storm": {
+      "name": "outbreak-storm",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night4",
+      "textSnippet": "Keep the words safe. Click any bug that gets in. 8 of 8 words with Pip · 6 copies",
+      "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Keep the words safe. Click any bug that gets in. 8 of 8 words with Pip · 6 copies Stuck? Show me",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31c",
+      "px": "2048x718"
+    },
+    "outbreak-show": {
+      "name": "outbreak-show",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "show",
+      "textSnippet": "Type two words, then press Enter. Never the same mix twice, unless they shout \"Again!\"",
+      "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Type two words, then press Enter. Never the same mix twice, unless they shout \"Again!\" Stuck? Show me",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31c",
+      "px": "2048x718"
+    },
+    "outbreak-more": {
+      "name": "outbreak-more",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "x-menu",
+      "textSnippet": "Your job now: Click a game.",
+      "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause Go to the end questions Your job now: Click a game. Stuck? Show me The street is safe. Now try these. Tower climb Not played yet Better badges bounce you higher. Mind the thief! Save all eight Not played yet Stop the worm before anybody gets it. Fence them in Not played yet Box the worms in before they reach your friends. Fly! Not played yet Fire your creature across the town. Roll them up! Not played yet Roll over small worms. Run from big ones. Big air! Not played yet Spin your tricks to cheer up the ill neighbours. Catch them! Not played yet Bounce the neighbours to safety. Shove off! Not played yet Knock the worms off Dot's tray. Over the roofs Not played yet Jump the gaps. The worms are behind you. Airlift! Not played yet Fly ill friends out before it spreads.",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31c",
+      "px": "2049x941"
+    },
+    "open-hatch": {
+      "name": "open-hatch",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "egg",
+      "textSnippet": "Something is inside your computer. Click the egg.",
+      "cardText": "Something is inside your computer. Click the egg.",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "520x342",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-trick": {
+      "name": "open-trick",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "dance",
+      "textSnippet": "Now type its word. Then press Enter and watch. jelly?",
+      "cardText": "Now type its word. Then press Enter and watch. jelly?",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "520x342",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-guard": {
+      "name": "open-guard",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night1",
+      "textSnippet": "A file with a virus in it. Click it before Mo opens it. 5 of 5 words with Mo",
+      "cardText": "A file with a virus in it. Click it before Mo opens it. 5 of 5 words with Mo",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "520x342",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-show": {
+      "name": "open-show",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "show",
+      "textSnippet": "Type two words, then press Enter.",
+      "cardText": "Type two words, then press Enter.",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "520x342",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-s-start": {
+      "name": "open-s-start",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "egg",
+      "textSnippet": "Something is inside your computer. Click the egg.",
+      "cardText": "Something is inside your computer. Click the egg.",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "520x144",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-night": {
+      "name": "open-night",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night1",
+      "textSnippet": "Keep the words safe. Click any bug that gets in. 5 of 5 words with Mo",
+      "cardText": "Keep the words safe. Click any bug that gets in. 5 of 5 words with Mo",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "1400x388",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-street": {
+      "name": "open-street",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "street",
+      "textSnippet": "Get into seven houses. Then get into Dot's. Use the arrow keys, or click where to go. The repair crew will chase you.",
+      "cardText": "Get into seven houses. Then get into Dot's. Use the arrow keys, or click where to go. The repair crew will chase you.",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "1400x388",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)",
+      "marks": {
+        "box": [
+          10,
+          8,
+          590,
+          72
+        ],
+        "dot": [
+          1254,
+          150,
+          116,
+          134
+        ],
+        "ill": [
+          396,
+          240,
+          94,
+          100
+        ],
+        "crew": [
+          654,
+          262,
+          44,
+          56
+        ],
+        "you": [
+          784,
+          286,
+          132,
+          42
+        ]
+      }
+    },
+    "open-s-storm": {
+      "name": "open-s-storm",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night4",
+      "textSnippet": "Keep the words safe. Click any bug that gets in. 8 of 8 words with Pip",
+      "cardText": "Keep the words safe. Click any bug that gets in. 8 of 8 words with Pip",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "520x144",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-s-show": {
+      "name": "open-s-show",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "show",
+      "textSnippet": "Type two words, then press Enter. Never the same mix twice, unless they shout \"Again!\"",
+      "cardText": "Type two words, then press Enter. Never the same mix twice, unless they shout \"Again!\"",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "520x144",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-nightbug": {
+      "name": "open-nightbug",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night1",
+      "textSnippet": "A file with a virus in it. Click it before Mo opens it. 5 of 5 words with Mo",
+      "cardText": "A file with a virus in it. Click it before Mo opens it. 5 of 5 words with Mo",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "1400x388",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)",
+      "marks": {
+        "box": [
+          10,
+          8,
+          527,
+          68
+        ],
+        "moon": [
+          648,
+          12,
+          500,
+          64
+        ],
+        "stuck": [
+          12,
+          337,
+          160,
+          49
+        ],
+        "shield": [
+          2,
+          166,
+          292,
+          164
+        ],
+        "words": [
+          690,
+          79,
+          330,
+          84
+        ]
+      }
+    },
+    "open-nightrow": {
+      "name": "open-nightrow",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night1",
+      "textSnippet": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause A file with a virus in it. Click it before Mo opens it. 5 of 5 words with Mo",
+      "cardText": "Start Night 1 Night 2 Worm Night 3 Storm Show More to try End questions Pause A file with a virus in it. Click it before Mo opens it. 5 of 5 words with Mo",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "1400x481",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-sh-a": {
+      "name": "open-sh-a",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night2",
+      "textSnippet": "Antivirus: out of date. Street cable: out",
+      "cardText": "Antivirus: out of date. Street cable: out",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "410x238",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-sh-b": {
+      "name": "open-sh-b",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night2",
+      "textSnippet": "Updating 14% Street cable: in",
+      "cardText": "Updating 14% Street cable: in",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "400x232",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-sh-c": {
+      "name": "open-sh-c",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night2",
+      "textSnippet": "Antivirus: up to date. Street cable: out",
+      "cardText": "Antivirus: up to date. Street cable: out",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "424x246",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-worm": {
+      "name": "open-worm",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night1",
+      "textSnippet": "the pink worm drawn on the night screen",
+      "cardText": "the pink worm drawn on the night screen",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "420x336",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-file": {
+      "name": "open-file",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night1",
+      "textSnippet": "the yellow virus file drawn on the night screen",
+      "cardText": "the yellow virus file drawn on the night screen",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "420x336",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-shelf": {
+      "name": "open-shelf",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night2",
+      "textSnippet": "Backup shelf: unplugged",
+      "cardText": "Backup shelf: unplugged",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "420x336",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-spy": {
+      "name": "open-spy",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night3",
+      "textSnippet": "the purple spy bug drawn on the night screen",
+      "cardText": "the purple spy bug drawn on the night screen",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "420x336",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-log": {
+      "name": "open-log",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night3",
+      "textSnippet": "the blue bug drawn on the night screen",
+      "cardText": "the blue bug drawn on the night screen",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "420x336",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-walk": {
+      "name": "open-walk",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night3",
+      "textSnippet": "Mo is walking into trouble. Type one of its words!",
+      "cardText": "Mo is walking into trouble. Type one of its words!",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "420x336",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    },
+    "open-giant": {
+      "name": "open-giant",
+      "kind": "app",
+      "chunkId": "hour",
+      "selector": "#chunk-host iframe.see-frame",
+      "screen": "night4",
+      "textSnippet": "All the worms joined into one!",
+      "cardText": "All the worms joined into one!",
+      "chunkHash": "7777f5424e03",
+      "contentVersion": "2026-12-31d",
+      "px": "420x336",
+      "by": "j2-10-import (the approved sample, 31 Dec 2026)"
+    }
   }
- }
 }

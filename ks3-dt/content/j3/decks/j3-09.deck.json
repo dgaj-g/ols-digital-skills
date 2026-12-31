@@ -26,32 +26,256 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "The Tribunal",
-     "sub": "You weigh up the real costs of AI and reach your own verdict on it.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a short game: stop a voice clip in time. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "You are the judge. You decide what AI should be allowed to do.",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about seven minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: a tribunal is a kind of court. Today you are the judge in it. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: you are the judge",
-     "bullets": [
-      "You will judge three cases about AI.",
-      "Test the evidence, give your verdict, then back it up.",
-      "Opinions are never marked. Facts are."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is AI?",
+         "It is a computer program that does jobs that usually need a person, such as writing an essay or copying a voice."
+        ],
+        [
+         "What is the argument?",
+         "AI helps some people and harms others. People do not agree about when it should be allowed."
+        ],
+        [
+         "What will you do about it?",
+         "You are the judge. You look at three cases about AI. You decide if each one is fine, needs safety rules, or is harmful."
+        ],
+        [
+         "Is there a right answer?",
+         "Your decision is never marked. The facts you use to back it up are."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has stopped the voice clip and clicked a first verdict.\n\nSAY: read the three lines aloud. A verdict is a decision you make after you weigh the evidence."
+     "notes": "SAY: before anybody clicks anything, I will tell you what this lesson is about. Read each question aloud. Then read its answer.\n\nASK: has anybody seen or heard something that was made by AI? Take one or two answers.\n\nTHEN SAY: today it is not enough to say \"I think it is bad\". A judge has to show why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Stop the clip and give your first verdict.",
-      "Answer five warm-up questions.",
-      "Judge three cases. A lawyer then appeals your rulings.",
-      "Try more activities, in any order.",
-      "Last, answer five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your three cases",
+     "sub": "Each case is about something that AI can do. You decide what you think of it.",
+     "show": [
+      {
+       "label": 190,
+       "rows": [
+        [
+         "1. The voice clip",
+         "Conor is a pupil. He used AI to copy the voice of Maeve, who is in his class. Then he posted the fake clip."
+        ],
+        [
+         "2. The homework helper",
+         "A school gives every pupil an AI that helps them to write their homework."
+        ],
+        [
+         "3. The data centre",
+         "A company wants to build a data centre beside a town. It is a building full of computers that run AI."
+        ]
+       ]
+      },
+      {
+       "bar": "For each case you choose: **Clearly fine**, **Needs safeguards** or **Clearly harmful**."
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: a lawyer will appeal every ruling you make, so choose evidence you can defend. We will stop for a quick vote after each case. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: these are the three cases. Read each row aloud.\n\nASK: which case do you think will be the hardest to judge? Take a few answers. There is no right answer. The screen asks this question too.\n\nTHEN SAY: each case is a different game. In the first one you argue with Conor. In the second one you run a school. In the third one you are the town council.\n\nALSO SAY: the people in these cases are made up. The facts and figures with a source under them are real."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Five words you will meet",
+     "sub": "They are on your screens all through the lesson.",
+     "show": [
+      {
+       "label": 130,
+       "rows": [
+        [
+         "Claim",
+         "Something that a person says is true."
+        ],
+        [
+         "Evidence",
+         "Something you can check, that shows if a claim is true."
+        ],
+        [
+         "Verdict",
+         "The decision that a judge makes."
+        ],
+        [
+         "Safeguard",
+         "A rule or a thing that makes something safer. A seat belt in a car is a safeguard."
+        ],
+        [
+         "Ruling",
+         "Your verdict, together with the evidence that you chose for it."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: these are words that judges and lawyers use. Read each word aloud. Then read what it means.\n\nASK: a helmet is a safeguard for somebody on a bike. Can you think of another safeguard? Good answers are a lifeguard at a pool, or a password on a phone.\n\nASK: what is the difference between a verdict and a ruling? The answer is that a ruling is your verdict and the evidence for it."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Who you will meet",
+     "sub": "These people talk to you on the screen.",
+     "show": [
+      {
+       "label": 130,
+       "rows": [
+        [
+         "Conor",
+         "He made the fake clip. He says that he did nothing wrong. You check what he tells you."
+        ],
+        [
+         "Maeve",
+         "She is in his class. It is her voice in the fake clip."
+        ],
+        [
+         "Ms Devlin",
+         "She is a lawyer, and she argues against you. At the end she tries to get all three of your rulings thrown out."
+        ],
+        [
+         "Other judges",
+         "They listen to Ms Devlin. If your evidence is strong, your ruling stands. If it is weak, you have to rule again."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: these are the people in the lesson. Read each row aloud.\n\nTHEN SAY: when Ms Devlin asks the other judges to look at your ruling again, that is called an appeal. It comes after the three cases.\n\nASK: so when you choose evidence, what should you think about? The answer is whether it is strong enough to beat Ms Devlin.\n\nALSO SAY: Ms Devlin sometimes tries to trick you. You do not have to believe what she says."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your first screen: stop the clip",
+     "sub": "Click **Play the clip**. Then stop it before the AI can copy Maeve's voice.",
+     "show": [
+      {
+       "labels": "open-hook",
+       "up": [
+        [
+         "Your job now",
+         "This bar always tells you what to do. It changes, so keep reading it.",
+         "job",
+         1.3
+        ],
+        [
+         "Stuck? Show me",
+         "Click it if you do not know what to do.",
+         "help"
+        ]
+       ],
+       "down": [
+        [
+         "Stop the clip",
+         "Click this button just before the bar is full.",
+         "stop"
+        ],
+        [
+         "What the AI has heard",
+         "When this bar is full, the app can copy her voice.",
+         "meter"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the first thing you will see. It takes you back to before Conor posted the clip. He is playing a message from Maeve to an AI app. Click Play the clip to start it. Then stop it in time.\n\nDO: point to each thing first. Then read its label aloud.\n\nASK: if you click Stop too soon, what happens? The answer is that you are safe, but you did not get as close as you could.\n\nTHEN SAY: after this, the screen asks for your first verdict. You do not know much yet, so just say what you think. You can change it later.\n\nALSO SAY: then you answer five quick questions about earlier lessons.\n\nDo not say how many seconds the app needs. Pupils find that out."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Then you check what Conor says",
+     "sub": "He makes six claims. You choose the evidence that tests each one.",
+     "show": [
+      {
+       "labels": "open-claim",
+       "up": [
+        [
+         "What Conor says",
+         "This is his claim. It might be true, or it might not.",
+         "claim"
+        ],
+        [
+         "Your scale",
+         "Each claim adds a card to one side: Fine or Harmful.",
+         "scale"
+        ]
+       ],
+       "down": [
+        [
+         "Your evidence",
+         "Click the card that you think will show if his claim is true. Then it opens, so that you can read it.",
+         "cards"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is Case 1. Point to each thing first. Then read its label aloud.\n\nASK: Conor says \"Maeve knew. I asked her first.\" Which card would you open to check that? Take one or two ideas. Do not say who is right.\n\nTHEN SAY: if you get it right the first time, you win the round. If not, Conor wins it.\n\nALSO SAY: when all six claims are done, look at your scale. It shows how many cards are on each side. But it does not decide for you. You are the judge."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Does his claim stand or break?",
+     "sub": "You read the evidence, then you decide. Here is an example with a pupil called Sam.",
+     "show": [
+      {
+       "label": 200,
+       "rows": [
+        [
+         "What Sam says",
+         "\"I was at home all evening.\""
+        ],
+        [
+         "What the evidence says",
+         "Sam used her bus pass at 7:15 that evening."
+        ],
+        [
+         "**It breaks**",
+         "Click this if the evidence shows that the claim is not true. Sam was on a bus, so this claim breaks."
+        ],
+        [
+         "**It stands**",
+         "Click this if the evidence shows that the claim is true."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this example is not in the lesson. Read the first two rows aloud. Then stop.\n\nASK: is Sam telling the truth? The answer is no. Sam cannot be at home and on a bus. So the claim breaks.\n\nTHEN: read the last two rows aloud.\n\nASK: now think of a new claim. Sam says, \"I went out on the bus that evening.\" Does that claim stand or break? The answer is that it stands.\n\nALSO SAY: halfway through, Conor starts to choose the evidence himself. The question on the screen changes, so read it before you click.\n\nTHEN SAY: after the six claims, you give your verdict and choose the evidence for it. Then you add a safeguard and watch what Conor does."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 236,
+       "rows": [
+        [
+         "You do not know what to do next.",
+         "Read the bar that says **Your job now**. If that is not enough, click **Stuck? Show me** beside it."
+        ],
+        [
+         "The screen asks for a bet.",
+         "Bet more points if you are sure that your ruling will stand at the end. Bet fewer if you are not."
+        ],
+        [
+         "The screen says **Look again**.",
+         "Your verdict and your evidence do not match. You can change one of them, or keep both."
+        ],
+        [
+         "Your teacher tells you to stop and look.",
+         "Click **Pause** at the top right. Click **Carry on** to go back to your game."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -65,13 +289,103 @@
      "heading": "Case 1: the voice clip",
      "bullets": [
       "Conor copied Maeve's voice with AI and posted a fake clip.",
-      "He says she knew. You test his claims.",
+      "Which verdict did you choose?",
       "Clearly fine?",
       "Needs safeguards?",
       "Clearly harmful?"
      ],
-     "notes": "WHERE THE CLASS IS: most of the class has closed Case 1.\n\nWHEN: when most of the class has closed this case. The vote takes one minute.\n\nSAY: hands up if your verdict was Clearly fine. Now Needs safeguards. Now Clearly harmful. One person for each verdict: which card decided it for you?",
-     "shot": "tribunal-case1"
+     "notes": "WHEN: when most of the class has finished this case. This slide and the next two take about two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: hands up if your verdict was Clearly fine. Now Needs safeguards. Now Clearly harmful.\n\nASK: one person for each verdict, which piece of evidence decided it for you?\n\nALSO SAY: people in this room chose different verdicts. That is fine, as long as each one has good evidence behind it.\n\nTHEN: go straight to the next slide.",
+     "shot": "tribunal-case1",
+     "kicker": "STOP AND LOOK · TWO MINUTES"
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: Case 2, the homework helper",
+     "sub": "You do three things in this case, in this order.",
+     "show": [
+      {
+       "places": [
+        [
+         "open-study",
+         "Predict",
+         "Scientists tested what happens when pupils use a chatbot. You guess what they found out."
+        ],
+        [
+         "open-p2",
+         "Set the rules",
+         "You run the AI helper in a school for one term. You choose its rules."
+        ],
+        [
+         "open-p3",
+         "Choose evidence",
+         "You see one piece of evidence at a time. Click **Rest my ruling on this** to keep it. Or pass it, and then it is gone."
+        ]
+       ],
+       "wide": 200,
+       "label": 130
+      },
+      {
+       "bar": "First you say what you think. After the game you give your verdict. Then you choose evidence for it."
+      }
+     ],
+     "notes": "SAY: Case 2 is a different kind of game. Read each row aloud and point to its picture.\n\nASK: a chatbot is an AI that you can type questions to. Who has used one? Take a show of hands.\n\nTHEN SAY: in the last part, the button says Rest my ruling on this. It means \"this is the evidence that I choose\".\n\nASK: why might you not keep the first piece of evidence you see? The answer is that a stronger one might come later.\n\nTHEN: go straight to the next slide, which shows the screen."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Case 2: run the school for one term",
+     "sub": "You choose the settings. Then you find out how the term went.",
+     "show": [
+      {
+       "labels": "open-term",
+       "up": [
+        [
+         "Your job now",
+         "Look here first.",
+         "job",
+         0.8
+        ],
+        [
+         "On or off",
+         "Choose if the AI helper is switched on.",
+         "onoff",
+         1,
+         [
+          885,
+          861,
+          280
+         ]
+        ],
+        [
+         "Ms Devlin",
+         "She tried it too. Try to get more good results than she did.",
+         "devlin",
+         1.3
+        ]
+       ],
+       "down": [
+        [
+         "Run the term",
+         "Click it to see four results. Then change your rules and try again.",
+         "run",
+         0.8
+        ],
+        [
+         "The rules",
+         "Click up to two rules.",
+         "rules",
+         1.2,
+         [
+          780,
+          780,
+          424
+         ]
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the part where you run the school. Point to each thing first. Then read its label aloud.\n\nASK: the four results are about test scores, copying, whether pupils wrote the work themselves, and getting help late at night. Which one matters most to you? Take one or two answers.\n\nTHEN SAY: change your rules and run the term again. See if you can make it better.\n\nTHEN: tell pupils to click Carry on.\n\nDo not say which rules work best. If pupils tell you that nothing gives four good results, say that they are right, and that they have to decide which result matters most."
     },
     {
      "kind": "bullets",
@@ -79,12 +393,47 @@
      "heading": "Case 2: the homework helper",
      "bullets": [
       "A school switches on an AI writing helper for all homework.",
+      "Which verdict did you choose?",
       "Clearly fine?",
       "Needs safeguards?",
       "Clearly harmful?"
      ],
-     "notes": "WHERE THE CLASS IS: most of the class has closed Case 2.\n\nWHEN: when most of the class has closed this case. The vote takes one minute.\n\nSAY: hands up if your verdict was Clearly fine. Now Needs safeguards. Now Clearly harmful. One person for each verdict: what did the homework helper do that decided it for you?",
-     "shot": "tribunal-case2"
+     "notes": "WHEN: when most of the class has finished this case. This slide and the next one take about two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: hands up if your verdict was Clearly fine. Now Needs safeguards. Now Clearly harmful.\n\nASK: one person for each verdict, what did the homework helper do that decided it for you?\n\nALSO SAY: people in this room chose different verdicts. That is fine, as long as each one has good evidence behind it.\n\nTHEN: go straight to the next slide.",
+     "shot": "tribunal-case2",
+     "kicker": "STOP AND LOOK · TWO MINUTES"
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: Case 3, the data centre",
+     "sub": "A company wants to build one beside a town. You are the council, so you decide.",
+     "show": [
+      {
+       "places": [
+        [
+         "open-hl",
+         "Higher or lower",
+         "You see a real number. Guess if the next one is higher or lower."
+        ],
+        [
+         "open-vote",
+         "Vote",
+         "You are the town council. You decide if the data centre gets built. Then you see a newspaper front page from one year later."
+        ],
+        [
+         "open-fakes",
+         "Find the fakes",
+         "Ms Devlin mixes weak cards in with your evidence. Throw them out."
+        ]
+       ],
+       "wide": 200,
+       "label": 130
+      },
+      {
+       "bar": "After the vote you give your verdict. Then you find the fakes."
+      }
+     ],
+     "notes": "SAY: in Case 3 you decide what happens to a whole town. Read each row aloud and point to its picture.\n\nTHEN SAY: a town council is a group of people who decide what can be built in their town.\n\nASK: what might be good about a data centre beside your town? What might be bad? Pupils might say new jobs, or noise and building work. Do not add to their list yet. The game gives them the real figures.\n\nALSO SAY: in the last part, a fake is a card that is only somebody's opinion, or a card that would change nothing. Be careful. Ms Devlin might not be telling the truth about how many there are.\n\nTHEN: tell pupils to click Carry on."
     },
     {
      "kind": "bullets",
@@ -92,12 +441,88 @@
      "heading": "Case 3: the data centre",
      "bullets": [
       "A company wants a data centre beside a town.",
+      "Which verdict did you choose?",
       "Clearly fine?",
       "Needs safeguards?",
       "Clearly harmful?"
      ],
-     "notes": "WHERE THE CLASS IS: most of the class has closed Case 3.\n\nWHEN: when most of the class has closed this case. The vote takes one minute.\n\nSAY: hands up if your verdict was Clearly fine. Now Needs safeguards. Now Clearly harmful. One person for each verdict: how did you vote as the council, and what did the front page say?",
-     "shot": "tribunal-case3"
+     "notes": "WHEN: when most of the class has finished this case. This slide and the next two take about two and a half minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: hands up if your verdict was Clearly fine. Now Needs safeguards. Now Clearly harmful.\n\nASK: one person for each verdict, how did you vote as the council, and what did the front page say?\n\nALSO SAY: people in this room chose different verdicts. That is fine, as long as each one has good evidence behind it.\n\nTHEN: go straight to the next slide.",
+     "shot": "tribunal-case3",
+     "kicker": "STOP AND LOOK · TWO MINUTES"
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: the appeal",
+     "sub": "Ms Devlin asks other judges to throw out your three rulings. You defend them.",
+     "show": [
+      {
+       "label": 220,
+       "rows": [
+        [
+         "What does Ms Devlin do?",
+         "She says \"Objection!\" It means that she thinks something is wrong with your evidence."
+        ],
+        [
+         "What do you do?",
+         "Decide if she is right. If she is wrong, click **Overruled**. If she is right, click **Sustained**."
+        ],
+        [
+         "What if she is wrong?",
+         "You choose the reply that proves it. Then your ruling stands, and you win your bet."
+        ],
+        [
+         "What if she is right?",
+         "Your ruling is thrown out. You choose better evidence and rule again."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the last part before More to try. Read each question aloud. Then read its answer.\n\nASK: Ms Devlin says that your evidence is about something else. You look, and it is about this case. Which button do you click? The answer is Overruled, because she is wrong.\n\nTHEN SAY: she does not always tell the truth. Read your own evidence again before you click.\n\nTHEN: go straight to the next slide, which shows the screen."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The appeal: five things to look for",
+     "sub": "The pupil in this picture chose Needs safeguards. Your verdict and your evidence may be different.",
+     "show": [
+      {
+       "labels": "open-appeal",
+       "up": [
+        [
+         "Your job now",
+         "Look here first.",
+         "job"
+        ],
+        [
+         "What Ms Devlin says",
+         "Is she right about your evidence?",
+         "obj"
+        ]
+       ],
+       "down": [
+        [
+         "Your ruling",
+         "Read your verdict and your evidence again here.",
+         "ruling",
+         1.2
+        ],
+        [
+         "Sustained",
+         "Click it if she is right.",
+         "sus"
+        ],
+        [
+         "Overruled",
+         "Click it if she is wrong.",
+         "over",
+         1,
+         "edge"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: point to each thing first. Then read its label aloud.\n\nASK: what should you read before you click? The answer is your own evidence, on the left.\n\nALSO SAY: do not say on the board whether Ms Devlin is right here. Decide that yourself on your own screen.\n\nTHEN: tell pupils to click Carry on.\n\nTHEN: go to the next slide and leave it up."
     },
     {
      "kind": "bullets",
@@ -108,7 +533,7 @@
       "It lets something go ahead, safely.",
       "A seat belt is a safeguard. We still use cars."
      ],
-     "notes": "WHEN: after the Case 3 vote. Leave this slide up while the class works through the appeal.\n\nSAY: each case had a safeguard that worked and one that changed nothing. Pick one case. Which safeguard changed nothing there, and why?"
+     "notes": "WHEN: while the class works through the appeal. Leave this slide up.\n\nDO: walk around and let pupils work.\n\nBEFORE YOU CHANGE THE SLIDE, ASK: which safeguard would you add to one of the cases, and how would it help? Take two or three answers."
     }
    ]
   },
@@ -143,11 +568,11 @@
      "heading": "Before the bell",
      "sub": "See you in a fortnight.",
      "bullets": [
-      "Click Go to the end questions now. It is at the top of the screen.",
+      "Click **Go to the end questions**. It is at the top of the screen.",
       "Answer the five questions. Then say how it went and if you enjoyed it.",
       "Everything you did is saved."
      ],
-     "notes": "WHEN: five minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: when the end questions are done, ask two pupils. Which case was hardest to judge? Which card decided it?"
+     "notes": "WHEN: five minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of something. It is saved.\n\nTHEN: when the class has finished the questions, ask two pupils. Which case was hardest to judge? Which piece of evidence decided it?"
     }
    ]
   }

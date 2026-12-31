@@ -31,6 +31,7 @@
  * Usage: node qa-deck-no-answers.js      (exit 0 = pass, 1 = fail)
  */
 const fs = require('fs');
+const scene = require('../slides-deck/scene-layout.js');   /* the opening slides (kind 'scene') */
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -145,6 +146,7 @@ function deckText(deck) {
       push(sl.beacon, 'beacon');
       push(sl.notes, 'speaker notes');
       push(sl.sub, 'sub-heading');
+      if (sl.kind === 'scene') scene.words(sl).forEach(w => push(w, 'opening slide'));
     }
   }
   return out;

@@ -26,32 +26,202 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Sound Booth",
-     "sub": "Capture a wave. Keep the good bits.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a short game, Fool the sampler. Pupils shake the mouse to draw a tune, and a sampler tries to copy it. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "How a computer stores a sound",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about seven minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today is about sound, such as the music on your phone. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: sound is stored as numbers",
-     "bullets": [
-      "A PC measures a sound again and again.",
-      "Each measurement is a sample, stored as a number.",
-      "Too few numbers, and the sound comes out wrong."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a sound to a computer?",
+         "It is a long list of numbers. The computer measures the sound again and again, and stores each measurement as a number."
+        ],
+        [
+         "What can go wrong?",
+         "If it keeps too few numbers, the sound comes out crackly or wrong."
+        ],
+        [
+         "Why not keep lots of numbers?",
+         "More numbers make a bigger file. A big file is slow to send, so the music stops and starts."
+        ],
+        [
+         "What will you do about it?",
+         "At the end you run a live music show. You keep the sound good and the file small, or your listeners leave."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has fooled the sampler.\n\nSAY: here are three things you will find out today.\n\nTHEN: read the three lines aloud. Do not explain them now, because the games teach them one at a time."
+     "notes": "SAY: before anybody clicks anything, I will tell you what this lesson is about. Read each question aloud. Then read its answer.\n\nASK: has music or a video ever stopped and started while you were listening to it? Take one or two answers. The usual reason is that the internet could not carry it fast enough.\n\nTHEN SAY: today you find out what a computer keeps when it stores a sound, and what it can throw away."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Fool the sampler, then five warm-up questions.",
-      "Make your own beat.",
-      "Five sound games.",
-      "Then more games, in any order.",
-      "Last, five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "How numbers store a sound",
+     "sub": "Sound travels as a wave. The computer measures how high the wave is, again and again.",
+     "show": [
+      {
+       "picture": "open-wave"
+      },
+      {
+       "three": [
+        [
+         "The blue line",
+         "This is the sound, drawn as a wave."
+        ],
+        [
+         "The orange dots",
+         "The computer measured the wave at each dot. Each one is called a sample."
+        ],
+        [
+         "The numbers",
+         "They say how high each dot is. The computer stores only these."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: keep your volume low. Every sound is drawn on the screen too. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: this is one sound, drawn as a wave. Read the three boxes aloud and point to each thing in the picture.\n\nASK: what number is stored for the highest dot? The answer is 9. What about the lowest dot? The answer is 1.\n\nASK: the computer stores the numbers but not the blue line. What does it do when you press play? The answer is that it uses the numbers to draw the wave again, and plays that.\n\nTHEN SAY: so if there are not enough dots, the wave it draws is the wrong shape. That is what makes a sound come out wrong."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Today you play five sound games",
+     "sub": "First there is a quick game, five questions, and a short beat to make. Then you play these.",
+     "show": [
+      {
+       "places": [
+        [
+         "open-p1",
+         "Samples",
+         "You and Crusher take turns to say how few samples a sound needs."
+        ],
+        [
+         "open-p2",
+         "Bits",
+         "Dots slide in. You catch each one on the nearest line."
+        ],
+        [
+         "open-p3",
+         "File size",
+         "You pack songs onto a memory stick, and make them smaller to fit."
+        ],
+        [
+         "open-p4",
+         "Squeeze",
+         "You throw away the sounds that nobody can hear."
+        ],
+        [
+         "open-p5",
+         "Live show",
+         "You play your music to 100 listeners and try to keep them."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: each game shows you one thing about how a computer stores sound. Here they are in order. Read each row aloud and point to its picture.\n\nTHEN SAY: these names are also in a row along the top of your screen. The pink one is the part you are doing now. The green ones are finished.\n\nALSO SAY: Crusher is a made-up rival. The computer plays for him.\n\nASK: which game uses everything you have learned? The answer is the Live show, because it comes last.\n\nTHEN SAY: we will stop and look at each game together before you play it, so do not worry about remembering all of this."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your first screen: Fool the sampler",
+     "sub": "The sampler is a computer that copies your tune. Click the **Start** button and this screen opens. Draw a tune that is too hard for it to copy.",
+     "show": [
+      {
+       "labels": "open-hook",
+       "up": [
+        [
+         "Your job now",
+         "This bar always tells you what to do. It changes, so keep reading it.",
+         "job",
+         1.3
+        ],
+        [
+         "Your time",
+         "You have a few seconds.",
+         "clock",
+         0.9,
+         [
+          1010,
+          1010,
+          241
+         ]
+        ],
+        [
+         "Stuck? Show me",
+         "Click it if you do not know what to do.",
+         "help"
+        ]
+       ],
+       "down": [
+        [
+         "Your tune",
+         "Move the mouse up and down. You do not need to hold the button.",
+         "tune"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the first thing you will see. Click Start. Then move the mouse up and down, and the blue line follows you.\n\nDO: point to each thing first. Then read its label aloud.\n\nASK: do you have to click while you draw? The answer is no. You only move the mouse.\n\nALSO SAY: you can use the up and down arrow keys instead of the mouse."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Then you see how good its copy is",
+     "sub": "The sampler keeps only 16 numbers from your tune. It draws its copy from those.",
+     "show": [
+      {
+       "picture": "open-copy"
+      },
+      {
+       "three": [
+        [
+         "The blue line",
+         "This is the tune that you drew."
+        ],
+        [
+         "The orange dots",
+         "These are the 16 numbers that the sampler kept."
+        ],
+        [
+         "The dashed line",
+         "This is its copy. You win if the copy is more than 55% wrong."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: after you draw, the sampler shows you its copy on top of your tune. Read the three boxes aloud.\n\nASK: who won this time? The answer is the sampler. Its copy is only 43% wrong, and you need more than 55%.\n\nASK: what could this pupil do next time? The answer is to move the mouse up and down faster, so that more of the tune falls between the dots.\n\nTHEN SAY: when you finish this game, you answer five quick questions about earlier lessons. Then you make your beat. I will ask you to stop after that, so that we can look at the first big game together."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 236,
+       "rows": [
+        [
+         "You do not know what to do next.",
+         "Read the bar that says **Your job now**. If that is not enough, click **Stuck? Show me** beside it."
+        ],
+        [
+         "You cannot hear anything.",
+         "You can still play. Every sound is drawn on the screen too."
+        ],
+        [
+         "You lose a game.",
+         "That is fine. You can still go on, and most games let you try again."
+        ],
+        [
+         "Your teacher tells you to stop and look.",
+         "Click **Pause** at the top right. Click **Carry on** to go back to your work."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nALSO SAY: keep your volume low.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -60,52 +230,257 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Samples · Call his bluff",
-     "bullets": [
-      "The sample rate is how many samples are taken each second.",
-      "A high sound wiggles fast.",
-      "Which needs more samples a second: a low drum or a high whistle?"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: Samples, a game against Crusher",
+     "sub": "You both hear a mystery sound. Who can play it with fewer samples a second?",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a bid?",
+         "It is a number of samples a second. You are saying, \"I can play this sound with only this many.\""
+        ],
+        [
+         "What do you do on your turn?",
+         "Bid a lower number than Crusher. If you think his number is too low, click **Call it: make him play**."
+        ],
+        [
+         "What happens when you call it?",
+         "The computer plays the sound with his number of samples. If the sound comes out wrong, you win the round. If it comes out right, he wins it."
+        ],
+        [
+         "Can he do it to you?",
+         "Yes. If you bid too low, he can call it. If your sound comes out wrong, he wins the round."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils have made a beat and are playing against Crusher, a made-up rival.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: each bid is a number of samples a second. Every bid must be lower than the last. If Crusher calls your bluff, the PC plays the sound at your bid. If it comes out crushed, he wins the round. If it sounds right, you win the round. You can call his bluff in the same way.",
-     "shot": "booth-samples"
+     "notes": "WHEN: when most of the class has made a beat. This slide and the next one take two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: the first game is about bluffing. Read each question aloud. Then read its answer.\n\nASK: if Crusher bids 4,000, can you bid 5,000? The answer is no. Every bid must be lower than the one before.\n\nTHEN: go straight to the next slide, which shows the screen."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Bits · Hold the levels",
-     "bullets": [
-      "Each sample is stored in bits.",
-      "1 bit gives 2 levels. 2 bits give 4 levels.",
-      "More levels copy the wave more exactly."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Samples: five things to look for",
+     "sub": "Hz means how high a sound is. The higher the sound, the more samples a second it needs.",
+     "show": [
+      {
+       "labels": "open-bluff",
+       "up": [
+        [
+         "Your job now",
+         "Look here to see whose turn it is.",
+         "job"
+        ],
+        [
+         "What Crusher says",
+         "This is his last bid.",
+         "him"
+        ]
+       ],
+       "down": [
+        [
+         "The mystery sound",
+         "Compare its wave with the waves above it.",
+         "mine"
+        ],
+        [
+         "Call it",
+         "Click it if you think his bid is too low.",
+         "call",
+         0.8
+        ],
+        [
+         "The bids",
+         "Click a number to bid it. Grey ones are too high to use now.",
+         "bids",
+         1,
+         [
+          1400,
+          1400,
+          473
+         ]
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished the match with Crusher.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: move the mouse up and down to catch each dot on its nearest level. Three misses end the go. The grey catcher is Crusher. Outlast him.",
-     "shot": "booth-bits"
+     "notes": "SAY: point to each thing first. Then read its label aloud.\n\nALSO SAY: here is a rule that helps you. A sound needs more samples a second than double its Hz. The Bass is 330 Hz. Double that is 660. So 1,000 samples a second is enough for it, but 500 is not.\n\nASK: the mystery sound does not show its Hz. How could you guess it? The answer is to find the wave above it that looks most like it. Waves that are closer together are higher sounds.\n\nTHEN: tell pupils to click Carry on.\n\nDo not say how much the mystery sound on this slide needs."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "File size · Stack the stick",
-     "bullets": [
-      "File size = samples a second × bits a sample × seconds.",
-      "More of any one makes a bigger file.",
-      "More samples or more bits sound better, but take more room."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Next: Bits",
+     "sub": "Each dot is a sample. It is stored on the nearest line. The lines are called levels.",
+     "show": [
+      {
+       "labels": "open-lev",
+       "up": [
+        [
+         "Your job now",
+         "Look here first.",
+         "job"
+        ]
+       ],
+       "down": [
+        [
+         "Your pink square",
+         "Move the mouse up and down. The grey square is Crusher.",
+         "mine",
+         1.05,
+         [
+          254,
+          254,
+          262
+         ]
+        ],
+        [
+         "Your lives",
+         "You start with three. Each miss loses one.",
+         "lives",
+         0.85,
+         [
+          640,
+          371,
+          151
+         ]
+        ],
+        [
+         "The dots",
+         "Be on the nearest line when each one reaches you.",
+         "dots",
+         1.3
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Hold the levels.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: if a song is too big for the gap, click Halve the rate or Halve the bits. It then takes half the room but earns fewer stars. Click Send to drop it onto the stick.",
-     "shot": "booth-size"
+     "notes": "WHEN: when the first few pupils finish the game against Crusher. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: computers store each sample in bits. A bit is a 0 or a 1. With more bits, there are more lines to choose from. Point to each thing first. Then read its label aloud.\n\nALSO SAY: Crusher plays too. Try to last longer than he does. When you catch enough dots, you get one more bit and the number of lines doubles. More lines means they are closer together, so it gets harder.\n\nASK: do you have to touch the dot? The answer is no. You have to be on the line that is nearest to it.\n\nTHEN: tell pupils to click Carry on.\n\nDo not say what bit depth tells you, because an end question asks about it."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Squeeze, then the Live show",
-     "bullets": [
-      "Compression makes a file smaller.",
-      "An MP3 is a compressed sound file.",
-      "Which sounds could you throw away without anyone noticing?"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Next: File size",
+     "sub": "Each song takes up space on the memory stick. A bigger file is a bigger block.",
+     "show": [
+      {
+       "labels": "open-stick",
+       "up": [
+        [
+         "The song",
+         "It waits here until you send it.",
+         "song"
+        ],
+        [
+         "About this song",
+         "The last number is how big the file is.",
+         "info",
+         1.3
+        ]
+       ],
+       "down": [
+        [
+         "The memory stick",
+         "Fit in as many songs as you can.",
+         "stick"
+        ],
+        [
+         "The buttons",
+         "Move the song up or down, or halve it if it is too tall. Then click Send.",
+         "keys",
+         1.4
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Stack the stick.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: in Squeeze, click every sound no ear can hear. Do it before the Squeezer, a made-up rival, takes it. Leave the sounds people can hear. Three wrong clicks spoil your track. In the live show, the line on your screen shows how much sound the internet can carry. When it is about to drop, choose fewer samples, fewer bits or Mono. Your stream then stays under the line.",
-     "shot": "booth-squeeze"
+     "notes": "WHEN: when the first few pupils finish Bits. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: this one is a packing game. Point to each thing first. Then read its label aloud.\n\nTHEN SAY: a full-size song earns five stars. If it is too tall for a space, there are two buttons. One halves the samples a second. The other halves the bits. The song gets smaller, but it does not sound as good, so it earns fewer stars.\n\nASK: when should you halve a song? The answer is only when it does not fit. Every time you halve it, you lose stars.\n\nTHEN: tell pupils to click Carry on.\n\nDo not say what halving the sample rate does to the size of the file, because an end question asks about it."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Next: Squeeze",
+     "sub": "People cannot hear every sound. If you throw away the ones they miss, the file gets smaller.",
+     "show": [
+      {
+       "labels": "open-sq",
+       "up": [
+        [
+         "Your job now",
+         "Look here first.",
+         "job"
+        ],
+        [
+         "The scores",
+         "See how much you and the Squeezer have thrown away.",
+         "hud",
+         1.3,
+         [
+          1200,
+          1200,
+          165
+         ]
+        ]
+       ],
+       "down": [
+        [
+         "The rule",
+         "It tells you which sounds people can hear.",
+         "rule",
+         1.2
+        ],
+        [
+         "The sounds",
+         "They slide across. Click one to throw it away.",
+         "lane",
+         1,
+         [
+          1110,
+          1110,
+          445
+         ]
+        ],
+        [
+         "Your file",
+         "Every sound you leave alone ends up in here.",
+         "file",
+         0.8,
+         "edge"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils finish File size. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: the Squeezer is another made-up rival. It is racing you to throw away the same sounds. Point to each thing first. Then read its label aloud.\n\nASK: people hear sounds from 20 Hz to 20,000 Hz. On this slide, which sounds can nobody hear? The answers are the Rumble at 14 Hz, which is too low, and the Whistle at 22,500 Hz, which is too high.\n\nTHEN SAY: do not click a sound that people can hear. If three listeners notice, you lose.\n\nALSO SAY: later there is a second rule, about a quiet sound beside a loud one. The screen explains it when you get there.\n\nTHEN: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Live show: three things to look for",
+     "sub": "Your music goes over the internet to 100 people. Keep as many of them as you can.",
+     "show": [
+      {
+       "labels": "open-live",
+       "up": [
+        [
+         "Line and Your stream",
+         "The line is how much the internet can carry. Your stream is how much you are sending.",
+         "line",
+         1.5
+        ],
+        [
+         "Your controls",
+         "Smaller numbers make your stream smaller, but the sound gets worse.",
+         "cuts",
+         1.2
+        ]
+       ],
+       "down": [
+        [
+         "Your listeners",
+         "Each dot is one person. The key below them tells you how they feel.",
+         "crowd"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils finish Squeeze. This takes two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: this last game uses everything you have learned. Point to each thing first. Then read its label aloud.\n\nASK: look at the two numbers on the bars. The line can carry 12 KB a second. Your stream is 48 KB a second. What is wrong? The answer is that the stream is bigger than the line, so the music stutters and people leave.\n\nASK: what should this pupil do? The answer is to click smaller numbers until the stream fits the line.\n\nTHEN SAY: when the line rises again, click bigger numbers so that the music sounds better. Some listeners leave if the sound is poor.\n\nALSO SAY: the screen tells you when the line is about to change. It also shows a score to beat, which is 64 listeners.\n\nALSO SAY: one of your controls is Stereo or Mono. Stereo sends two sounds, one for the left ear and one for the right. Mono sends only one, so the stream is smaller.\n\nTHEN: tell pupils to click Carry on."
     }
    ]
   },
@@ -139,11 +514,11 @@
      "heading": "Before the bell",
      "sub": "See you in a fortnight.",
      "bullets": [
-      "Click Go to the end questions now. It is at the top of the screen.",
+      "Click **Go to the end questions**. It is at the top of the screen.",
       "Answer the five questions. Then say how it went and if you enjoyed it.",
       "Everything you did is saved."
      ],
-     "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved. If you have no button yet, play on.\n\nTHEN: once the class has finished the questions, ask one pupil what the sample rate is. Ask another what happens to the file when each sample gets more bits."
+     "notes": "WHEN: six minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of something. It is saved. If you do not have the button yet, play on.\n\nTHEN: when the class has finished the questions, ask one pupil what the sample rate is. The answer is how many samples are taken each second. Ask another pupil what happens to the file when each sample gets more bits. The answer is that the file gets bigger."
     }
    ]
   }

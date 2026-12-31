@@ -36,6 +36,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 const fs = require('fs');
+const scene = require('../slides-deck/scene-layout.js');   /* the opening slides (kind 'scene') */
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -97,6 +98,7 @@ function judgeMarkup(lesson, n, s, out) {
   const strings = [];
   ['heading', 'sub', 'kicker', 'beacon'].forEach(k => { if (s[k]) strings.push([k, String(s[k])]); });
   (s.bullets || []).forEach((b, i) => strings.push(['bullet ' + (i + 1), String(b)]));
+  if (s.kind === 'scene') scene.words(s).forEach(w => strings.push(['words', String(w)]));
   for (const [where, str] of strings) {
     const stars = (str.match(/\*\*/g) || []).length;
     if (stars % 2 !== 0) {
@@ -283,6 +285,14 @@ function judge(deckId, n, s, out) {
   }
 }
 
+/* An opening slide is laid out by scene-layout.js, the same file the builder draws from. It measures every word and
+   picture and names what does not fit, so its own list of faults is the judgement. */
+function judgeScene(deckId, n, s, theme, sizes, out) {
+  const faults = [];
+  scene(theme, sizes, faults)(s);
+  faults.forEach(f => out.push(deckId + ' slide ' + String(n).padStart(2, '0') + ' (' + f + ')'));
+}
+
 /* ─────────────────── every packed deck ─────────────────── */
 let slides = 0, decks = 0;
 const years = fs.existsSync(CONTENT) ? fs.readdirSync(CONTENT).filter(f => /^j\d$/.test(f)) : [];
@@ -305,6 +315,7 @@ for (const year of years) {
     let n = 0;
     for (const sec of d.sections || []) for (const s of sec.slides || []) {
       n++; slides++;
+      if (s.kind === 'scene') { judgeScene(d.lesson, n, s, d.theme, scene.sizes({ shots: man }), fails); judgeMarkup(d.lesson, n, s, fails); continue; }
       judge(d.lesson, n, s, fails);
       judgeShotSizes(d.lesson, n, s, sizeOf);
       judgeMarkup(d.lesson, n, s, fails);
@@ -383,6 +394,26 @@ if (fs.existsSync(BUILDER)) {
       'above the sign-off — the exact fault found on Lesson 3.');
   } else {
     notes.push('control: a closer that would print over its own sign-off was REJECTED');
+  }
+
+  /* the opening slides: too many words, a missing picture and a label on nothing must fail; a plain one must pass */
+  {
+    const theme = { id: 'x', ground: '#FFE9D6', panel: '#FFFDF8', accent: '#B83D0B', text: '#1B2A41', dim: '#4E5A6B', body: 'Nunito', display: 'Nunito' };
+    const sizes = { pic: { w: 1200, h: 500, marks: { door: [100, 100, 200, 100], floor: [100, 350, 200, 100] } } };
+    const run = show => { const out = []; judgeScene('CONTROL', 1, { kind: 'scene', kicker: 'BEFORE YOU START', heading: 'A control', sub: 'One line.', show }, theme, sizes, out); return out; };
+    const long = 'A row with far more words in it than any class could read from the back of a room. '.repeat(4).trim();
+    const must = [['ten long rows', [{ rows: Array.from({ length: 10 }, () => ['Label', long]) }]],
+      ['a picture that does not exist', [{ labels: 'nothing', up: [['A', 'b', 'door']] }]],
+      ['a label that points at nothing', [{ labels: 'pic', up: [['A', 'b', 'window']] }]],
+      ['a line that runs across another labelled thing', [{ labels: 'pic', up: [['The floor', 'Walk on it.', 'floor']], down: [['The door', 'Click it.', 'door']] }]],
+      ['a line that misses the thing it names', [{ labels: 'pic', up: [['The door', 'Click it.', 'door', 1, [200, 900, 400]]] }]]];
+    for (const [what, show] of must) {
+      if (run(show).length) notes.push('control: an opening slide with ' + what + ' was REJECTED');
+      else fails.push('CONTROL FAILED: an opening slide with ' + what + ' was accepted');
+    }
+    const ok = run([{ labels: 'pic', up: [['The door', 'Click it to go in.', 'door']] }]);
+    if (ok.length) fails.push('CONTROL FAILED: an ordinary opening slide was rejected: ' + ok[0]);
+    else notes.push('control: an ordinary opening slide PASSES (the over-tightening guard)');
   }
 
   const planted3 = [];

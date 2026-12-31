@@ -48,6 +48,258 @@
    "chunkHash": "cd89283dfbeb",
    "contentVersion": "2026-12-31c",
    "px": "1022x510"
+  },
+  "open-hook": {
+   "name": "open-hook",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hook",
+   "textSnippet": "Your job now: Click Stop the clip just before the bar is full.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions Pause Your job now: Click Stop the clip just before the bar is full. Stuck? Show me CASE 1 OF 3: THE VOICE CLIP Conor plays Maeve's voice to an AI app. They are classmates. The app can copy a voice. HOW LONG DARE YOU LET IT LISTEN? Stop the clip MAEVE'S VOICE MESSAGE 1.6 seconds WHAT THE AI HAS HEARD",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x566",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     36,
+     82,
+     817,
+     39
+    ],
+    "help": [
+     1338,
+     68,
+     276,
+     66
+    ],
+    "wave": [
+     915,
+     218,
+     672,
+     148
+    ],
+    "meter": [
+     915,
+     506,
+     672,
+     43
+    ],
+    "stop": [
+     26,
+     383,
+     251,
+     76
+    ]
+   }
+  },
+  "open-claim": {
+   "name": "open-claim",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "c1x",
+   "textSnippet": "Your job now: Click the evidence that tests his claim.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions Minutes of the lesson left: 60 Pause Your job now: Click the evidence that tests his claim. Stuck? Show me CLAIM 1 OF 6 CONOR SAYS Maeve knew. I asked her first. Your evidence A company test Maeve's page A survey That evening Under the clip The messages Right first time: you win the round. If not, Conor wins it. YOUR SCALE Win more rounds than Conor: 2 extra points. Fine Harmful Your scale is level.",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x578",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     33,
+     122,
+     667,
+     36
+    ],
+    "claim": [
+     24,
+     220,
+     835,
+     89
+    ],
+    "cards": [
+     24,
+     365,
+     837,
+     155
+    ],
+    "scale": [
+     888,
+     186,
+     728,
+     285
+    ]
+   }
+  },
+  "open-study": {
+   "name": "open-study",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "c2study",
+   "textSnippet": "Your job now: Click what you predict.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions Minutes of the lesson left: 60 Pause Your job now: Click what you predict. Stuck? Show me A REAL STUDY, 1 OF 3 Some pupils practised maths with an AI chatbot. The rest had no chatbot. On practice questions, how did the chatbot pupils do? Better than the rest About the same Worse than the rest The rest ? Chatbot pupils, practice",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-31d",
+   "px": "1155x484",
+   "by": "opening-shots"
+  },
+  "open-term": {
+   "name": "open-term",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "c2term",
+   "textSnippet": "Your job now: Choose your settings. Then click Run the term.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions Minutes of the lesson left: 60 Pause Your job now: Choose your settings. Then click Run the term. Stuck? Show me Run the helper for one term. The AI helper Switched on Switched off Rules for the helper Switch it off for some homework Make the AI answer faster Show the teacher what the AI wrote Hints only, never full answers The school allows two rules. Run the term MS DEVLIN I ran this term too. Only 2 of my 4 results were good. Beat that, judge.",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x537",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     33,
+     122,
+     774,
+     36
+    ],
+    "onoff": [
+     24,
+     262,
+     837,
+     37
+    ],
+    "rules": [
+     24,
+     343,
+     837,
+     83
+    ],
+    "run": [
+     24,
+     471,
+     203,
+     51
+    ],
+    "devlin": [
+     915,
+     201,
+     674,
+     107
+    ]
+   }
+  },
+  "open-p2": {
+   "name": "open-p2",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "c2term",
+   "textSnippet": "Your job now: Choose your settings. Then click Run the term.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions Minutes of the lesson left: 60 Pause Your job now: Choose your settings. Then click Run the term. Stuck? Show me Run the helper for one term. The AI helper Switched on Switched off Rules for the helper Switch it off for some homework Make the AI answer faster Show the teacher what the AI wrote Hints only, never full answers The school allows two rules. Run the term MS DEVLIN I ran this term too. Only 2 of my 4 results were good. Beat that, judge.",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-31d",
+   "px": "1155x142",
+   "by": "opening-shots"
+  },
+  "open-hl": {
+   "name": "open-hl",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "c3hl",
+   "textSnippet": "Your job now: Click Higher or Lower.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions Minutes of the lesson left: 60 Pause Your job now: Click Higher or Lower. Stuck? Show me HIGHER OR LOWER, 1 OF 5 Data centres used about 1.5% of the world's electricity in 2024. By 2030, will that share be higher or lower? Higher Lower Share of electricity used by data centres about 1.5% The world, 2024 ? The world, 2030",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-31d",
+   "px": "1155x270",
+   "by": "opening-shots"
+  },
+  "open-vote": {
+   "name": "open-vote",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "c3vote",
+   "textSnippet": "Your job now: Click your vote.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions Minutes of the lesson left: 60 Pause Your job now: Click your vote. Stuck? Show me Case 3: a company wants a data centre for AI beside a town. YOU ARE THE TOWN COUNCIL. YOU DECIDE WHAT GETS BUILT. The company says the data centre will bring 120 jobs. How do you vote? Let them build Build, with one condition Refuse",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-31d",
+   "px": "1568x176",
+   "by": "opening-shots"
+  },
+  "open-fakes": {
+   "name": "open-fakes",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "c3why",
+   "textSnippet": "Your job now: Throw out the cards that are not evidence.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions Minutes of the lesson left: 60 Pause Your job now: Throw out the cards that are not evidence. Stuck? Show me Your verdict: Needs safeguards. MS DEVLIN I slipped three fakes into your evidence. Throw them out, judge. Which cards are fakes? A fake is just an opinion, or it would change nothing. Five drops Google measured one typed question to its AI. It used 0.24 watt-hours of electricity and five drops of water. Ireland In Ireland, data centres used 22% of the electricity in 2024. In 2015 it was 5%. Bad for the planet AI is bad for the planet. Cooling without water A survey covered 73 data centres in England. About half used cooling that needs no water. Green paint The building will be painted green. Water each day A large data centre can use up to 19 million litres of water daily.",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-31d",
+   "px": "1568x134",
+   "by": "opening-shots"
+  },
+  "open-appeal": {
+   "name": "open-appeal",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "ap1",
+   "textSnippet": "Your job now: Is Ms Devlin right about your evidence? You rule.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions Minutes of the lesson left: 60 Pause Your job now: Is Ms Devlin right about your evidence? You rule. Stuck? Show me THE APPEAL: RULING 1 OF 3 CASE 1: THE VOICE CLIP YOUR VERDICT NEEDS SAFEGUARDS YOUR EVIDENCE He called it fake Conor wrote \"obviously fake\" under the clip. MS DEVLIN Objection! What has that to do with this case? Overruled! She is wrong. Sustained. She is right.",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x467",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     33,
+     122,
+     799,
+     36
+    ],
+    "ruling": [
+     24,
+     220,
+     837,
+     236
+    ],
+    "obj": [
+     888,
+     220,
+     728,
+     93
+    ],
+    "over": [
+     888,
+     325,
+     728,
+     56
+    ],
+    "sus": [
+     888,
+     390,
+     728,
+     62
+    ]
+   }
+  },
+  "open-p3": {
+   "name": "open-p3",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "c2why",
+   "textSnippet": "Your job now: Rest on this evidence, or pass it.",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions Minutes of the lesson left: 60 Pause Your job now: Rest on this evidence, or pass it. Stuck? Show me Your verdict: Needs safeguards. EVIDENCE 1 OF 6 It is cheating AI homework tools are cheating. Rest my ruling on this Pass MS DEVLIN Pass, and it is gone. Choose well, judge.",
+   "chunkHash": "cd89283dfbeb",
+   "contentVersion": "2026-12-31d",
+   "px": "834x106",
+   "by": "opening-shots"
   }
  }
 }

@@ -399,7 +399,11 @@ const LEXICON = [
     why: 'DFM 266 (26 Aug 2026): str( ) does NOT change what a number looks like — his find is that ' +
          '`Score: 2` prints with the 2 still looking like a 2, so the claim contradicts her own screen (35)',
     fix: 'say what it LETS HER DO: "str( ) wraps the number so the + can join it onto words"' },
-  { rx: /\b(Mr|Mrs|Miss|Ms|Sir|Madam)\s+[A-Z][a-z]{2,}\b/,
+  /* ONE NAME IS NOT A MEMBER OF STAFF (31 Dec 2026): Ms Devlin is the appeal
+     lawyer in the J3 Lesson 9 story, and pupils meet her by that name on their own
+     screens. Only that name is let through; every other title and surname is
+     still caught, and both directions are controls below. */
+  { rx: /\b(Mr|Mrs|Miss|Ms|Sir|Madam)\s+(?!Devlin\b)[A-Z][a-z]{2,}\b/,
     allow: /\b(Miss|Mr|Mrs|Ms)\s+(three|two|one|four|five|a\b)/i,
     why: 'DFM 260 (25 Aug 2026): an INVENTED MEMBER OF STAFF. His words: "Who on earth is Mr Boyle? ' +
          'Why doesn\'t it just say the teacher?" No pupil-facing text invents a teacher.',
@@ -1964,7 +1968,7 @@ function deckLedgerCheck(deckStrings, ledger) {
   const out = [];
   const byPath = ledger.entries || {};
   deckStrings.forEach(s => {
-    if (s.register === 'teacher') return;
+    if (s.register === 'teacher' || s.partOfSlide) return;
     const e = byPath[s.path];
     if (!e) {
       out.push('UNREVIEWED DECK TEXT: ' + s.path + ' — no read-aloud record. This goes on a ' +
@@ -2673,6 +2677,10 @@ function runControls() {
   /* the invented staff name, his DFM 260 exhibit, both ways */
   control(lexiconCheck('Put her hand up and tell Mr Boyle straight away').length >= 1,
     'HIS DFM 260 EXHIBIT is caught: "Mr Boyle" is an invented member of staff');
+  control(lexiconCheck('Ms Devlin asks the other judges to look again.').length === 0,
+    'Ms Devlin, the lawyer in the J3 Lesson 9 story, is not read as a member of staff');
+  control(lexiconCheck('Ms Devlin says to go and ask Mr Boyle.').length >= 1,
+    'and an invented teacher in the SAME sentence as Ms Devlin is still caught');
   ['Mrs Boyle asked her to move it.', 'Miss Doherty marks the work.', 'Ms Kelly is at the front.']
     .forEach(t => control(lexiconCheck(t).length >= 1, 'and so is "' + t.split(' ').slice(0, 2).join(' ') + '"'));
   control(lexiconCheck('Miss three and the game is over — if you build it that way.').length === 0,
@@ -2929,6 +2937,10 @@ function runControls() {
   control(deckLedgerCheck(deckStr('p'), { entries: { p: { sha1: sha1(theSlip),
     grandfathered: 'locked' } } }).some(p => /^NO GRANDFATHERING ON SLIDES/.test(p)),
     'and a bulk provenance stamp cannot stand in for a slide judgement');
+  control(deckLedgerCheck([{ path: 'w', text: 'One slide', year: 'j1', register: 'slide' }], { entries: {} }).length === 1,
+    'an opening slide with no judgement of the whole slide is refused');
+  control(deckLedgerCheck([{ path: 'w', text: 'One line', year: 'j1', register: 'pupil', partOfSlide: true }], { entries: {} }).length === 0,
+    'and one line of it is not asked for a judgement of its own');
   control(deckLedgerCheck([{ path: 'n', text: theSlip, year: 'j1', register: 'teacher' }],
     { entries: {} }).length === 0,
     'while speaker notes are not demanded — they are prose to an adult (138.3)');
@@ -2970,6 +2982,7 @@ function runControls() {
    Slide text lives in content-src/<year>/decks/*.deck.json so that it is packed
    like all content and read by this gate. Projected text is judged as the
    pupil's own register; speaker notes as the teacher's. */
+const sceneWords = require('../slides-deck/scene-layout.js').words;
 function collectDeckStrings() {
   const out = [], errs = [];
   const years = fs.existsSync(SRC)
@@ -2983,15 +2996,26 @@ function collectDeckStrings() {
       catch (e) { errs.push(f + ': unreadable — ' + e.message); return; }
       const deckId = d.lesson || f.replace(/\.deck\.json$/, '');
       const locked = LOCKED.has(deckId);
-      const push = (p, s, register) => {
+      const push = (p, s, register, partOfSlide) => {
         if (typeof s === 'string' && s.trim()) {
           out.push({ path: deckId + '.deck › ' + p, text: s, year: d.year || y,
-            deck: deckId, locked: locked, register: register || 'pupil' });
+            deck: deckId, locked: locked, register: register || 'pupil', partOfSlide: !!partOfSlide });
         }
       };
       (d.sections || []).forEach((sec, si) => {
         (sec.slides || []).forEach((sl, li) => {
           const at = 's' + (si + 1) + '.' + (li + 1) + (sl.kind ? ':' + sl.kind : '');
+          /* AN OPENING SLIDE (kind 'scene', 31 Dec 2026) is labels, pictures and
+             short lines that only make sense together. Every line still meets the
+             mechanical checks on its own; the read-aloud judgement is made once,
+             on the WHOLE slide, because that is how the class reads it. */
+          if (sl.kind === 'scene') {
+            const words = sceneWords(sl);
+            words.forEach((w, wi) => push(at + ' › words[' + wi + ']', w, 'pupil', true));
+            push(at + ' › whole slide', words.join('\n'), 'slide');
+            push(at + ' › notes', sl.notes, 'teacher');
+            return;
+          }
           push(at + ' › heading', sl.heading);
           push(at + ' › kicker', sl.kicker);
           push(at + ' › sub', sl.sub);
@@ -3163,7 +3187,7 @@ function main() {
   decks.forEach(s => {
     const bucket = s.locked ? deckLocked : deckProblems;
     const plain = unbold(s.text);
-    const checks = s.register === 'teacher'
+    const checks = s.register === 'slide' ? [] : s.register === 'teacher'
       ? [].concat(lexiconCheck(plain))
       : [].concat(lengthCheck(plain, readerFor(s.year)), dashChainCheck(plain),
           inlineSequenceCheck(plain), arrowChainCheck(plain), lexiconCheck(plain));
