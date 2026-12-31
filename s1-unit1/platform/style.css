@@ -297,6 +297,7 @@ button.link{background:none;border:0;padding:0;font:inherit;font-size:14px;color
   .erow{grid-template-columns:minmax(0,1fr);padding:12px 6px}
   .actframe{height:calc(100vh - 210px);min-height:420px}
   .slide,.snav,.smore,.sbar2,.spick{width:100%}
+  .smore{min-height:2.9em}
   .sgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
   .slides.big .slide,.slides.big .snav,.slides.big .smore,.slides.big .sbar2{width:min(100%,calc((100vh - 150px)*16/9))}
   .hb.cr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}

@@ -1,4 +1,4 @@
 url: https://script.google.com/a/macros/c2ken.net/s/AKfycbxI4chI8MnTziXAC3Y-QaMsguiP7nErsAb7JpkOhBNo3s8aMojYPMlCmTgoJ2qhdt6C7w/exec
-token: s1u1-edab51f80e-4d1a54c7
-version: 26
-seen: 31 Dec 2026 19:47, owner's browser (foot of the /exec?build page)
+token: s1u1-edab51f80e-dec18dab
+version: 27
+seen: 31 Dec 2026 20:06, owner's browser (foot of the /exec?build page)

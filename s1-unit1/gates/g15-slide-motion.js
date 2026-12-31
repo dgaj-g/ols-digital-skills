@@ -118,6 +118,12 @@ async function walk(pg, d, n, js, k, sz, shot) { const bad = [], end = Math.max(
     const d = moving[0], goes = (n, k) => TL[d.id + n].layers.some((l) => l.fx.some((e) => e.c === k && e.k === 'move')), n = d.moves.find((x) => [1, 2, 3, 4, 5].some((k) => goes(x, k))), js = TL[d.id + n], k1 = [1, 2, 3, 4, 5].find((k) => goes(n, k)), pic = (k) => pad(n) + (k < js.clicks ? '-' + k : '') + '.webp';
     const to = async (pg) => { await jump(pg, n); await pg.waitForNetworkIdle({ idleTime: 200, timeout: 15000 }).catch(() => {}); await wait(150); for (let k = 1; k < k1; k++) { await click(pg, 'snext'); await still(pg); } };
     await Promise.all([
+      // on a phone the line under the slide needs two lines while it moves: the buttons below must not jump when it changes
+      (async () => { for (const w of [390, 360, 320]) { const pg = await open(br, H, d, w, 844); const nextAt = () => pg.evaluate(() => { const r = document.getElementById('snext').getBoundingClientRect(); return Math.round(r.top + scrollY); });
+        const jumps = async () => { await to(pg); const p0 = await nextAt(); await click(pg, 'snext'); await wait(300); const v = await pg.evaluate(LOOK), p1 = await nextAt(); await still(pg); const p2 = await nextAt(); return { on: v.on, at: [p0, p1, p2], moved: Math.max(p0, p1, p2) - Math.min(p0, p1, p2) }; };
+        const a = await jumps(); check('at ' + w + ' wide Next stays where it is before, during and after a movement', a.on && a.moved <= 1, JSON.stringify(a));
+        if (w === 390) { await pg.addStyleTag({ content: '.smore{min-height:1.45em!important}' }); const c = await jumps(); check('CONTROL with room for one line only, the jump is caught', c.moved > 1, JSON.stringify(c)); }
+        await pg.close(); } })(),
       (async () => { const pg = await open(br, H, d, 1280, 800); await to(pg); await click(pg, 'snext'); await wait(500); const a = await pg.evaluate(LOOK); check('while it moves she is told Next jumps to the end', a.on && a.more === L.slideWatch, JSON.stringify(a));
         await click(pg, 'snext'); const ok = await still(pg, 1500), b = await pg.evaluate(LOOK); check('Next in the middle jumps to the end of that part and stays on the slide', ok && b.src === pic(k1), JSON.stringify(b));
         check('"' + L.slideAgain + '" is then there to press and its words fit', b.again && !b.againOff && b.againText === L.slideAgain && b.fit, JSON.stringify(b));
