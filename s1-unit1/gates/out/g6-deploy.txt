@@ -1,6 +1,6 @@
-G6 deploy log + token · 2026-12-31T19:47:13.749Z
+G6 deploy log + token · 2026-12-31T20:13:36.919Z
 PASS DEPLOY_LOG rows, served token, Code.gs header and the live /exec token agree
-INFO newest row: | 31 Dec 2026 19:46 | 26 | edab51f80e-4d1a54c7 | v26 S1 Unit 1 edab51f80e-4d1a54c7 slide viewer plays the movement | The slide viewer plays the movement from th
+INFO newest row: | 31 Dec 2026 20:12 | 28 | edab51f80e-b803cfa8 | v28 S1 Unit 1 edab51f80e-b803cfa8 | On a phone, Previous and Next stay still while a slide is moving. Token see
 PASS CONTROL newest row names another build: fails
 PASS CONTROL seen token from another build: fails
 GREEN · 3 pass · 0 fail
