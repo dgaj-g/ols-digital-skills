@@ -8,7 +8,9 @@ exports each variant to PDF, and page i of variant k becomes the picture NN-k.we
 NN.webp stays the finished slide.
 
   python3 deck_steps.py map <deck.pptx>                 -> {"10": 3, ...}  (shown-slide number: clicks)
-  python3 deck_steps.py info <deck.pptx>                -> {"n": shown slides, "all": all slides, "steps": the map}
+  python3 deck_steps.py info <deck.pptx>                -> {"n": shown slides, "all": all slides, "steps": the map, "moves": moving slides}
+  python3 deck_steps.py moves <deck.pptx>               -> the slides on which something travels or leaves (v26)
+  python3 deck_steps.py still <deck.pptx>               -> the map without the moving slides
   python3 deck_steps.py variant <deck.pptx> <k> <out>   -> writes the variant deck for k clicks
   python3 deck_steps.py boxes <deck.pptx>               -> where each animated part sits, per slide and click
   python3 deck_steps.py show <deck.pptx> <slide>        -> what appears on each click of one slide (for checking)
@@ -18,6 +20,7 @@ Rules (the gate G9 re-derives the map with this same reader):
   * The main sequence only. A group that starts by itself at the start of the slide is part of the first picture; a
     group that starts by itself later joins the click before it. Click triggers (interactive sequences) and exit
     effects make the tool stop with an error, so a deck that needs them is never shown wrongly.
+  * A slide on which something travels or leaves is a MOVING slide (v26): deck_motion.py makes its pictures and timeline.
   * A whole shape (or group, picture, table, ink) that appears later is hidden (cNvPr hidden="1", in both copies when the
     part is inside mc:AlternateContent); a paragraph that appears
     later has its text made invisible and its bullet removed, so nothing else on the slide moves.
@@ -163,8 +166,10 @@ def deck_boxes(path):
     z = zipfile.ZipFile(path)
     sz = etree.fromstring(z.read('ppt/presentation.xml')).find('p:sldSz', NS)
     SW, SH = int(sz.get('cx')), int(sz.get('cy'))
-    out = {}
+    out, mv = {}, moving(path)
     for i, (part, root) in enumerate(shown_slide_parts(z), 1):
+        if i in mv:
+            continue
         c, appear = slide_steps(root)
         if not c:
             continue
@@ -188,10 +193,21 @@ def deck_boxes(path):
     return out
 
 
+def moving(path):
+    """{slide: clicks} for the slides on which something travels or leaves (v26). Their pictures and their timelines come from
+    deck_motion.py, so this tool only counts their clicks; gate G15 checks them."""
+    import deck_motion
+    z = zipfile.ZipFile(path)
+    return {n: max(e['c'] for l in deck_motion.layers(r) for e in l['fx']) for n, (_f, r) in deck_motion.find(z).items()}
+
+
 def deck_map(path):
     z = zipfile.ZipFile(path)
-    m = {}
+    m, mv = {}, moving(path)
     for i, (part, root) in enumerate(shown_slide_parts(z), 1):
+        if i in mv:
+            m[str(i)] = mv[i]
+            continue
         c, _ = slide_steps(root, '%s slide %d' % (path, i))
         if c:
             m[str(i)] = c
@@ -257,8 +273,10 @@ def hide_after(root, appear, k, where=''):
 
 def write_variant(path, k, out):
     zin = zipfile.ZipFile(path)
-    changed = {}
+    changed, mv = {}, moving(path)
     for i, (part, root) in enumerate(shown_slide_parts(zin), 1):
+        if i in mv:
+            continue
         where = '%s slide %d' % (path, i)
         c, appear = slide_steps(root, where)
         if c > k:
@@ -280,7 +298,12 @@ if __name__ == '__main__':
     elif cmd == 'info':
         z = zipfile.ZipFile(sys.argv[2])
         total = len(etree.fromstring(z.read('ppt/presentation.xml')).findall('.//p:sldIdLst/p:sldId', NS))
-        print(json.dumps({'n': len(shown_slide_parts(z)), 'all': total, 'steps': deck_map(sys.argv[2])}))
+        print(json.dumps({'n': len(shown_slide_parts(z)), 'all': total, 'steps': deck_map(sys.argv[2]), 'moves': sorted(moving(sys.argv[2]))}))
+    elif cmd == 'moves':
+        print(' '.join(str(n) for n in sorted(moving(sys.argv[2]))))
+    elif cmd == 'still':  # the slides whose clicks only bring parts in
+        mv = moving(sys.argv[2])
+        print(json.dumps({n: c for n, c in deck_map(sys.argv[2]).items() if int(n) not in mv}))
     elif cmd == 'variant':
         ch = write_variant(sys.argv[2], int(sys.argv[3]), sys.argv[4])
         print('variant', sys.argv[3], 'slides changed', len(ch))

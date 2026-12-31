@@ -6,14 +6,25 @@
 # slide: PowerPoint sometimes breaks a borderline line of text differently on one export, so any state where something
 # outside the parts still to come has moved is exported again (up to 8 times). A state still moved after that (PowerPoint
 # sets a title a touch tighter in one export, every time) is rebuilt from the finished slide outside the parts still to
-# come by step_patch.js, then checked again. Needs PowerPoint, pdftoppm, cwebp, node.
+# come by step_patch.js, then checked again. Slides with movement are made by deck_motion.py instead (v26). Needs PowerPoint, pdftoppm, cwebp, node.
 set -e
 id=$1; src=$2
 TOOLS=${0:A:h}
 WORK="${S1U1_DESIGN:-/Users/damiengartland/Desktop/Claude Work/S1 Unit 1 Platform}/steps_work/$id"
 OUT=${S1_REPO:-$HOME/Sites/s1-wt-platform}/s1_platform/decks/$id
 mkdir -p "$WORK" "$OUT"
-map=$(python3 $TOOLS/deck_steps.py map "$src")
+# one document per turn: other windows on this Mac use Word and PowerPoint too
+TURN="$HOME/Desktop/Claude Work/word_turn.sh"; turn() { if [[ -f "$TURN" ]]; then zsh "$TURN" "$@"; else "$@"; fi }
+# slides on which something travels (v26): their pictures come from see-through layers, not from a deck per click
+moves=$(python3 $TOOLS/deck_steps.py moves "$src")
+if [[ -n "$moves" ]]; then
+  layers="$WORK/$id-layers-$$"
+  python3 $TOOLS/deck_motion.py pages "$src" "$layers.pptx"
+  turn python3 $TOOLS/pptx_pdf.py "$layers.pptx" "$layers.pdf"
+  python3 $TOOLS/deck_motion.py cut "$src" "$layers.pdf" "$OUT"
+  echo "ok $id moving slides $moves"
+fi
+map=$(python3 $TOOLS/deck_steps.py still "$src")
 max=$(python3 -c "import json,sys; m=json.loads(sys.argv[1]); print(max(m.values()) if m else 0)" "$map")
 [[ $max -eq 0 ]] && { echo "ok $id no clicks"; exit 0; }
 
@@ -21,7 +32,7 @@ export_pdf() {  # <k>  -> $WORK/$id-s<k>.pdf
   local k=$1 v="$WORK/$id-s$1.pptx"; local base="${v:t}"; local stem="${base:r}"; local tmp="$WORK/~\$$stem.pdf"
   if [[ $k == F ]]; then cp "$src" "$v"; else [[ -f "$v" ]] || python3 $TOOLS/deck_steps.py variant "$src" $k "$v" >/dev/null; fi
   rm -f "$tmp" "$WORK/$stem.pdf"
-  osascript <<OSA
+  turn osascript <<OSA
 with timeout of 900 seconds
 tell application "Microsoft PowerPoint"
   open POSIX file "$v"

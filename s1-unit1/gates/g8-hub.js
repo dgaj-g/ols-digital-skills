@@ -99,7 +99,7 @@ const SIZES = [[1280, 800], [1024, 768], [768, 1024], [390, 844]];
   try { fs.unlinkSync(STORE); } catch (e) {}
   const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.woff2': 'font/woff2' };
   const stat = http.createServer((req, rs) => { const u = decodeURIComponent(new URL(req.url, ACT).pathname); const f = path.normalize(path.join(REPO, u)); if (!f.startsWith(REPO)) { rs.writeHead(403); return rs.end(); }
-    fs.readFile(f, (e, b) => { if (e) { rs.writeHead(404); return rs.end('not found'); } rs.writeHead(200, { 'content-type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream' }); rs.end(b); }); }).listen(SPORT);
+    fs.readFile(f, (e, b) => { if (e) { rs.writeHead(404); return rs.end('not found'); } rs.writeHead(200, { 'content-type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream', 'access-control-allow-origin': '*' }); rs.end(b); }); }).listen(SPORT);
   const CAT = path.join(DESIGN, 'gates', 'g8-catalogue'); // the built files plus the gate-only test entries
   fs.writeFileSync(CAT + '.gs', TC.addToSource(fs.readFileSync(path.join(DESIGN, 'deploy', 'Code.gs'), 'utf8')));
   fs.writeFileSync(CAT + '.html', TC.addToSource(fs.readFileSync(path.join(ROOT, 'server', 'Index.html'), 'utf8')));
