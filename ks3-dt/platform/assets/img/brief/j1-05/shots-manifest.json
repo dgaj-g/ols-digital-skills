@@ -66,6 +66,18 @@
    "says": "Ship your game — the same save-to-Drive routine as every build this term",
    "contentVersion": "2026-12-31d",
    "chunkHash": "4b6e5db34d36"
+  },
+  "09-exit.jpg": {
+   "name": "09-exit.jpg",
+   "chunkId": "exit",
+   "textSnippet": "In an if/else block, what happens when the answer to its question is false (no)?",
+   "contentAnchor": "In an if/else block, what happens when the answer to its question is false (no)?",
+   "says": "an exit-check question, verdict held back until the report is filed",
+   "contentVersion": "2026-12-31d",
+   "chunkHash": "83e7be2c0781"
   }
+ },
+ "reused": {
+  "j1-05/07-press-lens.jpg": "the Press Night teacher lens, unchanged this round"
  }
 }
