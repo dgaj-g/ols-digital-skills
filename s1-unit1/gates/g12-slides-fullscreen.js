@@ -18,9 +18,9 @@ const REPO = process.env.S1_REPO || '/Users/damiengartland/Sites/s1-wt-platform'
 const puppeteer = require(path.join(execSync('npm root -g').toString().trim(), 'puppeteer'));
 const S1L = require(path.join(ROOT, 'platform', 'lessons.js')), L = S1L.S;
 const PORT = +(process.env.G12_PORT || 8787), SPORT = PORT + 1, BASE = 'http://localhost:' + PORT, ACT = 'http://localhost:' + SPORT + '/';
-const OWNER = 'dgartland021@c2ken.net', P = 'pupil1@c2ken.net', CLS = '11a-dt';
+const OWNER = 'dgartland021@c2ken.net', P = 'pupil1@c2ken.net', CLS = 'demo2'; // v29: a demo class, so a slide set on trial is there too (g16 checks it is hidden from the others)
 const decks = [].concat(...S1L.topics.map((t) => t.decks.map((d) => Object.assign({ topic: t.id }, d))));
-const D = decks.slice().sort((a, b) => a.n - b.n)[0], TOP = S1L.topics.find((t) => t.id === D.topic);
+const D = decks.filter((d) => !d.trial).sort((a, b) => a.n - b.n)[0], TOP = S1L.topics.find((t) => t.id === D.topic);
 const log = [], res = { pass: 0, fail: 0 };
 function check(name, good, detail) { good ? res.pass++ : res.fail++; log.push((good ? 'PASS ' : 'FAIL ') + name + (detail != null && !good ? ' · ' + detail : '')); }
 const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ? o[k] : m));
@@ -48,7 +48,7 @@ async function run(indexFile, store, vw, vh) {
   const out = { label: null, normal: null, big: null, key: null, nxt: null, esc: null, big2: null, exit: null, end: null, act: null, errs: [] };
   let browser;
   try {
-    await post('/api/apiStaff', { op: 'create', name: '11A DT' });
+    await post('/api/apiStaff', { op: 'create', name: 'Demo2' });
     await post('/api/apiStaff', { op: 'setTopic', cls: CLS, topic: D.topic, open: true });
     await post('/api/apiName', { cls: CLS, name: 'Aoife' }, P);
     browser = await puppeteer.launch({ headless: 'shell' });

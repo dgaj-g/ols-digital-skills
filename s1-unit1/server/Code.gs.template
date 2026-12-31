@@ -600,6 +600,7 @@ function apiStaff_(req) {
           e && A.scored ? e[0] : '', e && A.scored ? e[1] : '', e ? e[4] : 0, e ? tminIso_(e[5]).slice(0, 16).replace('T', ' ') : ''].map(csvCell_).join(','));
       });
       LA.decks.forEach(function (D) {
+        if (D.trial) return; // v29: a slide set on trial, demo classes only
         var g = r.s[D.id];
         alines.push([c.name, r.name, r.email, 'Slides: ' + D.title, g ? g[1] : 0, D.n, g ? Math.round(100 * g[1] / D.n) : 0, '', '', '', g ? tminIso_(g[2]).slice(0, 16).replace('T', ' ') : ''].map(csvCell_).join(','));
       });

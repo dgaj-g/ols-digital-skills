@@ -25,7 +25,10 @@ const V25 = process.env.G15_CONTROL || 'aba63569';
 const log = [], res = { pass: 0, fail: 0 };
 function check(name, good, detail) { good ? res.pass++ : res.fail++; log.push((good ? 'PASS ' : 'FAIL ') + name + (detail != null && !good ? ' · ' + String(detail).slice(0, 400) : '')); }
 const pad = (i) => (i < 10 ? '0' : '') + i, wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const decks = [].concat(...S1L.topics.map((t) => t.decks.map((d) => Object.assign({ topic: t.id }, d))));
+const ONLY = process.env.G15_DECK || '', TAG = ONLY ? '-' + ONLY : ''; // G15_DECK=id checks one slide set, so the sets can run side by side (each with its own G15_PORT)
+const decks = [].concat(...S1L.topics.map((t) => t.decks.map((d) => Object.assign({ topic: t.id }, d)))).filter((d) => !ONLY || d.id === ONLY);
+if (!decks.length) { console.error('no slide set called ' + ONLY); process.exit(1); }
+const DEMO = 'demo2', clsOf = (d) => (d.trial ? DEMO : CLS); // a set being tried out shows in the demo classes only
 const src = {}; fs.readFileSync(process.env.S1U1_SOURCES || path.join(DESIGN, 'deck_sources.tsv'), 'utf8').split('\n').filter(Boolean).forEach((l) => { const [id, p] = l.split('\t'); src[id] = p; });
 const py = (cmd, f) => JSON.parse(execFileSync('python3', [path.join(ROOT, 'tools', 'deck_motion.py'), cmd, f], { encoding: 'utf8', maxBuffer: 1 << 26 }));
 
@@ -65,14 +68,16 @@ async function harness(index, port) { const store = path.join(os.tmpdir(), 'g15-
   await new Promise((ok, no) => { srv.stdout.on('data', (d) => { if (/dev harness on/.test(d)) ok(); }); setTimeout(() => no(new Error('harness did not start')), 10000); });
   const post = async (p, body, user) => (await fetch('http://localhost:' + port + p, { method: 'POST', headers: { 'content-type': 'application/json', 'x-dev-user': user }, body: JSON.stringify(body) })).json();
   await post('/api/apiStaff', { op: 'create', name: '11A DT' }, OWNER);
-  for (const t of S1L.topics) await post('/api/apiStaff', { op: 'setTopic', cls: CLS, topic: t.id, open: true }, OWNER);
-  await post('/api/apiName', { cls: CLS, name: 'Aoife' }, P);
-  return { srv, url: (net) => 'http://localhost:' + port + '/?class=' + CLS + '&as=' + encodeURIComponent(P) + '&actbase=' + encodeURIComponent('http://localhost:' + NET[net || 'ok'] + '/') }; }
+  await post('/api/apiStaff', { op: 'create', name: 'Demo2' }, OWNER);
+  for (const c of [CLS, DEMO]) { for (const t of S1L.topics) await post('/api/apiStaff', { op: 'setTopic', cls: c, topic: t.id, open: true }, OWNER); await post('/api/apiName', { cls: c, name: 'Aoife' }, P); }
+  return { srv, url: (net, d) => 'http://localhost:' + port + '/?class=' + clsOf(d) + '&as=' + encodeURIComponent(P) + '&actbase=' + encodeURIComponent('http://localhost:' + NET[net || 'ok'] + '/') }; }
 async function open(br, H, d, vw, vh, o) { o = o || {}; const pg = await br.newPage(); pg.errs = []; pg.on('pageerror', (e) => pg.errs.push(e.message));
   await pg.setViewport({ width: vw, height: vh }); if (o.calm) await pg.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-  await pg.goto(H.url(o.net), { waitUntil: 'domcontentloaded' }); await pg.waitForSelector('[data-open="' + d.topic + '"]', { timeout: 15000 }); await pg.evaluate((t) => document.querySelector('[data-open="' + t + '"]').click(), d.topic);
+  await pg.goto(H.url(o.net, d), { waitUntil: 'domcontentloaded' }); await pg.waitForSelector('[data-open="' + d.topic + '"]', { timeout: 15000 }); await pg.evaluate((t) => document.querySelector('[data-open="' + t + '"]').click(), d.topic);
   await pg.waitForSelector('[data-deck="' + d.id + '"]', { timeout: 10000 }); await pg.evaluate((t) => document.querySelector('[data-deck="' + t + '"]').click(), d.id); await pg.waitForSelector('#simg', { timeout: 10000 }); return pg; }
 const jump = async (pg, n) => { await pg.evaluate((n) => { document.getElementById('sall').click(); document.querySelector('.sthumb[data-k="' + n + '"]').click(); }, n); };
+// v29: a slide that plays by itself starts as it opens; All slides and back stops it, and then Next shows one part at a time
+const hush = (pg) => pg.evaluate(() => { document.getElementById('sall').click(); document.getElementById('spback').click(); });
 const click = (pg, id) => pg.evaluate((id) => document.getElementById(id).click(), id);
 const still = (pg, ms) => pg.waitForFunction(() => { const s = document.getElementById('smove'), i = document.getElementById('simg'); return s && s.hidden && !s.children.length && i.complete && i.naturalWidth && !i.hidden && !document.getElementById('snext').classList.contains('busy'); }, { timeout: ms || 15000, polling: 40 }).then(() => true, () => false);
 const LOOK = () => { const q = (id) => document.getElementById(id), s = q('smove'), im = q('simg'), r = (e) => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; }, drawn = (e) => { const b = r(e), f = Math.min(b[2] / 16, b[3] / 9); return [b[0] + (b[2] - f * 16) / 2, b[1] + (b[3] - f * 9) / 2, f * 16, f * 9]; }, a = q('sagain');
@@ -110,11 +115,12 @@ async function walk(pg, d, n, js, k, sz, shot) { const bad = [], end = Math.max(
   const br = await puppeteer.launch({ headless: 'shell' }), H = await harness(path.join(ROOT, 'server', 'Index.html'), PORT0), moving = decks.filter((d) => (d.moves || []).length);
   try {
     await Promise.all(VIEWS.map(async ([vw, vh]) => { const sz = vw + 'x' + vh; for (const d of moving) { const pg = await open(br, H, d, vw, vh); if (vw === 1366 || vw === 1920) await click(pg, 'sfull'); await wait(300);
-      for (const n of d.moves) { const js = TL[d.id + n]; await jump(pg, n); await pg.waitForNetworkIdle({ idleTime: 200, timeout: 15000 }).catch(() => {}); await wait(150); const bad = []; let went = false, worst = 0;
+      for (const n of d.moves) { const js = TL[d.id + n]; await jump(pg, n); if ((d.plays || []).includes(n)) await hush(pg); await pg.waitForNetworkIdle({ idleTime: 200, timeout: 15000 }).catch(() => {}); await wait(150); const bad = []; let went = false, worst = 0;
         for (let k = 1; k <= js.clicks; k++) { const r = await walk(pg, d, n, js, k, sz, vw === 1280 || vw === 390); bad.push(...r.bad.map((b) => 'click ' + k + ': ' + b)); went = went || r.went; worst = Math.max(worst, r.worst || 0); }
-        check(d.id + ' ' + n + ' at ' + sz + ': every click plays as in PowerPoint and ends on its picture', !bad.length && went, bad.slice(0, 4).join(' | ') + ' went=' + went); if (vw === 1280) log.push('INFO ' + d.id + ' ' + n + ' furthest any part was from PowerPoint: ' + (worst * 1280).toFixed(2) + ' px of 1280'); }
+        check(d.id + ' ' + n + ' at ' + sz + ': every click plays as in PowerPoint and ends on its picture', !bad.length && went === js.layers.some((l) => l.fx.some((e) => e.k === 'move')), bad.slice(0, 4).join(' | ') + ' went=' + went); if (vw === 1280) log.push('INFO ' + d.id + ' ' + n + ' furthest any part was from PowerPoint: ' + (worst * 1280).toFixed(2) + ' px of 1280'); }
       check('no page errors at ' + sz + ' (' + d.id + ')', !pg.errs.length, pg.errs.join(' | ')); await pg.close(); } }));
     // ---- what she can do in the middle, in real time
+    if (moving[0].plays) { log.push('INFO ' + ONLY + ': what she can do in the middle of slides that play by themselves is g16'); } else {
     const d = moving[0], goes = (n, k) => TL[d.id + n].layers.some((l) => l.fx.some((e) => e.c === k && e.k === 'move')), n = d.moves.find((x) => [1, 2, 3, 4, 5].some((k) => goes(x, k))), js = TL[d.id + n], k1 = [1, 2, 3, 4, 5].find((k) => goes(n, k)), pic = (k) => pad(n) + (k < js.clicks ? '-' + k : '') + '.webp';
     const to = async (pg) => { await jump(pg, n); await pg.waitForNetworkIdle({ idleTime: 200, timeout: 15000 }).catch(() => {}); await wait(150); for (let k = 1; k < k1; k++) { await click(pg, 'snext'); await still(pg); } };
     await Promise.all([
@@ -129,7 +135,7 @@ async function walk(pg, d, n, js, k, sz, shot) { const bad = [], end = Math.max(
         check('"' + L.slideAgain + '" is then there to press and its words fit', b.again && !b.againOff && b.againText === L.slideAgain && b.fit, JSON.stringify(b));
         await click(pg, 'sagain'); await wait(400); const c = await pg.evaluate(LOOK); const e = await still(pg), f = await pg.evaluate(LOOK); check('"' + L.slideAgain + '" plays the same part again and ends on the same picture', c.on && c.againOff && e && f.src === pic(k1), JSON.stringify([c, f]));
         const seen = () => pg.evaluate(() => document.getElementById('sagain').getClientRects().length > 0), p0 = await seen(); await click(pg, 'sall'); await wait(200); const p1 = await seen(); await click(pg, 'spback'); await wait(200); const p2 = await seen(); check('"' + L.slideAgain + '" goes away while All slides is open and comes back after', p0 && !p1 && p2, JSON.stringify([p0, p1, p2]));
-        await pg.addStyleTag({ content: '.slides.picking #sagain{display:inline-block!important}' }); await click(pg, 'sall'); await wait(200); check('CONTROL "' + L.slideAgain + '" left over the grid is caught', await seen()); await click(pg, 'spback'); await wait(200);
+        await pg.addStyleTag({ content: '.slides.picking .sleft{display:flex!important}' }); await click(pg, 'sall'); await wait(200); check('CONTROL "' + L.slideAgain + '" left over the grid is caught', await seen()); await click(pg, 'spback'); await wait(200);
         await click(pg, 'snext'); await wait(150); await click(pg, 'sprev'); const g = await still(pg, 2000), g2 = await pg.evaluate(LOOK); check('Previous in the middle goes back one click', g && g2.src === pic(k1), JSON.stringify(g2));
         await click(pg, 'snext'); await wait(150); await click(pg, 'sall'); await wait(300); const st = await pg.evaluate(LOOK); await click(pg, 'spback'); await wait(100); const s2 = await still(pg, 2000); check('All slides in the middle finishes the movement', !st.on && s2, JSON.stringify(st));
         await jump(pg, n); await wait(200); await pg.evaluate((c) => { for (let q = 0; q < c * 2; q++) document.getElementById('snext').click(); }, js.clicks); const z = await still(pg), z2 = await pg.evaluate(LOOK); check('pressing Next again and again quickly leaves a whole slide', z && !z2.fail, JSON.stringify(z2));
@@ -144,9 +150,9 @@ async function walk(pg, d, n, js, k, sz, shot) { const bad = [], end = Math.max(
       (async () => { const pg = await open(br, H, d, 1280, 800, { net: 'crawl' }); await jump(pg, n); await click(pg, 'snext'); await wait(4600); const a = await pg.evaluate(LOOK); check('if the moving parts take more than four seconds she gets the picture and can go on', !a.busy && !a.on && a.src === pic(1), JSON.stringify(a));
         const b = await pg.waitForFunction(() => !document.getElementById('sagain').hidden, { timeout: 15000 }).then(() => true, () => false); if (b) await click(pg, 'sagain'); await wait(200); const c = await pg.evaluate(LOOK); check('and "' + L.slideAgain + '" comes when they arrive, and plays', b === js.layers.some((l) => l.fx.some((e) => e.c === 1 && e.k === 'move')) || c.on, JSON.stringify([b, c])); await pg.close(); })(),
       (async () => { const f = path.join(os.tmpdir(), 'g15-v25-' + process.pid + '.html'); fs.writeFileSync(f, execSync('git -C "' + ROOT + '" show ' + V25 + ':s1-unit1/server/Index.html', { maxBuffer: 1 << 26 })); const C = await harness(f, PORT0 + 1); try { const pg = await open(br, C, d, 1280, 800); await jump(pg, n); await wait(300); await click(pg, 'snext'); await wait(200); const on = await pg.evaluate(() => { const s = document.getElementById('smove'); return !!s && !s.hidden; }); check('CONTROL the V25 page, which shows stills, is caught', !on); await pg.close(); } finally { C.srv.kill(); } })(),
-    ]);
+    ]); }
   } catch (e) { check('the page could be driven to the end', false, e.stack); }
   finally { await br.close(); H.srv.kill(); stats.forEach((x) => x.close()); }
   log.push((res.fail ? 'RED' : 'GREEN') + ' · ' + res.pass + ' pass · ' + res.fail + ' fail · moving slides: ' + all);
-  fs.writeFileSync(path.join(DESIGN, 'gates', 'g15-run.log'), log.join('\n') + '\n'); console.log(log.filter((l) => !/^PASS/.test(l)).join('\n')); process.exit(res.fail ? 1 : 0);
+  fs.writeFileSync(path.join(DESIGN, 'gates', 'g15-run' + TAG + '.log'), log.join('\n') + '\n'); console.log(log.filter((l) => !/^PASS/.test(l)).join('\n')); process.exit(res.fail ? 1 : 0);
 })();

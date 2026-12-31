@@ -120,7 +120,7 @@ var Staff = (function () {
         var ps = r.rows.filter(function (p) { var e = p.a[a.id]; return e && e[3]; }).map(function (p) { return pc(p.a[a.id][2], p.a[a.id][3]); }), m = ps.length ? Math.round(ps.reduce(function (x, y) { return x + y; }, 0) / ps.length) : null;
         return hbar(a.title, m, ps.length ? m + '% · ' + (ps.length === 1 ? W.pupils1 : T.fmt(W.pupilsN, { n: ps.length })) : W.nobody);
       }).join("");
-      var nSl = r.decks.reduce(function (n, d) { return n + d.n; }, 0);
+      var sets = r.decks.filter(function (d) { return !d.trial; }), nSl = sets.reduce(function (n, d) { return n + d.n; }, 0);
       var rows = r.rows.map(function (p) {
         var cells = r.acts.map(function (a) {
           var e = p.a[a.id]; if (!e) return '<td class="np">' + L.notPlayed + '</td>';
@@ -128,7 +128,7 @@ var Staff = (function () {
           if (!a.scored) return '<td><span class="sc hi">' + h(L.actDone) + '</span><br><small>' + goes + '</small></td>';
           return '<td>' + score(e[2], e[3]) + '<br><small>' + T.fmt(L.actFirst, { s: e[0], m: e[1] }) + ' · ' + goes + '</small></td>';
         }).join("");
-        var seenN = r.decks.reduce(function (n, d) { var g = p.s[d.id]; return n + (g ? Math.min(g[1], d.n) : 0); }, 0);
+        var seenN = sets.reduce(function (n, d) { var g = p.s[d.id]; return n + (g ? Math.min(g[1], d.n) : 0); }, 0);
         var sl = nSl ? '<td>' + (seenN ? '<span class="sc ' + band(pc(seenN, nSl)) + '">' + T.fmt(L.slidesOf, { a: seenN, n: nSl }) + '</span>' : L.notPlayed) + '</td>' : '';
         return '<tr><td><b>' + h(p.name) + '</b></td><td class="seen">' + seen(p.seen) + '</td>' + cells + sl + '</tr>';
       }).join("");
