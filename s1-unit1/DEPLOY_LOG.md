@@ -27,13 +27,14 @@
 | 22 Nov 2026 13:09 | 23 | ea2ca1ed30-8482509a | v23 S1 Unit 1 ea2ca1ed30-8482509a Digital data 93 slides: one topic evaluation, compression intro + 2 new slides | his ask: (1) the four mid-topic "How did that part go?" slides removed, only the final "How did this topic go?" stays; (2) compression needed the same treatment as binary: new intro slide 77 "Say the same thing in less space", slide 80 "How lossy compression makes a file smaller", slide 81 "Lossy or lossless: which one for the job?"; suitcase line now "fit your clothes into a smaller bag" (was "fit the same holiday into less space", too abstract). Deck 93 slides, 79 with clicks, 231 click pictures (s1 PR 49). Pupils' saved slide positions in Digital data shift. |
 | 28 Dec 2026 23:00 | 24 | d1d0cb6c77-d086309e | v24 S1 Unit 1 d1d0cb6c77-d086309e Computer hardware topic | New topic, Computer hardware (spec 1.5): 77 slides, five games, 60 exam questions (108 marks), topic evaluation. Locked in every class until staff open it. Token seen at the foot of /exec?build in the owner's browser at 23:01. |
 | 29 Dec 2026 02:03 | 25 | f81228987e-0223849f | v25 S1 Unit 1 f81228987e-0223849f Network technologies topic | New topic, Network technologies (spec 1.6): 88 slides, five games, 67 exam questions (144 marks) with pictures from the papers, topic check of 6 lines. Computer hardware slides now 87. "Slides seen" now counts the slides a pupil really opened; staff dropdowns pulse while they load. Locked in every class until staff open it. Token seen at the foot of /exec?build in the owner's browser at 02:04. |
+| 31 Dec 2026 19:46 | 26 | edab51f80e-4d1a54c7 | v26 S1 Unit 1 edab51f80e-4d1a54c7 slide viewer plays the movement | The slide viewer plays the movement from the slideshow (see-through picture layers with PowerPoint's own times); Show it again repeats it; ordinary pictures if the layers do not load. First slides: Network technologies 42, 46, 56, 58 and 60. Token seen at the foot of /exec?build in the owner's browser at 19:47. |
 
 - Project: OLS Unit 1 Revision (owner dgartland021@c2ken.net)
 - Script ID: 1yS6ubuXCs4N05yeAESr_TpIaLaaNIIPHOH0XNTPZxXE_M_VOIPonBjvs
 - Deployment ID: AKfycbxI4chI8MnTziXAC3Y-QaMsguiP7nErsAb7JpkOhBNo3s8aMojYPMlCmTgoJ2qhdt6C7w
 - Web app: https://script.google.com/a/macros/c2ken.net/s/AKfycbxI4chI8MnTziXAC3Y-QaMsguiP7nErsAb7JpkOhBNo3s8aMojYPMlCmTgoJ2qhdt6C7w/exec
 - Runs as: the user accessing the web app. Access: anyone within c2ken.net.
-- Ground-truth token in the served page: s1u1-f81228987e-0223849f (version 25; shown only when the link has ?build)
+- Ground-truth token in the served page: s1u1-edab51f80e-4d1a54c7 (version 26; shown only when the link has ?build)
 
 ## How a new version goes out
 1. Build: node s1-unit1/tools/build-server.js (the private Code.gs is written to Claude Work/S1 Unit 1 Platform/deploy/, never to this repo).

@@ -19,7 +19,7 @@ const DESIGN = process.env.S1U1_DESIGN || '/Users/damiengartland/Desktop/Claude 
 const puppeteer = require(path.join(execSync('npm root -g').toString().trim(), 'puppeteer'));
 const Policy = require(path.join(ROOT, 'platform', 'sitpolicy.js'));
 const S = require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'platform', 'strings.js'), 'utf8') + '\n;S1S', {}).S;
-const PORT = 8785, BASE = 'http://localhost:' + PORT;
+const PORT = 8791, BASE = 'http://localhost:' + PORT;
 const OWNER = 'dgartland021@c2ken.net', CLS = '11a-dt', T = 'software';
 const P1 = 'pupil1@c2ken.net', P2 = 'pupil2@c2ken.net', P3 = 'pupil3@c2ken.net', P4 = 'pupil4@c2ken.net';
 const log = [], res = { pass: 0, fail: 0 };

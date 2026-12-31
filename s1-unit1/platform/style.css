@@ -195,6 +195,7 @@ table.list{border-collapse:collapse;width:100%;font-size:14px}.list th{text-alig
   .stages .row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.stages .row .st{grid-column:1/-1}
   .pairs .pr,.pairs.wide .pr{grid-template-columns:18px minmax(0,1fr);row-gap:4px}.pairs .pr>span:first-child{grid-column:1/-1}
   .pairs .arrow{align-self:start;margin-top:7px}
+  .pairs:not(.wide) select{min-width:min(100%,256px)} /* the longest choice that stays on one line (28 letters) has room to spare on a phone */
   .pairs.wide .said:not(:empty){display:block;margin-top:6px;padding:4px 0 4px 10px;border-left:3px solid var(--acc);font-size:14px;color:var(--ink)}
   .figure table{font-size:13px}.figure td,.figure th{padding:5px 7px;overflow-wrap:normal}
   .gapsent select,.gapsent input{max-width:100%}
@@ -244,7 +245,7 @@ button.link{background:none;border:0;padding:0;font:inherit;font-size:14px;color
 .slide,.snav,.smore,.sbar2{width:min(100%,max(360px,calc((100vh - 358px)*16/9)));margin-left:auto;margin-right:auto}
 .sbar2{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 /* v20: All slides */
-.slides.picking .slide,.slides.picking .smore,.slides.picking .snav{display:none}
+.slides.picking .slide,.slides.picking .smore,.slides.picking .snav,.slides.picking #sagain{display:none}
 .spick{width:min(100%,max(360px,calc((100vh - 358px)*16/9)));margin:0 auto 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--lift);padding:12px 12px 4px}
 .sphead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .sphead h2{margin:0;font-size:18px}
