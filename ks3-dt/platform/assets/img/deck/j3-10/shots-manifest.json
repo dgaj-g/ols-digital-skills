@@ -60,6 +60,258 @@
    "chunkHash": "0c548ee35df8",
    "contentVersion": "2026-12-31c",
    "px": "2048x1110"
+  },
+  "open-grab": {
+   "name": "open-grab",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hook",
+   "textSnippet": "Your job now: Click three notes before the clock runs out.",
+   "cardText": "Client Files Start The wishlist Hold on! The pitch Launch week More to try End questions Pause Your job now: Click three notes before the clock runs out. Stuck? Show me Grabbed: 2 of 3 Where are we in the league? Text me the night. A chat room! A photo gallery! Dark mode!",
+   "chunkHash": "0c548ee35df8",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x441",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     23,
+     79,
+     691,
+     34
+    ],
+    "help": [
+     1379,
+     68,
+     238,
+     57
+    ],
+    "clock": [
+     23,
+     220,
+     877,
+     25
+    ],
+    "notes": [
+     55,
+     277,
+     1145,
+     150
+    ]
+   }
+  },
+  "open-ask": {
+   "name": "open-ask",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "lots",
+   "textSnippet": "Your job now: Click one member to ask about this lot.",
+   "cardText": "Client Files Start The wishlist Hold on! The pitch Launch week More to try End questions Minutes of the lesson left: 60 Pause Your job now: Click one member to ask about this lot. Stuck? Show me LOT 1 OF 6 Away match news on the app Would you use this? 🧔 Declan no smartphone 👱 Kasia 👴 Tom no smartphone You: £200 left Your app nothing yet Glint: £200 left Glint's app nothing yet",
+   "chunkHash": "0c548ee35df8",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x455",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     23,
+     79,
+     645,
+     34
+    ],
+    "lot": [
+     27,
+     140,
+     596,
+     105
+    ],
+    "members": [
+     23,
+     308,
+     500,
+     133
+    ],
+    "money": [
+     992,
+     142,
+     625,
+     299
+    ]
+   }
+  },
+  "open-bid": {
+   "name": "open-bid",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "lots",
+   "textSnippet": "Your job now: Too dear? Click Drop out. Want it? Just wait.",
+   "cardText": "Client Files Start The wishlist Hold on! The pitch Launch week More to try End questions Minutes of the lesson left: 60 Pause Your job now: Too dear? Click Drop out. Want it? Just wait. Stuck? Show me LOT 1 OF 6 Away match news on the app Price: £20 Glint is still in. Drop out You: £200 left Your app nothing yet Glint: £200 left Glint's app nothing yet",
+   "chunkHash": "0c548ee35df8",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x424",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     23,
+     79,
+     708,
+     34
+    ],
+    "price": [
+     23,
+     254,
+     938,
+     79
+    ],
+    "drop": [
+     23,
+     345,
+     170,
+     66
+    ],
+    "money": [
+     992,
+     142,
+     625,
+     268
+    ]
+   }
+  },
+  "open-pitch": {
+   "name": "open-pitch",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "pitch",
+   "textSnippet": "Your job now: Build your story card. Then click Pitch it.",
+   "cardText": "Client Files Start The wishlist Hold on! The pitch Launch week More to try End questions Minutes of the lesson left: 59 Pause Your job now: Build your story card. Then click Pitch it. Stuck? Show me Round 1 of 3 Left: £200 Members: you 0, Glint 0 YOUR STORY As a club member, I want to click a tile, so that click a tile. know which night we play see a spinning logo see if my subs are paid buy a club hoodie know if the away match is on see the league table order chips to the hall GLINT IS WRITING… As a …, I want to …, so that …. Glint pitches in 26 seconds Pitch it",
+   "chunkHash": "0c548ee35df8",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x499",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     23,
+     79,
+     660,
+     34
+    ],
+    "card": [
+     23,
+     196,
+     950,
+     107
+    ],
+    "tiles": [
+     23,
+     318,
+     950,
+     167
+    ],
+    "his": [
+     1004,
+     196,
+     415,
+     82
+    ],
+    "go": [
+     1004,
+     354,
+     180,
+     69
+    ]
+   }
+  },
+  "open-hold": {
+   "name": "open-hold",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hold",
+   "textSnippet": "Your job now: Click a note. Then click what to do with it.",
+   "cardText": "Client Files Start The wishlist Hold on! The pitch Launch week More to try End questions Minutes of the lesson left: 59 Pause Your job now: Click a note. Then click what to do with it. Stuck? Show me Round 2 of 2 Right moves You beat Glint to it! Your app 3 of 14 parts Building… Members are aged from fifteen to eighty. Our old website won a prize once. Some members are children. Their faces stay off it. Glint wants this Build it Ring Gerry Give it to Glint Glint's app 0 of 14 parts",
+   "chunkHash": "0c548ee35df8",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x484",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     23,
+     79,
+     681,
+     34
+    ],
+    "me": [
+     23,
+     196,
+     249,
+     274
+    ],
+    "his": [
+     1369,
+     196,
+     249,
+     274
+    ],
+    "notes": [
+     291,
+     196,
+     1058,
+     205
+    ],
+    "acts": [
+     291,
+     415,
+     1058,
+     54
+    ]
+   }
+  },
+  "open-week": {
+   "name": "open-week",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "week",
+   "textSnippet": "Your job now: Click what to build next. Watch who is coming.",
+   "cardText": "Client Files Start The wishlist Hold on! The pitch Launch week More to try End questions Minutes of the lesson left: 58 Pause Your job now: Click what to build next. Watch who is coming. Stuck? Show me Using your app: 0 Gone to Glint: 0 Rush cards: 2 Use a Rush card WAITING COMING 👨 Ruairí Subs paid? BUILDING Club fee (subs) paid or owed NEXT nothing yet ☎ GERRY IS RINGING “Build the spinning logo next!” OK, build it next Not now, Gerry Club night by text Away match news by text League table Club fee (subs) paid or owed Club night on the app Away match news on the app",
+   "chunkHash": "0c548ee35df8",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x495",
+   "by": "opening-shots",
+   "marks": {
+    "rush": [
+     648,
+     142,
+     217,
+     48
+    ],
+    "lane": [
+     23,
+     198,
+     956,
+     231
+    ],
+    "bld": [
+     995,
+     198,
+     622,
+     109
+    ],
+    "things": [
+     23,
+     441,
+     1595,
+     40
+    ],
+    "call": [
+     995,
+     309,
+     623,
+     122
+    ]
+   }
   }
  }
 }

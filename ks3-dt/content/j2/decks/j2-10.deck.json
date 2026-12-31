@@ -27,30 +27,265 @@
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Outbreak",
      "sub": "You find out how malware spreads between computers, and how it is stopped.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. Each pupil hatches a creature, names it and teaches it three words. Its friend Dot puts on a free hat, and the hat is not what it seems. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen. This is a story. Nothing is wrong with your computer."
+     "notes": "WHEN: before anybody starts the game. These opening slides take about six minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today is a story about a small creature that lives inside a computer. Nothing is wrong with your own computer."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: how malware spreads",
-     "bullets": [
-      "Malware is any program made to do harm.",
-      "Some of it needs your help to start. Some of it does not.",
-      "Today you keep one small creature safe from it."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is malware?",
+         "Malware is any program made to do harm. Worms and viruses are two kinds of malware."
+        ],
+        [
+         "What harm can it do?",
+         "It can delete your photos and your schoolwork. It can stop a computer from working."
+        ],
+        [
+         "What is an outbreak?",
+         "An outbreak is when malware spreads from one computer to lots of other computers."
+        ],
+        [
+         "What will you find out?",
+         "You find out how malware gets into a computer, how it spreads and how to stop it."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has met Dot's hat.\n\nSAY: hands up if you taught your creature a really silly word. In the game, everything that gets past you takes one of those words away.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+     "notes": "SAY: before anybody clicks anything, I will tell you what this lesson is about. Read each question aloud. Then read its answer.\n\nASK: has anybody ever lost a photo or a piece of work they wanted to keep? Take one or two answers.\n\nTHEN SAY: today you find out how to stop malware from doing that to you."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Hatch your creature, then five warm-up questions.",
-      "Three nights, a worm, a storm and a show.",
-      "Then ten more games, in any order.",
-      "Last, five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "You find this out by playing a story",
+     "sub": "The creature in these pictures is called Mo. You choose a name for yours.",
+     "show": [
+      {
+       "cards": [
+        [
+         "open-hatch",
+         "1. Hatch",
+         "A creature lives inside a computer. You hatch it and name it."
+        ],
+        [
+         "open-trick",
+         "2. Teach",
+         "You teach it words. When you type a word, it does a trick."
+        ],
+        [
+         "open-guard",
+         "3. Guard",
+         "At night, malware tries to take the words. You stop it."
+        ],
+        [
+         "open-show",
+         "4. Show",
+         "At the end, it puts on a show. Every word you kept is a trick it can do."
+        ]
+       ],
+       "size": 15.5
+      },
+      {
+       "bar": "**Why words?** The words are like the files on a real computer, such as your photos and your schoolwork. You are learning how to keep them safe."
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: your creature needs its words for the show, so keep them safe. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: the whole lesson is one story. Point to the pictures from left to right and read each line aloud.\n\nTHEN: read the line at the bottom slowly. It is the reason for the story. When malware takes a word in the game, think of a photo that is gone from a real computer.\n\nASK: what are the creature's words like on a real computer? The answer is files, such as photos and schoolwork."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your screen changes as the story moves",
+     "sub": "You will see these names in a row at the top of your screen.",
+     "show": [
+      {
+       "places": [
+        [
+         "open-s-start",
+         "Start",
+         "**The bedroom in the day.** Click the egg until it cracks. Then teach your creature words."
+        ],
+        [
+         "open-night",
+         "Night 1 and Night 2",
+         "**The bedroom at night.** Your creature is asleep. You guard its words."
+        ],
+        [
+         "open-street",
+         "Worm",
+         "**The street outside.** First you play as a worm. Then you stop one."
+        ],
+        [
+         "open-s-storm",
+         "Night 3 and Storm",
+         "**Back in the bedroom at night.** You guard the words. The storm is the hardest."
+        ],
+        [
+         "open-s-show",
+         "Show",
+         "**The stage.** Your creature does its tricks. Then there are more games and five questions."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: your screen will not look the same all lesson. The story moves to different places, and each place has its own job. Here they are in order. Read each row aloud.\n\nTHEN SAY: the first thing you see is an egg. Click it, and keep clicking until it cracks. Then give your creature a name. Do not use the name of a real person.\n\nALSO SAY: when your creature knows its words, there are five quick questions. Then night comes.\n\nALSO SAY: along the top of your screen you will see these names in a row. The one in orange is where you are now.\n\nASK: where are you when the screen says Worm? The answer is in the street.\n\nTHEN SAY: after the show there are ten more games to pick from, and five questions to finish."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Night 1: the bedroom at night",
+     "sub": "The orange name in the row at the top tells you where you are. Here it says Night 1.",
+     "show": [
+      {
+       "picture": "open-nightrow"
+      },
+      {
+       "three": [
+        [
+         "Where are you?",
+         "You are in the bedroom. Your creature is asleep. Its words float above it."
+        ],
+        [
+         "What is your job?",
+         "Worms and viruses come for the words. We call them bugs. Click each bug."
+        ],
+        [
+         "How do you win?",
+         "Keep most of the words until the moon reaches the sun."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: you hatch your creature and teach it words first. That part is easy, so follow your screen. Then night comes, and your screen looks like this.\n\nTHEN: read the three boxes aloud. Point to the pink worm and the yellow file in the picture. Those are two of the bugs.\n\nALSO SAY: when Night 1 starts, the white box tells you how many words you need to keep.\n\nASK: what are the bugs trying to take? The answer is the creature's words."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Night 1: five things to look for on the screen",
+     "show": [
+      {
+       "labels": "open-nightbug",
+       "up": [
+        [
+         "The white box",
+         "It tells you what to do now. It changes, so keep reading it.",
+         "box"
+        ],
+        [
+         "The moon and the sun",
+         "The moon moves slowly across to the sun. Then it is morning.",
+         "moon"
+        ]
+       ],
+       "down": [
+        [
+         "The purple button",
+         "Click it if you do not know what to do.",
+         "stuck"
+        ],
+        [
+         "The shield and the cable",
+         "They help you to keep bugs out. See the next slide.",
+         "shield"
+        ],
+        [
+         "The words",
+         "Your creature learned these. You are guarding them.",
+         "words"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the same picture again. I am going to show you five things on it. Each label has a line to the thing it is about.\n\nDO: point to the thing first. Then read its label aloud.\n\nASK: where do you look to find out what to do now? The answer is the white box."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Night 1 and Night 2: the shield and the cable",
+     "sub": "The shield is the **antivirus**. An antivirus is a program that looks for malware and stops it.",
+     "show": [
+      {
+       "cards": [
+        [
+         "open-sh-a",
+         "1. The shield is grey",
+         "The antivirus is out of date. It needs an update, so that it knows the newest bugs."
+        ],
+        [
+         "open-sh-b",
+         "2. Put the cable in",
+         "This cable comes from the street. Click it, and the update comes in. Wait for a green shield."
+        ],
+        [
+         "open-sh-c",
+         "3. Pull the cable out",
+         "The shield is green. Click the cable again. Worms come in through it too, so do not leave it in."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: on the left of the night screen there is a shield and a cable. The cable joins this computer to the street outside. Read the three steps aloud in order.\n\nTHEN SAY: on Night 1 the cable is already in when you start, so do not click it yet. Wait for green. Then click it to pull it out.\n\nASK: when do you pull the cable out? The answer is when the shield is green."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Night 1 and Night 2: look out for these",
+     "show": [
+      {
+       "cards": [
+        [
+         "open-worm",
+         "A pink worm",
+         "Click it before it takes a word. If it runs off with a word, click it to get the word back."
+        ],
+        [
+         "open-file",
+         "A yellow file",
+         "It has a virus in it. Click it before your creature opens it in its sleep."
+        ],
+        [
+         "open-shelf",
+         "The backup shelf",
+         "A backup is a spare copy. On Night 2, click its plug. Click each word to copy it. Then unplug it."
+        ]
+       ]
+      },
+      {
+       "bar": "**On Night 2, worms climb on to the bed.** Type one of your words and press Enter. They fall off."
+      }
+     ],
+     "notes": "SAY: these three things catch people out. Read each one aloud and point to its picture.\n\nTHEN SAY: the backup shelf is on the right of the screen on Night 2. Its plug is just under it. Do not worry if you lose a word. Keep going, because you only need to keep most of them.\n\nALSO SAY: on Night 2 there is a typing box at the bottom of the screen. If worms climb on to the bed, type one of your creature's words and press Enter. The worms fall off."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 236,
+       "rows": [
+        [
+         "You do not know what to do next.",
+         "Click **Stuck? Show me** at the bottom left. It shows you."
+        ],
+        [
+         "Too many words are gone, so you lose the night.",
+         "That is fine. Click the green button to try again. The bugs are a little slower next time."
+        ],
+        [
+         "In the street, the arrow keys do nothing.",
+         "Click once on the game. Then press the keys again."
+        ],
+        [
+         "Your teacher tells you to stop and look.",
+         "Click **Pause** at the top right. Click **Carry on** to go back to your game."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -67,8 +302,78 @@
       "A file from a stranger can have a virus hidden in it.",
       "Keep a second copy somewhere else. The malware cannot reach it there."
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are guarding their words at night.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: look at the cable first, then the shield. A shield that is out of date misses new malware.\n\nTHE EXAMPLE: use a shop, not the creature. The guard at the door has a list of known shoplifters, printed on Friday. A new shoplifter comes in on Monday. Ask the class if the guard will stop that person, and what has to be done to the list. The answer is no, because the new name is not on the list. The list has to be updated.",
+     "notes": "WHERE THE CLASS IS: the quick questions are finished and pupils are guarding their words at night.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: look at the cable first, then the shield. A shield that is out of date misses new malware.\n\nTHE EXAMPLE: use a shop, not the creature. The guard at the door has a list of known shoplifters, printed on Friday. A new shoplifter comes in on Monday. Ask the class if the guard will stop that person, and what has to be done to the list. The answer is no, because the new name is not on the list. The list has to be updated.",
      "shot": "outbreak-night"
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: the street outside",
+     "sub": "The screen changes now. You leave the bedroom, and the arrow keys move you about.",
+     "show": [
+      {
+       "picture": "open-street"
+      },
+      {
+       "three": [
+        [
+         "Where are you?",
+         "You are in a street. Each house is a computer, with a creature living in it like yours."
+        ],
+        [
+         "First, be a worm",
+         "Get into seven houses, then into Dot's house. There is a time limit."
+        ],
+        [
+         "Then stop a worm",
+         "Play as your creature. Go into each house to update it. Then worms stay out."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils finish Night 2. This slide and the next one take two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: the next part is in a new place, with a new job. Read the three boxes aloud.\n\nTHEN SAY: you have a time limit. It is at the top right of the screen. You play as the worm first, so that you find out how a worm gets about. Then you play as your creature and use what you know to stop one. Get to each house before the worm does. Dot is the creature in the last house, on the far right.\n\nDo not say what makes a worm different from a virus, because an end question asks about it."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The street: five things to look for on the screen",
+     "show": [
+      {
+       "labels": "open-street",
+       "up": [
+        [
+         "The white box",
+         "It still tells you what to do now.",
+         "box"
+        ],
+        [
+         "Dot's house",
+         "Go here last. It opens after the other seven.",
+         "dot",
+         1,
+         "edge"
+        ]
+       ],
+       "down": [
+        [
+         "An ill house",
+         "You got into this one. It has a small pink worm on its roof.",
+         "ill"
+        ],
+        [
+         "The repair crew",
+         "They chase you and clean the ill houses. Keep away.",
+         "crew"
+        ],
+        [
+         "This red worm is you",
+         "Use the arrow keys to move, or click a house.",
+         "you"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the same picture again. Point to each thing first. Then read its label aloud.\n\nTHEN: tell pupils to click Carry on."
     },
     {
      "kind": "bullets",
@@ -79,8 +384,41 @@
       "Every house it gets into can send out more worms.",
       "The worm cannot get into a house that has been updated."
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Night 2.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: the worm goes the same way that you went. Update the houses that are in front of it, not the ones behind it.\n\nTHE EXAMPLE: use a rumour. One pupil tells two friends, and each of them tells two more. Ask the class how many people know after five rounds. The answer is 63, because 1, 2, 4, 8, 16 and 32 add up to 63. Do not say what makes a worm different from a virus, because an end question asks about it.",
+     "notes": "WHERE THE CLASS IS: pupils who have finished Night 2.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: the worm spreads from house to house, just as you did. Update the houses that are in front of it, not the ones behind it.\n\nTHE EXAMPLE: use a rumour. One pupil tells two friends, and each of them tells two more. Ask the class how many people know after five rounds. The answer is 63, because 1, 2, 4, 8, 16 and 32 add up to 63. Do not say what makes a worm different from a virus, because an end question asks about it.",
      "shot": "outbreak-street"
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Next: Night 3 and the storm",
+     "sub": "You guard the words again. You also type them in a box at the bottom of the screen.",
+     "show": [
+      {
+       "cards": [
+        [
+         "open-spy",
+         "A purple bug",
+         "Point at it. Keep the mouse still on it until it runs away."
+        ],
+        [
+         "open-log",
+         "A blue bug",
+         "Click it first. Do not type until it is gone."
+        ],
+        [
+         "open-walk",
+         "Your creature",
+         "It walks in its sleep. If it goes too far, you lose words. Type a word and press Enter to turn it round."
+        ],
+        [
+         "open-giant",
+         "One huge worm",
+         "It comes in the storm. Type a different word each time and press Enter."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils finish the street and reach Night 3. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: you are going back to the bedroom. You guard the words again, and this time you type more words. Read each card aloud. When you turn your creature round, use a different word each time.\n\nTHEN: tell pupils to click Carry on.\n\nALSO SAY: your creature walks left and right in its sleep. If it goes too far, you lose words or your spare copies. That is why you turn it round.\n\nDo not say what the blue bug writes down, because an end question asks about it."
     },
     {
      "kind": "bullets",
@@ -101,9 +439,9 @@
      "bullets": [
       "Every word you kept is a trick for the show.",
       "Two words together make a new trick.",
-      "A word that was stolen can turn up in the crowd."
+      "If a spy saw one of your words, a stranger turns up in the crowd. Click the stranger to throw them out."
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have come through the storm.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: type two words, then press Enter. Do not use the same mix twice, unless the crowd shouts for it again.\n\nTHE EXAMPLE: use a phone that falls in a lake. Ask the class which photos are gone for good, and which ones are not. The photos that were only on the phone are gone. Any photo that was also saved somewhere else can be got again. Do not say what the second copy is called, because an end question asks about it.",
+     "notes": "WHERE THE CLASS IS: pupils who have come through the storm.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: type two words, then press Enter. Do not use the same mix twice, unless the crowd shouts for it again.\n\nTHE EXAMPLE: use a phone that falls in a lake. Ask the class which photos are gone for good, and which ones are not. The photos that were only on the phone are gone. Any photo that was also saved somewhere else can be got again.",
      "shot": "outbreak-show"
     }
    ]
@@ -137,11 +475,11 @@
      "heading": "Before the bell",
      "sub": "See you in a fortnight.",
      "bullets": [
-      "Click Go to the end questions now. It is at the top of the screen.",
+      "Click **Go to the end questions**. It is at the top of the screen.",
       "Answer the five questions. Then say how it went and if you enjoyed it.",
       "Your best scores are saved."
      ],
-     "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone, click Go to the end questions now, even if you are in the middle of a game. Your best scores are saved.\n\nTHEN: once the class has finished the questions, ask one pupil what to do first if a computer in this room had a worm. The answer is to unplug it from the network. Ask another pupil which word made the best trick."
+     "notes": "WHEN: six minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of something. Your best scores are saved.\n\nTHEN: when the class has finished the questions, ask one pupil what to do first if a computer in this room had a worm. The answer is to unplug it from the network. That means pulling out its cable. Ask another pupil which word made the best trick."
     }
    ]
   }

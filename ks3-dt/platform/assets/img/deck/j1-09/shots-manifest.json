@@ -60,6 +60,396 @@
    "chunkHash": "58fc827ef09b",
    "contentVersion": "2026-12-31c",
    "px": "2048x1152"
+  },
+  "open-wave": {
+   "name": "open-wave",
+   "kind": "drawn",
+   "says": "a sound as a wave, with a dot at each measurement and its number below",
+   "cardText": "5 8 9 8 5 2 1 2 5 8 9 8 5",
+   "px": "1720x524",
+   "by": "opening-shots/draw",
+   "marks": {
+    "line": [
+     80,
+     48,
+     1560,
+     308
+    ],
+    "dots": [
+     64,
+     34,
+     1592,
+     336
+    ],
+    "nums": [
+     38,
+     432,
+     1644,
+     72
+    ]
+   }
+  },
+  "open-hook": {
+   "name": "open-hook",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hook",
+   "textSnippet": "Your job now: Move the mouse up and down to draw your tune.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions Pause Your job now: Move the mouse up and down to draw your tune. Stuck? Show me Your tune It keeps 16 numbers 2 seconds left",
+   "chunkHash": "58fc827ef09b",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x558",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     26,
+     92,
+     885,
+     39
+    ],
+    "help": [
+     1328,
+     77,
+     286,
+     71
+    ],
+    "tune": [
+     26,
+     267,
+     1588,
+     274
+    ],
+    "left": [
+     26,
+     182,
+     1588,
+     46
+    ],
+    "clock": [
+     26,
+     241,
+     1588,
+     26
+    ]
+   }
+  },
+  "open-copy": {
+   "name": "open-copy",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hook",
+   "textSnippet": "Your job now: See how wrong its copy is. Then choose a button.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions Pause Your job now: See how wrong its copy is. Then choose a button. Stuck? Show me Blue: your tune. Orange dots: the numbers it kept. Dashed: its copy. It copied you almost perfectly. Its copy is 43% wrong. You needed over 55%. Wiggle faster next time. Hear mine Hear its copy Go again Give it 64 numbers",
+   "chunkHash": "58fc827ef09b",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x500",
+   "by": "opening-shots",
+   "marks": {
+    "wave": [
+     26,
+     171,
+     779,
+     274
+    ]
+   }
+  },
+  "open-bluff": {
+   "name": "open-bluff",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "bluff",
+   "textSnippet": "Your job now: Bid lower than Crusher, or click Call it.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions Minutes of the lesson left: 60 Pause Your job now: Bid lower than Crusher, or click Call it. Stuck? Show me Drum 150 Hz Bass 330 Hz Clap 1,200 Hz Bell 2,400 Hz Hi-hat 5,000 Hz Mystery sound ? Hz Hz is pitch: how high a sound is. Tighter waves are higher. A sound needs more than double its Hz in samples a second. Round 2 of 5 You 1 · Crusher 0 😬Crusher \"Too easy. I can play it at 4,000.\" Time to bid 16,000 12,000 10,000 8,000 6,000 5,000 4,000 3,000 2,000 1,500 1,000 500 Call it: make him play Hear it",
+   "chunkHash": "58fc827ef09b",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x555",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     24,
+     84,
+     673,
+     36
+    ],
+    "strips": [
+     24,
+     155,
+     870,
+     197
+    ],
+    "mine": [
+     24,
+     356,
+     870,
+     60
+    ],
+    "him": [
+     920,
+     212,
+     696,
+     103
+    ],
+    "bids": [
+     920,
+     372,
+     696,
+     101
+    ],
+    "call": [
+     920,
+     481,
+     317,
+     59
+    ],
+    "clock": [
+     1078,
+     330,
+     538,
+     24
+    ]
+   }
+  },
+  "open-p1": {
+   "name": "open-p1",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "bluff",
+   "textSnippet": "Your job now: Bid lower than Crusher, or click Call it.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions Minutes of the lesson left: 60 Pause Your job now: Bid lower than Crusher, or click Call it. Stuck? Show me Drum 150 Hz Bass 330 Hz Clap 1,200 Hz Bell 2,400 Hz Hi-hat 5,000 Hz Mystery sound ? Hz Hz is pitch: how high a sound is. Tighter waves are higher. A sound needs more than double its Hz in samples a second. Round 2 of 5 You 1 · Crusher 0 😬Crusher \"Too easy. I can play it at 4,000.\" Time to bid 16,000 12,000 10,000 8,000 6,000 5,000 4,000 3,000 2,000 1,500 1,000 500 Call it: make him play Hear it",
+   "chunkHash": "58fc827ef09b",
+   "contentVersion": "2026-12-31d",
+   "px": "933x138",
+   "by": "opening-shots"
+  },
+  "open-stick": {
+   "name": "open-stick",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "stick",
+   "textSnippet": "Your job now: Line the song up with a space. Too tall? Halve it. Then click Send.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions Minutes of the lesson left: 60 Pause Your job now: Line the song up with a space. Too tall? Halve it. Then click Send. Stuck? Show me Stars: 5 Booth record: 62 Songs to come: 16 STICK · 127 MB 5★ 5★ Song 2 of 18: 2 min, 44,100 samples a second, 16 bits: 10.6 MB. This song now: 5 stars ▲ Up ▼ Down Halve the rate Halve the bits Send ▶ Keys: ↑ up, ↓ down, R halve the rate, B halve the bits, Space send.",
+   "chunkHash": "58fc827ef09b",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x549",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     24,
+     84,
+     1012,
+     36
+    ],
+    "song": [
+     28,
+     224,
+     233,
+     310
+    ],
+    "stick": [
+     261,
+     224,
+     465,
+     310
+    ],
+    "info": [
+     757,
+     160,
+     859,
+     33
+    ],
+    "keys": [
+     757,
+     257,
+     859,
+     129
+    ]
+   }
+  },
+  "open-sq": {
+   "name": "open-sq",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "sq",
+   "textSnippet": "Your job now: Click every sound no ear can hear. Leave the rest.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions Minutes of the lesson left: 60 Pause Your job now: Click every sound no ear can hear. Leave the rest. Stuck? Show me Squeezed out: 0% 😎The Squeezer: 4% Listeners who noticed: 0 (at 3 you lose) Sounds to come: 36 Whistle 22,500 Hz Drum 150 Hz Rumble 14 Hz Bass 330 Hz The Squeezer clicks here YOUR FILE Ears hear 20 Hz to 20,000 Hz only.",
+   "chunkHash": "58fc827ef09b",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x511",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     24,
+     84,
+     809,
+     36
+    ],
+    "hud": [
+     24,
+     165,
+     1592,
+     42
+    ],
+    "lane": [
+     37,
+     230,
+     1231,
+     219
+    ],
+    "file": [
+     1475,
+     230,
+     137,
+     219
+    ],
+    "rule": [
+     614,
+     464,
+     412,
+     33
+    ]
+   }
+  },
+  "open-live": {
+   "name": "open-live",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "live",
+   "textSnippet": "Your job now: Line drops? Click smaller numbers. Line rises? Click bigger ones.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions Minutes of the lesson left: 59 Pause Your job now: Line drops? Click smaller numbers. Line rises? Click bigger ones. Stuck? Show me Listening Unhappy Left on a stutter Lost their sound Hates crackle Wants stereo Listening: 94 Last week: 64 Line: 12 KB a second Your stream: 48 KB a second Line steady STUTTER! Your stream is bigger than the line. Samples a second 24,000 12,000 6,000 3,000 Bits 16 8 Speakers Stereo: two Mono: one Drum Clap Bass Bell Hi-hat Sounds you did not use in your beat are added for you. Show time",
+   "chunkHash": "58fc827ef09b",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x517",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     24,
+     84,
+     998,
+     36
+    ],
+    "crowd": [
+     24,
+     155,
+     267,
+     267
+    ],
+    "line": [
+     375,
+     215,
+     469,
+     79
+    ],
+    "cuts": [
+     871,
+     155,
+     745,
+     152
+    ]
+   }
+  },
+  "open-lev": {
+   "name": "open-lev",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "lev",
+   "textSnippet": "Your job now: Move the mouse. Put the pink square on the line nearest each dot.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions Minutes of the lesson left: 60 Pause Your job now: Move the mouse. Put the pink square on the line nearest each dot. Stuck? Show me 2 bits = 4 levels Lives ♥♥ Held: 2 levels 😎Crusher ♥♥♥",
+   "chunkHash": "58fc827ef09b",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x389",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     19,
+     68,
+     823,
+     29
+    ],
+    "lives": [
+     246,
+     133,
+     125,
+     34
+    ],
+    "dots": [
+     672,
+     204,
+     768,
+     108
+    ],
+    "mine": [
+     237,
+     238,
+     35,
+     24
+    ],
+    "him": [
+     182,
+     347,
+     29,
+     22
+    ]
+   }
+  },
+  "open-p2": {
+   "name": "open-p2",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "lev",
+   "textSnippet": "Your job now: Move the mouse. Put the pink square on the line nearest each dot.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions Minutes of the lesson left: 60 Pause Your job now: Move the mouse. Put the pink square on the line nearest each dot. Stuck? Show me 2 bits = 4 levels Lives ♥♥ Held: 2 levels 😎Crusher ♥♥♥",
+   "chunkHash": "58fc827ef09b",
+   "contentVersion": "2026-12-31d",
+   "px": "1280x328",
+   "by": "opening-shots"
+  },
+  "open-p3": {
+   "name": "open-p3",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "stick",
+   "textSnippet": "Your job now: Line the song up with a space. Too tall? Halve it. Then click Send.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions Minutes of the lesson left: 60 Pause Your job now: Line the song up with a space. Too tall? Halve it. Then click Send. Stuck? Show me Stars: 5 Booth record: 62 Songs to come: 16 STICK · 127 MB 5★ 5★ Song 2 of 18: 2 min, 44,100 samples a second, 16 bits: 10.6 MB. This song now: 5 stars ▲ Up ▼ Down Halve the rate Halve the bits Send ▶ Keys: ↑ up, ↓ down, R halve the rate, B halve the bits, Space send.",
+   "chunkHash": "58fc827ef09b",
+   "contentVersion": "2026-12-31d",
+   "px": "980x460",
+   "by": "opening-shots"
+  },
+  "open-p4": {
+   "name": "open-p4",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "sq",
+   "textSnippet": "Your job now: Click every sound no ear can hear. Leave the rest.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions Minutes of the lesson left: 60 Pause Your job now: Click every sound no ear can hear. Leave the rest. Stuck? Show me Squeezed out: 0% 😎The Squeezer: 4% Listeners who noticed: 0 (at 3 you lose) Sounds to come: 36 Whistle 22,500 Hz Drum 150 Hz Rumble 14 Hz Bass 330 Hz The Squeezer clicks here YOUR FILE Ears hear 20 Hz to 20,000 Hz only.",
+   "chunkHash": "58fc827ef09b",
+   "contentVersion": "2026-12-31d",
+   "px": "1200x300",
+   "by": "opening-shots"
+  },
+  "open-p5": {
+   "name": "open-p5",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "live",
+   "textSnippet": "Your job now: Line drops? Click smaller numbers. Line rises? Click bigger ones.",
+   "cardText": "Sound Booth Start Samples Bits File size Squeeze Live show More to try End questions Minutes of the lesson left: 59 Pause Your job now: Line drops? Click smaller numbers. Line rises? Click bigger ones. Stuck? Show me Listening Unhappy Left on a stutter Lost their sound Hates crackle Wants stereo Listening: 100 Last week: 64 Line: 96 KB a second Your stream: 48 KB a second Line drops to 48 KB. Seconds left: 3 Nobody is leaving. Hold it there. Samples a second 24,000 12,000 6,000 3,000 Bits 16 8 Speakers Stereo: two Mono: one Drum Clap Bass Bell Hi-hat Sounds you did not use in your beat are added for you. Show time",
+   "chunkHash": "58fc827ef09b",
+   "contentVersion": "2026-12-31d",
+   "px": "390x390",
+   "by": "opening-shots"
   }
  }
 }

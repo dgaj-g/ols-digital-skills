@@ -61,7 +61,7 @@ const PLANNED = Array.from(new Set(
   [].concat(Object.keys(DECK_SHOTS), Object.keys(BRIEF_SHOTS), Object.keys(COMPOSED))
 )).filter(id => id !== 'j1-01').sort();
 const LESSONS = ALL ? PLANNED : (ONE ? [ONE] : []);
-if (!LESSONS.length) {
+if (!LESSONS.length && require.main === module) {
   console.error('name a lesson: --lesson j2-01   (or --all for ' + PLANNED.join(', ') + ')');
   process.exit(2);
 }
@@ -662,9 +662,9 @@ async function walkAndShoot(page, owed, take, budget) {
    leave — no other studio meant no press pass could be spent, so the V2 note
    never unlocked. The teacher's brief carries a picture of that marquee too,
    and it must not be the preview's bots either. */
-async function stagePressNight(ctx, page, lesson) {
+async function stagePressNight(ctx, page, lesson, who) {
   console.log('  · staging a second studio so the marquee is real…');
-  const pB = await pupil(ctx, 'sean', lesson, false);
+  const pB = await pupil(ctx, who || 'sean', lesson, false);
   for (let i = 0; i < 260; i++) {
     const done = await pB.evaluate(() => {
       const s = window.App && App.state && App.state.chunks[App.state.chunkIdx];
@@ -1233,7 +1233,9 @@ async function captureLesson(browser, lesson) {
     Object.keys(briefMan.shots).length + ' brief rows @ ' + CONTENT_VERSION);
 }
 
-(async () => {
+/* opening-shots-studio.js borrows the pupil, the second studio and the walk; it takes its own pictures */
+module.exports = { chromium, sleep, pupil, stagePressNight, settled, walkAndShoot, chunkHash, contentAnchor, CONTENT_VERSION, lessonJson };
+if (require.main === module) (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
     for (const l of LESSONS) await captureLesson(browser, l);

@@ -26,31 +26,174 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Pixel Factory",
-     "sub": "Images are numbers wearing make-up.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a blurred photograph. Pupils click Sharper until they can name it. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "How a computer stores a picture",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about six minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today is about the pictures on a screen, such as the photos on your phone. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: how a computer stores a picture",
-     "bullets": [
-      "A picture on a screen is a grid of small squares.",
-      "Each square is a pixel.",
-      "Each pixel is stored as a number."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a picture to a computer?",
+         "It is lots of small squares of colour, side by side. Each square is stored as a number."
+        ],
+        [
+         "Why do we not see the squares?",
+         "They are tiny, and one photo can have millions of them. You can see them if you zoom in far enough."
+        ],
+        [
+         "Why does it matter?",
+         "A good photo can be a big file. Big files fill up your phone and are slow to send."
+        ],
+        [
+         "What will you find out?",
+         "You find out how to make a picture look good and still keep its file small."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has named the mystery picture.\n\nSAY: read the three lines aloud. Do not explain them now. The four parts teach them one at a time."
+     "notes": "SAY: before anybody clicks anything, I will tell you what this lesson is about. Read each question aloud. Then read its answer.\n\nASK: has anybody's phone ever said that its storage is full? What was filling it up? Take one or two answers. Photos and videos are usually the reason.\n\nTHEN SAY: today you find out why a photo takes up so much room, and what you can do about it."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Name the mystery picture, then answer five warm-up questions.",
-      "Work through the four parts in order.",
-      "Then try more activities, in any order.",
-      "Last, answer five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "How numbers make a picture",
+     "sub": "This flower is 6 squares across and 6 squares down.",
+     "show": [
+      {
+       "picture": "open-flower"
+      },
+      {
+       "three": [
+        [
+         "The numbers",
+         "The computer stores these. There is one number for each square."
+        ],
+        [
+         "The picture",
+         "This is what you see. Each number has become one square of colour."
+        ],
+        [
+         "The key",
+         "It says which colour each number means. Here, 2 means red."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: nothing is timed. A few screens ask for a sum, and you may use paper. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: this small flower is a picture on the right and a sheet of numbers on the left. They match, square for square. Read the three boxes aloud.\n\nDO: point to the first number in the top row, then to the first square in the top row. The number is 0 and the square is blue.\n\nASK: what colour is a square with the number 1? The answer is yellow. Look at the key.\n\nASK: if I change one of the 2s to a 3, what happens? The answer is that one red square turns green."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Today you work in a picture factory",
+     "sub": "The factory has a machine that paints pictures from numbers. You learn to run it.",
+     "show": [
+      {
+       "places": [
+        [
+         "open-p1",
+         "Paint by numbers",
+         "You change the numbers. The picture changes with them."
+        ],
+        [
+         "open-p2",
+         "Fewer squares",
+         "You choose how many squares the machine paints."
+        ],
+        [
+         "open-p3",
+         "Colours",
+         "You use switches to give the machine more colours."
+        ],
+        [
+         "open-p4",
+         "Right for the job",
+         "Customers order pictures. You choose the squares and the colours for each one."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: a different screen comes up for each part, and each part gives you a different job. Here are the four parts in order. Read each row aloud and point to its picture.\n\nTHEN SAY: these names are also in a row along the top of your screen. The gold one is the part you are doing now. The green ones are finished.\n\nALSO SAY: we will stop and look at each part together before you do it, so do not worry about remembering all of this.\n\nASK: which part has customers in it? The answer is Right for the job.\n\nTHEN SAY: after the four parts there are ten more activities to choose from. Then there are five questions to finish."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your first screen: name the mystery picture",
+     "sub": "A photograph with very few squares is hard to recognise. Can you tell what this one shows?",
+     "show": [
+      {
+       "labels": "open-hook",
+       "up": [
+        [
+         "Your job now",
+         "This bar always tells you what to do. It changes, so keep reading it.",
+         "job"
+        ],
+        [
+         "Stuck? Show me",
+         "Click it if you do not know what to do.",
+         "help"
+        ]
+       ],
+       "down": [
+        [
+         "The mystery picture",
+         "Now it is only 5 squares across.",
+         "photo",
+         0.8
+        ],
+        [
+         "Sharper",
+         "Click it to get more squares.",
+         "sharper",
+         0.9,
+         [
+          428,
+          441,
+          276
+         ]
+        ],
+        [
+         "Four names",
+         "Click the name that you think is right.",
+         "names"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the first thing you will see. Each label has a line to the thing it is about.\n\nDO: point to the thing first. Then read its label aloud.\n\nASK: where do you look to find out what to do now? The answer is the bar that says Your job now.\n\nTHEN SAY: when you have named the picture, you answer five quick questions about earlier lessons. Then the first game starts. I will ask you to stop soon, so that we can look at it together.\n\nDo not tell pupils what the mystery picture is. If somebody calls out a guess, say that they will soon find out."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 236,
+       "rows": [
+        [
+         "You do not know what to do next.",
+         "Read the bar that says **Your job now**. If that is not enough, click **Stuck? Show me** beside it."
+        ],
+        [
+         "You get something wrong.",
+         "Read the message on the screen. It tells you what went wrong. Then try again."
+        ],
+        [
+         "There is a sum to do.",
+         "You can do it on paper. Nobody is timing you."
+        ],
+        [
+         "Your teacher tells you to stop and look.",
+         "Click **Pause** at the top right. Click **Carry on** to go back to your work."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,52 +202,149 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Part 1 · Paint by numbers",
-     "bullets": [
-      "Each pixel has one number.",
-      "The number says which colour.",
-      "A key says what each number means."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Paint by numbers: five things to look for",
+     "sub": "You change the numbers to change the picture.",
+     "show": [
+      {
+       "labels": "open-paint",
+       "up": [
+        [
+         "Your job now",
+         "Look here first. It is different on each screen.",
+         "job"
+        ],
+        [
+         "The key",
+         "It says what each number means. Here, 2 is orange.",
+         "key"
+        ]
+       ],
+       "down": [
+        [
+         "The number sheet",
+         "Click a number until it is the one you want.",
+         "sheet"
+        ],
+        [
+         "The picture",
+         "It changes as you change the numbers.",
+         "picture"
+        ],
+        [
+         "Check",
+         "Click it when you have finished.",
+         "check"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are at the first part.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: click a number on the sheet to change it. Watch the picture change. Then click Check.",
-     "shot": "pixels-paint"
+     "notes": "WHEN: when most of the class has finished the five quick questions. This takes two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: now you know what the mystery picture was. This is the same toad, made from only 64 squares. Your first job is to make it wink. Point to each thing first. Then read its label aloud.\n\nASK: how do you find the number for one square of the picture? The answer is to count along to the same place on the number sheet. The row names down the side help.\n\nTHEN: tell pupils to click Carry on.\n\nDo not tell pupils which numbers make the wink."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Part 2 · Fewer squares",
-     "bullets": [
-      "Pixels across × pixels down = pixels altogether.",
-      "5 pixels across and 4 down makes 5 × 4 = 20 pixels.",
-      "The number of pixels is the resolution."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Next: Fewer squares",
+     "sub": "Each square in a picture is called a pixel. The machine can only use a small number of pixels.",
+     "show": [
+      {
+       "picture": "open-fewer"
+      },
+      {
+       "three": [
+        [
+         "What is your job?",
+         "Choose a size. You want the sharpest picture that the machine can finish."
+        ],
+        [
+         "How do you work it out?",
+         "Multiply squares across by squares down. For 5 across and 4 down, that is 20 pixels."
+        ],
+        [
+         "What if it is too big?",
+         "The machine runs out of pixels before the picture is finished. Try a smaller size."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Paint by numbers.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: click a size and watch the machine paint it. If the machine runs out of pixels, click a smaller size.",
-     "shot": "pixels-fewer"
+     "notes": "WHEN: when the first few pupils finish Paint by numbers. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: point to the words Pixels left, under the empty picture. That is how many pixels the machine has. Then read the three boxes aloud.\n\nALSO SAY: the number of pixels in a picture is called its resolution. A higher resolution means more pixels.\n\nTHEN: tell pupils to click Carry on.\n\nDo not work out any of the sizes on the slide with the class."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Part 3 · Colours",
-     "bullets": [
-      "More bits for each pixel, more colours.",
-      "1 bit gives 2 colours. 2 bits give 4 colours.",
-      "The bits for each pixel are the colour depth."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Next: Colours",
+     "sub": "A bit is a 0 or a 1. Think of it as a switch that is off or on.",
+     "show": [
+      {
+       "labels": "open-switch",
+       "up": [
+        [
+         "The switches",
+         "Click a switch to change it from 0 to 1, or back again.",
+         "sws"
+        ],
+        [
+         "The colours you have found",
+         "Each pattern of 0s and 1s gives a colour. A question mark is one you still have to find.",
+         "rack",
+         1.5
+        ]
+       ],
+       "down": [
+        [
+         "The picture",
+         "Each new colour fills in more of it. Find every pattern to finish it.",
+         "grid"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Fewer squares.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: click the switches to find every pattern. Each new pattern unlocks a colour.",
-     "shot": "pixels-colours"
+     "notes": "WHEN: when the first few pupils finish Fewer squares. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: computers store everything with 0s and 1s. In this part you find out how 0s and 1s can stand for colours. Point to each thing first. Then read its label aloud.\n\nASK: what is the pattern for green on this screen? The answer is 0 0. Both switches are at 0.\n\nTHEN SAY: later you get more switches. The number of bits for each pixel is called the colour depth.\n\nTHEN: tell pupils to click Carry on.\n\nDo not say how many colours one bit gives, because an end question asks about it."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Part 4 · Right for the job",
-     "bullets": [
-      "A small file opens fast.",
-      "A sharp picture needs more pixels.",
-      "Each job needs its own settings."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Right for the job: four things to look for",
+     "sub": "A sharper picture is a bigger file. More colours make the file bigger too.",
+     "show": [
+      {
+       "labels": "open-job",
+       "up": [
+        [
+         "What the customer needs",
+         "Read this first. It tells you how many colours the picture needs, and how big the file can be.",
+         "order"
+        ]
+       ],
+       "down": [
+        [
+         "The size and the limit",
+         "Red means too big. Green means it fits.",
+         "size",
+         0.85
+        ],
+        [
+         "Send it",
+         "Click it when both sliders are set.",
+         "send",
+         0.8
+        ],
+        [
+         "The two sliders",
+         "Squares across makes it sharper. Bits for each pixel gives it more colours.",
+         "sliders",
+         1.3,
+         [
+          1090,
+          1090,
+          400
+         ]
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Colours.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: read what each customer needs. Set both sliders, then click Send it. A wrong file comes back with the reason and costs a star.",
-     "shot": "pixels-job"
+     "notes": "WHEN: when the first few pupils finish Colours. This takes two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: this part uses everything you have learned so far. A customer orders a picture. You set the two sliders, and the machine makes it. Point to each thing first. Then read its label aloud.\n\nASK: is the file on this slide too big or small enough? The answer is that it is too big. The size is in red, and it is over the limit.\n\nALSO SAY: a byte is a unit for how big a file is. 1 KB is about 1,000 bytes. The file must be under the limit.\n\nTHEN SAY: there are three orders. You get three stars for an order if it is right the first time. If you send the wrong picture, the customer sends it back and tells you why, and you lose a star. So read what they need before you click Send it.\n\nTHEN: tell pupils to click Carry on."
     }
    ]
   },
@@ -139,11 +379,11 @@
      "heading": "Before the bell",
      "sub": "See you in a fortnight.",
      "bullets": [
-      "Click Go to the end questions now. It is at the top of the screen.",
+      "Click **Go to the end questions**. It is at the top of the screen.",
       "Answer the five questions. Then say how it went and if you enjoyed it.",
       "Everything you did is saved."
      ],
-     "notes": "WHEN: five minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: ask one pupil what a pixel is. Ask another pupil what happens to the file when a picture has more pixels."
+     "notes": "WHEN: five minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of something. It is saved.\n\nTHEN: when the class has finished the questions, ask one pupil what a pixel is. The answer is one square of a picture. Ask another pupil what happens to the file when a picture has more pixels. The answer is that the file gets bigger."
     }
    ]
   }

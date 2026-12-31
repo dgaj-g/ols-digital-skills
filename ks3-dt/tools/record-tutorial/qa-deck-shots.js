@@ -35,6 +35,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const scene = require('../slides-deck/scene-layout.js');   /* the opening slides (kind 'scene') */
 
 const ROOT = path.join(__dirname, '..', '..');
 const CONTENT = path.join(ROOT, 'content');
@@ -254,6 +255,89 @@ const CHROME_PINS = {
   }
 };
 
+/* The pictures on the opening slides (31 Dec 2026). opening-shots.js takes them from the built lesson; each is pinned to the
+   job line or the words that only its own screen has. */
+const OPENING_PINS = {
+  'j1-05': {
+    'contracts': { must: [/catch it/i, /quiz master/i], says: 'the contracts to choose from' },
+    'contract': { must: [/studio name/i, /sign the contract/i], says: 'the foot of an opened contract' },
+    'kit': { must: [/1 · the kit/i, /download the/i], says: 'the first part of the studio desk' },
+    'blueprint': { must: [/2 · the blueprint/i], says: 'the second part of the studio desk' },
+    'qa': { must: [/3 · the qa desk/i], says: 'the third part of the studio desk' },
+    'test': { must: [/the test/i, /i tried it/i], says: 'one test, opened' },
+    'press': { must: [/the marquee/i, /a catching game/i], says: 'the class board' },
+    'review': { must: [/file the review/i], says: 'the review form' }
+  },
+  'j1-08': {
+    'p1': { must: [/click a number on the sheet to change it/i], says: 'Paint by numbers' },
+    'p2': { must: [/click a size for the machine to paint/i], says: 'Fewer squares' },
+    'p3': { must: [/click the switches to find all four patterns/i], says: 'Colours' },
+    'p4': { must: [/set both sliders\. then click send it/i], says: 'Right for the job' },
+    'hook': { must: [/click sharper until you can name the picture/i], says: 'the first screen' },
+    'paint': { must: [/click a number on the sheet to change it/i], says: 'Paint by numbers, up close' },
+    'fewer': { must: [/click a size for the machine to paint/i], says: 'Fewer squares, up close' },
+    'switch': { must: [/click the switches to find all four patterns/i], says: 'Colours, up close' },
+    'job': { must: [/set both sliders\. then click send it/i], says: 'Right for the job, up close' }
+  },
+  'j1-09': {
+    'p1': { must: [/bid lower than crusher/i], says: 'Samples' },
+    'p2': { must: [/put the pink square on the line nearest each dot/i], says: 'Bits' },
+    'p3': { must: [/line the song up with a space/i], says: 'File size' },
+    'p4': { must: [/click every sound no ear can hear/i], says: 'Squeeze' },
+    'p5': { must: [/line drops\? click smaller numbers/i], says: 'Live show' },
+    'hook': { must: [/move the mouse up and down to draw your tune/i], says: 'the first screen' },
+    'copy': { must: [/see how wrong its copy is/i], says: 'the copy beside the tune' },
+    'bluff': { must: [/bid lower than crusher/i], says: 'Samples, up close' },
+    'lev': { must: [/put the pink square on the line nearest each dot/i], says: 'Bits, up close' },
+    'stick': { must: [/line the song up with a space/i], says: 'File size, up close' },
+    'sq': { must: [/click every sound no ear can hear/i], says: 'Squeeze, up close' },
+    'live': { must: [/line drops\? click smaller numbers/i], says: 'Live show, up close' }
+  },
+  'j2-10': {
+    'hatch': { must: [/something is inside your computer\. click the egg/i], says: 'the first screen' },
+    'trick': { must: [/now type its word/i], says: 'typing the word on the egg' },
+    'guard': { must: [/click it before mo opens it/i], says: 'guarding Mo' },
+    'show': { must: [/type two words, then press enter/i], says: 'the show' },
+    's-start': { must: [/click the egg/i], says: 'Start' },
+    'night': { must: [/keep the words safe\. click any bug that gets in/i], says: 'a night' },
+    'street': { must: [/get into seven houses/i], says: 'the worm in the street' },
+    's-storm': { must: [/with pip/i], says: 'the storm' },
+    's-show': { must: [/never the same mix twice/i], says: 'the show' },
+    'nightrow': { must: [/your job now|start night 1/i], says: 'a night, with the row of parts' },
+    'nightbug': { must: [/click it before mo opens it/i], says: 'a night, with a bug in it' },
+    'sh-a': { must: [/antivirus: out of date/i], says: 'the antivirus sign' },
+    'sh-b': { must: [/updating/i], says: 'the antivirus sign, updating' },
+    'sh-c': { must: [/antivirus: up to date/i], says: 'the antivirus sign, up to date' },
+    'worm': { must: [/pink worm/i], says: 'the worm' },
+    'file': { must: [/yellow virus file/i], says: 'the virus file' },
+    'shelf': { must: [/backup shelf/i], says: 'the backup shelf' },
+    'spy': { must: [/purple spy bug/i], says: 'the spy bug' },
+    'log': { must: [/blue bug/i], says: 'the blue bug' },
+    'walk': { must: [/mo is walking into trouble/i], says: 'the wall of words' },
+    'giant': { must: [/all the worms joined into one/i], says: 'the giant worm' }
+  },
+  'j3-09': {
+    'hook': { must: [/click stop the clip just before the bar is full/i], says: 'the first screen' },
+    'claim': { must: [/click the evidence that tests his claim/i], says: 'Case 1, a claim' },
+    'study': { must: [/a real study, 1 of 3/i], says: 'Case 2, a study' },
+    'p2': { must: [/choose your settings\. then click run the term/i], says: 'Case 2' },
+    'p3': { must: [/rest on this evidence, or pass it/i], says: 'Case 3' },
+    'term': { must: [/choose your settings\. then click run the term/i], says: 'the term, up close' },
+    'hl': { must: [/higher or lower, 1 of 5/i], says: 'Higher or lower' },
+    'vote': { must: [/click your vote/i], says: 'a class vote' },
+    'fakes': { must: [/throw out the cards that are not evidence/i], says: 'the cards that are not evidence' },
+    'appeal': { must: [/is ms devlin right about your evidence/i], says: 'the appeal' }
+  },
+  'j3-10': {
+    'grab': { must: [/click three notes before the clock runs out/i], says: 'the first screen' },
+    'bid': { must: [/too dear\? click drop out/i], says: 'The wishlist' },
+    'hold': { must: [/click a note\. then click what to do with it/i], says: 'Hold on!' },
+    'pitch': { must: [/build your story card/i], says: 'The pitch' },
+    'week': { must: [/click what to build next/i], says: 'Launch week' }
+  }
+};
+for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];
+
 /* Pictures used under someone else's licence. The credit rides on the pupil's
    own card, so it must ride on the board too — and it is checked rather than
    remembered, because "keep the credit" is exactly the kind of instruction that
@@ -299,6 +383,7 @@ function shotsOn(deck) {
     for (const sl of sec.slides || []) {
       if (sl.shot) names.push(sl.shot);
       for (const n of sl.shots || []) names.push(n);
+      if (sl.kind === 'scene') names.push(...scene.pictures(sl));
     }
   }
   return Array.from(new Set(names));
@@ -390,6 +475,17 @@ function checkShot(name, row, lesson, lessonJson, opts) {
     if (typeof row.tSeconds !== 'number') {
       errs.push('records no timestamp, so nobody can go back and look at the moment it claims');
     }
+    return errs;
+  }
+
+  /* a `drawn` row claims: this picture is ours, made to show an idea that no screen shows. So it must say what it is,
+     and the file that draws it must still be here to draw it again. */
+  if (row.kind === 'drawn') {
+    if (norm(row.says).length < 15) errs.push('is a drawing that does not say what it shows');
+    if (!norm(row.cardText)) errs.push('is a drawing that records none of the words on it');
+    const by = path.join(__dirname, 'opening-shots', lesson + '-draw.js');
+    if (!fs.existsSync(by) || fs.readFileSync(by, 'utf8').indexOf("'" + name + "'") < 0) errs.push('is a drawing, and no file here draws it');
+    if ((!opts || !opts.skipFile) && !fs.existsSync(png)) errs.push('the drawing itself is missing (' + path.relative(ROOT, png) + ')');
     return errs;
   }
 
@@ -583,6 +679,21 @@ for (const year of fs.readdirSync(CONTENT)) {
   } else {
     notes.push('control: a still cut from an older version of l2-tutorial.mp4 was REJECTED');
   }
+})();
+
+/* the drawing and the opening picture: a drawing nothing here draws, and one game's picture under another's name, must fail */
+(function openingControls() {
+  const f = path.join(CONTENT, 'j1', 'lessons', 'j1-08.json');
+  if (!fs.existsSync(f)) { fail('OPENING CONTROLS could not run: j1-08 is not packed'); return; }
+  const lj = JSON.parse(fs.readFileSync(f, 'utf8')), skip = { skipFile: true, skipFresh: true };
+  const drawn = { kind: 'drawn', says: 'a small picture beside its numbers', cardText: '0 1 2' };
+  const shot = { kind: 'app', chunkId: 'hour', textSnippet: 'Set both sliders. Then click Send it.', cardText: 'Set both sliders. Then click Send it.' };
+  const say = (good, what) => good ? notes.push('control: ' + what) : fail('CONTROL FAILED: ' + what);
+  say(!checkShot('open-flower', drawn, 'j1-08', lj, skip).length, 'a drawing that its own file draws PASSES');
+  say(checkShot('open-nobody', drawn, 'j1-08', lj, skip).length > 0, 'a drawing that no file draws is REJECTED');
+  say(!checkShot('open-job', shot, 'j1-08', lj, skip).length, 'an opening picture of its own screen PASSES');
+  say(checkShot('open-paint', shot, 'j1-08', lj, skip).length > 0, "an opening picture of another game's screen is REJECTED");
+  say(shotsOn({ sections: [{ slides: [{ kind: 'scene', show: [{ labels: 'open-job' }] }] }] })[0] === 'open-job', 'pictures on opening slides are found');
 })();
 
 /* ───────────────────────────── the verdict ──────────────────────────────── */

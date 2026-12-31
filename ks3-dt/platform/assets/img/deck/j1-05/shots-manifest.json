@@ -93,6 +93,240 @@
    },
    "chunkHash": "77a4961f1746",
    "px": "1372x351"
+  },
+  "open-contract": {
+   "name": "open-contract",
+   "kind": "app",
+   "chunkId": "sign",
+   "selector": ".std-sig-label, .std-sig-input, .std-sign",
+   "textSnippet": "STUDIO NAME Sign the contract",
+   "contentAnchor": null,
+   "cardText": "STUDIO NAME Sign the contract",
+   "chunkHash": "145fc874d179",
+   "contentVersion": "2026-12-31d",
+   "px": "1224x366",
+   "by": "opening-shots",
+   "marks": {
+    "name": [
+     12,
+     59,
+     1200,
+     100
+    ],
+    "sign": [
+     12,
+     249,
+     396,
+     107
+    ]
+   }
+  },
+  "open-kit": {
+   "name": "open-kit",
+   "kind": "app",
+   "chunkId": "build",
+   "selector": ".std-tool",
+   "textSnippet": "📍 In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite.",
+   "contentAnchor": "📍 In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite.",
+   "cardText": "1 · THE KIT Start here. Your kit cannot choose, count or end yet. A yellow note in it, the STUDIO NOTE, shows where your blocks go. ⬇️ Download the Catch It kit Open the Scratch editor ↗ 📍 In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite. The kit is open in Scratch, and I found its STUDIO NOTE comment",
+   "chunkHash": "415a455de764",
+   "contentVersion": "2026-12-31d",
+   "px": "884x524",
+   "by": "opening-shots",
+   "marks": {}
+  },
+  "open-test": {
+   "name": "open-test",
+   "kind": "app",
+   "chunkId": "build",
+   "selector": ".std-qa-row",
+   "textSnippet": "Click the green flag. Catch just one apple, and watch the score before and after.",
+   "contentAnchor": "Click the green flag. Catch just one apple, and watch the score before and after.",
+   "cardText": "1 The catch scores ▲ THE TEST Click the green flag. Catch just one apple, and watch the score before and after. I tried it — let me say what happened",
+   "chunkHash": "415a455de764",
+   "contentVersion": "2026-12-31d",
+   "px": "1520x470",
+   "by": "opening-shots",
+   "marks": {
+    "what": [
+     12,
+     128,
+     1508,
+     185
+    ],
+    "run": [
+     40,
+     325,
+     708,
+     107
+    ]
+   }
+  },
+  "open-contracts": {
+   "name": "open-contracts",
+   "kind": "app",
+   "chunkId": "sign",
+   "selector": ".std-contract, .std-contract ~ .std-contract ~ .std-contract",
+   "textSnippet": "Catch the falling apples.",
+   "contentAnchor": "Catch the falling apples.",
+   "cardText": "Catch It Catch the falling apples. OPEN Quiz Master Host a quiz show. OPEN",
+   "chunkHash": "145fc874d179",
+   "contentVersion": "2026-12-31d",
+   "px": "1640x604",
+   "by": "opening-shots",
+   "marks": {
+    "catch": [
+     11,
+     11,
+     519,
+     583
+    ],
+    "maze": [
+     561,
+     11,
+     519,
+     583
+    ],
+    "quiz": [
+     1111,
+     11,
+     519,
+     583
+    ]
+   }
+  },
+  "open-snack": {
+   "name": "open-snack",
+   "kind": "film-frame",
+   "src": "assets/video/l5/l5-half1.mp4",
+   "tSeconds": 244,
+   "filmHash": "564c0bddfebb",
+   "crop": [
+    0,
+    70,
+    1280,
+    515
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "the snack machine from the film, with the question and the two parts of the if/else block",
+   "contentVersion": "2026-12-31d",
+   "px": "1280x515",
+   "by": "opening-shots",
+   "marks": {
+    "question": [
+     660,
+     80,
+     280,
+     75
+    ],
+    "yes": [
+     610,
+     180,
+     370,
+     75
+    ],
+    "no": [
+     610,
+     395,
+     370,
+     75
+    ],
+    "machine": [
+     85,
+     25,
+     310,
+     480
+    ]
+   }
+  },
+  "open-blueprint": {
+   "name": "open-blueprint",
+   "kind": "app",
+   "chunkId": "build",
+   "selector": ".std-tool ~ .std-tool",
+   "textSnippet": "🗺️ Open the blueprint 🎥 The worked example & the tests 🎥 The idea — watch the first half again",
+   "contentAnchor": "🗺️ Open the blueprint 🎥 The worked example & the tests 🎥 The idea — watch the first half again",
+   "cardText": "2 · THE BLUEPRINT Keep this open while you build. Add the blocks in order. Step 3 is the big one, at the STUDIO NOTE. 🗺️ Open the blueprint 🎥 The worked example & the tests 🎥 The idea — watch the first half again",
+   "chunkHash": "415a455de764",
+   "contentVersion": "2026-12-31d",
+   "px": "884x524",
+   "by": "opening-shots",
+   "marks": {}
+  },
+  "open-qa": {
+   "name": "open-qa",
+   "kind": "app",
+   "chunkId": "build",
+   "selector": ".std-qadesk",
+   "textSnippet": "Try each test in Scratch. Click what really happened. A fail shows the fix.",
+   "contentAnchor": "Try each test in Scratch. Click what really happened. A fail shows the fix.",
+   "cardText": "3 · THE QA DESK Test once your game runs. Try each test in Scratch. Click what really happened. A fail shows the fix. 1 The catch scores ▼ 2 A miss costs a life ▼ 3 One fall, one outcome ▼ 4 Game over means over ▼",
+   "chunkHash": "415a455de764",
+   "contentVersion": "2026-12-31d",
+   "px": "884x524",
+   "by": "opening-shots",
+   "marks": {}
+  },
+  "open-press": {
+   "name": "open-press",
+   "kind": "app",
+   "chunkId": "press",
+   "selector": ".gal-marquee-head, .gal-marquee-grid",
+   "textSnippet": "The marquee — pick a studio, play it at their desk, then review it here",
+   "contentAnchor": null,
+   "cardText": "The marquee — pick a studio, play it at their desk, then review it here BRAMBLE ROW STUDIO Comet Catch Move the tray with the arrow keys. Catch the comets before they land. A CATCHING GAME PAPER LANTERN GAMES Lantern Drop Move the lantern left and right. Catch the sparks before they land. A CATCHING GAME",
+   "chunkHash": "2c6aaef86f10",
+   "contentVersion": "2026-12-31d",
+   "px": "1093x387",
+   "by": "opening-shots",
+   "marks": {
+    "studio": [
+     40,
+     110,
+     290,
+     36
+    ],
+    "game": [
+     559,
+     73,
+     522,
+     303
+    ]
+   }
+  },
+  "open-review": {
+   "name": "open-review",
+   "kind": "app",
+   "chunkId": "press",
+   "selector": ".gal-desk .gal-stem-input, .gal-desk .gal-stem-input[data-stem=wonder], .gal-desk .gal-file-btn",
+   "textSnippet": "File the review · signed",
+   "contentAnchor": null,
+   "cardText": "File the review · signed",
+   "chunkHash": "2c6aaef86f10",
+   "contentVersion": "2026-12-31d",
+   "px": "1144x454",
+   "by": "opening-shots",
+   "marks": {
+    "like": [
+     12,
+     64,
+     1120,
+     96
+    ],
+    "wonder": [
+     12,
+     221,
+     1120,
+     96
+    ],
+    "file": [
+     12,
+     337,
+     476,
+     107
+    ]
+   }
   }
  }
 }
