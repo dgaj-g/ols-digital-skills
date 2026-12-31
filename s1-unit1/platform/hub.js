@@ -134,35 +134,91 @@ var Hub = (function () {
     unBig(); // a slide set always opens on the normal screen
     var t = D.t, d = D.d; i = Math.min(Math.max(1, i || 1), d.n);
     T.at({ screen: "slides", deck: deck, i: i }); onQ = null;
-    var body = el('<div class="slides">' + job(L.slideJob, L.slideHelp) + '<div class="sbar2"><button class="btn sm ghost" id="sall" aria-expanded="false" aria-controls="spick">' + h(L.slidesAll) + '</button><button class="btn sm ghost" id="sfull" aria-pressed="false">' + h(L.fullWindow) + '</button></div><div class="spick" id="spick" hidden><div class="sphead"><h2>' + h(L.pickHead) + '</h2><button class="btn sm" id="spback"></button></div><div class="sgrid" id="sgrid"></div></div><div class="slide" id="slide"><img id="simg" alt=""><div class="sfail" id="sfail" hidden><p>' + h(L.slideFail) + '</p><button class="btn sm" id="sretry">' + h(L.tryAgain) + '</button></div></div><p class="smore" id="smore" aria-live="polite"></p><div class="snav"><button class="btn ghost" id="sprev">' + h(L.prev) + '</button><span class="scount" id="scount"></span><button class="btn" id="snext">' + h(L.next) + '</button></div></div>');
+    var body = el('<div class="slides">' + job(L.slideJob, L.slideHelp) + '<div class="sbar2"><button class="btn sm" id="sagain" hidden></button><button class="btn sm ghost" id="sall" aria-expanded="false" aria-controls="spick">' + h(L.slidesAll) + '</button><button class="btn sm ghost" id="sfull" aria-pressed="false">' + h(L.fullWindow) + '</button></div><div class="spick" id="spick" hidden><div class="sphead"><h2>' + h(L.pickHead) + '</h2><button class="btn sm" id="spback"></button></div><div class="sgrid" id="sgrid"></div></div><div class="slide" id="slide"><img id="simg" alt=""><div class="smove" id="smove" aria-hidden="true" hidden></div><div class="sfail" id="sfail" hidden><p>' + h(L.slideFail) + '</p><button class="btn sm" id="sretry">' + h(L.tryAgain) + '</button></div></div><p class="smore" id="smore" aria-live="polite"></p><div class="snav"><button class="btn ghost" id="sprev">' + h(L.prev) + '</button><span class="scount" id="scount"></span><button class="btn" id="snext">' + h(L.next) + '</button></div></div>');
     var bar = '<div class="stagebar" data-hue="1"><div class="t" id="sbar"></div><div class="line"><i id="sline"></i></div></div>';
     T.shell(crumb(t, d.title), body, bar); wireCrumb(t); wireHelp();
     // a slide with click animations shows one picture per click (NN-0 … NN-(c-1)) before the finished slide NN, so an
     // answer stays hidden until she presses Next, as in the slideshow; s = clicks shown on slide i
-    var img = document.getElementById("simg"), pre = new Image(), tries = 0, s = 0;
+    var img = document.getElementById("simg"), pre = new Image(), tries = 0, s = 0, step = false; // step: she pressed Next on this slide, so the click plays
     function clicks(j) { return (d.steps || {})[j] || 0; }
     function pic(j, k) { return k < clicks(j) ? slideUrl(deck, j, k) : slideUrl(deck, j); }
+    // v26: on a slide whose parts move, each click plays the movement from the slideshow. The slide comes as see-through picture
+    // layers (m/NN-L.webp) with the times and paths PowerPoint uses (m/NN.json, made by tools/deck_motion.py); between clicks the
+    // ordinary picture shows, which is the same layers put together, so nothing jumps. If the layers do not load she gets the pictures.
+    var MV = {}, run = null, calm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var stage = document.getElementById("smove");
+    function layersOf(j, again) { // the layers of slide j, loading them the first time (again = she has opened the slide afresh, so try once more if they failed); null when nothing on the slide moves
+      if ((d.moves || []).indexOf(j) < 0 || !window.fetch || !stage.animate) return null;
+      if (MV[j] && (MV[j].st !== "bad" || !again)) return MV[j];
+      var m = MV[j] = { st: "wait", then: [] }, at = BASE + "s1_platform/decks/" + deck + "/m/" + pad2(j);
+      function end(st) { m.st = st; m.then.splice(0).forEach(function (f) { f(); }); }
+      fetch(at + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (q) {
+        m.ls = q.layers.map(function (l) { var e = new Image(), b = l.box; e.alt = ""; e.style.cssText = "left:" + b[0] + "%;top:" + b[1] + "%;width:" + b[2] + "%;height:" + b[3] + "%"; e.src = at + "-" + l.i + ".webp"; return { e: e, w: b[2], h: b[3], fx: l.fx }; });
+        return Promise.all(m.ls.map(function (l) { return l.e.decode(); }));
+      }).then(function () { end("ok"); }, function () { end("bad"); });
+      return m;
+    }
+    function spot(l, x, y) { return "translate(" + (x * 1e4 / l.w) + "%," + (y * 1e4 / l.h) + "%)"; } // x, y in slide widths and heights
+    function rest(m, k) { m.ls.forEach(function (l) { // every layer where it stands after k clicks
+      var on = !(l.fx.length && l.fx[0].k === "in"), x = 0, y = 0;
+      l.fx.forEach(function (e) { if (e.c > k) return; if (e.k === "move") { x = e.pts[e.pts.length - 1][0]; y = e.pts[e.pts.length - 1][1]; } else on = e.k === "in"; });
+      l.e.style.opacity = on ? 1 : 0; l.e.style.transform = x || y ? spot(l, x, y) : "none"; }); }
+    function path(l, e) { // PowerPoint's own speeding up (a) and slowing down (b), along the path by its length
+      var at = [0], n = 30, out = [], v = 1 / (1 - e.a / 2 - e.b / 2), p = e.pts, q;
+      for (q = 1; q < p.length; q++) at.push(at[q - 1] + Math.hypot((p[q][0] - p[q - 1][0]) * 16, (p[q][1] - p[q - 1][1]) * 9));
+      var all = at[at.length - 1] || 1;
+      for (var f = 0; f <= n; f++) { var u = f / n, g = u < e.a ? v * u * u / (2 * e.a) : u > 1 - e.b ? 1 - v * (1 - u) * (1 - u) / (2 * e.b) : v * (u - e.a / 2);
+        g *= all; for (q = 1; q < p.length - 1 && at[q] < g; q++); var z = (g - at[q - 1]) / ((at[q] - at[q - 1]) || 1);
+        out.push({ transform: spot(l, p[q - 1][0] + (p[q][0] - p[q - 1][0]) * z, p[q - 1][1] + (p[q][1] - p[q - 1][1]) * z) }); }
+      return out;
+    }
+    function span(m, k) { var o = { ms: 0, go: false }; m.ls.forEach(function (l) { l.fx.forEach(function (e) { if (e.c === k) { o.ms = Math.max(o.ms, e.t + e.d); if (e.k === "move") o.go = true; } }); }); o.go = o.go || o.ms > 1500; return o; }
+    function say() { var x = document.getElementById("smore"), b = document.getElementById("sagain"), m = MV[i], k = m && m.st === "ok" && s > 0 && span(m, s).go;
+      if (x) x.textContent = run && run.go ? L.slideWatch : s < clicks(i) ? L.slideMore : "";
+      if (b) { b.hidden = !k; b.disabled = !!run; b.textContent = calm ? L.slideMoving : L.slideAgain; } }
+    function stop() { if (!run) return; clearTimeout(run.t); run.as.forEach(function (a) { a.cancel(); }); run = null; document.getElementById("snext").classList.remove("busy"); }
+    function hide() { stage.hidden = true; stage.textContent = ""; }
+    function done(m) { // the movement is over, or she pressed Next to jump to its end
+      stop(); rest(m, s); say();
+      var at = s, on = i; (function off() { if (run || stage.hidden || s !== at || i !== on || !body.isConnected) return; if (img.complete && img.naturalWidth) hide(); else setTimeout(off, 60); })();
+    }
+    function play(asked) { // the movement of click s on slide i
+      var m = layersOf(i); if (!m || m.st === "bad" || s < 1 || (calm && !asked)) return false;
+      if (m.st === "wait") { // she was quicker than the pictures: hold the slide as it was for a moment
+        var nx = document.getElementById("snext"), here = run = { as: [], t: setTimeout(function () { if (run === here) { stop(); img.src = pic(i, s); say(); } }, 4000), hold: true };
+        nx.classList.add("busy"); m.then.push(function () { if (run !== here || !body.isConnected) return; stop(); img.src = pic(i, s); play(asked); say(); }); return true;
+      }
+      var o = span(m, s), as = [];
+      rest(m, s - 1); stage.textContent = ""; m.ls.forEach(function (l) { stage.appendChild(l.e); }); stage.hidden = false; document.getElementById("sfail").hidden = true;
+      m.ls.forEach(function (l) { l.fx.forEach(function (e) { if (e.c !== s) return;
+        as.push(l.e.animate(e.k === "move" ? path(l, e) : e.k === "in" ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], { delay: e.t, duration: Math.max(1, e.d), fill: "forwards" })); }); });
+      run = { as: as, go: o.go, m: m, t: setTimeout(function () { if (body.isConnected) done(m); }, o.ms + 60) };
+      return true;
+    }
+    wire("sagain", function () { if (run) return; play(true); say(); });
     function show(moved) {
-      T.cur().i = i; tries = 0;
+      stop(); hide(); T.cur().i = i; tries = 0;
       document.getElementById("sfail").hidden = true; img.hidden = false;
       var more = s < clicks(i);
-      img.src = pic(i, s); img.alt = fmt(L.slideOf, { i: i, n: d.n }) + ": " + d.title;
+      if (!(step && play()) || !run.hold) img.src = pic(i, s); img.alt = fmt(L.slideOf, { i: i, n: d.n }) + ": " + d.title;
       document.getElementById("scount").textContent = fmt(L.slideOf, { i: i, n: d.n });
-      document.getElementById("smore").textContent = more ? L.slideMore : "";
       document.getElementById("sbar").innerHTML = '<b>' + h(d.title) + '</b> · ' + h(fmt(L.slideOf, { i: i, n: d.n }));
       document.getElementById("sline").style.width = Math.round(100 * i / d.n) + "%";
       document.getElementById("sprev").disabled = i <= 1 && s === 0;
       var nx = document.getElementById("snext"); nx.textContent = i >= d.n && !more ? L.finish : L.next;
       if (more) pre.src = pic(i, s + 1); else if (i < d.n) pre.src = pic(i + 1, 0);
+      var m = layersOf(i, moved); if (m && m.st === "wait") m.then.push(function () { if (body.isConnected) say(); }); layersOf(i + 1); say();
       // v25: v is every slide she has opened so far (S1L.seen), so the newest place in the queue carries them all, even if she steps
       // back before it saves. A slide skipped with All slides (or End) does not count, and counts as soon as she opens it.
       if (moved) push({ op: "slide", deck: deck, i: i, v: S1L.seen.add(S1L.seen.of(LS().s[deck], d.n), i) });
     }
-    img.onload = function () { var f = document.getElementById("sfail"); if (f) f.hidden = true; }; // v18: a picture can finish loading after she has left the slide set
-    img.onerror = function () { var f = document.getElementById("sfail"); if (!f) return; img.hidden = true; f.hidden = false; };
+    img.onload = function () { img.hidden = false; var f = document.getElementById("sfail"); if (f) f.hidden = true; }; // v18: a picture can finish loading after she has left the slide set
+    img.onerror = function () { var f = document.getElementById("sfail"); if (!f || !stage.hidden) return; img.hidden = true; f.hidden = false; };
     wire("sretry", function () { tries++; document.getElementById("sfail").hidden = true; img.hidden = false; img.src = pic(i, s) + "?r=" + tries + Date.now().toString(36); });
     function go(k) { if (k > d.n) { flush(); return topic(t.id); } if (k < 1) return; i = k; s = 0; show(true); }
-    function next() { if (s < clicks(i)) { s++; show(false); } else go(i + 1); }
+    function next() {
+      if (run && run.go) return done(run.m); // Next while something is moving: jump to the end of that movement
+      if (s < clicks(i)) { s++; step = true; show(false); step = false; } else go(i + 1); }
     function prev() { if (s > 0) { s--; show(false); } else if (i > 1) { i--; s = clicks(i); show(true); } } // back to a slide: as she left it, all shown
     wire("sprev", prev);
     wire("snext", next);
@@ -171,6 +227,7 @@ var Hub = (function () {
     // before-any-click picture (NN-0), so the grid never shows an answer; a jump opens the slide with nothing revealed yet
     var PICK = false;
     function pick(on) {
+      if (on && run) { if (run.m) done(run.m); else { stop(); img.src = pic(i, s); say(); } }
       PICK = on; body.classList.toggle("picking", on);
       var p = document.getElementById("spick"), g = document.getElementById("sgrid"), a = document.getElementById("sall");
       p.hidden = !on; a.setAttribute("aria-expanded", on ? "true" : "false");
@@ -187,7 +244,7 @@ var Hub = (function () {
     KEY = function (ev) {
       if (PICK) { if (ev.key === "Escape") { ev.preventDefault(); pick(false); } return; } // while the grid is open the keys belong to it
       if (ev.key === "Escape" && BIG) { ev.preventDefault(); big(false); return; }
-      if (ev.key === "ArrowRight" || ev.key === "PageDown") { ev.preventDefault(); if (i < d.n || s < clicks(i)) next(); } else if (ev.key === "ArrowLeft" || ev.key === "PageUp") { ev.preventDefault(); prev(); }
+      if (ev.key === "ArrowRight" || ev.key === "PageDown") { ev.preventDefault(); if (i < d.n || s < clicks(i) || run) next(); } else if (ev.key === "ArrowLeft" || ev.key === "PageUp") { ev.preventDefault(); prev(); }
       else if (ev.key === "Home") { ev.preventDefault(); go(1); } else if (ev.key === "End") { ev.preventDefault(); go(d.n); }
     };
     show(true);

@@ -1,33 +1,39 @@
-G9 slide click steps — 2026-12-29T01:51:30.253Z
-GREEN 29 pass, 0 fail
+G9 slide click steps — 2026-12-31T19:40:54.320Z
+GREEN 35 pass, 0 fail
 
 PASS dd: the source deck has 93 shown slides
 PASS dd: the steps in lessons.js equal the click animations in the source deck (79 slides)
+PASS dd: the moving slides in lessons.js are the moving slides in the source deck
 PASS dd: the picture folder holds exactly the 324 pictures
 PASS dd: every click shows something new, nothing else on the slide moves between clicks, all states the same size
 INFO dd smallest click change: 801 pixels
 PASS sw: the source deck has 41 shown slides
 PASS sw: the steps in lessons.js equal the click animations in the source deck (8 slides)
+PASS sw: the moving slides in lessons.js are the moving slides in the source deck
 PASS sw: the picture folder holds exactly the 65 pictures
 PASS sw: every click shows something new, nothing else on the slide moves between clicks, all states the same size
 INFO sw smallest click change: 44206 pixels
 PASS db: the source deck has 75 shown slides
 PASS db: the steps in lessons.js equal the click animations in the source deck (44 slides)
+PASS db: the moving slides in lessons.js are the moving slides in the source deck
 PASS db: the picture folder holds exactly the 129 pictures
 PASS db: every click shows something new, nothing else on the slide moves between clicks, all states the same size
 INFO db smallest click change: 2384 pixels
 PASS ss: the source deck has 98 shown slides
 PASS ss: the steps in lessons.js equal the click animations in the source deck (79 slides)
+PASS ss: the moving slides in lessons.js are the moving slides in the source deck
 PASS ss: the picture folder holds exactly the 217 pictures
 PASS ss: every click shows something new, nothing else on the slide moves between clicks, all states the same size
 INFO ss smallest click change: 747 pixels
 PASS hw: the source deck has 87 shown slides
 PASS hw: the steps in lessons.js equal the click animations in the source deck (73 slides)
+PASS hw: the moving slides in lessons.js are the moving slides in the source deck
 PASS hw: the picture folder holds exactly the 387 pictures
 PASS hw: every click shows something new, nothing else on the slide moves between clicks, all states the same size
 INFO hw smallest click change: 820 pixels
 PASS nw: the source deck has 88 shown slides
 PASS nw: the steps in lessons.js equal the click animations in the source deck (73 slides)
+PASS nw: the moving slides in lessons.js are the moving slides in the source deck
 PASS nw: the picture folder holds exactly the 402 pictures
 PASS nw: every click shows something new, nothing else on the slide moves between clicks, all states the same size
 INFO nw smallest click change: 1012 pixels

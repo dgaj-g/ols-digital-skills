@@ -6,6 +6,7 @@
  *   3. match the finished slide everywhere outside the boxes of the parts that appear after click k. PowerPoint sometimes lays
  *      a line of text out differently from one export to the next; this catches a picture where anything else on the slide
  *      moved, so nothing jumps when a pupil clicks.
+ * Slides on which something travels are left out (v26): their pictures are made from layers, and gate G15 checks them.
  * CLI: node step_check.js <id> <source.pptx>  -> one line "bad <slide> <k> <reason>" per failing state, nothing if all good. */
 'use strict';
 const fs = require('fs'), path = require('path'), { execFileSync, execSync } = require('child_process');
@@ -39,7 +40,7 @@ async function checkSlide(dir, slide, clicks, rows) {
 async function checkDeck(dir, steps, boxes, only) { const bad = []; let least = Infinity; for (const s of Object.keys(steps)) { if (only && !only.includes(s)) continue;
     const r = await checkSlide(dir, +s, steps[s], boxes[s] || [[1, 0, 0, 1, 1]]); bad.push(...r.bad); least = Math.min(least, r.least); } return { bad, least }; }
 function readDeck(src) { const py = path.join(__dirname, 'deck_steps.py');
-  return { steps: JSON.parse(execFileSync('python3', [py, 'map', src], { encoding: 'utf8' })), boxes: JSON.parse(execFileSync('python3', [py, 'boxes', src], { encoding: 'utf8' })) }; }
+  return { steps: JSON.parse(execFileSync('python3', [py, 'still', src], { encoding: 'utf8' })), boxes: JSON.parse(execFileSync('python3', [py, 'boxes', src], { encoding: 'utf8' })) }; }
 module.exports = { checkDeck, checkSlide, readDeck, MIN_PX, MAX_OUTSIDE };
 if (require.main === module) (async () => { const [id, src] = process.argv.slice(2); const { steps, boxes } = readDeck(src);
   const r = await checkDeck(path.join(REPO, 's1_platform', 'decks', id), steps, boxes); r.bad.forEach((b) => console.log('bad', b.slide, b.k, b.why)); })().catch((e) => { console.error(e); process.exit(2); });

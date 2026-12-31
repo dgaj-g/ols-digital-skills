@@ -33,7 +33,7 @@ const SC = require(path.join(ROOT, 'tools', 'step_check.js'));
 const boxesOf = (src) => JSON.parse(execFileSync('python3', [path.join(ROOT, 'tools', 'deck_steps.py'), 'boxes', src], { encoding: 'utf8' }));
 
 (async () => {
-  const src = {}; fs.readFileSync(path.join(DESIGN, 'deck_sources.tsv'), 'utf8').split('\n').filter(Boolean).forEach((l) => { const [id, p] = l.split('\t'); src[id] = p; });
+  const src = {}; fs.readFileSync(process.env.S1U1_SOURCES || path.join(DESIGN, 'deck_sources.tsv'), 'utf8').split('\n').filter(Boolean).forEach((l) => { const [id, p] = l.split('\t'); src[id] = p; });
   const decks = [].concat(...S1L.topics.map((t) => t.decks));
   let states = 0, clicks = 0;
   for (const d of decks) {
@@ -42,9 +42,11 @@ const boxesOf = (src) => JSON.parse(execFileSync('python3', [path.join(ROOT, 'to
     let got; try { got = JSON.parse(execFileSync('python3', [path.join(ROOT, 'tools', 'deck_steps.py'), 'info', src[d.id]], { encoding: 'utf8' })); } catch (e) { check(d.id + ': source deck reads', false, String(e.stderr || e.message).slice(0, 200)); continue; }
     check(d.id + ': the source deck has ' + d.n + ' shown slides', got.n === d.n && got.all === d.n, got.n + ' shown of ' + got.all);
     check(d.id + ': the steps in lessons.js equal the click animations in the source deck (' + Object.keys(got.steps).length + ' slides)', same(steps, got.steps), 'lessons ' + JSON.stringify(steps) + ' · deck ' + JSON.stringify(got.steps));
+    check(d.id + ': the moving slides in lessons.js are the moving slides in the source deck', JSON.stringify(d.moves || []) === JSON.stringify(got.moves), 'lessons ' + JSON.stringify(d.moves || []) + ' · deck ' + JSON.stringify(got.moves));
     const dir = path.join(REPO, 's1_platform', 'decks', d.id), fp = folderProblems(dir, d.n, steps);
     check(d.id + ': the picture folder holds exactly the ' + wantFiles(d.n, steps).length + ' pictures', fp.length === 0, fp.slice(0, 6).join(', ') + (fp.length > 6 ? ' … ' + fp.length : ''));
-    if (Object.keys(steps).length) { const sp = await SC.checkDeck(dir, steps, boxesOf(src[d.id]));
+    if (Object.keys(steps).length) { const still = {}; Object.keys(steps).forEach((s) => { if (!got.moves.includes(+s)) still[s] = steps[s]; }); // moving slides: gate G15
+      const sp = await SC.checkDeck(dir, still, boxesOf(src[d.id]));
       check(d.id + ': every click shows something new, nothing else on the slide moves between clicks, all states the same size', sp.bad.length === 0, sp.bad.slice(0, 6).map((b) => 'slide ' + b.slide + ' state ' + b.k + ': ' + b.why).join(', '));
       info(d.id + ' smallest click change: ' + sp.least + ' pixels'); }
     Object.values(steps).forEach((c) => { clicks += c; states += c + 1; });
