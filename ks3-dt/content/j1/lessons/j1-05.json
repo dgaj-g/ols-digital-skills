@@ -223,6 +223,7 @@
     "introSolo": "This 25-minute work time is called a sprint.",
     "introSoloAfter": "You run the tests yourself.",
     "pairNote": "At Press Night, your classmates play your game.",
+    "betaHint": "Out of time? Studios sometimes open a game before it is finished. They call that a beta. Try two tests first. Then a button for it appears here.",
     "qaIntro": "Try each test in Scratch. Click what really happened. A fail shows the fix.",
     "kit": {
      "intro": "Your kit cannot choose, count or end yet. A yellow note in it, the STUDIO NOTE, shows where your blocks go.",
@@ -250,7 +251,7 @@
      "titlePlaceholder": "e.g. Sushi Drop",
      "howPlaceholder": "e.g. Arrow keys to move. Catch sushi, dodge the wasabi!",
      "confirmLabel": "Open the doors",
-     "betaIntro": "Real studios mark unfinished games as IN BETA. Your game on the marquee gets an IN BETA tag. Players review the parts you have built so far."
+     "betaIntro": "Your game is not finished yet, and that is fine. Studios call that a beta. Your game gets an IN BETA tag. Players review the parts you have built so far."
     },
     "templates": {
      "catch": {
@@ -829,7 +830,7 @@
      "doorsOpen": "Doors open &mdash; see you at Press Night",
      "doorsOpenBeta": "Doors open &mdash; IN BETA",
      "betaIdle": "Out of time? Open in beta &mdash; ask your teacher first",
-     "betaArm": "Click again &mdash; players will see IN BETA on your listing",
+     "betaArm": "Click again. Your game will get an IN BETA tag. It means not finished yet.",
      "stretchNudge": "Write a short note. Say what you added and what it changes. Use at least 5 words.",
      "doorsToast": "Doors open. Your game is on the marquee.",
      "marqueeNoAnswer": "The marquee did not answer",
@@ -887,11 +888,11 @@
       ]
      },
      "qaBeta": {
-      "job": "Keep testing. If you run out of time, ask your teacher about beta.",
+      "job": "Keep testing. Out of time? Ask your teacher about a beta. That means opening your game unfinished.",
       "showMe": [
        "Click a test, then try it in your game.",
        "Click what really happened.",
-       "Out of time? Ask your teacher about Open in beta."
+       "Not finished? Ask your teacher. Then click Open in beta."
       ],
       "ring": [
        {
@@ -988,7 +989,7 @@
       ]
      },
      "doorsBeta": {
-      "job": "Name your game for its beta listing. Then open the doors.",
+      "job": "Name your unfinished game. Then open the doors.",
       "showMe": [
        "Type your game's title.",
        "Type how to play in one line.",
@@ -1045,7 +1046,7 @@
     },
     "rounds": {
      "note": "Two rounds — your teacher calls the swap.",
-     "exhibitTip": "Keep this page open beside Scratch. Run your game full screen. Welcome players and show them the controls. Reviews of your game appear below. If your game has the IN BETA tag, show it anyway.",
+     "exhibitTip": "Keep this page open beside Scratch. Run your game full screen. Welcome players and show them the controls. Reviews of your game appear below. Is your game not finished? Show it anyway.",
      "tourTip": "First, go to 2 classmates' desks and play their games. Remember each studio name, so you can find the games. Then come back to this page. Choose those games from the marquee and write your reviews."
     },
     "deskNote": "Play this game at its maker's desk first. Then check it against the brief. Does it use an if/else to choose? Does a variable keep count? Does the game end?",

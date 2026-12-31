@@ -128,8 +128,9 @@
     function top() { var n = add(); return n >= 2 ? Math.min(G.me, n >= 3 ? 110 : 80) : 0; }                       /* the careful pupil's top price: the gates' own policy */
     function kind() { var n = add(); return !E.F[k] ? 'bidFad' : n === 0 ? 'bidHave' : n === 1 ? 'bidOne' : G.p <= top() ? 'bidStay' : 'bidDear'; }
     function settle(r) { stop(); G.res = r; if (r.win === 'me') { G.me -= r.pay; G.mine.push(k); snd('ding'); } else if (r.win === 'co') { G.co -= r.pay; G.his.push(k); snd('clunk'); } else snd('thud'); G.ph = 'sold'; }
+    function broke(r) { r.broke = 1; settle(r); }   /* she could not pay the next price: the result says so */
     /* one step of the price, exactly as E.auLot plays it: Glint out at this price = hers; she cannot follow the next price = his */
-    function climb() { var r = E.auLot(G.p, lim[G.i], G.me, G.co); if (r.win === 'me') return settle(r); if (G.p + A.step > G.me) return settle(E.auLot(9999, lim[G.i], G.me, G.co)); G.p += A.step; snd('tick'); }
+    function climb() { var r = E.auLot(G.p, lim[G.i], G.me, G.co); if (r.win === 'me') return settle(r); if (G.p + A.step > G.me) return broke(E.auLot(9999, lim[G.i], G.me, G.co)); G.p += A.step; snd('tick'); }
     function finish() { var x = E.users(G.mine), y = E.users(G.his); stop(); G.ph = 'end'; done(G, x > y, x); if (!o.x) { st.res.lots = { n: x, c: y }; if (x > y) st.rush.lots = 1; } }
     function paint() { setTxt('cf-price', f(T.price, { p: G.p })); setBar('cf-tk', A.tick - (G.bt || 0), A.tick); setCls('cf-inn', 'off', !E.auGlintIn(G.p, lim[G.i], G.co)); }
     function lotCard() { return '<div class="cf-lot solid"><small>' + esc(f(T.lot, { i: G.i + 1, of: lots.length })) + '</small><b>' + esc(S.f[k]) + '</b></div>'; }
@@ -137,7 +138,7 @@
     var acts = {
       start: function () { G.ph = 'ask'; snd('on'); },
       ask: function (m) { if (G.ph !== 'ask') return; G.asked = +m; G.ph = 'told'; snd('toggle'); },
-      begin: function () { if (G.ph !== 'told') return; if (G.me < A.start) return settle(E.auLot(0, lim[G.i], G.me, G.co)); G.ph = 'bid'; G.p = A.start; G.bt = 0; snd('on'); },
+      begin: function () { if (G.ph !== 'told') return; if (G.me < A.start) return broke(E.auLot(0, lim[G.i], G.me, G.co)); G.ph = 'bid'; G.p = A.start; G.bt = 0; snd('on'); },
       drop: function () { if (G.ph !== 'bid') return; settle(E.auLot(G.p === A.start ? 0 : G.p - A.step, lim[G.i], G.me, G.co)); },
       lot: function () { if (G.ph !== 'sold') return; G.res = null; G.asked = -1; if (last) G.ph = 'try'; else { G.i++; G.ph = 'ask'; } },
       tick: function () { if (!FAST) return; if (G.ph === 'bid') climb(); else if (G.ph === 'try') finish(); },
@@ -165,7 +166,7 @@
     if (G.ph === 'sold') {
       lbl = last ? T.open : T.nextLot; a = G.res || { win: null, pay: 0 };
       return { chip: o.chip, job: last ? T.job.soldLast : T.job.sold, help: [T.help.sold[0], f(T.help.sold[1], { b: lbl })], state: 'sold' + (last ? 'L' : ''), spot: sel('lot'), spotTag: S.tagPress,
-        stage: two(lotCard() + say(a.win === 'me' ? f(T.mine, { p: a.pay }) : a.win === 'co' ? f(T.his, { p: a.pay }) : T.nobody, 'cf-sold ' + (a.win || 'none')) + row(btn('lot', lbl, 0, 1)), side(), 'cf-lots'), acts: acts, auto: function () { return [sel('lot')]; } };
+        stage: two(lotCard() + say(a.win === 'me' ? f(T.mine, { p: a.pay }) : a.win === 'co' ? f(a.broke ? T.hisBroke : T.his, { p: a.pay }) : T.nobody, 'cf-sold ' + (a.win || 'none')) + row(btn('lot', lbl, 0, 1)), side(), 'cf-lots'), acts: acts, auto: function () { return [sel('lot')]; } };
     }
     if (G.ph === 'try') {
       hold('lotstry' + o.scr + G.play, 3.6, finish);
@@ -290,7 +291,7 @@
       n = !full(G.card) ? { k: '', help: S.st.help[G.slot], spot: sel('tile', tg[G.slot]) } : !bad ? { k: 'done', help: T.help.done, spot: sel('pitch') } :
         fix === G.slot ? { k: 'fx' + fix, help: S.st.help[fix], spot: sel('tile', tg[fix]) } : { k: 'fix' + fix, help: T.help.fix, spot: sel('slot', fix) };
       return { chip: o.chip, job: T.job.play, help: n.help, state: 'play' + G.r + G.slot + n.k, spot: n.spot, spotTag: S.tagPress, cls: 'cf-wide',
-        stage: '<div class="cf-top">' + lab(f(T.round, { i: G.r + 1, of: C.rounds })) + lab(f(T.left, { m: left }), 'me') + lab(f(T.score, { n: (w = tally()).me, c: w.co })) + (dear ? lab(T.dear) : '') + bar('cf-clk', FAST ? 'tick' : null) + '</div>' +
+        stage: '<div class="cf-top">' + lab(f(T.round, { i: G.r + 1, of: C.rounds })) + lab(f(T.left, { m: left }), 'me') + lab(f(T.score, { n: (w = tally()).me, c: w.co })) + (dear ? lab(E.WHO.some(function (k) { return E.COST[k] > left; }) ? T.dear : f(T.dearKeep, { m: E.COST.member * (C.rounds - 1 - G.r) })) : '') + bar('cf-clk', FAST ? 'tick' : null) + '</div>' +
           two('<div class="cf-card solid"><span class="cf-st-tag solid">' + esc(T.yours) + '</span>' + '<span class="words">' + esc(S.st.as) + '</span> ' + gapBtn('who') + '<span class="words">, ' + esc(S.st.want) + '</span> ' + gapBtn('want') + '<span class="words">, ' + esc(S.st.so) + '</span> ' + gapBtn('why') + '<span class="words">.</span></div>' +
             '<div class="cf-opts">' + E.shuffle(SLOTK[G.slot].slice(), E.sub(seed, 'tiles' + G.slot, G.r)).map(function (k) { return '<button class="cf-tile' + (G.card[G.slot] === k ? ' on' : '') + '" data-act="tile" data-arg="' + k + '"' + (G.slot === 'who' && !afford(k) ? ' disabled' : '') + '><span class="words">' + esc(G.slot === 'who' ? f(S.st.cost, { t: S.st.who[k], c: E.COST[k] }) : SLOTW[G.slot][k]) + '</span></button>'; }).join('') + '</div>',
             story(sh >= 3 ? hc : { who: sh >= 1 && hc.who, want: sh >= 2 && hc.want }, 'co', sh < 4 ? T.glintWrites : T.glint) + lab(G.t >= at ? T.glintDone : (Math.ceil(at - G.t) === 1 ? T.glintOne : f(T.glintIn, { s: Math.ceil(at - G.t) })), 'inn', 'cf-gin') + row(btn('pitch', T.go, 0, 1, null, !full(G.card)), 'cf-go'), 'cf-pitch'),
@@ -374,7 +375,7 @@
     }
     c = E.lwCount(Q); w = c.mine > c.his; e = endOf(o, w, T);
     return { chip: o.chip, job: S.g.job.end, help: e.help, state: e.state, spot: e.spot, spotTag: S.tagPress,
-      stage: two('<div class="cf-wend">' + tallies() + '<div class="cf-builtrow">' + lab(T.builtT) + chips(Q.built) + '</div></div>', say(w ? T.win : T.lose) + labs([lab(f(S.g.youN, { n: c.mine }), 'me'), lab(f(S.g.glintN, { n: c.his }), 'co')]) + endBtns(o, w), 'cf-end'),
+      stage: two('<div class="cf-wend">' + tallies() + '<div class="cf-builtrow">' + lab(T.builtT) + chips(Q.built) + '</div></div>', say(w ? T.win : c.mine === c.his ? T.tie : T.lose) + labs([lab(f(S.g.youN, { n: c.mine }), 'me'), lab(f(S.g.glintN, { n: c.his }), 'co')]) + endBtns(o, w), 'cf-end'),
       acts: acts, auto: function () { return [sel(o.x ? 'back' : 'next')]; } };
   }
   SCREENS.week = function () { return weekScr(st.wk, { scr: 'week', chip: 4, next: 'out' }); };

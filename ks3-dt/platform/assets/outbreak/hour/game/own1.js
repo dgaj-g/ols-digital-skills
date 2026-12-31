@@ -20,7 +20,7 @@ addEventListener('mouseup',function(){if(MG&&MG.o.up)MG.o.up(MG.o.G);});
 /* o: {G (with step, over, ev), job, draw, bar, ev, at, down, move, up, key, pilot, type, ph, linger} */
 async function owngame(o){var G=o.G,lin=null;POP=[];KEYS={};G.ev=G.ev||[];$('words').innerHTML='';$('row').innerHTML='';side(0);MG={o:o};S.scene='mini';job(o.job[0],o.job[1]);var inp=null;
  if(o.type){inp=document.createElement('input');inp.placeholder=o.ph;inp.maxLength=12;$('row').append(inp);inp.onkeydown=function(e){if(e.key!=='Enter')return;var v=inp.value.trim().toLowerCase();inp.value='';if(v&&!G.over)o.type(v,G);};inp.focus();MG.inp=inp;}
- help(function(){return G.over?{t:'That go is over. Wait for your score.'}:o.at(G,inp);});
+ help(function(){return G.over?{t:'That go is over. Click Got it to see your score.'}:o.at(G,inp);});
  await new Promise(function(ok){C={live:1,move:function(p,d){if(o.move)o.move(p,G,d);},down:function(p){if(o.down&&!G.over)o.down(p,G);},step:function(d){
   if(!G.over){if(window.PILOT&&o.pilot)o.pilot(G,window.PILOT,d);for(var q=d;q>1e-6&&!G.over;q-=.02)G.step(Math.min(.02,q));}
   G.ev.splice(0).forEach(function(e){if(o.ev)o.ev(e,G);});if(G.over){if(lin==null){lin=o.linger||1.3;hide();}else if((lin-=d)<=0&&ok){var f=ok;ok=null;f();}}}};});

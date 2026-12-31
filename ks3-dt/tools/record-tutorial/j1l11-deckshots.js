@@ -43,7 +43,7 @@ const chunkNow = page => page.evaluate(() => { const s = App.state; return s.chu
   await page.evaluate(() => Array.from(document.querySelectorAll('.tile')).find(e => /Poster Design/i.test(e.textContent)).click()); await sleep(2500);
   const frameOf = async () => { const h = await page.waitForSelector('#chunk-host iframe.see-frame', { timeout: 15000 }), f = await h.contentFrame(); await f.waitForFunction(() => window.App && window.Host && window.st && st.scr, { timeout: 15000 }); return f; };
   const les = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'j1', 'lessons', 'j1-11.json'), 'utf8')), c = JSON.parse(JSON.stringify((les.chunks || []).find(x => x.id === 'hour')));
-  for (const k of ['job', 'showMe', 'soloJob', 'soloShowMe', 'felt']) if (c.config) delete c.config[k];
+  for (const k of ['job', 'showMe', 'soloJob', 'soloShowMe', 'felt', 'again']) if (c.config) delete c.config[k];
   const chunkHash = crypto.createHash('md5').update(JSON.stringify(c)).digest('hex').slice(0, 12), contentVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'index.json'), 'utf8')).contentVersion;
   const MF = path.join(OUT, 'shots-manifest.json'), shots = {}, want = Object.keys(SHOTS).filter(n => !ONLY || ONLY.split(',').includes(n));
   const words = f => f.evaluate(() => [...document.body.querySelectorAll('button, .chip, .say, #job, .job, .strip, h1, h2, h3, p, b, .t')].filter(e => e.offsetWidth && getComputedStyle(e).visibility !== 'hidden').map(e => (e.innerText || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim()).filter((t, i, a) => t && a.indexOf(t) === i).join(' '));
