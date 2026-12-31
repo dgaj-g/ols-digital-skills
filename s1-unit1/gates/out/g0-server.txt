@@ -1,4 +1,4 @@
-G0 server GREEN · 2026-12-31T20:08:57.604Z · build edab51f80e-b803cfa8
+G0 server GREEN · 2026-12-31T21:31:27.382Z · build c6f181ec1f-b3e1d401
 PASS A pack->unpack->judge == judge on 14800 answers across 370 questions (0 mismatches)
 PASS A cleaning drops duplicate and unknown picks (S2-10)
 PASS A no view carries keys, accept lists, distractor lists or pair keys

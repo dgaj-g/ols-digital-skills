@@ -3,6 +3,7 @@
 A slide is a MOVING slide when anything on it travels, leaves, or comes in part way through a click.
 Each moving slide becomes a stack of see-through pictures (layers) and a timeline that the slide viewer plays.
   deck_motion.py map   deck.pptx                      {"42": 5, ...} moving slides and their clicks
+  deck_motion.py auto  deck.pptx                      the slides that play by themselves, and the wait in ms after each part
   deck_motion.py time  deck.pptx slide                the timeline of one slide
   deck_motion.py json  deck.pptx                      the timeline of every moving slide, layer by layer (gate G15)
   deck_motion.py pages deck.pptx out.pptx [slides]    a deck with every layer on a page of its own, on black and on white
@@ -54,6 +55,28 @@ def effects(root):
                 e.update(k='in' if cls == 'entr' else 'out', d=int(fx.find(P + 'cBhvr/' + P + 'cTn').get('dur')) if fx is not None else 0)
             else: raise AssertionError(f'{cls} effects are not supported')
             out.append(e)
+    return out
+
+
+def auto(root):
+    """True if the first part starts by itself in PowerPoint (After Previous): the platform then plays the whole slide through"""
+    main = [c for c in root.iter(P + 'cTn') if c.get('nodeType') == 'mainSeq']
+    if not main: return False
+    first = main[0].find(P + 'childTnLst')[0].find(P + 'cTn/' + P + 'stCondLst')
+    return any(c.get('evt') == 'onBegin' for c in first)
+
+
+def holds(root):
+    """ms to wait after each part so that its words can be read: 1 second and 0.3 of a second a word"""
+    words = {}
+    for s in root.iter(*SHAPES):
+        t = ' '.join(''.join(r.text or '' for r in p.iter(A + 't')) for p in s.iter(A + 'p'))
+        words[next(s.iter(P + 'cNvPr')).get('id')] = len(re.findall(r"[^\W_][\w’'-]+", t))
+    fx = effects(root); out = []
+    for c in range(1, max(e['c'] for e in fx) + 1):
+        gone = {e['sp'] for e in fx if e['c'] == c and e['k'] == 'out'}
+        n = sum(words.get(sp, 0) for sp in {e['sp'] for e in fx if e['c'] == c and e['k'] == 'in'} - gone)
+        out.append(min(1000 + 300 * n, 8000))
     return out
 
 
@@ -191,7 +214,7 @@ def cut(src, pdf, out, only=None):
             if b is None: assert not l['fx'], f'slide {n}: a moving layer is empty'; continue
             webp(p if i == 0 else p.crop(b), f'{out}/m/{n:02d}-{i}.webp')
             js.append(dict(i=i, box=[round(v, 4) for v in (b[0] / W * 100, b[1] / H * 100, (b[2] - b[0]) / W * 100, (b[3] - b[1]) / H * 100)], fx=l['fx']))
-        json.dump(dict(clicks=kc, layers=js), open(f'{out}/m/{n:02d}.json', 'w'), separators=(',', ':'))
+        json.dump(dict(clicks=kc, **(dict(auto=True, hold=holds(mv[n][1])) if auto(mv[n][1]) else {}), layers=js), open(f'{out}/m/{n:02d}.json', 'w'), separators=(',', ':'))
         for c in range(kc + 1): webp(compose(ls, pics, c), f'{out}/{n:02d}' + ('' if c == kc else f'-{c}') + '.webp')
         # every layer at home and showing must be the slide as PowerPoint draws it
         home = [dict(l, fx=[]) for l in ls]; d = np.abs(np.asarray(compose(home, pics, 0)).astype(int) - np.asarray(full).astype(int)).max(axis=2); rep[n] = int((d > 24).sum())
@@ -205,6 +228,7 @@ if __name__ == '__main__':
     cmd, src, *a = sys.argv[1:]; nums = lambda s: set(map(int, s.split(',')))
     if cmd == 'map': print(json.dumps({str(n): max(e['c'] for e in effects(r)) for n, (_f, r) in find(zipfile.ZipFile(src)).items()}))
     elif cmd == 'json': print(json.dumps({str(n): [l['fx'] for l in layers(r)] for n, (_f, r) in find(zipfile.ZipFile(src)).items()}))
+    elif cmd == 'auto': print(json.dumps({str(n): holds(r) for n, (_f, r) in find(zipfile.ZipFile(src)).items() if auto(r)}))
     elif cmd == 'time':
         for l in layers(find(zipfile.ZipFile(src), {int(a[0])})[int(a[0])][1]): print(len(l['ids']), json.dumps(l['fx']))
     elif cmd == 'pages': print(pages(src, a[0], nums(a[1]) if len(a) > 1 else None), 'pages')

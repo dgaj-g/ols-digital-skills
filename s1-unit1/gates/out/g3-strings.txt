@@ -1,4 +1,4 @@
-G3 strings · 2026-12-31T20:09:26.330Z
+G3 strings · 2026-12-31T21:21:13.456Z
 PASS strings.js = prototype S, TOPICS, SPEC §3 / A2 lines; every used key exists
 INFO 80 pupil strings · 9 topics · 31 guard/system/staff lines
 PASS the served Index.html carries strings.js unchanged

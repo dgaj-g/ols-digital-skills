@@ -26,9 +26,9 @@ const REPO = process.env.S1_REPO || '/Users/damiengartland/Sites/s1-wt-platform'
 const puppeteer = require(path.join(execSync('npm root -g').toString().trim(), 'puppeteer'));
 const S1L = require(path.join(ROOT, 'platform', 'lessons.js')), L = S1L.S;
 const PORT = +(process.env.G14_PORT || 8797), SPORT = PORT + 1, BASE = 'http://localhost:' + PORT, ACT = 'http://localhost:' + SPORT + '/';
-const OWNER = 'dgartland021@c2ken.net', P = 'pupil1@c2ken.net', CLS = '11a-dt';
+const OWNER = 'dgartland021@c2ken.net', P = 'pupil1@c2ken.net', CLS = 'demo2'; // v29: a demo class, so a slide set on trial is there too (g16 checks it is hidden from the others)
 const decks = [].concat(...S1L.topics.map((t) => t.decks.map((d) => Object.assign({ topic: t.id }, d))));
-const D = decks.slice().sort((a, b) => a.n - b.n)[0], TOP = S1L.topics.find((t) => t.id === D.topic);
+const D = decks.filter((d) => !d.trial).sort((a, b) => a.n - b.n)[0], TOP = S1L.topics.find((t) => t.id === D.topic);
 const log = [], res = { pass: 0, fail: 0 };
 function check(name, good, detail) { good ? res.pass++ : res.fail++; log.push((good ? 'PASS ' : 'FAIL ') + name + (detail != null && !good ? ' · ' + detail : '')); }
 const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ? o[k] : m));
@@ -65,7 +65,7 @@ async function harness(indexFile, store) {
   const srv = spawn('node', [path.join(ROOT, 'tools', 'dev-server.js'), String(PORT)], { env: Object.assign({}, process.env, { S1U1_STORE: store, S1U1_INDEX: indexFile }), stdio: ['ignore', 'pipe', 'pipe'] });
   await new Promise((ok, no) => { srv.stdout.on('data', (d) => { if (/dev harness on/.test(d)) ok(); }); setTimeout(() => no(new Error('harness did not start')), 10000); });
   const post = async (p, body, user) => (await fetch(BASE + p, { method: 'POST', headers: { 'content-type': 'application/json', 'x-dev-user': user || OWNER }, body: JSON.stringify(body || {}) })).json();
-  await post('/api/apiStaff', { op: 'create', name: '11A DT' });
+  await post('/api/apiStaff', { op: 'create', name: 'Demo2' });
   for (const t of S1L.topics) if (t.decks.length) await post('/api/apiStaff', { op: 'setTopic', cls: CLS, topic: t.id, open: true });
   await post('/api/apiName', { cls: CLS, name: 'Aoife' }, P);
   return srv;
