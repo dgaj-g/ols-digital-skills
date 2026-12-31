@@ -357,6 +357,16 @@
    ],
    "seconds": 900
   },
+  "lost-page-gate": {
+   "when": [
+    "walter",
+    "zadie",
+    "gert",
+    "pinch",
+    "shared"
+   ],
+   "seconds": 90
+  },
   "lost-game-gate": {
    "when": [
     "pearl",

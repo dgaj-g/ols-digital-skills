@@ -79,7 +79,8 @@
     "lesson": "j1-11",
     "first": 1,
     "beforeRecap": true,
-    "loading": "Opening the lesson."
+    "loading": "Opening the lesson.",
+    "again": "The lesson did not open. Click here to try again."
    }
   },
   {
@@ -92,6 +93,7 @@
     "key": "walter",
     "lesson": "j1-11",
     "loading": "Opening the lesson.",
+    "again": "The lesson did not open. Click here to try again.",
     "film": {
      "page": "assets/walter/hour/game.html",
      "title": "Finished boards, played as films"

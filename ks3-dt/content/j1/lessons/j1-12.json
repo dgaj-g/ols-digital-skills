@@ -79,7 +79,8 @@
     "lesson": "j1-12",
     "first": 1,
     "beforeRecap": true,
-    "loading": "Opening the lesson."
+    "loading": "Opening the lesson.",
+    "again": "The lesson did not open. Click here to try again."
    }
   },
   {
@@ -92,6 +93,7 @@
     "key": "zadie",
     "lesson": "j1-12",
     "loading": "Opening the lesson.",
+    "again": "The lesson did not open. Click here to try again.",
     "film": {
      "page": "assets/zadie/hour/game.html",
      "title": "Finished comics, played as films"

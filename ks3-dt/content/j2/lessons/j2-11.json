@@ -79,7 +79,8 @@
     "lesson": "j2-11",
     "first": 1,
     "beforeRecap": true,
-    "loading": "Opening the lesson."
+    "loading": "Opening the lesson.",
+    "again": "The lesson did not open. Click here to try again."
    }
   },
   {
@@ -92,6 +93,7 @@
     "key": "gert",
     "lesson": "j2-11",
     "loading": "Opening the lesson.",
+    "again": "The lesson did not open. Click here to try again.",
     "film": {
      "page": "assets/gert/hour/game.html",
      "title": "Finished web pages, played as films"

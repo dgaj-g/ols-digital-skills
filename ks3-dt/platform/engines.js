@@ -12900,7 +12900,20 @@
       }
       fit(); window.addEventListener('resize', fit);
       var frame = wrap.querySelector('iframe');
-      frame.addEventListener('load', function () { var l = wrap.querySelector('.rescue-loading'); if (l) l.remove(); });
+      /* cfg.again (31 Dec 2026): on the live site GitHub once sent its own "bad day" page in place of the lesson, and nothing asked again.
+         A lesson with this setting says { type: 'here' } when it has opened. Not heard 2 seconds after a load: ask again by itself, five times,
+         with "Opening the lesson." showing. After that she gets a button with the words in cfg.again. */
+      var again = cfg.again, tries = 0, timer = 0, note = wrap.querySelector('.rescue-loading');
+      if (again) frame.style.visibility = 'hidden';
+      function here() { clearTimeout(timer); again = ''; if (note) note.remove(); frame.style.visibility = ''; }
+      function reopen() { frame.src = url.replace('#', (q ? '&' : '?') + 'again=' + (++tries) + '#') + encodeURIComponent(JSON.stringify(place)); }
+      function notHere() {
+        if (!again || !frame.isConnected) return;
+        if (tries % 6 < 5) return reopen();
+        note.innerHTML = '<button type="button" class="primary-btn">' + esc(cfg.again) + '</button>';
+        note.firstChild.onclick = function () { note.textContent = cfg.loading || ''; reopen(); };
+      }
+      frame.addEventListener('load', function () { if (!cfg.again) { if (note) note.remove(); } else if (again) { clearTimeout(timer); timer = setTimeout(notHere, 2000); } });
       var speed = +(new URLSearchParams(location.search).get('speed') || 0), q = speed > 1 && (s.staff || /^localhost$|^127\./.test(location.hostname)) ? '?speed=' + speed : '';
       var url = App.asset(cfg.page) + q + '#', opened = false;
       function openPage() { if (opened) return; opened = true; frame.src = url + encodeURIComponent(JSON.stringify(place)); }
@@ -12923,7 +12936,9 @@
         if (!frame.isConnected) { window.removeEventListener('message', onMsg); return; }
         var m = e.data;
         if (e.source !== frame.contentWindow || !m || m.hour !== 1 || m.lesson !== cfg.lesson) return;
-        if (m.type === 'save' && m.save && !ctx.review) {
+        if (m.type === 'here') {
+          here();
+        } else if (m.type === 'save' && m.save && !ctx.review) {
           draft[key] = m.save;
           ctx.saveEvent({ draft: draft });
         } else if (m.type === 'film' && cfg.film && !ctx.review && typeof m.film === 'string' && m.film.length <= 1000) {
