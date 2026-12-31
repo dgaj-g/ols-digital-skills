@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const A = path.join(__dirname, '..', '..', '..', 'platform', 'assets', 'gert');
 const WANT = {
-  'hour.html': '3ce0cd154073e148d475c2b783fd6fcaa8998e0e0656c5201b07874291d59ce4',
+  'hour.html': '41db9320807b7e6667b9229496f4a2c11f3b0ce5705f8c6f4e29a00e6d823614',
   'hour/Nunito.ttf': 'bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207',
   'hour/credits.html': 'aa5bc44b31da8e259a047876b5b97f35e89f8b1341724b27a96639ca4f1076f3',
   'hour/engine.js': '023a73b70e621cd506ee9ef65a7ace8c1fadc6b54a0f2e4e83c3cea7bf50a237',
