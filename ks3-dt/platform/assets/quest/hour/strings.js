@@ -31,7 +31,7 @@
       kick: 'Beat Cormac by hand',
       job: { ready: 'Click Start. Then click every {day} ticket.', play: 'Click every {day} ticket you can find.', res: 'How many {day} tickets are there? Click your guess.', run: 'Read this. Then click Next.' },
       help: { ready: ['Click Start.', 'Then click each ticket that says {d}.'], play: ['{day} tickets say {d} at the top.', 'Click each one. Be quick.'], miss: ['That ticket was not a {day} one.', '{day} tickets say {d} at the top.'], res: ['Guess how many {day} tickets there are.', 'You found {n}. There are at least that many.', 'Click a number. That runs the query.'], run: ['The query lit every {day} ticket at once.', 'Click Next.'] },
-      say: 'Lumen is a music festival. You are helping Aoife with the tickets. Cormac is your rival.', say2: 'Aoife needs every {day} ticket. Find more than Cormac in {s} seconds.',
+      say: 'You help Aoife with tickets for Lumen, a music festival. Cormac is your rival.', say2: 'Find more {day} tickets than Cormac in {s} seconds.',
       you: 'You: {n}', co: 'Cormac: {n}', left: '{s} seconds', left1: '{s} second',
       won: 'You found {n}. Cormac found {c}. You win!', lost: 'You found {n}. Cormac found {c}. He wins.', draw: 'You found {n}. So did Cormac.',
       miss: 'Aoife has a faster way: a query.', bestBy: 'Best by hand: {b}',

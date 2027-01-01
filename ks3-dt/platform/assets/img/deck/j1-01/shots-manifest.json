@@ -119,10 +119,10 @@
    "selector": ".q-card",
    "textSnippet": "Look at the very top right of your screen, next to your name. What is the number?",
    "contentAnchor": "Look at the very top right of your screen, next to your name. What is the number?",
-   "cardText": "3 OF 3 Look at the very top right of your screen, next to your name. What is the number? A The points I have earned so far B How many questions I have got wrong C How many minutes I have left D My place in the class",
+   "cardText": "3 OF 3 Look at the very top right of your screen, next to your name. What is the number? A How many minutes I have left B How many questions I have got wrong C The points I have earned so far D My place in the class",
    "chunkHash": "cce307f65804",
    "contentVersion": "2027-01-01a",
-   "px": "1640x959",
+   "px": "1640x629",
    "by": "opening-shots",
    "marks": {
     "job": [
@@ -147,7 +147,7 @@
      248,
      400,
      1144,
-     500
+     111
     ]
    }
   },
@@ -155,44 +155,38 @@
    "name": "open-vault",
    "kind": "app",
    "chunkId": "b3-vault",
-   "selector": ".vault-stage",
-   "textSnippet": "🤝 Agree together before you release each file.",
-   "contentAnchor": "Files kept safe: 0/6 first try",
-   "cardText": "🤝 Agree together before you release each file. Files kept safe: 0/6 first try INBOX 📄 English Homework.docx 👟 PE Kit List (from school).pdf 🎮 DT Project.sb3 📸 My Birthday Photo.jpg 🔑 my passwords.txt 😂 funny meme.png DT Work School Personal Never save this",
+   "selector": ".vault-inbox, .vault-folders",
+   "textSnippet": "PE Kit List (from school).pdf",
+   "contentAnchor": "PE Kit List (from school).pdf",
+   "cardText": "INBOX 📄 English Homework.docx 👟 PE Kit List (from school).pdf 🎮 DT Project.sb3 📸 My Birthday Photo.jpg 🔑 my passwords.txt 😂 funny meme.png DT Work School Personal Never save this",
    "chunkHash": "019f2fe1f55a",
    "contentVersion": "2027-01-01a",
-   "px": "1640x921",
+   "px": "1584x648",
    "by": "opening-shots",
    "marks": {
     "inbox": [
-     76,
-     314,
-     1487,
-     314
+     12,
+     12,
+     1560,
+     329
     ],
     "folders": [
-     76,
-     659,
-     1487,
-     252
-    ],
-    "score": [
-     76,
-     257,
-     1487,
-     38
+     12,
+     373,
+     1560,
+     264
     ],
     "file": [
-     107,
-     385,
-     432,
-     99
+     44,
+     86,
+     453,
+     104
     ],
     "never": [
-     1209,
-     659,
-     355,
-     252
+     1200,
+     373,
+     372,
+     264
     ]
    }
   },
@@ -233,26 +227,53 @@
    "name": "open-oath",
    "kind": "app",
    "chunkId": "b5-codename",
-   "selector": ".oath-card",
+   "selector": ".oath-lines, .oath-sign",
    "textSnippet": "I ask for help when I'm stuck — and help others when they are.",
    "contentAnchor": "I ask for help when I'm stuck — and help others when they are.",
-   "cardText": "The Agent Oath I look after my own login, and only mine. I save my work where it can follow me. I ask for help when I'm stuck — and help others when they are. Hold to sign as Agent Amber Glacier",
+   "cardText": "I look after my own login, and only mine. I save my work where it can follow me. I ask for help when I'm stuck — and help others when they are. If I miss a lesson, I catch it up before our next one. I am patient with myself while I learn. Hold to sign as Agent Silver Quill",
    "chunkHash": "d44dce215744",
    "contentVersion": "2027-01-01a",
-   "px": "1344x582",
+   "px": "1224x542",
    "by": "opening-shots",
    "marks": {
     "lines": [
-     72,
-     147,
+     12,
+     12,
      1200,
-     200
+     348
     ],
     "sign": [
-     72,
-     405,
+     12,
+     418,
      1200,
      114
+    ]
+   }
+  },
+  "open-drive": {
+   "name": "open-drive",
+   "kind": "app",
+   "chunkId": "realvault",
+   "selector": ".step-card",
+   "textSnippet": "Open a new tab and go to drive.google.com. This is your Google Drive. The work you save there is there on any computer you sign in to.",
+   "contentAnchor": "Open a new tab and go to drive.google.com. This is your Google Drive. The work you save there is there on any computer you sign in to.",
+   "cardText": "STEP 1 OF 2 🗄️ Open your real Drive Open a new tab and go to drive.google.com. This is your Google Drive. The work you save there is there on any computer you sign in to. 🎥 Show me how I can see my Google Drive",
+   "chunkHash": "f298b5dc8d48",
+   "contentVersion": "2027-01-01a",
+   "px": "1344x660",
+   "by": "opening-shots",
+   "marks": {
+    "how": [
+     72,
+     400,
+     302,
+     84
+    ],
+    "tick": [
+     72,
+     488,
+     1200,
+     110
     ]
    }
   }

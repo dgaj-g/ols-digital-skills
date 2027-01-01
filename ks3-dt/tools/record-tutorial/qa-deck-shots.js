@@ -258,6 +258,13 @@ const CHROME_PINS = {
 /* The pictures on the opening slides (31 Dec 2026). opening-shots.js takes them from the built lesson; each is pinned to the
    job line or the words that only its own screen has. */
 const OPENING_PINS = {
+  'j1-01': {
+    'question': { must: [/very top right/i], says: 'a warm-up question with the job line above it' },
+    'vault': { must: [/inbox/i, /never save this/i], says: 'the Vault before a file is moved' },
+    'drive': { must: [/open your real drive/i], says: 'the first step of The Real Vault' },
+    'codename': { must: [/shuffle/i, /keep this name/i], says: 'the codename card' },
+    'oath': { must: [/patient with myself/i, /hold to sign/i], says: 'the five promises, all on show' }
+  },
   'j1-05': {
     'contracts': { must: [/catch it/i, /quiz master/i], says: 'the contracts to choose from' },
     'contract': { must: [/studio name/i, /sign the contract/i], says: 'the foot of an opened contract' },

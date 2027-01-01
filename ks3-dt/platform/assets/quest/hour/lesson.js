@@ -134,7 +134,7 @@
     };
     function fld(cls) { return field(function (p) { return { c: (has(G.got, p.id) ? 'me' : '') + (ph !== 'ready' && hands.indexOf(p.id) > -1 && hands.indexOf(p.id) < c ? ' co' : '') + (G.bad === p.id ? ' bad' : ''), a: ph === 'play' ? 'hit' : null }; }, cls); }
     if (ph === 'ready') return { chip: 0, job: f(T.job.ready, D), help: fl(T.help.ready), state: 'ready', spot: sel('start'), spotTag: S.tagPress,
-      stage: two(fld('dim'), kick(T.kick) + say(T.say) + say(f(T.say2, D)) + keyLine() + row(btn('start', S.start, 0, 1))), acts: acts, auto: function () { return [sel('start')]; } };
+      stage: two(fld('dim'), kick(T.kick) + say(T.say) + say(f(T.say2, D)) + row(btn('start', S.start, 0, 1))), acts: acts, auto: function () { return [sel('start')]; } };
     if (ph === 'play') {
       clock('hook' + G.play, function (dt) { G.t += dt / 1000; var k = E.hookCo(G.t, day); setBar('qq-clk', H.secs - G.t, H.secs); setTxt('qq-left', left(G.t));
         if (k !== RT.c) { RT.c = k; hands.slice(0, k).forEach(function (id) { var e = $('qq-t' + id); if (e) e.classList.add('co'); }); setTxt('qq-co', f(T.co, { n: k })); }
