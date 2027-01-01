@@ -422,6 +422,13 @@ const OPENING_PINS = {
     'flag': { must: [/station 1/i, /file my inspection report/i], says: 'scene 1 with one station flagged and the report button' },
     'snapshot': { must: [/coat picture/i, /3 of 12/i], says: 'one of the twelve questions, not answered yet' },
     'extras': { must: [/robot routes/i, /finish the rest/i], says: 'the list of extra jobs and the button that leaves it' }
+  },
+  'j2-02': {
+    'desk': { must: [/speech bubble/i, /variable called score/i], says: 'the matching desk, with the blocks and what each one does' },
+    'film': { must: [/There is no sound/i, /Meet print/i], says: 'the film card, with its four part buttons' },
+    'build': { must: [/make the console print exactly this/i, /Run my program/i], says: 'build 1 with one line moved across' },
+    'console': { must: [/Python stopped/i, /Python could not read that line at all/i, /not yet/i], says: 'the console after a run that Python could not read' },
+    'extras': { must: [/The Bureau.s extra jobs/i, /Two counters/i, /Nearly time up/i], says: 'the list of extra jobs and the button that leaves it' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];

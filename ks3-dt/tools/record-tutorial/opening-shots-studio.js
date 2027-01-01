@@ -29,7 +29,7 @@ const want = SHOTS.filter(s => !ONLY || ONLY.split(',').includes(s.name)), got =
   const page = await T.pupil(ctx, 'anya', LESSON, true);
   if (want.some(s => s.crowd)) for (const who of CFG.crowd) await T.stagePressNight(ctx, page, LESSON, who);
   const act = q => page.evaluate(q => {
-    const e = [...document.querySelectorAll('.chunk-host ' + q[1].replace(/^\.chunk-host /, ''))].find(x => x.offsetParent !== null); if (!e) throw new Error('nothing to ' + q[0] + ': ' + q[1]);
+    const e = [...document.querySelectorAll('.chunk-host ' + q[1].replace(/^\.chunk-host /, ''))].find(x => x.offsetParent !== null && (q[0] !== 'click' || !q[2] || x.innerText.trim() === q[2])); if (!e) throw new Error('nothing to ' + q[0] + ': ' + q.slice(1).join(' '));
     if (q[0] === 'click') e.click(); if (q[0] === 'open' && !e.closest('.open')) e.click();
     if (q[0] === 'wait') return;
     if (q[0] === 'type') { e.value = q[2]; e.dispatchEvent(new Event('input', { bubbles: true })); }

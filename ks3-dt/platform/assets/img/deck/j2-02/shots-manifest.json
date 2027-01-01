@@ -75,6 +75,204 @@
    "crop": null,
    "chunkHash": "a30a591cebc5",
    "px": "1372x1402"
+  },
+  "open-film": {
+   "name": "open-film",
+   "kind": "app",
+   "chunkId": "film",
+   "selector": ".card.video-card",
+   "textSnippet": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
+   "contentAnchor": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
+   "cardText": "From blocks to Python (the film) Watch on your own computer. There is no sound. The buttons underneath jump to each part. Why anyone types code Meet print() A variable: a box with a name on it Reading a whole program Done watching",
+   "chunkHash": "3b23e9193294",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1404",
+   "by": "opening-shots",
+   "marks": {
+    "parts": [
+     69,
+     1151,
+     1503,
+     65
+    ],
+    "done": [
+     69,
+     1242,
+     335,
+     102
+    ]
+   }
+  },
+  "open-desk": {
+   "name": "open-desk",
+   "kind": "app",
+   "chunkId": "bureau",
+   "selector": ".snap-cols",
+   "textSnippet": "This block puts the number 0 into a variable called score. A variable is a box with a name on it. It holds one value for you.",
+   "contentAnchor": "This block puts the number 0 into a variable called score. A variable is a box with a name on it. It holds one value for you.",
+   "cardText": "SCRATCH BLOCKS This block makes your character say Hello! in a speech bubble on the screen. This block puts the number 0 into a variable called score. A variable is a box with a name on it. It holds one value for you. This block adds 1 to whatever is already in the score box. This block puts the word Aoife into a variable called name. Words go in speech marks; numbers do not. The green join block sticks two things together. This block says Score: followed by the number in the score variable. This block says the number that is in the score box, and nothing else. PYTHON LINES You do not need to know what str( ) does yet. print(score) score = 0 print(\"Score: \" + str(score)) print(\"Hello!\") score = score + 1 name = \"Aoife\"",
+   "chunkHash": "7c4f0856c4e4",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x904",
+   "by": "opening-shots",
+   "marks": {
+    "block": [
+     38,
+     81,
+     634,
+     352
+    ],
+    "words": [
+     62,
+     331,
+     586,
+     82
+    ],
+    "lines": [
+     752,
+     130,
+     634,
+     637
+    ]
+   }
+  },
+  "open-build": {
+   "name": "open-build",
+   "kind": "app",
+   "chunkId": "build",
+   "selector": ".pyrun-target, .pyrun-run",
+   "textSnippet": "THE TARGET — MAKE THE CONSOLE PRINT EXACTLY THIS",
+   "contentAnchor": null,
+   "cardText": "THE TARGET — MAKE THE CONSOLE PRINT EXACTLY THIS Score: 2 Run my program",
+   "chunkHash": "1f402d49f3f6",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x1364",
+   "by": "opening-shots",
+   "marks": {
+    "target": [
+     12,
+     12,
+     1400,
+     189
+    ],
+    "tray": [
+     12,
+     396,
+     686,
+     822
+    ],
+    "prog": [
+     726,
+     396,
+     686,
+     822
+    ],
+    "run": [
+     12,
+     1246,
+     375,
+     107
+    ]
+   }
+  },
+  "open-console": {
+   "name": "open-console",
+   "kind": "app",
+   "chunkId": "build",
+   "selector": ".pyrun-console-host, .pyrun-verdict",
+   "textSnippet": "The console did not print what The target shows. Read what the console says, under your program. Then change one line and click Run my program again.",
+   "contentAnchor": "The console did not print what The target shows. Read what the console says, under your program. Then change one line and click Run my program again.",
+   "cardText": "THE CONSOLE Python stopped, and this is exactly what it said: SyntaxError: EOF in multi-line statement on line 2 Python could not read that line at all. Look for a missing bracket or a missing speech mark. NOT YET The console did not print what The target shows. Read what the console says, under your program. Then change one line and click Run my program again.",
+   "chunkHash": "1f402d49f3f6",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x622",
+   "by": "opening-shots",
+   "marks": {
+    "python": [
+     42,
+     186,
+     1340,
+     90
+    ],
+    "plain": [
+     42,
+     294,
+     1340,
+     46
+    ],
+    "verdict": [
+     12,
+     394,
+     1400,
+     218
+    ]
+   }
+  },
+  "open-extras": {
+   "name": "open-extras",
+   "kind": "app",
+   "chunkId": "extras",
+   "selector": ".card.pyrun-hub",
+   "textSnippet": "One number is missing from the program. The target is the only thing that tells you what it has to be.",
+   "contentAnchor": "One number is missing from the program. The target is the only thing that tells you what it has to be.",
+   "cardText": "OPTIONAL — EXTRA JOBS The Bureau's extra jobs These jobs are extra and carry no points. If you leave a job, it starts from the beginning next time. The Bureau's hard job One number is missing from the program. The target is the only thing that tells you what it has to be. Two counters Use two variables at once, and print them in the right order. The long climb Only The target tells you which adding lines you need, and how many. Nearly time up? Click here to finish the rest of the lesson.",
+   "chunkHash": "db16d5913f90",
+   "contentVersion": "2027-01-01c",
+   "px": "1544x1132",
+   "by": "opening-shots",
+   "marks": {
+    "jobs": [
+     72,
+     376,
+     1400,
+     543
+    ],
+    "finish": [
+     72,
+     985,
+     845,
+     84
+    ]
+   }
+  },
+  "open-program": {
+   "name": "open-program",
+   "kind": "film-frame",
+   "src": "assets/video/j2/j2-l2.mp4",
+   "tSeconds": 244,
+   "filmHash": "f4ca5f5b477b",
+   "crop": [
+    80,
+    145,
+    1120,
+    480
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "the three-line lives program, and what the console printed",
+   "contentVersion": "2027-01-01c",
+   "px": "1120x480",
+   "by": "opening-shots",
+   "marks": {
+    "first": [
+     44,
+     71,
+     1046,
+     58
+    ],
+    "last": [
+     44,
+     209,
+     1046,
+     58
+    ],
+    "console": [
+     10,
+     321,
+     1102,
+     150
+    ]
+   }
   }
  }
 }
