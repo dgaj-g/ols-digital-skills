@@ -338,7 +338,7 @@ const OPENING_PINS = {
     'more': { must: [/What will you do next/i], says: 'the page with the six extra games' }
   },
   'j2-12': {
-    'pier': { must: [/This is Tuppence/i], says: 'the wheel turning for the first time' },
+    'pier': { must: [/The first ride/i, /seconds for one turn/i], says: 'the wheel turning for the first time' },
     'wheel': { must: [/The number is the seconds/i], says: 'a guest on the wheel with his fun bar' },
     'throw': { must: [/Throw him off the wheel/i], says: 'Pinch on top of the wheel' },
     'board': { must: [/When a cat steps on a board/i], says: 'a cat on a purple board' },
@@ -538,6 +538,14 @@ const OPENING_PINS = {
     'lan': { must: [/Ask Ivy a query/i, /Cormac/i], says: 'the lantern game with tickets ruled out' },
     'ticket': { must: [/Build the query for the order/i], says: 'three tickets close up' },
     'more': { must: [/Click any game/i, /On the gate/i], says: 'the extra games' }
+  },
+  'j3-01': {
+    'screen': { must: [/A padlock is normal/i], says: 'the top of a lesson screen during the five steps' },
+    'step': { must: [/A padlock is normal/i], says: 'one of the five steps with its tick box' },
+    'case': { must: [/1 OF 6/i, /Nothing wrong here/i], says: 'the first room case before anybody answers' },
+    'zero': { must: [/1 OF 12/i], says: 'the first Portfolio Zero question before anybody answers' },
+    'pairs': { must: [/Which one sounds more like you/i, /Show my compass/i], says: 'the three pairs before anybody picks' },
+    'extras': { must: [/Extra jobs/i, /Finish the rest of the lesson/i], says: 'the list of extra jobs' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];

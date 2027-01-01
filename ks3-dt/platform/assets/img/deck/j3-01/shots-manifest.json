@@ -10,9 +10,9 @@
    "contentAnchor": "Find the green word Saved, top right. Your work saves by itself, on any school computer.",
    "cardText": "STEP 3 OF 5 · 💾 · Watch your work save itself · Find the green word Saved, top right. Your work saves by itself, on any school computer. · I found the green word Saved at the top",
    "says": "an orientation step: what to look for, and the box to tick when it is found",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "crop": null,
-   "chunkHash": "0eb9bb4d28a4",
+   "chunkHash": "fd747175fca3",
    "px": "1372x604"
   },
   "badge": {
@@ -24,9 +24,9 @@
    "contentAnchor": null,
    "cardText": "Badge earned · Studio Pass · +12 XP · Onward",
    "says": "the badge card that appears over the lesson, with its points",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "crop": null,
-   "chunkHash": "0eb9bb4d28a4",
+   "chunkHash": "fd747175fca3",
    "px": "912x776"
   },
   "code-intro": {
@@ -38,7 +38,7 @@
    "contentAnchor": "Read six short stories, called cases. Did anybody break a room rule? Make your best guess. You see the rule after each answer.",
    "cardText": "THE STUDIO CODE · Quick check · Read six short stories, called cases. Did anybody break a room rule? Make your best guess. You see the rule after each answer. · Open the first case",
    "says": "the card that opens the Studio Code and explains the judging job",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "crop": null,
    "chunkHash": "644d0c1c39a0",
    "px": "1372x578"
@@ -50,9 +50,9 @@
    "selector": ".chunk-host .q-card",
    "textSnippet": "A playlist holds four songs. Song 2 is deleted. What is the playlist like afterwards?",
    "contentAnchor": "A playlist holds four songs. Song 2 is deleted. What is the playlist like afterwards?",
-   "cardText": "2 OF 12 · A playlist holds four songs. Song 2 is deleted. What is the playlist like afterwards? · A · Three songs, shuffled into a brand-new order · B · Four songs, but song 2 is silent · C · Three songs, and songs 3 and 4 each move up one place · D · Three songs, with an empty gap where song 2 used to be",
+   "cardText": "2 OF 12 · A playlist holds four songs. Song 2 is deleted. What is the playlist like afterwards? · A · Three songs, shuffled into a brand-new order · B · Three songs, with an empty gap where song 2 used to be · C · Four songs, but song 2 is silent · D · Three songs, and songs 3 and 4 each move up one place",
    "says": "a Portfolio Zero question, unanswered — one question, four choices, no verdict",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "crop": null,
    "chunkHash": "280bdd055fee",
    "px": "1372x886"
@@ -66,7 +66,7 @@
    "contentAnchor": "Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick.",
    "cardText": "Which one sounds more like you? · Pick one from each pair. You can change your mind until you click Show my compass. · Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick. · I would rather design how it looks and reads · I would rather write the code that keeps the score · Something you made is not working properly and nobody knows why. · I would rather ",
    "says": "the Compass board — three pairs, nothing picked, the settle button still locked",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "crop": null,
    "chunkHash": "085af4b10bfb",
    "px": "1372x1492"
@@ -84,6 +84,180 @@
    "crop": null,
    "chunkHash": "beebf28dcc49",
    "px": "1372x1402"
+  },
+  "open-screen": {
+   "name": "open-screen",
+   "kind": "app",
+   "chunkId": "orientation",
+   "selector": ".step-card",
+   "textSnippet": "Each lesson on the Year map has a box. A padlock means your teacher has not opened it yet.",
+   "contentAnchor": "Each lesson on the Year map has a box. A padlock means your teacher has not opened it yet.",
+   "cardText": "STEP 2 OF 5 🔒 A padlock is normal Each lesson on the Year map has a box. A padlock means your teacher has not opened it yet. I understand what a padlock means",
+   "chunkHash": "fd747175fca3",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x428",
+   "by": "opening-shots",
+   "marks": {
+    "back": [
+     28,
+     134,
+     189,
+     68
+    ],
+    "saved": [
+     1143,
+     144,
+     126,
+     49
+    ],
+    "name": [
+     1426,
+     10,
+     204,
+     63
+    ],
+    "job": [
+     24,
+     314,
+     1075,
+     62
+    ],
+    "help": [
+     1110,
+     311,
+     267,
+     69
+    ]
+   }
+  },
+  "open-step": {
+   "name": "open-step",
+   "kind": "app",
+   "chunkId": "orientation",
+   "selector": ".step-card",
+   "textSnippet": "Each lesson on the Year map has a box. A padlock means your teacher has not opened it yet.",
+   "contentAnchor": "Each lesson on the Year map has a box. A padlock means your teacher has not opened it yet.",
+   "cardText": "STEP 2 OF 5 🔒 A padlock is normal Each lesson on the Year map has a box. A padlock means your teacher has not opened it yet. I understand what a padlock means",
+   "chunkHash": "fd747175fca3",
+   "contentVersion": "2027-01-01c",
+   "px": "1344x572",
+   "by": "opening-shots",
+   "marks": {
+    "text": [
+     72,
+     269,
+     1200,
+     99
+    ],
+    "tick": [
+     72,
+     400,
+     1200,
+     110
+    ]
+   }
+  },
+  "open-case": {
+   "name": "open-case",
+   "kind": "app",
+   "chunkId": "code",
+   "selector": ".q-card",
+   "textSnippet": "A pupil finishes early. She leaves her machine with her work still on the screen. She goes out at the bell and does not come back.",
+   "contentAnchor": "A pupil finishes early. She leaves her machine with her work still on the screen. She goes out at the bell and does not come back.",
+   "cardText": "1 OF 6 A pupil finishes early. She leaves her machine with her work still on the screen. She goes out at the bell and does not come back. A Breaks a rule: she moved somebody else's equipment B Breaks a rule: she left her machine signed in C Breaks a rule: she left her area untidy D Nothing wrong here",
+   "chunkHash": "644d0c1c39a0",
+   "contentVersion": "2027-01-01c",
+   "px": "1344x854",
+   "by": "opening-shots",
+   "marks": {
+    "story": [
+     56,
+     128,
+     1232,
+     112
+    ],
+    "answers": [
+     72,
+     267,
+     1200,
+     524
+    ]
+   }
+  },
+  "open-zero": {
+   "name": "open-zero",
+   "kind": "app",
+   "chunkId": "portfolio",
+   "selector": ".q-card",
+   "textSnippet": "A program is given these three instructions, in this order: set the total to 10, add 5 to the total, then print the total. What appears on the screen?",
+   "contentAnchor": "A program is given these three instructions, in this order: set the total to 10, add 5 to the total, then print the total. What appears on the screen?",
+   "cardText": "1 OF 12 A program is given these three instructions, in this order: set the total to 10, add 5 to the total, then print the total. What appears on the screen? A 5 B 10 C Nothing, because it was never told to add up D 15",
+   "chunkHash": "280bdd055fee",
+   "contentVersion": "2027-01-01c",
+   "px": "1344x898",
+   "by": "opening-shots",
+   "marks": {
+    "answers": [
+     72,
+     311,
+     1200,
+     524
+    ]
+   }
+  },
+  "open-pairs": {
+   "name": "open-pairs",
+   "kind": "app",
+   "chunkId": "compass",
+   "selector": ".cmp-card",
+   "textSnippet": "Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick.",
+   "contentAnchor": "Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick.",
+   "cardText": "Which one sounds more like you? Pick one from each pair. You can change your mind until you click Show my compass. Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick. I would rather design how it looks and reads I would rather write the code that keeps the score Something you made is not working properly and nobody knows why. I would rather work out how to explain the problem to everyone else I would rather sit with it and keep trying things until it works You have a free afternoon and a computer. I would rather tell a story: a video, a page or some music I would rather solve a puzzle: a game, a program or some data Pick one from all three pairs. Then you can click the button below. Show my compass",
+   "chunkHash": "085af4b10bfb",
+   "contentVersion": "2027-01-01c",
+   "px": "1344x1460",
+   "by": "opening-shots",
+   "marks": {
+    "row": [
+     56,
+     280,
+     1232,
+     356
+    ],
+    "button": [
+     468,
+     1291,
+     407,
+     107
+    ]
+   }
+  },
+  "open-extras": {
+   "name": "open-extras",
+   "kind": "app",
+   "chunkId": "extras",
+   "selector": ".card",
+   "textSnippet": "Your main work is done and saved. These jobs are extra. You get no points for them. Stop when your teacher calls time.",
+   "contentAnchor": "Your main work is done and saved. These jobs are extra. You get no points for them. Stop when your teacher calls time.",
+   "cardText": "OPTIONAL — EXTRA JOBS Extra jobs Your main work is done and saved. These jobs are extra. You get no points for them. Stop when your teacher calls time. Trace the Code Read five short programs written in Python, a coding language. What does each one show on the screen? Design Critic Is each screen easy for everyone to use? Fact Check Can you trust what you read online? Data Detective Spot the trick in the numbers. Finish the rest of the lesson",
+   "chunkHash": "1b02402a74ee",
+   "contentVersion": "2027-01-01c",
+   "px": "1544x1304",
+   "by": "opening-shots",
+   "marks": {
+    "finish": [
+     72,
+     1158,
+     446,
+     84
+    ],
+    "jobs": [
+     72,
+     376,
+     1400,
+     198
+    ]
+   }
   }
  }
 }

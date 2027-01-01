@@ -27,46 +27,201 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Lesson 1 · The Studio Opens",
-     "sub": "Your first Digital Technology lesson of the year — J3 · Lesson 1 of 17",
-     "notes": "WHERE THE CLASS IS: seated, logged in to the computer, nothing else open. These pupils have never used this website before, and this is their first-ever sign-in to it.\n\nSAY: \"Good morning. Books away, hands off the mice, and look up here — this hour starts with me, not with the computers.\"\n\nWHY: this is their last year of Digital Technology before GCSE and the hour is built to say so, so open it like something that matters.\n\nWHEN TO MOVE: as soon as the room is settled."
+     "sub": "Your first Digital Technology lesson of the year",
+     "notes": "WHEN: pupils are sitting down and logged in to the computer. Nothing else is open. These opening slides take about eight minutes.\n\nDO: welcome them in. Ask them to take their hands off the mouse and look at the board. Take the register now.\n\nSAY: this is the start of your last year of Digital Technology before GCSE. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "In this lesson you will…",
-     "bullets": [
-      "Find out what your Studio year builds: you make real work, you learn to judge it, and you get better at choosing.",
-      "Find your way around this website, and see where your work is saved.",
-      "Go back over the studio code — the six DT room rules you already know — and take on a new job with it.",
-      "Show where you are starting from in Portfolio Zero, which is not a test and cannot be failed.",
-      "Find your Compass: what kind of work you actually enjoy."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is this year about?",
+         "You make real things on a computer: **films, apps and programs**."
+        ],
+        [
+         "What do you do today?",
+         "You learn your way around our class website. Then you find out where you are starting from."
+        ],
+        [
+         "What is the big job?",
+         "You read six short stories about an ICT room. You decide if anybody broke a rule."
+        ],
+        [
+         "What do you finish with?",
+         "Four badges, and a **compass** that shows which kind of work you enjoy more."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: still eyes front, screens ignored.\n\nSAY: \"Five things today.\" Then read the five lines out.\n\nWATCH FOR: the fourth line is the one to land hardest. A class that believes Portfolio Zero counts will guess badly, and the whole value of it is that it is honest.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: before anybody clicks anything, I will tell you what this lesson is about. Read each question aloud. Then read its answer.\n\nASK: who has ever made a film, an app or a program? Take two or three answers. A short clip on a phone counts.\n\nTHEN SAY: by the end of this year, every one of you will have made all three."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What The Studio means",
-     "bullets": [
-      "Your Digital Technology year is called The Studio, because you work the way a real studio works.",
-      "You CREATE real work: programs you write yourself, data you turn into something worth reading, and web pages you design for somebody else to use.",
-      "You learn to JUDGE work, your own and other people's, against a standard instead of a feeling.",
-      "And you get better at CHOOSING, because by the end you have real evidence about what you are good at."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your year is called The Studio",
+     "sub": "A **studio** is a place where people make films, music or games. This year you work like the people in one.",
+     "show": [
+      {
+       "three": [
+        [
+         "You create",
+         "You make work for somebody else to use or watch. Imagine your film showing tonight in a theatre."
+        ],
+        [
+         "You judge",
+         "You learn how to tell good work from poor work. You do this with your own work too."
+        ],
+        [
+         "You choose",
+         "You find out which kind of work you enjoy. That helps you when you pick your GCSE subjects."
+        ]
+       ]
+      },
+      {
+       "bar": "The theatre is called **The Harbour Light**. You meet it on your first screen today."
+      }
      ],
-     "notes": "WHERE THE CLASS IS: eyes front.\n\nSAY: \"Three words for the whole year: create, judge, choose.\" Then read the four lines out.\n\nWHY: every lesson this year lands under one of those three words, and the pupils' own opening card says the same thing in the same words a few minutes from now.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: here are three words for the whole year: create, judge, choose. Read the three boxes aloud.\n\nASK: think of a film you did not like. What was wrong with it? Take two or three answers.\n\nTHEN SAY: you have just judged a piece of work and given a reason. That is the second word, and you can already do it."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Why this year is worth doing",
-     "size": 15,
-     "bullets": [
-      "In JANUARY you pick your GCSE options. Digital Technology is one of the subjects on that list, and it is optional.",
-      "Plenty of people will pick it and plenty will not, and both of those are fine answers.",
-      "If you do pick it there are two routes inside it, Multimedia and Programming, and by January you will know far more about which kind of work you enjoy.",
-      "If you do not pick it, everything this year teaches you is still yours."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your GCSE choices are in January",
+     "sub": "You do not choose anything today.",
+     "show": [
+      {
+       "label": 330,
+       "rows": [
+        [
+         "Do you have to pick this subject?",
+         "No. Digital Technology is one of the subjects that you can pick. Picking it is fine, and so is not picking it."
+        ],
+        [
+         "What if you do pick it?",
+         "There are two kinds of course. **Multimedia** is about designing. **Programming** is about writing code."
+        ],
+        [
+         "What if you do not pick it?",
+         "You still keep everything that you learn this year."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: eyes front. This is the slide the room will have questions about, so take it slowly.\n\nSAY: read all four lines exactly as they stand. They are the facts and they are load-bearing: the options window is JANUARY, not the end of the year, and Digital Technology is an optional subject.\n\nIF A PUPIL ASKS WHETHER THEY HAVE TO PICK DT: \"No. It is one of the choices, not a requirement.\" Say it plainly — it is on the slide because it is true.\n\nDO NOT SAY: anything that suggests a pupil has been sorted into a route, or that this hour decides anything. No pupil should leave thinking either.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: some of you are already thinking about your GCSE choices. Here are the facts. Read each row slowly.\n\nWATCH OUT FOR: a pupil who asks if they have to pick Digital Technology. Say no. It is a choice.\n\nWATCH OUT FOR: do not say that any pupil is \"a Multimedia person\" or \"a Programming person\". Nothing today decides that."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 290,
+       "rows": [
+        [
+         "1. Learn the website",
+         "You find five things on your screen."
+        ],
+        [
+         "2. The Studio Code",
+         "You decide who broke a room rule."
+        ],
+        [
+         "3. Portfolio Zero",
+         "You answer 12 questions. It is not a test."
+        ],
+        [
+         "4. Your Compass",
+         "You pick what you would enjoy more."
+        ],
+        [
+         "5. Extra jobs",
+         "You can pick one if you have time."
+        ],
+        [
+         "6. Where this year goes",
+         "You read one card with a picture."
+        ],
+        [
+         "7. The last two screens",
+         "One question, then say how it went."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: these are the seven steps. Read each row aloud.\n\nTHEN SAY: I will stop the class before steps 2, 3 and 4, and show you what to do. So you do not have to remember it all now."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "sub": "Every part of this lesson has these things at the top.",
+     "show": [
+      {
+       "labels": "open-screen",
+       "up": [
+        [
+         "Year map",
+         "This goes back to all your lessons. Do not click it yet.",
+         "back"
+        ],
+        [
+         "Saved",
+         "The website saves your work. There is no save button.",
+         "saved"
+        ],
+        [
+         "Your name",
+         "Click it to see the new looks for your screen.",
+         "name"
+        ]
+       ],
+       "down": [
+        [
+         "Your job now",
+         "This line tells you what to do. Read it first, every time.",
+         "job"
+        ],
+        [
+         "Stuck? Show me",
+         "Click this if you are not sure what to do. It shows you.",
+         "help"
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: the most important one is the line that starts with \"Your job now\". If you ever wonder what you are supposed to be doing, read that line.\n\nASK: where do you click if you still do not know what to do? The answer is the green button, \"Stuck? Show me\".\n\nTHEN SAY: you are about to find these five things on your own screen. That is the first step of the lesson."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "You do not know what to do",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "You see a padlock on a lesson",
+         "That is normal. Your teacher opens each lesson on the day that you do it."
+        ],
+        [
+         "The next step has not come",
+         "Look under the words for a small empty box. Tick it when you have done the step."
+        ],
+        [
+         "You still cannot get on",
+         "Put your hand up. Nobody is in trouble for asking."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read each row aloud.\n\nTHEN SAY: nearly every lesson has a padlock on it today. Nothing is broken. We have not reached those lessons yet."
     },
     {
      "kind": "bullets",
@@ -74,13 +229,13 @@
      "heading": "Ready? Go.",
      "size": 15,
      "bullets": [
-      "Open Google Classroom, then click the Digital Technology Lesson 1 link.",
-      "Read the opening card together — it types itself out, so wait for the last line.",
-      "Then work on your own. The screen gives you five short steps, one at a time.",
-      "When a card pops up to say you have finished that part, stop and look up. That card is your badge.",
-      "If you get stuck on the way, click the green Stuck? Show me button, then put your hand up."
+      "Open Google Classroom. Click the Digital Technology Lesson 1 link.",
+      "Wait for the first screen to finish typing. We read it together.",
+      "Click **Show me around**. Then find five things, one step at a time.",
+      "When a badge card comes up, stop and look at the board."
      ],
-     "notes": "WHERE THE CLASS IS: about to open the website for the first time.\n\nSAY: \"Google Classroom first, then the Digital Technology Lesson 1 link. Nothing else.\" Wait until the room is on the opening card before you say another word.\n\nTHEN SAY: \"We are going to read this together.\" The card types itself out, so wait for the last line, then read it aloud while pupils follow on their own screens. It repeats the options facts in the pupils' own words and explains what those Google permission screens were for.\n\nTHEN SAY: \"Work through the five steps on your own. When your badge card pops up, stop and look up.\"\n\nWATCH FOR: if the link is not on Google Classroom, put the QR code from the Classes tab on the board instead. And walk the room — the pupils who need you are the ones who cannot find something on screen.\n\nWHEN TO MOVE: when the first badge cards appear, stop the whole room for the studio code."
+     "notes": "DO: wait until everybody can see the first screen. It types itself out, so wait for the last line. Then read it aloud while they follow on their own screens.\n\nSAY: open Google Classroom first. Then click the Digital Technology Lesson 1 link.\n\nTHEN SAY: now work on your own. Do the five steps. When a badge card comes up, stop and look up.\n\nWATCH OUT FOR: if the link is not in Google Classroom, put the QR code from the Classes tab on the board.\n\nLEAVE THIS SLIDE UP while they work. Walk around the room.",
+     "sub": ""
     }
    ]
   },
@@ -92,30 +247,16 @@
     {
      "kind": "bullets",
      "bg": "section",
-     "heading": "Five things to find",
-     "shot": "orientation",
-     "size": 15,
-     "bullets": [
-      "The Year map button at the top left. It takes you back to the page with all seventeen lessons on it — but do not press it yet.",
-      "The padlocks on your year map. Nearly every tile has one, and that is normal: each lesson opens on the day the class does it.",
-      "The small green word Saved at the top right. There is no save button on this website.",
-      "The green “Stuck? Show me” button, at the right end of the “Your job now” bar. It gives you help for the screen you are on.",
-      "Your own name at the top right. It opens your Wardrobe, which holds the different looks your screen can wear."
-     ],
-     "notes": "WHERE THE CLASS IS: on the second screen of the lesson, working down five short steps.\n\nSAY: \"Seven minutes on this now saves you a term of putting your hand up. Each step tells you exactly what to look for.\"\n\nTHEN SAY, pointing at the picture: \"The steps come one at a time. You tick the box yourself once you have found the thing, and the next step then appears. There is nothing to hurry.\"\n\nWATCH FOR: the padlock step. A locked tile looks like a fault to a pupil who has never seen this website, and every tile except today's is locked. Say that one out loud yourself rather than leaving it to the screen.\n\nWHEN TO MOVE: straight on to the badge slide while they work."
-    },
-    {
-     "kind": "bullets",
-     "bg": "section",
      "heading": "Badges, points and your Wardrobe",
      "shot": "badge",
      "bullets": [
-      "There are four big parts to this lesson. Finish one and the website gives you a badge — a picture in your own record that says you did it.",
-      "Every badge brings points. On the badge card the points are called XP.",
-      "Points unlock new looks for your screen, and your looks are kept in your Wardrobe.",
-      "Once you have unlocked a look it stays yours for the rest of the year."
+      "A **badge** is a picture in your own record. It says that you finished a part of the lesson.",
+      "You can earn four badges today.",
+      "Every badge gives you points. The website calls them **XP**.",
+      "Points open new looks for your screen. You keep them in your **Wardrobe**."
      ],
-     "notes": "WHERE THE CLASS IS: finishing the five steps. The first badge card is appearing on screens around the room.\n\nSAY: \"That card is a badge. There are four of them in this hour. Nothing is handed out and nothing is printed — a badge is a picture in your own record on this website, and it comes with points.\"\n\nWATCH FOR: a pupil who opens the Wardrobe and asks whether that is all there is. On day one it holds three looks — the one that pupil's screen is wearing and the two this lesson can unlock — and the rest arrive as the year unlocks new levels. That pupil is reading it right: it is the beginning of a collection, not the whole of it.\n\nWHEN TO MOVE: when badge cards have appeared around the room, stop everybody."
+     "notes": "WHEN: when the first badge cards come up.\n\nSAY: that card is a badge. Read the four lines aloud.\n\nWATCH OUT FOR: a pupil who opens the Wardrobe and asks if that is all there is. There are only three looks in it on the first day. More come as the year goes on.",
+     "sub": ""
     }
    ]
   },
@@ -126,31 +267,75 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "STOP — eyes front · The Studio Code",
-     "bullets": [
-      "A working studio writes its rules down, and then somebody has to decide whether people are keeping them.",
-      "Today that somebody is you. You read six real situations and judge each one.",
-      "For each one you decide whether it is IN LINE with the code or AGAINST it.",
-      "Watch out: not every case is somebody doing something wrong.",
-      "Nothing wrong here is a real answer, and it is the right answer more than once."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: The Studio Code",
+     "sub": "These are the same six rules that you already know. You need them for the next part.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "Coming in",
+         "Line up quietly outside. Wait for your teacher."
+        ],
+        [
+         "Food and drink",
+         "Keep both well away from the computers."
+        ],
+        [
+         "Equipment",
+         "Do not unplug it, move it or take it apart."
+        ],
+        [
+         "Something is broken",
+         "Tell your teacher straight away."
+        ],
+        [
+         "Signing out",
+         "Do it every time you finish."
+        ],
+        [
+         "Before you go",
+         "Push in your chair. Leave your place tidy."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: first badge earned, screens ignored, eyes front.\n\nSAY: \"These are the same six DT room rules you already know — there is nothing new in them. What is new is the job. A working studio writes its rules down as a code of conduct, and then somebody has to decide whether people are keeping it. Today that somebody is you.\"\n\nTHEN SAY, and it is the sentence that changes how the class works: \"Not every case is somebody doing something wrong. Nothing wrong here is a real answer, and it is the right answer more than once.\"\n\nWHY: without that line pupils hunt for a fault in every case and get the clean ones wrong for the wrong reason.\n\nDO NOT SAY: how many of the six are clean. The lesson tells them only that it happens more than once, and that is deliberate.\n\nWHEN TO MOVE: straight on to the next slide, then send them in."
+     "notes": "WHEN: when most pupils have their first badge.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: a real studio writes its rules down. It calls them a code. These are ours, and you know them already. Read all six aloud.\n\nASK: why do we never unplug anything ourselves? The answer is that somebody could get hurt, or lose the work on that computer.\n\nTHEN SAY: now somebody has to decide if people are keeping the rules. Today that is you."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What a case looks like",
-     "shot": "code-intro",
-     "bullets": [
-      "A card explains the job, then the first case opens.",
-      "You read what happened, then click the answer that matches it.",
-      "Every case is marked the moment you click, and you are told why.",
-      "After the six there are two harder cases. They are optional — do them if you want, or press Stop here instead."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "How to judge a case",
+     "sub": "A **case** is a short story about something that happened in an ICT room.",
+     "show": [
+      {
+       "beside": "open-case",
+       "share": 0.58,
+       "with": [
+        [
+         "Read the story",
+         "Something has happened in the room. Read all of it first.",
+         "story"
+        ],
+        [
+         "Pick one answer",
+         "Did anybody break a rule? If so, which rule was it?",
+         "answers"
+        ],
+        [
+         "Nothing wrong here",
+         "This is a real answer. Sometimes nobody broke a rule."
+        ],
+        [
+         "Read the reason",
+         "It comes up after you answer. Then click **Next**."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to press into the first case.\n\nSAY: \"The picture on the right is the card that opens it. The cases then come one at a time.\"\n\nTHEN SAY: \"The two hard cases at the end are optional. There is a Stop here instead button beside them and nothing is taken off you for pressing it.\"\n\nWHY: pupils only take an optional challenge if they believe it is optional, so say it rather than leaving it on the screen.\n\nWHILE THEY WORK: circulate, and read the reasons over shoulders rather than the marks. The interesting pupil is the one who picked a defensible wrong answer, and the reason on screen tells you which rule that pupil was weighing.\n\nWHEN TO MOVE: when most of the class has judged the sixth case, stop the room. Pupils still on the two hard cases can finish them."
+     "notes": "DO: point to the story in the picture, then to the four answers. Do not answer it.\n\nSAY: read the four boxes aloud.\n\nTHEN SAY: you do not have to find a fault in every story. In some of them, nobody did anything wrong.\n\nWATCH OUT FOR: do not tell pupils how many stories have nothing wrong in them.\n\nALSO SAY: after six cases, you can try two hard ones. They are extra. Click \"Stop here instead\" to skip them. You lose nothing.\n\nLEAVE THIS SLIDE UP while they work. They need about ten minutes."
     }
    ]
   },
@@ -161,31 +346,36 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "2",
-     "heading": "STOP — Portfolio Zero",
-     "bullets": [
-      "A portfolio is the collection of work somebody shows to prove what they can do.",
-      "This is yours before you have made any of it — the zero at the start.",
-      "Twelve quick questions. It is NOT a test, you cannot fail it, and nobody is marking it.",
-      "Nine of them you might work out. Three just ask how you feel about your own work.",
-      "You will not be told right or wrong, and that is on purpose."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: Portfolio Zero",
+     "sub": "A **portfolio** is a collection of your work that shows what you can do. Yours is empty today, so it starts at zero.",
+     "show": [
+      {
+       "beside": "open-zero",
+       "share": 0.56,
+       "with": [
+        [
+         "Twelve questions",
+         "Work on your own, without talking. Click the best answer.",
+         "answers"
+        ],
+        [
+         "Answer saved",
+         "The screen says only this. It does not say if you were right."
+        ],
+        [
+         "It is not a test",
+         "Nobody has taught you some of this yet. Just do your best."
+        ],
+        [
+         "The last three",
+         "These ask how you feel about your work. Say what is true."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the studio code judged, facing front.\n\nSAY, and set the tone in one go before anybody starts it: \"A portfolio is the collection of work somebody shows to prove what they can do, and this is yours before you have made any of it. Quiet and on your own now. Twelve quick questions. It is not a test, you cannot fail it, and I am not marking it. Most of the nine are about things nobody has taught you yet, so not knowing is completely normal. The last three have no right answer at all — they just ask how you feel about your own work, so say what is true.\"\n\nWHY: the thing that ruins a starting-point record is a pupil who thinks it counts, so it is worth saying twice. Say the word portfolio out loud as well: the year is built on it and most of the class will not have met it.\n\nIF A PUPIL ASKS WHETHER IT GIVES YOU A SCORE: nothing is marked on a pupil's screen and no pupil is ever told right or wrong. On the staff side you get a picture of how the class answered the nine, and that is for your planning. That is the honest answer and it is the one to give.\n\nWHEN TO MOVE: straight on to the next slide, then let them start."
-    },
-    {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What Portfolio Zero looks like",
-     "shot": "portfolio-q",
-     "bullets": [
-      "One question at a time, with four answers to choose from.",
-      "When you click, the screen says Answer saved and nothing else. That is it working.",
-      "There is no right-or-wrong message on these, so there is nothing to compare with anybody.",
-      "You read this back twice: before your options in January, and again in the last lesson of the year."
-     ],
-     "notes": "WHERE THE CLASS IS: about to start twelve questions on their own, in silence.\n\nSAY: \"The screen will say Answer saved and nothing else. That is it working, not the website being broken.\"\n\nWHY: somebody always asks, and answering it once to the whole room saves answering it at desk after desk.\n\nWATCH FOR: the picture on the right is what they will see twelve times over — a question and four answers. The words Answer saved appear where the chosen answer was, a moment after a pupil clicks, and that is the whole of the response.\n\nWHILE THEY WORK: this is the quietest part of the hour and the best chance to catch up with anyone whose sign-in was awkward at the start.\n\nWHEN TO MOVE: when the room has finished."
+     "notes": "WHEN: when most pupils have judged all six cases. If a pupil is still on a hard case, the pupil can finish it first.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nASK: who might have a portfolio? Good answers are an artist, a photographer or a builder. They show it to people who might give them work.\n\nSAY: read the four boxes aloud. Do not answer the question in the picture.\n\nTHEN SAY: you read your answers again in January and at the end of the year. Then you can see how far you have come. So they are only useful if they are honest.\n\nWATCH OUT FOR: a pupil who waits for the screen to say right or wrong. It never does in this part.\n\nLEAVE THIS SLIDE UP while they answer. They need about ten minutes."
     }
    ]
   },
@@ -196,31 +386,37 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "3",
-     "heading": "STOP — Your Compass",
-     "bullets": [
-      "Portfolio Zero asked what you can DO. Your Compass asks what you ENJOY.",
-      "Three questions, each with two things to choose between.",
-      "Neither side is better than the other and there is no right answer.",
-      "Pick the one that sounds more like you, even if it is only slightly more.",
-      "Your Compass decides nothing. It is where you are standing today."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: Your Compass",
+     "sub": "A compass shows you which way you are facing. This one shows which kind of work you **enjoy** more.",
+     "show": [
+      {
+       "beside": "open-pairs",
+       "share": 0.46,
+       "with": [
+        [
+         "Three pairs",
+         "Read the words above each pair. Then click the one that sounds more like you.",
+         "row"
+        ],
+        [
+         "There is no right answer",
+         "Designing is not better than coding. Coding is not better than designing."
+        ],
+        [
+         "Show my compass",
+         "You can click this when you have picked one from all three pairs. Scroll down to find it.",
+         "button"
+        ],
+        [
+         "In the middle?",
+         "That is a real answer too. It means that you like both."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: Portfolio Zero finished, facing front. This is the last new thing in the hour.\n\nSAY: \"Portfolio Zero asked what you can do. This asks something completely different: what you actually enjoy. Three questions, two things to choose between each time, and neither side is better than the other. Pick the one that sounds more like you, even if it is only slightly more.\"\n\nTHEN SAY, because it is the sentence that stops a pupil worrying: \"Your Compass decides nothing at all. It is where you are standing today, and today is the first day of the year. You look at it again in January, and people do change their minds.\"\n\nWHAT THE RESULT DOES: it names the kind of digital work the pupil most ENJOYS first, and only then mentions which GCSE route that side of the work belongs to. That order is the point — a pupil who never takes the subject still gets a true answer about what they enjoy. Landing near the middle is a real result, not a failure to decide, and on the first day of a year it will be the commonest one.\n\nWHEN TO MOVE: straight on."
-    },
-    {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What the Compass looks like",
-     "shot": "compass",
-     "bullets": [
-      "Three pairs on one screen. You can change any of them until you press the button.",
-      "Then a needle settles, and you are told in plain words what it found.",
-      "If you pick all three on one side, it lands firmly there. If you split them, it settles near the middle.",
-      "Near the middle is a real answer, and on the first day of a year it is the most common one."
-     ],
-     "notes": "WHERE THE CLASS IS: about to answer the three pairs.\n\nSAY: \"All three pairs are on one screen, and you can change your mind until you press the button at the bottom. The button stays locked until you have picked one from each pair, and the screen says so.\"\n\nWATCH FOR: read the result with them if the room is quiet enough. It gives the kind of work the pupil ENJOYS first — designing and communicating, or building and problem-solving — and the GCSE route mapping second.\n\nWHEN TO MOVE: when the needles have settled and the badge cards have landed."
+     "notes": "WHEN: when most pupils have finished Portfolio Zero.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: Portfolio Zero asked what you can do. This asks something different. It asks what you enjoy.\n\nASK: your group is making a poster. Would you rather draw it, or work out how to fit everything on? Ask for hands up for each one.\n\nTHEN SAY: neither answer was wrong. The Compass works the same way. Read the four boxes aloud.\n\nWATCH OUT FOR: a pupil who thinks the Compass chooses a GCSE for them. It decides nothing. They look at it again in January, and people change their minds."
     }
    ]
   },
@@ -230,15 +426,45 @@
    "label": "Where this year goes",
    "slides": [
     {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "If you have time: extra jobs",
+     "sub": "You have done the main work. These are for fun and practice.",
+     "show": [
+      {
+       "beside": "open-extras",
+       "share": 0.56,
+       "with": [
+        [
+         "Pick one job",
+         "Click the one you like best. Each job has five questions.",
+         "jobs"
+        ],
+        [
+         "They are extra",
+         "You get no points for them. You do not have to do any."
+        ],
+        [
+         "Finish the rest of the lesson",
+         "Click this when your teacher says it is time.",
+         "finish"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach Extra jobs.\n\nDO: point to the button at the bottom of the picture.\n\nSAY: if you have time, pick a job. When I call time, click \"Finish the rest of the lesson\", even if you are in the middle of a job.\n\nDO: call time when there are about twelve minutes left."
+    },
+    {
      "kind": "bullets",
      "bg": "section",
      "heading": "Where this year goes",
      "bullets": [
-      "One card before you finish, with a picture of GCSE Digital Technology on it.",
-      "Everybody who takes it does the same core work first. Then it splits into two routes: Multimedia, and Programming.",
-      "You do not choose anything today. That choice belongs to your options in January, and the subject is optional."
+      "Click Start. You see one card with a picture of the GCSE course.",
+      "Everybody who picks the subject starts with the same work. Then it splits into two: Multimedia and Programming.",
+      "Read the card, then tick the box. You do not choose anything today."
      ],
-     "notes": "WHERE THE CLASS IS: Compass settled, reading one card on their own.\n\nSAY: \"One card about where the year goes, with a picture of the two routes on it. Nobody chooses anything today.\"\n\nWHY: the card is a diagram, not a decision, and it says so in its own words. This is the one place in the hour where the two route names are worth reading out, because the pupils' own screens name them and so does the last question.\n\nWHEN TO MOVE: as soon as the card is confirmed. TAKE THIS SLIDE DOWN before the last two screens — see the next slide for why."
+     "notes": "WHEN: when you have called time on the extra jobs.\n\nSAY: there is one card about where the year goes. It has a picture of the two kinds of GCSE course. Nobody chooses anything today. Read it and tick the box.\n\nNEXT: take this slide down as soon as most pupils have ticked the box. The last question is about these two kinds of course, so this slide would give away the answer.",
+     "sub": ""
     }
    ]
   },
@@ -253,12 +479,13 @@
      "heading": "The last two screens",
      "shot": "selfeval",
      "bullets": [
-      "One question, on your own. This one IS marked, so think about it.",
-      "You find out how you did right at the end, after the last screen.",
-      "Then How did it go?, where you say honestly how the hour went.",
-      "The comment box goes to your teacher and nobody else. Everyone finishes this screen before leaving."
+      "Answer one question on your own. This one is marked.",
+      "Do not wait to hear if you were right. The website tells you at the very end.",
+      "Then open **How did it go?** and say honestly how the lesson went.",
+      "Only your teacher reads your comment. Everybody finishes this screen."
      ],
-     "notes": "WHERE THE CLASS IS: working through the last two screens on their own.\n\nPUT THIS SLIDE UP AND TAKE THE ROUTES SLIDE DOWN. The marked question is about the two routes, so leaving the routes slide on the wall would hand the class the answer while they answer it.\n\nSAY: \"One question now, on your own, and this one is marked — so think about it. You find out how you did right at the end, after the last screen, so do not sit waiting for an answer.\"\n\nTHEN SAY: \"Then tell me honestly how today went. The comment box comes to me and nobody else.\"\n\nWATCH FOR: the picture on the right is the final screen — three sentences to rate, a how-it-felt choice and a comment box.\n\nNOBODY LEAVES WITHOUT FINISHING How did it go? It is compulsory, and it is how you hear from the pupils who never put a hand up. In this hour it matters more than usual: a pupil who is anxious about options will often say it here and nowhere else.\n\nWHEN TO MOVE: when both screens are done."
+     "notes": "DO: make sure the slide before this one is down before anybody starts the question.\n\nSAY: there is one last question, and this one is marked. You find out if you were right at the very end, after the last screen.\n\nTHEN SAY: then tell me honestly how today went. Only I can read what you write in the comment box.\n\nWATCH OUT FOR: a pupil who is worried about GCSE choices may say it here and nowhere else. Read the comments before the next lesson.\n\nLEAVE THIS SLIDE UP. Nobody leaves before finishing \"How did it go?\".",
+     "sub": ""
     }
    ]
   },
@@ -277,7 +504,7 @@
       "Chair in, area tidy, nothing left beside your machine.",
       "Next time: First Words in Python. You write real code in it, starting from your very first line."
      ],
-     "notes": "WHERE THE CLASS IS: finished, packing up.\n\nSAY: \"Two jobs before you stand up. Sign out — if you stay signed in, anything the next person does on this computer looks like you did it. Then chair in, area tidy, nothing left beside your machine.\"\n\nWHY: the class has just spent the biggest part of the hour judging other people for exactly these two things, so this is the moment they land.\n\nWHEN TO MOVE: dismiss when the room is signed out and tidy."
+     "notes": "SAY: there are two jobs before you stand up. Sign out first. If you stay signed in, anything the next person does looks like you did it. Then push your chair in and leave your area tidy.\n\nTHEN SAY: you have just spent part of this hour judging other people for exactly these things. So leave your place the way a good judge would like it."
     }
    ]
   }
