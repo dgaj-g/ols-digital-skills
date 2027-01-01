@@ -73,7 +73,32 @@
    "contentVersion": "2027-01-01a",
    "px": "1640x660",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "job": [
+     335,
+     50,
+     560,
+     56
+    ],
+    "panel": [
+     1226,
+     196,
+     408,
+     280
+    ],
+    "tray": [
+     14,
+     562,
+     1042,
+     90
+    ],
+    "score": [
+     1058,
+     54,
+     352,
+     52
+    ]
+   }
   },
   "open-bridge": {
    "name": "open-bridge",
@@ -87,7 +112,50 @@
    "contentVersion": "2027-01-01a",
    "px": "1640x660",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "job": [
+     340,
+     50,
+     652,
+     58
+    ],
+    "clock": [
+     1016,
+     56,
+     400,
+     44
+    ],
+    "panel": [
+     548,
+     152,
+     544,
+     366
+    ],
+    "croc": [
+     768,
+     350,
+     118,
+     92
+    ],
+    "handle": [
+     846,
+     350,
+     42,
+     40
+    ],
+    "flip": [
+     1392,
+     572,
+     74,
+     76
+    ],
+    "read": [
+     1472,
+     572,
+     154,
+     80
+    ]
+   }
   },
   "open-run": {
    "name": "open-run",
@@ -101,7 +169,20 @@
    "contentVersion": "2027-01-01a",
    "px": "1640x660",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "count": [
+     792,
+     54,
+     358,
+     50
+    ],
+    "tray": [
+     14,
+     566,
+     520,
+     88
+    ]
+   }
   },
   "open-hide": {
    "name": "open-hide",
@@ -115,7 +196,26 @@
    "contentVersion": "2027-01-01a",
    "px": "1640x660",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "looks": [
+     1096,
+     58,
+     316,
+     56
+    ],
+    "tray": [
+     14,
+     566,
+     832,
+     88
+    ],
+    "buttons": [
+     1220,
+     574,
+     406,
+     72
+    ]
+   }
   },
   "open-bubbles": {
    "name": "open-bubbles",
@@ -129,7 +229,32 @@
    "contentVersion": "2027-01-01a",
    "px": "1640x660",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "caught": [
+     752,
+     56,
+     354,
+     44
+    ],
+    "seconds": [
+     1122,
+     58,
+     292,
+     42
+    ],
+    "truth": [
+     14,
+     574,
+     594,
+     74
+    ],
+    "lie": [
+     614,
+     574,
+     598,
+     74
+    ]
+   }
   },
   "open-peek": {
    "name": "open-peek",
@@ -143,7 +268,38 @@
    "contentVersion": "2027-01-01a",
    "px": "1640x660",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "big": [
+     14,
+     216,
+     726,
+     244
+    ],
+    "panels": [
+     748,
+     234,
+     880,
+     200
+    ],
+    "reader": [
+     22,
+     574,
+     460,
+     80
+    ],
+    "seconds": [
+     1080,
+     54,
+     336,
+     46
+    ],
+    "read": [
+     1472,
+     572,
+     154,
+     80
+    ]
+   }
   },
   "open-rubber": {
    "name": "open-rubber",
@@ -157,7 +313,32 @@
    "contentVersion": "2027-01-01a",
    "px": "1640x660",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "clock": [
+     1196,
+     54,
+     220,
+     48
+    ],
+    "tray": [
+     14,
+     564,
+     830,
+     88
+    ],
+    "duplicate": [
+     1070,
+     574,
+     124,
+     68
+    ],
+    "buttons": [
+     1070,
+     574,
+     560,
+     68
+    ]
+   }
   },
   "open-mine": {
    "name": "open-mine",
@@ -171,7 +352,32 @@
    "contentVersion": "2027-01-01a",
    "px": "1640x660",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "tabs": [
+     10,
+     562,
+     238,
+     90
+    ],
+    "choices": [
+     254,
+     562,
+     700,
+     92
+    ],
+    "panel2": [
+     414,
+     196,
+     408,
+     274
+    ],
+    "tools": [
+     1290,
+     562,
+     338,
+     88
+    ]
+   }
   },
   "open-letters": {
    "name": "open-letters",
@@ -185,7 +391,14 @@
    "contentVersion": "2027-01-01a",
    "px": "1640x660",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "letters": [
+     202,
+     538,
+     1228,
+     104
+    ]
+   }
   },
   "open-more": {
    "name": "open-more",
@@ -199,7 +412,26 @@
    "contentVersion": "2027-01-01a",
    "px": "1640x753",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "end": [
+     1372,
+     2,
+     240,
+     42
+    ],
+    "swan": [
+     138,
+     214,
+     446,
+     266
+    ],
+    "kevin": [
+     596,
+     488,
+     448,
+     265
+    ]
+   }
   }
  }
 }

@@ -26,31 +26,223 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Comic Design",
-     "sub": "Whatever you put in a panel really happens. Get Zadie home by four o'clock.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. Zadie is in a comic. She walks everywhere with a goldfish called Kevin on her head, and she never looks down. The artist has gone home early, so each pupil makes the rest of the comic. First they catch her when she falls off a roof. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "Zadie has walked off a roof, and you are drawing her comic. Get her home.",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about seven minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today you make a comic. It is about somebody called Zadie, and she has just walked off the edge of a roof. You are the person who draws what happens next. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: tell a story in pictures",
-     "bullets": [
-      "You make a comic, one panel at a time.",
-      "You use the tools artists use: size, flip, layers and duplicate.",
-      "Then three readers on a bus read your comic."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a comic?",
+         "It is a story told in pictures. Each picture sits in its own box, and the box is called a **panel**."
+        ],
+        [
+         "How do you read one?",
+         "Start at the left and go to the right. What happens in one panel leads to the next."
+        ],
+        [
+         "How will you make one?",
+         "You drag pictures into the panels. Then you change their size, move them and add words."
+        ],
+        [
+         "Why does it matter?",
+         "You can use the same tools for posters and slides. Many of them have the same names in **Canva**."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has caught Zadie.\n\nSAY: flip, duplicate, bring to front and send to back are in Canva and other design programs too. When you learn them here, you can use them there.\n\nTHEN: read the three lines aloud. Do not explain more now, because the lesson teaches each tool when it is needed."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: who has read a comic, or a book with pictures in boxes? What was it about? Take two or three answers.\n\nTHEN SAY: the person who makes a comic decides what you see, and when you see it. Today that person is you."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Catch Zadie. Then answer five warm-up questions.",
-      "Get her past the swan, then make a page of your own.",
-      "Then there are six more comics to play with.",
-      "Last, five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The order of the panels is the story",
+     "sub": "Here are three panels. Read them from left to right.",
+     "show": [
+      {
+       "three": [
+        [
+         "Panel 1",
+         "Sam is walking along the street and looking at a phone."
+        ],
+        [
+         "Panel 2",
+         "There is a banana skin on the path, and Sam is getting closer."
+        ],
+        [
+         "Panel 3",
+         "Sam is sitting on the ground and does not look happy."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: this comic is printed at four o'clock, so there is not long. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: read the three panels aloud.\n\nASK: nobody told you that Sam slipped. How do you know? Take two answers. We saw the banana skin, and then we saw Sam on the ground, so we worked it out.\n\nASK: what if I swap panel 1 and panel 3? Now Sam is on the ground first, and walks along after that. It is a different story, with the same three pictures.\n\nTHEN SAY: remember this today. If something has to happen first, it goes in an earlier panel."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: Zadie never looks down",
+     "show": [
+      {
+       "beside": "open-edge",
+       "share": 0.56,
+       "with": [
+        [
+         "Zadie",
+         "She walks along with a goldfish called Kevin on her head. She never looks where she is going."
+        ],
+        [
+         "The problem",
+         "Her comic is not finished. She has walked off a roof, and the next panel is empty.",
+         "panel"
+        ],
+        [
+         "You",
+         "You draw the rest of the comic. Whatever you put in a panel really happens to her."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the first screen you will play on. This is Zadie. The goldfish in the bowl on her head is called Kevin.\n\nDO: point to the last panel, where you can see only her legs.\n\nSAY: the person who was drawing this comic stopped before the end. Zadie is in the air, and there is nothing under her. The comic gets printed at four o'clock, so you have to finish the story and get both of them home.\n\nALSO SAY: there is a swan in this story. Zadie sat on him once, and he has not forgotten it."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your first job: catch her!",
+     "sub": "You do this again and again. She falls faster each time.",
+     "show": [
+      {
+       "beside": "open-edge",
+       "share": 0.6,
+       "with": [
+        [
+         "1. Read your job",
+         "It is always here, at the top.",
+         "job"
+        ],
+        [
+         "2. Choose a picture",
+         "They are in a row along the bottom. Each one has its name under it."
+        ],
+        [
+         "3. Drag it in",
+         "Drop it in the panel with the **red dotted edge**. Zadie lands on it."
+        ],
+        [
+         "Try for a long row",
+         "You can use each picture once. The yellow box at the top keeps count."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: the lesson starts with this game. Read the boxes aloud and point to each part of the picture.\n\nASK: look at the pictures along the bottom. Which one would you choose to catch somebody? Take two or three answers, and ask why. Do not say who is right, because nearly everything does something funny.\n\nALSO SAY: look for the red dotted edge all through this lesson. It always shows you which panel you can change."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 290,
+       "rows": [
+        [
+         "1. The edge, The gap, Run",
+         "Catch Zadie, get her over a gap and run."
+        ],
+        [
+         "2. Hide",
+         "Put Zadie behind things, so nobody sees her."
+        ],
+        [
+         "3. Questions",
+         "Write what Zadie says and what she only thinks."
+        ],
+        [
+         "4. Scream",
+         "Hide a surprise until the last panel."
+        ],
+        [
+         "5. Rubber",
+         "Stop the swan from rubbing Zadie out."
+        ],
+        [
+         "6. Your page, Page two",
+         "Make two pages of your very own."
+        ],
+        [
+         "7. More to try",
+         "Choose from six extra comics."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: here is the whole lesson in order. Read each step aloud.\n\nDO: tell pupils that the same names are along the top of their screen. The dark pink one is the step they are on. The ones with green writing are finished.\n\nSAY: after the first game you get five quick questions from earlier lessons. Then the story carries on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The gap: size and Flip",
+     "sub": "The next roof is too far away to step onto.",
+     "show": [
+      {
+       "beside": "open-bridge",
+       "share": 0.6,
+       "with": [
+        [
+         "1. Drag a picture in",
+         "Click it, and a white dot appears at its corner.",
+         "croc"
+        ],
+        [
+         "2. Make it bigger",
+         "Drag the white dot. It has to reach both roofs.",
+         "handle"
+        ],
+        [
+         "3. Is it facing the wrong way?",
+         "Click **Flip**. It is at the bottom, beside **Read it**."
+        ],
+        [
+         "4. Watch what happens",
+         "Click **Read it** at the bottom right. The comic moves, and Zadie tries to cross."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: next, Zadie has to get from one roof to another. You can use anything as a bridge, even a crocodile. Read the four steps aloud.\n\nDO: point to the crocodile. Then point to the small white dot at its corner.\n\nASK: is this crocodile big enough yet? No. What would you drag to fix that? The white dot.\n\nALSO SAY: after this the swan chases her. You have to fill the next panel before she runs into it. Look at the panel that comes next, and do not look at Zadie."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "You do not know what to do next.",
+         "Read the line at the top, beside the pink name. Then click **Stuck? Show me**."
+        ],
+        [
+         "You do not know which panel to change.",
+         "Look for the panel with the **red dotted edge**."
+        ],
+        [
+         "You click a button and nothing changes.",
+         "Click the picture in the panel first. Then click the button again."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Click **Pause** at the top right. The clock stops too. Click **Carry on** to go back."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,52 +251,166 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Left to right",
-     "bullets": [
-      "Readers start on the left and go to the right.",
-      "What happens in one panel changes the next one.",
-      "Look at the next panel, not at the one Zadie is in."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Hide: which one is in front?",
+     "sub": "The swan is looking for Zadie. Cover her up!",
+     "show": [
+      {
+       "beside": "open-hide",
+       "share": 0.6,
+       "with": [
+        [
+         "The swan looks three times",
+         "It gets harder every time. You have to be quick.",
+         "looks"
+        ],
+        [
+         "1. Drag something in",
+         "Is it big enough to hide all of her?"
+        ],
+        [
+         "2. Put it in front",
+         "Click the picture. Then click **Bring to front**. Zadie goes behind it."
+        ],
+        [
+         "Or move it back",
+         "**Send to back** does the opposite. Both buttons are at the bottom."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: Zadie is running from a very cross swan, and pupils fill each panel before she gets to it.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: do not look at Zadie. Look at the empty panel that is coming next.\n\nTHE EXAMPLE: draw three boxes on the board. Put a person walking in box one, a banana skin in box two and a person on the floor in box three. Swap the first and last boxes and ask what happened to the story.",
-     "shot": "zadie-run"
+     "notes": "WHEN: when the first few pupils reach Hide. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: hold a book in front of your face. Then move it behind your head.\n\nASK: when could you see my face? When the book was behind me. The book did not change size. It only moved from the front to the back.\n\nSAY: pictures on your screen do the same. Read the boxes aloud.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Front and back",
-     "bullets": [
-      "Every picture sits on its own layer.",
-      "Bring to front puts a picture over the others.",
-      "Send to back puts a picture behind the others."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Questions: three kinds of bubble",
+     "sub": "The swan asks Zadie three questions. You write her answers.",
+     "show": [
+      {
+       "beside": "open-bubbles",
+       "share": 0.58,
+       "with": [
+        [
+         "Speech",
+         "She says it out loud. Everybody near her can hear it."
+        ],
+        [
+         "Thought",
+         "It is in her head. Nobody else knows."
+        ],
+        [
+         "Shout",
+         "She says it so loudly that the whole street can hear."
+        ],
+        [
+         "Before you click Say it",
+         "Who should hear these words? Be quick: there is a time limit.",
+         "seconds"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the swan is looking for Zadie, and pupils hide her behind things.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: first click the thing you want to hide behind. Then click Bring to front.\n\nTHE EXAMPLE: hold a book in front of your face, then behind your head. Ask which one is Bring to front.",
-     "shot": "zadie-hide"
+     "notes": "WHEN: when the first few pupils reach Questions. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: smile and say \"What a lovely present!\" Then pull a face as if you do not like it at all.\n\nASK: what did I say? What was I really thinking? Take one answer for each. In a comic you can show both at the same time.\n\nSAY: read the boxes aloud. Each time, ask yourself who should hear the words.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Which bubble?",
-     "bullets": [
-      "A speech bubble is for talking.",
-      "A thought bubble is a secret. Only the reader sees it.",
-      "A shout bubble is loud. Everybody hears it."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Scream: keep the surprise",
+     "sub": "Three people on a bus are going to read your comic. Make them scream!",
+     "show": [
+      {
+       "beside": "open-peek",
+       "share": 0.58,
+       "with": [
+        [
+         "The big picture",
+         "Move the three boxes on it. Each box chooses what one panel shows.",
+         "big"
+        ],
+        [
+         "Your three panels",
+         "They change when you move the boxes. Make a box small to go in close.",
+         "panels"
+        ],
+        [
+         "The secret",
+         "Show only a tiny bit of the animal in panels 1 and 2. Show all of it in panel 3."
+        ],
+        [
+         "Read it",
+         "Click this when you are ready. A reader looks at your panels one at a time."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the swan asks Zadie three questions, and pupils write what she says and what she thinks.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: type anything you like. Then decide who should hear it: nobody, the swan or the whole street.\n\nTHE EXAMPLE: say 'What a lovely present' to the class. Ask what you might be thinking.",
-     "shot": "zadie-bubbles"
+     "notes": "WHEN: when the first few pupils reach Scream. This takes two minutes, because this screen looks different from the others.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: make a frame with your fingers and thumbs. Look at the whole room through it. Then look at one pencil case, very close.\n\nASK: if I only show you a close picture of the pencil case, what do you not know? You do not know where it is, or what is beside it. That is how a comic keeps a secret.\n\nSAY: read the boxes aloud. If your readers can see the surprise coming, nobody screams.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Make them scream",
-     "bullets": [
-      "Start wide, so we know where we are.",
-      "Go close, so we see Zadie's face.",
-      "Keep the big surprise for the last panel."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Rubber: keep him busy!",
+     "sub": "The swan has found a rubber, and he wants to rub Zadie out.",
+     "show": [
+      {
+       "beside": "open-rubber",
+       "share": 0.6,
+       "with": [
+        [
+         "The clock",
+         "Keep Zadie safe until four o'clock. Then the comic is printed.",
+         "clock"
+        ],
+        [
+         "Put things in his way",
+         "He has to rub them out first. Big things take him longer."
+        ],
+        [
+         "Duplicate",
+         "Click a picture, then this button. You get a copy of it."
+        ],
+        [
+         "Be quick",
+         "He does not wait for you. Keep putting things in until the clock stops."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: three readers on a bus read the comic, and pupils choose what each panel shows. Or pupils are making their own page.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: if your readers can see the surprise coming, nobody screams. Keep it hidden until the last panel.\n\nTHE EXAMPLE: make a frame with your fingers. Look at the whole room through it, then move it close to one pencil case.",
-     "shot": "zadie-scream"
+     "notes": "WHEN: when the first few pupils reach Rubber. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: a comic is a drawing, so somebody with a rubber can rub it out. That is what the swan wants to do. Read the boxes aloud.\n\nASK: which would keep him busy for longer, a snail or a hippo? The hippo, because there is more of it to rub out.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Your page: now it is your comic",
+     "sub": "There is no swan to beat here. You decide what happens.",
+     "show": [
+      {
+       "beside": "open-mine",
+       "share": 0.58,
+       "with": [
+        [
+         "1. Make one thing go wrong",
+         "Panel 1 is done for you. Put the problem in panel 2.",
+         "panel2"
+        ],
+        [
+         "2. Decide what happens next",
+         "Panel 3 shows what happens because of it. Panel 4 is the end."
+        ],
+        [
+         "3. Use the four tabs",
+         "They are at the bottom left: **Elements** (pictures), **Zadie**, **Text** and **Background**."
+        ],
+        [
+         "4. Use the tools",
+         "Flip, copy or delete what you clicked. Undo is here too.",
+         "tools"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach Your page. This takes two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: this is the biggest job of the lesson, so take your time over it. Read the boxes aloud.\n\nASK: give me one thing that could go wrong for somebody with a goldfish on her head. Take three answers. Then pick one and ask the class: so what happens after that?\n\nALSO SAY: when your page is printed, people write letters about it. Read the letters well, because they ask for things on page two.\n\nDO: tell pupils to click Carry on."
     }
    ]
   },
@@ -113,16 +419,33 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "More to try",
-     "bullets": [
-      "Can a stranger understand your comic with no words at all?",
-      "Make the people on the late bus scream, or stop the swan spoiling the ending.",
-      "Give Kevin the goldfish a comic of his own."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "More to try: six extra comics",
+     "sub": "Your pages are printed. Well done!",
+     "show": [
+      {
+       "beside": "open-more",
+       "share": 0.6,
+       "with": [
+        [
+         "Choose a comic",
+         "Click its picture to open it. You can come back and choose another."
+        ],
+        [
+         "Go to the end questions",
+         "Click this when your teacher tells you, or when you have done enough.",
+         "end"
+        ],
+        [
+         "Not sure which one?",
+         "Try **Kevin's own comic**. Nobody has ever asked him what he thinks.",
+         "kevin"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: their pages are printed. Quick pupils get here after about 32 minutes. Careful pupils have only a few minutes here, and that is fine.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try No words allowed. It is harder than it looks.",
-     "shot": "zadie-more"
+     "notes": "WHEN: when the first few pupils have finished page two. This takes one minute. Leave the slide up until the end questions.\n\nSAY: if you have finished, choose any comic from this page. If you are still working on a page of your own, keep going, because you have plenty of time.\n\nTHE SIX:\nBeat the swan: put the story back in order before he spoils the ending.\nNo words allowed: tell a story with pictures only. It is harder than it looks.\nThe late bus: the same three readers, and they are braver now.\nThe big rubber: keep the swan busy for as long as you can.\nKevin's own comic: show what the goldfish thinks.\nThe swan's own page: he wants to be the star."
     }
    ]
   },
@@ -134,12 +457,13 @@
      "kind": "closer",
      "bg": "closer",
      "heading": "Before the bell",
-     "sub": "Click Go to the end questions.",
+     "sub": "",
      "bullets": [
-      "Five questions about what you did today.",
-      "Then say how it went and if you enjoyed it."
+      "Click **Go to the end questions**. It is at the top of the screen.",
+      "Answer the five questions. Then say how it went and if you enjoyed it.",
+      "Your two pages are saved."
      ],
-     "notes": "WHEN: ten minutes before the bell.\n\nSAY: everyone, click Go to the end questions now. It is at the top of your screen. If you do not have the button yet, carry on until it appears.\n\nIF THERE IS TIME: ask two pupils what happened on their own page and which bubble they liked writing most.\n\nNEXT TIME: they look at what a stranger can find out from a profile online."
+     "notes": "WHEN: seven minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of a comic. Your work is saved.\n\nALSO SAY: if you do not have the button yet, carry on with your comic. It appears soon.\n\nTHEN: when the class has finished, ask two pupils what happened on their own page. Ask one of them which bubble they liked writing most, and who could hear it."
     }
    ]
   }

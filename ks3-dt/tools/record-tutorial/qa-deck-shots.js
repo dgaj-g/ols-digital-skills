@@ -306,6 +306,18 @@ const OPENING_PINS = {
     'result': { must: [/Which boards can a driver read/i], says: 'the end of the drive' },
     'more': { must: [/Walter has a home/i], says: 'the five extra jobs' }
   },
+  'j1-12': {
+    'edge': { must: [/Quick, she is falling/i], says: 'the fourth panel before anything is dragged in' },
+    'bridge': { must: [/gap is too wide/i], says: 'the gap between the two roofs' },
+    'run': { must: [/swan is after her/i], says: 'the next empty panel of the run' },
+    'hide': { must: [/Hide all of her/i], says: 'the second time the swan comes' },
+    'bubbles': { must: [/the lie she says/i], says: 'the two boxes to type in' },
+    'peek': { must: [/Keep the hippo a secret/i], says: 'the big picture with three panel boxes' },
+    'rubber': { must: [/Keep things in his way/i], says: 'the clock before four' },
+    'mine': { must: [/Make the next adventure/i], says: 'a page of their own before it is finished' },
+    'letters': { must: [/Readers have sent you/i], says: 'the three letters' },
+    'more': { must: [/Your pages are printed/i], says: 'the six extra comics' }
+  },
   'j1-07': {
     'off': { must: [/It is dark\. There is one switch/i], says: 'the one switch, off' },
     'on': { must: [/You are locked in/i], says: 'the one switch, on' },
