@@ -1,5 +1,5 @@
-G0 server GREEN · 2027-01-01T16:40:34.327Z · build 7542ecacd1-42ae7a08
-PASS A pack->unpack->judge == judge on 19080 answers across 477 questions (0 mismatches)
+G0 server GREEN · 2027-01-01T22:49:52.565Z · build b918979e40-91e36102
+PASS A pack->unpack->judge == judge on 22040 answers across 551 questions (0 mismatches)
 PASS A cleaning drops duplicate and unknown picks (S2-10)
 PASS A no view carries keys, accept lists, distractor lists or pair keys
 PASS C under the line (49 KB): the owner's visit moves nothing
@@ -28,7 +28,7 @@ PASS B owner admitted by email
 PASS B class made: 11A DT -> 11a-dt
 PASS B same class name refused
 PASS B blank class name refused
-PASS B v11 a new class starts with all nine topics locked, eight of them with exam questions (digital-data:false software:false databases:false spreadsheets:false hardware:false networks:false cyberspace:false cloud:false impact:false)
+PASS B v11 a new class starts with all nine topics locked, all nine of them with exam questions (digital-data:false software:false databases:false spreadsheets:false hardware:false networks:false cyberspace:false cloud:false impact:false)
 PASS B pupil boot says the topic is locked
 PASS B locked: a stage will not load (locked)
 PASS B locked: nothing is marked (locked)
@@ -50,6 +50,7 @@ PASS B v7 control: on the old class a hardware stage will not load (locked)
 PASS B v7 control: on the old class a networks stage will not load (locked)
 PASS B v7 control: on the old class a cyberspace stage will not load (locked)
 PASS B v7 control: on the old class a cloud stage will not load (locked)
+PASS B v7 control: on the old class a impact stage will not load (locked)
 PASS B pupil boot: name from the account, round 1, four stages
 PASS B no readable name -> needName
 PASS B name typed and kept
@@ -165,6 +166,11 @@ PASS v7 the owner opens Cloud computing
 PASS v7 pupil boot: Cloud computing (1.8) open, 5 stages · 41 questions · 105 marks
 PASS v7 cloud stage 1 loads (9 questions)
 PASS v7 cloud CC1-03: the right pick scores 1 of 1, a wrong pick scores 0
+PASS v7 impact locked: stage, mark and stage card all refused to a pupil (locked locked locked)
+PASS v7 the owner opens Ethical, legal and environmental impact
+PASS v7 pupil boot: Ethical, legal and environmental impact (1.9) open, 7 stages · 74 questions · 181 marks
+PASS v7 impact stage 1 loads (13 questions)
+PASS v7 impact ET1-04: the right pick scores 1 of 1, a wrong pick scores 0
 PASS v7 formula SS2-02: "F4*D4" (no =) scores 1 of 1; rejected "=F4*C4" scores 0
 PASS v7 Spreadsheets carries 26 formula answers (26 designed: 24 type items, 2 gaps)
 PASS v7 a formula gap (SS4-09) reaches the page view as fml [true,true]

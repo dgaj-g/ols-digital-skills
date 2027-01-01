@@ -46,7 +46,11 @@ async function trackerRows(page) { return page.evaluate(() => [...document.query
 async function clickTab(page, name) { await page.evaluate((n) => [...document.querySelectorAll('.tabs .tab')].find((b) => b.innerText.trim() === n).click(), name); await wait(400); }
 (async () => {
   try { fs.unlinkSync(STORE); } catch (e) {}
-  const srv = spawn('node', [path.join(ROOT, 'tools', 'dev-server.js'), String(PORT)], { env: Object.assign({}, process.env, { S1U1_STORE: STORE }), stdio: ['ignore', 'pipe', 'pipe'] });
+  // v34: every topic now has activities, so this gate's own copy of the build has 1.9 emptied: the "no activities" line stays proved
+  const TC = require('./test-catalogue'), CAT = STORE + '.cat';
+  fs.writeFileSync(CAT + '.gs', TC.emptyInSource(fs.readFileSync(process.env.S1U1_CODE || path.join(DESIGN, 'deploy', 'Code.gs'), 'utf8')));
+  fs.writeFileSync(CAT + '.html', TC.emptyInSource(fs.readFileSync(process.env.S1U1_INDEX || path.join(ROOT, 'server', 'Index.html'), 'utf8')));
+  const srv = spawn('node', [path.join(ROOT, 'tools', 'dev-server.js'), String(PORT)], { env: Object.assign({}, process.env, { S1U1_STORE: STORE, S1U1_CODE: CAT + '.gs', S1U1_INDEX: CAT + '.html' }), stdio: ['ignore', 'pipe', 'pipe'] });
   await new Promise((ok, no) => { srv.stdout.on('data', (d) => { if (/dev harness on/.test(d)) ok(); }); setTimeout(() => no(new Error('harness did not start')), 10000); });
   let browser;
   try {
@@ -144,7 +148,7 @@ async function clickTab(page, name) { await page.evaluate((n) => [...document.qu
     const h1 = () => page.evaluate(() => (document.querySelector('h1') || {}).innerText || '');
     const pk = await page.evaluate(() => { const q = document.getElementById('tq'); return q ? [...q.options].map((o) => o.value + '=' + o.text).join('|') : null; });
     let h1t = await h1();
-    check('Tracker: a Topic picker lists the eight topics (v33); the heading names Digital data', pk === 'digital-data=Digital data|software=Software|databases=Database applications|spreadsheets=Spreadsheet applications|hardware=Computer hardware|networks=Network technologies|cyberspace=Cyberspace, network security and data transfer|cloud=Cloud computing' && /· Digital data ·/.test(h1t) && !/Software/.test(h1t), pk + ' · ' + h1t);
+    check('Tracker: a Topic picker lists the nine topics (v34); the heading names Digital data', pk === 'digital-data=Digital data|software=Software|databases=Database applications|spreadsheets=Spreadsheet applications|hardware=Computer hardware|networks=Network technologies|cyberspace=Cyberspace, network security and data transfer|cloud=Cloud computing|impact=Ethical, legal and environmental impact' && /· Digital data ·/.test(h1t) && !/Software/.test(h1t), pk + ' · ' + h1t);
     await page.select('#tq', 'software'); await page.waitForFunction(() => /· Software ·/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 }).catch(() => {});
     h1t = await h1();
     const swRows = await trackerRows(page);
@@ -232,7 +236,7 @@ async function clickTab(page, name) { await page.evaluate((n) => [...document.qu
     const lq0 = await page.$eval('#lq', (s) => s.value), NONE = require(path.join(ROOT, 'platform', 'lessons.js')).S.actsNone;
     await page.select('#lq', 'impact'); await page.waitForFunction(() => /Activity scores · 11A DT · Ethical, legal and environmental impact/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 });
     const ntA = await page.evaluate(() => ({ none: ((document.getElementById('actsNone') || {}).innerText || '').trim(), table: !!document.querySelector('table.agrid'), csv: !!document.getElementById('acsv') }));
-    check('Activities (v21): opens on Digital data, the first topic with activities; Ethical, legal and environmental impact says "' + NONE + '" with no table and no CSV button', lq0 === 'digital-data' && ntA.none === NONE && !ntA.table && !ntA.csv, JSON.stringify([lq0, ntA]));
+    check('Activities (v21): opens on Digital data, the first topic with activities; a topic with no activities (1.9, emptied in this gate\'s own copy) says "' + NONE + '" with no table and no CSV button', lq0 === 'digital-data' && ntA.none === NONE && !ntA.table && !ntA.csv, JSON.stringify([lq0, ntA]));
     await page.select('#lq', 'software'); await page.waitForFunction(() => /Activity scores · 11A DT · Software/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 });
     const at = await page.evaluate(() => ({ heads: [...document.querySelectorAll('table.agrid tr:first-child th')].map((t) => t.innerText.trim()), rows: [...document.querySelectorAll('table.agrid tr')].slice(1).map((tr) => tr.innerText.replace(/\s+/g, ' ').trim()), avg: [...document.querySelectorAll('.hb')].map((b) => b.innerText.replace(/\s+/g, ' ').trim()), lock: !!document.querySelector('.lockn') }));
     const aoife = at.rows.find((r) => /^Aoife /.test(r)) || '';
@@ -299,7 +303,7 @@ async function clickTab(page, name) { await page.evaluate((n) => [...document.qu
     lay = await page.evaluate(LAYOUT);
     check('CONTROL a widened tracker is caught by the layout check', lay.length > 0);
   } catch (e) { check('run', false, e.stack || e.message); }
-  finally { if (browser) await browser.close(); srv.kill(); }
+  finally { if (browser) await browser.close(); srv.kill(); ['.gs', '.html'].forEach((x) => { try { fs.unlinkSync(CAT + x); } catch (e) {} }); }
   const txt = 'G5 staff page · ' + new Date().toISOString() + '\n' + log.join('\n') + '\n' + (res.fail ? 'RED' : 'GREEN') + ' · ' + res.pass + ' pass · ' + res.fail + ' fail\n';
   fs.writeFileSync(path.join(OUT, 'g5-staff.txt'), txt); process.stdout.write(txt); process.exit(res.fail ? 1 : 0);
 })();
