@@ -429,6 +429,14 @@ const OPENING_PINS = {
     'build': { must: [/make the console print exactly this/i, /Run my program/i], says: 'build 1 with one line moved across' },
     'console': { must: [/Python stopped/i, /Python could not read that line at all/i, /not yet/i], says: 'the console after a run that Python could not read' },
     'extras': { must: [/The Bureau.s extra jobs/i, /Two counters/i, /Nearly time up/i], says: 'the list of extra jobs and the button that leaves it' }
+  },
+  'j2-03': {
+    'talk': { must: [/What is your first name/i, /Nice to meet you/i], says: 'the small chatbot on the first card, when its whole conversation has run' },
+    'film': { must: [/There is no sound/i, /The program stops and waits/i], says: 'the film card, with its three part buttons' },
+    'waiting': { must: [/Your bot is waiting for your answer/i, /The conversation/i], says: 'training build 1 stopped on its question, with the reply space open' },
+    'gaps': { must: [/That is me finished/i, /Run my bot/i], says: 'training build 3 with the greeting line moved across' },
+    'bench': { must: [/What your bot has to do/i, /Write the shape for me/i], says: 'the typing page with the three jobs along the top' },
+    'extras': { must: [/The Workshop.s extra jobs/i, /Running out of time/i], says: 'the list of extra jobs and the button that leaves it' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];
