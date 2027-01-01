@@ -1,0 +1,304 @@
+{
+ "lesson": "j3-05",
+ "shots": {
+  "open-boat": {
+   "name": "open-boat",
+   "kind": "app",
+   "chunkId": "twolights",
+   "selector": "#app",
+   "screen": "boat",
+   "textSnippet": "A boat, Marigold, is coming home in fog. Three puffins are aboard. The light that guides h",
+   "cardText": " | A boat, Marigold, is coming home in fog. Three puffins are aboard. The light that guides her past the rocks is out. Its program has mistakes, called faults. Tonight you fix them. Show me around",
+   "chunkHash": "1e8756ca155c",
+   "contentVersion": "2027-01-01c",
+   "px": "1000x580",
+   "by": "opening-shots-page"
+  },
+  "open-extras": {
+   "name": "open-extras",
+   "kind": "app",
+   "chunkId": "twolights",
+   "selector": "#app",
+   "screen": "extras",
+   "textSnippet": "Each program has one fault. Stop whenever you like. Pick a program. Harbour bell Tide boar",
+   "cardText": " | Each program has one fault. Stop whenever you like. Pick a program. Harbour bell Tide board Pier lamp Night horn Depth call Cliff light Is the hour nearly up? Click here to finish the lesson.",
+   "chunkHash": "1e8756ca155c",
+   "contentVersion": "2027-01-01c",
+   "px": "1400x640",
+   "by": "opening-shots-page",
+   "marks": {
+    "list": [
+     38,
+     260,
+     1344,
+     180
+    ],
+    "finish": [
+     38,
+     476,
+     759,
+     60
+    ]
+   }
+  },
+  "open-eg-point": {
+   "name": "open-eg-point",
+   "kind": "app",
+   "chunkId": "twolights",
+   "selector": "#app",
+   "screen": "eg-point",
+   "textSnippet": "Watch a fault being fixed. 2 Point 1 beam = 24 2 3 def lamp_on(): 4 light(beam) 5 6 lamp_o",
+   "cardText": " | Watch a fault being fixed. 2 Point 1 beam = 24 2 3 def lamp_on(): 4 light(beam) 5 6 lamp_onn() Traceback (most recent call last): File \"north_light.py\", line 6, in <module> lamp_onn() ^^^^^^^^ NameError: name 'lamp_onn' is not defined. Did you mean: 'lamp_on'? Point: line 6.",
+   "chunkHash": "1e8756ca155c",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x900",
+   "by": "opening-shots-page",
+   "marks": {
+    "step": [
+     40,
+     130,
+     148,
+     58
+    ],
+    "code": [
+     142,
+     470,
+     1216,
+     44
+    ],
+    "con": [
+     40,
+     564,
+     1344,
+     226
+    ],
+    "cap": [
+     40,
+     830,
+     1344,
+     56
+    ]
+   }
+  },
+  "open-eg-fix": {
+   "name": "open-eg-fix",
+   "kind": "app",
+   "chunkId": "twolights",
+   "selector": "#app",
+   "screen": "eg-fix",
+   "textSnippet": "Watch a fault being fixed. Skip, I know this 3 Fix 1 beam = 24 2 3 def lamp_on(): 4 light(",
+   "cardText": " | Watch a fault being fixed. Skip, I know this 3 Fix 1 beam = 24 2 3 def lamp_on(): 4 light(beam) 5 6 lamp Traceback (most recent call last): File \"north_light.py\", line 6, in <module> lamp_onn() ^^^^^^^^ NameError: name 'lamp_onn' is not defined. Did you mean: 'lamp_on'? Fix: lamp_on()",
+   "chunkHash": "1e8756ca155c",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x900",
+   "by": "opening-shots-page",
+   "marks": {
+    "step": [
+     40,
+     130,
+     112,
+     58
+    ],
+    "code": [
+     142,
+     470,
+     1216,
+     44
+    ]
+   }
+  },
+  "open-eg-name": {
+   "name": "open-eg-name",
+   "kind": "app",
+   "chunkId": "twolights",
+   "selector": "#app",
+   "screen": "eg-name",
+   "textSnippet": "Watch a fault being fixed. Skip, I know this 4 Name 1 beam = 24 2 3 def lamp_on(): 4 light",
+   "cardText": " | Watch a fault being fixed. Skip, I know this 4 Name 1 beam = 24 2 3 def lamp_on(): 4 light(beam) 5 6 lamp_on() Name the kind of fault: RED. RED Python stops and names the line. SILENT Nothing is red. A function was never called. NONE The function printed a number but gave nothing back.",
+   "chunkHash": "1e8756ca155c",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x1020",
+   "by": "opening-shots-page",
+   "marks": {
+    "step": [
+     40,
+     130,
+     154,
+     58
+    ],
+    "cards": [
+     40,
+     820,
+     1344,
+     166
+    ]
+   }
+  },
+  "open-silent": {
+   "name": "open-silent",
+   "kind": "app",
+   "chunkId": "twolights",
+   "selector": "#app",
+   "screen": "silent",
+   "textSnippet": "A function only runs when it is called 1 blasts = 2 2 3 def fog_horn(): 4 horn(blasts) Not",
+   "cardText": " | A function only runs when it is called 1 blasts = 2 2 3 def fog_horn(): 4 horn(blasts) Nothing is red. Nothing happens. Nobody called fog_horn, so its lines never ran. What is missing? def fog_horn() print",
+   "chunkHash": "1e8756ca155c",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x644",
+   "by": "opening-shots-page",
+   "marks": {
+    "code": [
+     40,
+     119,
+     1344,
+     220
+    ]
+   }
+  },
+  "open-return": {
+   "name": "open-return",
+   "kind": "app",
+   "chunkId": "twolights",
+   "selector": "#app",
+   "screen": "return",
+   "textSnippet": "return, a new word 1 def bearing(): 2 print(214) 3 4 b = bearing() 5 radio(b) 214 The radi",
+   "cardText": " | return, a new word 1 def bearing(): 2 print(214) 3 4 b = bearing() 5 radio(b) 214 The radio got None. print shows the number to you. bearing hands nothing back, so b is None. None means no value. Next",
+   "chunkHash": "1e8756ca155c",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x840",
+   "by": "opening-shots-page",
+   "marks": {
+    "code": [
+     142,
+     185,
+     1216,
+     44
+    ]
+   }
+  },
+  "open-reader": {
+   "name": "open-reader",
+   "kind": "app",
+   "chunkId": "twolights",
+   "selector": "#app",
+   "screen": "reader",
+   "textSnippet": "Sound Partner Fog Tour The lamp The horn The radio The whole night Home Coins: 0 Short of ",
+   "cardText": "Sound Partner Fog Tour The lamp The horn The radio The whole night Home Coins: 0 Short of time? Show the lines to type Pause the story You keep the North Light with someone in this room. 1 Run 2 Point 3 Fix 4 Name You are the Reader. Press RUN and read what Python says. YOUR CODE · north_light.py 1 2 3 4 5 6 7 8 9 # North Light · the lamp name = \"North Light\" beam = 24 def lamp_on(): print(name + \" lamp on, beam \" + beam) light(beam) lampp_on() RUN YOUR CONSOLE You and your partner have fixed 0 of 7 faults. RED Python stops and names the line. SILENT Nothing is red. A function was never called. NONE The function printed a number but gave nothing back. Your partner is here. | Sound Partner Fog Tour The lamp The horn The radio The whole night Home Coins: 0 Short of time? Show the lines to type Pause the story You keep the North Light with someone in this room. 1 Run 2 Point 3 Fix 4 Name Yo",
+   "chunkHash": "1e8756ca155c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x945",
+   "by": "opening-shots-page",
+   "marks": {
+    "job": [
+     10,
+     170,
+     1620,
+     58
+    ],
+    "steps": [
+     0,
+     114,
+     1640,
+     122
+    ],
+    "run": [
+     17,
+     703,
+     97,
+     53
+    ],
+    "late": [
+     1044,
+     8,
+     389,
+     42
+    ],
+    "pause": [
+     1442,
+     8,
+     185,
+     42
+    ],
+    "cards": [
+     765,
+     548,
+     859,
+     145
+    ],
+    "bay": [
+     765,
+     250,
+     859,
+     255
+    ]
+   }
+  },
+  "open-night": {
+   "name": "open-night",
+   "kind": "app",
+   "chunkId": "twolights",
+   "selector": "#app",
+   "screen": "night",
+   "textSnippet": "Sound Partner Fog Tour The lamp The horn The radio The whole night Home Coins: 4 Short of ",
+   "cardText": "Sound Partner Fog Tour The lamp The horn The radio The whole night Home Coins: 4 Short of time? Show the lines to type Pause the story You keep the North Light with someone in this room. 1 Run 2 Point 3 Fix 4 Name You are the Reader. Press RUN and read what Python says. YOUR CODE · north_light.py 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 # North Light · the whole night name = \"North Light\" beam = 24 blasts = 2 rocks = 34 channel = 180 + rocks def lamp_on(): print(name + \" lamp on, beam \" + str(beam)) light(beam) def fog_horn(): print(\"Horn: \" + str(blasts) + \" blasts\") horn(blasts) def bearing(): print(\"Bearing \" + str(channel)) lamp_on() b = bearing() radio(b) More code below. Scroll down. RUN YOUR CONSOLE You and your partner have fixed 4 of 7 faults. RED Python stops and names the line. SILENT Nothing is red. A function was never called. NONE The function printed a number ",
+   "chunkHash": "1e8756ca155c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x945",
+   "by": "opening-shots-page",
+   "marks": {
+    "job": [
+     19,
+     179,
+     1601,
+     42
+    ]
+   }
+  },
+  "open-help": {
+   "name": "open-help",
+   "kind": "app",
+   "chunkId": "twolights",
+   "selector": "#app",
+   "screen": "help",
+   "textSnippet": "Sound Partner Fog Tour The lamp The horn The radio The whole night Home Coins: 0 Short of ",
+   "cardText": "Sound Partner Fog Tour The lamp The horn The radio The whole night Home Coins: 0 Short of time? Show the lines to type Pause the story You keep the North Light with someone in this room. 1 Run 2 Point 3 Fix 4 Name Both of you: find the last line number in the red. Click that line. YOUR CODE · north_light.py 1 2 3 4 5 6 7 8 9 # North Light · the lamp name = \"North Light\" beam = 24 def lamp_on(): print(name + \" lamp on, beam \" + beam) light(beam) lampp_on() RUN NameError: Python does not know this name. Check the spelling. YOUR CONSOLE Traceback (most recent call last): File \"north_light.py\", line 9, in <module> lampp_on() ^^^^^^^^ NameError: name 'lampp_on' is not defined. Did you mean: 'lamp_on'? You and your partner have fixed 0 of 7 faults. Stuck? Press Help. It opens on both screens. Help I’m stuck RED Python stops and names the line. SILENT Nothing is red. A function was never called",
+   "chunkHash": "1e8756ca155c",
+   "contentVersion": "2027-01-01c",
+   "px": "1268x390",
+   "by": "opening-shots-page",
+   "marks": {
+    "help": [
+     842,
+     74,
+     207,
+     81
+    ],
+    "stuck": [
+     1068,
+     83,
+     184,
+     62
+    ],
+    "cards": [
+     16,
+     166,
+     1236,
+     208
+    ]
+   }
+  },
+  "open-bay": {
+   "name": "open-bay",
+   "kind": "app",
+   "chunkId": "twolights",
+   "selector": "#app",
+   "screen": "bay",
+   "textSnippet": "Sound Partner Fog Tour The lamp The horn The radio The whole night Home Coins: 0 Short of ",
+   "cardText": "Sound Partner Fog Tour The lamp The horn The radio The whole night Home Coins: 0 Short of time? Show the lines to type Pause the story You keep the North Light with someone in this room. 1 Run 2 Point 3 Fix 4 Name You are the Reader. Press RUN and read what Python says. YOUR CODE · north_light.py 1 2 3 4 5 6 7 8 9 # North Light · the lamp name = \"North Light\" beam = 24 def lamp_on(): print(name + \" lamp on, beam \" + beam) light(beam) lampp_on() RUN YOUR CONSOLE You and your partner have fixed 0 of 7 faults. RED Python stops and names the line. SILENT Nothing is red. A function was never called. NONE The function printed a number but gave nothing back. Your partner is here. | Sound Partner Fog Tour The lamp The horn The radio The whole night Home Coins: 0 Short of time? Show the lines to type Pause the story You keep the North Light with someone in this room. 1 Run 2 Point 3 Fix 4 Name Yo",
+   "chunkHash": "1e8756ca155c",
+   "contentVersion": "2027-01-01c",
+   "px": "1236x368",
+   "by": "opening-shots-page"
+  }
+ }
+}

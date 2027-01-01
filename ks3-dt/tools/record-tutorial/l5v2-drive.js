@@ -19,7 +19,8 @@ async function drive(pages, o) {
   const until = async (fn, what, ms = 15000) => { const end = Date.now() + ms; while (Date.now() < end) { const x = await st(); if (await fn(x)) return x; await sleep(80); } throw new Error('timeout waiting for ' + what + ' · ' + JSON.stringify(await st()).slice(0, 300)); };
   const click = async (s, sel, ms = 8000) => { const p = pages[s]; await p.waitForSelector(sel, { timeout: ms, visible: true }); await p.click(sel); };
   let shotN = 0;
-  const shot = async (tag) => { if (!SHOTS) return; for (const s of SEATS) await pages[s].screenshot({ path: path.join(process.env.SHOTDIR || '/tmp',  `${SHOTS}-${String(++shotN).padStart(2, '0')}-${tag}-${s}.png`) }); };
+  const shot = async (tag) => { if (o.onShot) await o.onShot(tag, st); if (!SHOTS) return;   // onShot: opening-shots-page.js takes the deck's pictures here
+    for (const s of SEATS) await pages[s].screenshot({ path: path.join(process.env.SHOTDIR || '/tmp',  `${SHOTS}-${String(++shotN).padStart(2, '0')}-${tag}-${s}.png`) }); };
   const clear = async (s) => { const end = Date.now() + 8000; while (Date.now() < end) { if (!(await pages[s].evaluate(() => document.getElementById('card').classList.contains('show')))) return; await sleep(50); } };
   const text = async (s, sel) => pages[s].evaluate(sel => { const e = document.querySelector(sel); return e ? e.textContent.trim() : null; }, sel);
   const jobs = async () => { const o = {}; for (const s of SEATS) o[s] = await text(s, '#job'); return o; };

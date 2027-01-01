@@ -7,6 +7,7 @@
  * What to photograph: opening-shots/<lesson>.js = { kind:'page', chunk, url:'platform/assets/…{at}…', ready:'<js>', view:[w,h],
  *   next:'<button that moves on>', panel:'<where the words are>', shots:[{ name, at, url, until:'<regex in the panel>', before:[…],
  *   part, pad, cut:[x,y,w,h], marks:{}, px:{}, view }] }
+ * Two pupils (J3 L5): pairUrl '…room={room}&seat={seat}…' and shots { name, tag:'<l5v2-drive.js moment>', seat:'reader'|'fixer', until:'<js>', … }.
  * Steps in before: ['click',sel], ['type',sel,text], ['key',k], ['wait',ms], ['js',code], ['until',code], ['next',regex]. */
 'use strict';
 const puppeteer = require('puppeteer'), fs = require('fs'), path = require('path'), crypto = require('crypto'), { execFileSync } = require('child_process');
@@ -20,7 +21,25 @@ const hashOf = id => { const c = lesson.chunks.find(c => c.id === id); if (!c) t
 fs.mkdirSync(OUT, { recursive: true }); if (LOOK) fs.mkdirSync(LOOK, { recursive: true });
 (async () => {
   const b = await puppeteer.launch({ headless: 'shell', args: ['--mute-audio'], protocolTimeout: 120000 }), got = {}, miss = []; let n = 0;
-  for (const s of P.shots.filter(s => !ONLY || ONLY.includes(s.name))) {
+  const words = p => p.evaluate(q => [...document.querySelectorAll(q)].filter(e => e.getClientRects().length).map(e => e.innerText).join(' ').replace(/\s+/g, ' ').trim(), P.panel);
+  const take = async (p, s, V, errs) => {
+      const m = await p.evaluate(([part, marks]) => {
+        const one = q => { const a = (Array.isArray(q) ? q : [q]).map(x => [...document.querySelectorAll(x)].filter(e => e.getClientRects().length)).flat(); if (!a.length) return null; const r = a.map(e => e.getBoundingClientRect()), l = Math.min(...r.map(x => x.left)), t = Math.min(...r.map(x => x.top)); return [l, t, Math.max(...r.map(x => x.right)) - l, Math.max(...r.map(x => x.bottom)) - t]; };
+        const o = {}; for (const k in marks) o[k] = one(marks[k]); return { part: part ? one(part) : null, marks: o, words: document.body.innerText.replace(/\s+/g, ' ').trim() };
+      }, [s.part || null, s.marks || {}]);
+      if (s.part && !m.part) throw new Error('that part is not on the screen'); for (const k in m.marks) if (!m.marks[k]) throw new Error('nothing on the screen for the label "' + k + '"');
+      const g = s.pad === undefined ? 8 : s.pad; let c = s.cut || [0, 0, V[0], V[1]];
+      if (m.part && !s.cut) { c = [Math.max(0, m.part[0] - g), Math.max(0, m.part[1] - g)]; c.push(Math.min(V[0], m.part[0] + m.part[2] + g) - c[0], Math.min(V[1], m.part[1] + m.part[3] + g) - c[1]); }
+      const file = path.join(OUT, 'shot-open-' + s.name + '.png'); await p.screenshot({ path: file, clip: { x: c[0], y: c[1], width: c[2], height: c[3] } });
+      execFileSync('magick', [file, '-resize', Math.min(Math.round(c[2] * 2), 1640) + 'x', '-colors', '256', '-strip', 'PNG8:' + file]);
+      const png = fs.readFileSync(file), W = png.readUInt32BE(16), H = png.readUInt32BE(20), k = W / c[2], marks = {};
+      for (const q in m.marks) marks[q] = [m.marks[q][0] - c[0], m.marks[q][1] - c[1], m.marks[q][2], m.marks[q][3]].map(v => Math.round(v * k)); Object.assign(marks, s.px);
+      const id = s.chunk || P.chunk, said = await words(p);
+      got['open-' + s.name] = { name: 'open-' + s.name, kind: 'app', chunkId: id, selector: P.panel, screen: s.at || s.name, textSnippet: (said.length >= 10 ? said : m.words).slice(0, 90), cardText: (said + ' | ' + m.words).slice(0, 900), chunkHash: hashOf(id), contentVersion, px: W + 'x' + H, by: 'opening-shots-page' };
+      if (Object.keys(marks).length) got['open-' + s.name].marks = marks;
+      console.log('  took', s.name, W + 'x' + H, Math.round(png.length / 1024) + 'K', JSON.stringify(marks), errs.join(' ; '));
+  };
+  for (const s of P.shots.filter(s => !s.tag && (!ONLY || ONLY.includes(s.name)))) {
     const p = await b.newPage(), V = s.view || P.view || [1180, 640], errs = []; p.on('pageerror', e => errs.push(String(e).split('\n')[0]));
     try {
       await p.setViewport({ width: V[0], height: V[1], deviceScaleFactor: 2 });
@@ -38,23 +57,25 @@ fs.mkdirSync(OUT, { recursive: true }); if (LOOK) fs.mkdirSync(LOOK, { recursive
         await z(150); await look();
       }
       if (!s.live) { await p.mouse.move(5, 5); await z(s.settle || 900); } await look();
-      const m = await p.evaluate(([part, marks]) => {
-        const one = q => { const a = (Array.isArray(q) ? q : [q]).map(x => [...document.querySelectorAll(x)].filter(e => e.getClientRects().length)).flat(); if (!a.length) return null; const r = a.map(e => e.getBoundingClientRect()), l = Math.min(...r.map(x => x.left)), t = Math.min(...r.map(x => x.top)); return [l, t, Math.max(...r.map(x => x.right)) - l, Math.max(...r.map(x => x.bottom)) - t]; };
-        const o = {}; for (const k in marks) o[k] = one(marks[k]); return { part: part ? one(part) : null, marks: o, words: document.body.innerText.replace(/\s+/g, ' ').trim() };
-      }, [s.part || null, s.marks || {}]);
-      if (s.part && !m.part) throw new Error('that part is not on the screen'); for (const k in m.marks) if (!m.marks[k]) throw new Error('nothing on the screen for the label "' + k + '"');
-      const g = s.pad === undefined ? 8 : s.pad; let c = s.cut || [0, 0, V[0], V[1]];
-      if (m.part && !s.cut) { c = [Math.max(0, m.part[0] - g), Math.max(0, m.part[1] - g)]; c.push(Math.min(V[0], m.part[0] + m.part[2] + g) - c[0], Math.min(V[1], m.part[1] + m.part[3] + g) - c[1]); }
-      const file = path.join(OUT, 'shot-open-' + s.name + '.png'); await p.screenshot({ path: file, clip: { x: c[0], y: c[1], width: c[2], height: c[3] } });
-      execFileSync('magick', [file, '-resize', Math.min(Math.round(c[2] * 2), 1640) + 'x', '-colors', '256', '-strip', 'PNG8:' + file]);
-      const png = fs.readFileSync(file), W = png.readUInt32BE(16), H = png.readUInt32BE(20), k = W / c[2], marks = {};
-      for (const q in m.marks) marks[q] = [m.marks[q][0] - c[0], m.marks[q][1] - c[1], m.marks[q][2], m.marks[q][3]].map(v => Math.round(v * k)); Object.assign(marks, s.px);
-      const id = s.chunk || P.chunk, said = await words();
-      got['open-' + s.name] = { name: 'open-' + s.name, kind: 'app', chunkId: id, selector: P.panel, screen: s.at || s.name, textSnippet: said.slice(0, 90), cardText: (said + ' | ' + m.words).slice(0, 900), chunkHash: hashOf(id), contentVersion, px: W + 'x' + H, by: 'opening-shots-page' };
-      if (Object.keys(marks).length) got['open-' + s.name].marks = marks;
-      console.log('  took', s.name, W + 'x' + H, Math.round(png.length / 1024) + 'K', JSON.stringify(marks), errs.join(' ; '));
+      await take(p, s, V, errs);
     } catch (e) { miss.push(s.name); console.log('  MISSED', s.name + ':', e.message); await p.screenshot({ path: (LOOK || require('os').tmpdir()) + '/missed-' + s.name + '.png' }).catch(() => 0); }
     await p.close();
+  }
+  // two pupils, one room (Bug Bounty): a robot plays both seats, and a shot with a `tag` is taken when the robot gets there
+  const tagged = P.shots.filter(s => s.tag && (!ONLY || ONLY.includes(s.name)));
+  if (tagged.length) {
+    const V = P.pairView || P.view, pages = {}, room = 'P' + Math.random().toString(36).slice(2, 7).toUpperCase(), left = new Set(tagged);
+    for (const seat of ['A', 'B']) { const p = pages[seat] = await b.newPage(); await p.setViewport({ width: V[0], height: V[1], deviceScaleFactor: 2 }); await p.goto(BASE + '/ks3-dt/' + P.pairUrl.replace('{room}', room).replace('{seat}', seat), { waitUntil: 'load' }); }
+    const onShot = async (tag, st) => {
+      for (const s of tagged.filter(s => s.tag === tag && left.has(s))) {
+        const f = (await st()).f, seat = f && s.seat === 'reader' ? f.readers[0] : f && s.seat === 'fixer' ? f.fixer : 'A', p = pages[seat];
+        try { if (s.until) await p.waitForFunction(s.until, { timeout: 40000 }); await p.mouse.move(5, 5); await z(s.settle || 300); await take(p, s, V, []); } catch (e) { console.log('  MISSED', s.name + ':', e.message); miss.push(s.name); }
+        left.delete(s);
+      }
+      if (!left.size) throw new Error('all taken');
+    };
+    try { await require('./l5v2-drive.js').drive(pages, { SEATS: ['A', 'B'], PATH: 'right', MODE: 'pair', W: V[0], fails: [], log: () => 0, sleep: z, onShot }); } catch (e) { if (e.message !== 'all taken') { console.log('  the robot stopped:', e.message); } }
+    for (const s of left) miss.push(s.name);
   }
   await b.close();
   const man = fs.existsSync(MAN) ? JSON.parse(fs.readFileSync(MAN, 'utf8')) : { lesson: ID, shots: {} }; Object.assign(man.shots, got); fs.writeFileSync(MAN, JSON.stringify(man, null, 1));

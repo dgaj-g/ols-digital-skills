@@ -26,54 +26,298 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Lesson 5 · Bug Bounty",
-     "sub": "J3 · Lesson 5 of 17",
-     "notes": "WHERE THE CLASS IS: coming in, logging in, opening the class link. The lesson opens on the Do-Now, a short set of questions from earlier lessons that mark themselves. Take the register while it runs.\n\nSAY: \"Log in, open the class link and do the warm-up questions. When they are done, stop and look up.\"\n\nDO NOT describe what comes after the warm-up. What pupils meet on screen is meant to be a surprise, so say nothing about it beyond these slides.",
+     "sub": "A lighthouse has gone dark. Find the mistakes in its code and light it again.",
+     "notes": "WHEN: pupils are logged in and answering the warm-up questions. When their screen says \"Your brain is warmed up\", they stop there. These opening slides take about eight minutes.\n\nDO: take the register during the warm-up. Then ask everybody to take their hands off the mouse and look at the board.\n\nSAY: every programmer makes mistakes, every single day. The good ones are not the people who never make a mistake. They are the people who know how to find it. Today you learn how to find mistakes in code, and how to fix them.",
      "bullets": []
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "Today you find faults",
-     "bullets": [
-      "Python's red lines name the line and the fault. You will read them first.",
-      "Some faults are silent: nothing is red and nothing happens. You will find those too.",
-      "You will meet one new word, return. The lesson teaches it when it is needed."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a fault?",
+         "It is a mistake in code. Another word for it is a **bug**."
+        ],
+        [
+         "What will you do?",
+         "Find seven faults, one at a time, and **fix** each one."
+        ],
+        [
+         "How do you find one?",
+         "You look for clues. Python often tells you **where to look**."
+        ],
+        [
+         "Why does it matter?",
+         "Every app on your phone had faults. Somebody had to find them."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY these as they are written. Do not explain return now: the lesson teaches it when it is needed."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nDO: write this on the board: \"The cat sat on teh mat.\" \n\nASK: what is wrong, and where is it? The word \"the\" is spelt wrong. It is the fifth word.\n\nTHEN SAY: you just did today's whole job. You read it, you pointed to the mistake, and you knew how to fix it. Now you do the same with code."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Headphones on",
-     "bullets": [
-      "Put your headphones on now.",
-      "Sound is part of this lesson.",
-      "No headphones? Every step still works with the sound off."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: the North Light",
+     "show": [
+      {
+       "beside": "open-bay",
+       "share": 0.56,
+       "with": [
+        [
+         "The boat",
+         "Marigold is sailing home in thick fog. Three puffins are on board."
+        ],
+        [
+         "The problem",
+         "The lighthouse is dark, so she cannot see the rocks."
+        ],
+        [
+         "The reason",
+         "The lighthouse runs on code, and the code has faults."
+        ],
+        [
+         "Your job",
+         "Fix the code. Bring Marigold safely home."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: \"Headphones on now, please. Sound is part of today. If you have no headphones, every step still works with the sound off.\""
+     "notes": "SAY: this picture is on your screen for the whole lesson. The boat is on the left and the rocks are on the right. A boat called Marigold is coming home in fog. A lighthouse should show her where the rocks are. Tonight its light is out, because there are mistakes in its code.\n\nTHEN SAY: each time you fix something, part of the lighthouse works again. First the lamp, then the fog horn, then the radio.\n\nALSO SAY: if Marigold reaches the rocks, she just starts again. You keep all the code you have fixed."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "On your own screen",
-     "bullets": [
-      "Every step shows you what to do.",
-      "Read every screen before you type.",
-      "Stuck? Press Help. Either of you can, and it opens on both screens.",
-      "The Fixer can press I’m stuck. The Reader can press Show where."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Every fault has the same four steps",
+     "sub": "Use these four steps, in this order, every time.",
+     "show": [
+      {
+       "label": 210,
+       "rows": [
+        [
+         "1. Run",
+         "Press RUN. See what the code does."
+        ],
+        [
+         "2. Point",
+         "Click the line that has the fault."
+        ],
+        [
+         "3. Fix",
+         "Type that line again, correctly."
+        ],
+        [
+         "4. Name",
+         "Choose what kind of fault it was."
+        ]
+       ]
+      },
+      {
+       "bar": "The step you are on is **yellow** at the top of your screen."
+      }
      ],
-     "notes": "SAY: \"Everything you need is on your own screen. Every step shows you what to do. Read every screen before you type. If you are stuck, press the orange Help button. Either of you can press it, and it opens on both screens. The Fixer can press I’m stuck, so your partner knows. The Reader can press Show where, to point at the problem.\""
+     "notes": "SAY: read the four steps aloud. Then ask the class to say just the four words with you: run, point, fix, name.\n\nASK: why do we run the code before we change anything? Because we need to see what goes wrong first. If you guess, you might break a line that was fine.\n\nWATCH OUT FOR: pupils who start typing at once. Nobody types until step 3."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Stay on the class link",
-     "bullets": [
-      "Keep the class link open the whole hour.",
-      "If a screen says to share one computer, share with the person beside you and take turns.",
-      "Do not close the tab; your place is saved."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "How to read a red message",
+     "sub": "When Python cannot carry on, it stops and prints a message in red.",
+     "show": [
+      {
+       "beside": "open-eg-point",
+       "share": 0.56,
+       "with": [
+        [
+         "The line with the fault",
+         "The message says line 6, so look at line 6.",
+         "code"
+        ],
+        [
+         "The red message",
+         "It gives the line number and the reason.",
+         "con"
+        ],
+        [
+         "The last line",
+         "It says what is wrong. This name does not exist."
+        ],
+        [
+         "So what is the fault?",
+         "Line 3 says lamp_on. Line 6 has one **n** too many."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: \"Keep the class link open the whole hour. If your screen ever says to share one computer, share with the person beside you and take turns. Do not close the tab with the class link. Your place is saved.\"\n\nDO NOT say anything more about who works with whom. The screen tells pupils when to share."
+     "notes": "SAY: lots of people see red and panic. Do not. Red is Python helping you. It is telling you where to look.\n\nDO: point to \"line 6\" in the red message. Then point to line 6 in the code above it.\n\nASK: what is different about the name on line 3 and the name on line 6? Line 6 has an extra letter n. Python will not guess what you meant. Every letter has to match.\n\nALSO SAY: under the red message, your screen gives you its meaning in plain English, in yellow. Read that too.\n\nWATCH OUT FOR: this is the practice example the lesson shows pupils. It is not one of their seven faults."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Three kinds of fault",
+     "sub": "After each fix, you choose which kind it was.",
+     "show": [
+      {
+       "label": 190,
+       "rows": [
+        [
+         "RED",
+         "Python stops and prints a red message. The message names the line."
+        ],
+        [
+         "SILENT",
+         "Nothing is red and nothing happens. Nobody **called** the function."
+        ],
+        [
+         "NONE",
+         "The function shows a number, but does not hand it back."
+        ]
+       ]
+      },
+      {
+       "bar": "To **call** a function means to use it, by typing its name with brackets: **lamp_on()**"
+      }
+     ],
+     "notes": "SAY: you do not need to remember all of this now. The same three cards stay on your screen. You will meet red faults first, and we will stop and talk about the other two.\n\nDO: remind everybody about last lesson. A function is a few lines of code with a name. The lines do nothing until somebody calls the function.\n\nASK: for silent faults, think of a school bell that nobody rings. The bell is not broken. So why is there no sound? Because nobody rang it. A function is the same. If nobody calls it, nothing happens."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Two jobs: the Reader and the Fixer",
+     "sub": "You have a partner. Your partner sees the same code as you.",
+     "show": [
+      {
+       "label": 190,
+       "rows": [
+        [
+         "The Reader",
+         "Presses **RUN** and reads what Python says. At the end, names the fault."
+        ],
+        [
+         "The Fixer",
+         "Watches first. When the line is found, **types** it correctly."
+        ],
+        [
+         "Both of you",
+         "Click the line with the fault. You must both click the **same** line."
+        ]
+       ]
+      },
+      {
+       "bar": "Then you **swap jobs** for the next fault."
+      }
+     ],
+     "notes": "SAY: today the computer picks a partner for you. It is somebody in this room, and your screen does not tell you who until the end. Please do not ask around or guess out loud. That is part of the story.\n\nDO: read the three rows aloud. Then ask half the class to say \"Reader\" and half to say \"Fixer\". Now say \"swap\", and they say the other word.\n\nTHEN SAY: you never have to remember which one you are. One big line on your screen always tells you.\n\nASK: if your RUN button does not work, what might be the reason? You are the Fixer, so it is your partner's turn to press it.\n\nWATCH OUT FOR: some pupils are in a three, and a pupil with no partner does both jobs. Their screen explains it to them."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 240,
+       "rows": [
+        [
+         "1. Sound check",
+         "Headphones on. Can you hear the fog horn?"
+        ],
+        [
+         "2. A quick tour",
+         "The screen shows you where things are."
+        ],
+        [
+         "3. The lamp",
+         "Two faults. Python shows both in red."
+        ],
+        [
+         "4. The horn",
+         "One fault. This time nothing is red."
+        ],
+        [
+         "5. The radio",
+         "One fault, and a new word: return."
+        ],
+        [
+         "6. The whole night",
+         "Three faults in one longer program."
+        ],
+        [
+         "7. The last screens",
+         "Five questions. Then How did it go?"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read the seven steps aloud. That makes seven faults altogether: two, one, one and three.\n\nDO: headphones on now, if you have them. Anybody without headphones can still do every step.\n\nALSO SAY: before each new part, your screen shows you a fault being fixed. It takes about half a minute. Watch it, because it shows you what you are about to do."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "sub": "This is the Reader's screen. The Fixer sees the same things.",
+     "show": [
+      {
+       "beside": "open-reader",
+       "share": 0.6,
+       "with": [
+        [
+         "Pause the story",
+         "Press it when your teacher asks you to stop.",
+         "pause"
+        ],
+        [
+         "The big white line",
+         "It tells you your job. Read it first.",
+         "job"
+        ],
+        [
+         "The three kinds of fault",
+         "The Reader picks one of these at step 4.",
+         "cards"
+        ],
+        [
+         "Code and console",
+         "Your code is on the left. Python prints below it."
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: if you remember one thing, remember the big white line near the top. It changes at every step. If you do not know what to do, read that line.\n\nALSO SAY: the word console means the place where Python prints. It is the box at the bottom left. In a longer program, the code does not all fit. Scroll down inside the code to see the rest."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "sub": "Help appears when it is time to point or to fix.",
+     "show": [
+      {
+       "beside": "open-help",
+       "share": 0.5,
+       "with": [
+        [
+         "I'm stuck",
+         "The Fixer presses this. It tells your partner.",
+         "stuck"
+        ],
+        [
+         "Show where",
+         "The Reader has this button. It points to the line."
+        ],
+        [
+         "Help",
+         "It opens on both screens. Hint 3 is the answer."
+        ],
+        [
+         "Short of time?",
+         "This is at the top. It shows you the lines to type."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: there is no prize for staying stuck. Press Help. The first hint is small. The third one gives you the answer.\n\nALSO SAY: clicked a different line from your partner? Your screen tells both of you. Look at the line number in the red message again, then both click that line.\n\nWATCH OUT FOR: somebody whose partner has gone quiet. Their screen tells them to carry on, and they can.\n\nALSO SAY: keep the tab with the class link open for the whole hour. Your place is saved.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -83,15 +327,125 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "STOP — eyes front · Short of time?",
-     "bullets": [
-      "At minute 48, point to the Short of time? button at the top. Press it only if you are still in the story.",
-      "It shows the lines that are left."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "When nothing is red",
+     "sub": "The horn has a fault, but Python prints no message at all.",
+     "show": [
+      {
+       "beside": "open-silent",
+       "share": 0.56,
+       "with": [
+        [
+         "Lines 3 and 4",
+         "They make a function called fog_horn."
+        ],
+        [
+         "What happens?",
+         "Nothing. There is no sound and no red message."
+        ],
+        [
+         "Why?",
+         "Nobody **called** it. Making a function does not use it."
+        ]
+       ]
+      },
+      {
+       "bar": "Nothing happened? Look for a function that nobody calls."
+      }
      ],
-     "notes": "SAY at minute 48 only: \"Eyes front for a moment. If you are still in the story, press the button at the top called Short of time? It shows you the lines that are left. Type them and you reach the end.\"\n\nTHEN: back to circulating."
+     "notes": "WHEN: when the first few pupils reach The horn. This takes one minute.\n\nDO: ask everybody to press Pause the story, at the top right, and look at the board. Nobody loses their place.\n\nDO: pick a pupil and say to the class: \"When I say the word go, they will clap.\" Then stand still and say nothing.\n\nASK: why is nobody clapping? Because you never said go. The instruction is fine. Nobody set it off.\n\nSAY: this is a silent fault. Python does not complain, because there is nothing wrong with the lines. They were just never used. To use a function, you type its name with brackets after it.\n\nDO: tell pupils to press Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "A new word: return",
+     "sub": "Two functions can look the same and do very different things.",
+     "show": [
+      {
+       "label": 170,
+       "rows": [
+        [
+         "print",
+         "**Shows** you a number on the screen. Nothing is handed back."
+        ],
+        [
+         "return",
+         "**Hands** the number back, so the rest of the code can use it."
+        ],
+        [
+         "None",
+         "Python's word for **no value**. You get it when nothing is handed back."
+        ]
+       ]
+      },
+      {
+       "bar": "print shows it. **return** hands it back."
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach The radio. This takes two minutes, with the next slide.\n\nDO: ask everybody to press Pause the story, at the top right, and look at the board. Nobody loses their place.\n\nDO: hold up a pencil. Say: \"I am showing you a pencil.\" Keep hold of it. Now ask somebody near you to write their name with it.\n\nASK: why can they not write? They can see the pencil, but they do not have it. Nobody gave it to them. That is print. \n\nDO: now hand over the pencil. That is return. \n\nTHEN SAY: if nobody hands anything over, your hand is empty. Python has a word for an empty hand. The word is None."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Where you will see it",
+     "sub": "Your screen shows you this program. The radio needs a number.",
+     "show": [
+      {
+       "beside": "open-return",
+       "share": 0.56,
+       "with": [
+        [
+         "Line 2",
+         "It prints 214, so you can see it. It does not hand it back.",
+         "code"
+        ],
+        [
+         "Line 4",
+         "It asks for the number. Nothing comes back, so b is None."
+        ],
+        [
+         "What the radio gets",
+         "None. There is no number to send to the boat."
+        ]
+       ]
+      },
+      {
+       "bar": "The number is on the screen, but the radio never got it."
+      }
+     ],
+     "notes": "DO: point to line 2, then line 4, then the red words at the bottom.\n\nSAY: the number 214 is on the screen, so it looks as if everything worked. But the radio got None. It is the pencil again. We were shown the number, but nobody handed it over.\n\nASK: which word hands a number back? return.\n\nALSO SAY: press Next on your screen to see it put right.\n\nDO: tell pupils to press Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The whole night",
+     "sub": "This is the last part. Three faults are hiding in one program.",
+     "show": [
+      {
+       "beside": "open-night",
+       "share": 0.6,
+       "with": [
+        [
+         "Same four steps",
+         "Run, Point, Fix, Name. Then do it again."
+        ],
+        [
+         "One at a time",
+         "Fix one fault, then RUN again to find the next."
+        ],
+        [
+         "A longer program",
+         "There is more code below. Scroll down to see it."
+        ],
+        [
+         "Any kind of fault",
+         "Red, silent or none. Look for the clue first."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach The whole night. This takes one minute.\n\nDO: ask everybody to press Pause the story, at the top right, and look at the board. Nobody loses their place.\n\nSAY: this part is longer, but nothing in it is new. It uses the lamp, the horn and the radio together, and there are three faults. \n\nASK: Python stops at the first red fault it meets. So what do you do after you fix it? Press RUN again. The next fault only shows up once the first one is gone.\n\nALSO SAY: if you are short of time, use the button at the top called Short of time? It shows you the lines to type.\n\nDO: tell pupils to press Carry on."
     }
    ]
   },
@@ -104,10 +458,40 @@
      "bg": "section",
      "heading": "The last screens",
      "bullets": [
-      "Five questions, then How did it go.",
-      "Then more faults to fix, if you want them."
+      "Five questions. Do them on your own.",
+      "How did it go? Everybody finishes this.",
+      "Time left? Click Fix more programs."
      ],
-     "notes": "SAY: \"At the end there are five questions. They are marked, so answer on your own. Then everybody does “How did it go?” After that, there are more faults to fix if you have time.\""
+     "notes": "SAY: when Marigold is home, press Go to the five questions. These are marked, so do them on your own. Then tell me honestly how today went. Only I can read what you write in the comment box.\n\nWATCH OUT FOR: do not talk the class through the questions. You can see afterwards how they did.\n\nALSO SAY: still in the story with ten minutes to go? Press Short of time? at the top. It shows you the lines to type, so you can bring Marigold home.\n\nLEAVE THIS SLIDE UP. Nobody leaves before finishing \"How did it go?\"."
+    },
+    {
+     "kind": "scene",
+     "kicker": "IF THERE IS TIME",
+     "heading": "More faults to fix",
+     "sub": "There are six short programs. Each one has one fault.",
+     "show": [
+      {
+       "beside": "open-extras",
+       "share": 0.54,
+       "with": [
+        [
+         "Pick any program",
+         "There is no order. Start with the one you like.",
+         "list"
+        ],
+        [
+         "They are extra",
+         "You do not have to finish them all."
+        ],
+        [
+         "When time is nearly up",
+         "Click this button to finish the lesson.",
+         "finish"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils have finished How did it go? Nobody else needs to stop.\n\nSAY: you work on your own here, and you do both jobs. Use the same four steps: run, point, fix, name.\n\nASK: what do you do first? Press RUN. See what goes wrong before you change anything."
     }
    ]
   },
@@ -124,7 +508,7 @@
       "Sign out.",
       "Lesson 6 is Data and AI."
      ],
-     "notes": "SAY: \"Sign out before you go.\" Say it every lesson, without exception. Pupils share C2k machines, so signing out matters. Remind them not to tell other classes the story from today's lesson."
+     "notes": "SAY: there are two jobs before you stand up. Sign out first. If you stay signed in, anything the next person does looks like you did it. Then push your chair in and leave your area tidy.\n\nTHEN SAY: today you found and fixed real faults in real code. Next time you see red, you know what to do. Read it, because it is a clue.\n\nALSO SAY: please do not tell other classes how the story ends."
     }
    ]
   }

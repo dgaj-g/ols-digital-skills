@@ -574,6 +574,19 @@ const OPENING_PINS = {
     'lane': { must: [/THE LANE/i, /Type dash\(\) 5 times/i, /0 of 5 dashes/i], says: 'the lane before any dash is typed' },
     'door': { must: [/THE DOOR/i, /Write the def line/i], says: 'the door before the function is written' },
     'loop': { must: [/THE DOOR/i, /Write a loop that calls rescue/i], says: 'the door when the function is finished and the loop is next' }
+  },
+  'j3-05': {
+    'boat': { must: [/Marigold, is coming home in fog/i, /Show me around/i], says: 'the story page before the tour' },
+    'eg-point': { must: [/Watch a fault being fixed/i, /2 Point/i, /lamp_onn/i], says: 'the worked example at the Point step' },
+    'eg-fix': { must: [/Watch a fault being fixed/i, /3 Fix/i], says: 'the worked example at the Fix step' },
+    'eg-name': { must: [/Watch a fault being fixed/i, /4 Name/i], says: 'the worked example at the Name step' },
+    'reader': { must: [/You are the Reader. Press RUN/i], says: 'the first fault on the screen of the Reader before RUN' },
+    'help': { must: [/Help/i], says: 'the help buttons of the Fixer at the Point step' },
+    'silent': { must: [/A function only runs when it is called/i], says: 'the page before The horn' },
+    'return': { must: [/return, a new word/i, /The radio got None/i], says: 'the page before The radio' },
+    'night': { must: [/You are the Reader. Press RUN/i, /The whole night/i], says: 'the last program before RUN' },
+    'extras': { must: [/Each program has one fault/i, /Cliff light/i], says: 'the list of extra programs' },
+    'bay': { must: [/You are the Reader. Press RUN/i], says: 'the picture of the bay beside the code' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];
