@@ -144,7 +144,7 @@ async function clickTab(page, name) { await page.evaluate((n) => [...document.qu
     const h1 = () => page.evaluate(() => (document.querySelector('h1') || {}).innerText || '');
     const pk = await page.evaluate(() => { const q = document.getElementById('tq'); return q ? [...q.options].map((o) => o.value + '=' + o.text).join('|') : null; });
     let h1t = await h1();
-    check('Tracker: a Topic picker lists the seven topics (v32); the heading names Digital data', pk === 'digital-data=Digital data|software=Software|databases=Database applications|spreadsheets=Spreadsheet applications|hardware=Computer hardware|networks=Network technologies|cyberspace=Cyberspace, network security and data transfer' && /· Digital data ·/.test(h1t) && !/Software/.test(h1t), pk + ' · ' + h1t);
+    check('Tracker: a Topic picker lists the eight topics (v33); the heading names Digital data', pk === 'digital-data=Digital data|software=Software|databases=Database applications|spreadsheets=Spreadsheet applications|hardware=Computer hardware|networks=Network technologies|cyberspace=Cyberspace, network security and data transfer|cloud=Cloud computing' && /· Digital data ·/.test(h1t) && !/Software/.test(h1t), pk + ' · ' + h1t);
     await page.select('#tq', 'software'); await page.waitForFunction(() => /· Software ·/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 }).catch(() => {});
     h1t = await h1();
     const swRows = await trackerRows(page);
@@ -230,9 +230,9 @@ async function clickTab(page, name) { await page.evaluate((n) => [...document.qu
     await clickTab(page, 'Activities'); await page.waitForSelector('#lq', { timeout: 10000 });
     // v13: the tab opens on the first topic that has activities; a topic with no activities and no slides says so
     const lq0 = await page.$eval('#lq', (s) => s.value), NONE = require(path.join(ROOT, 'platform', 'lessons.js')).S.actsNone;
-    await page.select('#lq', 'cloud'); await page.waitForFunction(() => /Activity scores · 11A DT · Cloud computing/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 });
+    await page.select('#lq', 'impact'); await page.waitForFunction(() => /Activity scores · 11A DT · Ethical, legal and environmental impact/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 });
     const ntA = await page.evaluate(() => ({ none: ((document.getElementById('actsNone') || {}).innerText || '').trim(), table: !!document.querySelector('table.agrid'), csv: !!document.getElementById('acsv') }));
-    check('Activities (v21): opens on Digital data, the first topic with activities; Cloud computing says "' + NONE + '" with no table and no CSV button', lq0 === 'digital-data' && ntA.none === NONE && !ntA.table && !ntA.csv, JSON.stringify([lq0, ntA]));
+    check('Activities (v21): opens on Digital data, the first topic with activities; Ethical, legal and environmental impact says "' + NONE + '" with no table and no CSV button', lq0 === 'digital-data' && ntA.none === NONE && !ntA.table && !ntA.csv, JSON.stringify([lq0, ntA]));
     await page.select('#lq', 'software'); await page.waitForFunction(() => /Activity scores · 11A DT · Software/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 });
     const at = await page.evaluate(() => ({ heads: [...document.querySelectorAll('table.agrid tr:first-child th')].map((t) => t.innerText.trim()), rows: [...document.querySelectorAll('table.agrid tr')].slice(1).map((tr) => tr.innerText.replace(/\s+/g, ' ').trim()), avg: [...document.querySelectorAll('.hb')].map((b) => b.innerText.replace(/\s+/g, ' ').trim()), lock: !!document.querySelector('.lockn') }));
     const aoife = at.rows.find((r) => /^Aoife /.test(r)) || '';
