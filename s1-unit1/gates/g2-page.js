@@ -32,6 +32,7 @@ const BANK_HW = vm.runInNewContext(fs.readFileSync(path.join(DESIGN, 'content', 
 const BANK_NW = vm.runInNewContext(fs.readFileSync(path.join(DESIGN, 'content', 'bank_networks.js'), 'utf8') + '\n;BANK_NETWORKS', {}); // v25
 const BANK_CY = vm.runInNewContext(fs.readFileSync(path.join(DESIGN, 'content', 'bank_cyberspace.js'), 'utf8') + '\n;BANK_CYBERSPACE', {}); // v32
 const BANK_CL = vm.runInNewContext(fs.readFileSync(path.join(DESIGN, 'content', 'bank_cloud.js'), 'utf8') + '\n;BANK_CLOUD', {}); // v33
+const BANK_IM = vm.runInNewContext(fs.readFileSync(path.join(DESIGN, 'content', 'bank_impact.js'), 'utf8') + '\n;BANK_IMPACT', {}); // v34
 const Policy = require(path.join(ROOT, 'platform', 'sitpolicy.js'));
 const log = [], res = { pass: 0, fail: 0 };
 function check(name, good, detail) { good ? res.pass++ : res.fail++; log.push((good ? 'PASS ' : 'FAIL ') + name + (detail != null && !good ? ' · ' + detail : '')); }
@@ -133,8 +134,8 @@ function sitChecks(R, user, tag, bank) {
     const wkl = WH.out.lines.filter((l) => /marked answers all one size/.test(l));
     check('CONTROL a missed answer drawn in smaller type (same sit): sit reports it', wkl.length > 0, 'lines ' + wkl.length);
     // ---- v7: Databases and Spreadsheets, the same sit as Software at desktop and phone width
-    const TITLES = { databases: 'Database applications', spreadsheets: 'Spreadsheet applications', hardware: 'Computer hardware', networks: 'Network technologies', cyberspace: 'Cyberspace, network security and data transfer', cloud: 'Cloud computing' };
-    for (const [id, B] of [['databases', BANK_DB], ['spreadsheets', BANK_SS], ['hardware', BANK_HW], ['networks', BANK_NW], ['cyberspace', BANK_CY], ['cloud', BANK_CL]]) {
+    const TITLES = { databases: 'Database applications', spreadsheets: 'Spreadsheet applications', hardware: 'Computer hardware', networks: 'Network technologies', cyberspace: 'Cyberspace, network security and data transfer', cloud: 'Cloud computing', impact: 'Ethical, legal and environmental impact' };
+    for (const [id, B] of [['databases', BANK_DB], ['spreadsheets', BANK_SS], ['hardware', BANK_HW], ['networks', BANK_NW], ['cyberspace', BANK_CY], ['cloud', BANK_CL], ['impact', BANK_IM]]) {
       const o7 = await api('apiStaff', { op: 'setTopic', cls: '11a-dt', topic: id, open: true }, OWNER);
       check(id + ' opened for the class', o7.ok && o7.open === true, JSON.stringify(o7));
       const D = await sit(browser, OWNER, '11a-dt', false, null, id);

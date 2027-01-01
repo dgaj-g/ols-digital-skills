@@ -17,7 +17,7 @@
  * HQ-ONLY (no browser): each topic's activities are exactly the activityN.html files of its HQ folder, titled as each page's
  * <title>, with no retired id; a topic with no HQ folder lists none. CONTROLS: Database Showdown put back, Data Detective put
  * back, an HQ set one short. The browser part runs a COPY of Code.gs and Index.html with the gate-only test entries from
- * gates/test-catalogue.js (zt1, no score, in impact). v21: Digital data's page lists its slide set and its HQ five; an
+ * gates/test-catalogue.js (zt1, no score, in impact, whose own slides and activities are emptied in the gate's copy, v34). v21: Digital data's page lists its slide set and its HQ five; an
  * emptied topic says it has no activities; CONTROLS: an old activity pushed into either list must fail its check.
  * v14 (12 Nov 2026): the activity screen says the score line once (the job line no longer repeats the status line);
  * CONTROL: the v13 job line must fail that check. A no-score activity's status line is blank until it is finished.
@@ -50,7 +50,7 @@ const SW = S1L.topics.find((t) => t.id === 'software'), IM = S1T.topics.find((t)
 const JOB_SW = 'Go through the slides, play the activities, answer the exam questions, then tell your teacher how the topic went.';
 const JOB_DD = 'Answer the exam questions, then tell your teacher how the topic went.';
 // ---- v13: only the HQ sets made with him for the new course. Add a topic here only when its HQ set has been made with him.
-const HQ = { 'digital-data': 'digital_data_hq', software: 'software_revision', databases: 'databases_revision', spreadsheets: 'spreadsheets_revision', hardware: 'computer_hardware_hq', networks: 'network_technologies_hq', cyberspace: 'cyberspace_hq', cloud: 'cloud_computing_hq' }; // v21: Digital Data HQ added 19 Nov 2026
+const HQ = { 'digital-data': 'digital_data_hq', software: 'software_revision', databases: 'databases_revision', spreadsheets: 'spreadsheets_revision', hardware: 'computer_hardware_hq', networks: 'network_technologies_hq', cyberspace: 'cyberspace_hq', cloud: 'cloud_computing_hq', impact: 'law_work_health_hq' }; // v21: Digital Data HQ added 19 Nov 2026
 const RETIRED = 'dh1 dh2 dh3 dh4 dh5 dh6 ns1 ns2 ns3 ns4 sw6 db6 db7 db8 db9 db10 db11 hw1 nt1 nt2 nt3 nt4 nt5 cy1 cy2 cy3 cy4 cl1 cl2 et1 et2 lg1 lg2 lg3 ap1 ap2 ap3 ap4 em1 em2 em3'.split(' ');
 function hqProblems(topics) { const bad = [];
   topics.forEach((t) => { const dir = HQ[t.id];
@@ -89,7 +89,7 @@ const SIZES = [[1280, 800], [1024, 768], [768, 1024], [390, 844]];
   info('topics with no slide set: ' + S1L.topics.filter((t) => !t.decks.length).map((t) => t.title).join(', '));
   check('CONTROL a catalogue entry for a missing activity is caught', actProblems([{ id: 'zz1', path: 'no_such_folder/activity9.html' }]).length === 1);
   const hq = hqProblems(S1L.topics);
-  check('HQ only (v13): the platform lists ' + allActs.length + ' activities, exactly the HQ sets of ' + Object.keys(HQ).join(', ') + ', titled as their pages, no retired id, none for any other topic', hq.length === 0 && allActs.length === 40, hq.join(' | '));
+  check('HQ only (v13): the platform lists ' + allActs.length + ' activities, exactly the HQ sets of ' + Object.keys(HQ).join(', ') + ', titled as their pages, no retired id, none for any other topic', hq.length === 0 && allActs.length === 45, hq.join(' | '));
   check('CONTROL Database Showdown put back on Database applications is caught', hqProblems(swap((c) => c.find((t) => t.id === 'databases').acts.push({ id: 'db6', title: 'Database Showdown', path: '06.database_showdown.html', scored: true }))).length > 0);
   check('CONTROL Data Detective put back on Digital data is caught', hqProblems(swap((c) => c.find((t) => t.id === 'digital-data').acts.push({ id: 'dh1', title: 'Data Detective', path: 'digital_data_revision/activity1.html', scored: true }))).length > 0);
   check('CONTROL an HQ set one short (Ski Trip left off Spreadsheet applications) is caught', hqProblems(swap((c) => c.find((t) => t.id === 'spreadsheets').acts.pop())).length > 0);

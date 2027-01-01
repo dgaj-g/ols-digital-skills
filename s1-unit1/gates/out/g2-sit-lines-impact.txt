@@ -1,0 +1,52 @@
+SIT PASS started · s1u1-b918979e40-91e36102
+SIT PASS fresh record · round 1
+SIT PASS home line · Round 1 · not started
+SIT PASS topic impact is Ethical, legal and environmental impact · impact
+SIT PASS stage 1 button · Start
+SIT PASS stage 1 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 2 button · Start
+SIT PASS reload shows Carry on · Carry on
+SIT PASS reload lands on question 6 · Stage 2 of 7 · Data protection · Question 6 of 12
+SIT PASS stage 2 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 3 button · Start
+SIT PASS stage 3 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 4 button · Start
+SIT PASS stage 4 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 5 button · Start
+SIT PASS stage 5 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 6 button · Start
+SIT PASS stage 6 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 7 button · Start
+SIT PASS stage 7 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS 74 questions answered · 74
+SIT PASS summary total · You scored 50 of 181 marks (28%)
+SIT PASS summary flagged · 10 of 10
+SIT PASS flagged rows name the question · The Copyright Designs and Patents Act protects intellectual property rights. Give one … | A dance shop keeps its customers’ details on a computer. Explain how a strong password … | Write the term that matches each description. | Pick three ways that a worker could misuse the internet at work. | Pick two ways that GPS helps people. | Emma works mainly from home (teleworking). Apart from a computer, identify two digital … | Health and Safety laws protect computer users. Overuse of computers can cause RSI. What … | What do the letters RSI stand for? | Computer gaming is a popular method of home entertainment. Apart from health hazards, … | Online banking helps the customer and the bank. Give one advantage for each.
+TOTAL 50 of 181
+SIT PASS all marked questions restore · 74 seen
+SIT PASS look back ends with Back to the topic · every button right
+SIT PASS home line done · Round 1 · done · 50 of 181 marks
+SIT PASS repeat mark keeps the first · repeat true · 1 vs 1
+SIT PASS teacher opens round 2 · 2
+SIT PASS round 1 kept · 50 vs 50
+SIT PASS round 2 current
+SIT PASS home line round 2 · Round 2 open · not started
+SIT PASS round 2 new order
+SIT PASS no page errors
+MARKS ET1-01:0,ET1-02:0,ET1-03:0,ET1-04:0,ET1-05:0,ET1-06:0,ET1-07:0,ET1-08:0,ET1-N1:0,ET1-N2:0,ET1-N3:0,ET1-N4:1,ET1-N5:1,ET2-01:0,ET2-02:1,ET2-03:1,ET2-04:0,ET2-05:0,ET2-06:1,ET2-07:0,ET2-08:1,ET2-N1:0,ET2-N2:3,ET2-N3:0,ET2-N4:1,ET3-01:0,ET3-02:1,ET3-03:0,ET3-04:1,ET3-N1:0,ET3-N2:2,ET3-N3:0,ET3-N4:2,ET3-N5:2,ET3-N6:2,ET4-01:0,ET4-02:1,ET4-03:1,ET4-04:3,ET4-N1:0,ET4-N2:0,ET4-N3:0,ET4-N4:0,ET4-N5:1,ET4-N6:2,ET5-01:0,ET5-02:0,ET5-03:0,ET5-04:1,ET5-05:0,ET5-06:0,ET5-07:0,ET5-08:1,ET5-09:1,ET5-10:1,ET5-11:0,ET5-N1:0,ET5-N2:1,ET5-N3:2,ET6-01:0,ET6-02:1,ET6-03:1,ET6-04:3,ET6-N1:0,ET6-N2:3,ET6-N3:0,ET6-N4:0,ET7-01:2,ET7-02:2,ET7-03:1,ET7-04:1,ET7-N1:0,ET7-N2:1,ET7-N3:0
+MARKS# 8d1f61b0 · 74 questions · flags 10
+SIT RESULT PASS
