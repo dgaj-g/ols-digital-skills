@@ -27,7 +27,7 @@ const WANT = {
   'hour/game/signs.js': '66cb7dac0ee275af84a1a9e416cacf3774aeee48b81fbc344f4c29e299a0ef35',
   'hour/game/signsview.js': 'ae73b688f955b4462c949ef6f22b077bab6f0a3de5de818724d3b36ddcbb2ae8',   /* changed on the platform, 27 Dec: the help label no longer covers Nan's crosses, and a count of one now reads "1 second", "1 point", "1 photo" (the design's file was 999a23465f94f28f0be840d5526f9775db5a66ca95a4ba0961173de73078472f) */
   'hour/game/wires.js': '9c1bfe84df90175cb1bdc2fc4b63f2de21d0c9f0fb805c30aeb30968332b071d',
-  'hour/game/wiresview.js': 'beb409b1db0fb8415d3288b78c0e8b4bd29a7ef2c7c4e559f5737f2756ad4ed0',
+  'hour/game/wiresview.js': 'f6ea65a18e8a2a043417a02a134074302e4c9f576b02b2a593ebc4000af46747',
   'hour/host.js': '32b37dbb3cc0d4153bf462ffe0cf3a85769b455d51cbec6987e17834de59e8a1',
   'hour/lesson.css': '572b81baeb04a6d1367b381a9dfbe4dc6fe19cd5da8d78ccf01d055c743963ff',   /* 27 Dec (before: b12f4cee…): the help panel, the marked end answers and the small headings were dark on dark, and Next question was off the page at 1366x379 */   /* changed on the platform: on a page about 600 to 760 high the More to try pictures were thin strips; now the picture sits beside the words there (the design's file was ce170ff6b4f818c56991aa4802e48cda3454d0ac6db91cff26dad2789b5bed76) */
   /* lesson.js: one change made in the build, 26 Dec: no Welcome back the first time she comes to Send it from the warm-up
