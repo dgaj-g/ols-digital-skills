@@ -617,6 +617,17 @@ const OPENING_PINS = {
     'line': { must: [/Choose when a person checks its answers/i, /less sure than/i], says: 'the sixteen drawings and the five numbers' },
     'card': { must: [/Name it. Then choose its weak spot/i], says: 'the fact card before it is filled in' },
     'more': { must: [/Choose any activity/i, /A third thing/i], says: 'the ten extra activities' }
+  },
+  'j3-08': {
+    'hook': { must: [/Ship it/i, /Done. Tested and working/i], says: 'the first job from the Intern, before the code is used' },
+    'screen': { must: [/Click Run the tests/i, /total.2, 5./i], says: 'the first code and its three test cards, not run yet' },
+    'card': { must: [/Click the line of code that is wrong/i], says: 'one test card after it was run and failed' },
+    'inbox': { must: [/Click a ticket to open it/i, /Not opened yet/i], says: 'four tickets, none opened' },
+    'ticket': { must: [/TICKET 1 OF 4/i, /Click Run the tests/i], says: 'the first ticket before its tests are run' },
+    'own': { must: [/Type a number and its double/i], says: 'the two empty boxes for a test of your own' },
+    'list': { must: [/Choose a list and the right answer/i], says: 'a list of songs being chosen for a test' },
+    'day': { must: [/Time now: 9:00/i, /TICKET 1 OF 3/i], says: 'the first ticket of the day before anything is run' },
+    'menu': { must: [/Choose something to try/i], says: 'the ten extra activities' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];
