@@ -64,7 +64,7 @@ const WANT = {
   'hour/more/plates.jpg': 'adc8a09d77be7d215e4913929a78b40c6b3a6270d3a6ea2798114595b130edd3',
   'hour/more/tin.jpg': '40ac30f34b1624b987afd862396ed0590be6cdbf63fb9788e4877bf057100a98',
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
-  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
+  'hour/shell.js': '16119b4d950e6b34fea799009cf1fdd546338e9fded6e6e9cd0e1edcb197fb97', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': 'c2d7946c61a232c9476b67c1fb189deb41756ec2397bd70335d09db98c9a4ec6' /* 27 Dec 2026: the line about the minutes left also reads right for 1; design had ff1937b4 */
 };

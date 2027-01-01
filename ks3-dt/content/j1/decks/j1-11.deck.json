@@ -419,14 +419,14 @@
      "kind": "scene",
      "kicker": "STOP AND LOOK · ONE MINUTE",
      "heading": "Last board: make it move",
-     "sub": "This board is a big screen, so things on it can move. It is for a dog called Duke.",
+     "sub": "This board is a big screen, so things on it can move. You choose the dog. Here it is Duke.",
      "show": [
       {
        "beside": "open-duke",
        "share": 0.6,
        "with": [
         [
-         "1. Click Duke, then Animate",
+         "1. Click your dog, then Animate",
          "**Animate** means make it move.",
          "animate"
         ],
@@ -447,7 +447,7 @@
        ]
       }
      ],
-     "notes": "WHEN: when the first few pupils reach Last board. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: Walter has a home now, but Duke is still waiting. His board is a screen with lights in it, so the picture and the words can move. Read the four steps aloud.\n\nASK: what would happen if everything on the board moved at the same time? People would not know where to look.\n\nALSO SAY: before this board, you make a sign for Walter's new front door. Click Give me an idea if you cannot think of any words for it.\n\nDO: tell pupils to click Carry on."
+     "notes": "WHEN: when the first few pupils reach Last board. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: Walter has a home now, but five other dogs are still waiting. You choose one of them. In this picture it is Duke. This board is a screen with lights in it, so the picture and the words can move. Read the four steps aloud.\n\nASK: what would happen if everything on the board moved at the same time? People would not know where to look.\n\nALSO SAY: before this board, you make a sign for Walter's new front door. Click Give me an idea if you cannot think of any words for it.\n\nDO: tell pupils to click Carry on."
     }
    ]
   },

@@ -10,7 +10,7 @@ const WANT = {
   'hour/lesson.css': 'ad90b8afa08c7bb7ae082fdd9d99299ae2d269e8da9131dc0495f0a39bb23d38',   // build fix 9 Dec: five letter groups stay on one row at 1536x730 (handover 35c69ab3…)
   'hour/lesson.js': '88ac5a9b4ee52024fad73fff45d58ce90a0ec796cbeae2619fee69a8ace50df0',
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
-  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
+  'hour/shell.js': '16119b4d950e6b34fea799009cf1fdd546338e9fded6e6e9cd0e1edcb197fb97', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': '1a0fb2a049e8f0eb3278ecae849cbfc9e815fe3fff2bc7a5961560e4e784fb2f' /* 28 Dec 2026 (before: 2cc7d313): the line about the minutes left also reads right for 1 */
 };

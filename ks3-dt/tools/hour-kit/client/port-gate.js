@@ -10,7 +10,7 @@ const WANT = {
   'hour/lesson.css': 'f8c9331fd32c7720908c991e995d85679e2bef328caf2a1378701084b4feeb0f',
   'hour/lesson.js': '433057a649c707605cdee7242e59e48da4f364f7abc1cc28dd91148a6f8f041b', /* 30 Dec 2026 (before: 77ecf92a): clearer words for a newcomer */
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
-  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
+  'hour/shell.js': '16119b4d950e6b34fea799009cf1fdd546338e9fded6e6e9cd0e1edcb197fb97', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   /* 24 Dec 2026 (PR 255): the hook's opening screen cut from 32 words to 25 or fewer (say + rival lines); no other line changed */
   'hour/strings.js': 'e91e7f8e162b3510bdbfb4bcf3c3d7b8c1b97468b491893689f4f3e7ea8d5cdb' /* 31 Dec 2026 (before: 9e7c14d8): reworded after a fresh read */

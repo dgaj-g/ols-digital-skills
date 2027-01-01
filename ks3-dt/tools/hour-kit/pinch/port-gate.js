@@ -28,11 +28,11 @@ const WANT = {
   'hour/game/a/tuba.webp': 'f64a3d1f9b49546e7b3d8906805fac8a3a642029aaf8f970f208befec5057457',
   'hour/game/boot.js': '3332eae7bfeb02b99e3c183c6cb73323942d15c05f08bdcbdff517fce6c3917d',
   'hour/game/clock.js': 'fd24aafc12de8b8856f6f6e9a424642681efb43d670d0644b73894531f1428ea',
-  'hour/game/eng.js': '3c7ed67ab21c71dc16332da52f74584c2b814b328a1db41c1eb4638f78ad5cf1',
+  'hour/game/eng.js': '0d28b3e91b300b5268208383a1a3c3c823511e9472d1beed5c9fd048de75c193',
   'hour/game/f/anton.woff2': '23aab0b2692a0c89eb7997d3c7cf5bda41276d6cd4ab6cc0edc3edfcece32b09',
   'hour/game/f/asap600.woff2': '70525c43f3f1c973a4ff26e5ed213035965ea8a871bef6ab45f41db48fd88461',
   'hour/game/f/asap700.woff2': '46b1e75b90456169da111cbf58b733e752a60097de1852f30c9742ab1eeb5a77',
-  'hour/game/game.css': 'b13ca318d48fbae7412f1e786fb44d50b86e07d68b817fc3ee4aa32a84f13535',
+  'hour/game/game.css': 'f0f83d5ac7f4ae3754fe39989623fc214446ecdc2528d9dc1de323a4a9691236',
   'hour/game/help.js': 'faf640bdebde18f24e94a7cfaa9ac91f36192ed58e37ea30978076ec385165ed',
   'hour/game/p1.js': '37813b3d4de41caa654b06acdc4a15cb1cb96fce5af203586f3e105e87f034ab',
   'hour/game/p10.js': '00838c9118ed71a05587e3f3bcc1969c9684fa6f307456c13551290fa9b84b03',
@@ -55,7 +55,7 @@ const WANT = {
   'hour/more/gold.jpg': '822b55736ecfdb6881495d00fcedd1a1255c9d844a068d158479162d70437e2f',
   'hour/more/rush.jpg': 'c266718fed37f2967579888b0aa055adc508b0bbf780193dbaee954edef885f5',
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef',
-  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac',
+  'hour/shell.js': '16119b4d950e6b34fea799009cf1fdd546338e9fded6e6e9cd0e1edcb197fb97',
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': '47ed0a6ad7f2ab9ead7666bfb930678ed12adfcaac43799c68b33c79d49d87ae'
 };

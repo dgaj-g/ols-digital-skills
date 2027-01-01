@@ -13,7 +13,7 @@ const WANT = {
   'hour/lesson.js': '5ce60d15988b062b10b90ea147ed7f9b8fa223c1b490efc2a5fcd66c7ff2d757', /* 30 Dec 2026 (before: 6a25e8be): clearer words for a newcomer */
   'hour/pics.js': '0b0e757be6498e11c4b075b4705328117ce951e867d13c0d8c5203b4518c0dfc',
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
-  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
+  'hour/shell.js': '16119b4d950e6b34fea799009cf1fdd546338e9fded6e6e9cd0e1edcb197fb97', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': '9a3f5fbb363456000eab89932153295e23dc45d8b878394cbd3b985b56a4b4ad' /* 31 Dec 2026 (before: 4acf6090): reworded after a fresh read */
 };

@@ -68,7 +68,7 @@ const WANT = {
   'hour/more/pepper.jpg': '266deb9e15dd66e560373c71b2583b61c7e9c680623e4043a82b09d3518527b8',
   'hour/more/sid.jpg': '532260da57e6c868f94b56954c6c2dec29f4fa895659c16ce05bdd6452e352da',
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef',
-  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac',
+  'hour/shell.js': '16119b4d950e6b34fea799009cf1fdd546338e9fded6e6e9cd0e1edcb197fb97',
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': '1cda6cd8a423c1bb247dcd3492d0e7513484cf41b8f9d7170fab0bb3d4cc04a0'
 };

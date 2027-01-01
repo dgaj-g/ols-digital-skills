@@ -496,7 +496,7 @@
        ]
       }
      ],
-     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read each row aloud.\n\nTHEN SAY: if you have not closed all four cases, that is all right. Move on to the questions now. Your cases are saved, and you can come back to them.\n\nALSO SAY: in the puzzle, a card tells you what the game should do. Read it, and put the blocks in that order. The hide block makes a sprite disappear. The show block brings it back."
+     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read each row aloud.\n\nTHEN SAY: the questions open when your four cases are closed and the Release Desk is finished. If a case is still open, click Clue 3 in that case. Make the change it tells you to make, then play the game again and close the case. A silver stamp counts as closed too.\n\nALSO SAY: in the puzzle, a card tells you what the game should do. Read it, and put the blocks in that order. The hide block makes a sprite disappear. The show block brings it back."
     }
    ]
   },

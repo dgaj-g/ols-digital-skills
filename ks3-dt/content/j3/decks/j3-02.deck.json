@@ -535,10 +535,10 @@
      "size": 15,
      "bullets": [
       "Two cards to read on your own, then the last two screens.",
-      "The first card names what you now have: a title, two lines in the right order, a name you only had to type once, and a sum the program works out for itself.",
-      "Nearly every program you will ever write uses those same four things.",
-      "The second card is about next fortnight, when you build a playlist engine.",
-      "Every box you made today holds ONE value. A playlist is a list of many, in an order."
+      "The first card has today's Python on it: print( ) puts words on the console, and a variable is a box with a name.",
+      "You will use both of those in nearly every program you write.",
+      "The second card is about next lesson, when one name will hold a whole list of songs.",
+      "Every box you made today holds ONE value. A list holds many, in order."
      ],
      "notes": "SAY: there are two short cards to read. Click Start, and read the first card. It has today's Python on it.\n\nASK: what is a variable? The answer is a box with a name on it, and a value inside. What does print do? The answer is that it puts words on the screen.\n\nTHEN SAY: the second card tells you about next time. One box will hold a whole list of songs."
     }
@@ -574,8 +574,8 @@
      "heading": "Before you leave",
      "sub": "See you in a fortnight.",
      "bullets": [
-      "How did it go? — three sentences to rate, and one choice about how hard the hour felt.",
-      "The comment box goes to your teacher and nobody else. Everyone finishes this screen before leaving.",
+      "Finish the screen called “How did it go?” Nobody leaves until it is done.",
+      "You can write a comment on that screen. Only your teacher reads it.",
       "Sign out every time. If you stay signed in, anything the next person does on this computer looks like you did it.",
       "Chair in, area tidy, nothing left beside your machine."
      ],
