@@ -282,6 +282,30 @@ const OPENING_PINS = {
     'log': { must: [/Only tick if you saw it work/i], says: 'the case log and the last tick' },
     'release': { must: [/Play the whole game for a minute/i], says: 'the whole-game check at the Release Desk' }
   },
+  'j1-10': {
+    'plan': { must: [/Nan is 80 today/i, /sheep goes on the/i], says: 'the party plan before any choice is right' },
+    'pieces': { must: [/breaks into eight pieces/i], says: 'the message in pieces on the map' },
+    'wrong': { must: [/New photo/i], says: 'Uncle Barry after the pieces landed mixed up' },
+    'send': { must: [/dropping its anchor/i], says: 'the map while the numbered pieces cross' },
+    'ships': { must: [/dropping its anchor/i], says: 'the second message on the map' },
+    'street': { must: [/Get them to 90/i], says: 'the street with its signposts' },
+    'cables': { must: [/things still have no cable/i], says: 'the garden with one cable laid' },
+    'goose': { must: [/It eats cables/i], says: 'the garden with the party on and a goose' },
+    'rush': { must: [/A digger cut a road/i], says: 'the street with one road dug up' },
+    'more': { must: [/Click a game/i], says: 'the ten extra games' }
+  },
+  'j1-11': {
+    'drive': { must: [/one point for every metre/i], says: 'the empty road board before the drive' },
+    'words': { must: [/Pick a design on the left/i], says: 'the design screen with the note from Orla' },
+    'dogs': { must: [/of 6 dogs look at Walter/i], says: 'the board with one dog looking' },
+    'van': { must: [/The van leaves in/i], says: 'the phone job before the van leaves' },
+    'shadow': { must: [/Make the cars stop for Shadow/i], says: 'the dark road board' },
+    'sid': { must: [/put right/i], says: 'the board after Sid has spoiled it' },
+    'door': { must: [/Five callers are coming/i], says: 'the door sign before it is hung' },
+    'duke': { must: [/then Animate/i], says: 'the last board with the Animate list open' },
+    'result': { must: [/Which boards can a driver read/i], says: 'the end of the drive' },
+    'more': { must: [/Walter has a home/i], says: 'the five extra jobs' }
+  },
   'j1-07': {
     'off': { must: [/It is dark\. There is one switch/i], says: 'the one switch, off' },
     'on': { must: [/You are locked in/i], says: 'the one switch, on' },

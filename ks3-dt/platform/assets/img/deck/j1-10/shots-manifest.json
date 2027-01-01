@@ -60,6 +60,389 @@
    "chunkHash": "7631ef5b84e3",
    "contentVersion": "2026-12-26a",
    "px": "2049x941"
+  },
+  "open-plan": {
+   "name": "open-plan",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "start",
+   "textSnippet": "Nan is 80 today. Uncle Barry is at her house in Iceland. He does EXACTLY what a message says. Plan the party for him.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Pause The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Pause Nan is 80 today. Uncle Barry is at her house in Iceland. He does EXACTLY what a message says. Plan the party for him. cake → table The sheep goes on the… chair hot tub flowers The sheep goes on the… chair hot tub flowers Stuck? Show me",
+   "chunkHash": "184473bd2da3",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x517",
+   "by": "opening-shots-game",
+   "marks": {
+    "job": [
+     17,
+     66,
+     748,
+     78
+    ],
+    "strip": [
+     16,
+     146,
+     142,
+     38
+    ],
+    "pick": [
+     487,
+     444,
+     662,
+     68
+    ],
+    "barry": [
+     343,
+     262,
+     106,
+     208
+    ]
+   }
+  },
+  "open-pieces": {
+   "name": "open-pieces",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "start",
+   "textSnippet": "Your message breaks into eight pieces. Each piece finds its own way to Iceland.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Pause The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Pause Your message breaks into eight pieces. Each piece finds its own way to Iceland. Stuck? Show me",
+   "chunkHash": "184473bd2da3",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x517",
+   "by": "opening-shots-game",
+   "marks": {
+    "piece": [
+     1172,
+     350,
+     76,
+     46
+    ],
+    "nan": [
+     1077,
+     60,
+     550,
+     72
+    ],
+    "router": [
+     758,
+     328,
+     84,
+     84
+    ],
+    "house": [
+     215,
+     160,
+     140,
+     98
+    ]
+   }
+  },
+  "open-wrong": {
+   "name": "open-wrong",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "start",
+   "textSnippet": "New photo: Cake soup.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Pause The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Pause New photo: Cake soup. cake → hot tub chair → balloons sheep → goose flowers → table Photos Stuck? Show me",
+   "chunkHash": "184473bd2da3",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x517",
+   "by": "opening-shots-game",
+   "marks": {
+    "photos": [
+     1050,
+     128,
+     578,
+     82
+    ],
+    "strip": [
+     16,
+     146,
+     668,
+     40
+    ]
+   }
+  },
+  "open-send": {
+   "name": "open-send",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "run1",
+   "textSnippet": "A ship is dropping its anchor on a road! Turn the routers. Send the pieces another way.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 59 Pause The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 59 Pause A ship is dropping its anchor on a road! Turn the routers. Send the pieces another way. Send one again 1 2 3 4 5 6 7 8 Stuck? Show me",
+   "chunkHash": "7631ef5b84e3",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x573",
+   "by": "opening-shots-game",
+   "marks": {
+    "job": [
+     17,
+     123,
+     548,
+     78
+    ],
+    "router": [
+     916,
+     243,
+     90,
+     90
+    ],
+    "cut": [
+     560,
+     200,
+     300,
+     56
+    ],
+    "nan": [
+     1075,
+     120,
+     560,
+     66
+    ],
+    "again": [
+     1413,
+     193,
+     214,
+     150
+    ],
+    "room": [
+     8,
+     334,
+     512,
+     232
+    ]
+   }
+  },
+  "open-ships": {
+   "name": "open-ships",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "run2",
+   "textSnippet": "A ship is dropping its anchor on a road! Turn the routers. Send the pieces another way.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 58 Pause The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 58 Pause A ship is dropping its anchor on a road! Turn the routers. Send the pieces another way. Send one again 1 2 3 4 5 6 7 8 Stuck? Show me",
+   "chunkHash": "7631ef5b84e3",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x573",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-cables": {
+   "name": "open-cables",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "goose",
+   "textSnippet": "Good. 4 things still have no cable. Drag from thing to thing. You have 26 metres of cable.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 58 Pause The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 58 Pause Good. 4 things still have no cable. Drag from thing to thing. You have 26 metres of cable. Cable left: 19 m Take it all up Take it all up Stuck? Show me",
+   "chunkHash": "7631ef5b84e3",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x573",
+   "by": "opening-shots-game",
+   "marks": {
+    "job": [
+     17,
+     123,
+     581,
+     78
+    ],
+    "left": [
+     1030,
+     134,
+     296,
+     58
+    ],
+    "router": [
+     90,
+     314,
+     84,
+     92
+    ],
+    "off": [
+     1165,
+     240,
+     142,
+     92
+    ],
+    "up": [
+     1443,
+     501,
+     181,
+     60
+    ],
+    "tea": [
+     1364,
+     118,
+     270,
+     140
+    ]
+   }
+  },
+  "open-goose": {
+   "name": "open-goose",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "goose",
+   "textSnippet": "A goose! It eats cables! Chase a goose with the mouse. Stand on a bite to mend it.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 60 Pause The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 60 Pause A goose! It eats cables! Chase a goose with the mouse. Stand on a bite to mend it. Party: everything is on Stuck? Show me",
+   "chunkHash": "7631ef5b84e3",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x573",
+   "by": "opening-shots-game",
+   "marks": {
+    "job": [
+     17,
+     123,
+     620,
+     78
+    ],
+    "on": [
+     1030,
+     134,
+     296,
+     58
+    ],
+    "barry": [
+     1118,
+     252,
+     64,
+     112
+    ],
+    "tea": [
+     1485,
+     222,
+     118,
+     38
+    ],
+    "goose": [
+     1395,
+     290,
+     100,
+     92
+    ]
+   }
+  },
+  "open-rush": {
+   "name": "open-rush",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "keep2",
+   "textSnippet": "A digger cut a road! Send them another way. There is always another way.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 57 Pause The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 57 Pause A digger cut a road! Send them another way. There is always another way. 21 seconds Stuck? Show me",
+   "chunkHash": "7631ef5b84e3",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x573",
+   "by": "opening-shots-game",
+   "marks": {
+    "hole": [
+     1135,
+     340,
+     120,
+     78
+    ],
+    "vans": [
+     228,
+     490,
+     608,
+     72
+    ],
+    "cross": [
+     1018,
+     508,
+     366,
+     48
+    ]
+   }
+  },
+  "open-more": {
+   "name": "open-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Click a game.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 57 Pause Go to the end questions The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 57 Pause Go to the end questions Your job now: Click a game. Stuck? Show me Your job now: Click a game. Stuck? Show me The party goes on. Now try these. Draw the cable! Not played yet Barry is racing along behind you. Not played yet Keep it up! Not played yet Let the pieces land in number order. Not played yet Jump the wave! Not played yet A signal is running down the cable. Not played yet Puffin post Not played yet Drop each letter on the right address. Not played yet Be the goose! Not played yet Bite the cables. Put the party out. Not played yet The tightrope Not played yet Carry the cake. Mind the goose. Not played yet Hook the cable! Not played yet Join it before the sharks eat it. Not played yet Photo hunt! Not played yet Snap the party. Nan is waiting. Not played yet Swing, Barry! Not played yet Router to router, on a rope. Not played yet Slam the door! Not played yet Let in only your own packets. Not played yet",
+   "chunkHash": "7631ef5b84e3",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x753",
+   "by": "opening-shots-game",
+   "marks": {
+    "tile": [
+     1169,
+     211,
+     330,
+     174
+    ],
+    "end": [
+     1373,
+     5,
+     240,
+     38
+    ]
+   }
+  },
+  "open-street": {
+   "name": "open-street",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "keep1",
+   "textSnippet": "The balloons are coming! Get them to 90. Do not let Nan see.",
+   "cardText": "The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 59 Pause The Packet Journey Plan Send it Signposts Ships Goose Rush hour More to try End questions Minutes of the lesson left: 59 Pause The balloons are coming! Get them to 90. Do not let Nan see. 16 seconds Stuck? Show me",
+   "chunkHash": "7631ef5b84e3",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x573",
+   "by": "opening-shots-game",
+   "marks": {
+    "job": [
+     17,
+     123,
+     391,
+     78
+    ],
+    "post": [
+     393,
+     245,
+     96,
+     48
+    ],
+    "van": [
+     250,
+     228,
+     74,
+     98
+    ],
+    "lady": [
+     950,
+     208,
+     68,
+     94
+    ],
+    "house": [
+     1471,
+     234,
+     166,
+     150
+    ],
+    "vans": [
+     228,
+     490,
+     420,
+     72
+    ],
+    "cross": [
+     1018,
+     508,
+     314,
+     48
+    ]
+   }
   }
  }
 }

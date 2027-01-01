@@ -524,7 +524,7 @@
       "doneJob": "It works. Click Back to the extra jobs."
      }
     ],
-    "help": "Extra jobs are not worth any points. Click a job. Start with the lines that give each box (variable) its first number. Then add the lines that change a box. The print lines go last. Then click Run my program. When your teacher says time is nearly up, click the \"Nearly time up?\" button.",
+    "help": "Extra jobs are not worth any points. Click a job. Start with the lines that give each box (variable) its first number. Then add the lines that change a box. The print lines go last. Then click Run my program. When your teacher says time is nearly up, click \"Nearly time up? Click here to finish the rest of the lesson.\"",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
     "job": "Try an extra job if you have time. You do not have to.",

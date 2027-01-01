@@ -21,8 +21,8 @@
     "clearance": "SIDE QUEST · SELF-PACED",
     "headline": "Files that follow you.",
     "lines": [
-     "Your login comes with two clouds (online storage): Google Drive and OneDrive.",
-     "Watch the film, then build folders in both."
+     "Clouds keep files online. You have two: Google Drive and OneDrive.",
+     "Watch the film, then build the same folders in both."
     ],
     "video": "assets/video/shared/sq-cloud-explainer.mp4",
     "videoFilm": {
@@ -40,7 +40,7 @@
      ]
     },
     "cta": "Accept the side quest",
-    "help": "This card is for reading and watching. Before now, you only sorted pretend files. This time you make real folders in your own Drive. The website checks your folders. The side quest takes about twenty minutes. You can use any device. Watch the film, then click Accept the side quest at the bottom.",
+    "help": "This card is for reading and watching. Before now, you only sorted pretend files. This time you make real folders in your own Drive. The website checks your Google Drive folders are really there. The side quest takes about twenty minutes. You can use any device. Watch the film, then click Accept the side quest at the bottom.",
     "job": "Watch the film, then click Accept the side quest.",
     "showMe": [
      "Click the film to play it. Watch to the end.",

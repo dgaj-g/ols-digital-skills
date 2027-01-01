@@ -27,30 +27,250 @@
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Poster Design",
      "sub": "Walter is 13 and he needs a home. You design his billboard.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. Orla runs a dog rescue. Walter has waited there longer than any other dog. Each pupil goes for a drive first and reads real boards as they come closer. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about seven minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today you are a designer. A designer plans how something looks. Your first job is a billboard, and it is for a dog called Walter. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: a poster that works",
-     "bullets": [
-      "You design a billboard for a road.",
-      "You use the tools designers use: layers, flip, fonts and colour.",
-      "Then you test it on people who are driving past."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a billboard?",
+         "It is a very big poster at the side of a road. People in cars see it for only a few seconds."
+        ],
+        [
+         "What makes a good one?",
+         "People look at it, they can read it, and then they do something about it."
+        ],
+        [
+         "How will you make one?",
+         "You use a design screen. Every picture, shape and piece of writing on your board is called a **layer**."
+        ],
+        [
+         "Why does it matter?",
+         "You can use the same skills for any poster or slide you make. The tools have the same names as in **Canva**."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has finished the drive.\n\nSAY: these tools have the same names in Canva and other design programs. When you learn them here, you can use them there too.\n\nTHEN: read the three lines aloud. Do not explain more now, because the lesson teaches each tool when it is needed."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: think of a poster or a sign you saw on the way to school today. What do you remember about it? Take two or three answers.\n\nTHEN SAY: most people forget nearly every poster they pass. Today you find out how to make one that people notice."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Go for a drive. Then answer five warm-up questions.",
-      "Design Walter's billboard and get him a home.",
-      "Then there are more dogs, and a machine that gives you very strange jobs.",
-      "Last, five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Think of stickers on a page",
+     "sub": "A layer on your screen works the same way as a sticker.",
+     "show": [
+      {
+       "three": [
+        [
+         "Each one is separate",
+         "The photo is one layer. The words are another layer. You can move one and leave the other alone."
+        ],
+        [
+         "They sit in a pile",
+         "If two stickers overlap, the top one hides part of the one under it. Layers do that too."
+        ],
+        [
+         "Click it first",
+         "Click the layer you want to change. Then choose a tool. Only that layer changes."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: Orla has the billboard until Saturday, so there is not long. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: here is the most important idea today. Imagine a page with stickers on it. Read the three boxes aloud.\n\nDO: put two pieces of paper on top of each other, with one partly covering the other. Point to the one underneath.\n\nASK: I want to see all of the bottom one, but I am not allowed to throw the top one away. What could I do? Take two answers. You could move one of them, or change which one is on top.\n\nTHEN SAY: you can do both of those things on your screen too."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: nobody has chosen Walter",
+     "show": [
+      {
+       "beside": "open-drive",
+       "share": 0.56,
+       "with": [
+        [
+         "The billboard",
+         "It is yours until Saturday. That is the day people come to choose a dog.",
+         "board"
+        ],
+        [
+         "Walter",
+         "He is an old dog of 13. He has waited longer than any other dog at the rescue."
+        ],
+        [
+         "Orla",
+         "She looks after the dogs. She tells you each job in a white box like this one.",
+         "orla"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the first screen you will see. Orla runs Hillside Dog Rescue, which finds homes for dogs. Walter is one of her dogs. He is 13, which is old for a dog, and nobody has chosen him yet.\n\nDO: point to the empty billboard.\n\nSAY: people come to choose a dog on Saturday. Orla has this billboard until then. Your job is to make people want to meet Walter."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "First, you go for a drive",
+     "sub": "You find out how hard it is to read a billboard from a car.",
+     "show": [
+      {
+       "three": [
+        [
+         "1. Watch the road",
+         "A billboard comes towards you. It is far away at first, and then it gets bigger."
+        ],
+        [
+         "2. Say when you can read it",
+         "Click **I can read it!** or press the Space bar. The sooner you do it, the more points you get."
+        ],
+        [
+         "3. Prove it",
+         "Orla asks you what the board said. If you are wrong, you lose those points."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: the lesson starts with a game. You are in a car, and five billboards come towards you. Read the three steps aloud.\n\nASK: is it a good idea to press Space straight away, before you can read anything? No. Orla asks what it said, and a wrong answer loses the points.\n\nALSO SAY: some of the boards are easy to read and some are very hard. Notice which ones are hard. You are about to make your own."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "1. Drive",
+         "Find out which billboards a driver can read."
+        ],
+        [
+         "2. Sausages",
+         "Make six dogs look at Walter and not at sausages."
+        ],
+        [
+         "3. Words",
+         "Add words that drivers can read at a red light."
+        ],
+        [
+         "4. Van",
+         "Make Walter fit on a phone, a bus and a badge."
+        ],
+        [
+         "5. Shadow and Sid",
+         "Help a dog at night. Then put right a silly joke."
+        ],
+        [
+         "6. Saturday and Last board",
+         "Choose a family for Walter. Make two signs."
+        ],
+        [
+         "7. More to try",
+         "Choose from five extra jobs."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: here is the whole lesson in order. Read each step aloud.\n\nDO: tell pupils that the same names are along the top of their screen. The purple one is the step they are on. The green ones are finished.\n\nSAY: if you forget what you are doing, look at the top first."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The design screen: what is where",
+     "sub": "You use this screen for most of the lesson.",
+     "show": [
+      {
+       "beside": "open-words",
+       "share": 0.6,
+       "with": [
+        [
+         "What to do",
+         "Your job is always here, at the top right. Read it first.",
+         "note"
+        ],
+        [
+         "Layers",
+         "This is a list of everything on your board.",
+         "layers"
+        ],
+        [
+         "Your board",
+         "In the middle. Click anything on it to change it. Drag it to move it."
+        ],
+        [
+         "Tools",
+         "Down the left side. Click one to add something new."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the screen where you design. It looks busy, but there are only four places to know. Read each box aloud and point to its part of the picture.\n\nASK: you have forgotten what you are meant to be doing. Where do you look? At the top right.\n\nASK: you want to make the words bigger. What do you click first? You click the words.\n\nALSO SAY: when you click something on your board, the things you can change appear beside the tools. Their names are the same as in Canva."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Sausages: how you win",
+     "sub": "A board full of sausages goes up across the road.",
+     "show": [
+      {
+       "beside": "open-dogs",
+       "share": 0.6,
+       "with": [
+        [
+         "How many dogs look at Walter",
+         "You need all six.",
+         "count"
+        ],
+        [
+         "What each dog asks for",
+         "Pick one dog. Change your board to do what it asks.",
+         "asks"
+        ],
+        [
+         "The sausages",
+         "Watch this board. It changes too!",
+         "sausage"
+        ],
+        [
+         "Undo",
+         "If you do not like a change, click the arrow above your board."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: Walter's board is up, and then a sausage board goes up across the road. Six dogs walk past. Which one will they look at?\n\nDO: point to the list on the right. Read one of the lines aloud.\n\nSAY: do one thing at a time, and then look at the number at the top. If it goes up, you were right.\n\nWATCH OUT FOR: pupils who click a tool and nothing happens. They have not clicked Walter first."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "You do not know what to do next.",
+         "Read the words at the top right of the screen. Then click **Stuck? Show me**."
+        ],
+        [
+         "You click a tool and nothing changes.",
+         "Click the picture or the words on your board first. Then try the tool again."
+        ],
+        [
+         "You have made a mess of your board.",
+         "Click the **Undo** arrow above your board. Click it again to go back further."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Click **Pause** at the top right. The clock stops too. Click **Carry on** to go back."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,52 +279,175 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Make them look",
-     "bullets": [
-      "What would make YOU look up from your phone?",
-      "Change one thing on the board. Watch what the dogs do.",
-      "Undo is always there, so be brave."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Words: can a driver read it?",
+     "sub": "Now your board needs words.",
+     "show": [
+      {
+       "beside": "open-words",
+       "share": 0.6,
+       "with": [
+        [
+         "1. Pick a design",
+         "Each one has space for your words.",
+         "designs"
+        ],
+        [
+         "2. Type your own words",
+         "Double-click the words on the board. Then type.",
+         "board"
+        ],
+        [
+         "3. Test it",
+         "Drivers stop at a red light. They tell you what they could read.",
+         "test"
+        ],
+        [
+         "4. Fix one thing",
+         "Read what they say. Change that, and then test it again."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: a sausage board has gone up across the road. Six dogs are looking at the sausages. Pupils change Walter's board until the dogs look at him.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: each dog likes something different. Change one thing at a time and watch what the dogs do.\n\nTHE EXAMPLE: hold up a sheet of paper with a tiny drawing in the corner, then one with the same drawing filling the page. Ask which one the back row noticed.",
-     "shot": "walter-tug"
+     "notes": "WHEN: when the first few pupils reach Words. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: read the four steps aloud. Point to each part of the picture.\n\nASK: Orla's note tells you some facts to put on the board. Why do you think the drivers need them? Take one or two ideas. Do not say who is right.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Can a driver read it?",
-     "bullets": [
-      "Your board gets a red light test.",
-      "People in cars tell you what they saw.",
-      "Fix what they missed. Then test it again."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Van: one dog, lots of shapes",
+     "sub": "The printer's van is leaving. Make each thing fit before it goes.",
+     "show": [
+      {
+       "beside": "open-van",
+       "share": 0.6,
+       "with": [
+        [
+         "The van's clock",
+         "This is how long you have left. Each thing you finish fills a circle.",
+         "clock"
+        ],
+        [
+         "What you are making",
+         "A phone is tall. A bus is long. A badge is round.",
+         "fit"
+        ],
+        [
+         "Orla",
+         "She tells you if something does not fit.",
+         "orla"
+        ],
+        [
+         "Load it on the van",
+         "Click this when Orla is happy.",
+         "load"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils are putting words on Walter's board and testing it on the street.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: read what the drivers say. They tell you what is wrong. Change that one thing and test it again.\n\nTHE EXAMPLE: write one word on the board as small as you can. Ask the back row to read it. Rub it out and write it again, bigger each time, until they can.",
-     "shot": "walter-words"
+     "notes": "WHEN: when the first few pupils reach Van. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: hold up a sheet of paper so that it is tall. Then turn it on its side.\n\nASK: if Walter and his words fit on the tall one, will they still fit when I turn it? No. Something has to move, or get bigger or smaller.\n\nSAY: read the boxes aloud. Do the picture first, and then the biggest words.\n\nALSO SAY: if the van leaves too soon, Orla can ring the driver and stop it.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The same dog, a new shape",
-     "bullets": [
-      "A phone is tall. A bus is long. A badge is round.",
-      "The design has to change to fit.",
-      "The van will not wait, so choose what matters most."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Shadow: a dark dog on a dark road",
+     "sub": "It is night. This road has no street lights.",
+     "show": [
+      {
+       "beside": "open-shadow",
+       "share": 0.6,
+       "with": [
+        [
+         "Twelve cars",
+         "They drive past while you work.",
+         "cars"
+        ],
+        [
+         "How many have stopped",
+         "Try to make this number go up. Here you also read who is in the car.",
+         "stopped"
+        ],
+        [
+         "Your board at night",
+         "This is all a driver can see. The light comes from the car.",
+         "board"
+        ],
+        [
+         "Colours",
+         "Click something on your board. Then try a new colour on the left."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the printer's van is leaving, and pupils are fitting Walter on to a phone and a badge. For the side of the bus, they also write what Walter says to the people in the queue.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: do the picture first, then the biggest words, then the small words.\n\nTHE EXAMPLE: hold a sheet of paper tall, then turn it on its side. Ask where they would put the dog each time.",
-     "shot": "walter-rush"
+     "notes": "WHEN: when the first few pupils reach Shadow. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: your screen is not broken! It is night, and the only light comes from the cars. Shadow is a different dog, and she needs a home too.\n\nASK: what can you see on this board? Not very much. Could a driver tell that there is a dog on it? That is the problem you have to fix.\n\nSAY: read the boxes aloud. The cars do not wait for you, so make one change, and then look at the number.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Words that make people act",
-     "bullets": [
-      "Write your sign in your own words.",
-      "Funny, kind or bossy. You choose.",
-      "Would they make somebody stop the car?"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Sid: somebody has spoiled your board!",
+     "sub": "Sid sells the sausages. He has played a joke on Walter's billboard.",
+     "show": [
+      {
+       "beside": "open-sid",
+       "share": 0.6,
+       "with": [
+        [
+         "Nine things to put right",
+         "Finish before the bus comes at the end of this clock.",
+         "count"
+        ],
+        [
+         "Sid's clue",
+         "Sid tells you about one of his jokes.",
+         "says"
+        ],
+        [
+         "Your board",
+         "Click anything that should not be there, or is in the wrong place."
+        ],
+        [
+         "Layers",
+         "Is something hard to click? Click its name in this list.",
+         "layers"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: Sid from the sausage shop has spoiled Walter's board and pupils are putting it right, or they are choosing a family for Walter, or pupils are making a sign for a front door or a board for another dog.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: say your line in a quiet voice first. If it sounds like something you would really say, use it.\n\nTHE EXAMPLE: ask the class for three ways to say 'Please close the door': one funny, one kind and one bossy.",
-     "shot": "walter-sign"
+     "notes": "WHEN: when the first few pupils reach Sid. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: this was Walter's board. Sid from the sausage shop has been at it in the night. Read the boxes aloud.\n\nASK: what can you see that is wrong? Take one answer only, so that pupils can find the rest for themselves.\n\nALSO SAY: when it is all put right, you get to play a joke on Sid's board. Then it is Saturday, and you choose a family for Walter.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Last board: make it move",
+     "sub": "This board is a big screen, so things on it can move. It is for a dog called Duke.",
+     "show": [
+      {
+       "beside": "open-duke",
+       "share": 0.6,
+       "with": [
+        [
+         "1. Click Duke, then Animate",
+         "**Animate** means make it move.",
+         "animate"
+        ],
+        [
+         "2. Choose how he arrives",
+         "Try a few. Each one moves in a different way.",
+         "arrive"
+        ],
+        [
+         "3. Watch it",
+         "Click **Play** to see what you have made. It is beside Animate."
+        ],
+        [
+         "4. Switch it on",
+         "Click this when you are happy with it.",
+         "on"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach Last board. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: Walter has a home now, but Duke is still waiting. His board is a screen with lights in it, so the picture and the words can move. Read the four steps aloud.\n\nASK: what would happen if everything on the board moved at the same time? People would not know where to look.\n\nALSO SAY: before this board, you make a sign for Walter's new front door. Click Give me an idea if you cannot think of any words for it.\n\nDO: tell pupils to click Carry on."
     }
    ]
   },
@@ -113,16 +456,33 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "More to try",
-     "bullets": [
-      "Make six dogs look at Pepper's board, or put more of Sid's jokes right.",
-      "Spin the job machine and design for a pirate or a goat.",
-      "Go back on the road and read the boards from even further away."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "More to try: five extra jobs",
+     "sub": "All your boards are finished. Well done!",
+     "show": [
+      {
+       "beside": "open-more",
+       "share": 0.6,
+       "with": [
+        [
+         "Choose a job",
+         "Click its picture to open it. You can come back and choose another."
+        ],
+        [
+         "Not sure which one?",
+         "Try **The job machine**. It gives you a strange customer, and you make their board.",
+         "machine"
+        ],
+        [
+         "Go to the end questions",
+         "Click this when your teacher tells you, or when you have done enough.",
+         "end"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: Walter has a home. Quick pupils get here after about 30 minutes. Careful pupils have about ten minutes here.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try the job machine. It gives you a different job every time.",
-     "shot": "walter-more"
+     "notes": "WHEN: when the first few pupils have finished the last board. This takes one minute. Leave the slide up until the end questions.\n\nSAY: if you have finished, choose any job from this page. If you are still working on a board, keep going, because you have plenty of time.\n\nTHE FIVE:\nPepper's turn: make six dogs look at a new dog called Pepper.\nSid wants a bad board: make the worst board in town, on purpose.\nSid is back: put his jokes right on five mornings in a row.\nThe job machine: spin for a customer, and make their board.\nThe long road: a longer drive. Three mistakes and it stops."
     }
    ]
   },
@@ -134,12 +494,13 @@
      "kind": "closer",
      "bg": "closer",
      "heading": "Before the bell",
-     "sub": "Click Go to the end questions.",
+     "sub": "",
      "bullets": [
-      "Five questions about what you did today.",
-      "Then say how it went and if you enjoyed it."
+      "Click **Go to the end questions**. It is at the top of the screen.",
+      "Answer the five questions. Then say how it went and if you enjoyed it.",
+      "All your boards are saved."
      ],
-     "notes": "WHEN: ten minutes before the bell.\n\nSAY: everyone, click Go to the end questions now. It is at the top of your screen.\n\nIF THERE IS TIME: ask two pupils to read out the words on their last board, and which dog it was for.\n\nNEXT TIME: they make a comic, and whatever they draw in it comes to life on the screen."
+     "notes": "WHEN: seven minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of a job. Your work is saved.\n\nALSO SAY: if you cannot see the button yet, click Stuck? Show me, or put your hand up.\n\nTHEN: when the class has finished, ask two pupils to read out the words on their last board. Ask the class what those words would make them do."
     }
    ]
   }

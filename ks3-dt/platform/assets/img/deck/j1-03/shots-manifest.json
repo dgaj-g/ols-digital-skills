@@ -38,9 +38,9 @@
    "contentAnchor": null,
    "cardText": "▶ NOW SHOWING · ① WATCH: PART 2 — MAKE THE VARIABLE · About 2 minutes. · ↻ Watch this part again",
    "says": "a rung’s own slice of the film, sitting on the rung card",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "crop": null,
-   "chunkHash": "ff0aaad85359",
+   "chunkHash": "2127bf83f514",
    "px": "1212x912"
   },
   "rig": {
@@ -125,8 +125,8 @@
    "textSnippet": "Your challenge: make every press of button A count.",
    "contentAnchor": "Your challenge: make every press of button A count.",
    "cardText": "Your challenge: make every press of button A count. It worked! ⚡ Debug Hint (costs 2 XP) 🎥 Watch the film again",
-   "chunkHash": "ff0aaad85359",
-   "contentVersion": "2027-01-01b",
+   "chunkHash": "2127bf83f514",
+   "contentVersion": "2027-01-01c",
    "px": "1184x1012",
    "by": "opening-shots",
    "marks": {

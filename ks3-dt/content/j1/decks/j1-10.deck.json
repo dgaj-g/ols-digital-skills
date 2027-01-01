@@ -26,31 +26,263 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "The Packet Journey",
-     "sub": "Your message breaks into pieces that race across the world.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. Each pupil plans a birthday party for Nan, who lives in Iceland, and sends the plan to Uncle Barry. It goes badly wrong, and the pupil fixes it. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "How a message gets from your computer to another country",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about seven minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today you plan a birthday party in Iceland, and you do it by sending messages. On the way, you find out what really happens to a message after you click Send. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: how a message travels",
-     "bullets": [
-      "Your computer cuts every message into small numbered pieces.",
-      "The pieces travel through cables, under the sea and through the air.",
-      "Today you send messages to Iceland, and they must land before Nan gets home."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "You click Send. Where does your message go?",
+         "It travels to the other person through a lot of cables and machines. Some of the cables lie at the bottom of the sea."
+        ],
+        [
+         "Does it travel in one piece?",
+         "No. It is broken into small pieces. Each piece is called a **packet**."
+        ],
+        [
+         "How do the packets find the right place?",
+         "Every packet carries an **address** and a **number**. Today you find out why it needs both."
+        ],
+        [
+         "Why does it matter?",
+         "Every message, photo and video you send travels like this. So does every website you open."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has sent the party plan twice.\n\nSAY: hands up if Uncle Barry put something in the wrong place. He did exactly what the message said, in the order that the pieces landed.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: when you send a photo to somebody in another country, how do you think it gets there? Take two or three ideas. Do not say who is right.\n\nTHEN SAY: by the end of today, you will have sent a message across the sea yourself."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Plan the party, then five warm-up questions.",
-      "Then get Nan's party ready, in five parts. Nan is walking home the whole time.",
-      "Then ten more games, in any order.",
-      "Last, five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Think of posting a jigsaw",
+     "sub": "You post one piece of the jigsaw in each envelope.",
+     "show": [
+      {
+       "three": [
+        [
+         "An address",
+         "Every envelope needs the address. If one has no address, that piece goes nowhere."
+        ],
+        [
+         "A number",
+         "The number tells your friend which piece comes first, second and third."
+        ],
+        [
+         "One goes missing",
+         "You do not post the whole jigsaw again. You post only the piece that is lost."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: Nan thinks that everybody has forgotten her birthday. If she gets home too soon, the house is dark and empty. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: here is the big idea, before you see it on the screen. Imagine you have to post a jigsaw to a friend, but each envelope can hold only one piece.\n\nASK: what would you have to write on every envelope? Take a few ideas. The two you want are the address, and a number.\n\nSAY: read the three boxes aloud.\n\nTHEN SAY: a computer does the same thing with your message. The pieces are called packets. In the lesson, you will see the packets crossing the sea."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: Nan is 80 today",
+     "sub": "Nan lives in Iceland. You plan her birthday party from here.",
+     "show": [
+      {
+       "labels": "open-plan",
+       "up": [
+        [
+         "Your plan",
+         "What you choose is written here.",
+         "strip",
+         0.36
+        ],
+        [
+         "Uncle Barry",
+         "He does **exactly** what your message says, even if it is silly.",
+         "barry"
+        ]
+       ],
+       "down": [
+        [
+         "You choose",
+         "Read the start of the sentence. Then click the word you want at the end of it.",
+         "pick"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: Nan is 80 today, and she lives in Iceland. Her birthday party is a surprise. Uncle Barry is at her house, but he has no idea what to do. You send him the plan in a message.\n\nDO: point to the sentence at the bottom. Read it aloud: the sheep goes on the…\n\nSAY: you click the word that you want to finish the sentence. You can be as silly as you like.\n\nALSO SAY: remember the most important thing about Uncle Barry. He does exactly what the message says."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your message breaks into eight pieces",
+     "show": [
+      {
+       "labels": "open-pieces",
+       "up": [
+        [
+         "Nan is walking home",
+         "When she reaches her house, the party must be ready.",
+         "nan"
+        ]
+       ],
+       "down": [
+        [
+         "Nan's house",
+         "Every piece is trying to get here.",
+         "house"
+        ],
+        [
+         "A router",
+         "Each red circle is a **router**. You can click one to turn its arrow.",
+         "router"
+        ],
+        [
+         "A piece",
+         "Each little card is one piece of your message.",
+         "piece"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: when you send your plan, it breaks into eight pieces. This map shows them on their way to Iceland. Read the labels aloud and point to each thing.\n\nASK: where are the pieces now? Point to a few. Some are near Iceland already, and some are still at Denmark.\n\nTHEN SAY: the red circles are called routers. Every time you see one in this lesson, you can click it to turn its arrow.\n\nDo not explain what a router does for a real message. One of the end questions asks it, and pupils work it out as they play."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Then the party goes wrong",
+     "sub": "It is meant to. Here is what you will see.",
+     "show": [
+      {
+       "labels": "open-wrong",
+       "up": [
+        [
+         "What Uncle Barry was told",
+         "The pieces got mixed up on the way. Now the message says to put the cake in the hot tub.",
+         "strip"
+        ],
+        [
+         "Photos",
+         "Each new silly thing he does becomes a photo. You try to collect ten of them.",
+         "photos"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this part makes pupils think that they did something wrong, so listen carefully. The pieces arrive in Iceland all mixed up. Uncle Barry still does exactly what they say.\n\nDO: point to the top left. Read it aloud: cake to the hot tub, chair to the balloons.\n\nASK: how could you help him to put the pieces in the right order? Think of the jigsaw. Somebody will say: put a number on each piece.\n\nTHEN SAY: that is the next thing you do. Give every piece a number, and send them again. After that, there are five quick warm-up questions."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "1. Plan",
+         "Plan the party. Then give every piece a number."
+        ],
+        [
+         "2. Send it",
+         "Get all eight pieces across the sea."
+        ],
+        [
+         "3. Signposts",
+         "Turn signposts to guide the vans to Nan's house."
+        ],
+        [
+         "4. Ships",
+         "Send a second message past two ships."
+        ],
+        [
+         "5. Goose",
+         "Join things with cable. Keep a hungry goose away."
+        ],
+        [
+         "6. Rush hour",
+         "More vans, and a closed road. Then Nan comes home."
+        ],
+        [
+         "7. More to try",
+         "Ten more games, and then the end questions."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: here is the whole lesson in order. Read each step aloud.\n\nDO: tell pupils that the same names are along the top of their screen. The gold one is the step they are on.\n\nASK: who are we trying to surprise? The answer is Nan. What happens if she gets home too soon? The house is dark, and she thinks that everybody forgot her birthday."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Send it: what you will see",
+     "sub": "Your job is to get eight pieces to Uncle Barry, in the right order.",
+     "show": [
+      {
+       "labels": "open-send",
+       "up": [
+        [
+         "Your job now",
+         "Read the big words. They keep changing.",
+         "job"
+        ],
+        [
+         "A red road is cut",
+         "Turn a router. Send the pieces another way.",
+         "cut"
+        ],
+        [
+         "Send one again",
+         "Click the number of a lost piece.",
+         "again"
+        ]
+       ],
+       "down": [
+        [
+         "Uncle Barry",
+         "He is waiting for the piece with the gold number.",
+         "room"
+        ],
+        [
+         "A router",
+         "Click it to turn its arrow.",
+         "router"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the first game, and there is a lot on the screen. You only need to watch five things. Read the labels aloud and point to each one.\n\nASK: a road has turned red. What do you click? The answer is a router, to send the pieces another way.\n\nASK: piece 3 is lost. What do you click? The answer is number 3, under Send one again. You do not send all eight again.\n\nWATCH OUT FOR: the slow roads. Pieces still get there, but they take longer."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "You do not know what to do next.",
+         "Read the big words at the top left of the picture. Then click **Stuck? Show me**."
+        ],
+        [
+         "Uncle Barry is doing silly things.",
+         "He is meant to. Keep reading the words at the top left. They tell you how to help him."
+        ],
+        [
+         "You lose a game.",
+         "Nothing is lost for good. Have another go. Each time, the screen tells you one thing to change."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Click **Pause** at the top right. The clock stops too. Click **Carry on** to go back."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,52 +291,158 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Send it · pieces of a message",
-     "bullets": [
-      "Each piece is called a packet.",
-      "A packet carries two things on the outside: an address and a number.",
-      "If one packet is lost, only that one is sent again."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Signposts: get the vans to number 90",
+     "sub": "The party things come in vans. Nan is out on the same street.",
+     "show": [
+      {
+       "labels": "open-street",
+       "up": [
+        [
+         "A van",
+         "It goes the way the next signpost points.",
+         "van"
+        ],
+        [
+         "A signpost",
+         "Click it to turn it, before the van gets there.",
+         "post"
+        ],
+        [
+         "Nan",
+         "Do not let her see a van.",
+         "lady"
+        ],
+        [
+         "Number 90",
+         "Nan's house. Send the vans here.",
+         "house"
+        ]
+       ],
+       "down": [
+        [
+         "Vans that got there",
+         "A green tick means it got to number 90.",
+         "vans"
+        ],
+        [
+         "Nan is cross",
+         "Every time she sees a van, a circle turns red.",
+         "cross"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are sending the message across the sea.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: watch for the red ship. When it drops its anchor on a road, turn the routers so that the pieces go another way.\n\nTHE EXAMPLE: use a jigsaw, not the party. You post a jigsaw to a friend, one piece in each envelope. Ask the class what has to be written on every envelope, and what would help your friend to build it quickly. The answers are your friend's address and a number on every piece.",
-     "shot": "packet-send"
+     "notes": "WHEN: when the first few pupils reach Signposts. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: now the party things are on their way to Nan's house in vans. Read the labels aloud and point to each one.\n\nASK: the van is coming to signpost A. Who decides which way it goes? The answer is you, because you turn the signposts.\n\nASK: what is the problem with Nan? She reads the same signposts. If you send her the same way as a van, she sees it.\n\nTHEN SAY: so send Nan the long way round, and send the vans straight to number 90.\n\nALSO SAY: the part after this one is Ships. It is the same as the first map, with two ships.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Signposts · finding the way",
-     "bullets": [
-      "Every place on a network has its own address.",
-      "There is no map of the whole journey. Each stop only chooses the next road.",
-      "If a road is closed, there is usually another one."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Goose: first, join everything up",
+     "sub": "Nan is next door, drinking her tea. Six things in the garden need a cable.",
+     "show": [
+      {
+       "labels": "open-cables",
+       "up": [
+        [
+         "How much cable you have",
+         "A long cable uses up more of it. When it is gone, you cannot add any more.",
+         "left"
+        ],
+        [
+         "Nan's tea",
+         "When the tea is finished, she comes out.",
+         "tea"
+        ]
+       ],
+       "down": [
+        [
+         "The router",
+         "Start here. Drag from it to the nearest thing.",
+         "router"
+        ],
+        [
+         "A red name",
+         "This one has no cable yet, so it is off. Join it to something that is on.",
+         "off"
+        ],
+        [
+         "Take it all up",
+         "Click this to start again with all of your cable.",
+         "up"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Send it. Leave this slide up for the second sea crossing too.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: turn a signpost before the van reaches it. Nan reads the same signposts, so point her somewhere else.\n\nTHE EXAMPLE: use a parcel from Cork to Newry. The driver in Cork does not know your street. The parcel goes to a depot, and the depot sends it on to the next one. Do not say what a router does, because an end question asks about it.",
-     "shot": "packet-signs"
+     "notes": "WHEN: when the first few pupils reach Goose. These three slides take two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: this is the part that pupils ask about most, so look carefully. Six things in the garden need a cable from the router. Read the labels aloud.\n\nDO: point to the cable that is there already. It goes from the router to the lights, and then from the lights to the music.\n\nASK: does every cable have to start at the router? The answer is no. You can join one thing to the next.\n\nDo not say which way of joining them is best. Pupils find that out when the goose comes."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Goose · joining things up",
-     "bullets": [
-      "In a line, everything shares one long cable. This is also called a bus.",
-      "In a ring, the cable goes from thing to thing and back to the start.",
-      "In a star, everything has its own cable to the middle."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Goose: then look after the cables",
+     "sub": "When all six things are on, you start the party. Then a goose arrives.",
+     "show": [
+      {
+       "labels": "open-goose",
+       "up": [
+        [
+         "What is on",
+         "If this changes, something in the garden has gone off.",
+         "on"
+        ],
+        [
+         "Time left",
+         "Keep the party on until the tea is finished.",
+         "tea"
+        ]
+       ],
+       "down": [
+        [
+         "Uncle Barry",
+         "He follows your mouse. Stand him on a broken cable, and he mends it.",
+         "barry"
+        ],
+        [
+         "The goose",
+         "It bites through the cables. Chase it with the mouse.",
+         "goose"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished both sea crossings.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: before the goose comes, put your finger on a cable and ask yourself what would stop if it was bitten.\n\nTHE EXAMPLE: use a street where one long water pipe feeds every house. The pipe bursts near the start of the street, and every house after the burst has no water. Ask the class which of the three shapes that is like. The answer is the line, because every house shares one pipe. Do not say what happens in a star, because an end question asks about it.",
-     "shot": "packet-goose"
+     "notes": "SAY: when everything is on, a goose comes into the garden. Read the labels aloud.\n\nASK: look at the cable between the router and the lights. If the goose bit that one, what could stop working? Take two or three ideas. Do not say who is right.\n\nTHEN SAY: ask yourself that question before you start your party. You get a second go with more cable, so you can change your mind."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Rush hour · small and huge networks",
-     "bullets": [
-      "The cables in this school make one network in one place.",
-      "Other cables join it to networks in other towns and other countries.",
-      "Some of the journey can be by radio, with no cable at all."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Rush hour: the last part of the story",
+     "sub": "It is the same street as before, but it is harder.",
+     "show": [
+      {
+       "labels": "open-rush",
+       "up": [
+        [
+         "This road is closed",
+         "A digger has made a hole in it. Send everybody another way.",
+         "hole"
+        ]
+       ],
+       "down": [
+        [
+         "Five vans",
+         "There were three before. All five must get to number 90.",
+         "vans"
+        ],
+        [
+         "Nan is cross",
+         "She walks faster this time, so keep looking for her.",
+         "cross"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished the goose party.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: one road is dug up, so look for the other way round.\n\nTHE EXAMPLE: use a hospital. Its own computers are joined inside the building. A doctor in another country needs to see a scan. Ask the class how the scan gets out of the building. The answer is along a cable that leaves the building, or by radio. Do not give the names LAN and WAN, because an end question asks for one of them.",
-     "shot": "packet-rush"
+     "notes": "SAY: after the goose, you go back to the street. Read the three labels aloud.\n\nASK: a road is closed. Does that mean the van cannot get there? The answer is no. There is always another way.\n\nTHEN SAY: when everybody is in, you let Nan come home. Watch what happens.\n\nDO: tell pupils to click Carry on."
     }
    ]
   },
@@ -113,17 +451,33 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "More to try",
-     "bullets": [
-      "Keep it up! · Jump the wave! · Puffin post · Be the goose!",
-      "The tightrope · Hook the cable! · Photo hunt! · Slam the door!",
-      "Draw the cable! · Swing, Barry!",
-      "Choose any, in any order. You can go to the end questions at any time."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The party is ready! What can you do next?",
+     "sub": "There are ten more games. Play any of them, in any order.",
+     "show": [
+      {
+       "beside": "open-more",
+       "share": 0.6,
+       "with": [
+        [
+         "Choose a game",
+         "Read what each one is. Then click its box to open it."
+        ],
+        [
+         "Not sure which one?",
+         "Start with **Puffin post**. You drop letters on the right address.",
+         "tile"
+        ],
+        [
+         "Go to the end questions",
+         "Click this when your teacher tells you, or when you have played enough.",
+         "end"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the fastest pupils have finished Rush hour. Leave this slide up while the rest of the class finishes.\n\nSAY: choose any game from the list. Each one has three stars to win, and it gets harder after a good score.\n\nTHE TEN GAMES:\n1. Keep it up! Let the pieces land in number order.\n2. Jump the wave! Everybody jumps as the message goes past.\n3. Puffin post. Drop each letter on the right address.\n4. Be the goose! Bite the cables until the party lights go out.\n5. The tightrope. Carry the cake and mind the goose.\n6. Hook the cable! Join it up again before the sharks eat it.\n7. Photo hunt! Catch Barry doing it wrong.\n8. Slam the door! Only number 90 gets in.\n9. Draw the cable! Draw it just ahead of Barry.\n10. Swing, Barry! Swing over the sea from router to router.",
-     "shot": "packet-more"
+     "notes": "WHEN: when the first few pupils have brought Nan home. This takes one minute. Leave the slide up until the end questions.\n\nSAY: if Nan is home, choose any game from this page. If you are still getting the party ready, keep going, because you have plenty of time.\n\nALSO SAY: you do not have to play all ten. Each game has three stars, and it gets harder after a good score.\n\nTHE TEN:\nDraw the cable!: Uncle Barry races along behind you.\nKeep it up!: let the pieces land in number order.\nJump the wave!: a signal is running down the cable.\nPuffin post: drop each letter on the right address.\nBe the goose!: bite the cables and put the party out.\nThe tightrope: carry the cake, and mind the goose.\nHook the cable!: join it before the sharks eat it.\nPhoto hunt!: take photos of the party.\nSwing, Barry!: swing from router to router on a rope.\nSlam the door!: let in only your own packets."
     }
    ]
   },
@@ -135,13 +489,13 @@
      "kind": "closer",
      "bg": "closer",
      "heading": "Before the bell",
-     "sub": "See you in a fortnight.",
+     "sub": "",
      "bullets": [
-      "Click Go to the end questions now. It is at the top of the screen.",
+      "Click **Go to the end questions**. It is at the top of the screen.",
       "Answer the five questions. Then say how it went and if you enjoyed it.",
       "Your best scores are saved."
      ],
-     "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone, click Go to the end questions now, even if you are in the middle of a game. Your best scores are saved.\n\nTHEN: once the class has finished the questions, ask one pupil what is written on the outside of a packet. Ask another what the silliest thing was that Uncle Barry did."
+     "notes": "WHEN: seven minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of a game. Your work is saved.\n\nALSO SAY: if you cannot see the button yet, click Stuck? Show me, or put your hand up.\n\nTHEN: when the class has finished, ask one pupil what a packet is. The answer is a small piece of a message. Ask another pupil what every packet carries. The answer is an address and a number."
     }
    ]
   }
