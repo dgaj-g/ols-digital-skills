@@ -546,7 +546,7 @@
     "checklistLabel": "The five jobs",
     "pendingLabel": "not yet",
     "matchedAllLabel": "ALL FIVE JOBS DONE",
-    "emptySay": "Your room is empty. Click a ready-made line to put it in. Or click Put the shape in for me.",
+    "emptySay": "Your room is empty. Go back up to Lines you can use, and click one. Or click Put the shape in for me.",
     "paletteLabel": "Lines you can use — click one, then change its words",
     "paletteLead": "Click a line to add it where the cursor blinks. Change the words in capitals.",
     "firstInsertSay": "The line you clicked is in your room now. Change its words in capitals to your own before you click Run my room.",
