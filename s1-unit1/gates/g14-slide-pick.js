@@ -6,6 +6,8 @@
  *   the button is on screen and its words fit, on the normal screen and in full screen; the grid shows every slide in order
  *   ("Slide 1" ... "Slide n"), marks the slide she is on ("You are here") and scrolls it into view; NO small picture shows an
  *   answer: a slide with click reveals shows its before-any-click picture (NN-0), as it looks when she arrives with Next;
+ *   v31: a teaching slide that plays by itself (lessons.js `plays`) asks nothing, and its before-click picture is nearly empty, so it
+ *   shows its finished picture; questions, exam answers and sheet answers are never in `plays` and still show NN-0;
  *   pressing a picture opens that slide with nothing revealed yet; "Back to slide i", and Esc, close the grid without moving;
  *   arrow keys do not move the slide while the grid is open; Home goes to slide 1 and End to the last slide;
  *   the grid works in full screen and full screen stays after a jump;
@@ -42,7 +44,7 @@ const INDEX = path.join(ROOT, 'server', 'Index.html');
 const pad = (n) => (n < 10 ? '0' : '') + n;
 const steps = (d) => d.steps || {};
 const J = +Object.keys(steps(D)).map(Number).filter((j) => j > 2 && j < D.n).sort((a, b) => a - b)[0]; // a slide with click reveals, well past slide 2
-const want = (d, j) => 's1_platform/decks/' + d.id + '/' + pad(j) + (steps(d)[j] ? '-0' : '') + '.webp';
+const want = (d, j) => 's1_platform/decks/' + d.id + '/' + pad(j) + (steps(d)[j] && (d.plays || []).indexOf(j) < 0 ? '-0' : '') + '.webp'; // v31: a slide that plays by itself shows its finished picture
 const LOOK = () => {
   const r = (e) => { if (!e) return null; const q = e.getBoundingClientRect(); return { x: q.left, y: q.top, w: q.width, h: q.height, b: q.bottom, rt: q.right }; };
   const vis = (e) => { const q = r(e); return !!q && q.w > 0 && q.h > 0 && q.y >= -1 && q.x >= -1 && q.b <= innerHeight + 1 && q.rt <= innerWidth + 1 && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).display !== 'none' && !e.closest('[hidden]'); };
@@ -173,6 +175,11 @@ const onSlide = (o, k, s0) => !!o && !o.open && o.slideVis && o.count === fmt(L.
     check('slide set ' + d.id + ': ' + d.n + ' small pictures, in order, labelled, slide 1 marked', grid(all[d.id], d, 1), JSON.stringify(all[d.id] && [all[d.id].n, all[d.id].cur]));
     check('slide set ' + d.id + ': no small picture shows an answer (' + Object.keys(steps(d)).length + ' slides with clicks)', noAnswers(all[d.id], d), JSON.stringify(all[d.id] && all[d.id].srcs.filter((s, j) => !String(s).endsWith(want(d, j + 1))).slice(0, 5)));
     check('slide set ' + d.id + ': every small picture exists', [...Array(d.n)].every((x, j) => fs.existsSync(path.join(REPO, want(d, j + 1)))));
+  }
+  for (const d of decks.filter((d) => (d.plays || []).length)) { // v31 control: one question slide showing its finished picture must be caught
+    const q = Object.keys(steps(d)).map(Number).find((j) => d.plays.indexOf(j) < 0), o = { n: d.n, srcs: [...Array(d.n)].map((x, j) => want(d, j + 1)) }, good = noAnswers(o, d);
+    o.srcs[q - 1] = o.srcs[q - 1].replace('-0.webp', '.webp');
+    check('CONTROL slide set ' + d.id + ': a finished picture on question slide ' + q + ' is caught', good && !noAnswers(o, d));
   }
   const CTL = path.join(DESIGN, 'gates', 'g14-control.html');
   fs.writeFileSync(CTL, execSync('git -C "' + ROOT + '" show 6590651c:s1-unit1/server/Index.html', { maxBuffer: 1 << 26 }));
