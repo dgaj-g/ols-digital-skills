@@ -337,6 +337,22 @@ const OPENING_PINS = {
     'place': { must: [/Make it look like your place/i], says: 'the new place at its start' },
     'more': { must: [/What will you do next/i], says: 'the page with the six extra games' }
   },
+  'j2-12': {
+    'pier': { must: [/This is Tuppence/i], says: 'the wheel turning for the first time' },
+    'wheel': { must: [/The number is the seconds/i], says: 'a guest on the wheel with his fun bar' },
+    'throw': { must: [/Throw him off the wheel/i], says: 'Pinch on top of the wheel' },
+    'board': { must: [/When a cat steps on a board/i], says: 'a cat on a purple board' },
+    'boat': { must: [/This boat is far away/i], says: 'a cat on the catapult and a boat far out' },
+    'signs': { must: [/Read what each cat wants/i], says: 'the three signs, with Pinch painting one' },
+    'ghost': { must: [/You are the ghosts/i], says: 'the car at the first ghost door' },
+    'toms': { must: [/Pinch is throwing tomatoes/i], says: 'the Three Toms and a tomato' },
+    'squeeze': { must: [/Each ring shows/i], says: 'a wide page with a high ring' },
+    'scooter': { must: [/Go fast to jump the gaps/i], says: 'Queenie coming up to a gap' },
+    'golden': { must: [/Golden Hat/i], says: 'the wall, the catapult and the hat' },
+    'yours': { must: [/This pier is all yours/i], says: 'the pier before the pupil changes it' },
+    'day': { must: [/You are open/i], says: 'the pier on opening day with two thieves' },
+    'more': { must: [/Pick what to play next/i], says: 'the six games to choose from' }
+  },
   'j1-07': {
     'off': { must: [/It is dark\. There is one switch/i], says: 'the one switch, off' },
     'on': { must: [/You are locked in/i], says: 'the one switch, on' },
