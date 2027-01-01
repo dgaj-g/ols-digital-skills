@@ -150,7 +150,7 @@ const WANT = {
   'hour/game/trailer.js': '8fb3026e1ac7fcc33b56483411a55563fc6b0e98250b66624d246ffdb814a2ce',
   'hour/game/tune.js': '529990b7da94be9e40e940f08fdc7de0ccecc769dffd166ce88a86f2381093e7',
   'hour/game/watch.js': 'd9d3c88e1661b762ddbf1d51fb419ab1102e7ac27d7f78a06d654504bcbb4535',
-  'hour/game/words.js': 'abf01e0230d829c93cf43b463761e1b220eaf4cc0307731c8c8bc0c0ee20a0c1',
+  'hour/game/words.js': 'd41c312aed5dd772a54a2b4b1076e8bf1a2daeff79085ce7cbfabb7fe685df6d',
   'hour/host.js': '32b37dbb3cc0d4153bf462ffe0cf3a85769b455d51cbec6987e17834de59e8a1',
   'hour/lesson.css': '749a2a6f3a5f56a2e594e1a17723f893c4e71df198615fa5952c3df4a719d09a',
   'hour/lesson.js': '1790a74404d3e25a69688bc5d26a3ff4c7e99b9b797350ebde3ecbc5d8c720b0',

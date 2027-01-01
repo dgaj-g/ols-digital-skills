@@ -282,7 +282,7 @@ async function driveToFloor(page, tpl, studioName, gameTitle) {
   });
   await sleep(1500);
   const brief = await ps.evaluate(() => (document.querySelector('.brief-sheet') || {}).textContent || '');
-  check(/teacher brief/i.test(brief) && /Press Night/.test(brief) && /circulating question|which QA check/i.test(brief), 'L5 teacher brief decrypts and renders the run sheet');
+  check(/teacher brief/i.test(brief) && /Press Night/.test(brief) && /Which test are you on\?/i.test(brief), 'L5 teacher brief decrypts and renders the run sheet');
   await ps.screenshot({ path: path.join(OUT, 'sweep-02-brief.png'), fullPage: true });
   await ps.evaluate(() => { const b = document.querySelector('[data-action="brief-back"]'); if (b) b.click(); });
   await sleep(800);
@@ -584,7 +584,8 @@ async function driveToFloor(page, tpl, studioName, gameTitle) {
   const key = soloCopy.solo.split(/[—.]/)[0].trim().slice(0, 24);
   check(!!key && soloIntro.indexOf(key) !== -1,
     'the contracts intro swaps to the SOLO copy content actually carries ("' + key + '…")');
-  check(soloIntro.indexOf(soloCopy.pair.slice(0, 30)) === -1,
+  /* since 1 Jan 2027 the two introductions are the same words, so the line must be there once and not twice */
+  check(soloCopy.pair === soloCopy.solo ? soloIntro.split(soloCopy.pair.slice(0, 30)).length === 2 : soloIntro.indexOf(soloCopy.pair.slice(0, 30)) === -1,
     'and the pair copy is NOT also on screen');
   await pn.evaluate(() => { const b = Array.from(document.querySelectorAll('button')).find(x => /See the contracts/i.test(x.textContent) && x.offsetParent); if (b) b.click(); });
   await sleep(800);

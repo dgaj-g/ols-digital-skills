@@ -13,8 +13,8 @@ const WANT = {
   'hour/game/boxes.js': '1b708dbaef1ecd64141bc0abd4709a28c3715703f9a6cc3c125873128db3415b',
   'hour/game/boxesview.js': '9655199ae5d480a8869adcff2c8a7fa0b9bcf29bd8723a8763f4b0bb7c8abfe7',
   'hour/game/chase.js': 'cec78397faca1496bd171333bad9ed80bdf869383b8c50b0677100333db394db',
-  'hour/game/chaseview.js': '96bcc6ee4d70b38ac17cede16a4c00d04a43b338db51ecbb2f45eb02fce9239a',
-  'hour/game/club.js': 'c3d21a681c3c07dd31bbebd4b28fa312fd13442579471fb9b9dfdbb93c1d738f', /* 27 Dec 2026: 1 time is not "1 times"; design had 626e1cfc */
+  'hour/game/chaseview.js': '05dc844c31bbe87223ce164d3fa89426236247f2e6e31c6b71af41b73205c873',
+  'hour/game/club.js': '87faf879271bd6678e7d412eecae71aa4bf3ef7eadb0c9ce38e3d512cbfcae7a', /* 27 Dec 2026: 1 time is not "1 times"; design had 626e1cfc */
   'hour/game/cutlive.js': '0f4a96be8b1f9c383ce559e98427f95f050dfa3488af009726f1ccfa53a5f3b4',
   'hour/game/duel.js': '480fd3cd4779f17f460ad8a64b097dc73d69c000307b724f1b28d7d7570e0fc6',
   'hour/game/duelview.js': 'a7963543f67e64ea0af117448dee10d20737842babe3993473ac906a4a84ed3b', /* 27 Dec 2026: 1 person is not "1 people"; design had 1cd5a7de */
@@ -31,12 +31,12 @@ const WANT = {
   'hour/game/knightview.js': '737b854cce3f327d3092a4970496fe102ad24ba2bc011269604642f538e5804f',
   'hour/game/lid.js': 'f72e2daa5b157ef6f458b90d04eb63d7da12f413c6a1bcad4f98dbe817165dd8',
   'hour/game/lidview.js': '5030053600649e8d034abc75f65e1c3ff74d20a2a521219af78aa73e851e2e3d', /* 27 Dec 2026: a way back to More to try, the best score is kept, 1 person is not "1 people", and the help after the lid says what each button does; 1 second is not "1 seconds"; design had 2bb6288c */
-  'hour/game/new3.js': 'c7bc0c056351e811335d3c9e8632a070992b83ba71aeca4f8873f0d655e84e24', /* 28 Dec 2026: the help on "I am going again" gives the way she really lost; 27 Dec 2026: a way back to More to try; the person who runs after them is never one of the people who left; design had 1fd0f0ff */
+  'hour/game/new3.js': 'c9097859138f0cc09a5a98ca30f112a76fd5f1d432718b97ddb6dd079cad92d8', /* 28 Dec 2026: the help on "I am going again" gives the way she really lost; 27 Dec 2026: a way back to More to try; the person who runs after them is never one of the people who left; design had 1fd0f0ff */
   'hour/game/own.js': '6365dde6f509dedc160cdcde317f826e4536c332217979a50c237463a77c8b48', /* 27 Dec 2026: the help on an extra said to keep playing after the go had ended; design had 985a211a */
   'hour/game/paper.js': 'e9c1de5ba54611fbf59f137afa3eca951930d72bda3402386cc288b9a0d42b74',
   'hour/game/plates.js': '70b0dfcdc9d215d6ef66afa4cf724fb03b8d1dd24e6fb4b0d7c7546a71e8b0b7',
   'hour/game/platesview.js': '9e9ab25a17ea5ebe0733a0f1e7febd03ffc878d4984780f8a121ef565438aa6b', /* 27 Dec 2026: 1 person is not "1 people"; design had 3510fc5d */
-  'hour/game/play.js': '81300b8b55f1ddafaacbb41e6cf99b3d80f12b1fc143e0ad1797cedcee7f53ab', /* 27 Dec 2026: the game fits its frame again when the size changes; it does not start when one of its files was lost; the person who runs after them is never one of the people who left; 1 member has, not "1 members have"; design had a6961ec6 */
+  'hour/game/play.js': '5d9345b8bf2422b26f3fce1325189a13e87ffc99273dc0a1ddf65093e635a75d', /* 27 Dec 2026: the game fits its frame again when the size changes; it does not start when one of its files was lost; the person who runs after them is never one of the people who left; 1 member has, not "1 members have"; design had a6961ec6 */
   'hour/game/posters.js': '6b59f16c4fb3d12a2dca5a94d3bada90e8223e8e938e0a109229cc2c2201903f',
   'hour/game/shell.js': '16e89a09095c56620cf8447791fd4487452ca79dd054c18cce98300412af2053', /* 28 Dec 2026: the help pointer stays inside the picture when the thing it follows leaves it (ring-gate.js); 28 Dec 2026: the help on "Try again" said she starts close to where she lost, but that half starts again; 27 Dec 2026: the game fits its frame again when the size changes, and two help lines say what the button does, and the help words never cover the job line or a button however crowded the picture is; design had e0d49316 */
   'hour/game/stage.js': 'a8133156e03be1265fb8d01b6633c2269ea5cb33683ba1399a02f5456ff6b959',

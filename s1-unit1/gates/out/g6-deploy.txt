@@ -1,6 +1,6 @@
-G6 deploy log + token · 2026-12-31T21:51:06.103Z
+G6 deploy log + token · 2027-01-01T04:48:18.720Z
 PASS DEPLOY_LOG rows, served token, Code.gs header and the live /exec token agree
-INFO newest row: | 31 Dec 2026 21:42 | 29 | c6f181ec1f-b3e1d401 | v29 S1 Unit 1 c6f181ec1f-b3e1d401 | A slide can play right through by itself, with Pause, Play and Play from th
+INFO newest row: | 1 Jan 2027 04:47 | 31 | 0872318e59-6828d927 | v31 S1 Unit 1 0872318e59-6828d927 | Computer hardware is now 49 slides that explain by moving (it was 87). Each 
 PASS CONTROL newest row names another build: fails
 PASS CONTROL seen token from another build: fails
 GREEN · 3 pass · 0 fail

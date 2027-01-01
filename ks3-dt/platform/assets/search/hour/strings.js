@@ -45,7 +45,7 @@
     quizDone: ['Read why your answer is right.', 'Click {next}.'],
     name: ['Click in the box.', 'Type a name for the lamb.', 'Click {next}.'],
     free: ['Pick a card. Read its goal under the cards.', 'Type a for loop in the box. Click Run.', 'Click Finish when you want to stop.'],
-    warn: ['Read the orange line under the box. It says what is wrong.'],
+    warn: ['Read the orange line. It says what is wrong.'],
     done: ['Read the line under the box.', 'Click {next}.'],
     talk: ['Read what {who} says.', 'Click {next}.'],
     read: ['Read the words on the right.', 'Click {next}.'],

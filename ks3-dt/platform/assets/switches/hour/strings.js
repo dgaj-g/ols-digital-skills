@@ -167,7 +167,7 @@
     big: {
       job: 'Click the row of lamps that makes the bigger number.', count: 'Round {i} of 10',
       right: 'Right. {a} is bigger than {b}.', wrong: 'No. {a} is bigger than {b}.', nextR: 'Next round', seeScore: 'See my score', jobNext: 'Read the line under the lamps. Then click {b}.', helpNext: ['Read the line under the lamps.', 'Click {b}.'],
-      help: ['Find the first lamp that is on in each row.', 'The one further left wins.', 'Both the same? Look at the next lamp that is on.'],
+      help: ['Find the first lamp that is on in each row.', 'The one further left wins.', 'Both the same? Look at the next lit lamp.'],
       jobDone: 'Read your score. Then play again or go back.', end: 'You got {n} of 10 right.', best: 'Your best is {n} of 10.', again: 'Play again', helpDone: ['Click Play again to beat your score.', 'Or click Back to the list.']
     },
     name: {

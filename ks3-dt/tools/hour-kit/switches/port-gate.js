@@ -12,7 +12,7 @@ const WANT = {
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
   'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
-  'hour/strings.js': 'c58989b0592a6a5fcc754de07eb7d32fbbd501dbbda0af1b6fa8a3131a03769b' /* 28 Dec 2026 (before: 2cc7d313): the line about the minutes left also reads right for 1 */
+  'hour/strings.js': '1a0fb2a049e8f0eb3278ecae849cbfc9e815fe3fff2bc7a5961560e4e784fb2f' /* 28 Dec 2026 (before: 2cc7d313): the line about the minutes left also reads right for 1 */
 };
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 let bad = [];

@@ -12,7 +12,7 @@
    ],
    "captions": "High scores · Match score · Step count",
    "says": "the arcade, the GAA scoreboard and Lesson 2’s trackers",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "chunkHash": "40901be86a14",
    "px": "1440x530"
   },
@@ -26,7 +26,7 @@
    "ring": null,
    "inset": null,
    "says": "the named box with its value arriving, from the film itself",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "px": "1440x768"
   },
   "rung1": {
@@ -52,7 +52,7 @@
    "contentAnchor": "Your rig is your scoreboard program. Save it to your Google Drive. The Rally game comes next.",
    "cardText": "REGISTER YOUR RIG · Register your rig · Your rig is your scoreboard program. Save it to your Google Drive. The Rally game comes next. · Show me how · ⬇️ · Download · Press Download in MakeCode. You get scoreboard.hex. · 🗄️ · Open your Drive · drive.google.com → School → DT Work · 🏁 · Save it · Drag scoreboard.hex from Downloads into DT Work. · Check my Drive",
    "says": "the Register Your Rig check-in card",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "crop": null,
    "chunkHash": "fb73f2aa9bbd",
    "px": "1332x1214"
@@ -66,7 +66,7 @@
    "contentAnchor": "Referee: this is the player's screen. Start when ready.",
    "cardText": "GO 1 OF 2 · 5 · Referee: this is the player's screen. Start when ready. · Start the 5 seconds",
    "says": "the Rally timer before it is started — whose screen it is, and the start button",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "crop": null,
    "chunkHash": "66238bc5f4aa",
    "px": "1292x518"
@@ -80,7 +80,7 @@
    "contentAnchor": "Click one button in each row. Then click Send & finish.",
    "cardText": "How did it go? · I can create a variable and change its value. · ✓ I can · ≈ Getting there · ✗ Not yet · I can check the score is right over several rounds. · ✓ I can · ≈ Getting there · ✗ Not yet · I can explain my score variable in my own words. · ✓ I can · ≈ Getting there · ✗ Not yet · I can say how forever loops differ from events. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Click one button in each row. Then clic",
    "says": "the top of the compulsory How did it go? screen: its heading and the first rating row, untouched",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "crop": {
     "to": ".se-row .se-chips",
     "keepFrac": 0.196,

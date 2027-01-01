@@ -132,7 +132,7 @@ async function toEnd(fr) { for (let k = 0; k < 80 && (await info(fr)).scr !== 'e
     must(await chunkNow(page) === 'hour-first', 'it opens on the hour page, before the Do-Now');
     let fr = await frameOf(page); await look(page);
     const words = () => fr.evaluate(() => document.getElementById('stage').textContent), hook = async () => (await st(fr)).m.hook;
-    must((await info(fr)).scr === 'hook' && /Conor plays Maeve's voice to an AI app/.test(await words()) && /How long dare you let it listen/.test(await words()), 'the first screen is the voice clip game');
+    must((await info(fr)).scr === 'hook' && /Conor plays Maeve's voice to an AI app/.test(await words()) && /How long is safe\?/.test(await words()), 'the first screen is the voice clip game');
     /* the game three ways: too soon, bar full, in the window */
     await act(page, fr, '[data-act="play"]'); await sleep(250); await look(page); await act(page, fr, '[data-act="stop"]'); await sleep(250);
     must((await hook()).g === 2 && /Too soon/.test(await words()), 'stopped at once: Too soon, go closer');
