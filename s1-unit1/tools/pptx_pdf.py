@@ -38,7 +38,7 @@ assert not os.path.exists(out), f'already there: {out}'
 subprocess.run(['open', '-g', '-a', 'Microsoft PowerPoint', src], check=True)
 subprocess.run(['osascript', '-', os.path.basename(src), tmp], input=SCRIPT, text=True, check=True)
 if out.endswith('.mp4'):  # PowerPoint goes on writing the film after the command returns; it is whole when it can be read
-    end = time.time() + 540; whole = False
+    end = time.time() + 1800; whole = False
     while not whole and time.time() < end:
         time.sleep(2); whole = os.path.exists(tmp) and subprocess.run(['ffprobe', '-v', 'error', tmp], capture_output=True).returncode == 0
     subprocess.run(['osascript', '-e', f'tell application "Microsoft PowerPoint" to close presentation "{os.path.basename(src)}" saving no'], check=True)

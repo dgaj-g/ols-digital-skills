@@ -1,4 +1,4 @@
-G2 render coverage + sit on the harness · 2027-01-01T04:26:06.313Z
+G2 render coverage + sit on the harness · 2027-01-01T13:21:16.161Z
 PASS class made
 PASS Digital Data opened for the class (a new class starts locked, DECISIONS §16)
 PASS sit run PASS (7 s)
@@ -51,7 +51,7 @@ PASS DATABASES PHONE 390x844 · MARKS# hash matches node
 INFO DATABASES PHONE 390x844 · round 1 · 24 of 114 marks · MARKS# 2a52f0db · 40 sit checks passed
 PASS spreadsheets opened for the class
 PASS SPREADSHEETS the sit played Spreadsheet applications
-PASS SPREADSHEETS · sit run PASS (7 s)
+PASS SPREADSHEETS · sit run PASS (6 s)
 PASS SPREADSHEETS · no console errors or failed requests
 PASS SPREADSHEETS · page marks = judge marks on all 72 questions
 PASS SPREADSHEETS · total line
@@ -88,14 +88,28 @@ PASS NETWORKS · page marks = judge marks on all 67 questions
 PASS NETWORKS · total line
 PASS NETWORKS · MARKS# hash matches node
 INFO NETWORKS · round 1 · 37 of 144 marks · MARKS# a0aaa44a · 40 sit checks passed
-PASS NETWORKS PHONE 390x844 · sit run PASS (7 s)
+PASS NETWORKS PHONE 390x844 · sit run PASS (6 s)
 PASS NETWORKS PHONE 390x844 · no console errors or failed requests
 PASS NETWORKS PHONE 390x844 · page marks = judge marks on all 67 questions
 PASS NETWORKS PHONE 390x844 · total line
 PASS NETWORKS PHONE 390x844 · MARKS# hash matches node
 INFO NETWORKS PHONE 390x844 · round 1 · 37 of 144 marks · MARKS# a0aaa44a · 40 sit checks passed
+PASS cyberspace opened for the class
+PASS CYBERSPACE the sit played Cyberspace, network security and data transfer
+PASS CYBERSPACE · sit run PASS (6 s)
+PASS CYBERSPACE · no console errors or failed requests
+PASS CYBERSPACE · page marks = judge marks on all 66 questions
+PASS CYBERSPACE · total line
+PASS CYBERSPACE · MARKS# hash matches node
+INFO CYBERSPACE · round 1 · 43 of 154 marks · MARKS# 7175f431 · 40 sit checks passed
+PASS CYBERSPACE PHONE 390x844 · sit run PASS (6 s)
+PASS CYBERSPACE PHONE 390x844 · no console errors or failed requests
+PASS CYBERSPACE PHONE 390x844 · page marks = judge marks on all 66 questions
+PASS CYBERSPACE PHONE 390x844 · total line
+PASS CYBERSPACE PHONE 390x844 · MARKS# hash matches node
+INFO CYBERSPACE PHONE 390x844 · round 1 · 43 of 154 marks · MARKS# 7175f431 · 40 sit checks passed
 PASS CONTROL formula boxes in serif: sit reports the formula-box check failing
 PASS CONTROL formula hint hidden: sit reports the hint check failing
 PASS CONTROL a 1400 px grid table on a phone: sit reports layout failures on the figure
 INFO v7 controls: 26 serif-box fails, 17 hidden-hint fails, 86 grid layout fails
-GREEN · 86 pass · 0 fail
+GREEN · 98 pass · 0 fail

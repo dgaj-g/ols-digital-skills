@@ -144,7 +144,7 @@ async function clickTab(page, name) { await page.evaluate((n) => [...document.qu
     const h1 = () => page.evaluate(() => (document.querySelector('h1') || {}).innerText || '');
     const pk = await page.evaluate(() => { const q = document.getElementById('tq'); return q ? [...q.options].map((o) => o.value + '=' + o.text).join('|') : null; });
     let h1t = await h1();
-    check('Tracker: a Topic picker lists the six topics (v25); the heading names Digital data', pk === 'digital-data=Digital data|software=Software|databases=Database applications|spreadsheets=Spreadsheet applications|hardware=Computer hardware|networks=Network technologies' && /· Digital data ·/.test(h1t) && !/Software/.test(h1t), pk + ' · ' + h1t);
+    check('Tracker: a Topic picker lists the seven topics (v32); the heading names Digital data', pk === 'digital-data=Digital data|software=Software|databases=Database applications|spreadsheets=Spreadsheet applications|hardware=Computer hardware|networks=Network technologies|cyberspace=Cyberspace, network security and data transfer' && /· Digital data ·/.test(h1t) && !/Software/.test(h1t), pk + ' · ' + h1t);
     await page.select('#tq', 'software'); await page.waitForFunction(() => /· Software ·/.test((document.querySelector('h1') || {}).innerText || ''), { timeout: 10000 }).catch(() => {});
     h1t = await h1();
     const swRows = await trackerRows(page);

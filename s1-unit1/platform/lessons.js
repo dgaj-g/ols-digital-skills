@@ -4,7 +4,7 @@
  * The same object is inlined into the page and put at the top of Code.gs, so the server checks every id against it.
  * An activity id is never reused for another activity: the scores are kept under it.
  * v13 (11 Nov 2026), HIS RULING: only the activity sets made with him for the new course are listed (Software HQ, Databases HQ,
- * Spreadsheets HQ; Digital Data HQ added 19 Nov 2026, v21; Computer Hardware HQ added 28 Dec 2026, v24; Network Technologies HQ added 29 Dec 2026, v25). A new topic's HQ set is added here when he has it made. The older activities were taken off; their ids
+ * Spreadsheets HQ; Digital Data HQ added 19 Nov 2026, v21; Computer Hardware HQ added 28 Dec 2026, v24; Network Technologies HQ added 29 Dec 2026, v25; Cyberspace HQ added 1 Jan 2027, v32). A new topic's HQ set is added here when he has it made. The older activities were taken off; their ids
  * are RETIRED and must never be given to a new activity, because pupils' old scores are still kept under them:
  * dh1-dh6 ns1-ns4 sw6 db6-db11 hw1 nt1-nt5 cy1-cy4 cl1-cl2 et1-et2 lg1-lg3 ap1-ap4 em1-em3. */
 var S1L = {
@@ -115,13 +115,20 @@ var S1L = {
         "Good and bad points of a network for an organisation"
       ] },
     { id: "cyberspace", spec: "1.7", title: "Cyberspace, network security and data transfer",
-      decks: [],
-      acts: [],
+      decks: [{ id: "cy", title: "Cyberspace and network security", n: 43, steps: {"2": 5, "3": 1, "4": 4, "5": 4, "6": 5, "7": 5, "8": 5, "9": 4, "10": 5, "11": 6, "12": 10, "13": 7, "14": 15, "15": 5, "16": 5, "17": 5, "18": 5, "19": 5, "20": 6, "21": 6, "22": 11, "23": 12, "24": 5, "25": 6, "26": 5, "27": 5, "28": 5, "29": 5, "30": 8, "31": 11, "32": 17, "33": 5, "34": 5, "35": 5, "36": 6, "37": 6, "38": 7, "39": 6, "40": 9, "41": 24}, moves: [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41], plays: [2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 16, 17, 18, 19, 24, 25, 26, 27, 28, 33, 34, 35, 36, 39] }],
+      acts: [
+        { id: "cs1", title: "Prove It", path: "cyberspace_hq/activity1.html", scored: true },
+        { id: "cs2", title: "Outbreak", path: "cyberspace_hq/activity2.html", scored: true },
+        { id: "cs3", title: "Staff Keys", path: "cyberspace_hq/activity3.html", scored: true },
+        { id: "cs4", title: "Scramble", path: "cyberspace_hq/activity4.html", scored: true },
+        { id: "cs5", title: "Address Bar", path: "cyberspace_hq/activity5.html", scored: true }
+      ],
       parts: [
-        "Cybercrime and its threats, such as hacking, phishing and denial of service",
-        "Malware: virus, Trojan horse, worm, key logger and spyware",
-        "Protecting data: encryption, passwords, access levels, backup and firewalls",
-        "Protocols: FTP, HTTP and HTTPS"
+        "Types of cyber crime",
+        "Malware",
+        "Passwords, levels of access, encryption, backup and firewalls",
+        "Protocols: FTP, HTTP and HTTPS",
+        "Finding what I need in the notes booklet"
       ] },
     { id: "cloud", spec: "1.8", title: "Cloud computing",
       decks: [],

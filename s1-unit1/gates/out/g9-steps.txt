@@ -1,5 +1,5 @@
-G9 slide click steps — 2027-01-01T04:24:19.231Z
-GREEN 35 pass, 0 fail
+G9 slide click steps — 2027-01-01T13:20:03.481Z
+GREEN 40 pass, 0 fail
 
 PASS dd: the source deck has 93 shown slides
 PASS dd: the steps in lessons.js equal the click animations in the source deck (79 slides)
@@ -37,7 +37,13 @@ PASS nw: the moving slides in lessons.js are the moving slides in the source dec
 PASS nw: the picture folder holds exactly the 333 pictures
 PASS nw: every click shows something new, nothing else on the slide moves between clicks, all states the same size
 INFO nw smallest click change: 75124 pixels
-INFO slides with clicks: 297, clicks: 1022, pictures shown in all: 1422
+PASS cy: the source deck has 43 shown slides
+PASS cy: the steps in lessons.js equal the click animations in the source deck (40 slides)
+PASS cy: the moving slides in lessons.js are the moving slides in the source deck
+PASS cy: the picture folder holds exactly the 319 pictures
+PASS cy: every click shows something new, nothing else on the slide moves between clicks, all states the same size
+INFO cy smallest click change: 33733 pixels
+INFO slides with clicks: 337, clicks: 1298, pictures shown in all: 1741
 PASS CONTROL a steps map with slide 10 removed is caught
 PASS CONTROL a folder with 10-1.webp missing is caught
 PASS CONTROL a stray step picture (01-0.webp) is caught
