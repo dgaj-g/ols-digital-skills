@@ -7451,12 +7451,11 @@ var DECKS = {
       "sub": "See you in a fortnight.",
       "bullets": [
        "Hold down the small black button on the **back** of the micro:bit for about 5 seconds. The red light fades.",
-       "If the cable is still in, the light may blink slowly. That is normal.",
        "Unplug the cable. Hand back the micro:bit and the cable.",
        "Sign out. If you do not, the next person here can see your work.",
        "Next lesson, a game is broken, and you are the detective who finds out why."
       ],
-      "notes": "WHEN: pupils have finished How did it go? This lesson has no packing up screen, so this slide and your voice are the only place they hear it.\n\nSAY: read each line, and wait for the class to do it before you read the next one.\n\nDO: count the micro:bits and the cables back in.\n\nALSO SAY: in Lesson 4, a company called OLS GAMES has made a game called Shark Attack, and it does not work properly. You read its code and find out why."
+      "notes": "WHEN: pupils have finished How did it go? This lesson has no packing up screen, so this slide and your voice are the only place they hear it.\n\nSAY: read each line, and wait for the class to do it before you read the next one.\n\nDO: count the micro:bits and the cables back in.\n\nIF SOMEBODY ASKS: the light may blink slowly while the cable is still in. That is normal.\n\nALSO SAY: in Lesson 4, a company called OLS GAMES has made a game called Shark Attack, and it does not work properly. You read its code and find out why."
      }
     ]
    }
@@ -10653,11 +10652,10 @@ var DECKS = {
       "bullets": [
        "Close the Scratch tab. Your fixed game is safe if it is in your Drive.",
        "Sign out. If you do not, the next person here can see your work.",
-       "Push in your chair, and leave the desk tidy.",
        "The **Jellyfish Job** stays open all week, if you want to add some danger to the game.",
        "Next lesson, OLS GAMES asks you to build a game of your own."
       ],
-      "notes": "WHEN: pupils have finished How did it go?\n\nSAY: read each line, and wait for the class to do it before you read the next one.\n\nASK: what is a bug? The answer is a mistake in a program. ASK: what are the two halves of a case log? The answer is what was wrong, and what you changed.\n\nALSO SAY: in Lesson 5, you stop fixing other people's games. You start to make your own."
+      "notes": "WHEN: pupils have finished How did it go?\n\nSAY: read each line, and wait for the class to do it before you read the next one.\n\nALSO SAY: push in your chair, and leave the desk tidy.\n\nASK: what is a bug? The answer is a mistake in a program. ASK: what are the two halves of a case log? The answer is what was wrong, and what you changed.\n\nALSO SAY: in Lesson 5, you stop fixing other people's games. You start to make your own."
      }
     ]
    }
@@ -16582,7 +16580,7 @@ var DECKS = {
        "Push in your chair, and leave the desk tidy.",
        "Today you took a computer apart and worked out what every part does."
       ],
-      "notes": "WHEN: pupils have finished How did it go?\n\nSAY: read the first two lines, and wait for the class to do them.\n\nASK: which part keeps your files when the power is off? The answer is the storage drive. ASK: which part does all the thinking? The answer is the processor. ASK: what tells all the parts what to do? The answer is the operating system. On these PCs, that is Windows.\n\nTHEN SAY: read the last line. See you next time."
+      "notes": "WHEN: pupils have finished How did it go?\n\nSAY: read the first two lines, and wait for the class to do them.\n\nASK: you shut the computer down. Which part still has your work in it? The answer is the storage drive. ASK: which part does all the thinking? The answer is the processor. ASK: what tells all the parts what to do? The answer is the operating system. On these PCs, that is Windows.\n\nTHEN SAY: read the last line. See you next time."
      }
     ]
    }
