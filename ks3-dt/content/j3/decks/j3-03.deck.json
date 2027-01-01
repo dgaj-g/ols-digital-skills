@@ -25,59 +25,199 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Lesson 3 · Playlist Engine",
-     "sub": "One name. A whole set of things. — J3 · Lesson 3 of 17",
-     "notes": "WHERE THE CLASS IS: coming in, logging in, opening the class link from Google Classroom. The lesson opens on the Do-Now — questions from the last two lessons that mark themselves as each pupil answers them. Nothing in it is graded and nothing about it is shown to the class.\n\nSAY: \"Log in, open the class link, and work through the warm-up on your own screen. When it hands you over to today's first card, stop and look up.\"\n\nWHY: it is revision, and it gives you a settled room to take the register in.\n\nWHEN TO MOVE: when most of the room is on today's first card, stop everybody, eyes front, and go on."
+     "sub": "One name that holds many things.",
+     "notes": "WHEN: pupils are logged in and working through the warm-up questions. When the screen gets to the card with the button called Start the film, they stop there. These opening slides take about seven minutes.\n\nDO: ask everybody to take their hands off the mouse and look at the board.\n\nSAY: last lesson your programs kept one thing in each box. One box held the name of a theatre. Today one name holds many things. By the end of the hour you will have written a program that looks after a list of songs."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "In this lesson you will…",
-     "bullets": [
-      "Keep a whole set of things under one name.",
-      "Take one out, count them, add one on the end, and put them in order.",
-      "Say what a line of Python is going to print BEFORE it runs.",
-      "Write the program that runs a playlist, from nothing."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a list?",
+         "A **list** is one name in Python that holds many things, in order."
+        ],
+        [
+         "Why do we need it?",
+         "Fifty songs would need fifty boxes with fifty names. One list does it all."
+        ],
+        [
+         "What will you make?",
+         "A **playlist engine**. It is a program that looks after a list of songs."
+        ],
+        [
+         "Does it play music?",
+         "No. It works with the **titles** of songs. You do not need headphones."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY these as written. The third one is the odd one out and it is deliberate: predicting is a skill in its own right, and the Match is fifteen minutes of practising it.\n\nWHY IT MATTERS: up to now one name has held one thing. Today one name holds twenty. Almost everything they will ever write afterwards depends on that.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: read each row aloud.\n\nASK: who has a playlist on a phone? What can you do to it? Good answers are add a song, take a song out, put the songs in order, and shuffle them.\n\nTHEN SAY: somebody had to write the program that does all of that. Today you write a small one. It adds a song, takes one out, picks one by chance and puts them in order.\n\nALSO SAY: no music plays today. Every class asks, so now you know."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "The one new idea today",
-     "bullets": [
-      "A name can hold a whole set of things at once, in order.",
-      "The places are numbered, and the numbering starts at 0.",
-      "You can take one out, count them, add one on, and sort them.",
-      "Everything else about writing Python is what you already do."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "A list is a row of boxes with one name",
+     "sub": "This is a picture from the first film. The list holds three song titles.",
+     "show": [
+      {
+       "labels": "open-rack",
+       "up": [
+        [
+         "One box for each title",
+         "Each box holds one song title.",
+         "boxes"
+        ]
+       ],
+       "down": [
+        [
+         "One name for the whole row",
+         "This list is called playlist.",
+         "label"
+        ],
+        [
+         "Each box has a number",
+         "The numbers start at **0**, not at 1.",
+         "nums"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY it as written. The 0 is worth saying twice — it is the single thing this hour goes wrong on, and the film spends a whole part on it.\n\nDO NOT call it a list yet if you can help it. The film builds the picture first — a rack of numbered boxes — and the word lands better after the picture.\n\nWHEN TO MOVE: straight on."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nDO: ask three pupils to stand in a row at the front. Say that the row has one name, and the name is playlist. Point to the first pupil and say \"zero\". Point to the second and say \"one\". Point to the third and say \"two\".\n\nASK: what number is the last pupil in the row? The answer is 2. How many pupils are there? The answer is 3.\n\nTHEN SAY: that is the strangest thing about a list. Python starts counting at 0. So the last number is always one less than the number of things. Thank you, sit down."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "How the hour is laid out",
-     "bullets": [
-      "A short film, then straight into the Match against a partner.",
-      "A second short film, then three builds.",
-      "Then twelve minutes writing the playlist engine — no pieces, you type it.",
-      "Two short screens at the end."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "How Python writes a list",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "[ ]",
+         "Square brackets go around the whole list. They are beside the P key."
+        ],
+        [
+         "\" \"",
+         "Speech marks go around each title, as they did last lesson."
+        ],
+        [
+         ",",
+         "A comma goes between one title and the next."
+        ],
+        [
+         "playlist.append( )",
+         "The word after the dot is a job for the list to do."
+        ]
+       ]
+      },
+      {
+       "bar": "Example: playlist = [\"Opening Night\", \"Curtain Up\"]"
+      }
      ],
-     "notes": "SAY it as written. The Match coming early is unusual and worth flagging, because a room that expects to build first will be thrown by it.\n\nWHY THE MATCH IS EARLY: it is fifteen minutes of reading Python closely, against somebody. Everything they build afterwards is easier for having done it.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: read each row aloud. Then point to the example at the bottom and ask the class to find each mark in it.\n\nASK: how many titles are in the example? The answer is two. How many commas are between the titles? The answer is one.\n\nTHEN SAY: you do not need to remember what each job does. The films show you them one at a time. Append means add to the end.\n\nWATCH OUT FOR: round brackets and square brackets mix pupils up. Square brackets hold the list. Round brackets come after a job."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "Two things before we start",
-     "bullets": [
-      "No music plays today. Nothing here makes a sound.",
-      "The playlist is a set of song names in a program — that is all.",
-      "In the Match you are guessing what Python will print, not racing.",
-      "Getting one wrong costs you nothing. There is no penalty anywhere in it."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 240,
+       "rows": [
+        [
+         "1. The first film",
+         "It shows you what a list is. It has no sound."
+        ],
+        [
+         "2. The Match",
+         "Say what some code will print. Play against a classmate."
+        ],
+        [
+         "3. The second film",
+         "It shows you how to take a song out and sort a list."
+        ],
+        [
+         "4. Three builds",
+         "Run a program, put one in order, then fill one in."
+        ],
+        [
+         "5. Your engine",
+         "Type your own program, with your own five songs."
+        ],
+        [
+         "6. The last screens",
+         "Two short tasks. Then say how the lesson went."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY the first two now, before anybody asks. Every class asks whether real music plays, and the answer landing early saves you three interruptions later.\n\nSAY: \"The Match is not a race. You are working out what a line of Python is going to print, and you get as long as you need.\"\n\nWHEN TO MOVE: on to the film slide, then let them go."
+     "notes": "SAY: read the six steps aloud. Everybody does all six, and they come in this order.\n\nTHEN SAY: step 5 is the big one. The steps before it teach you everything you need for it.\n\nASK: what will you need to have ready for step 5? The answer is five song titles. Start thinking about yours now. They must be titles you would be happy for a teacher to read."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "sub": "This is the screen for Build 2, which comes later in the lesson.",
+     "show": [
+      {
+       "beside": "open-screen",
+       "share": 0.58,
+       "with": [
+        [
+         "Stuck? Show me",
+         "This button shows you the next thing to do.",
+         "help"
+        ],
+        [
+         "Your job now",
+         "It is the line at the top. Read it first on every screen."
+        ],
+        [
+         "What to build",
+         "This says what your program has to do.",
+         "goal"
+        ],
+        [
+         "Your program",
+         "Your lines of code go here. You run or check them below it.",
+         "prog"
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each thing first. Then read its label aloud. The line called Your job now is at the top left of the picture.\n\nSAY: every screen today has a line at the top that starts with the words \"Your job now\". If you do not know what to do, read that line first.\n\nTHEN SAY: if you still do not know, click the green button called Stuck? Show me. It costs you nothing."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "It says NOT YET",
+         "Read the message. It tells you which part to look at."
+        ],
+        [
+         "A red or odd message",
+         "Look for a missing bracket, comma or speech mark."
+        ],
+        [
+         "It cannot find a title",
+         "Type the title in the same way each time. Capitals count."
+        ],
+        [
+         "You do not know what to do",
+         "Read Your job now. Then click **Stuck? Show me**."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read each row aloud. These four things happen to nearly everybody who writes code.\n\nASK: I have a list with \"Yellow\" in it, with a capital Y. I ask Python to take out \"yellow\", with a small y. Will it find it? The answer is no. Python thinks they are two different titles.\n\nDO: tell pupils to click the button called Start the film when the warm-up is finished.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -85,18 +225,32 @@
    "id": "filma",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "The first film — on your own screen",
-     "bullets": [
-      "It plays on your own computer, not on the board.",
-      "No sound, so every word you need is written on the screen.",
-      "Four parts, and the buttons underneath jump to any part.",
-      "Just under four minutes."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The first film: a list is a row of boxes",
+     "sub": "It lasts nearly four minutes. Watch it on your own screen.",
+     "show": [
+      {
+       "beside": "open-film",
+       "share": 0.52,
+       "with": [
+        [
+         "There is no sound",
+         "Your computer is not broken. The words are on the screen, so read them."
+        ],
+        [
+         "Four parts",
+         "Each button under the film jumps to one part. Use them to see a part again."
+        ],
+        [
+         "When it ends",
+         "Click this button. Then you go on to the Match.",
+         "done"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to start the first film on their own machines.\n\nSAY: \"The film is on your screen, not mine. It has no sound at all. It is just under four minutes long, in four parts, and the buttons underneath take you back to any of them.\"\n\nWHAT THEY WILL SEE: a player with four buttons under it, named \"One box, then a rack of them\", \"Counting starts at 0\", \"How many things are in the list?\" and \"Adding one on the end\". A pupil can jump to any part while she is on this screen.\n\nDO NOT play it on the board — it is written to be read at each pupil's own pace.\n\nWHILE IT RUNS: walk the room and check everybody is on it. You will want the room together for the next slide.\n\nWHEN TO MOVE: when most of the room is past it. Pull the stragglers up — the Match needs everybody at once.",
-     "shot": "film"
+     "notes": "SAY: read the three boxes aloud. Then let pupils watch the film on their own screens.\n\nSAY: the second part matters most. It is called Counting starts at 0. If it does not make sense the first time, click its button and watch it again.\n\nWATCH OUT FOR: pupils who click Done watching after a few seconds. The Match asks about what is in this film."
     }
    ]
   },
@@ -104,60 +258,102 @@
    "id": "match",
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "STOP — eyes front · The Match",
-     "bullets": [
-      "You are about to be given a partner. The website chooses.",
-      "You are not told who they are, and they are not told who you are.",
-      "You each get a call sign — Director 3, Editor 5 — and that is what you are.",
-      "Six rounds. You both say what a line of Python will print.",
-      "You both commit first, THEN you see each other's. Nobody copies."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The Match: say what the code will print",
+     "sub": "You play against somebody in this room. There are six rounds.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "What do you do?",
+         "Read a short program. Choose what you think it will print."
+        ],
+        [
+         "What happens then?",
+         "The code really runs. You both see what it printed."
+        ],
+        [
+         "How do you win?",
+         "Only four rounds have marks. Only you see how many you got right."
+        ],
+        [
+         "What are rounds 5 and 6?",
+         "They say **GUESS ROUND**. Nobody has taught you those yet, so just guess."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: first film finished, eyes front, everybody together. THIS SLIDE IS THE ONE TO SLOW DOWN ON, especially the first time you run a paired activity.\n\nSAY: \"In a moment the website pairs you with somebody else in this room. You do not choose and I do not choose — it pairs whoever is ready at the same time.\"\n\nTHEN SAY: \"You are not told who your partner is and they are not told who you are. You get a call sign instead — Director 3, Editor 5, and so on. The screen tells you yours.\"\n\nTHEN SAY, and this is the part that makes it work: \"You will both see the same line of Python. You each say what you think it prints. Neither of you sees the other's answer until you have BOTH said yours. So there is no point waiting to see what they put.\"\n\nTHEN SAY: \"Then the line actually runs, and you both find out.\"\n\nONE ROUND HAS NO OPTIONS: on round 2 neither pupil is given answers to choose from — they type what they think it prints. Say so; a pupil who expects buttons and gets a typing box wastes half a minute working it out.\n\nTHE LAST TWO ROUNDS ARE MEANT TO BE GOT WRONG. Rounds 5 and 6 are on a loop and on sort, and nothing has taught either. Each one puts a GUESS ROUND banner up before it starts, saying nobody has taught this yet and there are no points either way. Expect a room full of wrong answers there and say beforehand that this is the design, not a test — round 6 in particular catches nearly everybody, and the second film explains it straight afterwards.\n\nIF THE CLASS IS AN ODD NUMBER: the website holds the last three and puts them in one group of three. You do not have to do anything.\n\nIF SOMEBODY IS STILL WAITING: they are not stuck, and they do not need you. A cartoon theatre critic called Margo keeps them company, and after a short wait the screen itself offers \"Play the computer\" — that pupil then plays all six rounds on their own screen and keeps the badge. Nothing here needs a teacher to release it, which is what makes it safe on a cover day.\n\nWHEN TO MOVE: next slide, then send them in."
+     "notes": "WHEN: when most pupils have finished the first film.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read the four rows aloud.\n\nASK: I have a list called pets, with a cat, a dog and a fish in it, in that order. What number is the cat? The answer is 0. What number is the fish? The answer is 2.\n\nTHEN SAY: that is the kind of thinking the Match needs. Say what you think the code will do. Then watch it run and see if you were right. Being wrong is fine, because you find out why straight away."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "While you wait",
-     "shot": "wait",
-     "size": 15,
-     "bullets": [
-      "You might have to wait for somebody to play against. Nothing is wrong: stay on this screen.",
-      "While you wait, a cartoon theatre critic called Margo keeps you company.",
-      "The moment somebody is ready, the screen changes by itself.",
-      "If you have waited a long time, the screen offers you a button marked Play the computer. Press it and you play all six rounds on your own."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "What a round looks like",
+     "sub": "This is round 1. Please do not call out an answer.",
+     "show": [
+      {
+       "beside": "open-round",
+       "share": 0.5,
+       "with": [
+        [
+         "The six rounds",
+         "The yellow circle is the round you are in.",
+         "strip"
+        ],
+        [
+         "The program",
+         "Read it slowly, one line at a time.",
+         "code"
+        ],
+        [
+         "The answers",
+         "Click the one you think it will print. In round 2, you type it.",
+         "answers"
+        ],
+        [
+         "Lock in my prediction",
+         "A prediction is what you think will happen. Click this to send it.",
+         "lock"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils finish the film at different times, so they reach the Match at different times — the first ones through will wait.\n\nSAY it with the picture up: \"If you get this screen, you are in the queue and nothing is wrong. The website matches whoever is ready at the same time. Margo is there to keep you company.\"\n\nWHAT THEY WILL SEE: the picture is the waiting card, with Margo on it. She mostly talks to herself and is not a real chatbot, though she has one line for anything a pupil types at her — and she vanishes the moment an opponent arrives.\n\nIF SOMEBODY IS STILL WAITING: they do not need you. After a longer wait the screen itself offers \"Play the computer\", which runs all six rounds on that pupil's own screen, badge included. Nothing on this screen needs a teacher to release it.\n\nWHEN TO MOVE: next slide."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: after you click Lock in my prediction, you cannot change it. If the other player is still thinking, you wait for a few seconds. Then the code runs, and both of you see what it printed.\n\nWATCH OUT FOR: this is the real first question. Do not ask the class for the answer, and do not say it."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "You have an opponent",
-     "shot": "matched",
-     "size": 15,
-     "bullets": [
-      "This card appears the moment the website has found you somebody to play against.",
-      "The screen tells you your opponent's call sign. It also tells you what you are called on their screen.",
-      "Real names stay secret — theirs and yours — until the Match ends.",
-      "Press Start the Match. You both see the same code at the same moment."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "While you wait for somebody to play",
+     "sub": "You may see this screen first. It changes by itself.",
+     "show": [
+      {
+       "beside": "wait",
+       "share": 0.5,
+       "with": [
+        [
+         "You are not stuck",
+         "The website is looking for a classmate who is ready too."
+        ],
+        [
+         "This is Margo",
+         "She is a cartoon. She talks to you while you wait.",
+         "margo"
+        ],
+        [
+         "You have a made-up name",
+         "You may be called Lighting 6. You find out who you played at the end."
+        ],
+        [
+         "Nobody comes?",
+         "A button lets you play the computer. Or click this one to skip the Match.",
+         "leave"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY it with the picture up: \"This is the card you get when you have an opponent. It tells you their call sign and yours. That is the only name either of you sees until the Match is over. Press Start the Match.\"\n\nWHAT THEY WILL SEE: the picture is the MATCHED card, with two call signs on it — hers, and her opponent's. The names on the picture are examples: every pair gets its own.\n\nTHE ONE TO STRESS: real names stay out of everything until the Match ends, when the screen tells each pupil who she was playing. You can see who is matched with whom on the Live tab, by call sign with real names in brackets.\n\nWHEN TO MOVE: next slide."
-    },
-    {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What the Match looks like",
-     "bullets": [
-      "The lines of Python are in the middle of the card. Read them before you choose.",
-      "You choose or type what it prints, then press Lock in my prediction.",
-      "Once you lock in, the answers switch off and the screen waits for your opponent.",
-      "When you have both locked in, the code runs for real, and both predictions sit beside what it really printed.",
-      "Getting one wrong costs you nothing. Read the line that explains it, then press Next round."
-     ],
-     "notes": "SAY the bullets aloud, naming each part of the screen as you reach it. There is deliberately no picture of a round on this slide: any round photographed shows that round's code and its answer, and the Match is played after this slide.\n\nTHE ONE TO STRESS: the reveal is the line really running. It is not a stored answer and it is not marking — the class is watching Python do it.\n\nAND: locking in is final for that round, and nothing is shown until both have done it — so there is nothing to gain by waiting to see what the other one puts.\n\nIF A PAIR DISAGREES AND BOTH ARE WRONG: that is the best thing that can happen and it is worth saying so. Nothing is deducted.\n\nWHAT YOU CAN SEE: on the Live tab, the Pairing panel shows who is paired with whom, by call sign with real names in brackets, and Channel opens what a pair has sent each other.\n\nWHEN TO MOVE: send them in. This runs about eleven minutes.",
-     "size": 15
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: if you have to type an answer, the other player can see it. Never type a real name, not even your own.\n\nALSO SAY: the button that lets you play the computer comes up after a short wait. You still get the badge if you use it.\n\nLEAVE THIS SLIDE UP while they play. Tell pupils to carry on."
     }
    ]
   },
@@ -165,18 +361,32 @@
    "id": "filmb",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "The second film",
-     "bullets": [
-      "Again on your own screen, again no sound.",
-      "It picks up exactly where the Match left off.",
-      "Three parts. Just under four minutes.",
-      "It includes the one that caught nearly everybody."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The second film: take out, and put in order",
+     "sub": "It lasts nearly four minutes. It explains rounds 5 and 6 of the Match.",
+     "show": [
+      {
+       "beside": "open-film2",
+       "share": 0.52,
+       "with": [
+        [
+         "There is no sound",
+         "Read the words on the screen, as you did in the first film."
+        ],
+        [
+         "Three parts",
+         "Taking a song out, using only the first three, and sorting from A to Z."
+        ],
+        [
+         "When it ends",
+         "Click this button. Then you go on to the builds.",
+         "done"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: Match finished. Some pairs will be talking about the round that caught them — let that run for fifteen seconds, it is the point of the activity.\n\nSAY: \"This is the second film, and it works like the first: it is on your screen, it has no sound, and it is just under four minutes long. It carries straight on from the Match, and it explains the round that caught most of the room.\"\n\nWHAT THEY WILL SEE: a player with three buttons under it, named \"Taking one out\", \"Taking just the first three\" and \"Putting the titles in order, and the trap that catches people\".\n\nWHEN TO MOVE: when most of the room is past it.",
-     "shot": "filmb"
+     "notes": "WHEN: pupils go straight from the Match to this film, so they will not all be here at once. Show this slide when about half the class has finished the Match.\n\nSAY: read the three boxes aloud.\n\nASK: who was surprised by round 6? Nearly everybody is. The last part of this film shows you why it happens.\n\nWATCH OUT FOR: do not explain round 6 yourself before they have watched the film. Some pupils are still playing."
     }
    ]
   },
@@ -184,47 +394,97 @@
    "id": "bench",
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "2",
-     "heading": "STOP — eyes front · The three builds",
-     "bullets": [
-      "Three builds, and they get harder.",
-      "The first is written for you: read it and run it.",
-      "The second is in pieces and you put it in order.",
-      "The third is the one that carries the badge.",
-      "All three RUN. If one stops, read the plain line under the red."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Three builds, and each one gives you less help",
+     "sub": "A build is a small program that you get working.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "Build 1: run it",
+         "The program is already written. Run it and see what each line does."
+        ],
+        [
+         "Build 2: put it in order",
+         "You get four lines that are mixed up. Put them in the right order."
+        ],
+        [
+         "Build 3: fill it in",
+         "Choose the right lines. Then type the words that are missing."
+        ]
+       ]
+      },
+      {
+       "bar": "In Build 2 you check your program **once**. In Build 3 you can run it as often as you like."
+      }
      ],
-     "notes": "WHERE THE CLASS IS: second film finished, eyes front. One minute here saves you ten walking the room.\n\nSAY: \"Three builds. The first is already written — read it and run it. The second is in pieces. The third is yours to work out and it is the one that carries the badge.\"\n\nABOUT THE THIRD BUILD: six lines are on the card and four of them make the working program — the job is to use all four. Two are there to be read and left alone: one uses a word lists do not have, and one asks for position 3 in a list of three. The title added by the append line is the pupil's own to invent, so no two programs read the same. And a pupil who prints the right number using only two lines is refused by the card itself, with a message saying which lines the job asks for — so \"but it printed 3\" is answered on screen before it reaches you.\n\nDO NOT walk anybody through the third from the front.\n\nSAY ABOUT ERRORS: \"When a program stops, Python puts up a red message and there is a plain English line underneath it. Read that line first.\"\n\nWHEN TO MOVE: next slide, then send them in."
+     "notes": "WHEN: when most pupils have finished the second film.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read the three rows aloud. Then read the line at the bottom. In Build 2 you get one go, so read all four lines before you click the button.\n\nASK: I want to take a book out of a bag. What has to be true first? The answer is that the book has to be in the bag. It is the same with a list. You have to make the list before you can change it."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "What a build screen looks like",
-     "bullets": [
-      "The program is on the left. The console is on the right.",
-      "RUN is at the bottom. Nothing happens until it is pressed.",
-      "The console shows exactly what your program printed. The first build prints Now Playing and three titles.",
-      "If Python stops, the console goes red. Read the plain line under the red first."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Build 1: run a program that works",
+     "sub": "You do not type anything in this one.",
+     "show": [
+      {
+       "beside": "open-run",
+       "share": 0.58,
+       "with": [
+        [
+         "The program",
+         "Six lines. Python starts at line 1 and works down."
+        ],
+        [
+         "Before you run it",
+         "Say to yourself which songs will be printed."
+        ],
+        [
+         "Run this program",
+         "Click this. Python then does every line.",
+         "run"
+        ],
+        [
+         "The Console",
+         "What the program prints comes up here.",
+         "console"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY it with the picture up, pointing at each part.\n\nWHAT THEY WILL SEE: the picture is the first build after its run — the six lines on the left, and on the right the console printing Now Playing - Top 3 and three titles, with IT WORKS underneath. That console is the shape of every playlist engine in the hour: make the list, add one, take one out, print the first three.\n\nTHE ONE TO STRESS: the console shows what the program REALLY did. When it is not what the target says, read the console and the lines above it side by side, and find the first line that is different.\n\nSAY ABOUT ERRORS: \"When a program stops, Python puts up a red message and there is a plain English line underneath it. Read that line first.\"\n\nWHEN TO MOVE: next slide.",
-     "shot": "nowplaying"
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nASK: look at line 2 and line 3. Which one makes the list longer, and which one makes it shorter? Line 2 has the word append, so it makes the list longer. Line 3 has the word remove, so it makes the list shorter.\n\nASK: line 6 starts further in than the other lines. Why? The answer is that it belongs to line 5. The four spaces tell Python to do line 6 again for each song."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The lines are in the wrong order",
-     "shot": "tray",
-     "size": 15,
-     "bullets": [
-      "In Build 3 you get six lines. They sit on the left in a mixed-up order. Two of them do not belong in the program. The order they sit in is not a clue. You work out the right order yourself.",
-      "Four of the six make the working program. Two are there to be read and left alone.",
-      "Click a line to move it into Your program, or drag it. Some lines have gaps you type into.",
-      "To take a line back, press the button beside it that says Put this line back.",
-      "RUN switches on as soon as there is at least one line in Your program."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Build 3: choose the lines and fill the gaps",
+     "show": [
+      {
+       "beside": "open-gaps",
+       "share": 0.56,
+       "with": [
+        [
+         "The lines",
+         "Click a line to move it into Your program."
+        ],
+        [
+         "The gaps",
+         "The small words under a gap tell you what to type in it."
+        ],
+        [
+         "Two lines are wrong",
+         "You need only four of the six. Leave two behind."
+        ],
+        [
+         "Your program",
+         "Put your four lines here, in order. Then run it.",
+         "prog"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to open the third build, the one that carries a badge.\n\nSAY it with the picture up, pointing at each part: \"The six lines are on the left, and your program is on the right. Four of them make the working program and two are wrong on purpose. The order on the left is not a hint. You work out the correct order yourself.\"\n\nWHAT THEY WILL SEE: the picture is the third build before a line has been moved — six shuffled lines with their gaps, the empty program, and the RUN button still switched off.\n\nTHE ONE TO STRESS: the platform shuffles the lines on THIS build afresh every time the card opens, for every pupil — the screen does not announce this, but it is true — so two neighbours see different orders, and the position of a line on the next desk tells her nothing. That is worth saying out loud, kindly, once. The second build is different: its four lines sit in the same order for everybody, and each pupil gets one go at it.\n\nDO NOT walk the class through Build 3 from the front of the room. They do it themselves.\n\nWHEN TO MOVE: send them in."
+     "notes": "DO: point to the left side of the picture, and then to the right side. Read the four boxes aloud.\n\nSAY: one gap is for a song title that you make up. You can type any title you like in that one.\n\nALSO SAY: your program must add a song and take a song out, even if the number it prints looks right without them.\n\nLEAVE THIS SLIDE UP while they do the three builds. Tell pupils to carry on."
     }
    ]
   },
@@ -232,44 +492,104 @@
    "id": "engine",
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "3",
-     "heading": "STOP — eyes front · The engine",
-     "bullets": [
-      "Twelve minutes. You type this one — there are no pieces to drag.",
-      "Five jobs: add a song, take one out, pick one at random, put them in A to Z order, and print Now Playing with the first three.",
-      "The random one uses Python nobody has shown you. The card teaches it before you need it.",
-      "Your five jobs sit along the top of the card, and they tick only after you press RUN."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Your playlist engine",
+     "sub": "You type this program yourself. You choose the five songs.",
+     "show": [
+      {
+       "label": 120,
+       "rows": [
+        [
+         "Job 1",
+         "It adds a song, so the list grows."
+        ],
+        [
+         "Job 2",
+         "It takes one song out."
+        ],
+        [
+         "Job 3",
+         "It prints one song picked at random, which means by chance."
+        ],
+        [
+         "Job 4",
+         "It sorts the list from A to Z."
+        ],
+        [
+         "Job 5",
+         "It prints the words Now Playing, and then exactly three songs."
+        ]
+       ]
+      },
+      {
+       "bar": "How do you win? Run your program until all five jobs are done."
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the three builds finished, eyes front. This is the biggest block of the hour and the hardest, and the room needs to know what finished looks like.\n\nSAY: \"You have twelve minutes, and you type this one from scratch — there are no lines to drag. It has five jobs to do, and they are listed across the top of the card so you can see which ones you have done.\"\n\nTHEN SAY: \"Those five are not read off your program. They watch your program while it runs. So if you have written the right thing and it still says NOT YET — have you pressed RUN since you changed it?\"\n\nTHAT ONE SENTENCE answers most of what you will be asked in the next twelve minutes.\n\nTHE ONE PIECE OF NEW PYTHON: the third job picks a song at random, and nothing before this hour has taught that. The card teaches it at the top, in two lines — import random on the very first line of the program, and random.choice(playlist) to pick one title out. You do not need to teach it from the front; you do need to know it is there, because it is the job pupils ask about.\n\nABOUT THE TWO PARTS: the card shows one thing at a time. The first face says what she is making before anything can be typed; Start writing gives her the page where she types, and the console is not on that page until she presses RUN. The next two slides are those two faces.\n\nWHEN TO MOVE: next slide, then walk the room."
+     "notes": "WHEN: when most pupils have finished Build 3.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read the five jobs aloud. You have seen four of them already, in the films and the builds. Job 3 is new.\n\nASK: if I put five names in a hat and pull one out, can I know which one it will be? The answer is no. That is what random means. Python does it with the words random.choice. It only works if line 1 of your program says import random.\n\nTHEN SAY: do one job at a time. Type a line or two, run it, and see which job is done. You do not have to do all five at once."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "First you plan",
-     "shot": "plan",
-     "size": 15,
-     "bullets": [
-      "The card starts by showing you the goal and the five jobs, in the order you do them.",
-      "Read the five jobs before you type anything. They are what the card checks.",
-      "Press the button marked Start writing. The card turns into the page where you type."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The page where you type",
+     "sub": "First you see a card with the five jobs on it. Click Start writing. Then you see this page.",
+     "show": [
+      {
+       "beside": "bench",
+       "share": 0.5,
+       "with": [
+        [
+         "The five jobs",
+         "Each one changes when your program really does it.",
+         "jobs"
+        ],
+        [
+         "Your engine",
+         "Type in the dark space. It numbers the lines for you.",
+         "code"
+        ],
+        [
+         "Write the shape for me",
+         "This writes the lines. You then type in the song titles."
+        ],
+        [
+         "Run my engine",
+         "Click this as often as you like. Nothing is lost.",
+         "run"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY, with the picture up: \"The card starts by telling you what your engine has to do — five jobs, in order. When you press Start writing, the card turns into the page where you type, and those same five jobs move up to the top so you can see them the whole time.\"\n\nWHAT THEY WILL SEE: the picture is the PLAN face — the goal, the five jobs, and the Start writing button. Nothing can be typed on this face, and that is deliberate: she reads what the engine has to do before she can start.\n\nWHEN TO MOVE: next slide."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: an empty page is hard, even for people who write code every day. If you do not know how to start, click Write the shape for me. Nobody loses any points for that, and nobody is told that you used it.\n\nTHEN SAY: the shape leaves every song title empty. The song you take out must be one of the songs in your list, typed in exactly the same way.\n\nLEAVE THIS SLIDE UP while they write their engines. Tell pupils to carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "Then you type",
-     "bullets": [
-      "You type your program into the black space. It numbers your lines for you.",
-      "Tab moves you four spaces in — that is how lines go inside a loop.",
-      "The five jobs are along the top. Each job ticks when your program really does that job.",
-      "If you are stuck, press Show me the shape or Write the shape for me. You lose no points for using either."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "All five jobs done? Try an extra job",
+     "sub": "Every pupil comes to this screen after the engine.",
+     "show": [
+      {
+       "beside": "open-extras",
+       "share": 0.54,
+       "with": [
+        [
+         "Three extra jobs",
+         "Each one is something new to try with a list.",
+         "jobs"
+        ],
+        [
+         "They are extra",
+         "They give no points. Do one, all three, or none."
+        ],
+        [
+         "When time is nearly up",
+         "Click this button to go on to the last screens.",
+         "finish"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY it with the picture up.\n\nWHAT THEY WILL SEE: the picture is the page where she types, before a character has been typed — the five jobs along the top, the empty box with its line numbers, and the help row under it.\n\nABOUT THE HELP: everything on that card is free — no points are taken for opening any of it, and nobody is shown who used it. Say that plainly. A pupil who thinks help costs her something will sit and do nothing instead, which costs her more.\n\nIF THE RANDOM JOB WILL NOT TICK, it is one of two things and the card's own nudge says both: the first line of the program has to read import random, and the line that prints Tonight has to use random.choice. Ask which of the two is missing rather than reading the program yourself.\n\nABOUT INDENTING: Tab puts four spaces in. Pupils who have only ever dragged blocks have never had to indent anything, and this is the first hour they meet it.\n\nWHEN TO MOVE: send them in.",
-     "shot": "bench"
+     "notes": "WHEN: when the first few pupils have all five jobs done. Nobody else needs to stop.\n\nSAY: if your engine is finished, look at this. Read the three boxes aloud.\n\nWATCH OUT FOR: about six minutes before the end, ask everybody on this screen to click the button that starts with \"Leave the extra jobs\"."
     }
    ]
   },
@@ -282,13 +602,12 @@
      "size": 15,
      "heading": "The last three screens",
      "bullets": [
-      "First a screen of three extra jobs. They are optional and none of them is marked.",
-      "Then one question about append. That one IS marked.",
-      "Then you put three short lines of Python in the right order. You get one go, and you are shown the working order afterwards.",
-      "You are told how you did at the very end, not as you go.",
-      "Then How did it go? Nobody leaves without finishing it."
+      "First you answer one question about adding to a list. This one is marked.",
+      "Then you put three lines of Python in order. You get one go.",
+      "You find out how you did at the very end, not before.",
+      "Then you fill in How did it go? Everybody does this screen."
      ],
-     "notes": "SAY: \"One marked question, then a short ordering puzzle. You are told whether you were right, and why, at the very end of the lesson — after the How did it go? screen.\"\n\nABOUT THE COMMENT BOX on the How did it go? screen: it goes to you and to nobody else.\n\nWHAT THEY WILL SEE: the picture is the extra-jobs screen — three jobs, none of them ticked, and the button at the bottom that carries her straight on.\n\nEXTRA JOBS: every pupil lands on the extra-jobs screen after the engine — it is not a reward for finishing early. There are three of them, they carry no points at all, nothing there is marked or saved, and a button on it carries a pupil straight on. Say so, or a pupil who thinks she is missing marks will rush what matters.\n\nWHEN TO MOVE: straight on to the closer.",
+     "notes": "WHEN: about six minutes before the end.\n\nSAY: read the four lines aloud. Do the question and the three lines on your own.\n\nASK: how do you show Python that a line is inside a loop? The answer is four spaces at the start of the line.\n\nWATCH OUT FOR: do not talk the class through the question or the three lines. You can see afterwards how they did.\n\nLEAVE THIS SLIDE UP. Nobody leaves before finishing \"How did it go?\".",
      "shot": "extras"
     }
    ]
@@ -306,7 +625,7 @@
       "Sign out every time. Anything the next person does looks like you.",
       "Your playlist engine is saved. It will still be there next lesson."
      ],
-     "notes": "SAY the sign-out line every lesson without exception. On shared C2k machines it is the single habit that matters most.\n\nSAY: \"Your engine is saved. You do not need to write it down or email it to yourself.\"\n\nLAST THING: if the Match went well, say so. It is the first time these pupils have worked against a partner they could not see, and a sentence about how they handled it makes the next one easier to run."
+     "notes": "SAY: there are two jobs before you stand up. Sign out first. If you stay signed in, anything the next person does looks like you did it. Then push your chair in and leave your area tidy.\n\nTHEN SAY: your playlist engine is saved. You do not need to write it down or send it to yourself.\n\nALSO SAY: you started with one name for one thing. Now you have a program that looks after a whole list. Apps with playlists do the same kind of jobs."
     }
    ]
   }

@@ -555,6 +555,16 @@ const OPENING_PINS = {
     'nearly': { must: [/NOT YET/i, /A capital letter is different/i], says: 'a run that did not match because the capitals are missing' },
     'venue': { must: [/Tonight at THE HARBOUR LIGHT/i, /Thank you for coming/i], says: 'the third build before any line is moved' },
     'extras': { must: [/The encore sheet/i, /These jobs are extra/i], says: 'the list of extra jobs' }
+  },
+  'j3-03': {
+    'screen': { must: [/Put the 4 lines in the order/i, /First make the list/i], says: 'Build 2 before any line is moved' },
+    'order': { must: [/The lines/i, /Move every line into Your program/i], says: 'Build 2 with the four lines on the left' },
+    'run': { must: [/Run this program/i, /Nothing has run yet/i], says: 'Build 1 before the program is run' },
+    'gaps': { must: [/The lines/i, /the job that takes one out/i], says: 'Build 3 with six lines and three gaps' },
+    'extras': { must: [/Leave the extra jobs/i], says: 'the three extra jobs and the way out' },
+    'round': { must: [/Pick one, then lock it in/i, /Nothing is shown until you do/i], says: 'round 1 before anything is picked' },
+    'film': { must: [/rack of boxes|Counting starts at 0/i, /Done watching/i], says: 'the first film and its four parts' },
+    'film2': { must: [/Taking one out/i, /Done watching/i], says: 'the second film and its three parts' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];

@@ -477,7 +477,7 @@
         ],
         [
          "What does str( ) do?",
-         "It turns a number into text, so that Python can join it to a sentence."
+         "Python needs it before it can join a number to a sentence."
         ],
         [
          "What is left out?",
