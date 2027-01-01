@@ -26,31 +26,235 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Prototype Sprint",
-     "sub": "Build an early version, watch people use it, then change it.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens inside a cardboard box. Each pupil is hiding in it and pretending to be a machine. They have 45 seconds to fool seven people. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "Hide inside a cardboard machine. Find out what goes wrong. Then make it better.",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about eight minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: last time you met the chess club and found out what its members need. Today you build something for them and watch them use it. I am going to show you how it works before you start."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: building a prototype",
-     "bullets": [
-      "Today you build a prototype: a first try, made of cardboard on your screen.",
-      "Watch the club members use it. Look for what goes wrong.",
-      "The club shuts at nine, so there is not time for everything."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "label": 290,
+       "rows": [
+        [
+         "What is a **prototype**?",
+         "An early version of something. You try it on real people before you build the real one."
+        ],
+        [
+         "What is it made of?",
+         "Anything quick and cheap. Yours today is a **cardboard box**."
+        ],
+        [
+         "Why would you make one?",
+         "To find out what goes wrong while it is still easy to change."
+        ],
+        [
+         "What do you do today?",
+         "Hide in the box and pretend to be a machine. Watch who gets stuck. Then make the box better."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has finished the first game.\n\nSAY: you have just pretended to be a machine. Some real design teams do that too. A hidden person does the machine's job, so they can test the idea before they build it.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+     "notes": "SAY: read each question aloud. Ask for a guess before you read the answer.\n\nTHEN SAY: the key word today is prototype. Ask the class to say it with you.\n\nASK: a company wants to sell a new kind of school bag. It sews one bag out of old curtains and gives it to one pupil for a week. What is that bag? A prototype.\n\nASK: why not just make ten thousand bags straight away? If the strap is in the wrong place, all ten thousand are wrong."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Hide in the box, then five warm-up questions.",
-      "One evening at the chess club, in four parts.",
-      "Then eleven more games, in any order.",
-      "Last, five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: the last night of the chess club",
+     "show": [
+      {
+       "beside": "open-ask",
+       "share": 0.58,
+       "with": [
+        [
+         "The problem",
+         "Nobody answers the members’ questions. So the club shuts tonight."
+        ],
+        [
+         "The promise",
+         "Gerry runs the club. He promised a machine that gives answers."
+        ],
+        [
+         "You",
+         "The machine is **not built yet**. So you hide in the box and do its job."
+        ],
+        [
+         "Mrs Pringle",
+         "She thinks that somebody is in there. She wants to catch you!"
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: the club shuts for good at nine o'clock tonight unless its members can use the machine. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: read the boxes aloud. Then point to the picture. We are looking inside the box. The people outside cannot see you.\n\nSAY: Bridie is the first person to ask. She wants to know which night the match is on.\n\nASK: why is it useful to pretend, before the machine is built? You find out what people ask and where they get stuck, and you have not spent any money yet.\n\nALSO SAY: companies really do this. They let a person hide behind a new machine and do its work, just to see if people would use it."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The first game: sound like a machine",
+     "sub": "It starts as soon as you open the lesson.",
+     "show": [
+      {
+       "beside": "open-box",
+       "share": 0.6,
+       "with": [
+        [
+         "What is happening?",
+         "Mrs Pringle is pulling the lid up. Seven people are listening."
+        ],
+        [
+         "How do you win?",
+         "Fool all seven people before the time runs out.",
+         "left"
+        ],
+        [
+         "What do you do?",
+         "Type something that a machine would say. Then press **Enter**.",
+         "type"
+        ],
+        [
+         "A green tick",
+         "You fooled that person. A red **?** means they are not sure yet."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the very first thing you see, and there is a clock, so be ready. Read the boxes aloud.\n\nASK: Mrs Pringle asks \"What is your name?\". What would a person say? What would a machine say? Take two or three answers from the class. Anything that no person would say is good, such as \"ERROR 12\" or \"Insert coin\".\n\nWATCH OUT FOR: do not type the same answer twice. Think of a new one each time."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "How to answer a question",
+     "sub": "After the warm-up questions, people ask you things through the holes.",
+     "show": [
+      {
+       "label": 290,
+       "rows": [
+        [
+         "1. Read the question",
+         "It is at the bottom left of the screen: “Bridie wants to know the night.”"
+        ],
+        [
+         "2. Crawl to the right sign",
+         "**Night wheel**: which night. **League table**: who is top. **Match stamp**: home or away."
+        ],
+        [
+         "3. Make the card",
+         "Press the **space bar** again and again until the card is ready."
+        ],
+        [
+         "4. Post the card",
+         "Crawl to **Cards out**. Press the **space bar** to post it."
+        ]
+       ]
+      },
+      {
+       "bar": "Be quick! Each person has a green bar. When it is empty, that person goes home."
+      }
+     ],
+     "notes": "SAY: this is the main job in the first part. Read the four steps aloud in order.\n\nDO: go back one slide if you need to, and point to the signs on the floor of the box.\n\nASK: Orla wants to know who is top. Where do you crawl? To the League table. And when you have the card, where do you take it? To Cards out.\n\nALSO SAY: you have two pockets. So you can make the next card while somebody is waiting."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Which key do I press?",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "← and → arrow keys",
+         "You crawl left or right."
+        ],
+        [
+         "↓ arrow key",
+         "Hold it down to duck. Torch light goes over your head."
+        ],
+        [
+         "Space bar",
+         "You use your hands. Hold it down to hang on when the floor tips."
+        ],
+        [
+         "**No keys at all**",
+         "Mrs Pringle has her ear to the box. Keep still, or she hears you."
+        ]
+       ]
+      },
+      {
+       "bar": "You only need these four keys. They are on the screen too, at the bottom right."
+      }
+     ],
+     "notes": "DO: ask pupils to put one hand on the arrow keys and the other hand on the space bar. Do not press anything yet.\n\nSAY: I am going to call out what is happening. You show me which key. Torch! (down arrow). The floor is tipping! (space bar). Go and get a card! (left or right arrow). Mrs Pringle is listening! (hands off).\n\nDO: do it twice, faster the second time.\n\nWATCH OUT FOR: the last one. Pupils always want to keep pressing. They must let go of everything until she stops listening."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "1. Start",
+         "Fool seven people. Answer five questions."
+        ],
+        [
+         "2. Hiding",
+         "Answer people from inside the box."
+        ],
+        [
+         "3. Cutting",
+         "Cut new holes where people need them."
+        ],
+        [
+         "4. The corridor",
+         "Get the box to club night in time."
+        ],
+        [
+         "5. Club night",
+         "Everybody sees what you have made."
+        ],
+        [
+         "6. More to try",
+         "Choose from eleven games."
+        ],
+        [
+         "7. End questions",
+         "Five questions. Then say how it went."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: here is the whole lesson in order. Read each step aloud.\n\nSAY: steps 2 and 3 belong together. In step 2 you watch people use the box and you see what goes wrong. In step 3 you change the box. That is how you use a prototype: try it, watch, change it.\n\nALSO SAY: I will stop you a few times to show you the next part. When I ask, click Pause."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 360,
+       "rows": [
+        [
+         "You do not know what to do.",
+         "Read the white box with the big words in it. Then click **Stuck? Show me**."
+        ],
+        [
+         "You got the wrong card.",
+         "Look at the sign above each thing on the floor. Go to the one that matches the question."
+        ],
+        [
+         "Mrs Pringle catches you.",
+         "That is fine. You have another go, and the same people are still waiting."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Click **Pause** at the top right. Click **Carry on** to go back."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nALSO SAY: you cannot lose your work, and you cannot break anything.\n\nDO: tell the class to start. Remind them that the first game has a clock.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,52 +263,214 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Hiding · watch people use it",
-     "bullets": [
-      "A person can do the machine's job by hand, before the real one is built.",
-      "Watch what people do. Do not only ask them if they like it.",
-      "What goes wrong tells you what to change."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Hiding: it is about to get harder",
+     "show": [
+      {
+       "cards": [
+        [
+         "open-two",
+         "Two people ask at once",
+         "Look at the bars beside them. Help the person with the **shorter** bar first."
+        ],
+        [
+         "open-slope",
+         "The floor slopes",
+         "Hold the **space bar** to stay where you are. Or hold an arrow key and keep crawling."
+        ]
+       ]
+      },
+      {
+       "bar": "People may turn the box round too. Then everything is at the other end."
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are playing the hiding game.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: crawl with the arrow keys and use your hands with the space bar. When the villain is close, stay still. When the floor slopes, hold the space bar to hang on.\n\nTHE EXAMPLE: use a swimming pool, not the chess club. The pool wants a ticket machine. A helper hides behind a cardboard machine with buttons drawn on it, and passes out the tickets. Ask the class what the staff can find out by watching. The answer is which buttons people cannot find, before any money is spent on a real machine.",
-     "shot": "proto-hide"
+     "notes": "WHEN: when the first few pupils have answered their first six people. This takes two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: read the two boxes aloud and point to each picture.\n\nASK: Bridie has nearly no green left on her bar. Marta has half a bar. Who do you help first? Bridie.\n\nTHEN ASK: what has gone wrong for the people outside so far? Take two answers. They had to wait, or the thing they needed was hard to find. Say that noticing this is the real job today.\n\nSAY: think about the ticket machine at a swimming pool. Nobody reads the instructions. If there is a queue, people press anything. You only find that out when you watch them.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Cutting · change it and try again",
-     "bullets": [
-      "Change one thing, then try it again.",
-      "Whose hand could not find a hole?",
-      "Now think of a finished metal machine. How long would the same change take?"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Cutting: put the hole where the hand is",
+     "sub": "Nobody can find the right hole. So you make new ones.",
+     "show": [
+      {
+       "beside": "open-hole",
+       "share": 0.58,
+       "with": [
+        [
+         "What do you see?",
+         "It is dark. A hand feels for a hole on the cardboard."
+        ],
+        [
+         "What do you do?",
+         "Hold the mouse button down. Draw a **small ring** round the hand."
+        ],
+        [
+         "Cardboard left",
+         "Every hole uses some up. Too many big holes and the box falls down.",
+         "card"
+        ],
+        [
+         "How do you win?",
+         "Give each hand a hole before that person gives up."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Hiding.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: cut where the hand is, and no bigger than you need. Too many big holes make the box fall down.\n\nTHE EXAMPLE: at the swimming pool, a child in a wheelchair cannot reach the ticket slot. The helper moves the cardboard slot down and the child tries again.",
-     "shot": "proto-cut"
+     "notes": "WHEN: when the first few pupils reach Cutting. This slide and the next one take three minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: read the boxes aloud. This is the part where you change your prototype.\n\nASK: why not cut one enormous hole for everybody? It uses up the cardboard, the box falls down, and people can see you inside.\n\nALSO SAY: it is cardboard, so a change costs nothing. Ask pupils how much it would cost to move a hole in a real metal machine."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The corridor · what do people need?",
-     "bullets": [
-      "Think about each thing before you catch it. Who needs it?",
-      "If nobody needs it, dodge it.",
-      "Every extra makes the box slower."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Cutting: look out for two things",
+     "show": [
+      {
+       "cards": [
+        [
+         "open-low",
+         "A hand that is very low",
+         "This is Kit, who is 11. Kit cannot reach as high as the others. Cut the hole **where Kit’s hand is**."
+        ],
+        [
+         "open-light",
+         "The yellow light",
+         "Mrs Pringle is looking in. Keep your scissors **out of the light** until it has gone."
+        ]
+       ]
+      },
+      {
+       "bar": "Later, lots of hands come at once. One hole can do for two people if you cut it between them."
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Cutting.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: before you catch something, ask who needs it. If nobody does, dodge it.\n\nTHE EXAMPLE: the swimming pool needs a machine that sells tickets. Somebody wants it to play whale songs. Ask the class who needs the whale songs. The answer is nobody, so the tickets come first.\n\nIF A PUPIL ASKS WHY THE POSTER IS WRONG: pupils make a poster, and then the club has to move to another room. They see that a flat copy cannot be changed, and that the design file can be.",
-     "shot": "proto-corridor"
+     "notes": "SAY: read both boxes aloud and point to Kit’s hand in the first picture.\n\nASK: did anybody think about Kit when they planned the box? Probably not. You only found out because Kit came and tried to use it.\n\nSAY: here is a real one. A shop puts its card machine on a high counter. Everybody in the shop can reach it. Then a customer comes in who uses a wheelchair. Ask pupils what the shop should have done first.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Club night · which file?",
-     "bullets": [
-      "Every box has the holes that you cut.",
-      "Watch what each box does, not what it looks like.",
-      "Before you send a file, ask what the other person needs to do with it."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The corridor: what do people need?",
+     "sub": "The box is on wheels now. People throw things on to it as you go.",
+     "show": [
+      {
+       "beside": "open-push",
+       "share": 0.58,
+       "with": [
+        [
+         "The cards at the top",
+         "Each one is a person who needs something. Green means done.",
+         "cards"
+        ],
+        [
+         "To catch something",
+         "Move the **mouse**. The box goes under it."
+        ],
+        [
+         "An **extra**",
+         "Nobody asked for it. Click to throw it at Mrs Pringle."
+        ],
+        [
+         "Seconds to spare",
+         "Get to the stairs before this runs out.",
+         "left"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished The corridor.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: everybody has a box now, and every box has the holes that you cut. The villain is hiding in one of them. Watch what each box does, not what it looks like. At the end, Gerry asks you to build the real one.\n\nTHE EXAMPLE: the swimming pool wants its poster on the website. People only have to look at it, so a PNG is fine. Do not say which file the builders need, because the game asks that.",
-     "shot": "proto-club"
+     "notes": "WHEN: when the first few pupils are pushing the box. This slide and the next one take three minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: read the cards at the top of the picture aloud. Kit says \"I cannot reach the table. Ladders scare me.\" Orla says \"My corner is dark. I need a light on my table.\"\n\nASK: a rocking horse is falling. Who needs it? Nobody, so dodge it. Somebody throws a lamp. Who needs it? Orla, so catch it.\n\nSAY: when you keep adding things that nobody asked for, it is called scope creep. Scope means the list of what you agreed to build. Creep means it slowly gets bigger.\n\nSAY: here is a real one. Somebody asks you for an app that tells the time of the next bus. You spend all week on a button that plays whale songs. The bus times are still not done."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The corridor: now you can jump",
+     "sub": "This is the second half, on the way to club night.",
+     "show": [
+      {
+       "beside": "open-jump",
+       "share": 0.58,
+       "with": [
+        [
+         "New cards",
+         "There are more people to help now. Read their cards first.",
+         "cards"
+        ],
+        [
+         "When?",
+         "Wait until the thing in front of you is close. Then jump."
+        ],
+        [
+         "Extras",
+         "They make the box heavy, so you jump lower. Click to throw one."
+        ],
+        [
+         "Jump",
+         "Press the **space bar**. Or click the green button.",
+         "jump"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read the boxes aloud.\n\nASK: why is it harder to jump when the box is full of extras? It is heavier. It is the same with a real project. Every extra makes everything else slower.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Club night: find Mrs Pringle",
+     "sub": "Gerry has made eight boxes. They all have the holes that you cut.",
+     "show": [
+      {
+       "beside": "open-which",
+       "share": 0.6,
+       "with": [
+        [
+         "What is happening?",
+         "Mrs Pringle is hiding under one of the boxes."
+        ],
+        [
+         "How do you win?",
+         "Click her box. Catch her six times before nine o’clock.",
+         "caught"
+        ],
+        [
+         "To look inside",
+         "**Hold the mouse** still on a box. A light shows who is under it."
+        ],
+        [
+         "Three tricks",
+         "Use these buttons to make her show herself. Try all three.",
+         "tools"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach Club night. This slide and the next one take three minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: read the boxes aloud. Everybody wants a turn at being the machine, so Gerry has made more of your box.\n\nASK: she cannot walk past a biscuit. Which button could help you? Biscuit. Click the button, and then click the floor where you want to put it.\n\nALSO SAY: watch before you click. If you see her get under a box, keep your eyes on that box until they all stop."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Two kinds of file",
+     "sub": "You need this at the end of Club night, when somebody asks you for your design.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "The **design file**",
+         "Every part is still separate. You can move a word, change a colour or take something out."
+        ],
+        [
+         "A **flat copy**",
+         "It is one picture, like a photo of your design. Anybody can open it, but the parts are stuck together."
+        ],
+        [
+         "What is a **PNG**?",
+         "It is one kind of picture file. A flat copy is often saved as a PNG."
+        ]
+       ]
+      },
+      {
+       "bar": "Before you send a file, ask: does this person want to **look** at it, or **change** it?"
+      }
+     ],
+     "notes": "SAY: you have already met this. Your poster for club night had to be changed, and you could only change one of the files.\n\nDO: hold up a printed poster. Ask somebody to move one word on it. They cannot. Say that a flat copy is like this.\n\nASK: your gran wants to see the poster you made. Which one do you send? The flat copy, because she only wants to look at it.\n\nASK: your friend has to fix a spelling mistake on it. Which one do you send? The design file, because your friend has to change it.\n\nDO: tell pupils to click Carry on."
     }
    ]
   },
@@ -113,17 +479,37 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "More to try",
-     "bullets": [
-      "The biscuit tin · The knight’s jump · Flick chess · The poster on the bus",
-      "Spinning plates · Hands off! · Ask Gerry · Eighteen hands",
-      "The corridor again · One more look · Keep the lid down",
-      "Choose any, in any order. You can go to the end questions at any time."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "More to try: eleven games",
+     "sub": "You see this page after Club night. Choose any game, in any order.",
+     "show": [
+      {
+       "beside": "open-more",
+       "share": 0.6,
+       "with": [
+        [
+         "Go to the end questions",
+         "Click this when your teacher tells you to.",
+         "end"
+        ],
+        [
+         "Choose a game",
+         "Read what each one is. Then click its box to open it.",
+         "tile"
+        ],
+        [
+         "Three stars",
+         "Each game has three to win. A good score makes the next go harder."
+        ],
+        [
+         "Not sure which one?",
+         "Start with **Eighteen hands**. You cut holes again, and it gets very busy."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the fastest pupils have finished Club night. Leave this slide up while the rest of the class finishes.\n\nSAY: choose any game from the list. Each one has three stars to win, and it gets harder after a good score.\n\nTHE ELEVEN GAMES:\n1. The biscuit tin. Creep up while the villain hums. Freeze when the humming stops.\n2. The knight’s jump. Jump like a knight. Stay away from the villain's broom.\n3. Flick chess. Flick the villain's pieces off. The villain does not wait for a turn.\n4. The poster on the bus. The bus drives past. Draw where each part of the poster was.\n5. Spinning plates. Keep up what people need. Let the rest fall.\n6. Hands off! Print your poster before the villain spoils it.\n7. Ask Gerry. You cannot see. Ring the bell, and he points the way.\n8. Eighteen hands. Cut holes and save the cardboard.\n9. The corridor again. Beat the villain to the stage.\n10. One more look. You are back inside the box, and the members turn it and shake it. Hold on for 75 seconds.\n11. Keep the lid down. Fool all seven people in 45 seconds.",
-     "shot": "proto-more"
+     "notes": "WHEN: when the first few pupils finish Club night. This takes one minute. Leave the slide up until the end questions.\n\nSAY: when you finish, choose any game from this page. You can come back and choose another one. Each game has three stars.\n\nALSO SAY: quick pupils reach this page early, and that is fine. There is plenty here, and the games get harder when you do well.\n\nDO: walk round and ask pupils what their game has to do with testing something early. For example, in Spinning plates you cannot build everything at once, so you look after what people are waiting for."
     }
    ]
   },
@@ -135,13 +521,13 @@
      "kind": "closer",
      "bg": "closer",
      "heading": "Before the bell",
-     "sub": "See you in a fortnight.",
+     "sub": "",
      "bullets": [
-      "Click Go to the end questions now. It is at the top of the screen.",
+      "Click **Go to the end questions**. It is at the top right of the screen.",
       "Answer the five questions. Then say how it went and if you enjoyed it.",
-      "Your best scores are saved."
+      "Everything you did is saved."
      ],
-     "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone, click Go to the end questions now, even if you are in the middle of a game. Your best scores are saved.\n\nTHEN: once the class has finished the questions, ask one pupil what the cardboard box showed the club. The answer is which holes were in the wrong place. Ask another pupil for an extra that nobody needed."
+     "notes": "WHEN: about six minutes before the bell.\n\nSAY: everybody, find the button at the top right that says \"Go to the end questions\". Click it, even if you are in the middle of a game.\n\nASK, when most have finished: what did you find out today by watching people that you would never have guessed? Take two answers. A good one is that Kit could not reach the holes.\n\nSAY: there are two jobs before you stand up. Sign out first. If you stay signed in, anything the next person does looks like you did it. Then push your chair in and leave your area tidy."
     }
    ]
   }

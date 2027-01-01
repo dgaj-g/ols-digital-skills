@@ -88,7 +88,7 @@ const want = (P.shots || []).filter(s => !ONLY || ONLY.includes(s.name)), got = 
   for (let k = 0; k < 120 && await chunkNow() !== 'hour'; k++) { await p.evaluate(() => { const v = e => e.offsetParent !== null && !e.disabled, h = document.getElementById('chunk-host'), o = [...h.querySelectorAll('.q-opt')].find(e => v(e) && !/picked|chosen|right|wrong|correct|sel/.test(e.className)), g = [...h.querySelectorAll('button')].filter(v).find(x => /Warm up|Next|Continue|Check|Done|Go|Start|Finish|On to/i.test(x.textContent)); (g || o || { click() {} }).click(); }); await z(500); }
   if (await chunkNow() !== 'hour') throw new Error('never reached the hour'); await z(1500); await fit();
   for (const part of PARTS) {
-    if (part === 'start') continue; const fr = await frameOf(); await fr.evaluate(([k, g]) => { if (g) { App.go(k); return; } st.scr = k; Shell.save(); Shell.render(); }, [part, FAM === 'g']); await z(1200);
+    if (part === 'start') continue; const fr = await frameOf(); await fr.evaluate(([k, g]) => { if (g && App.go) { App.go(k); return; } st.scr = k; Shell.save(); Shell.render(); }, [part, FAM === 'g']); await z(1200);
     if (part === 'x-menu') { const f = await frameOf(); for (const s of want) if (!got[s.name] && /x-menu/.test(s.at)) await shoot(Object.assign({ size: [1366, 768] }, s), f, null, 'x-menu', 'hour'); if (DUMP) await p.screenshot({ path: DUMP + '/900-x-menu.jpg', type: 'jpeg', quality: 70 }); continue; }
     const r = await play('hour').catch(e => 'FAILED ' + e.message.slice(0, 200)); console.log('  ' + part + ' → ' + (typeof r === 'string' ? r : JSON.stringify(r).slice(0, 120)));
   }

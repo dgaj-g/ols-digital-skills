@@ -402,8 +402,10 @@ const LEXICON = [
   /* ONE NAME IS NOT A MEMBER OF STAFF (31 Dec 2026): Ms Devlin is the appeal
      lawyer in the J3 Lesson 9 story, and pupils meet her by that name on their own
      screens. Only that name is let through; every other title and surname is
-     still caught, and both directions are controls below. */
-  { rx: /\b(Mr|Mrs|Miss|Ms|Sir|Madam)\s+(?!Devlin\b)[A-Z][a-z]{2,}\b/,
+     still caught, and both directions are controls below.
+     1 Jan 2027: Mrs Pringle too. She is the chess club member who wants the club
+     shut in the J3 Lesson 11 game, and the game calls her that on every screen. */
+  { rx: /\b(Mr|Mrs|Miss|Ms|Sir|Madam)\s+(?!(?:Devlin|Pringle)\b)[A-Z][a-z]{2,}\b/,
     allow: /\b(Miss|Mr|Mrs|Ms)\s+(three|two|one|four|five|a\b)/i,
     why: 'DFM 260 (25 Aug 2026): an INVENTED MEMBER OF STAFF. His words: "Who on earth is Mr Boyle? ' +
          'Why doesn\'t it just say the teacher?" No pupil-facing text invents a teacher.',
@@ -2681,6 +2683,10 @@ function runControls() {
     'Ms Devlin, the lawyer in the J3 Lesson 9 story, is not read as a member of staff');
   control(lexiconCheck('Ms Devlin says to go and ask Mr Boyle.').length >= 1,
     'and an invented teacher in the SAME sentence as Ms Devlin is still caught');
+  control(lexiconCheck('Mrs Pringle is pulling the lid up.').length === 0,
+    'Mrs Pringle, in the J3 Lesson 11 game, is not read as a member of staff');
+  control(lexiconCheck('Mrs Pringle says to go and ask Mr Boyle.').length >= 1,
+    'and an invented teacher in the SAME sentence as Mrs Pringle is still caught');
   ['Mrs Boyle asked her to move it.', 'Miss Doherty marks the work.', 'Ms Kelly is at the front.']
     .forEach(t => control(lexiconCheck(t).length >= 1, 'and so is "' + t.split(' ').slice(0, 2).join(' ') + '"'));
   control(lexiconCheck('Miss three and the game is over — if you build it that way.').length === 0,

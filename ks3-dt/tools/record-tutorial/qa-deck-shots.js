@@ -353,6 +353,24 @@ const OPENING_PINS = {
     'day': { must: [/You are open/i], says: 'the pier on opening day with two thieves' },
     'more': { must: [/Pick what to play next/i], says: 'the six games to choose from' }
   },
+  'j3-11': {
+    'box': { must: [/Answer her like a machine/i, /Type something a machine would say/i], says: 'the pupil inside the box while the lid is pulled' },
+    'ask': { must: [/Bridie wants to know the night/i], says: 'the first member asking a question' },
+    'torch': { must: [/Torch! The light is coming in/i], says: 'torch light coming in through a hole' },
+    'ear': { must: [/Mrs Pringle has her ear to the box/i], says: 'Mrs Pringle listening to the box' },
+    'two': { must: [/are both asking/i], says: 'two members asking at once' },
+    'slope': { must: [/The floor is sloping/i], says: 'the box tipping up at one end' },
+    'card': { must: [/You have the card Bridie needs/i], says: 'the right card in hand' },
+    'hole': { must: [/Cut a hole for each hand/i], says: 'a green ring round the first hand' },
+    'low': { must: [/It is Kit/i], says: 'a hand low down on the cardboard' },
+    'light': { must: [/Keep your scissors out of her light/i], says: 'Mrs Pringle looking in while holes are cut' },
+    'many': { must: [/Eighteen hands now/i], says: 'many hands and holes taped shut' },
+    'push': { must: [/Move the mouse to catch things/i], says: 'the box rolling along the corridor with things falling' },
+    'jump': { must: [/Space bar jumps/i], says: 'the box on the way to club night' },
+    'which': { must: [/Which one is she/i], says: 'eight boxes with one under the mouse' },
+    'say': { must: [/does not sound like a machine/i], says: 'eight boxes that each say something' },
+    'more': { must: [/Click a game/i], says: 'the eleven games to choose from' }
+  },
   'j1-07': {
     'off': { must: [/It is dark\. There is one switch/i], says: 'the one switch, off' },
     'on': { must: [/You are locked in/i], says: 'the one switch, on' },
