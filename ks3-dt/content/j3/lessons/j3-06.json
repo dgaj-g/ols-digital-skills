@@ -31,7 +31,7 @@
      },
      "rail": {
       "late": "Late shift",
-      "donow": "Do now",
+      "donow": "Warm up",
       "open": "The job",
       "c1": "1 · The question",
       "c2": "2 · Two at once",
@@ -114,7 +114,7 @@
       "stamped": "You stamped it {stamp}. Your reason: {reason}."
      },
      "donow": {
-      "kicker": "Do now",
+      "kicker": "Warm up",
       "intro": "Here are five quick questions from earlier lessons. Click an answer to see if it is right.",
       "progress": "Question {n} of 5",
       "right": "Right.",

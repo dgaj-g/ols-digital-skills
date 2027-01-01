@@ -3481,5 +3481,15 @@
     ],
     "why": "31 Dec 2026: the key ring is now called callin, because ring is a word the platform keeps for itself; the words are unchanged",
     "last": true
+  },
+  "j3-06 › nightdesk › config › strings › rail.donow": {
+    "from": "Do now",
+    "to": "Warm up",
+    "why": "1 Jan 2027: the first questions are called Warm up in every lesson"
+  },
+  "j3-06 › nightdesk › config › strings › donow.kicker": {
+    "from": "Do now",
+    "to": "Warm up",
+    "why": "1 Jan 2027: the first questions are called Warm up in every lesson"
   }
 }

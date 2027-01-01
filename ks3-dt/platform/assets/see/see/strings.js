@@ -50,9 +50,9 @@
       noIdea: 'No idea.',
       lines: ['It knows nothing yet.', 'Today you teach it.'],
       go: 'Choose what to teach it',
-      jobFirst: 'Read what it thinks. Then press Go to the Do now.',
-      helpFirst: ['Read what your computer thinks.', 'Press Go to the Do now.'],
-      goFirst: 'Go to the Do now'
+      jobFirst: 'Read what it thinks. Then press Go to the warm-up.',
+      helpFirst: ['Read what your computer thinks.', 'Press Go to the warm-up.'],
+      goFirst: 'Go to the warm-up'
     },
 
     teach: {

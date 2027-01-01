@@ -112,7 +112,7 @@ const recOf = page => page.evaluate(([email, cls]) => { const db = JSON.parse(lo
     let o = await openLesson(page, true), fr = o.fr;
     must(o.tile, 'Lesson 7 is on her lesson screen as Teach It To See');
     must(o.first === 'see-first', 'it opens on her first drawing, before the Do-Now');
-    must(o.afterFirst === '_recap', 'Go to the Do now leads to the platform\'s Do-Now');
+    must(o.afterFirst === '_recap', 'Go to the warm-up leads to the platform\'s Do-Now');
     must(await chunkNow(page) === 'see', 'after the Do-Now the whole hour is one step, in its frame');
     must(!(await page.evaluate(VISIBLE, '#chunk-host .rescue-loading')), 'no loading line is left on screen once the page is in');
     const xpStart = await page.evaluate(() => App.state.xp);

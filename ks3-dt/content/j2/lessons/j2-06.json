@@ -32,7 +32,7 @@
      "chapters": [
       {
        "id": "donow",
-       "label": "Do now",
+       "label": "Warm up",
        "min": 5
       },
       {
@@ -107,7 +107,7 @@
       "startAgain": "Start again"
      },
      "donow": {
-      "kicker": "Do now",
+      "kicker": "Warm up",
       "intro": "Here are five questions from earlier lessons. Click the answer you think is right.",
       "progress": "Question {n} of 5",
       "right": "Right.",

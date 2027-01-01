@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var S = {};
-  S.strip = ['Do now', '1 The tracks', '2 The walls', '3 The growing square', '4 The way home', 'Home'];
+  S.strip = ['Warm up', '1 The tracks', '2 The walls', '3 The growing square', '4 The way home', 'Home'];
   S.btn = { next: 'Next', back: 'Back', run: 'Run', stop: 'Stop it', pause: 'Pause', home: 'Home', carryOn: 'Carry on', startAgain: 'Start again',
     nameHer: 'Name her', finish: 'Finish', tryAgain: 'Try again' };
   S.common = { paused: 'Paused. Click Pause again to carry on.', runningOut: 'Running out of time? You have finished this chapter, and your place is saved. Click Home to stop here. To keep going, click Carry on.',

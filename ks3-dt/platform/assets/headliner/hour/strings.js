@@ -5,7 +5,7 @@
   g.S = {
     lesson: { title: 'The Headliner', strip: 'J2 · Lesson 6 · The Headliner', slot: 'Festival Planner' },
     chapters: [
-      { id: 'donow', label: 'Do now', min: 5 },
+      { id: 'donow', label: 'Warm up', min: 5 },
       { id: 'open', label: 'The job', min: 3 },
       { id: 'c1', label: '1 · The grid', min: 7 },
       { id: 'c2', label: '2 · The copy', min: 9 },
@@ -16,7 +16,7 @@
       { id: 'close', label: 'Finish', min: 8 }
     ],
     common: { ifNoQuotes: 'Words inside an IF need quote marks round them, like "Book her". Numbers and box names do not.', noEq: 'Put = at the start of the sum. Without =, the box shows your typing, not the answer.', fillEmptyOne: '{boxes} is still empty. Drag the square down to {to}, or press Fill down.', fillEmptyMany: '{boxes} are still empty. Drag the square down to {to}, or press Fill down.', next: 'Next', start: 'Start', check: 'Check', fill: 'Fill down', fillPick: 'Click {from} first. Then press Fill down.', fillNow: '{from} is right. Now press Fill down to copy it down to {to}.', back: 'Back', hint: 'Give me a hint', hint2: 'Another hint', hint3: 'Show me the answer', gotIt: 'Got it', tryAgain: 'Try again', skip: 'I know this. Skip.', watched: 'I have read this. Now I will try.', youAreHere: 'You are here', partOf: 'Part {n} of {total}', minsLeft: 'Minutes left in this hour: {m}', pause: 'Pause', paused: 'Paused. Nothing is lost. Press Pause again to carry on.', welcomeBack: 'Welcome back. You were on {where}. Your sheet is exactly as you left it.', welcomeWhere: { donow: 'the Do now questions', open: 'the screen called The job', poster: 'the festival poster', close: 'the last part' }, outOfTime: 'Time is nearly up. Finish this part. Then press Finish in the row of parts at the top. The other parts stay open for next time.', xp: '+{n} points', done: 'Done', lighter: 'This computer shows the lesson in a simpler way.', nextTime: 'Next time', soundOn: 'Sound is on', soundOff: 'Sound is off', doneWhen: 'This part is done when {what}.' },
-    donow: { kicker: 'Do now', intro: 'Here are five questions from earlier lessons. Click the answer you think is right.', progress: 'Question {n} of 5', right: 'Right.', wrong: 'Not that one. The right answer is shown.', finish: 'The warm-up is done. Now for today’s job.', button: 'On to the job' },
+    donow: { kicker: 'Warm up', intro: 'Here are five questions from earlier lessons. Click the answer you think is right.', progress: 'Question {n} of 5', right: 'Right.', wrong: 'Not that one. The right answer is shown.', finish: 'The warm-up is done. Now for today’s job.', button: 'On to the job' },
     opening: {
       kicker: 'J2 · Lesson 6',
       line1: 'Today you make a computer do your sums.',
