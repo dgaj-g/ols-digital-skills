@@ -28,58 +28,192 @@
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Lesson 2 · First Words in Python",
      "sub": "You write your first Python today, and make the computer print exactly the right words — J3 · Lesson 2 of 17",
-     "notes": "WHERE THE CLASS IS: coming in, logging in to the computer, then opening the class link from Google Classroom. The lesson opens itself on the Do-Now, which is a short warm-up of questions from Lesson 1. It marks itself as they settle, and it is never graded and never public.\n\nSAY: \"Log in, open the class link, and work through the warm-up questions. When the warm-up ends you land on a page headed “Every day on a film set starts with one sheet of paper.” — stop there and look up.\"\n\nWATCH FOR: a pupil who has not finished Lesson 1 gets no warm-up at all, because it only ever serves questions from lessons that pupil has completed. That screen goes straight to today's card, and it is correct rather than broken.\n\nWHEN TO MOVE: when most screens show the page headed “Every day on a film set starts with one sheet of paper.” — a page of text with no buttons on it yet — stop the room, eyes front."
+     "notes": "WHEN: pupils are logged in and working through the warm-up questions. When the screen gets to the card called Today's call sheet, they stop there. These opening slides take about seven minutes.\n\nDO: ask everybody to take their hands off the mouse and look at the board.\n\nSAY: today you write real computer code. Most of you have never written this kind before, and that is fine. We start from the very first word."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "In this lesson you will…",
-     "bullets": [
-      "Write a line of Python that prints exactly the words you want, and no other words.",
-      "Put a word into a box with a name on it (a variable), use that box in more than one place, and change it in one place only.",
-      "Get Python to work out a sum inside a printed line, then read the console — the strip where a program's words come out — to check the answer."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is Python?",
+         "A language for giving a computer **instructions**. People use it to make websites and apps."
+        ],
+        [
+         "What is a program?",
+         "A list of instructions. The computer does them one at a time, from the top down."
+        ],
+        [
+         "What will you do?",
+         "Write four short programs that put the right words on the screen."
+        ],
+        [
+         "Do you need to know Python?",
+         "No. Everybody starts today from the beginning."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: eyes front, today's card waiting on their screens.\n\nSAY: \"Three things today.\" Then read the three lines out.\n\nWATCH FOR: the second line is the one that matters most. Typing a name once and printing it twice is the idea the rest of programming stands on, and it is the first time these pupils meet it.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: where else do you follow a list of instructions from the top down? Take two or three answers. Good ones are a recipe, or the steps for building flat-pack furniture.\n\nTHEN SAY: a program is the same. The big difference is that a computer does exactly what the line says. It never guesses what you meant."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What a call sheet is",
-     "bullets": [
-      "A call sheet is the single piece of paper a film or theatre crew works from.",
-      "It carries the title, the times and the numbers everyone needs for the day, and somebody prints it every morning.",
-      "In this lesson the call sheet is printed by a program, and this hour you write that program.",
-      "The language is Python. You type it, it is one of the most used languages in the world, and a great deal of real software is written in it."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: your film is shown tonight",
+     "sub": "It is on at a theatre called **The Harbour Light**. The team needs a call sheet.",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a call sheet?",
+         "One page that tells the whole team where to be, and when."
+        ],
+        [
+         "What goes on yours?",
+         "The name of the theatre, the time the doors open, and the money from the seats."
+        ],
+        [
+         "How do you make it?",
+         "You do not write it by hand. Your Python programs print it, one piece at a time."
+        ]
+       ]
+      },
+      {
+       "bar": "In Python, **print** means put words on the screen. No paper comes out."
+      }
      ],
-     "notes": "WHERE THE CLASS IS: eyes front, screens ignored.\n\nSAY: read the four lines out. The pupils' own card says the same thing in their own words in a moment, so they meet it twice on purpose.\n\nTHE THING TO KNOW BEFORE YOU START, and it is worth saying to the room in your own words: this class starts Python from zero by design — nothing from last year is assumed. Everything a pupil meets in this hour is taught in this hour. No pupil is behind at the start of it.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: every film and every play has a call sheet. If it says the wrong time, people turn up late. So each word on it has to be right.\n\nASK: what would you need to know if you were working at a show tonight? Take two or three answers. Good ones are the place, the time, and what your job is.\n\nTHEN SAY: read the three rows aloud. Then read the bar at the bottom. That word, print, is the first Python word you learn."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour works",
-     "size": 15,
-     "bullets": [
-      "The job is always the same, and it is the whole lesson: MAKE THE CONSOLE SAY IT.",
-      "First a short film, with no sound. Every word you need is written on the screen.",
-      "Then four BUILDS. A build is one small job, and each one shows you the exact lines the call sheet must have.",
-      "You put the Python together, press RUN, and the console shows you what your program really printed.",
-      "Exactly what was asked for gets you MATCHED. Anything else gets you NOT YET, and a run that does not work costs you nothing."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your first look at Python",
+     "sub": "These two lines are from the film. They are for a different theatre.",
+     "show": [
+      {
+       "beside": "open-lines",
+       "share": 0.56,
+       "with": [
+        [
+         "Line 1",
+         "It prints the name of a theatre: THE RIVER STAGE.",
+         "first"
+        ],
+        [
+         "Line 2",
+         "It prints the time that the doors open. Line 1 always goes first.",
+         "second"
+        ],
+        [
+         "Brackets and speech marks",
+         "The words to print sit inside them. Python needs both."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: eyes front. This is the slide that sets the tone for the whole hour.\n\nSAY: read the five lines out, and land the last one hardest. A wrong run is not a mistake to be embarrassed about — it is how the hour is designed to be worked.\n\nWHY: pupils who believe a wrong run costs them something stop pressing RUN and start asking an adult instead, and the adult is not the one who is meant to be checking.\n\nWHEN TO MOVE: straight on."
+     "notes": "DO: point to each line first. Then read its label aloud.\n\nASK: what will this program put on the screen? The answer is two lines: THE RIVER STAGE, and then Doors open at 8.\n\nASK: will the word print come out on the screen? The answer is no. That word is the instruction. Only the words inside the speech marks come out."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Ready? Go.",
-     "size": 15,
-     "bullets": [
-      "Back to your screens. Today's card types itself out, so wait for the last line.",
-      "We read it together. It tells you what a call sheet is and what this hour asks of you.",
-      "Then press Start the film, and watch the film on your own computer.",
-      "The film has no sound and it comes in four parts. The buttons underneath jump to any part.",
-      "When the film ends, stop and look up."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 240,
+       "rows": [
+        [
+         "1. The film",
+         "It shows you how Python works. It has no sound."
+        ],
+        [
+         "2. Builds 1 and 2",
+         "You print the theatre’s name, then the times."
+        ],
+        [
+         "3. Builds 3 and 4",
+         "You print the thank you, then the money."
+        ],
+        [
+         "4. Extra jobs",
+         "You can pick one if you have time."
+        ],
+        [
+         "5. Two cards to read",
+         "What you did today, and what comes next."
+        ],
+        [
+         "6. The last two screens",
+         "You answer one question, then say how it went."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to read today's card on their own screens.\n\nSAY: \"Back to your screens. The card types itself out, so wait for the last line before we read it.\" Wait until the room is on the card before you say another word.\n\nTHEN SAY: \"We are reading this together.\" Read it aloud while pupils follow on their own screens. It says the same thing in the pupils' own words, and it names the four builds in order.\n\nTHEN SAY: \"Press Start the film. Watch it on your own computer.\"\n\nWATCH FOR: if the class link is not on Google Classroom, go back to the teacher tools you used to unlock this lesson, open the Classes tab at the top, and put this class's QR code on the board — pupils scan it instead of using the link.\n\nWHEN TO MOVE: send them into the film, then put the film slide up while they watch."
+     "notes": "SAY: these are the six steps. Read each row aloud. A build is one short program that you put together.\n\nTHEN SAY: I will stop the class before builds 1 and 2, and again before builds 3 and 4. I will show you what to do each time. So you do not have to remember it all now."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "sub": "This is the screen for Build 1.",
+     "show": [
+      {
+       "beside": "open-screen",
+       "share": 0.58,
+       "with": [
+        [
+         "Stuck? Show me",
+         "This button shows you the next thing to do.",
+         "help"
+        ],
+        [
+         "What to build",
+         "The line in dark blue says what this program is for.",
+         "goal"
+        ],
+        [
+         "The target",
+         "These are the words your program has to print.",
+         "target"
+        ],
+        [
+         "Your job now",
+         "It is the line at the top. Read it first on every screen."
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: every screen today has Your job now at the top. When you do not know what to do, look there first.\n\nASK: what does this first program have to print? The answer is THE HARBOUR LIGHT. It is in The target."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "You do not know what to do",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "The screen says NOT YET",
+         "Read the yellow box. It tells you what is different. Change one thing and run it again."
+        ],
+        [
+         "Python shows an error",
+         "Nothing is broken. Read the plain words under it. They say what to fix."
+        ],
+        [
+         "You moved the wrong line",
+         "Click **Put this line back**. You can run your program as many times as you like."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nTHEN SAY: people who write code for a living see errors every day. An error is the computer telling you where to look.\n\nDO: tell the class to start. They read the card, then they click Start the film.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -89,19 +223,32 @@
    "label": "The film",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The film — on your own screen",
-     "shot": "film",
-     "size": 15,
-     "bullets": [
-      "The film has no sound, so every word you need is written on the screen. Read as you watch.",
-      "It comes in four parts, and the buttons underneath jump to any of them.",
-      "The parts are: what Python is · print, exactly · a box with a name on it (a variable) · reading an error without fear.",
-      "If the film will not play, carry on and tell whoever is in the room. Every idea in it is written again on the build cards.",
-      "When it ends, stop and look up."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The film: how Python works",
+     "sub": "It lasts just under five minutes. Watch it on your own screen.",
+     "show": [
+      {
+       "beside": "open-film",
+       "share": 0.52,
+       "with": [
+        [
+         "There is no sound",
+         "Your computer is not broken. The words are on the screen, so read them."
+        ],
+        [
+         "Four parts",
+         "Each button jumps to one part. Use them to see a part again."
+        ],
+        [
+         "When it ends",
+         "Click this button. Then you go on to the builds.",
+         "done"
+        ]
+       ]
+      }
      ],
-     "notes": "[FILM — pupil-led: every pupil watches it on their own computer, at their own pace. Nothing is played from the front, and there is nothing here for you to demonstrate.]\n\nWHERE THE CLASS IS: today's card read, the film screen open on every monitor.\n\nSAY: \"The film is silent, so read as you watch. It comes in four parts, and the buttons underneath let you go back over any part. When it ends, stop and look up.\"\n\nWHY IT MATTERS: the film is where a box with a name on it — a variable — is first shown, and where an error is shown as something to read rather than something to be afraid of. Both come straight back in the builds.\n\nWHILE THEY WATCH: walk the room. Anyone whose film will not play should simply carry on — the build cards carry every idea in it, and the pupil's own screen says so.\n\nWHEN TO MOVE: when most of the room has reached the end of the film, stop everybody for the first two builds."
+     "notes": "SAY: the film has four parts. The first part says what Python is. The second part is about print. The third part is about a box with a name on it. The last part is about reading an error.\n\nDO: walk around the room while they watch. Nobody should be stuck on this screen.\n\nALSO SAY: you do not have to remember all of it. Each thing in the film comes up again when you need it.\n\nLEAVE THIS SLIDE UP while they watch."
     }
    ]
   },
@@ -112,34 +259,130 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "STOP — eyes front · The top of the call sheet",
-     "bullets": [
-      "Builds 1 and 2 are the two smallest jobs in Python.",
-      "Build 1 prints one exact line. Build 2 prints two lines in the right order.",
-      "The target at the top of the card is exactly what the console has to print — every letter, every space.",
-      "The console prints exactly what your program says, never what you meant. One capital letter out of place and the printed line does not match The target.",
-      "Nothing is taken off you for a run that does not work, and you can run as many times as you like."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Builds 1 and 2: how a build works",
+     "sub": "Click **Open the call sheet** to begin.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "1. Read the target",
+         "It shows the exact words that your program has to print."
+        ],
+        [
+         "2. Choose your lines",
+         "Click a line, or drag it, to put it in **Your program**."
+        ],
+        [
+         "3. Fill the gap",
+         "Some lines have a gap. Type the missing words in it."
+        ],
+        [
+         "4. Run it",
+         "Click **Run my program**. What it prints comes up in **The console**."
+        ],
+        [
+         "How do you win?",
+         "The words in the console match the target. Then you see **MATCHED**."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: film finished, screens ignored, eyes front. Nobody has written a line of Python yet.\n\nSAY: read the five lines out. The word to lean on is EXACT — the console prints what the program really says, not what the pupil hoped it would say. The card puts it well: it does not guess what you meant, and tonight's audience is standing outside a theatre whose name has to be right.\n\nSAY THIS TOO, because it is what keeps a first coding lesson calm: a wrong run costs a pupil nothing and is part of the design. The lines come straight back and the pupil tries again.\n\nFOR YOU, AND IT IS THE REASON THIS HOUR IS SAFE TO COVER: the checker, not the teacher, is the authority on whether code is correct — you never need to read Python. RUN really runs the pupil's own program, the console shows what it printed, and the card gives the verdict on its own. Your job is the room, not the code.\n\nAND REMEMBER: this class starts Python from zero by design — nothing from last year is assumed. A pupil who says she has never done any of this before is exactly right, and is not behind.\n\nWHEN TO MOVE: straight on to the next slide, then send them in."
+     "notes": "WHEN: when most pupils have clicked Done watching.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: all four builds work the same way. If you can do the first one, you can do them all. Read each row aloud.\n\nTHEN SAY: the console is the dark box under your program. It shows you what your program printed.\n\nASK: who decides if your program is right? The answer is the target. The website checks your words against it."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What a build looks like",
-     "shot": "build",
-     "size": 15,
-     "bullets": [
-      "Press Open the call sheet, and the first build opens.",
-      "All the lines you can use are listed under the heading **The lines**.",
-      "Drag the ones you want into **Your program**, in the order they should run.",
-      "Some lines have a gap in them for you to type into, and each gap says what it wants.",
-      "Press RUN my program. The console underneath shows exactly what your program printed.",
-      "MATCHED means your console printed exactly what **The target** shows. NOT YET means it did not — your lines come back so you can try again."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Here is Build 1 before you start",
+     "sub": "Nothing has been moved yet.",
+     "show": [
+      {
+       "beside": "open-build",
+       "share": 0.6,
+       "with": [
+        [
+         "The target",
+         "Your program has to print these words.",
+         "target"
+        ],
+        [
+         "Your program",
+         "It is empty. Put your lines here.",
+         "prog"
+        ],
+        [
+         "The lines",
+         "They are on the left. This build only has one."
+        ],
+        [
+         "Run my program",
+         "The button is pale for now. It turns on when you move a line."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to open the first build.\n\nSAY: \"Press Open the call sheet. Build one is one line long. Build two is two lines, and getting them the right way round is the whole of it.\"\n\nTHEN SAY: \"RUN stays asleep until you have moved at least one line into Your program, and the card tells you so.\"\n\nWHAT THE CONSOLE DOES: it shows what the program really printed. If Python stops instead, it shows Python's own words first and a plain-English line underneath them. The verdict never tells a pupil which line to change — that part is deliberately hers.\n\nIF A GAP IS LEFT EMPTY: RUN does not run at all. The card says which gap is still empty and puts the cursor in it, so nothing fails silently.\n\nWHILE THEY WORK: circulate, and read the CONSOLE over shoulders rather than the verdict. What actually came out tells you what a pupil thinks a line does, which is the only thing worth teaching into.\n\nWHEN TO MOVE: the badge card First Words lands when both builds have matched. When those cards start appearing around the room, stop everybody."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: the line starts on the left. You want it on the right. Click it once and it moves over.\n\nASK: why can nobody click Run my program yet? The answer is that there is no program. You have to move a line across first."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Now fill the gap, then run it",
+     "sub": "The line has moved across. The gap is still empty.",
+     "show": [
+      {
+       "beside": "open-moved",
+       "share": 0.6,
+       "with": [
+        [
+         "The gap",
+         "Click the yellow part, then type. The words under it tell you what goes in.",
+         "gap"
+        ],
+        [
+         "Put this line back",
+         "Use this if you moved a line that you do not want.",
+         "back"
+        ],
+        [
+         "Run my program",
+         "It is bright yellow now, so you can click it."
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: the speech marks are there already. You only type the words that go between them.\n\nASK: what happens if you click Run my program and the gap is empty? The answer is that the program does not run. The screen tells you which gap to fill."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Look out: every letter counts",
+     "sub": "This pupil typed the right words, but the screen says **NOT YET**.",
+     "show": [
+      {
+       "beside": "open-nearly",
+       "share": 0.56,
+       "with": [
+        [
+         "What the pupil typed",
+         "The name is spelled correctly, but it is in small letters.",
+         "typed"
+        ],
+        [
+         "What came out",
+         "Python printed exactly that. It never tidies up your typing.",
+         "console"
+        ],
+        [
+         "What to do next",
+         "The yellow box says what is different. Fix it, then run again.",
+         "verdict"
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: think about a password. If yours has a capital letter in it and you type a small one, you do not get in. Python is just as strict.\n\nASK: what does this pupil have to change? The answer is the letters. They should all be capitals, the same as the target.\n\nALSO SAY: in Build 2 there are more lines than you need. One of them prints the wrong words. Compare each line with the target, and leave the wrong one where it is.\n\nWATCH OUT FOR: capital letters and spaces. They are the reason for most of the NOT YET messages.\n\nLEAVE THIS SLIDE UP while they do builds 1 and 2. Tell pupils to carry on."
     }
    ]
   },
@@ -150,34 +393,133 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "2",
-     "heading": "STOP — eyes front · The rest of the call sheet",
-     "bullets": [
-      "Builds 3 and 4 are the last two, and build 3 is the one that matters most.",
-      "So far every word you printed was typed into the line that printed it.",
-      "Now the theatre's name goes into a VARIABLE instead: a box with a name on it, holding one value.",
-      "Two different lines then use that box. Change what is in the box, and both lines change with it.",
-      "Then a sum. Python works it out inside the printed line, so nobody types the answer in.",
-      "Finish both and the encore sheet opens up: optional, worth no points, and you can stop whenever I call time."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Builds 3 and 4: a box with a name on it",
+     "sub": "Python calls this box a **variable**. This program is from the film.",
+     "show": [
+      {
+       "beside": "open-box",
+       "share": 0.56,
+       "with": [
+        [
+         "Fill the box",
+         "Line 1 makes a box called venue. The = sign puts the name of the theatre in it.",
+         "fill"
+        ],
+        [
+         "Use the box",
+         "Lines 2 and 3 both say venue. Python looks in the box and prints what it finds.",
+         "use"
+        ],
+        [
+         "Why bother?",
+         "You type the long name once, and you can use it as often as you like."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the first badge earned, screens ignored, eyes front.\n\nSAY: read the five lines out, and take the middle three slowly. The pupils type the name once, into the gap in the first line, and it comes out twice.\n\nTHE PAYOFF, worth saying in your own words: if the show moved to a different theatre tomorrow, you would change one box, and every line that uses it would change with it. That is why anybody bothers with a variable at all.\n\nTHE ONE DIFFERENCE BUILD 3 IS REALLY ABOUT: a name used WITHOUT speech marks means the box. The same word INSIDE speech marks is just those letters. The card says it and the film showed it.\n\nDO NOT stand over a pupil reading her Python and correcting it. The checker, not the teacher, is the authority on whether code is correct, and you never need to read Python to help here. Ask what came out in the console instead, and let the pupil tell you.\n\nFOR THE ONES WHO FINISH EARLY: after build 4 matches, the screen opens the encore sheet — a short list of optional jobs that carry NO POINTS at all, and that nothing later in the year needs. That is deliberate: they are for pupils with time or appetite, not a way for the quickest to get further ahead. The first of them is the encore, where the house has to take 300 pounds and the pupil chooses both the price and the number of seats, so two pupils can both be correct with different numbers. They sit outside the hour, and they stay open after the lesson is finished, so a pupil can come back to them another day.\n\nAND THE ONE TO SAY OUT LOUD WHEN TIME IS UP: tell the room to click the grey button that reads “Nearly time up? Click here to finish the rest of the lesson.” It is on the encore sheet and inside every job, so nobody has to finish anything first and nobody loses anything by clicking it — a half-done job simply goes back to its start, and it takes each pupil straight on to the closing cards, the marked question and the evaluation.\n\nWHEN TO MOVE: straight on to the next slide, then send them in."
+     "notes": "WHEN: when most pupils have the First Words badge.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nDO: show the class a pencil case or a lunch box. Say: I write the word snack on the lid. Then I put an apple inside. If I ask you for the snack, you give me the apple. You do not give me the lid.\n\nSAY: a variable works like that. The name on the lid is venue. The thing inside is THE RIVER STAGE. Now point to each line, and read its label aloud.\n\nASK: what does line 2 print? The answer is: Curtain up at THE RIVER STAGE.\n\nASK: the show moves to a new theatre. How many lines do you have to change? The answer is one, the line that fills the box."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What changes in these two builds",
-     "shot": "variable",
-     "size": 15,
-     "bullets": [
-      "A line with = in it makes a variable: the name on the left, the value on the right.",
-      "In Python, = means put this into that box. It does not mean is the same as.",
-      "A line that fills a box has to come above any line that uses it.",
-      "In the last build, one gap asks what a seat costs and the other asks how many seats there are.",
-      "Press RUN, read the console, and fix what needs fixing. Nothing is taken off you for a run that does not work."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Build 3: one name, used twice",
+     "sub": "Nothing has been moved yet. This time you choose from four lines.",
+     "show": [
+      {
+       "beside": "open-venue",
+       "share": 0.54,
+       "with": [
+        [
+         "The target",
+         "Two sentences. The name of the theatre is in both of them.",
+         "target"
+        ],
+        [
+         "The box line",
+         "Type the name of the theatre in the gap. You only type it once.",
+         "gap"
+        ],
+        [
+         "Fill the box first",
+         "Python reads from the top. So the line with = has to go above the others."
+        ],
+        [
+         "One line is wrong",
+         "Work out which one, and leave it where it is."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to open build 3.\n\nSAY: \"Press Open the call sheet again. Build three uses one box in two lines. Build four asks Python to do the sum for you.\"\n\nTHEN SAY: \"When a build matches, press Next build. After the last one, press Continue.\"\n\nWHAT THE LAST BUILD ADDS: the line wraps the sum in str( ) so the + can stick the answer onto the words, and the card says exactly how. Python refuses to join a word to a number on its own, and when it refuses the console explains why in plain English underneath Python's own message.\n\nTHIS IS THE LONGEST STRETCH OF THE HOUR, so keep circulating. The pupils who need you are the ones whose console still says nothing has run yet.\n\nWHEN TO MOVE: the badge card Call Sheet Printed lands when both builds have matched. When most of the room has it, bring them back together."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nASK: why does the box line have to be first? The answer is that Python starts at the top. If the box is not filled yet, there is nothing in it to print.\n\nWATCH OUT FOR: pupils who drag all four lines across. Ask them to read each line and say aloud what it will print."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Build 4: the computer does the sum",
+     "sub": "It works out how much money the seats made.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "Two boxes",
+         "One box is called price. The other box is called seats."
+        ],
+        [
+         "Type numbers only",
+         "Type the digits. Do not type a pound sign or any words."
+        ],
+        [
+         "What does * mean?",
+         "It means multiply. On a keyboard there is no × key for sums."
+        ],
+        [
+         "What does str( ) do?",
+         "It turns a number into text, so that Python can join it to a sentence."
+        ],
+        [
+         "What is left out?",
+         "Two of the print lines are wrong. Leave them where they are."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read each row aloud.\n\nASK: a school play sells 20 tickets, and each ticket is 5 pounds. How much money is that? The answer is 100 pounds. What did you do with the two numbers? You multiplied them. That is the sum your program does.\n\nTHEN SAY: the print line in this build is the longest one today. Do not let it put you off. Nobody has to type it. You only pick the right one.\n\nLEAVE THIS SLIDE UP while they do builds 3 and 4. Tell pupils to carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Finished all four? Try the encore sheet",
+     "sub": "An encore is something extra at the end of a show.",
+     "show": [
+      {
+       "beside": "open-extras",
+       "share": 0.54,
+       "with": [
+        [
+         "Three extra jobs",
+         "Each one is another program to build. Pick any of them.",
+         "jobs"
+        ],
+        [
+         "They are extra",
+         "They give no points, and you do not have to finish one."
+        ],
+        [
+         "If you leave a job",
+         "It starts again from the beginning the next time you open it."
+        ],
+        [
+         "When time is nearly up",
+         "Click this button to go on to the rest of the lesson.",
+         "finish"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils have finished Build 4. Nobody else needs to stop.\n\nSAY: if you have finished all four builds, look at this. Read the four boxes aloud.\n\nWATCH OUT FOR: about twelve minutes before the end, ask everybody in an extra job to click the button that starts with \"Nearly time up?\"."
     }
    ]
   },
@@ -198,7 +540,7 @@
       "The second card is about next fortnight, when you build a playlist engine.",
       "Every box you made today holds ONE value. A playlist is a list of many, in an order."
      ],
-     "notes": "WHERE THE CLASS IS: both badges earned, reading two short cards on their own.\n\nSAY: \"Two cards, on your own. Read the first one properly — it is the whole of today in four lines.\"\n\nBEFORE THAT, IF ANYONE IS ON THE ENCORE SHEET: point them at the grey button that reads “Nearly time up? Click here to finish the rest of the lesson.” — it is on the encore sheet and inside every job, it costs nothing, and it brings her here.\n\nWHAT THE FIRST CARD DOES: it names the four things the pupils have just used, in the pupils' own words. Those four lines are the ones worth being able to say out loud, and next lesson is built on them.\n\nWHAT THE SECOND CARD SAYS: next fortnight is a playlist engine. There is nothing to bring and nothing to do in between, and this lesson stays open on the year map — the screen showing all seventeen lessons, which they reach from the Year map button at the top left — for anyone who wants to look back through the four builds.\n\nWHEN TO MOVE: when both cards are confirmed, put the next slide up."
+     "notes": "SAY: there are two short cards to read. Click Start, and read the first card. It has today's Python on it.\n\nASK: what is a variable? The answer is a box with a name on it, and a value inside. What does print do? The answer is that it puts words on the screen.\n\nTHEN SAY: the second card tells you about next time. One box will hold a whole list of songs."
     }
    ]
   },
@@ -217,7 +559,7 @@
       "You find out whether you were right, and why, at the very end of the lesson.",
       "That comes after the How did it go? screen, so do not sit waiting for an answer."
      ],
-     "notes": "NOTHING ABOUT THE MARKED QUESTION GOES ON THE BOARD. No slide in this deck shows the question or any part of it, so you can leave any slide up while they answer.\n\nWHERE THE CLASS IS: one question, on their own.\n\nSAY: \"One question, on your own, and this one is marked. The website records how the class did, so no conferring.\"\n\nTHEN SAY: \"You find out whether you were right, and why, right at the end — after the last screen. Do not sit waiting for it.\"\n\nWHY THE VERDICT IS HELD BACK: nobody sees the right answer while other pupils are still answering. Tell the class that plainly, or the wait reads as the website being broken.\n\nDO NOT answer it at a desk. It is the one marked thing in the hour, and it is the one honest read you get on the class.\n\nWHEN TO MOVE: when the room has answered, straight on to the last screen."
+     "notes": "SAY: there is one last question, and this one is marked. Do it on your own. You find out if you were right at the very end, after the last screen.\n\nTHEN SAY: then tell me honestly how today went. Only I can read what you write in the comment box.\n\nWATCH OUT FOR: do not talk the class through the question. You can see afterwards how they did.\n\nLEAVE THIS SLIDE UP. Nobody leaves before finishing \"How did it go?\"."
     }
    ]
   },
@@ -237,7 +579,7 @@
       "Sign out every time. If you stay signed in, anything the next person does on this computer looks like you did it.",
       "Chair in, area tidy, nothing left beside your machine."
      ],
-     "notes": "WHERE THE CLASS IS: on the last screen, then packing up.\n\nSAY: \"Last screen. Three sentences to rate, one choice about how hard the hour felt, and a comment box that comes to me and nobody else.\"\n\nNOBODY LEAVES WITHOUT FINISHING How did it go? It is compulsory, and it is how you hear from the pupils who never put a hand up. After a first hour of real code it matters more than usual: a pupil who found it hard will often say so here and nowhere else.\n\nTHEN SAY: \"Sign out. Chair in. Nothing left beside your machine.\"\n\nWHY: they were taught this rule in Lesson 1 and know it perfectly well, so hold them to it here.\n\nWHEN TO MOVE: dismiss when the room is signed out and tidy."
+     "notes": "SAY: there are two jobs before you stand up. Sign out first. If you stay signed in, anything the next person does looks like you did it. Then push your chair in and leave your area tidy.\n\nTHEN SAY: an hour ago most of you had never written a line of Python. Now you have written four programs, and they all work."
     }
    ]
   }

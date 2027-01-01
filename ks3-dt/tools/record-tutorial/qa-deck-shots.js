@@ -546,6 +546,15 @@ const OPENING_PINS = {
     'zero': { must: [/1 OF 12/i], says: 'the first Portfolio Zero question before anybody answers' },
     'pairs': { must: [/Which one sounds more like you/i, /Show my compass/i], says: 'the three pairs before anybody picks' },
     'extras': { must: [/Extra jobs/i, /Finish the rest of the lesson/i], says: 'the list of extra jobs' }
+  },
+  'j3-02': {
+    'screen': { must: [/1 . TITLE/i, /Print the theatre/i], says: 'the top of the lesson screen in the first build' },
+    'film': { must: [/print, exactly/i, /Done watching/i], says: 'the film card before the film is played' },
+    'build': { must: [/THE TARGET/i, /THE HARBOUR LIGHT/i], says: 'the first build before any line is moved' },
+    'moved': { must: [/Every line is in your program/i, /Put this line back/i], says: 'the first line moved across with its gap still empty' },
+    'nearly': { must: [/NOT YET/i, /A capital letter is different/i], says: 'a run that did not match because the capitals are missing' },
+    'venue': { must: [/Tonight at THE HARBOUR LIGHT/i, /Thank you for coming/i], says: 'the third build before any line is moved' },
+    'extras': { must: [/The encore sheet/i, /These jobs are extra/i], says: 'the list of extra jobs' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];
