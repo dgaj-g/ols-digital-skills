@@ -282,6 +282,13 @@ const OPENING_PINS = {
     'log': { must: [/Only tick if you saw it work/i], says: 'the case log and the last tick' },
     'release': { must: [/Play the whole game for a minute/i], says: 'the whole-game check at the Release Desk' }
   },
+  'j1-06': {
+    'patient': { must: [/Begin the operation/i], says: 'Bernadette, before the operation starts' },
+    'table': { must: [/Click a part to take it out/i, /0 of 7 jobs/i], says: 'the operating table with nothing found yet' },
+    'cards': { must: [/Which job did this part do/i], says: 'a part that has been taken out, and the seven jobs' },
+    'question': { must: [/Ward round/i, /Question 1 of 6/i], says: 'the first contest question, not answered' },
+    'order': { must: [/Lock in this order/i], says: 'the four mixed-up steps, not answered' }
+  },
   'j1-05': {
     'contracts': { must: [/catch it/i, /quiz master/i], says: 'the contracts to choose from' },
     'contract': { must: [/studio name/i, /sign the contract/i], says: 'the foot of an opened contract' },
