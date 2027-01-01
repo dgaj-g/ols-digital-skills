@@ -468,6 +468,17 @@ const OPENING_PINS = {
     'free': { must: [/lowest whole-pound ticket price/i], says: 'the first free time challenge' },
     'strip': { must: [/You are here/i], says: 'the strip of parts along the top' },
     'guess': { must: [/Guess first/i], says: 'a guess before a number is changed' }
+  },
+  'j2-07': {
+    'hook': { must: [/Ticket sales shoot up/i, /The scale starts at/i], says: 'the first chart with its slider' },
+    'screen': { must: [/CHART 1 OF 4/i, /Is this chart fair/i], says: 'the first chart to judge, nothing chosen' },
+    'case': { must: [/CHART 4 OF 4/i, /T-shirt sales have exploded/i], says: 'the fourth chart to judge, nothing chosen' },
+    'lie': { must: [/Car parking doubles/i, /times as tall/i], says: 'the scale trick before the slider is moved' },
+    'hours': { must: [/Nobody wants our burgers/i, /Hours on the chart/i], says: 'the hours trick before any hour is hidden' },
+    'honest': { must: [/Your chart appears here/i, /Send to four readers/i], says: 'the five tabs with nothing chosen' },
+    'readers': { must: [/A stall holder/i, /Clear to me/i], says: 'the four readers' },
+    'which': { must: [/TABLE 1 OF 4/i, /Which chart fits this best/i], says: 'the first table with no chart chosen' },
+    'more': { must: [/Spot it fast/i, /Go to the end questions/i], says: 'the ten extra activities' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];
