@@ -35,6 +35,7 @@
 | 1 Jan 2027 04:47 | 31 | 0872318e59-6828d927 | v31 S1 Unit 1 0872318e59-6828d927 | Computer hardware is now 49 slides that explain by moving (it was 87). Each part says what to look for first, then plays by itself and waits for Next. The All slides picker shows the finished picture for a slide that plays by itself. Token seen at the foot of /exec?build in the owner's browser. |
 | 1 Jan 2027 13:45 | 32 | 9ab0c1d9dc-bf4ece68 | v32 S1 Unit 1 9ab0c1d9dc-bf4ece68 | New topic 1.7 Cyberspace, network security and data transfer: 43 moving slides, five activities and a 66-question bank. Locked for every class until its teacher opens it. Token seen at the foot of /exec?build in the owner's browser. |
 | 1 Jan 2027 16:51 | 33 | 7542ecacd1-42ae7a08 | v33 S1 Unit 1 7542ecacd1-42ae7a08 | New topic 1.8 Cloud computing: 32 moving slides, five activities and a 41-question bank. Locked for every class until its teacher opens it. Token seen at the foot of /exec?build in the owner's browser. |
+| 1 Jan 2027 23:16 | 34 | b918979e40-91e36102 | v34 S1 Unit 1 b918979e40-91e36102 | New topic 1.9 Ethical, legal and environmental impact: two slide sets (63 moving slides), five activities and a 74-question bank. Computer hardware slide 37 tidied. 1.9 is locked for every class until its teacher opens it. Token seen at the foot of /exec?build in the owner's browser. |
 
 - Project: OLS Unit 1 Revision (owner dgartland021@c2ken.net)
 - Script ID: 1yS6ubuXCs4N05yeAESr_TpIaLaaNIIPHOH0XNTPZxXE_M_VOIPonBjvs
