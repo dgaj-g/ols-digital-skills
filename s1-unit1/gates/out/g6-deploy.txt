@@ -1,6 +1,6 @@
-G6 deploy log + token · 2027-01-01T13:47:01.151Z
+G6 deploy log + token · 2027-01-01T17:07:31.386Z
 PASS DEPLOY_LOG rows, served token, Code.gs header and the live /exec token agree
-INFO newest row: | 1 Jan 2027 13:45 | 32 | 9ab0c1d9dc-bf4ece68 | v32 S1 Unit 1 9ab0c1d9dc-bf4ece68 | New topic 1.7 Cyberspace, network security and data transfer: 43 moving slid
+INFO newest row: | 1 Jan 2027 16:51 | 33 | 7542ecacd1-42ae7a08 | v33 S1 Unit 1 7542ecacd1-42ae7a08 | New topic 1.8 Cloud computing: 32 moving slides, five activities and a 41-qu
 PASS CONTROL newest row names another build: fails
 PASS CONTROL seen token from another build: fails
 GREEN · 3 pass · 0 fail
