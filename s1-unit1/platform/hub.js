@@ -164,8 +164,8 @@ var Hub = (function () {
       var on = !(l.fx.length && l.fx[0].k === "in"), x = 0, y = 0;
       l.fx.forEach(function (e) { if (e.c > k) return; if (e.k === "move") { x = e.pts[e.pts.length - 1][0]; y = e.pts[e.pts.length - 1][1]; } else on = e.k === "in"; });
       l.e.style.opacity = on ? 1 : 0; l.e.style.transform = x || y ? spot(l, x, y) : "none"; }); }
-    function path(l, e) { // PowerPoint's own speeding up (a) and slowing down (b), along the path by its length
-      var at = [0], n = 30, out = [], v = 1 / (1 - e.a / 2 - e.b / 2), p = e.pts, q;
+    function path(l, e) { // PowerPoint's own speeding up (a) and slowing down (b), along the path by its length; a path with many bends gets more steps, so a circle stays round
+      var at = [0], n = Math.max(30, e.pts.length * 4), out = [], v = 1 / (1 - e.a / 2 - e.b / 2), p = e.pts, q;
       for (q = 1; q < p.length; q++) at.push(at[q - 1] + Math.hypot((p[q][0] - p[q - 1][0]) * 16, (p[q][1] - p[q - 1][1]) * 9));
       var all = at[at.length - 1] || 1;
       for (var f = 0; f <= n; f++) { var u = f / n, g = u < e.a ? v * u * u / (2 * e.a) : u > 1 - e.b ? 1 - v * (1 - u) * (1 - u) / (2 * e.b) : v * (u - e.a / 2);
@@ -245,7 +245,7 @@ var Hub = (function () {
       if (!on) { a.focus(); return; }
       document.getElementById("spback").textContent = fmt(L.pickBack, { i: i });
       var html = "";
-      for (var j = 1; j <= d.n; j++) html += '<button type="button" class="sthumb' + (j === i ? ' cur" aria-current="true' : '') + '" data-k="' + j + '"><img loading="lazy" alt="" src="' + h(slideUrl(deck, j, clicks(j) ? 0 : null)) + '"><span class="sn">' + h(fmt(L.pickOne, { i: j })) + '</span>' + (j === i ? '<em>' + h(L.pickHere) + '</em>' : '') + '</button>';
+      for (var j = 1; j <= d.n; j++) html += '<button type="button" class="sthumb' + (j === i ? ' cur" aria-current="true' : '') + '" data-k="' + j + '"><img loading="lazy" alt="" src="' + h(slideUrl(deck, j, clicks(j) && (d.plays || []).indexOf(j) < 0 ? 0 : null)) + '"><span class="sn">' + h(fmt(L.pickOne, { i: j })) + '</span>' + (j === i ? '<em>' + h(L.pickHere) + '</em>' : '') + '</button>';
       g.innerHTML = html;
       g.querySelectorAll(".sthumb").forEach(function (b) { b.onclick = function () { var k = +b.dataset.k; pick(false); go(k); }; });
       var c = g.querySelector(".cur"); if (c) { g.scrollTop = Math.max(0, c.offsetTop - (g.clientHeight - c.offsetHeight) / 2); c.focus({ preventScroll: true }); }
