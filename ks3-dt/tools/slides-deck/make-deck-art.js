@@ -1346,8 +1346,9 @@ const MOTIFS = {
     lines: (t, op, o) => {
       const low = !!(o && o.low), k = Math.min(1, op * 6), top = low ? 752 : 706;
       let out = '<path d="M0,4 H' + W + '" stroke="#7A5C2E" stroke-width="3" opacity="0.5"/>';
-      for (let x = 0, i = 0; x < W; x += 48, i++) {
-        out += '<path d="M' + (x + 5) + ',5 h38 l-19,30 Z" fill="' + [t.accent, '#FFD23F', t.accent2, '#FFFFFF'][i % 4] + '" opacity="0.85"/>';
+      /* the flags stop at 22 (11 pt): the small label above the title starts at 12 pt */
+      for (let x = 0, i = 0; x < W; x += 32, i++) {
+        out += '<path d="M' + (x + 4) + ',5 h24 l-12,17 Z" fill="' + [t.accent, '#FFD23F', t.accent2, '#FFFFFF'][i % 4] + '" opacity="0.85"/>';
       }
       out += '<path d="M0,' + (top + 8) + ' Q' + (W * 0.3) + ',' + (top - 34) + ' ' + (W * 0.55) + ',' + (top + 2) +
         ' T' + W + ',' + (top - 8) + ' V' + H + ' H0 Z" fill="#8CC668" opacity="0.75"/>';
@@ -1553,10 +1554,10 @@ const MOTIFS = {
       return out;
     },
     lines: (t, op, o) => {
-      const low = !!(o && o.low), k = Math.min(1, op * 10).toFixed(2), top = low ? 780 : 742, z = low ? 0.3 : 1;
+      const low = !!(o && o.low), k = Math.min(1, op * 10).toFixed(2), top = low ? 780 : 742, z = low ? 0.3 : 0.8;   /* 0.8 keeps the hats clear of the line of words above them */
       const png = fs.readFileSync(path.join(__dirname, 'pearl', 'strip.png')).toString('base64');
       return '<path d="M0,' + (top + 8) + ' C300,' + (top - 10) + ' 560,' + (top + 14) + ' 900,' + top + ' S1300,' + (top + 10) + ' ' + W + ',' + (top - 2) + ' L' + W + ',' + H + ' L0,' + H + ' Z" fill="#F6DDAE" opacity="' + k + '"/>' +
-        '<image href="data:image/png;base64,' + png + '" x="' + (low ? W - 1440 * z - 20 : 0) + '" y="' + (top + 14 - 240 * z).toFixed(0) + '" width="' + (1440 * z) + '" height="' + (240 * z) + '" opacity="' + k + '"/>';
+        '<image href="data:image/png;base64,' + png + '" x="' + (low ? W - 1440 * z - 20 : (W - 1440 * z) / 2).toFixed(0) + '" y="' + (top + 14 - 240 * z).toFixed(0) + '" width="' + (1440 * z) + '" height="' + (240 * z) + '" opacity="' + k + '"/>';
     }
   },
   /* J3 LESSON 12 — one jump in five pictures, and Gulp. The clay is a render of
@@ -1570,10 +1571,10 @@ const MOTIFS = {
       return out;
     },
     lines: (t, op, o) => {
-      const low = !!(o && o.low), k = Math.min(1, op * 10).toFixed(2), top = low ? 780 : 742, z = low ? 0.4 : 1;
+      const low = !!(o && o.low), k = Math.min(1, op * 10).toFixed(2), top = low ? 780 : 742, z = low ? 0.4 : 0.88;   /* 0.88 keeps the jump clear of the line of words above it */
       const png = fs.readFileSync(path.join(__dirname, 'clay', 'strip.png')).toString('base64');
       return '<path d="M0,' + (top + 8) + ' C300,' + (top - 10) + ' 560,' + (top + 14) + ' 900,' + top + ' S1300,' + (top + 10) + ' ' + W + ',' + (top - 2) + ' L' + W + ',' + H + ' L0,' + H + ' Z" fill="#FF9FB6" opacity="' + k + '"/>' +
-        '<image href="data:image/png;base64,' + png + '" x="' + (low ? W - 1440 * z - 20 : 0) + '" y="' + (top + 14 - 240 * z).toFixed(0) + '" width="' + (1440 * z) + '" height="' + (240 * z) + '" opacity="' + k + '"/>';
+        '<image href="data:image/png;base64,' + png + '" x="' + (low ? W - 1440 * z - 20 : (W - 1440 * z) / 2).toFixed(0) + '" y="' + (top + 14 - 240 * z).toFixed(0) + '" width="' + (1440 * z) + '" height="' + (240 * z) + '" opacity="' + k + '"/>';
     }
   },
   iceland: {
