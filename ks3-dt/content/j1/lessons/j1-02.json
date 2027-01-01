@@ -99,7 +99,7 @@
    },
    "config": {
     "title": "The Signal Relay Ladder",
-    "intro": "Climb four rungs. Act out rung 1, then build three. Take turns testing on the micro:bit.",
+    "intro": "Act out rung 1. Then you both build every rung. Take turns testing.",
     "makecode": {
      "url": "https://makecode.microbit.org/",
      "label": "Open MakeCode"
@@ -707,7 +707,7 @@
      {
       "icon": "🧹",
       "title": "Clear the micro:bit",
-      "text": "Leave it empty.",
+      "text": "Wipe it clean.",
       "lines": [
        "Click Get the empty program.",
        "Drag the file onto the MICROBIT drive.",

@@ -13,110 +13,22 @@ without his word (DFM 221); his approvals are not re-opened (DFM 273a).
 
 | lesson | sentence |
 |---|---|
-| `1` | Check you have it   [ledger row engines.js:2137] |
-| `1` | Learn your way around   [ledger row engines.js:2152] |
-| `1` | Solo mission — your own answers only.   [ledger row engines.js:2570] |
-| `1` | 🤝 Agree together before you release each file.   [ledger row engines.js:2258] |
-| `2` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public.   [ledger row engines.js:2821] |
-| `2` | No screens yet — you two ARE the circuit   [ledger row engines.js:3323] |
-| `2` | The dashed rung with the star, above the top, is the extra challenge — it wakes up once all   [ledger row engines.js:3135] |
-| `2` | The film lasts about   [ledger row engines.js:6805] |
-| `2` | The ones you missed will come back around — that’s how remembering works.   [ledger row engines.js:2842] |
-| `2` | While everyone logs in…   [ledger row engines.js:2820] |
-| `2` | seconds. You can pause it at any point and catch up.   [ledger row engines.js:6806] |
-| `3` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public.   [ledger row engines.js:2821] |
-| `3` | TIME! Hands off — read the number off the micro:bit.   [ledger row engines.js:7162] |
-| `3` | The dashed rung with the star, above the top, is the extra challenge — it wakes up once all   [ledger row engines.js:3135] |
-| `3` | The ones you missed will come back around — that’s how remembering works.   [ledger row engines.js:2842] |
-| `3` | This part runs about   [ledger row engines.js:3249] |
-| `3` | While everyone logs in…   [ledger row engines.js:2820] |
-| `4` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public.   [ledger row engines.js:2821] |
-| `4` | ALL CASES CLOSED — GO   [ledger row engines.js:7450] |
-| `4` | Build shipped — the fixed game is in your Drive.   [ledger row engines.js:7799] |
-| `4` | Open the case board   [ledger row engines.js:7396] |
-| `4` | The ones you missed will come back around — that’s how remembering works.   [ledger row engines.js:2842] |
-| `4` | While everyone logs in…   [ledger row engines.js:2820] |
-| `4` | broken game secured ✓   [ledger row engines.js:7445] |
-| `5` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public.   [ledger row engines.js:2821] |
-| `5` | The ones you missed will come back around — that’s how remembering works.   [ledger row engines.js:2842] |
-| `5` | While everyone logs in…   [ledger row engines.js:2820] |
-| `j2-2` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public.   [ledger row engines.js:2821] |
-| `j2-2` | The ones you missed will come back around — that’s how remembering works.   [ledger row engines.js:2842] |
-| `j2-2` | While everyone logs in…   [ledger row engines.js:2820] |
-| `j2-3` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public.   [ledger row engines.js:2821] |
-| `j2-3` | The ones you missed will come back around — that’s how remembering works.   [ledger row engines.js:2842] |
-| `j2-3` | While everyone logs in…   [ledger row engines.js:2820] |
-| `j2-4` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public.   [ledger row engines.js:2821] |
-| `j2-4` | The ones you missed will come back around — that’s how remembering works.   [ledger row engines.js:2842] |
-| `j2-4` | While everyone logs in…   [ledger row engines.js:2820] |
-| `j3-2` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public.   [ledger row engines.js:2821] |
-| `j3-2` | The ones you missed will come back around — that’s how remembering works.   [ledger row engines.js:2842] |
-| `j3-2` | While everyone logs in…   [ledger row engines.js:2820] |
-| `j3-3` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public.   [ledger row engines.js:2821] |
-| `j3-3` | The ones you missed will come back around — that’s how remembering works.   [ledger row engines.js:2842] |
-| `j3-3` | While everyone logs in…   [ledger row engines.js:2820] |
-| `j3-4` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public.   [ledger row engines.js:2821] |
-| `j3-4` | The ones you missed will come back around — that’s how remembering works.   [ledger row engines.js:2842] |
-| `j3-4` | While everyone logs in…   [ledger row engines.js:2820] |
-| `wrongpath:1` | Check you have it |
-| `wrongpath:1` | Learn your way around |
-| `wrongpath:1` | Solo mission — your own answers only. |
-| `wrongpath:1` | The box is full — 0 characters left. |
-| `wrongpath:1` | 🤝 Agree together before you release each file. |
-| `wrongpath:2` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public. |
-| `wrongpath:2` | No screens yet — you two ARE the circuit |
-| `wrongpath:2` | The box is full — 0 characters left. |
-| `wrongpath:2` | The dashed rung with the star, above the top, is the extra challenge — it wakes up once all |
-| `wrongpath:2` | The film lasts about |
-| `wrongpath:2` | The ones you missed will come back around — that’s how remembering works. |
-| `wrongpath:2` | While everyone logs in… |
-| `wrongpath:2` | seconds. You can pause it at any point and catch up. |
-| `wrongpath:3` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public. |
-| `wrongpath:3` | TIME! Hands off — read the number off the micro:bit. |
-| `wrongpath:3` | The box is full — 0 characters left. |
-| `wrongpath:3` | The dashed rung with the star, above the top, is the extra challenge — it wakes up once all |
-| `wrongpath:3` | The ones you missed will come back around — that’s how remembering works. |
-| `wrongpath:3` | This part runs about |
-| `wrongpath:3` | While everyone logs in… |
-| `wrongpath:4` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public. |
-| `wrongpath:4` | ALL CASES CLOSED — GO |
-| `wrongpath:4` | Build shipped — the fixed game is in your Drive. |
-| `wrongpath:4` | Open the case board |
-| `wrongpath:4` | The box is full — 0 characters left. |
-| `wrongpath:4` | The ones you missed will come back around — that’s how remembering works. |
-| `wrongpath:4` | While everyone logs in… |
-| `wrongpath:4` | broken game secured ✓ |
-| `wrongpath:5` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public. |
-| `wrongpath:5` | The box is full — 0 characters left. |
-| `wrongpath:5` | The ones you missed will come back around — that’s how remembering works. |
-| `wrongpath:5` | While everyone logs in… |
-| `wrongpath:S1` | Not quite there yet |
-| `wrongpath:S1` | Run the inspection again |
-| `wrongpath:S1` | The box is full — 0 characters left. |
-| `wrongpath:j2-1` | The box is full — 0 characters left. |
-| `wrongpath:j2-2` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public. |
-| `wrongpath:j2-2` | The box is full — 0 characters left. |
-| `wrongpath:j2-2` | The ones you missed will come back around — that’s how remembering works. |
-| `wrongpath:j2-2` | While everyone logs in… |
-| `wrongpath:j2-3` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public. |
-| `wrongpath:j2-3` | The box is full — 0 characters left. |
-| `wrongpath:j2-3` | The ones you missed will come back around — that’s how remembering works. |
-| `wrongpath:j2-3` | While everyone logs in… |
-| `wrongpath:j2-4` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public. |
-| `wrongpath:j2-4` | The box is full — 0 characters left. |
-| `wrongpath:j2-4` | The ones you missed will come back around — that’s how remembering works. |
-| `wrongpath:j2-4` | While everyone logs in… |
-| `wrongpath:j3-1` | The box is full — 0 characters left. |
-| `wrongpath:j3-2` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public. |
-| `wrongpath:j3-2` | The box is full — 0 characters left. |
-| `wrongpath:j3-2` | The ones you missed will come back around — that’s how remembering works. |
-| `wrongpath:j3-2` | While everyone logs in… |
-| `wrongpath:j3-3` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public. |
-| `wrongpath:j3-3` | The box is full — 0 characters left. |
-| `wrongpath:j3-3` | The ones you missed will come back around — that’s how remembering works. |
-| `wrongpath:j3-3` | While everyone logs in… |
-| `wrongpath:j3-4` | A quick brain warm-up from past lessons. Answer each one, see why, move on. Never graded, never public. |
-| `wrongpath:j3-4` | The box is full — 0 characters left. |
-| `wrongpath:j3-4` | The ones you missed will come back around — that’s how remembering works. |
-| `wrongpath:j3-4` | While everyone logs in… |
+| `1` | Check you have it   [ledger row engines.js:3156] |
+| `1` | Learn your way around   [ledger row engines.js:3171] |
+| `1` | Solo mission — your own answers only.   [ledger row engines.js:3606] |
+| `1` | 🤝 Agree together before you release each file.   [ledger row engines.js:3277] |
+| `2` | A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.   [ledger row engines.js:3886] |
+| `2` | No screens yet — you two are the circuit   [ledger row engines.js:4617] |
+| `2` | ★ = extra challenge.   [ledger row engines.js:4420] |
+| `3` | A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.   [ledger row engines.js:3886] |
+| `3` | Time! Hands off. Read the number on the micro:bit.   [ledger row engines.js:10056] |
+| `3` | ★ = extra challenge.   [ledger row engines.js:4420] |
+| `4` | A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.   [ledger row engines.js:3886] |
+| `4` | ALL CASES CLOSED — GO   [ledger row engines.js:10376] |
+| `4` | Build shipped — the fixed game is in your Drive.   [ledger row engines.js:10740] |
+| `4` | Open the case board   [ledger row engines.js:10322] |
+| `4` | broken game secured ✓   [ledger row engines.js:10371] |
+| `j2-2` | A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.   [ledger row engines.js:3886] |
+| `j2-3` | A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.   [ledger row engines.js:3886] |
+| `j2-4` | A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.   [ledger row engines.js:3886] |
 

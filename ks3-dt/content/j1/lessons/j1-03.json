@@ -65,7 +65,7 @@
    },
    "config": {
     "title": "The Scoreboard Ladder",
-    "intro": "A rung is one job. Take turns testing.",
+    "intro": "You both build every rung. Take turns testing.",
     "makecode": {
      "url": "https://makecode.microbit.org/",
      "label": "Open MakeCode"
@@ -145,7 +145,7 @@
       "hintImg": "assets/img/l3/rung3.png",
       "stepsLead": "Build what Part 4 showed you:",
       "steps": [
-       "Add a new 'on button pressed'. Change A to B.",
+       "Add another event, 'on button pressed'. Change A to B.",
        "Put 'set score to 0' inside it."
       ],
       "testLead": "Now test it over several rounds:",

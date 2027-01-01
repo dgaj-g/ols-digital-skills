@@ -1,16 +1,16 @@
 {
  "lesson": "j1-03",
  "kind": "brief",
- "contentVersion": "2027-01-01b",
+ "contentVersion": "2027-01-01c",
  "shots": {
   "01-do-now.jpg": {
    "name": "01-do-now.jpg",
    "chunkId": "_recap",
    "synthetic": true,
-   "textSnippet": "Not unlocked yet — your teacher controls it",
+   "textSnippet": "Which of these is the strongest password?",
    "contentAnchor": null,
    "says": "the Do-Now, mid-question",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "chunkHash": null
   },
   "02-briefing.jpg": {
@@ -19,7 +19,7 @@
    "textSnippet": "YEAR 8 · LESSON 3 OF 17",
    "contentAnchor": "YEAR 8 · LESSON 3 OF 17",
    "says": "the briefing card that opens the lesson",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "chunkHash": "40901be86a14"
   },
   "04-rung-card.jpg": {
@@ -28,8 +28,8 @@
    "textSnippet": "In Downloads, drag the new file onto the MICROBIT drive.",
    "contentAnchor": "In Downloads, drag the new file onto the MICROBIT drive.",
    "says": "a rung card with its own part-film on top, then the steps and the proof",
-   "contentVersion": "2027-01-01b",
-   "chunkHash": "ff0aaad85359"
+   "contentVersion": "2027-01-01c",
+   "chunkHash": "2127bf83f514"
   },
   "glance-stretch.png": {
    "name": "glance-stretch.png",
@@ -37,8 +37,8 @@
    "textSnippet": "Your stretch challenge: make your micro:bit remember the best score.",
    "contentAnchor": "Your stretch challenge: make your micro:bit remember the best score.",
    "says": "the stretch card — a second variable and the first if-block they meet",
-   "contentVersion": "2027-01-01b",
-   "chunkHash": "ff0aaad85359"
+   "contentVersion": "2027-01-01c",
+   "chunkHash": "2127bf83f514"
   },
   "05-rig.jpg": {
    "name": "05-rig.jpg",
@@ -46,7 +46,7 @@
    "textSnippet": "Your rig is your scoreboard program. Save it to your Google Drive. The Rally game comes next.",
    "contentAnchor": "Your rig is your scoreboard program. Save it to your Google Drive. The Rally game comes next.",
    "says": "Register Your Rig — the Lesson 2 Drive routine, checked for real",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "chunkHash": "fb73f2aa9bbd"
   },
   "06-rally.jpg": {
@@ -55,7 +55,7 @@
    "textSnippet": "Referee: this is the player's screen. Start when ready.",
    "contentAnchor": "Referee: this is the player's screen. Start when ready.",
    "says": "the Rally console, before any score is entered",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "chunkHash": "66238bc5f4aa"
   },
   "08-exit.jpg": {
@@ -64,7 +64,7 @@
    "textSnippet": "How to build it: drag each block into the right job — or click it to drop it into the first empty space. Drag blocks up and down inside a job, and drag one back to Blocks to take it out again.",
    "contentAnchor": "🎯 Your scoreboard has two jobs. Job 1 keeps showing the score, over and over, by itself. Job 2 waits for button A and adds one each time it is pressed.",
    "says": "the two-stack puzzle, before any block is placed",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "chunkHash": "1d0080c96fc7"
   },
   "glance-selfeval.png": {
@@ -73,7 +73,7 @@
    "textSnippet": "Click one button in each row. Then click Send & finish.",
    "contentAnchor": "Click one button in each row. Then click Send & finish.",
    "says": "the final screen — compulsory",
-   "contentVersion": "2027-01-01b",
+   "contentVersion": "2027-01-01c",
    "chunkHash": "53461171cc70"
   }
  },

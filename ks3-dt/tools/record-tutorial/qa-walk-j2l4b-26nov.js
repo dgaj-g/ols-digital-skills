@@ -239,7 +239,7 @@ const ROOM = (w1, w2, opts) => {
     check(ended, `the adventure reached its end (${sent} replies, ${rel.heads} room headings)`, 'setup');
     /* a ready-made room is in the lesson itself and opens at once; every other room (a
        classmate's, or her own published one) is fetched from the server, so it says it is opening */
-    const house = r => /one of the rooms from the training builds/.test(r.head);
+    const house = r => /from the training builds/.test(r.head);
     const fetched = rel.seq.filter(r => !house(r));
     check(fetched.length >= 1, `the play reached at least one room fetched from the server (${fetched.length} of ${rel.heads} rooms)`, 'setup');
     check(fetched.length >= 1 && fetched.every(r => r.open) && rel.seq.filter(house).every(r => !r.open),
