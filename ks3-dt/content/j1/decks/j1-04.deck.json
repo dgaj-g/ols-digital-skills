@@ -26,45 +26,224 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Lesson 4 · The Broken Game",
-     "sub": "One broken game, four faults to find, and you are the detectives — J1 · Lesson 4 of 17",
-     "notes": "WHERE THE CLASS IS: coming in, logging in. Two tabs today: the class link in one, and scratch.mit.edu in the other — both left alone until told. The Do-Now marks itself as they settle. No micro:bits today: the kit is a broken game.\n\nSAY: welcome them in, and set the two-tab rule now — it saves twenty \"where's my game?\" moments later.\n\nWHEN TO MOVE: when the Do-Now hands over to the briefing screen, stop the room — eyes front."
+     "sub": "A game does not work. Find out why, and fix it — J1 · Lesson 4 of 17",
+     "notes": "WHEN: pupils are coming in and logging in. They open the class link in one tab, and scratch.mit.edu in a second tab. Then they do a short warm-up: five questions. There are no micro:bits today.\n\nSAY: welcome. Open the two tabs, and then do the warm-up questions. Leave the Scratch tab alone for now.\n\nTHEN SAY: when your screen says that the game Shark Attack is broken, stop there and look at the board. These opening slides take about six minutes."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "In this lesson you will…",
-     "bullets": [
-      "READ code somebody else wrote — and work out what it is SUPPOSED to do.",
-      "Find a bug — a mistake in a program — by testing, predicting and checking, never by guessing.",
-      "Explain, in your own words, what was wrong and how you fixed it."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What do you do?",
+         "You are given a game with four mistakes in it. You find each mistake and fix it."
+        ],
+        [
+         "What is new?",
+         "Until now, you have read only your own code. Today you read code that **somebody else** wrote."
+        ],
+        [
+         "What is the big word?",
+         "A **bug** is a mistake in a program. Fixing one is called debugging."
+        ],
+        [
+         "Who does this job?",
+         "People called **testers**. Every games company has them. Today, that is you."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: eyes front, the briefing waiting on their monitors.\n\nSAY: read the three lines. Tell them the first is the rare one — most people can only read code they wrote themselves, and today they go further than that.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: has a game or an app ever gone wrong on you? What happened? Take two or three answers.\n\nTHEN SAY: that was a bug. Somebody had to find it, and change one small thing in the code. Today you do the same."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The first bug was an actual moth",
-     "size": 15,
-     "shot": "moth",
-     "bullets": [
-      "In 1947, one of the very first computers in the world stopped working, and the engineers searched the machine for the fault…",
-      "…and found a real moth stuck inside it! They taped the moth into their logbook and wrote: \"First actual case of bug being found.\"",
-      "Ever since, a BUG has meant a mistake in a program. Every game you have ever played had hundreds of them while it was being made."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The first bug was a real moth",
+     "show": [
+      {
+       "beside": "open-moth",
+       "share": 0.56,
+       "with": [
+        [
+         "What went wrong",
+         "In 1947, a huge early computer stopped working properly."
+        ],
+        [
+         "What they found",
+         "A moth was stuck inside it. They taped it into their notebook."
+        ],
+        [
+         "What they wrote",
+         "\"First actual case of bug being found.\""
+        ],
+        [
+         "Why it matters today",
+         "They wrote down what was wrong. You will do that too."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: eyes front.\n\nSAY: tell the story rather than reading it — it is true, and the photograph on the slide is the actual logbook page. Pupils meet the same story again on their screens; you are the storyteller, the screen is the record.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: tell the story in your own words. It is true, and this is a photograph of the real page.\n\nDO: point to the moth, and then to the handwriting under it.\n\nALSO SAY: engineers used the word bug before 1947. That is why they thought it was funny to find a real one."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "You are the new QA team",
-     "size": 15,
-     "bullets": [
-      "The people who find bugs before the players do are called QA — short for Quality Assurance. It is a real job.",
-      "Last night a games company called OLS GAMES released Shark Attack — and this morning the reviews are terrible.",
-      "Four bugs got past the old testing team. Each player complaint is called a TICKET — and all four are waiting for you.",
-      "Fix all four, and the players get their game back."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Four players have complained",
+     "sub": "The game is called Shark Attack. You are a shark, and you eat fish.",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "1. The Frozen Shark",
+         "\"My shark won’t swim right.\""
+        ],
+        [
+         "2. The Broken Scoreboard",
+         "\"The score stays on 0.\""
+        ],
+        [
+         "3. The Vanishing Fish",
+         "\"Only one fish came. Then the ocean stayed empty.\""
+        ],
+        [
+         "4. The White Void",
+         "\"The screen is white. The sea shows up late!\""
+        ]
+       ]
+      },
+      {
+       "bar": "Each complaint is called a **ticket**. Each ticket is one bug, and you call it a **case**."
+      }
      ],
-     "notes": "SAY: give it drama — the old testers missed four bugs, the reviews are in, and this class is the rescue team. Then send them back to their screens: read the briefing, then press Open the Case Board — and STOP there, eyes front, before touching any pin.\n\nWHAT THEY WILL SEE: the briefing with the moth photograph, then the Case Board.\n\nWHEN TO MOVE: when most screens show the Case Board, straight into the next section."
+     "notes": "SAY: a company called OLS GAMES put this game out last night. By this morning, four players had complained. Nobody at the company tested it properly.\n\nDO: ask four pupils to read one complaint each, as if they are annoyed.\n\nASK: which of these do you think is the easiest to fix? Any answer is fine. Do not tell them if they are right.\n\nTHEN SAY: a void is an empty space. That player sees only white."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "This is where you read the code",
+     "sub": "It is Scratch, with the shark game open.",
+     "show": [
+      {
+       "beside": "open-scratch",
+       "share": 0.6,
+       "with": [
+        [
+         "The stage",
+         "The game plays here. Click the green flag to start it.",
+         "stage"
+        ],
+        [
+         "The scripts",
+         "The coloured blocks in the middle. They tell one sprite what to do."
+        ],
+        [
+         "The sprites",
+         "A sprite is one thing in the game. Click one to see its code.",
+         "sprites"
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each part of the picture as you read its box.\n\nSAY: each sprite has its own scripts. If you click the Shark, you see the Shark's code. If you click a Fish, the code changes, because now you see the Fish's code.\n\nASK: a fish does not appear when it should. Which sprite do you click? The answer is the Fish.\n\nTHEN SAY: this is the mistake that wastes the most time today. People look for a bug in the wrong sprite."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Every bug is fixed in the same order",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "1. Play",
+         "Play the game until you see the bug happen."
+        ],
+        [
+         "2. Read",
+         "Read the code. Find the **one** thing that is wrong."
+        ],
+        [
+         "3. Fix",
+         "Change that one thing in Scratch. Leave everything else alone."
+        ],
+        [
+         "4. Write",
+         "Write what was wrong, and what you changed. This is your **case log**."
+        ],
+        [
+         "5. Play again",
+         "Play it again. Tick the box only if you **saw** it work."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read the five steps aloud. Then ask the class to say the five words with you: play, read, fix, write, play again.\n\nASK: why do you play it first, before you read any code? The answer is that you have to know what is wrong before you can find it.\n\nTHEN SAY: the website cannot see inside Scratch. It trusts you when you tick the box. So tick it only when you have seen it work."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, in five steps",
+     "sub": "You do them in this order.",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "1. Get the game",
+         "You download the broken game, and open it in Scratch."
+        ],
+        [
+         "2. Case 01",
+         "We fix this one together, at the board. Then you do it on your own screen."
+        ],
+        [
+         "3. Cases 02, 03 and 04",
+         "You choose the order. This is the biggest part of the lesson."
+        ],
+        [
+         "4. The Release Desk",
+         "You test the whole game for one minute. Then you save it in your Drive."
+        ],
+        [
+         "5. Finish",
+         "Two questions, one puzzle, and **How did it go?**"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: these are the five steps. Read each row aloud.\n\nTHEN SAY: you work in twos. One of you is the Player. The Player plays the game and reads the ticket aloud. The other is the Engineer, and moves the blocks. Swap jobs for every new case.\n\nALSO SAY: a case can take ten minutes. That is normal. Testers spend most of their time looking."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "You do not know what to do",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "You cannot find the bug",
+         "Click **Need a clue?** The first clues are free. The last one turns your gold stamp silver."
+        ],
+        [
+         "You moved the wrong block",
+         "In Scratch, hold **Ctrl** and press **Z**. That undoes the last thing you did."
+        ],
+        [
+         "You lost the game",
+         "Reload the Scratch tab. Click **File**, then **Load from your computer**. Pick the file again."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read each row aloud.\n\nTHEN SAY: a silver stamp still counts. You have still closed the case. You have only used more help.\n\nNEXT: send pupils back to their screens. They read the page with the moth on it. Then they click Open the Case Board, and Open the case board again on the next card. They stop when they see the board."
     }
    ]
   },
@@ -75,86 +254,216 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "STOP — The Case Board",
-     "size": 15,
-     "shots": [
-      "board"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "This is the Case Board",
+     "sub": "You come back here after every case.",
+     "show": [
+      {
+       "labels": "open-board",
+       "up": [
+        [
+         "Detective’s Handbook",
+         "A film about finding bugs. Watch it any time.",
+         "film"
+        ],
+        [
+         "Evidence Intake",
+         "**Start here.** It gives you the broken game.",
+         "intake"
+        ],
+        [
+         "Case 01",
+         "It opens when you have the game.",
+         "case1"
+        ]
+       ]
+      }
      ],
-     "bullets": [
-      "This board is your home screen for the whole hour: the film, Evidence Intake, four cases, and the release desk.",
-      "Every case closes the same way, and the order matters — the next slide is that order."
-     ],
-     "notes": "WHERE THE CLASS IS: Case Board on every screen, eyes front. THE NEXT FOUR SLIDES ARE ONE FRONT BLOCK — deliver S5 to S8, then send them to work.\n\nSAY: read the rhythm slowly — it is the lesson. The honesty line lands best said plainly: nobody is watching inside Scratch, which is exactly why a tester's word has to be worth something.\n\nWHEN TO MOVE: straight on."
+     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nDO: point to each card as you read its box.\n\nSAY: a grey card is sealed. That means it is locked for now. Evidence Intake opens Case 01. Case 01 opens the other three cases. The Release Desk, at the bottom right, opens last.\n\nASK: which card do you click first? The answer is Evidence Intake.\n\nALSO SAY: the small spanners show how hard a case is. One spanner is the easiest."
     },
     {
-     "kind": "bullets",
-     "heading": "How every case closes",
-     "bullets": [
-      "SEE the bug happen — play the game and watch it go wrong.",
-      "READ the code that is supposed to be doing that job.",
-      "FIX one thing, and only one thing.",
-      "LOG it in one sentence with two halves: what was wrong, and what you changed — just like the engineers wrote in 1947.",
-      "RE-PLAY, and watch the bug NOT happen. The website cannot see inside Scratch, so YOU are the tester: only tick what you truly watched happen."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "First, get the broken game",
+     "sub": "This is the Evidence Intake card.",
+     "show": [
+      {
+       "beside": "open-intake",
+       "share": 0.42,
+       "with": [
+        [
+         "Download it",
+         "Click **Download the broken game**. The file goes into your **Downloads**."
+        ],
+        [
+         "Load it in Scratch",
+         "In Scratch, click **File**, then **Load from your computer**. Pick the file."
+        ],
+        [
+         "Keep two tabs open",
+         "The Case Board is in one tab. The game is in the other."
+        ],
+        [
+         "Tick the box",
+         "Tick it when you can see the game and its blocks.",
+         "tick"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: Case Board on every screen, eyes front. THE NEXT FOUR SLIDES ARE ONE FRONT BLOCK — deliver S5 to S8, then send them to work.\n\nSAY: read the rhythm slowly — it is the lesson. The honesty line lands best said plainly: nobody is watching inside Scratch, which is exactly why a tester's word has to be worth something.\n\nWHEN TO MOVE: straight on."
+     "notes": "DO: do these steps yourself on the big screen while pupils watch. Then let them do it.\n\nSAY: the file name ends in sb3. If Scratch asks you about replacing the project, click OK.\n\nDO: walk around. Look for a shark and an orange fish on every screen. The score shows 0.\n\nWATCH OUT FOR: a pupil who tries to open the file by double-clicking it. It has to be opened from inside Scratch.\n\nNEXT: when nearly everybody has the game open, stop the class again and show the next slide."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Stuck? Help that is free — and help that costs",
-     "size": 15,
-     "bullets": [
-      "Help step 1 — re-read the ticket. It is free, and it cracks more cases than anything else.",
-      "Help step 2 — ask another agency: a pair who have already CLOSED that case. One question, detective to detective, and it is free.",
-      "Help step 3 — HQ, the company's head office, gives you a clue naming WHERE the bug lives. Your stamp then turns SILVER instead of GOLD.",
-      "A silver case still counts. Solve the next one without the clue for gold."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "What a case looks like",
+     "sub": "This is Case 02. All four have the same parts.",
+     "show": [
+      {
+       "beside": "open-ticket",
+       "share": 0.5,
+       "with": [
+        [
+         "The ticket",
+         "What the player said. Read it twice. It tells you what to look for.",
+         "ticket"
+        ],
+        [
+         "The stars",
+         "How many stars the player gave the game. An unhappy player gives very few."
+        ],
+        [
+         "The picture",
+         "What the player saw when it went wrong.",
+         "picture"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: the price list matters — pupils protect gold stamps fiercely once they know silver exists. Your line for the hour when asked \"is this right?\": \"show me the re-play.\"\n\nWHEN TO MOVE: straight on."
+     "notes": "DO: point to each part, then read its box aloud.\n\nASK: this player can hear the bite, but the score stays on 0. So what is working, and what is not? The answer is that the shark does eat the fish. Only the score is wrong.\n\nTHEN SAY: a good ticket tells you what still works, as well as what does not. Both of them help you."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Evidence Intake — get the broken game open",
-     "size": 15,
-     "shot": "intake",
-     "bullets": [
-      "Click Download the broken game. The file shark-attack-broken-edition.sb3 drops into your Downloads.",
-      "Open the Scratch editor in your second tab — scratch.mit.edu. No login needed, ever.",
-      "In Scratch, open the File menu and choose 'Load from your computer'. Pick the .sb3 from your Downloads, then press OK to replace.",
-      "Keep BOTH tabs open all hour: case board here, game there."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Parts 1 and 2: find the bug",
+     "show": [
+      {
+       "beside": "open-steps",
+       "share": 0.56,
+       "with": [
+        [
+         "See it happen",
+         "Play the game, and make it go wrong yourself."
+        ],
+        [
+         "Read the code",
+         "The card tells you which sprite to click, and asks you a question."
+        ],
+        [
+         "One wrong thing",
+         "Each case has only one. Do not rebuild the script.",
+         "look"
+        ],
+        [
+         "Need a clue?",
+         "Click here if you have read the code and cannot see it.",
+         "clue"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: walk the four steps on the slide, then let pairs do it. The card on their screens repeats every step, and its last step tours the crime scene — sprites, scripts, and the word CLONE.\n\nWHAT THEY WILL SEE: the Evidence Intake card (the picture), then a confirm line once the game is open.\n\nWHEN TO MOVE: when most pairs have the game open in Scratch — the shark, the fish, the score stuck on 0 — go straight to the training case."
+     "notes": "DO: point to each part, then read its box aloud.\n\nSAY: read the stack of blocks out loud to your partner, one block at a time. Say what each block does. That is how real testers find bugs, and it works.\n\nALSO SAY: there are three clues. The first tells you to read the ticket again. The second lets you ask another pair one question. Both are free. The third comes from HQ. HQ means headquarters, the main office of the company."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Case 01 — we crack this one together",
-     "size": 15,
-     "shot": "case1",
-     "bullets": [
-      "The training case: FinnTastic_11 says the shark will not swim RIGHT. Left, up and down all work — right does nothing.",
-      "Watch the board while your teacher closes it in front of you — the whole rhythm, log included.",
-      "Then it is your turn: the same case, on your own screen, walks you through the same fix.",
-      "After Case 01 closes, the other three cases open — take them in ANY order."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Parts 3 and 4: fix it, then prove it",
+     "show": [
+      {
+       "beside": "open-log",
+       "share": 0.56,
+       "with": [
+        [
+         "Your case log",
+         "One sentence with two halves. Say **what was wrong**, and **what you changed**.",
+         "log"
+        ],
+        [
+         "Play it again",
+         "Do what part 4 says. It may ask you to play more than once."
+        ],
+        [
+         "Tick the box",
+         "It stays locked until you write your log. Then the case is closed.",
+         "tick"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: game open in Scratch, eyes front for the live crack.\n\nDO, on the board or via Veyon, click by click: run the game, press RIGHT, watch nothing happen — the bug seen. Open the Shark's scripts and put the five stacks side by side (the minus button, bottom-right of the code area, shrinks them to fit). Compare: every WORKING arrow script starts with a hat block; the right-arrow stack has none. Say the sentence: \"a stack with no hat block never runs at all.\" Fix it the way their card teaches: Events (yellow) → find 'when space key pressed' → drag it onto the hatless stack until the white shadow line snaps it on → click the word 'space' → choose 'right arrow'. Re-play: a FULL lap, all four arrows. Then TYPE THE LOG on the projector, out loud: \"The right-arrow script had no hat block, so it never ran. I added when right-arrow pressed.\" Both halves — what was wrong, what I changed.\n\nSAY, as you finish: \"That is one case, closed. Three tickets left — and I am not solving those.\"\n\nWHEN TO MOVE: straight on to the last slide of this block."
+     "notes": "DO: point to each part, then read its box aloud.\n\nSAY: part 3 also has a list of steps called Doing that in Scratch. It shows you how to make the change. Read it before you move any blocks.\n\nASK: here are two case logs. Which is better? \"I fixed it.\" Or: \"The sound block said meow, so I changed it to chomp.\" The answer is the second one. It says what was wrong and what you changed.\n\nALSO SAY: if it still goes wrong when you play it again, you have not closed the case. Go back to part 2."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Cases 2, 3, 4 — then the release desk",
-     "size": 15,
-     "shot": "release",
-     "bullets": [
-      "Work as a two-person detective agency: the PLAYER runs the game and reads the ticket aloud; the ENGINEER moves the blocks. SWAP JOBS at every new case.",
-      "The film pinned to your Case Board — Reading Someone Else's Code — is your handbook. Chapter 3, Test like a detective, helps most while a case is open.",
-      "When all four cases are closed, the release desk opens. Play the WHOLE game for one full minute and watch all four fixes hold at once.",
-      "Then ship it: the fixed game goes into your Drive, and the players get their game back."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Case 01: we fix this one together",
+     "sub": "Hands off the mouse. Watch the big screen.",
+     "show": [
+      {
+       "label": 190,
+       "rows": [
+        [
+         "The ticket",
+         "\"My shark won’t swim right. Left, up and down all work.\""
+        ],
+        [
+         "Where we look",
+         "Click the **Shark**. Each arrow key has its own stack of blocks."
+        ],
+        [
+         "What to ask",
+         "Three of the stacks work, and one does not. What is **different** about it?"
+        ],
+        [
+         "Your turn",
+         "When we have finished, do Case 01 on your own screen. Then choose your next case."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: read the four lines, name the swap rule twice, then send them to work.\n\nWHILE THEY WORK: circulate on one question — \"show me the re-play.\" Deflect \"is this right?\" to the help ladder. Call the swap by name at each new case: the pair that never swaps has one pupil learning and one watching. One word to have ready: a CLONE is a temporary copy Scratch makes while the game runs — it is why two cases live in two different Fish scripts. Treat a bug that resurfaces at the release desk's full-minute run as the best teaching moment of the hour, not a failure.\n\nWHAT THEY WILL SEE: case files like Case 01's, each with its ticket, symptom, clue ladder and log box; then the release desk (the picture) with its four watch items and the fish-count box that proves they really played.\n\nWHEN TO MOVE: no stop until the finish line. When most pairs have shipped — or the hour demands it — stop the room."
+     "notes": "DO: show the game on the big screen, and do all five steps yourself. Say each step aloud: play, read, fix, write, play again.\n\n1. PLAY: click the green flag. Press the left, up and down arrows. Then press the right arrow. Nothing happens.\n2. READ: click the Shark. Find the stacks for the four arrows. If you cannot see them all, click the minus button at the bottom right of the code area. ASK: what is different about the stack for the right arrow? The answer is that the other stacks have a block with a curved top, and this one does not. That block is called a hat block. A stack with no hat block never runs.\n3. FIX: click Events, the yellow group. Find \"when space key pressed\". Drag it onto the top of the stack until it snaps on. Click the word space, and choose right arrow.\n4. WRITE, on the big screen: \"The right-arrow script had no hat block, so it never ran. I added when right-arrow pressed.\"\n5. PLAY AGAIN: swim all the way round with all four arrows. Then tick the box.\n\nTHEN SAY: that is one case closed. There are three more, and I am not solving those.\n\nNEXT: pupils do Case 01 on their own screens. Then they work on the other three."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Now close the other three",
+     "sub": "Take them in any order.",
+     "show": [
+      {
+       "beside": "open-release",
+       "share": 0.5,
+       "with": [
+        [
+         "Swap jobs",
+         "Player and Engineer swap for every new case."
+        ],
+        [
+         "A word you will meet",
+         "A **clone** is a copy of a sprite. The game makes it while it runs."
+        ],
+        [
+         "All four closed?",
+         "Go to the Release Desk. Play for a whole minute, and check this list.",
+         "list"
+        ],
+        [
+         "Something broke?",
+         "Good testers find this. Go back to that case and look again."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read each box aloud. Then let pupils work.\n\nLEAVE THIS SLIDE UP while they work.\n\nDO: walk around and say one thing to every pair: \"Show me it working.\" If a pupil asks you \"Is this right?\", say: \"Play it, and show me.\"\n\nDO: say \"Swap jobs\" when you see a pair start a new case. If they never swap, only one of them is learning.\n\nWATCH OUT FOR: a pair who have rebuilt a whole script. Tell them to load the broken game again. It is quicker than undoing everything.\n\nALSO SAY, when the first pairs reach the Release Desk: after the one-minute check, you save the game and drag it into DT Work, in the School folder in your Drive. It is the same as the last two lessons. Pairs who finish early are offered the Jellyfish Job, where they add something dangerous to the game."
     }
    ]
   },
@@ -165,19 +474,29 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "2",
-     "heading": "STOP — The finish line",
-     "shots": [
-      "selfeval"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The end of the lesson",
+     "show": [
+      {
+       "label": 260,
+       "rows": [
+        [
+         "1. Two questions",
+         "These are marked. Do them on your own. Think like a tester, and do not guess."
+        ],
+        [
+         "2. One puzzle",
+         "Put five blocks in order to make the start of a game. Two of them are new: **hide** and **show**."
+        ],
+        [
+         "3. How did it go?",
+         "Tell your teacher honestly. Everybody does this before they leave."
+        ]
+       ]
+      }
      ],
-     "bullets": [
-      "Two questions — and these ARE marked. Think like a detective, not a guesser.",
-      "Then Rebuild the Opening: put five real blocks into the order the sentence describes. Two of the blocks are new to you, and each one says on it what it does.",
-      "Then How did it go? — three honest ratings and a private comment. Everyone finishes it before leaving."
-     ],
-     "notes": "WHERE THE CLASS IS: shipped (or parked), eyes front for one minute.\n\nSAY: read the three lines. The marked questions are the hour's two instincts — no hat, no run; and one lucky re-play proves nothing.\n\nWHAT THEY WILL SEE: the two questions, the five-block puzzle, then the final screen (the picture).\n\nWHEN TO MOVE: send them in; the last slide goes up as they finish."
+     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read each row aloud.\n\nTHEN SAY: if you have not closed all four cases, that is all right. Move on to the questions now. Your cases are saved, and you can come back to them.\n\nALSO SAY: in the puzzle, a card tells you what the game should do. Read it, and put the blocks in that order. The hide block makes a sprite disappear. The show block brings it back."
     }
    ]
   },
@@ -192,12 +511,13 @@
      "heading": "Before you leave",
      "sub": "See you in a fortnight.",
      "bullets": [
-      "Sign out properly — if you stay signed in, the next person at this machine IS you.",
-      "Chairs in, area tidy — no kit to hand back today.",
-      "The Jellyfish Job stays open all week — put real danger into the shark game, then show your teacher.",
-      "Next lesson OLS GAMES hires you to BUILD your own game — and the if-touching block is its superpower."
+      "Close the Scratch tab. Your fixed game is safe if it is in your Drive.",
+      "Sign out. If you do not, the next person here can see your work.",
+      "Push in your chair, and leave the desk tidy.",
+      "The **Jellyfish Job** stays open all week, if you want to add some danger to the game.",
+      "Next lesson, OLS GAMES asks you to build a game of your own."
      ],
-     "notes": "SAY: the Jellyfish line is an invitation, said like one. Then the tease: next lesson they stop fixing other people's games and build their own — and the if/else block from tonight’s stretch is the heart of it — name it aloud as you say so."
+     "notes": "WHEN: pupils have finished How did it go?\n\nSAY: read each line, and wait for the class to do it before you read the next one.\n\nASK: what is a bug? The answer is a mistake in a program. ASK: what are the two halves of a case log? The answer is what was wrong, and what you changed.\n\nALSO SAY: in Lesson 5, you stop fixing other people's games. You start to make your own."
     }
    ]
   }

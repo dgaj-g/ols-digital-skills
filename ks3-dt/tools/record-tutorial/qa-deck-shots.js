@@ -282,6 +282,20 @@ const OPENING_PINS = {
     'log': { must: [/Only tick if you saw it work/i], says: 'the case log and the last tick' },
     'release': { must: [/Play the whole game for a minute/i], says: 'the whole-game check at the Release Desk' }
   },
+  'j1-07': {
+    'off': { must: [/It is dark\. There is one switch/i], says: 'the one switch, off' },
+    'on': { must: [/You are locked in/i], says: 'the one switch, on' },
+    'clock': { must: [/Start the clock/i, /35 minutes/i], says: 'the four doors before the clock starts' },
+    'find': { must: [/Door 1 · Step 1 of 5/i, /Patterns found: 1 of 4/i], says: 'the first lock with one pattern found' },
+    'p1': { must: [/Door 1 · Step 1 of 5/i], says: 'the first lock, close up' },
+    'worth': { must: [/Door 2 · Step 1 of 11/i, /add up to/i], says: 'the first lock of Door 2 with no lamp on' },
+    'p2': { must: [/Door 2 · Step 1 of 11/i], says: 'the five lamps of Door 2, close up' },
+    'word': { must: [/Work out the secret word/i], says: 'the secret word, not answered' },
+    'p3': { must: [/Work out the secret word/i], says: 'the alphabet of Door 3, close up' },
+    'dial': { must: [/Read the dial/i, /Reading 1 of 3/i], says: 'the dial at Door 4, not answered' },
+    'p4': { must: [/Read the dial/i], says: 'the dial of Door 4, close up' },
+    'more': { must: [/Choose something to try/i, /Set a secret/i], says: 'the ten extra activities' }
+  },
   'j1-06': {
     'patient': { must: [/Begin the operation/i], says: 'Bernadette, before the operation starts' },
     'table': { must: [/Click a part to take it out/i, /0 of 7 jobs/i], says: 'the operating table with nothing found yet' },

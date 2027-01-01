@@ -26,31 +26,222 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Switches & Secrets",
-     "sub": "Everything is 1s and 0s. Everything.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens in the dark with one switch to click. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "How a computer stores numbers and words",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about six minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today you are locked in, and you have to get out. To do that, you need to know a secret about computers. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: how a computer stores numbers and words",
-     "bullets": [
-      "A computer is full of tiny switches.",
-      "Each switch is on or off.",
-      "One switch is a bit. Eight switches make a byte."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is inside a computer?",
+         "Billions of tiny switches. Each switch is either on or off. That is all a switch can do."
+        ],
+        [
+         "So where are the numbers and words?",
+         "They are stored in those switches. Your name, your score and your messages are all switches, on and off."
+        ],
+        [
+         "How can that work?",
+         "That is the secret. Today you work it out for yourself, one step at a time."
+        ],
+        [
+         "Why does it matter?",
+         "Every photo, song and game is stored in the same way. Once you know the secret, you know how every computer works."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has clicked the switch.\n\nSAY: read the three lines aloud. Do not explain them now. The four doors teach them one at a time."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: when you type your name into a computer, what do you think is stored inside it? Take two or three ideas. Do not say who is right.\n\nTHEN SAY: it does not store tiny letters. It only has switches. By the end of today, you will know how it does it."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Click one switch on your screen, then answer five warm-up questions.",
-      "Open four locked doors before the 35-minute clock runs out.",
-      "Then try more activities, in any order.",
-      "Last, answer five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What can a switch tell you?",
+     "sub": "Think of the light in the hall at home.",
+     "show": [
+      {
+       "places": [
+        [
+         "open-off",
+         "The light is off",
+         "It could mean: nobody is home."
+        ],
+        [
+         "open-on",
+         "The light is on",
+         "It could mean: somebody is home. One switch has told you one thing."
+        ],
+        [
+         "open-p2",
+         "Five in a row",
+         "Now there are many ways to set them. Each way is called a **pattern**, and it can mean something different."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: before the clock starts.\n\nSAY: a wrong try at a lock costs 15 seconds. If the clock runs out, you lose nothing and you keep going. Stuck? Click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: before the lesson starts, here is the big idea. Read each row aloud and point to its picture.\n\nDO: if you can, switch the classroom light off and on again.\n\nASK: with one light, how many different messages can you send? The answer is two: one for off and one for on.\n\nTHEN SAY: a computer puts lots of switches in a row, so it can store a lot more. In this lesson, the circle above each switch is a lamp. It lights up when the switch is on.\n\nDo not say how many patterns three or four switches make. Pupils find that out at Door 1."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: you are locked in",
+     "show": [
+      {
+       "beside": "open-clock",
+       "share": 0.56,
+       "with": [
+        [
+         "Four locked doors",
+         "You open them in order. Every lock is a row of switches.",
+         "doors"
+        ],
+        [
+         "35 minutes",
+         "The clock starts when you click **Start the clock**."
+        ],
+        [
+         "A wrong try costs 15 seconds",
+         "So think first. Then try the lock."
+        ],
+        [
+         "What if the clock runs out?",
+         "Nothing is lost. You keep going until all four doors are open."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the story. You are locked in, and four doors stand between you and the way out. Point to each thing first. Then read its box aloud.\n\nASK: what is the quickest way out: guessing fast, or thinking first? The answer is thinking first, because every wrong try takes 15 seconds off your clock.\n\nTHEN SAY: you only lose time for a wrong try at a lock. A wrong answer to a question never costs you any time."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What is behind each door?",
+     "show": [
+      {
+       "places": [
+        [
+         "open-p1",
+         "Door 1: Patterns",
+         "You click switches to make every pattern you can."
+        ],
+        [
+         "open-p2",
+         "Door 2: Numbers",
+         "You find out how lamps can make a number."
+        ],
+        [
+         "open-p3",
+         "Door 3: Letters",
+         "You find out how lamps can make a letter, and read a secret word."
+        ],
+        [
+         "open-p4",
+         "Door 4: Why only on and off?",
+         "You find out why computers use switches and nothing else."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: each door teaches you one part of the secret. Here are the four doors in order. Read each row aloud and point to its picture.\n\nTHEN SAY: the names of the doors are also in a row along the top of your screen. The gold one is the door you are at now. The green ones are finished.\n\nALSO SAY: we will stop and look at Doors 2, 3 and 4 together when you get there, so you do not need to remember all of this.\n\nASK: at which door do you read a secret word? The answer is Door 3."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Door 1: what you will see",
+     "sub": "Your job here is to make every pattern that two switches can make.",
+     "show": [
+      {
+       "beside": "open-find",
+       "share": 0.6,
+       "with": [
+        [
+         "Your job now",
+         "Read this line first on every screen. It changes, so keep reading it.",
+         "job"
+        ],
+        [
+         "Time left to get out",
+         "This is your clock.",
+         "time"
+        ],
+        [
+         "The switches",
+         "Click a switch to turn its lamp on or off."
+        ],
+        [
+         "Patterns found",
+         "Each new pattern fills a space. Fill them all to open the lock.",
+         "found"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the first lock. Point to each thing first. Then read its box aloud.\n\nSAY: look at the first space. One pattern is there already: both lamps off. That counts as a pattern too.\n\nASK: what could you click to make a new pattern? The answer is either of the switches.\n\nTHEN SAY: after this lock, you get three switches, and then four. Do them in a careful order, so that you do not miss one.\n\nDo not make the other patterns for the class."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, in five steps",
+     "show": [
+      {
+       "rows": [
+        [
+         "1. Click the switch",
+         "Your screen starts in the dark. Click the one switch, and read what it says."
+        ],
+        [
+         "2. Warm up",
+         "Answer five quick questions about earlier lessons."
+        ],
+        [
+         "3. Open the four doors",
+         "Click **Start the clock**. You have 35 minutes."
+        ],
+        [
+         "4. More to try",
+         "Choose from ten extra activities, in any order."
+        ],
+        [
+         "5. End questions",
+         "Answer five questions. Then say how it went."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is your whole lesson, in order. Read the five steps aloud.\n\nASK: when does the clock start? The answer is at step 3, when you click Start the clock. The warm-up is not timed."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "You do not know what to do next.",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "The lock does not open.",
+         "Read the message under the lock. It tells you what your lamps make. Change one switch at a time."
+        ],
+        [
+         "You cannot do the sum in your head.",
+         "Use a pencil and paper. Add up only the lamps that are on."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Click **Pause** at the top right. The clock stops too. Click **Carry on** to go back."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,48 +250,103 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Door 1 · Switches make patterns",
-     "bullets": [
-      "Each switch is on or off.",
-      "A pattern is one way to set all the switches.",
-      "One switch, on or off, is called a bit."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Door 2: lamps can make a number",
+     "sub": "First you find out what each lamp is worth. Then you use the lamps to open locks.",
+     "show": [
+      {
+       "beside": "open-worth",
+       "share": 0.58,
+       "with": [
+        [
+         "The question marks",
+         "Each lamp is worth a number. Turn on one lamp at a time to find it.",
+         "lamps"
+        ],
+        [
+         "The lamps add up to",
+         "This is the total of all the lamps that are on.",
+         "total"
+        ],
+        [
+         "Next, open some locks",
+         "A lock might say **Opens at 5**. Make your lamps add up to 5."
+        ],
+        [
+         "Check before you try",
+         "A wrong try costs 15 seconds. Check your total, then click **Try the lock**."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the clock has started and pupils are at the first door.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: try every way the switches can go. Count the patterns as you find them."
+     "notes": "WHEN: when the first few pupils open Door 1. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: Door 2 is about numbers. Point to the question marks and the total. Then read the four boxes aloud.\n\nASK: if no lamps are on, what is the total? The answer is 0, as you can see on the slide.\n\nTHEN SAY: some of the later locks do not show you the total. Add up the lamps yourself, on paper if you like.\n\nDO: tell pupils to click Carry on.\n\nDo not say what the lamps are worth. Pupils are about to find out."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Door 2 · Lamps are numbers",
-     "bullets": [
-      "Each lamp is worth a number: 16, 8, 4, 2, 1.",
-      "Add the lamps that are on.",
-      "On, off, on, off, on is 16 + 4 + 1 = 21."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Door 3: lamps can make a letter",
+     "sub": "Every letter has a number. A is 1, B is 2, and so on up to Z, which is 26.",
+     "show": [
+      {
+       "beside": "open-word",
+       "share": 0.54,
+       "with": [
+        [
+         "First, add up the lamps",
+         "Five lamps make one letter. Add up the ones that are on.",
+         "lamps"
+        ],
+        [
+         "Next, find the letter",
+         "Look for your total in this list. The letter is above it.",
+         "abc"
+        ],
+        [
+         "Then, type the letter",
+         "Type it in the white box under its lamps."
+        ],
+        [
+         "An example",
+         "The lamps worth 2 and 1 are on. 2 + 1 = 3, and 3 is the letter C."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have opened Door 1.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: each lamp is worth double the lamp on its right. Add only the lamps that are on."
+     "notes": "WHEN: when the first few pupils open Door 2. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: now the same lamps can spell words. There are three groups of lamps here, so the secret word has three letters. Read the boxes aloud, in order.\n\nDO: point to the number 3 in the list, and show that C is above it.\n\nASK: which letter is it if only the lamp worth 2 is on? The answer is B, because B is number 2.\n\nTHEN SAY: after this, the lock gives you a word, and you set the lamps to spell it.\n\nDO: tell pupils to click Carry on.\n\nDo not work out the word on the slide. Pupils have to do it."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Door 3 · Lamps are letters",
-     "bullets": [
-      "Give each letter a number. A is 1, Z is 26.",
-      "Read the lamps as a number.",
-      "Then find the letter with that number."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Door 4: why only on and off?",
+     "sub": "You get eight lamps now. Eight switches together are called a **byte**.",
+     "show": [
+      {
+       "beside": "open-dial",
+       "share": 0.56,
+       "with": [
+        [
+         "First, some bigger numbers",
+         "Eight lamps can make bigger numbers than five."
+        ],
+        [
+         "Then, the dial",
+         "A number comes to you down a long, bad wire, and the needle shakes.",
+         "dial"
+        ],
+        [
+         "Click the number you think it is",
+         "You may get some of them wrong. That is fine, and it costs no time.",
+         "nums"
+        ],
+        [
+         "Last, lamps on the same wire",
+         "Compare the two. Which was easier to read?"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have opened Door 2.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: the same lamps can mean a number or a letter. Turn the lamps into a number, then find its letter."
-    },
-    {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Door 4 · One byte",
-     "bullets": [
-      "Eight lamps are one byte.",
-      "One byte holds a number from 0 to 255.",
-      "Send a number down a crackly wire and see what arrives."
-     ],
-     "notes": "WHERE THE CLASS IS: pupils who have opened Door 3.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: try the crackly wire on your screen. Watch which way of sending a number gets through."
+     "notes": "WHEN: when the first few pupils open Door 3. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: this door is a little different. Read the four boxes aloud. Point to the dial when you get to it.\n\nASK: what is this needle pointing to? Take a few answers. Pupils will not all agree, and that is the point.\n\nTHEN SAY: when you have tried the dial and the lamps, the screen asks you why computers use only on and off. Think about which one was easier to read.\n\nDO: tell pupils to click Carry on.\n\nDo not say which one is easier. Pupils find out for themselves."
     }
    ]
   },
@@ -109,18 +355,33 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "More to try",
-     "bullets": [
-      "Set a secret · Speed locks",
-      "Hidden picture · Colours are numbers",
-      "Bigger or smaller · Your word in lamps",
-      "Riddles in lamps · Draw in bytes",
-      "Double it · Tangled switches",
-      "Choose any, in any order. You can go to the end questions at any time."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "You are out! What can you do next?",
+     "sub": "There are ten more activities. Choose any of them, in any order.",
+     "show": [
+      {
+       "beside": "open-more",
+       "share": 0.6,
+       "with": [
+        [
+         "Choose an activity",
+         "Read what each one is. Then click its box to open it.",
+         "tile"
+        ],
+        [
+         "Not sure which one?",
+         "Start with **Set a secret**. You lock a word, and the person beside you works it out."
+        ],
+        [
+         "Go to the end questions",
+         "Click this when your teacher tells you, or when you have tried enough.",
+         "end"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the fastest pupils are out of the four doors. Leave this slide up while the rest of the class finishes.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nTHE TEN: Set a secret: lock a word in lamps for the person beside you. Speed locks: open as many locks as you can in 60 seconds. Hidden picture: set eight rows of lamps and a picture appears. Colours are numbers: mix a colour with six switches. Bigger or smaller: two rows of lamps, click the bigger number. Your word in lamps: type a word and see it as bits. Riddles in lamps: four riddles, each answer hidden in lamps. Draw in bytes: draw a picture and see its eight numbers. Double it: the lamps move one place, work out the new number. Tangled switches: five puzzles where each switch flips more than one lamp."
+     "notes": "WHEN: when the first few pupils are out of Door 4. This takes one minute. Leave the slide up until the end questions.\n\nSAY: if you are out, choose anything from this list. If you are still at a door, keep going, because you have plenty of time.\n\nALSO SAY: you do not have to do all ten.\n\nTHE TEN:\nSet a secret: lock a word in lamps for the person beside you.\nSpeed locks: open as many locks as you can in 60 seconds.\nHidden picture: set eight rows of lamps, and a picture appears.\nColours are numbers: mix a colour with six switches.\nBigger or smaller: look at two rows of lamps, and click the bigger number.\nYour word in lamps: type a word, and see its lamps.\nRiddles in lamps: each answer is hidden in lamps.\nDraw in bytes: draw a picture, and see the eight numbers that store it.\nDouble it: the lamps move one place, and you work out the new number.\nTangled switches: each switch changes the wrong lamps, and you sort it out."
     }
    ]
   },
@@ -134,11 +395,11 @@
      "heading": "Before the bell",
      "sub": "See you in a fortnight.",
      "bullets": [
-      "Click Go to the end questions now. It is at the top of every screen.",
+      "Click **Go to the end questions**. It is at the top of the screen.",
       "Answer the five questions. Then say how it went and if you enjoyed it.",
       "Everything you did is saved."
      ],
-     "notes": "WHEN: five minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: ask one pupil what a bit is, and one pupil what a byte is."
+     "notes": "WHEN: five minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are still at a door. Your work is saved.\n\nALSO SAY: if you cannot see the button yet, click Stuck? Show me, or put your hand up.\n\nTHEN: when the class has finished, ask one pupil what a bit is. The answer is one switch, on or off. Ask another pupil what a byte is. The answer is eight switches together."
     }
    ]
   }

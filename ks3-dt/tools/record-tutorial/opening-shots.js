@@ -93,6 +93,6 @@ const contentVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'in
   }
   await b.close();
   const miss = want.filter(s => !got[s.name]).map(s => s.name); if (miss.length) { console.log('opening shots: FAILED, never reached ' + miss.join(', ')); process.exit(1); }
-  if (!DUMP) { const m = JSON.parse(fs.readFileSync(MAN, 'utf8')); Object.assign(m.shots, got); fs.writeFileSync(MAN, JSON.stringify(m, null, 1)); }
+  if (!DUMP) { const m = fs.existsSync(MAN) ? JSON.parse(fs.readFileSync(MAN, 'utf8')) : { lesson: ID, shots: {} }; Object.assign(m.shots, got); fs.writeFileSync(MAN, JSON.stringify(m, null, 1)); }
   console.log('opening shots: ' + Object.keys(got).length + ' taken'); process.exit(0);
 })().catch(e => { console.log('opening shots: FAILED ' + e.message); process.exit(1); });
