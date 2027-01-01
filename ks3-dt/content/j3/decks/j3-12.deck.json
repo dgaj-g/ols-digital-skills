@@ -26,31 +26,230 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Animation",
-     "sub": "You make your own character and make it move, one picture at a time.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. A clay monster called Gulp has swallowed the cast of their film. Each pupil sticks flying clay together to make a character of their own, who will win the cast back. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "You make a clay character. Then you make it move, one picture at a time.",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about eight minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today you make a character out of computer clay, and you bring it to life. First I will show you how, because the start is fast."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: making things move",
-     "bullets": [
-      "You make a character out of computer clay.",
-      "You move it a little, take a picture, and do that again and again.",
-      "Then you watch it back and change what looks wrong."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "label": 290,
+       "rows": [
+        [
+         "What is animation?",
+         "Making something **look alive** when it is not really moving."
+        ],
+        [
+         "How does it work?",
+         "Take a picture. Move the clay a little. Take another picture. Do it again and again."
+        ],
+        [
+         "What is a **frame**?",
+         "One picture in a film. Show the frames fast and the clay seems to move."
+        ],
+        [
+         "What will you learn?",
+         "How to make clay look funny, heavy, slow or fast."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has made a character.\n\nSAY: your character cannot move by itself. You make it move, one picture at a time. People make whole films this way, with real clay on a real table.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+     "notes": "SAY: read each question aloud. Ask for a guess before you read the answer.\n\nTHEN SAY: the key word today is frame. Ask the class to say it with you. A frame is one picture in a film.\n\nDO: hold a pen up. Move it a tiny bit and stop. Move it again and stop. Ask pupils to blink each time you move it. To them, the pen jumps along by itself. That is animation.\n\nASK: who can name a film made with clay or models? Wallace and Gromit is one. Somebody moved those models by hand for every single picture."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Make your clay character. Then answer five warm-up questions.",
-      "Get your cast back from Gulp and finish your film.",
-      "Then five more things to make and play.",
-      "Last, five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: Gulp has swallowed your film stars",
+     "show": [
+      {
+       "beside": "open-clay",
+       "share": 0.58,
+       "with": [
+        [
+         "The monster",
+         "Gulp is made of clay. He eats anything that does not move."
+        ],
+        [
+         "The problem",
+         "He has swallowed Dot, Moss, Biscuit and Pip. Your film needs them!"
+        ],
+        [
+         "You",
+         "You make a new star out of clay and give it a name."
+        ],
+        [
+         "The plan",
+         "Make your star move. Then win the others back, one by one."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: your film shows tonight and Gulp has eaten the cast. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: read the boxes aloud. Then point to the picture. Gulp is on the right, with his mouth wide open.\n\nSAY: Dot, Moss, Biscuit and Pip are the actors in your film. All four of them are inside him.\n\nASK: why would a monster swallow clay that stands still? To him, clay that does not move is just food. So what must your star do? Move.\n\nALSO SAY: you choose how your star looks and what it is called. In my pictures the star is called Zuzu. Yours will have its own name."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The first game: make your star too heavy to eat",
+     "sub": "It starts as soon as you open the lesson.",
+     "show": [
+      {
+       "beside": "open-clay",
+       "share": 0.6,
+       "with": [
+        [
+         "What is happening?",
+         "Gulp is sucking your star into his mouth."
+        ],
+        [
+         "What do you do?",
+         "Bits of clay fly past. **Drag** them on to your star."
+        ],
+        [
+         "Heavy is good",
+         "Each bit makes your star heavier. Watch this bar.",
+         "heavy"
+        ],
+        [
+         "How do you win?",
+         "Keep your star out until he has no breath left."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the very first thing you see, and it starts at once, so be ready. Read the boxes aloud.\n\nSAY: to drag means to hold the left mouse button down, move the mouse, and then let go.\n\nASK: does it matter where you stick the bits? No. They stay wherever you drop them, so your star can look as silly as you like. You can move the bits afterwards.\n\nASK: what happens if Gulp does swallow your star? Your star tickles his throat and he spits it out again. So do not worry."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "How to make your star move",
+     "sub": "After the warm-up questions, you do this again and again.",
+     "show": [
+      {
+       "beside": "open-change",
+       "share": 0.58,
+       "with": [
+        [
+         "1. Drag a dot",
+         "Each white dot moves one part: a hand, a foot or the head."
+        ],
+        [
+         "2. Look for the pink shape",
+         "It shows where your star was in the last picture."
+        ],
+        [
+         "3. Click **Take picture**",
+         "Nothing moves until you click it. So take your time.",
+         "take"
+        ],
+        [
+         "4. Do it again",
+         "Six pictures make your first little film."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the main job for the whole lesson. Read the four steps aloud in order.\n\nDO: point to the white dots on the star. Then point to the pink shape behind it.\n\nASK: why is the pink shape useful? It shows you how far you have moved since the last picture.\n\nWATCH OUT FOR: some pupils click Take picture six times and move nothing. Then every picture is the same, and the star stands still."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Small change or big change?",
+     "sub": "This is the most important idea today.",
+     "show": [
+      {
+       "label": 330,
+       "rows": [
+        [
+         "You move a part a **little**",
+         "It looks slow and calm."
+        ],
+        [
+         "You move a part a **lot**",
+         "It looks fast and wild."
+        ],
+        [
+         "You move **nothing**",
+         "It looks as if it is standing still."
+        ]
+       ]
+      },
+      {
+       "bar": "First, you need to frighten Gulp. So make every picture very different from the last one."
+      }
+     ],
+     "notes": "SAY: read the three rows aloud.\n\nDO: ask everybody to put one hand on the desk. Count to six slowly. On each number they move the hand a tiny bit and stop. Then do it again, and move the hand as far as they can each time.\n\nASK: which one would frighten a monster? The second one.\n\nASK: which one would you use for a snail? The first one.\n\nALSO SAY: when Gulp’s tongue holds one arm, that arm cannot move. Move all of the other parts instead."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "1. Your star",
+         "Make a star. Answer five questions."
+        ],
+        [
+         "2. Dot",
+         "Frighten Gulp. Then dodge his clay."
+        ],
+        [
+         "3. Moss and Biscuit",
+         "Make him laugh. Then fool him."
+        ],
+        [
+         "4. Pip",
+         "Get your film back while Gulp sleeps."
+        ],
+        [
+         "5. Your film",
+         "Plan a scene. Then watch it all."
+        ],
+        [
+         "6. More to try",
+         "Choose from five games and films."
+        ],
+        [
+         "7. End questions",
+         "Five questions. Then say how it went."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: here is the whole lesson in order. Read each step aloud.\n\nSAY: each time you win somebody back, you learn a new trick that real animators use.\n\nALSO SAY: the names along the top of your screen show how far you have got. I will stop you a few times to show you the next part. When I ask, click Pause."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 360,
+       "rows": [
+        [
+         "You do not know what to do.",
+         "Read the white box at the top left. Then click **Stuck? Show me**."
+        ],
+        [
+         "Nothing is moving.",
+         "Drag a dot. Then click **Take picture**. Clay moves only when you take one."
+        ],
+        [
+         "You ran out of time.",
+         "That is fine. You have another go, and the game gives you a tip first."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Click **Pause** at the top right. Click **Carry on** to go back."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nSAY: a green circle on the screen is a clue. It shows you where to drag something.\n\nALSO SAY: you cannot break anything, and your work is saved as you go.\n\nDO: tell the class to start. Remind them that the first game begins at once.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,52 +258,196 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Bring it to life",
-     "bullets": [
-      "Move the character. Take a picture. Move it again.",
-      "A small change looks slow and calm.",
-      "A big change looks fast and wild."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Dot: dodge the clay, or throw it back",
+     "sub": "Gulp spits lumps of clay at your star.",
+     "show": [
+      {
+       "beside": "open-spit",
+       "share": 0.58,
+       "with": [
+        [
+         "Think first",
+         "A lump stays still in the air until you click **Take picture**."
+        ],
+        [
+         "The red ring",
+         "It shows where the lump will be in the **next** picture."
+        ],
+        [
+         "You can dodge",
+         "Drag your star away from the red ring."
+        ],
+        [
+         "You can throw",
+         "Catch it. Pull that hand far **back**, then far **forward**."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are frightening Gulp with six poses.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: drag any dot to move that part of your character. Then take the picture.\n\nTHE EXAMPLE: say it or draw it on the board. No clay is needed. Think of a clay snail. Move the snail one finger-width between pictures and it creeps. Move it across the whole table and it shoots past.",
-     "shot": "gulp-make"
+     "notes": "WHEN: when the first few pupils are dodging clay. This takes two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: read the four boxes aloud. Point to the lump of clay. Then point to the red ring near the star.\n\nASK: the red ring is on top of your star’s head. What do you do before you take the picture? Move the star out of the ring, or put a hand there to catch the lump.\n\nASK: why does a throw need the hand to go far back first? The change from back to forward is big, and a big change looks fast.\n\nDO: ask everybody to pretend to throw a ball, very slowly. Did your hand go back first? It always does.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Timing tells a story",
-     "bullets": [
-      "Waiting makes people wonder what comes next.",
-      "The further something moves between two pictures (the gap), the faster it looks.",
-      "Watch it back. Does it look the way you meant?"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Moss: wait, then be silly",
+     "sub": "Moss is stuck behind his teeth. Three laughs shake Moss out.",
+     "show": [
+      {
+       "beside": "open-laugh",
+       "share": 0.58,
+       "with": [
+        [
+         "First, wait",
+         "Take the **same** picture a few times. Gulp gets sleepy."
+        ],
+        [
+         "Watch his eyes",
+         "They close a little more with each picture."
+        ],
+        [
+         "Then be silly",
+         "Just before he sleeps, make **one huge change**."
+        ],
+        [
+         "Why wait?",
+         "A surprise is funnier after nothing has happened."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils are making Gulp laugh, or fooling him with falling things.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: keep your character still for a few pictures before the joke. When you drop something, look at the gaps you are leaving.\n\nTHE EXAMPLE: draw a hill and a snail on the board. Ask the class: where would you draw the snail in each new picture if it is crawling up? And if it is rolling down? Take two answers. Do not say which gaps to use, because an end question asks about this.",
-     "shot": "gulp-drop"
+     "notes": "WHEN: when the first few pupils reach Moss. This slide and the next one take three minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: read the boxes aloud. Animators call this timing. Timing means choosing when something happens.\n\nDO: stand still and say nothing for four seconds. Then pull a silly face, or drop a book on the desk. Ask which part made them jump or laugh. It was the surprise, and it worked because you waited.\n\nWATCH OUT FOR: if his eyes close completely, he is asleep and the joke is lost. If the joke comes too soon, he is still wide awake.\n\nNEXT: go straight to the next slide."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Same pictures, new speed",
-     "bullets": [
-      "Your walk is four pictures, played again and again.",
-      "You choose how many pictures play each second.",
-      "Try it slow. Try it fast. What changes?"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Biscuit: make Gulp believe a lie",
+     "sub": "You drop something on his tongue, in four pictures.",
+     "show": [
+      {
+       "beside": "open-drop",
+       "share": 0.58,
+       "with": [
+        [
+         "What is a gap?",
+         "How far the thing moves between two pictures."
+        ],
+        [
+         "Small, even gaps",
+         "It seems to float down. So it must be light."
+        ],
+        [
+         "Gaps that grow",
+         "It seems to crash down. So it must be heavy."
+        ],
+        [
+         "Read his thoughts",
+         "This bubble tells you if he believes you.",
+         "think"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: Gulp has the film, and pupils are sneaking past him with a walk they made.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: you do not need new pictures. Change the speed and look again.\n\nTHE EXAMPLE: ask pupils to try this. Draw a dot on the corner of about ten pages of an exercise book, in a slightly different place each time. Flick the pages slowly, then quickly. The pictures are the same both times.",
-     "shot": "gulp-sneak"
+     "notes": "SAY: read the boxes aloud. A piano is really heavy. But in a film, you decide how heavy it looks.\n\nDO: drop a sheet of paper, then drop a rubber. The paper moves about the same amount all the way down. The rubber gets faster, so its gaps get bigger.\n\nASK: you want a balloon to look like a rock. What do you do with the gaps? Make each one bigger than the one before.\n\nASK: then you want a piano to look like a feather. What do you do? Keep every gap small and the same size.\n\nALSO SAY: he does not fall for the same lie twice, so you need both tricks.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Finish the film",
-     "bullets": [
-      "Plan the scene: start, middle, end.",
-      "Show it to somebody and watch their face.",
-      "Change the picture that is not working. Then show it again."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Pip: how many pictures a second?",
+     "sub": "Gulp took your film and fell asleep. Sneak over and get it back.",
+     "show": [
+      {
+       "beside": "open-sneak",
+       "share": 0.58,
+       "with": [
+        [
+         "First, make a walk",
+         "Take four pictures of steps. They play again and again."
+        ],
+        [
+         "**6** a second",
+         "Your star walks slowly and makes little noise."
+        ],
+        [
+         "**24** a second",
+         "Your star walks fast and makes a lot of noise."
+        ],
+        [
+         "**Hold to walk**",
+         "Hold this button down. Let go before his eye opens.",
+         "walk"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils are making a scene with Gulp in it, then the last dance.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: click 1, 2 or 3 to go back to a picture and change it. In the scene, the cast scream when something surprises them. The same trick will not work twice, so try something new.\n\nTHE EXAMPLE: a snail sits by a leaf. The leaf is gone. The snail is asleep and very round. Three pictures tell the whole story.",
-     "shot": "gulp-scene"
+     "notes": "WHEN: when the first few pupils reach Pip. This slide and the next one take three minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: read the boxes aloud. It is the same four pictures each time. Only the speed changes.\n\nDO: if you have a pad of sticky notes, flick the corner slowly with your thumb. Then flick it fast. The pages are the same, but the fast one is over sooner.\n\nASK: the floor is red and squeaky. Would you pick 6 or 24? Pick 6, because it is quieter.\n\nALSO SAY: cinema films use 24 pictures a second.\n\nNEXT: go straight to the next slide."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Make a jump that looks real",
+     "sub": "You need it when Gulp wakes up. It takes five pictures.",
+     "show": [
+      {
+       "label": 190,
+       "rows": [
+        [
+         "1. Bend",
+         "Go down low first. It tells people that a jump is coming."
+        ],
+        [
+         "2. Push up",
+         "Stretch up tall."
+        ],
+        [
+         "3. Top",
+         "Lift the feet as high as you can."
+        ],
+        [
+         "4. Come down",
+         "Stay stretched."
+        ],
+        [
+         "5. Land",
+         "**Squash** down flat. It makes your star look soft and heavy."
+        ]
+       ]
+      },
+      {
+       "bar": "Then you run! Press the space bar to jump. Hold the down arrow key to duck."
+      }
+     ],
+     "notes": "SAY: read the five pictures aloud in order.\n\nDO: ask pupils to stand up and do one small jump in slow motion, with a stop for each step. Did anybody jump without bending first? Nobody can.\n\nSAY: animators call the bend anticipation. It tells us that something is about to happen. They call steps 2 and 5 squash and stretch.\n\nWATCH OUT FOR: your own five pictures are used in the run. So if the jump looks silly, your star jumps like that all the way along the table.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Your film: plan three pictures",
+     "sub": "Your film has a hole in the middle. You make the scene that fills it.",
+     "show": [
+      {
+       "label": 190,
+       "rows": [
+        [
+         "Start",
+         "What do we see first?"
+        ],
+        [
+         "Middle",
+         "What goes wrong, or what is the surprise?"
+        ],
+        [
+         "End",
+         "How does it finish?"
+        ]
+       ]
+      },
+      {
+       "bar": "These three are called **keyframes**. Then the computer makes the pictures in between."
+      }
+     ],
+     "notes": "WHEN: when the first few pupils start to make their scene. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: read the three rows aloud. Keyframes are the main pictures in a move.\n\nASK: a scene is called The Pie. Start: a pie on a table. Middle: somebody grabs it. What could the end be? Take two or three ideas.\n\nSAY: to change a picture, click its number. You can click 1, 2 or 3 as often as you want. Make each of the three very different, because then the computer has more to do in between.\n\nALSO SAY: something will surprise you in this part. If you have seen it, do not tell the others.\n\nDO: tell pupils to click Carry on."
     }
    ]
   },
@@ -113,16 +456,37 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "More to try",
-     "bullets": [
-      "Run from Gulp, or climb a throat that never ends.",
-      "Roll everything into a sticky ball, and then roll up Gulp.",
-      "Build a cake faster than Gulp can eat it, or make a film of your own."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "More to try: five games and films",
+     "sub": "You see this page after your film has played.",
+     "show": [
+      {
+       "beside": "open-more",
+       "share": 0.6,
+       "with": [
+        [
+         "Go to the end questions",
+         "Click this when your teacher tells you to.",
+         "end"
+        ],
+        [
+         "Choose one",
+         "Read what each one is. Then click its box to open it.",
+         "tile"
+        ],
+        [
+         "Play it again",
+         "You can do each one as often as you want."
+        ],
+        [
+         "Not sure which one?",
+         "Start with **Your own film**. You decide every picture."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the film is finished. Quick pupils get here after about 30 minutes. Careful pupils have about ten minutes here.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try your own film. It has eight dares to try and no time limit.",
-     "shot": "gulp-more"
+     "notes": "WHEN: when the first few pupils finish their film. This takes one minute. Leave the slide up until the end questions.\n\nSAY: read the boxes aloud. In Run for ever, you run away from Gulp. In Sticky ball, you roll things up. In Cake tower, you build a cake. In The endless throat, you climb as high as you can.\n\nSAY: Your own film has no clock. Use what you learned: big and small changes, waiting, gaps and squash.\n\nDO: walk round and ask pupils to play their film for you. Ask: which picture would you change, and why?"
     }
    ]
   },
@@ -134,12 +498,13 @@
      "kind": "closer",
      "bg": "closer",
      "heading": "Before the bell",
-     "sub": "Click Go to the end questions.",
+     "sub": "",
      "bullets": [
-      "Five questions about what you did today.",
-      "Then say how it went and if you enjoyed it."
+      "Click **Go to the end questions**. It is at the top right of the screen.",
+      "Answer the five questions. Then say how it went and if you enjoyed it.",
+      "Everything you did is saved."
      ],
-     "notes": "WHEN: ten minutes before the bell.\n\nSAY: everyone, click Go to the end questions now. It is at the top of your screen.\n\nIF THERE IS TIME: ask two pupils what their film is called and what happens in it.\n\nNEXT TIME: they choose the best clips from a film and cut a trailer."
+     "notes": "WHEN: about six minutes before the bell.\n\nSAY: read the three lines aloud. Everybody does the end questions, even if the film is not finished.\n\nASK: what is one picture in a film called? A frame.\n\nASK: how do you make something look heavy when it falls? Make the gaps grow.\n\nSAY: next time you cut a trailer. That is a short film that makes people want to see a longer one.\n\nSAY: there are two jobs before you stand up. Sign out first. If you stay signed in, anything the next person does looks like you did it. Then push your chair in and leave your area tidy."
     }
    ]
   }

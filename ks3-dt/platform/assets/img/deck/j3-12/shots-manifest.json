@@ -73,7 +73,20 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x509",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "breath": [
+     655,
+     58,
+     325,
+     60
+    ],
+    "heavy": [
+     978,
+     58,
+     318,
+     60
+    ]
+   }
   },
   "open-change": {
    "name": "open-change",
@@ -87,7 +100,26 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x509",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "fright": [
+     728,
+     56,
+     420,
+     60
+    ],
+    "near": [
+     1186,
+     50,
+     262,
+     84
+    ],
+    "take": [
+     1458,
+     385,
+     178,
+     118
+    ]
+   }
   },
   "open-sneak": {
    "name": "open-sneak",
@@ -101,7 +133,26 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x509",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "speed": [
+     450,
+     430,
+     548,
+     80
+    ],
+    "walk": [
+     976,
+     430,
+     210,
+     80
+    ],
+    "noise": [
+     656,
+     118,
+     324,
+     62
+    ]
+   }
   },
   "open-strip": {
    "name": "open-strip",
@@ -129,7 +180,14 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x509",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "bar": [
+     558,
+     114,
+     520,
+     60
+    ]
+   }
   },
   "open-keys": {
    "name": "open-keys",
@@ -171,7 +229,20 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x755",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "end": [
+     1354,
+     2,
+     272,
+     58
+    ],
+    "tile": [
+     1040,
+     155,
+     470,
+     310
+    ]
+   }
   },
   "open-pose": {
    "name": "open-pose",
@@ -213,7 +284,32 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x509",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "hits": [
+     655,
+     58,
+     315,
+     58
+    ],
+    "air": [
+     1152,
+     52,
+     290,
+     80
+    ],
+    "ring": [
+     630,
+     262,
+     116,
+     116
+    ],
+    "next": [
+     1350,
+     354,
+     274,
+     60
+    ]
+   }
   },
   "open-laugh": {
    "name": "open-laugh",
@@ -227,7 +323,20 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x509",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "laughs": [
+     680,
+     56,
+     178,
+     68
+    ],
+    "needs": [
+     848,
+     56,
+     236,
+     64
+    ]
+   }
   },
   "open-drop": {
    "name": "open-drop",
@@ -241,7 +350,20 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x509",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "think": [
+     1335,
+     140,
+     302,
+     102
+    ],
+    "gap": [
+     920,
+     84,
+     132,
+     104
+    ]
+   }
   },
   "open-fell": {
    "name": "open-fell",

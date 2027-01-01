@@ -1673,8 +1673,11 @@ function base(t, o) {
     </defs>
     <rect width="${W}" height="${H}" fill="url(#lift)"/>
     ${MOTIFS[t.motif].dust(t, o)}
-    ${MOTIFS[t.motif].lines(t, o.orbitOpacity, o)}`;
+    ${o.plain ? MOTIFS[t.motif].lines(t, o.orbitOpacity, o).replace(/<image [^>]*>/g, '') : MOTIFS[t.motif].lines(t, o.orbitOpacity, o)}`;
 }
+/* `plain` leaves a lesson's rendered people off the slides that carry cards: a
+   strip of heads showing between two cards looked like a mistake (1 Jan 2027).
+   They still stand on the title and on the last slide. */
 
 const VARIANTS = {
   /* the title slide: brightest, with a horizon glow under the wordmark */
@@ -1687,14 +1690,14 @@ const VARIANTS = {
 
   /* content slides: quieter, so text always wins */
   section: (t) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-    ${base(t, { seed: 77712, starCount: 120, orbitOpacity: 0.10 })}
+    ${base(t, { seed: 77712, starCount: 120, orbitOpacity: 0.10, plain: true })}
   </svg>`,
 
   /* the STOP slides: unmistakable from the back of the room. A wide accent
      wash across the top third and a heavy vignette, so a teacher glancing up
      knows instantly that the room is meant to be facing her. */
   stop: (t) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-    ${base(t, { seed: 4242, starCount: 90, orbitOpacity: 0.08 })}
+    ${base(t, { seed: 4242, starCount: 90, orbitOpacity: 0.08, plain: true })}
     <rect width="${W}" height="${H}" fill="${t.ground}" opacity="0.35"/>
     <ellipse cx="${W * 0.5}" cy="-120" rx="${W * 0.7}" ry="420"
              fill="${t.wash || t.accent}" opacity="0.20" filter="url(#soft2)"/>

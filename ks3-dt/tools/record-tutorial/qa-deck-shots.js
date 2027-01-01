@@ -371,6 +371,23 @@ const OPENING_PINS = {
     'say': { must: [/does not sound like a machine/i], says: 'eight boxes that each say something' },
     'more': { must: [/Click a game/i], says: 'the eleven games to choose from' }
   },
+  'j3-12': {
+    'clay': { must: [/sucking your clay into his mouth/i], says: 'clay flying towards Gulp' },
+    'change': { must: [/Now a very different pose/i], says: 'the second picture with the first one behind it in pink' },
+    'sneak': { must: [/Hold the button to walk/i], says: 'sneaking past Gulp while he sleeps' },
+    'strip': { must: [/Click Gulp before he gets to the projector/i], says: 'Gulp on the film strip' },
+    'run': { must: [/Space bar: jump/i], says: 'the run along the table' },
+    'keys': { must: [/made the 8 in between/i], says: 'the three main pictures and the ones between' },
+    'dance': { must: [/Do what Gulp shouts for/i], says: 'the last dance on the stage' },
+    'more': { must: [/Click a film or a game/i], says: 'the five things to choose from' },
+    'pose': { must: [/Drag Zuzu into a pose/i], says: 'the first picture' },
+    'tongue': { must: [/His tongue has her arm/i], says: 'his tongue round one arm' },
+    'spit': { must: [/Dodge, catch or throw/i], says: 'a lump of clay in the air with a red ring' },
+    'laugh': { must: [/is it time to be silly/i], says: 'waiting for his eyes to close' },
+    'drop': { must: [/The piano is really heavy/i], says: 'the piano before it drops' },
+    'fell': { must: [/Did he believe you/i], says: 'watching his face after the drop' },
+    'walk': { must: [/One foot in front, one behind/i], says: 'the first picture of the walk' }
+  },
   'j1-07': {
     'off': { must: [/It is dark\. There is one switch/i], says: 'the one switch, off' },
     'on': { must: [/You are locked in/i], says: 'the one switch, on' },
