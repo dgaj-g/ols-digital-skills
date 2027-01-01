@@ -129,7 +129,26 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x509",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "shots": [
+     412,
+     402,
+     816,
+     104
+    ],
+    "him": [
+     1332,
+     228,
+     95,
+     172
+    ],
+    "clock": [
+     1192,
+     55,
+     247,
+     64
+    ]
+   }
   },
   "open-people": {
    "name": "open-people",
@@ -157,7 +176,20 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x755",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "end": [
+     1368,
+     2,
+     248,
+     50
+    ],
+    "tile": [
+     1048,
+     202,
+     458,
+     274
+    ]
+   }
   },
   "open-popcorn": {
    "name": "open-popcorn",
@@ -171,7 +203,20 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x509",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "clock": [
+     1192,
+     55,
+     247,
+     64
+    ],
+    "cannon": [
+     735,
+     295,
+     225,
+     210
+    ]
+   }
   },
   "open-street": {
    "name": "open-street",
@@ -185,7 +230,20 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x509",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "clips": [
+     86,
+     402,
+     1468,
+     104
+    ],
+    "clock": [
+     1192,
+     55,
+     247,
+     64
+    ]
+   }
   },
   "open-hold": {
    "name": "open-hold",
@@ -213,7 +271,20 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x509",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "slots": [
+     344,
+     259,
+     954,
+     132
+    ],
+    "clock": [
+     1192,
+     55,
+     247,
+     64
+    ]
+   }
   },
   "open-beat": {
    "name": "open-beat",
@@ -241,7 +312,26 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x509",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "tools": [
+     790,
+     322,
+     834,
+     128
+    ],
+    "up": [
+     1280,
+     382,
+     147,
+     68
+    ],
+    "clock": [
+     1192,
+     55,
+     247,
+     64
+    ]
+   }
   },
   "open-van": {
    "name": "open-van",
@@ -283,7 +373,44 @@
    "contentVersion": "2027-01-01c",
    "px": "1640x509",
    "by": "opening-shots-game",
-   "marks": {}
+   "marks": {
+    "strip": [
+     41,
+     302,
+     1094,
+     94
+    ],
+    "clips": [
+     6,
+     404,
+     1628,
+     100
+    ],
+    "panel": [
+     1068,
+     112,
+     568,
+     160
+    ],
+    "test": [
+     1080,
+     216,
+     206,
+     46
+    ],
+    "open": [
+     1290,
+     216,
+     158,
+     46
+    ],
+    "clock": [
+     1192,
+     55,
+     247,
+     64
+    ]
+   }
   }
  }
 }

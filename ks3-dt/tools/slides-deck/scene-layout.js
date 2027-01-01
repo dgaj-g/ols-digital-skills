@@ -40,9 +40,10 @@ module.exports = function layout(theme, pics, faults) {
     rows(b, y, room) { const n = b.rows.length, lw = b.label || 190, rh = Math.min(b.max || 74, (room - 5 * (n - 1)) / n), ww = IN - lw - 28;
       const z = size(b.rows.map(q => [q[1], ww, rh]), b.size || 18, 14), zl = size(b.rows.map(q => [q[0], lw, rh, 1]), z - 1, 13), r = [];
       b.rows.forEach((q, i) => { const t = y + i * (rh + 5); r.push(box(L, t, IN, rh), words(q[0], 40, t, lw, rh, zl, { c: A, b: 1, m: 1 }), words(q[1], 44 + lw, t, ww, rh, z, { m: 1 })); }); return [r, n * rh + 5 * (n - 1)]; },
-    three(b, y, room) { const n = b.three.length, g = 10, cw = (IN - g * (n - 1)) / n, r = []; let z = b.size || 15.5; const zt = size(b.three.map(q => [q[0], cw - 4, 32, 1]), 16, 13);
-      const need = q => Math.max(...b.three.map(c => tall(c[1], q, cw - 4, body))); while (z > 13.5 && need(z) + 24 > room) z -= .5; const h = Math.min(room, need(z) + 26);
-      b.three.forEach((c, i) => { const x = L + i * (cw + g); r.push(box(x, y, cw, h), words(c[0], x + 2, y + 1, cw - 4, 32, zt, { c: A, b: 1 }), words(c[1], x + 2, y + 23, cw - 4, h - 23, z)); }); return [r, h]; },
+    /* `big`: nothing else on the slide needs the space, so the boxes grow to be read from the back of the room */
+    three(b, y, room, big) { const n = b.three.length, g = 10, cw = (IN - g * (n - 1)) / n, r = [], th = big ? 46 : 32, hd = big ? 40 : 23; let z = b.size || (big ? 23 : 15.5); const zt = size(b.three.map(q => [q[0], cw - 4, th, 1]), big ? 21 : 16, 13);
+      const need = q => Math.max(...b.three.map(c => tall(c[1], q, cw - 4, body))); while (z > 13.5 && need(z) + hd + 1 > room) z -= .5; const h = Math.min(room, need(z) + hd + (big ? 12 : 3));
+      b.three.forEach((c, i) => { const x = L + i * (cw + g); r.push(box(x, y, cw, h), words(c[0], x + 2, y + (big ? 4 : 1), cw - 4, th, zt, { c: A, b: 1 }), words(c[1], x + 2, y + hd, cw - 4, h - hd, z)); }); return [r, h]; },
     cards(b, y, room) { const n = b.cards.length, g = 12, cw = (IN - g * (n - 1)) / n, pw = cw - 16, r = [], zt = size(b.cards.map(q => [q[1], cw - 4, 38, 1]), 17, 13);
       const ar = Math.max(...b.cards.map(c => c[0] ? pic(c[0]).h / pic(c[0]).w : 0)); let z = b.size || 17; const need = q => Math.max(...b.cards.map(c => tall(c[2], q, cw - 4, body)));
       while (z > 14 && need(z) + 34 + pw * ar + 8 > room) z -= .5; const th = need(z), ph = Math.min(pw * ar, room - th - 36); if (ar && ph < 60) bad('the pictures in the cards are too small');
@@ -78,8 +79,8 @@ module.exports = function layout(theme, pics, faults) {
     p.push(words(s.kicker || '', busy ? W - 44 - kw : 44, busy ? 29 : 5, busy ? kw : W - 88, 30, 10, { c: A, b: 1 }), words(s.heading, 44, 19, hw, 60, z, { b: 1, d: 1 })); let y = 68;
     if (s.sub) { const zs = lines(s.sub, 15, W - 88 - 16, body) === 1 ? 15 : 14, h = tall(s.sub, zs, W - 88, body); if (lines(s.sub, zs, W - 88 - 16, body) > 2) bad('the line under the heading is too long'); p.push(words(s.sub, 44, 53, W - 88, h, zs, { c: M })); y = 53 + h - 1; }
     /* blocks that must be a set height go first; a picture, a list or a set of cards takes what is left */
-    const list = s.show, fixed = list.map(b => b.bar || b.three ? (B[b.bar ? 'bar' : 'three'](b, 0, 200)[1]) : 0), elastic = list.filter((b, i) => !fixed[i]).length || 1, room = END - y - 8 * (list.length - 1) - fixed.reduce((a, b) => a + b, 0);
-    list.forEach((b, i) => { const k = Object.keys(B).find(q => b[q] !== undefined); if (!k) return bad('a block this file does not know'); const [q, h] = B[k](b, y, fixed[i] || room / elastic); p.push(...q); y += h + 8; });
+    const list = s.show, big = list.every(b => b.bar || b.three), bars = list.reduce((a, b) => a + (b.bar ? B.bar(b, 0, 200)[1] + 8 : 0), 0), fixed = list.map(b => b.bar || b.three ? (B[b.bar ? 'bar' : 'three'](b, 0, big ? END - y - bars : 200, big)[1]) : 0), elastic = list.filter((b, i) => !fixed[i]).length || 1, room = END - y - 8 * (list.length - 1) - fixed.reduce((a, b) => a + b, 0);
+    list.forEach((b, i) => { const k = Object.keys(B).find(q => b[q] !== undefined); if (!k) return bad('a block this file does not know'); const [q, h] = B[k](b, y, fixed[i] || room / elastic, big); p.push(...q); y += h + 8; });
     if (y - 8 > H - 3) bad('runs off the bottom of the slide'); return p.map(q => q.map(v => typeof v === 'number' ? Math.round(v * 100) / 100 : v));
   };
 };

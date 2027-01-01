@@ -13,9 +13,8 @@ const shots = [
   { name: 'test', chunk: 'build', at: '.std-qa-row:not(.locked)', not: '.std-qa-row.pass', before: [['open', '.std-qa-row .std-qa-head']], part: '.std-qa-row', cut: [760, 400],
     marks: { what: '.std-qa-body', run: '.std-qa-run' }, px: { what: [12, 128, 1508, 185] } },
   { name: 'press', chunk: 'press', at: '.gal-marquee-card.clickable', part: ['.gal-marquee-head', '.gal-marquee-grid'], crowd: true, cutTo: 'game', marks: { studio: '.gal-marquee-grid .gal-marquee-card .gal-mq-studio', game: '.gal-marquee-card.clickable ~ .gal-marquee-card.clickable' } },
-  { name: 'review', chunk: 'press', at: '.gal-marquee-card.clickable', before: [click('.gal-marquee-card.clickable')], after: [click('.gal-desk .std-back')], crowd: true, cut: [1e4, 227],
-    part: ['.gal-desk .gal-stem-input', '.gal-desk .gal-stem-input[data-stem=wonder]', '.gal-desk .gal-file-btn'], lift: 26, marks: { like: '.gal-stem-input[data-stem=like]', wonder: '.gal-stem-input[data-stem=wonder]', file: '.gal-file-btn' },
-    px: { like: [12, 64, 1120, 96], wonder: [12, 221, 1120, 96], file: [12, 337, 476, 107] } }
+  { name: 'review', chunk: 'press', at: '.gal-marquee-card.clickable', before: [click('.gal-marquee-card.clickable')], after: [click('.gal-desk .std-back')], crowd: true, cut: [1e4, 274],
+    part: ['.gal-desk .gal-stem-input', '.gal-desk .gal-stem-input[data-stem=wonder]', '.gal-desk .gal-file-btn'], lift: 26, marks: { like: '.gal-stem-input[data-stem=like]', wonder: '.gal-stem-input[data-stem=wonder]', file: '.gal-file-btn' } }
 ];
 /* the film's own snack machine, cut above its caption. Places are measured on the 1280x720 frame. */
 const film = [{ name: 'open-snack', src: 'assets/video/l5/l5-half1.mp4', t: 244, says: 'the snack machine from the film, with the question and the two parts of the if/else block', crop: [0, 70, 1280, 515], marks: { question: [660, 150, 280, 75], yes: [610, 250, 370, 75], no: [610, 465, 370, 75], machine: [85, 95, 310, 480] } }];

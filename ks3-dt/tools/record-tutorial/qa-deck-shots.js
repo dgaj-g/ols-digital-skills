@@ -388,6 +388,24 @@ const OPENING_PINS = {
     'fell': { must: [/Did he believe you/i], says: 'watching his face after the drop' },
     'walk': { must: [/One foot in front, one behind/i], says: 'the first picture of the walk' }
   },
+  'j3-13': {
+    'popcorn': { must: [/Fire popcorn at hungry people/i, /Doors open in/i], says: 'the popcorn cannon and the street' },
+    'street': { must: [/Someone is shouting for a feeling/i, /Last bus in/i], says: 'the street with nine clips along the foot' },
+    'slice': { must: [/Slice adverts and repeats/i], says: 'pictures flying into the projector' },
+    'trim': { must: [/Trim off the grey part/i], says: 'a clip with a grey part to trim' },
+    'hold': { must: [/hold on longer than they do|plays the same shot/i], says: 'the same shot on two screens' },
+    'dez': { must: [/Pick four clips to scare him/i, /Dez nods off in/i], says: 'Big Dez with four empty places' },
+    'dark': { must: [/Hold Space to make it dark/i], says: 'Big Dez in the dark' },
+    'beat': { must: [/Hit the notes on the line/i], says: 'the crowd dancing' },
+    'words': { must: [/When he talks, press 1 or 2/i], says: 'two captions to choose from' },
+    'button': { must: [/Keep Button alive/i, /The film ends in/i], says: 'Button and the five shots' },
+    'poster': { must: [/Make it mad and easy to read/i, /Put it up/i], says: 'the poster and its buttons' },
+    'van': { must: [/Move your words above the van/i], says: 'a van in front of the poster' },
+    'name': { must: [/Click your four clips/i], says: 'four clips waiting for a name' },
+    'trailer': { must: [/Test it on the street/i, /Open the doors/i], says: 'the table where a trailer is made' },
+    'people': { must: [/Watch the people, not the film/i], says: 'the crowd watching the trailer' },
+    'more': { must: [/Click a game to play/i, /Go to the end questions/i], says: 'the five extra games' }
+  },
   'j1-07': {
     'off': { must: [/It is dark\. There is one switch/i], says: 'the one switch, off' },
     'on': { must: [/You are locked in/i], says: 'the one switch, on' },
