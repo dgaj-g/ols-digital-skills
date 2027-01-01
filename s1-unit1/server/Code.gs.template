@@ -602,7 +602,7 @@ function apiStaff_(req) {
       LA.decks.forEach(function (D) {
         if (D.trial) return; // v29: a slide set on trial, demo classes only
         var g = r.s[D.id];
-        alines.push([c.name, r.name, r.email, 'Slides: ' + D.title, g ? g[1] : 0, D.n, g ? Math.round(100 * g[1] / D.n) : 0, '', '', '', g ? tminIso_(g[2]).slice(0, 16).replace('T', ' ') : ''].map(csvCell_).join(','));
+        alines.push([c.name, r.name, r.email, 'Slides: ' + D.title, g ? Math.min(g[1], D.n) : 0, D.n, g ? Math.round(100 * Math.min(g[1], D.n) / D.n) : 0, '', '', '', g ? tminIso_(g[2]).slice(0, 16).replace('T', ' ') : ''].map(csvCell_).join(','));
       });
     });
     return ok_({ filename: slugC + '-' + LA.id + '-activities.csv', csv: alines.join('\r\n') + '\r\n' });
