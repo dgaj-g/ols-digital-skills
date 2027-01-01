@@ -603,6 +603,20 @@ const OPENING_PINS = {
     'not': { must: [/watch Dee use NOT/i], says: 'Dee showing NOT' },
     'clock': { must: [/three minutes/i, /Start the clock/i], says: 'the screen before the clock starts' },
     'late': { must: [/choose an extra job/i], says: 'the late shift menu' }
+  },
+  'j3-07': {
+    'noidea': { must: [/No idea/i, /Go to the warm-up/i], says: 'the first drawing, before the computer has been taught anything' },
+    'pick': { must: [/Choose a second thing to teach it/i, /Start teaching it/i], says: 'one thing chosen and the second still to choose' },
+    'teach': { must: [/Draw a sun in the white box. This is sun 3 of 3/i, /It thinks/i], says: 'the third sun being drawn' },
+    'help': { must: [/Press and hold in the white box/i, /Do this 3 times/i], says: 'the help open over the drawing screen' },
+    'test': { must: [/Read its answer/i, /84 % sure/i], says: 'the answer to one test drawing' },
+    'learned': { must: [/Your computer got 4 of 4 right/i, /on top of each other/i], says: 'what the computer has learned after Part 1' },
+    'who': { must: [/Choose who draws next/i, /The person beside me will draw/i], says: 'the choice of who draws in Part 2' },
+    'swap': { must: [/Swap seats. The person beside you draws a sun/i], says: 'the drawing screen after the seats are swapped' },
+    'cat': { must: [/Draw a cat. It has never seen one/i], says: 'the empty white box waiting for a cat' },
+    'line': { must: [/Choose when a person checks its answers/i, /less sure than/i], says: 'the sixteen drawings and the five numbers' },
+    'card': { must: [/Name it. Then choose its weak spot/i], says: 'the fact card before it is filled in' },
+    'more': { must: [/Choose any activity/i, /A third thing/i], says: 'the ten extra activities' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];

@@ -139,7 +139,7 @@
        ]
       },
       {
-       "bar": "Other signs: **>** is more than, **>=** is or more, **<=** is or less, **=** is the same as."
+       "bar": "Other signs: **>** more than, **>=** or more, **<=** or less, **=** the same as."
       }
      ],
      "notes": "SAY: every rule today is built the same way. A column, then a sign, then what you are looking for.\n\nDO: read the rule from left to right, one row of the slide at a time.\n\nASK: what would age > 60 keep? (Everybody older than 60.)\n\nASK: how would you write \"14 or more\"? (age >= 14. The arrow comes first, then the equals sign.)\n\nWATCH OUT FOR: pupils mix up < and >. The wide, open side always faces the bigger number."

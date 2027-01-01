@@ -48,6 +48,248 @@
    "chunkHash": "e334c0e94bcb",
    "contentVersion": "2026-12-07a",
    "px": "2049x1152"
+  },
+  "open-noidea": {
+   "name": "open-noidea",
+   "kind": "app",
+   "chunkId": "see-first",
+   "selector": "#job, #stage, #side, #help",
+   "screen": "noidea",
+   "textSnippet": "Your job now: Read what it thinks. Then press Go to the warm-up. WHAT YOUR COMPUTER THINKS",
+   "cardText": "Your job now: Read what it thinks. Then press Go to the warm-up. WHAT YOUR COMPUTER THINKS No idea. It knows nothing yet. Today you teach it. | Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions Pause Your job now: Read what it thinks. Then press Go to the warm-up. Stuck? Show me Go to the warm-up Rub it out WHAT YOUR COMPUTER THINKS No idea. It knows nothing yet. Today you teach it.",
+   "chunkHash": "9d838c0fc629",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x982",
+   "by": "opening-shots-page",
+   "marks": {
+    "thinks": [
+     813,
+     259,
+     786,
+     318
+    ]
+   }
+  },
+  "open-pick": {
+   "name": "open-pick",
+   "kind": "app",
+   "chunkId": "see",
+   "selector": "#job, #stage, #side, #help",
+   "screen": "pick",
+   "textSnippet": "Your job now: Choose a second thing to teach it. sun fish boat car umbrella rocket Your co",
+   "cardText": "Your job now: Choose a second thing to teach it. sun fish boat car umbrella rocket Your computer will learn to tell your two things apart. Start teaching it | Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions Minutes of the lesson left: 50 Pause Your job now: Choose a second thing to teach it. Stuck? Show me sun fish boat car umbrella rocket Your computer will learn to tell your two things apart. Start teaching it",
+   "chunkHash": "e334c0e94bcb",
+   "contentVersion": "2027-01-01c",
+   "px": "1440x720",
+   "by": "opening-shots-page"
+  },
+  "open-teach": {
+   "name": "open-teach",
+   "kind": "app",
+   "chunkId": "see",
+   "selector": "#job, #stage, #side, #help",
+   "screen": "teach",
+   "textSnippet": "Your job now: Draw a sun in the white box. This is sun 3 of 3. WHAT YOUR COMPUTER THINKS I",
+   "cardText": "Your job now: Draw a sun in the white box. This is sun 3 of 3. WHAT YOUR COMPUTER THINKS It thinks: sun It is 100 % sure. YOUR SUNS: 2 YOUR FISH: 0 | Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions Minutes of the lesson left: 50 Pause Your job now: Draw a sun in the white box. This is sun 3 of 3. Stuck? Show me Keep this sun Rub it out Choose different things WHAT YOUR COMPUTER THINKS It thinks: sun It is 100 % sure. YOUR SUNS: 2 YOUR FISH: 0",
+   "chunkHash": "e334c0e94bcb",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1025",
+   "by": "opening-shots-page",
+   "marks": {
+    "pause": [
+     1460,
+     4,
+     146,
+     77
+    ],
+    "stuck": [
+     1284,
+     150,
+     322,
+     87
+    ],
+    "thinks": [
+     805,
+     252,
+     800,
+     276
+    ]
+   }
+  },
+  "open-help": {
+   "name": "open-help",
+   "kind": "app",
+   "chunkId": "see",
+   "selector": "#job, #stage, #side, #help",
+   "screen": "help",
+   "textSnippet": "Your job now: Draw a fish in the white box. This is fish 1 of 3. WHAT YOUR COMPUTER THINKS",
+   "cardText": "Your job now: Draw a fish in the white box. This is fish 1 of 3. WHAT YOUR COMPUTER THINKS Draw something. YOUR SUNS: 3 YOUR FISH: 0 Your job now: Draw a fish in the white box. This is fish 1 of 3. Press and hold in the white box. Move to draw. Rough is fine. Press the yellow button. Do this 3 times. Still stuck? Ask the person beside you. Then put your hand up. Got it | Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions Minutes of the lesson left: 50 Pause Your job now: Draw a fish in the white box. This is fish 1 of 3. Stuck? Show me Keep this fish Rub it out Choose different things WHAT YOUR COMPUTER THINKS Draw something. YOUR SUNS: 3 YOUR FISH: 0 Your job now: Draw a fish in the white box. This is fish 1 of 3. Press and hold in the white box. Move to draw. Rough is fine. Press the yellow button. Do this 3 times. Still stuck? Ask",
+   "chunkHash": "e334c0e94bcb",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1025",
+   "by": "opening-shots-page",
+   "marks": {
+    "got": [
+     1441,
+     76,
+     158,
+     79
+    ],
+    "here": [
+     577,
+     259,
+     183,
+     48
+    ]
+   }
+  },
+  "open-test": {
+   "name": "open-test",
+   "kind": "app",
+   "chunkId": "see",
+   "selector": "#job, #stage, #side, #help",
+   "screen": "test",
+   "textSnippet": "Your job now: Read its answer. Then press the yellow button. WHAT YOUR COMPUTER THINKS You",
+   "cardText": "Your job now: Read its answer. Then press the yellow button. WHAT YOUR COMPUTER THINKS Your computer said fish. It is 84 % sure. Right. | Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions Minutes of the lesson left: 50 Pause Your job now: Read its answer. Then press the yellow button. Stuck? Show me Next test WHAT YOUR COMPUTER THINKS Your computer said fish. It is 84 % sure. Right.",
+   "chunkHash": "e334c0e94bcb",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x982",
+   "by": "opening-shots-page",
+   "marks": {
+    "thinks": [
+     813,
+     259,
+     786,
+     318
+    ]
+   }
+  },
+  "open-learned": {
+   "name": "open-learned",
+   "kind": "app",
+   "chunkId": "see",
+   "selector": "#job, #stage, #side, #help",
+   "screen": "learned",
+   "textSnippet": "Your job now: Read its score. Your computer got 4 of 4 right. Nobody told it what a sun lo",
+   "cardText": "Your job now: Read its score. Your computer got 4 of 4 right. Nobody told it what a sun looks like. It compares your drawing with these. WHAT IT HAS LEARNED All its drawings of a sun, on top of each other All its drawings of a fish, on top of each other Go to Part 2 | Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions Minutes of the lesson left: 50 Pause Your job now: Read its score. Stuck? Show me Your computer got 4 of 4 right. Nobody told it what a sun looks like. It compares your drawing with these. WHAT IT HAS LEARNED All its drawings of a sun, on top of each other All its drawings of a fish, on top of each other Go to Part 2",
+   "chunkHash": "e334c0e94bcb",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x888",
+   "by": "opening-shots-page"
+  },
+  "open-who": {
+   "name": "open-who",
+   "kind": "app",
+   "chunkId": "see",
+   "selector": "#job, #stage, #side, #help",
+   "screen": "who",
+   "textSnippet": "Your job now: Choose who draws next. It has only seen your drawings. Will it know another ",
+   "cardText": "Your job now: Choose who draws next. It has only seen your drawings. Will it know another person's sun? The person beside me will draw Nobody is beside me | Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions Minutes of the lesson left: 50 Pause Your job now: Choose who draws next. Stuck? Show me It has only seen your drawings. Will it know another person's sun? The person beside me will draw Nobody is beside me",
+   "chunkHash": "e334c0e94bcb",
+   "contentVersion": "2027-01-01c",
+   "px": "1440x600",
+   "by": "opening-shots-page"
+  },
+  "open-swap": {
+   "name": "open-swap",
+   "kind": "app",
+   "chunkId": "see",
+   "selector": "#job, #stage, #side, #help",
+   "screen": "swap",
+   "textSnippet": "Your job now: Swap seats. The person beside you draws a sun. This is drawing 1 of 6. WHAT ",
+   "cardText": "Your job now: Swap seats. The person beside you draws a sun. This is drawing 1 of 6. WHAT YOUR COMPUTER THINKS ? It answers when you press the yellow button. | Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions Minutes of the lesson left: 50 Pause Your job now: Swap seats. The person beside you draws a sun. This is drawing 1 of 6. Stuck? Show me I have finished my sun Rub it out WHAT YOUR COMPUTER THINKS ? It answers when you press the yellow button.",
+   "chunkHash": "e334c0e94bcb",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1025",
+   "by": "opening-shots-page"
+  },
+  "open-cat": {
+   "name": "open-cat",
+   "kind": "app",
+   "chunkId": "see",
+   "selector": "#job, #stage, #side, #help",
+   "screen": "cat",
+   "textSnippet": "Your job now: Draw a cat. It has never seen one. WHAT YOUR COMPUTER THINKS ? It answers wh",
+   "cardText": "Your job now: Draw a cat. It has never seen one. WHAT YOUR COMPUTER THINKS ? It answers when you press the yellow button. | Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions Minutes of the lesson left: 50 Pause Your job now: Draw a cat. It has never seen one. Stuck? Show me I have finished my cat Rub it out WHAT YOUR COMPUTER THINKS ? It answers when you press the yellow button.",
+   "chunkHash": "e334c0e94bcb",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1025",
+   "by": "opening-shots-page"
+  },
+  "open-line": {
+   "name": "open-line",
+   "kind": "app",
+   "chunkId": "see",
+   "selector": "#job, #stage, #side, #help",
+   "screen": "line",
+   "textSnippet": "Your job now: Choose when a person checks its answers. Press a number. It can be sure and ",
+   "cardText": "Your job now: Choose when a person checks its answers. Press a number. It can be sure and still wrong. So a person checks some answers. A person checks when it is less sure than: 60 % 70 % 80 % 90 % 95 % 78 % ✓ 84 % ✓ 86 % ✓ 87 % ✓ 87 % ✗ 89 % ✓ 89 % ✗ 90 % ✓ 92 % ✓ 92 % ✓ 96 % ✓ 96 % ✓ 96 % ✓ 97 % ✓ 98 % ✓ 98 % ✓ A person checks this one Wrong, and nobody checks Press a number. See which drawings a person checks. Keep this number | Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions Minutes of the lesson left: 50 Pause Your job now: Choose when a person checks its answers. Press a number. Stuck? Show me It can be sure and still wrong. So a person checks some answers. A person checks when it is less sure than: 60 % 70 % 80 % 90 % 95 % 78 % ✓ 84 % ✓ 86 % ✓ 87 % ✓ 87 % ✗ 89 % ✓ 89 % ✗ 90 % ✓ 92 % ✓ 92 % ✓ 96 % ✓ 96 % ✓ 96 % ✓ 97 % ✓ 98 ",
+   "chunkHash": "e334c0e94bcb",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x982",
+   "by": "opening-shots-page",
+   "marks": {
+    "numbers": [
+     720,
+     316,
+     690,
+     92
+    ]
+   }
+  },
+  "open-card": {
+   "name": "open-card",
+   "kind": "app",
+   "chunkId": "see",
+   "selector": "#job, #stage, #side, #help",
+   "screen": "card",
+   "textSnippet": "Your job now: Name it. Then choose its weak spot. FACT CARD ABOUT YOUR COMPUTER Its name D",
+   "cardText": "Your job now: Name it. Then choose its weak spot. FACT CARD ABOUT YOUR COMPUTER Its name Doodle Blink Squiggle Peeper It learned from 6 suns and 6 fish drawn by two people. It got 14 of 16 test drawings right. A person checks when it is less than 80 % sure. Its weak spot It only knows two things. It can be very sure and still wrong. It learned from only two people. Keep my card | Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong 4 · Your card More to try End questions Minutes of the lesson left: 50 Pause Your job now: Name it. Then choose its weak spot. Stuck? Show me FACT CARD ABOUT YOUR COMPUTER Its name Doodle Blink Squiggle Peeper It learned from 6 suns and 6 fish drawn by two people. It got 14 of 16 test drawings right. A person checks when it is less than 80 % sure. Its weak spot It only knows two things. It can be very sure and still wrong. It learned from only two",
+   "chunkHash": "e334c0e94bcb",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1025",
+   "by": "opening-shots-page",
+   "marks": {
+    "names": [
+     100,
+     318,
+     680,
+     152
+    ],
+    "weak": [
+     66,
+     674,
+     1484,
+     250
+    ]
+   }
+  },
+  "open-more": {
+   "name": "open-more",
+   "kind": "app",
+   "chunkId": "see",
+   "selector": "#job, #stage, #side, #help",
+   "screen": "more",
+   "textSnippet": "Your job now: Choose any activity. A third thing Teach it a star, then a house. Does it st",
+   "cardText": "Your job now: Choose any activity. A third thing Teach it a star, then a house. Does it still know a sun? About 9 minutes Drawing golf Teach a new computer in as few drawings as you can. About 28 minutes Trick shots Nine trick cards. Keep as many as you can. About 4 minutes The speed round Ninety seconds. How many can it get right? About 2 minutes Read its mind Guess what it will say before it says it. About 12 minutes Half and half Draw one picture it cannot decide on. About 3 minutes Messy piles Someone sorted drawings badly. Find the mistakes. About 9 minutes Who checks? Choose when a person should check its answers. About 2 minutes The bad teacher Teach a new one badly, on purpose. See what it learns. About 4 minutes · Harder Any two things Type any two words. Teach a new computer to tell them apart. About 5 minutes | Teach It To See Start 1 · Teach it 2 · Fool it 3 · Sure and wrong ",
+   "chunkHash": "e334c0e94bcb",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1025",
+   "by": "opening-shots-page",
+   "marks": {
+    "end": [
+     1234,
+     10,
+     365,
+     65
+    ],
+    "tile": [
+     1200,
+     254,
+     374,
+     234
+    ]
+   }
   }
  }
 }

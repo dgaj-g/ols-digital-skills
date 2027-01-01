@@ -39,7 +39,7 @@ fs.mkdirSync(OUT, { recursive: true }); if (LOOK) fs.mkdirSync(LOOK, { recursive
       if (Object.keys(marks).length) got['open-' + s.name].marks = marks;
       console.log('  took', s.name, W + 'x' + H, Math.round(png.length / 1024) + 'K', JSON.stringify(marks), errs.join(' ; '));
   };
-  for (const s of P.shots.filter(s => !s.tag && (!ONLY || ONLY.includes(s.name)))) {
+  for (const s of P.shots.filter(s => !s.tag && !s.on && (!ONLY || ONLY.includes(s.name)))) {
     const p = await b.newPage(), V = s.view || P.view || [1180, 640], errs = []; p.on('pageerror', e => errs.push(String(e).split('\n')[0]));
     try {
       await p.setViewport({ width: V[0], height: V[1], deviceScaleFactor: 2 });
@@ -60,6 +60,28 @@ fs.mkdirSync(OUT, { recursive: true }); if (LOOK) fs.mkdirSync(LOOK, { recursive
       await take(p, s, V, errs);
     } catch (e) { miss.push(s.name); console.log('  MISSED', s.name + ':', e.message); await p.screenshot({ path: (LOOK || require('os').tmpdir()) + '/missed-' + s.name + '.png' }).catch(() => 0); }
     await p.close();
+  }
+  // Teach It To See: a robot pupil draws whatever each screen asks for, and a shot with an `on` is taken the first time that is true (i = App.info(), s = App.st(), ink = is there a drawing)
+  const robot = P.shots.filter(s => s.on && (!ONLY || ONLY.includes(s.name)));
+  for (const who of [...new Set(robot.map(s => (s.view || P.view).join('x') + '|' + (s.url || P.url)))]) {
+    const See = require('./j3l7see-lib.js'), left = new Set(robot.filter(s => (s.view || P.view).join('x') + '|' + (s.url || P.url) === who)), V = [...left][0].view || P.view, p = await b.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).split('\n')[0]));
+    await p.setViewport({ width: V[0], height: V[1], deviceScaleFactor: 2 }); await p.goto(BASE + '/ks3-dt/' + ([...left][0].url || P.url), { waitUntil: 'load' }); await p.waitForFunction(P.ready, { timeout: 20000 }); await p.evaluate(() => document.fonts.ready);
+    let seed = P.seed || 1; const looked = {};
+    for (let k = 0; k < 500 && left.size; k++) {
+      const i = await See.info(p); if (i.play) { await z(80); continue; }
+      const inked = () => p.evaluate(() => JSON.parse(App.snap().split('|').pop()).length > 0), see = async () => {
+        const t = await words(p); if (LOOK && !looked[t]) { looked[t] = 1; const f = path.join(LOOK, String(++n).padStart(3, '0') + '-' + i.scr); await p.screenshot({ path: f + '.jpg', type: 'jpeg', quality: 55 }); fs.writeFileSync(f + '.txt', t); }
+        for (const s of [...left]) if (await p.evaluate('(function(i,s,ink){return !!(' + s.on + ')})(App.info(),App.st(),' + (await inked()) + ')')) {
+          left.delete(s); try { for (const [q, a] of s.before || []) { if (q === 'js') await p.evaluate(a); else if (q === 'wait') await z(a); } await p.mouse.move(5, 5); await z(s.settle || 700); await take(p, s, V, errs); for (const [q, a] of s.after || []) if (q === 'js') await p.evaluate(a); } catch (e) { miss.push(s.name); console.log('  MISSED', s.name + ':', e.message); }
+        } };
+      await see(); if (!left.size) break;
+      if (i.scr === 'p-pick') { const on = await p.evaluate(() => [...document.querySelectorAll('.thing.on')].map(b => b.getAttribute('data-arg'))), nx = P.pair.find(t => !on.includes(t)); if (nx) { await See.click(p, '.thing[data-arg=' + nx + ']'); await z(150); await see(); continue; } }
+      if (i.scr === 'f-who') { await See.click(p, '[data-act=n]'); await z(150); continue; }
+      if (i.pad && i.draw && !i.shown && !(await inked())) { await See.draw(p, await See.picFor(p, i, seed++, j => /cat/.test(j) ? 'cat' : 'house')); await z(250); await see(); }
+      if (!(await See.click(p, '#draw [data-want], #stage [data-want], #side [data-want]')) && !(await See.click(p, '[data-want]')) && !(await See.click(p, '[data-act=menu]'))) { console.log('  the robot stopped on', i.scr); break; }
+      await z(200);
+    }
+    for (const s of left) { miss.push(s.name); console.log('  NEVER REACHED', s.name); } await p.close();
   }
   // two pupils, one room (Bug Bounty): a robot plays both seats, and a shot with a `tag` is taken when the robot gets there
   const tagged = P.shots.filter(s => s.tag && (!ONLY || ONLY.includes(s.name)));

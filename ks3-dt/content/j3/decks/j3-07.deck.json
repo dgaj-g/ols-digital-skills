@@ -26,20 +26,236 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Teach It To See",
-     "sub": "Today you teach your computer to know your drawings. Then you find out how it goes wrong.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens on one drawing of anything, and the computer says it has no idea. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: read the two sentences on the slide aloud. Then check that every pupil is sitting beside a partner."
+     "sub": "Today you teach a computer to know your drawings. Then you find out how it goes wrong.",
+     "notes": "WHEN: pupils have drawn one picture and are answering the warm-up questions. When their screen says \"Your brain is warmed up\", they stop there. These opening slides take about nine minutes.\n\nDO: take the register during the warm-up. Then ask everybody to take their hands off the keyboard and mouse and look at the board.\n\nSAY: you have drawn one picture already. The computer had no idea what it was. By the end of today it will know two things, because you will be its teacher."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
      "heading": "What today is about",
-     "bullets": [
-      "Teach a computer to tell two things apart by giving it examples.",
-      "Say why a computer gets another person’s drawings wrong.",
-      "Show that a computer can be wrong even when it is very sure.",
-      "Say when a person should check a computer’s answer."
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "What is AI?",
+         "AI is short for **artificial intelligence**. It means a computer doing a job that seems to need a person's thinking."
+        ],
+        [
+         "What will you do?",
+         "You teach a computer to tell two things apart, such as a sun and a fish."
+        ],
+        [
+         "Where is this used?",
+         "A phone can find your face in your photos. It learned how from lots of pictures of faces."
+        ],
+        [
+         "Why learn about it?",
+         "AI makes mistakes. Today you see how they happen, so you know when to check it."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: these are the four things you will be able to do by the bell. Do not explain them now. The screens teach them one at a time."
+     "notes": "SAY: AI stands for artificial intelligence. Artificial means made by people. So it is a computer doing a job that seems to need a person's thinking, such as knowing whose face is in a photograph.\n\nASK: where have you seen a computer recognise something? Take two or three answers. For example: a phone unlocking when it sees a face, or an app that names a song.\n\nTHEN SAY: nobody is born knowing what a sun looks like, and neither is a computer. Somebody has to teach it. Today that is you."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "It learns from examples",
+     "sub": "Nobody types in what a sun looks like. You show it instead.",
+     "show": [
+      {
+       "label": 210,
+       "rows": [
+        [
+         "1. You draw",
+         "You draw the same thing three times. Each drawing is an **example**."
+        ],
+        [
+         "2. It keeps them",
+         "The computer keeps all of your examples."
+        ],
+        [
+         "3. It compares",
+         "You draw a new one. It looks for the examples most like it."
+        ],
+        [
+         "4. It answers",
+         "It tells you what it thinks your new drawing is."
+        ]
+       ]
+      },
+      {
+       "bar": "It only knows what somebody has shown it."
+      }
+     ],
+     "notes": "SAY: this is the big idea today, so listen carefully. Nobody types in rules such as \"a sun is round and has lines\". You show the computer examples, and it compares new drawings with them.\n\nDO: hold up three pens of different kinds. Say \"pen\" each time. Then hold up a fourth pen and ask what it is.\n\nASK: how did you know? You had never seen this one before. (It looks like the other pens you have seen.)\n\nTHEN SAY: that is how your computer will work too. An example is one drawing that shows it what something looks like."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "1. Teach it",
+         "Choose two things. Draw each one three times. Then test it."
+        ],
+        [
+         "2. Fool it",
+         "Swap seats. Your partner draws on your computer."
+        ],
+        [
+         "3. Sure and wrong",
+         "Draw something it has never seen. Read its answer."
+        ],
+        [
+         "4. Your card",
+         "Name your computer. Say what its weak spot is."
+        ],
+        [
+         "5. More to try",
+         "Choose from ten extra activities."
+        ],
+        [
+         "6. End questions",
+         "Answer five questions. Then say how it went."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: there are four main parts, and the names are along the top of your screen. The one you are on is yellow.\n\nDO: read the six steps aloud.\n\nSAY: everybody does the first four parts. More to try is for anybody who finishes those early. Everybody stops for the end questions, ten minutes before the bell.\n\nTHEN SAY: nobody is judging how well you can draw. Quick, rough drawings are all you need."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "First, choose two things to teach it",
+     "sub": "There are six things to choose from. You need two.",
+     "show": [
+      {
+       "beside": "open-pick",
+       "share": 0.58,
+       "with": [
+        [
+         "Press one thing",
+         "It turns yellow. That is your first choice."
+        ],
+        [
+         "Then press another",
+         "You can choose any thing that is not faded."
+        ],
+        [
+         "Why are some faded?",
+         "They are too like your first choice, so it would mix them up."
+        ],
+        [
+         "Press Start teaching it",
+         "It lights up when you have chosen two."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the first screen you see after the warm-up. Somebody has pressed the sun, so it is yellow.\n\nASK: which things could they choose next? (The fish or the umbrella.)\n\nSAY: the boat, the car and the rocket are faded. This computer finds it hard to tell those from a sun, so it does not let you choose them together. If you start with something different, different things are faded.\n\nWATCH OUT FOR: some pupils spend a long time choosing. Any two will do."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "sub": "Here somebody is drawing their third sun.",
+     "show": [
+      {
+       "beside": "open-teach",
+       "share": 0.6,
+       "with": [
+        [
+         "Pause",
+         "Press it when your teacher asks you to stop.",
+         "pause"
+        ],
+        [
+         "Stuck? Show me",
+         "It shows you what to do on this screen.",
+         "stuck"
+        ],
+        [
+         "What your computer thinks",
+         "Its answer changes while you draw.",
+         "thinks"
+        ],
+        [
+         "The white box",
+         "Draw here. Then press the yellow button under it."
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: your job is always in the line that starts \"Your job now\". On this screen it says to draw a sun, and that this is sun three of three.\n\nSAY: to draw, press and hold the left mouse button in the white box and move the mouse. Let go to lift your pen. If you do not like your drawing, press Rub it out.\n\nASK: how many suns does this computer have already? (Two. Look under \"Your suns\".)\n\nWATCH OUT FOR: the yellow button stays dark until there is enough drawing in the box. If a pupil says the button does not work, they usually need to draw a little more."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "How sure is it?",
+     "sub": "The computer gives an answer. It also says how sure it is, out of 100.",
+     "show": [
+      {
+       "beside": "open-test",
+       "share": 0.58,
+       "with": [
+        [
+         "What it said",
+         "It said fish.",
+         "thinks"
+        ],
+        [
+         "How sure it is",
+         "It is **84 % sure**. The longer the green bar, the surer it is."
+        ],
+        [
+         "Was it right?",
+         "Yes, this one is a fish. The screen tells you: Right."
+        ]
+       ]
+      },
+      {
+       "bar": "100 % means completely sure. 50 % means it can hardly decide."
+      }
+     ],
+     "notes": "SAY: the sign after the 84 is the per cent sign. Per cent means out of 100. So 84 per cent sure means 84 out of 100.\n\nASK: how sure are you that it will rain this week? Give me a number out of 100. Take two or three answers.\n\nASK: if it said 55 per cent sure, what would that tell you? (It is nearly guessing.)\n\nTHEN SAY: watch two things all lesson. What did it say? How sure was it?"
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "sub": "Press the green **Stuck? Show me** button. The top of your screen changes to this.",
+     "show": [
+      {
+       "beside": "open-help",
+       "share": 0.58,
+       "with": [
+        [
+         "Got it",
+         "Press it when you have read the steps.",
+         "got"
+        ],
+        [
+         "Draw here",
+         "A green label shows you where to go.",
+         "here"
+        ],
+        [
+         "The numbered steps",
+         "Do them in order. They are for this screen only."
+        ],
+        [
+         "Still stuck?",
+         "Ask the person beside you. Then put your hand up."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: the help costs nothing, so press it as often as you like. It is different on every screen.\n\nDO: read the three steps on the picture aloud.\n\nSAY: three things to remember. Read the line that starts \"Your job now\". Draw in the white box. Then press the yellow button.\n\nDO: tell pupils to begin.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -48,46 +264,155 @@
    "chunk": "see",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Part 1 · Teach it",
-     "bullets": [
-      "Choose two things to teach your computer.",
-      "Draw three of each in the white box.",
-      "Your computer learns from your six drawings.",
-      "Then you test it with four new drawings.",
-      "If you are stuck, press the green button that says Stuck? Show me."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Part 2: will it know somebody else's drawing?",
+     "sub": "So far your computer has only seen **your** drawings.",
+     "show": [
+      {
+       "beside": "open-who",
+       "share": 0.56,
+       "with": [
+        [
+         "The person beside me will draw",
+         "Press this if you have a partner."
+        ],
+        [
+         "Nobody is beside me",
+         "Press this if you do not. You watch a stranger draw on your screen."
+        ],
+        [
+         "What to look for",
+         "Does it still get the answers right? How sure is it now?"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and the screen to choose two things is open.\n\nSAY: choose any two things. Draw quickly. The drawings do not need to be good. Press the yellow button after each one.",
-     "shot": "see-teach"
+     "notes": "WHEN: when the first few pupils reach Part 2, Fool it.\n\nDO: ask everybody to press Pause, at the top right, and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: ask three pupils to draw a sun on paper in five seconds, without looking at each other's. Hold the three drawings up together.\n\nASK: what is different about them? Take two or three answers. For example: the number of lines, the size, or a smiling face.\n\nASK: your computer has only ever seen suns drawn by you. What do you think it will say about somebody else's? Take a few guesses. Do not say who is right. They are about to find out."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Part 2 · Fool it · Swap seats",
-     "bullets": [
-      "Your computer has only seen your drawings.",
-      "Swap seats with the person beside you.",
-      "Your partner draws six drawings on your computer.",
-      "Then you see how many it got right.",
-      "Nobody beside you? Press Nobody is beside me."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "How to swap seats",
+     "sub": "Your partner draws on **your** computer. You draw on **theirs**.",
+     "show": [
+      {
+       "beside": "open-swap",
+       "share": 0.56,
+       "with": [
+        [
+         "1. Swap seats",
+         "Sit at your partner's computer."
+        ],
+        [
+         "2. Read the job line",
+         "It says what to draw."
+        ],
+        [
+         "3. Draw it your way",
+         "Do not copy their drawings."
+        ],
+        [
+         "4. Press the yellow button",
+         "Then read the answer."
+        ]
+       ]
+      },
+      {
+       "bar": "Six drawings, then a score. The computer learns from those six. Then four more."
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils have tested their own computers and reached the screen that asks who draws next.\n\nSAY: swap seats with your partner now. Draw on their computer the way you always draw. Do not copy their drawings.\n\nWATCH FOR: a pupil with no partner. That pupil presses Nobody is beside me, and the computer brings drawings from another person.",
-     "shot": "see-fool"
+     "notes": "SAY: when you swap, you are the one drawing on your partner's computer. Draw the way you always draw. Do not try to make it like theirs.\n\nSAY: there are six drawings first. Then you see how many it got right. Next, press \"Teach it these six drawings\". After that there are four new drawings to see if it got better.\n\nTHEN SAY: when you see the two scores, before and after, go back to your own seat.\n\nWATCH OUT FOR: partners who are not at the same place. If one is still on Part 1, the other can wait a minute, or press \"Nobody is beside me\". For a group of three, one pupil presses that button.\n\nDO: tell pupils to press Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Part 3 · Sure and wrong",
-     "bullets": [
-      "Go back to your own seat.",
-      "Draw a cat. Your computer has never seen one.",
-      "See what your computer calls your cat.",
-      "Read how sure it is.",
-      "Then you choose when a person must check its answer."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Part 3: what if it has never seen one?",
+     "sub": "Your computer was taught two things. Now you draw something else.",
+     "show": [
+      {
+       "beside": "open-cat",
+       "share": 0.56,
+       "with": [
+        [
+         "Draw a cat",
+         "A cat's face is enough."
+        ],
+        [
+         "Before you press",
+         "Make a guess. What will it say?"
+        ],
+        [
+         "Read two things",
+         "What does it call your cat? How sure is it?"
+        ],
+        [
+         "Then one more",
+         "Draw anything else, such as a house or a tree."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: back in their own seats after the swap.\n\nSAY: your computer only knows your two things. Draw a cat and see what happens.\n\nAFTER THIS PART: each pupil names the computer, picks its weak spot and keeps a card about it. The card is used again in Lessons 8 and 9.",
-     "shot": "see-sure"
+     "notes": "WHEN: when the first few pupils reach Part 3, Sure and wrong.\n\nDO: ask everybody to press Pause, at the top right, and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: think about what you have taught it. Two things, and nothing else.\n\nASK: what will it say when you draw a cat? Take three or four guesses. Write them on the board if you can. Do not say who is right.\n\nTHEN SAY: guess first. Then press the yellow button and see. Read how sure it is as well.\n\nDO: tell pupils to press Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "When should a person check?",
+     "sub": "Checking everything takes too long. So you choose a number.",
+     "show": [
+      {
+       "beside": "open-line",
+       "share": 0.58,
+       "with": [
+        [
+         "Press a number",
+         "If it is less sure than your number, a person checks that answer."
+        ],
+        [
+         "Tick or cross",
+         "A tick means it was right. A cross means it was wrong."
+        ],
+        [
+         "Look for red boxes",
+         "Those are wrong answers that nobody checks."
+        ],
+        [
+         "Try a few numbers",
+         "Then press Keep this number."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach the row of numbers at the end of Part 3.\n\nDO: ask everybody to press Pause, at the top right, and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: these are all the drawings your computer has been tested on. Under each one is how sure it was.\n\nASK: if I choose 80 per cent, would a person check a drawing that it was 78 per cent sure about? (Yes. 78 is less than 80.) What about one that it was 90 per cent sure about? (No.)\n\nSAY: imagine you are that person. A low number means less work, but more mistakes can slip past you. A high number means you catch more, but you have more to check.\n\nTHEN SAY: there is no single right answer. Choose a number and be ready to say why.\n\nDO: tell pupils to press Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Part 4: fill in your card",
+     "sub": "The card tells other people what your computer can and cannot do.",
+     "show": [
+      {
+       "beside": "open-card",
+       "share": 0.56,
+       "with": [
+        [
+         "Give it a name",
+         "Type your own, or press one of the four names."
+        ],
+        [
+         "Choose its weak spot",
+         "A **weak spot** is one way it can go wrong. Choose one.",
+         "weak"
+        ],
+        [
+         "Press Keep my card",
+         "You see this card again in Lessons 8 and 9."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach Part 4, Your card.\n\nDO: ask everybody to press Pause, at the top right, and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: when you buy food, the label tells you what is in it. This card does the same job for your computer.\n\nSAY: all three weak spots are true, so you cannot get this wrong. Choose the one you think matters most.\n\nASK: which one would you want to know about before you trusted a computer? Take two answers, with a reason each.\n\nDO: tell pupils to press Carry on."
     }
    ]
   },
@@ -96,16 +421,37 @@
    "chunk": "see",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
+     "kind": "scene",
+     "kicker": "IF THERE IS TIME",
      "heading": "More to try",
-     "bullets": [
-      "You have your card. Now there are ten extra activities.",
-      "They are optional. You can do them in any order.",
-      "You can leave an activity at any time."
+     "sub": "Finished your card? Choose any of these ten.",
+     "show": [
+      {
+       "beside": "open-more",
+       "share": 0.6,
+       "with": [
+        [
+         "Go to the end questions",
+         "This button stays here. Use it when your teacher says.",
+         "end"
+        ],
+        [
+         "Choose an activity",
+         "Each one tells you what you do and how long it takes.",
+         "tile"
+        ],
+        [
+         "Not sure which one?",
+         "Start with A third thing."
+        ],
+        [
+         "Changed your mind?",
+         "Press Back to the activities at any time."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the fastest pupils have their cards, about 35 minutes into the lesson. Leave this slide up while the rest of the class finishes Parts 1 to 3.\n\nSAY: when you have your card, choose any extra activity.",
-     "shot": "see-more"
+     "notes": "WHEN: when several pupils have kept their cards. Leave this slide up while the rest of the class finishes.\n\nSAY: when you have kept your card, the main lesson is done. Now choose any extra activity. You do not have to finish all ten, and the order does not matter.\n\nSAY: \"The bad teacher\" is marked Harder. In that one you teach a computer badly on purpose and see what it learns."
     },
     {
      "kind": "bullets",
@@ -116,7 +462,7 @@
       "Why did your computer call a cat one of your two things?",
       "When should a person check a computer’s answer?"
      ],
-     "notes": "WHEN: about fifteen minutes before the bell. Ask the class to stop and look up.\n\nSAY: ask each question on the slide in turn. Take two or three answers to each question. Do not give the answers yourself. The end questions ask about the same ideas."
+     "notes": "WHEN: about thirteen minutes before the bell.\n\nDO: ask everybody to press Pause, at the top right, and look at the board. Pause also stops the clock, so nobody loses any time.\n\nASK: read each question on the slide in turn. Take two or three answers to each one.\n\nSAY: thank pupils for each answer, and ask \"why do you think that?\" Do not say which answers are right. The end questions ask about the same ideas.\n\nWATCH OUT FOR: pupils who say \"because it is stupid\" or \"because it is broken\". Ask them what it had been shown. That brings them back to the examples.\n\nDO: tell pupils to press Carry on."
     }
    ]
   },
@@ -128,14 +474,14 @@
      "kind": "closer",
      "bg": "closer",
      "heading": "Go to the end questions",
-     "sub": "See you in a fortnight.",
+     "sub": "",
      "bullets": [
-      "Press Go to the end questions now. The button is at the top of every screen.",
+      "Press **Go to the end questions** now. The button is at the top of your screen.",
       "Your drawings are saved. You lose nothing.",
-      "Answer the five questions. Then say how the lesson went and if you enjoyed it.",
-      "Press Finish. You have nothing to hand in."
+      "Answer the five questions. Then say how the lesson went, and press Finish.",
+      "Sign out. Push your chair in and leave your area tidy."
      ],
-     "notes": "WHEN: ten minutes before the bell.\n\nSAY: press Go to the end questions now, even if you are in the middle of a drawing. Your drawing is saved."
+     "notes": "WHEN: ten minutes before the bell.\n\nSAY: press Go to the end questions now, even if you are in the middle of a drawing. Your drawing is saved.\n\nSAY: there are five questions and these are marked. Do them on your own. Then tell me honestly how today went.\n\nWATCH OUT FOR: do not talk the class through the questions. You can see afterwards how they did.\n\nTHEN SAY: sign out before you stand up. If you stay signed in, anything the next person does looks like you did it.\n\nLEAVE THIS SLIDE UP. Nobody leaves before pressing Finish."
     }
    ]
   }
