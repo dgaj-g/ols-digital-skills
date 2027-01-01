@@ -8,7 +8,7 @@ const WANT = {
   'hour/Nunito.ttf': 'bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207',
   'hour/engine.js': '7b02c7cb87cd554f6221c2b12b4d543590eef2468f1e5627f95e9488274b9a5e',
   'hour/lesson.css': 'f8c9331fd32c7720908c991e995d85679e2bef328caf2a1378701084b4feeb0f',
-  'hour/lesson.js': '98457059b47f1c42f7922466be9cf1c2b60e3e6fb8cb67965ca527ac476ab31c', /* 30 Dec 2026 (before: 77ecf92a): clearer words for a newcomer */
+  'hour/lesson.js': '433057a649c707605cdee7242e59e48da4f364f7abc1cc28dd91148a6f8f041b', /* 30 Dec 2026 (before: 77ecf92a): clearer words for a newcomer */
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
   'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
