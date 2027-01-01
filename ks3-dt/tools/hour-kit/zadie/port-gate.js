@@ -8,7 +8,7 @@ const WANT = {
   'hour/Nunito.ttf': 'bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207',
   'hour/credits.html': 'da1c8371f366978003099cf4001b509f7e06699b7332f022ad83e330e6d432a6',
   'hour/engine.js': 'c67120a89155887df043f154b4e6551d9b0d58ebd3a94689297463237723ebca',
-  'hour/game.html': '9ea91165c0d253ffaac780b61f0f5bf060ed66fad87bf604cc38282f8204d2c2',
+  'hour/game.html': '2136ba510e15122c75dc5b511c47c5a9e26109f911c6beb4b4bd83e761d52ed3',
   'hour/game/a/crocodile.png': '4d76f538e52935940b4481ff1d43d2dec69df0e296f36178f4bb2733cc9bca63',
   'hour/game/a/giraffe.png': '03535cb026c1c843b0936a84cf958632d1c1c3ba2929330025c570b9c5a22553',
   'hour/game/a/goldfish.png': '644580502a2dba5b4172799a5d37b69d85df58390afdeecfb25b2f16a3cc1988',

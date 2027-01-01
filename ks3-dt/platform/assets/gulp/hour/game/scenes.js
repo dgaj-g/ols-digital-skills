@@ -23,7 +23,7 @@ SC.start=async function(){bg('garden');S.left=['Pip','Dot','Moss','Biscuit'];S.g
   auto:function(i,p,pr){return pull(p,'b',[p.x+[1.1,.75,1.25,.75,1.25][i],p.y+[1.2,1.8,1.7,1.85,1.7][i]],pr||null);}});
  job('That is your wave.','Five pictures, played fast.');var n=S.film.length-5;await play(5,6,function(i){put(S.film[n+i]);},3);
  job('Wait. Who is that behind Pip?');S.gulp.set({x:6});await wait(700);S.gulp.set({o:1,l:.1});FX.roar();await ease(500,function(t){S.gulp.set({x:7-t*3});});await ease(300,function(t){fr('Pip',1.2+t*1.7,.42+t*1.3,1.6,1-t*.6);});fr('Pip',null);S.gulp.has(S.left);S.gulp.set({o:.05});FX.gulp();await wait(500);
- talk([1.5,4.6],'GULP!',1500);await wait(1200);job('Gulp has swallowed Pip. He swallowed Dot, Moss and Biscuit too.','They cannot breathe for long in his tummy. Make an animated film to get them out.');for(var i=0;i<=20;i++){S.gulp.fade('Pip',i/28);await wait(40);}await next('I will save them');};
+ talk([1.5,4.6],'GULP!',1500);await wait(1200);job('Gulp swallowed Pip, Dot, Moss and Biscuit.','They cannot breathe for long in his tummy. Make an animated film to get them out.');for(var i=0;i<=20;i++){S.gulp.fade('Pip',i/28);await wait(40);}await next('I will save them');};
 
 /* 2. make the star */
 SC.make=async function(){bg('stage');S.gulp.has(S.left);var L=S.look,x=-4;S.hero.show(1);S.hero.dress(L);S.hero.set(Clay.stand(x));
@@ -90,7 +90,7 @@ SC.drop=async function(){bg('kitchen');S.gulp.has(S.left);S.gulp.set({x:3,q:.5,l
 
 /* 6. sneak: her walk */
 SC.sneak=async function(){bg('bedroom');S.gulp.has(S.left);S.gulp.set({x:7,l:1,o:.1});S.hero.show(1);var st=Clay.stand(-9);S.hero.set(st);prop('tin',4.1,0,'#ff9e80',.8);
- job('Gulp is asleep, and he took your film! Sneak over and get back the tin it is in.','First, make a walk. Four pictures play again and again.');await next('Make a walk');
+ job('Gulp took your film and fell asleep! Sneak over and get the tin back.','First, make a walk. Four pictures play again and again.');await next('Make a walk');
  var W0=[[.55,-.7,-.55,-.75],[.1,-.8,-.1,-.45],[-.55,-.75,.55,-.7],[-.1,-.45,.1,-.8]],h0=Clay.stand(-2);S.hero.set(h0);
  var r=await shoot({n:4,start:h0,line:function(i){job(['One foot in front, one behind.','Feet close together.','Now the other foot in front.','Feet close together again.'][i],'Picture '+(i+1)+' of 4. Long steps, tiptoes, a silly walk: you choose.');},auto:function(i,p){var q=Clay.cp(p);q.c=[W0[i][0],W0[i][1]];q.d=[W0[i][2],W0[i][3]];return q;}});
  S.walk=r.fr.map(function(p){p=Clay.cp(p);p.x-=h0.x;return p;});$('film').style.display='none';job('That is your walk.');await play(4,8,function(i){var p=Clay.cp(S.walk[i]);p.x+=-2;S.hero.set(p);},4);

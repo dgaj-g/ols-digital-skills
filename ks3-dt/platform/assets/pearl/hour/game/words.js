@@ -14,7 +14,7 @@ SC.words=async function(){
  lau+=one;rec=rec1.concat(rec);S.rate=lau>=160?3:lau>=120?2:1;Toy.pearl.words(null);S.caps=rec;if(await stars('words',S.rate,'Rose read every word. The street laughed '+lau+' times.','Get 160 laughs for three stars.'))return SC.words();
  /* two of them talking: the moving bars show who. Her caption has to go to the right one. */
  async function chat(){lau=0;rec=[];Street.clear();Toy.view('pearl');var bad=0,q;job('Press 1 when the dog talks. Press 2 when the cat talks.','Rose has to know who said what.');await next('Show the film');
-  for(q=0;q<DU.length;q++){bad+=await pair(q);if(bad>3+ez()){job('Rose is lost. Who said that?','Too many wrong words. Look at the moving bars. Fat and slow is the dog. Thin and fast is the cat.');Toy.pearl.words(null);await next('Try again');return 0;}}
+  for(q=0;q<DU.length;q++){bad+=await pair(q);if(bad>3+ez()){job('Rose is lost. Who said that?','Too many wrong words. Look at the bars. Fat and slow: the dog. Thin and fast: the cat.');Toy.pearl.words(null);await next('Try again');return 0;}}
   Toy.pearl.words(null);return 1;}
  async function pair(q){var s=DU[q],L=[fill(s[2]),fill(s[3])],ord=[s[1],1-s[1]],t=0,n=0,miss=0,st=.7+Math.random()*.9,show=null,till=0,res='',rT=-9,done=0;Toy.pearl.loop=1;Toy.pearl.words(null);Toy.pearl.cut(s[0],0,1);FX.cut();job('Chat '+(q+1)+' of 5','Who is that? Fat, slow bars: dog. Thin, fast bars: cat.');
   await run({tick:function(d,end){t+=d;if(done){done-=d;if(done<=0)end();return;}if(n>1){if(t>till)done=.4;return;}if(t>st&&Math.floor(t*9)!==Math.floor((t-d)*9))snd((ord[n]?420:190)+Math.random()*130,.07,'sawtooth',.05,150);if(t>st+1.5)land(-1);},
