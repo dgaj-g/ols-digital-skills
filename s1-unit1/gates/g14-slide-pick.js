@@ -30,7 +30,8 @@ const S1L = require(path.join(ROOT, 'platform', 'lessons.js')), L = S1L.S;
 const PORT = +(process.env.G14_PORT || 8797), SPORT = PORT + 1, BASE = 'http://localhost:' + PORT, ACT = 'http://localhost:' + SPORT + '/';
 const OWNER = 'dgartland021@c2ken.net', P = 'pupil1@c2ken.net', CLS = 'demo2'; // v29: a demo class, so a slide set on trial is there too (g16 checks it is hidden from the others)
 const decks = [].concat(...S1L.topics.map((t) => t.decks.map((d) => Object.assign({ topic: t.id }, d))));
-const D = decks.filter((d) => !d.trial).sort((a, b) => a.n - b.n)[0], TOP = S1L.topics.find((t) => t.id === D.topic);
+// v33: the smallest set that the old control pages have too (none of its slides play by themselves); G14_DECK=cc drives a newer one, without those controls
+const PICK = process.env.G14_DECK || '', D = decks.filter((d) => !d.trial && (PICK ? d.id === PICK : !(d.plays || []).length)).sort((a, b) => a.n - b.n)[0], TOP = S1L.topics.find((t) => t.id === D.topic);
 const log = [], res = { pass: 0, fail: 0 };
 function check(name, good, detail) { good ? res.pass++ : res.fail++; log.push((good ? 'PASS ' : 'FAIL ') + name + (detail != null && !good ? ' · ' + detail : '')); }
 const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ? o[k] : m));
@@ -144,7 +145,7 @@ async function every(indexFile, store) { // every slide set: open its grid, read
 }
 const grid = (o, d, k) => !!o && o.open && o.n === d.n && o.labels.every((x, j) => x.trim() === fmt(L.pickOne, { i: j + 1 })) && o.curN === 1 && o.cur === k && o.curHere.indexOf(L.pickHere) !== -1;
 const noAnswers = (o, d) => !!o && o.n === d.n && o.srcs.every((s, j) => String(s).endsWith(want(d, j + 1)));
-const onSlide = (o, k, s0) => !!o && !o.open && o.slideVis && o.count === fmt(L.slideOf, { i: k, n: D.n }) && (!s0 || String(o.src).endsWith(want(D, k)));
+const onSlide = (o, k, s0) => !!o && !o.open && o.slideVis && o.count === fmt(L.slideOf, { i: k, n: D.n }) && (!s0 || String(o.src).endsWith(want({ id: D.id, steps: D.steps }, k)));
 (async () => {
   check('the slide set used has a slide with click reveals past slide 2 (J = ' + J + ')', J > 2 && J < D.n);
   for (const [vw, vh] of [[1280, 800], [1366, 768], [1024, 768], [390, 844]]) {
@@ -181,6 +182,7 @@ const onSlide = (o, k, s0) => !!o && !o.open && o.slideVis && o.count === fmt(L.
     o.srcs[q - 1] = o.srcs[q - 1].replace('-0.webp', '.webp');
     check('CONTROL slide set ' + d.id + ': a finished picture on question slide ' + q + ' is caught', good && !noAnswers(o, d));
   }
+  if (!PICK) {
   const CTL = path.join(DESIGN, 'gates', 'g14-control.html');
   fs.writeFileSync(CTL, execSync('git -C "' + ROOT + '" show 6590651c:s1-unit1/server/Index.html', { maxBuffer: 1 << 26 }));
   const c = await run(CTL, path.join(DESIGN, 'gates', 'g14-control-store.json'), 1280, 800);
@@ -189,6 +191,7 @@ const onSlide = (o, k, s0) => !!o && !o.open && o.slideVis && o.count === fmt(L.
   fs.writeFileSync(CTL2, execSync('git -C "' + ROOT + '" show 278285f3:s1-unit1/server/Index.html', { maxBuffer: 1 << 26 }));
   const c2 = await skip(CTL2, path.join(DESIGN, 'gates', 'g14-control-v24-store.json'));
   check('CONTROL the v24 page (the count stops at the first slide skipped) is caught', c2.at === D.n && !skipOk(c2) && c2.seen1 > 0 && c2.seen1 < D.n - 1, JSON.stringify(c2));
+  }
   stat.close();
   log.push((res.fail ? 'RED' : 'GREEN') + ' . ' + res.pass + ' pass . ' + res.fail + ' fail . slide set driven: ' + D.id + ' (' + D.n + ' slides), J = ' + J);
   fs.writeFileSync(path.join(DESIGN, 'gates', 'g14-run.log'), log.join('\n') + '\n');
