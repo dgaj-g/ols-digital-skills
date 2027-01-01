@@ -7,7 +7,7 @@
   S.strip = ['Do now', '1 The tracks', '2 The walls', '3 The growing square', '4 The way home', 'Home'];
   S.btn = { next: 'Next', back: 'Back', run: 'Run', stop: 'Stop it', pause: 'Pause', home: 'Home', carryOn: 'Carry on', startAgain: 'Start again',
     nameHer: 'Name her', finish: 'Finish', tryAgain: 'Try again' };
-  S.common = { paused: 'Paused. Click Pause again to carry on.', runningOut: 'Running out of time? Finish this chapter and click Home. Your place is saved.',
+  S.common = { paused: 'Paused. Click Pause again to carry on.', runningOut: 'Running out of time? You have finished this chapter, and your place is saved. Click Home to stop here. To keep going, click Carry on.',
     welcome: 'Welcome back, {name}. You were at {chapter}. {lamb} is safe in the barn.', welcomeNoLamb: 'Welcome back, {name}. You were at {chapter}.',
     windBack: 'BEEP is back where this step began. The code you typed is still there.' };
   S.close = { kicker: 'HOME',
@@ -45,7 +45,7 @@
     quizDone: ['Read why your answer is right.', 'Click {next}.'],
     name: ['Click in the box.', 'Type a name for the lamb.', 'Click {next}.'],
     free: ['Pick a card. Read its goal under the cards.', 'Type a for loop in the box. Click Run.', 'Click Finish when you want to stop.'],
-    warn: ['Read the line under the box.', 'Do what it says to fix your lines.', 'Click Run again.'],
+    warn: ['Read the orange line under the box. It says what is wrong.'],
     done: ['Read the line under the box.', 'Click {next}.'],
     talk: ['Read what {who} says.', 'Click {next}.'],
     read: ['Read the words on the right.', 'Click {next}.'],
@@ -56,12 +56,12 @@
       t3: ['Type `forward(10)`, then press Enter.', 'Type `look()`, then press Enter.', 'Repeat both lines for each print. Click Run any time.'],
       t6: ['Type `for i in range(20):` then press Enter.', 'Type `forward(10)`. The box puts the spaces in.', 'Press Enter, type `look()`, then click Run.'],
       w2: ['Count the walls of the field on the map.', 'Type the first line. Change the ? to your count.', 'Type the other 2 lines, then click Run.'],
-      w3: ['Count the walls of the fold on the map.', 'Type the first line. Change the ? to your count.', 'Type the other 2 lines, then click Run.'],
+      w3: ['Count the walls of the sheepfold on the map.', 'Type the first line. Change the ? to your count.', 'Type the other 2 lines, then click Run.'],
       w4: ['Count the walls of the field on the map.', 'Type the first line. Change the ? to your count.', 'Type the other 2 lines, then click Run.'],
       g2: ['Type `for i in range(3):` then press Enter.', 'Type `say(i)`, then click Run.', 'Listen to BEEP count the rounds.'],
       g3: ['Type the 3 lines from the card.', 'The box puts the spaces in for you.', 'Click Run. Watch the square grow.'],
       h2: ["Read Dad's flight. Which number says how many rounds?", 'Change that number so BEEP lights 6 gates.', 'Click Run.'],
-      h3: ["Read Dad's flight. Which number is the turn?", 'Use the same turn as the square fields did.', 'Change it, then click Run.'],
+      h3: ["Read Dad's flight. Which number is the turn?", 'Use the turn you used for the square field.', 'Change it, then click Run.'],
       h4: ['Change `while True:` to a for loop with range.', 'How many 10 metre steps make 60 metres?', 'Put that number inside `range( )`, then click Run.'] } };
   window.SearchStrings = S;
   window.SearchHelp = HELP;

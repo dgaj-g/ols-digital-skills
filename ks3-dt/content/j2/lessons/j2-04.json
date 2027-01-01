@@ -97,7 +97,7 @@
      }
     ],
     "_chapterTimes": "COMPUTED AT BUILD 17 Sep 2026 from j2-l4/chapters.json (halves parts/j2-l4-a.mp4, 390.86s); qa-cross-lesson §4 holds these to the served file",
-    "help": "Click play to watch. The three buttons under the film jump to each part. If you miss something, the next cards have it in writing.",
+    "help": "Click play to watch. The three buttons under the film jump to each part. If you miss something, click the button for that part and watch it again.",
     "job": "Watch the film about the fork in the road.",
     "showMe": [
      "Click play, or click a button under the film.",
@@ -245,7 +245,7 @@
    "minutes": 5,
    "config": {
     "introKicker": "Training build 2",
-    "intro": "In order:",
+    "intro": "Your room must do these four things, in this order:",
     "steps": [
      "Where the player is.",
      "The question.",
@@ -456,7 +456,7 @@
       ],
       "matchedSay": "All three roads work, and the banana test passed. A word you did not plan for still reached a door.",
       "notYetSay": "It is not working yet. The path check shows where each word went. If a word reached no door, check its if, elif or else line. Then check the door line pushed in under it.",
-      "runCheckedSay": "You chose your second word and wrote its story. This card cannot tell you what to expect, because the words are yours. Click Run my room and read what the room says."
+      "runCheckedSay": "When you have filled both gaps, click Run my room and read what the room says. The words are yours, so this card cannot tell you what to expect."
      }
     ],
     "pathTable": {
@@ -715,7 +715,7 @@
       "from": "l4room",
       "offerKicker": "Here is one more thing to try, if you want it.",
       "offerTitle": "The twist door",
-      "offerLead": "Ask a second question inside one road, with its own if and else. That road forks again. It earns no points, and you can skip it.",
+      "offerLead": "You can add a twist to your room, or click No thanks. A twist is a second question inside one road, with its own if and else, so that road forks again. It earns no points.",
       "offerYes": "Add a twist",
       "offerNo": "No thanks — carry on",
       "offerFree": "You get no points either way.",
@@ -750,7 +750,7 @@
       "stopLabel": "Skip the twist and go to the class adventure"
      }
     ],
-    "help": "This card has two parts: get ready, then write your room.\n\n1. Watch the film and read the five jobs.\n2. Pick a place anyone here could picture, like the gym.\n3. Type your two words. Your question must say both.\n4. Click Start writing.\n5. Click a line to add it, then change its words in capitals.\n6. Click Run my room and play it. The path check shows which words reached a door.\n7. When all five jobs say done, click Publish my room to the class adventure.",
+    "help": "This card has two parts. First you get ready. Then you write your room.\n\n1. Watch the film and read the five jobs.\n2. Pick a place your class could picture, like the gym.\n3. Think of two words a player can choose from. Type them in the two word boxes. Your question must say both words.\n4. Click Start writing.\n5. Click a line to add it. Then change its words in capitals.\n6. Click Run my room and play it. The path check shows which words reached a door.\n7. When all five jobs say done, click Publish my room to the class adventure.\n\nDo you want to add a twist? Pick one road in your room. Under its story line, add a second question with input( ). Click Show me the shape. Push your lines in as far as the lines in the shape.",
     "jobWord": "Job",
     "chatPrints": true,
     "placeholders": [
@@ -897,11 +897,11 @@
     ],
     "_houseRoomsNote": "each room's program is its lines joined with newlines; authored as lines[].t so the language gate reads them as code (pupil-visible when played, judged like pyrun lines)",
     "words": {
-     "roomsOpen": "Rooms so far: {n}.",
+     "roomsOpen": "Rooms in the class adventure: {n}.",
      "roomHead": "Room {n}",
-     "roomMine": "Room {n} — this one is yours",
-     "roomHouse": "Room {n} — one of the rooms from the training builds",
-     "roomCount": "Room {i} of {all}",
+     "roomMine": "Room number {n}. This one is yours",
+     "roomHouse": "Room number {n}, from the training builds",
+     "roomCount": "Your adventure: part {i} of {all}",
      "doorSay": "You go through door {d}.",
      "fetchingSay": "Finding the next room…",
      "openingSay": "Opening this room. It can take a few seconds…",
@@ -984,7 +984,7 @@
     "finishLabel": "Is the hour nearly up? Click here to finish the rest of the lesson.",
     "backLabel": "Back to the extra jobs",
     "doneTick": "job done",
-    "howLine": "Move the lines you need into **Your program**. Fill in every gap, then click Run this room.",
+    "howLine": "Move the lines you need into **Your program**. One line is a mistake, so leave it out. Fill in every gap, then click Run this room.",
     "trayLabel": "The lines",
     "progLabel": "Your program",
     "trayEmpty": "Every line has been moved across.",
@@ -998,7 +998,7 @@
     "takeBackLabel": "Put this line back",
     "allDoneLabel": "All four jobs are done — carry on with the lesson",
     "allDoneSay": "**All four jobs are done.** Nothing here was marked, and nothing was saved. Click the button below to carry on with the lesson.",
-    "help": "Every job here is extra. None carries points, and nothing is saved. Pick one from the list. The button at the bottom carries on with the lesson.",
+    "help": "Every job here is extra. None carries points, and nothing is saved. Pick one from the list. In jobs 1, 2 and 3, one line in the list is a mistake. Leave it out. The button at the bottom carries on with the lesson.",
     "builds": [
      {
       "id": "j2x4-password",

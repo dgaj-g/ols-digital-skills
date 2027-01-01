@@ -76,7 +76,7 @@
       go0: 'Ship it', go1: 'Serve the next customer',
       sale: '{a} £{pa} + {b} £{pb}. The till charged £{c}.', fine: 'That looks right.',
       moans: ['"I was charged £10 for £7 of food!"', '"I want my money back."'],
-      job0: 'Read what the Intern says. Then click Ship it.', help0: ['The Intern wrote code for the café till.', 'Click Ship it to use its code.'],
+      job0: 'Read what the Intern says. Click Ship it to use its code.', help0: ['The Intern wrote code for the café till.', 'Click Ship it to use its code.'],
       job1: 'Click Serve the next customer.', help1: ['The first customer paid the right price.', 'Click Serve the next customer.'],
       job2: 'Read the complaints. Then click Next.', help2: ['The code was wrong all along.', 'Click Next.']
     },
@@ -88,16 +88,16 @@
 
     /* ---------- Part 1: test before you trust ---------- */
     brief: {
-      lines: ['To ship code is to put it to use.', 'A test calls the code. You already know the answer.'],
-      job: 'Read this. Then click Next.', help: ['Read the two lines.', 'Click Next.']
+      lines: ['To ship code is to put it to use.', 'To test code, you run it with numbers you choose.', 'Work out the right answer first. Then see if the code agrees.'],
+      job: 'Read this. Then click Next.', help: ['Read the lines. You test some code next.', 'Click Next.']
     },
     test: {
-      say0: 'Each test card says what the code should give.', note: 'return hands the answer back to whoever called the function.',
+      say0: 'Each test card says what the code should give.', note: 'The word return sends the answer out of the code.',
       job0: 'Click Run the tests.', help0: ['Read the three test cards.', 'Click Run the tests.'],
       say1: 'Two tests failed. One line of the code is wrong.',
       job1: 'Click the line of code that is wrong.', help1: ['Look at the two failed test cards.', 'The till should add the two prices.', 'Click the line that does the sum.'],
       notLine: 'That line only names the function. Look at the line with the sum.',
-      say2: 'Change the line so the till adds the two prices.',
+      say2: 'The * means times. Change the line so the till adds the prices.',
       job2: 'Mend the line. Then click Run the tests again.', help2: ['Click in the box.', 'Change the * sign to a + sign.', 'Click Run the tests again.'],
       notYet: 'Not yet. Look at what each test got.', red: 'Python stopped on a red line. Check your typing.',
       hint: 'The till must add. Type this: return a + b',
@@ -154,21 +154,21 @@
 
     /* ---------- Part 4: your call ---------- */
     day: {
-      lines: ['Three tickets. The clock starts at 9:00.', 'Testing and mending cost minutes. Shipping broken code costs two hours.'],
-      go: 'Start the day', jobIn: 'Click Start the day.', helpIn: ['Read the two lines.', 'Click Start the day.'],
+      lines: ['Three tickets. The clock starts at 9:00.', 'Testing and mending cost minutes. Shipping broken code costs two hours.', 'Aim: ship all three with no complaints, as early as you can.'],
+      go: 'Start the day', jobIn: 'Click Start the day.', helpIn: ['A ticket is one job for you to check.', 'Click Start the day.'],
       clock: 'Time now: {t}', count: 'Ticket {i} of 3',
       run: 'Run · 5 minutes', mend: 'Mend a line · 20 minutes', send: 'Send it back · 30 minutes', save: 'Save my line · 20 minutes', leave: 'Leave the code alone',
       job: 'Run the test cards. Then ship it, mend it or send it back.',
       help: ['Click Run on a test card.', 'A test failed? Mend a line or send it back.', 'Ship it once you trust it.'],
       helpPass: ['Every test card you ran has passed.', 'Run the others, or click Ship it.'],
-      helpFail: ['A test failed, so do not ship yet.', 'Click Mend a line to fix it yourself.', 'Or click Send it back.'],
+      helpFail: ['Look at what the failed test got.', 'Can you see the wrong line? Click Mend a line.', 'Not sure what is wrong? Click Send it back.'],
       helpBox: ['Look at what the failed test got.', 'Type the line as it should be.', 'Click Save my line.'],
       late: 'It is after 5 o’clock. Ship the code as it is.',
       helpLate: ['It is after 5 o’clock.', 'Click Ship it.'],
       jobLine: 'Click the line you want to change.', helpLine: ['Click the line you think is wrong.', 'Or click Leave the code alone.'],
       jobBox: 'Type the line as it should be. Then click Save my line.',
       mended: 'Your line is in. Test the code again.',
-      sentNew: 'The Intern sent new code. Test it before you trust it.', sentSame: 'The Intern sent the same code back. That cost 30 minutes.',
+      sentNew: 'The Intern sent new code. Test it before you trust it.', sentSame: 'The Intern changed nothing. That cost 30 minutes. Test before you send code back.',
       shipOk: 'Shipped. No complaints.', shipBad: 'Complaints came in. Putting it right cost two hours.',
       nextT: 'Next ticket', endDay: 'End the day',
       jobNext: 'Click {b}.', helpNext: ['This ticket is shipped.', 'Click {b}.']
@@ -186,7 +186,7 @@
       tiles: [
         { id: 'quick', t: 'Quick review', d: 'Does the code do the job? Judge fast for 90 seconds.' },
         { id: 'mend', t: 'Mend it', d: 'Three broken lines. Type each one right.' },
-        { id: 'real', t: 'Made up or real?', d: 'Eight list tools. The Intern invented four of them.' },
+        { id: 'real', t: 'Made up or real?', d: 'Eight commands for lists. The Intern invented four of them.' },
         { id: 'ask', t: 'Ask it better', d: 'Choose the request that gets better code.' },
         { id: 'brk', t: 'Break it', d: 'Find three numbers that make the code fail.' },
         { id: 'print', t: 'What will it print?', d: 'Read the code. Say what appears.' },
@@ -202,24 +202,24 @@
       go: 'Start the 90 seconds', yes: 'It does the job', no: 'It does not',
       job0: 'Click Start the 90 seconds.', help0: ['Read the two lines.', 'Click Start the 90 seconds.'],
       job1: 'Does the code do the job? Click your answer.', help1: ['Read the job above the code.', 'Work out what the code gives back.', 'Click your answer.'],
-      score: 'Answers right so far: {n}', left: '{s} seconds left',
+      score: 'Answers right so far: {n}', left: '{s} seconds left', lastOk: 'Last one: right.', lastNo: 'Last one: wrong.',
       end: 'Time is up. Pieces of code you judged right: {n}.',
       job2: 'Read your score. Go again or go back.', help2: ['Click Go again to beat your score.', 'Or click Back to the list.'],
       pool: [
-        { ask: 'Add two numbers.', code: ['def add(a, b):', '    return a + b'], tests: [{ call: 'add(2, 3)', want: 5 }, { call: 'add(4, 4)', want: 8 }] },
-        { ask: 'Add two numbers.', code: ['def add(a, b):', '    return a * b'], tests: [{ call: 'add(2, 3)', want: 5 }, { call: 'add(4, 4)', want: 8 }] },
-        { ask: 'Give the first song.', code: ['def first(songs):', '    return songs[0]'], tests: [{ call: 'first(["Sky", "Run"])', want: 'Sky' }] },
-        { ask: 'Give the first song.', code: ['def first(songs):', '    return songs[1]'], tests: [{ call: 'first(["Sky", "Run"])', want: 'Sky' }] },
-        { ask: 'Count the songs.', code: ['def count(songs):', '    return len(songs)'], tests: [{ call: 'count(["Sky", "Run"])', want: 2 }] },
-        { ask: 'Count the songs.', code: ['def count(songs):', '    return songs'], tests: [{ call: 'count(["Sky", "Run"])', want: 2 }] },
-        { ask: 'Give the first two songs.', code: ['def two(songs):', '    return songs[0:2]'], tests: [{ call: 'two(["Sky", "Run", "Ash", "Tide"])', want: ['Sky', 'Run'] }] },
-        { ask: 'Give the first two songs.', code: ['def two(songs):', '    return songs[0:3]'], tests: [{ call: 'two(["Sky", "Run", "Ash", "Tide"])', want: ['Sky', 'Run'] }] },
-        { ask: 'Triple a number.', code: ['def triple(n):', '    return n * 3'], tests: [{ call: 'triple(4)', want: 12 }] },
-        { ask: 'Triple a number.', code: ['def triple(n):', '    return n + 3'], tests: [{ call: 'triple(4)', want: 12 }] },
-        { ask: 'Say hello to a name.', code: ['def hello(name):', '    return "Hello, " + name'], tests: [{ call: 'hello("Ana")', want: 'Hello, Ana' }] },
-        { ask: 'Say hello to a name.', code: ['def hello(name):', '    return "Hello, name"'], tests: [{ call: 'hello("Ana")', want: 'Hello, Ana' }] },
-        { ask: 'Add 10 to a score.', code: ['def bonus(score):', '    return score + 10'], tests: [{ call: 'bonus(5)', want: 15 }] },
-        { ask: 'Add 10 to a score.', code: ['def bonus(score):', '    return score * 10'], tests: [{ call: 'bonus(5)', want: 15 }] }
+        { why: 'The + adds the two numbers.', ask: 'Add two numbers.', code: ['def add(a, b):', '    return a + b'], tests: [{ call: 'add(2, 3)', want: 5 }, { call: 'add(4, 4)', want: 8 }] },
+        { why: 'The * means times. It does not add.', ask: 'Add two numbers.', code: ['def add(a, b):', '    return a * b'], tests: [{ call: 'add(2, 3)', want: 5 }, { call: 'add(4, 4)', want: 8 }] },
+        { why: 'songs[0] is the first song.', ask: 'Give the first song.', code: ['def first(songs):', '    return songs[0]'], tests: [{ call: 'first(["Sky", "Run"])', want: 'Sky' }] },
+        { why: 'Lists count from 0. songs[1] is the second song.', ask: 'Give the first song.', code: ['def first(songs):', '    return songs[1]'], tests: [{ call: 'first(["Sky", "Run"])', want: 'Sky' }] },
+        { why: 'len counts the songs on the list.', ask: 'Count the songs.', code: ['def count(songs):', '    return len(songs)'], tests: [{ call: 'count(["Sky", "Run"])', want: 2 }] },
+        { why: 'It gives the whole list, not how many songs.', ask: 'Count the songs.', code: ['def count(songs):', '    return songs'], tests: [{ call: 'count(["Sky", "Run"])', want: 2 }] },
+        { why: 'songs[0:2] gives the first two songs.', ask: 'Give the first two songs.', code: ['def two(songs):', '    return songs[0:2]'], tests: [{ call: 'two(["Sky", "Run", "Ash", "Tide"])', want: ['Sky', 'Run'] }] },
+        { why: 'songs[0:3] gives three songs, not two.', ask: 'Give the first two songs.', code: ['def two(songs):', '    return songs[0:3]'], tests: [{ call: 'two(["Sky", "Run", "Ash", "Tide"])', want: ['Sky', 'Run'] }] },
+        { why: 'The * 3 means times 3.', ask: 'Triple a number.', code: ['def triple(n):', '    return n * 3'], tests: [{ call: 'triple(4)', want: 12 }] },
+        { why: 'The + 3 adds 3. It does not triple.', ask: 'Triple a number.', code: ['def triple(n):', '    return n + 3'], tests: [{ call: 'triple(4)', want: 12 }] },
+        { why: 'The + joins the real name on.', ask: 'Say hello to a name.', code: ['def hello(name):', '    return "Hello, " + name'], tests: [{ call: 'hello("Ana")', want: 'Hello, Ana' }] },
+        { why: 'The word name is inside the quote marks, so it never changes.', ask: 'Say hello to a name.', code: ['def hello(name):', '    return "Hello, name"'], tests: [{ call: 'hello("Ana")', want: 'Hello, Ana' }] },
+        { why: 'The + 10 adds 10.', ask: 'Add 10 to a score.', code: ['def bonus(score):', '    return score + 10'], tests: [{ call: 'bonus(5)', want: 15 }] },
+        { why: 'The * 10 means times 10. It should add.', ask: 'Add 10 to a score.', code: ['def bonus(score):', '    return score * 10'], tests: [{ call: 'bonus(5)', want: 15 }] }
       ]
     },
     mend: {
@@ -231,18 +231,18 @@
       list: [
         { ask: 'Greet a player. End with an exclamation mark.', code: ['def greet(name):', '    return "Hello, " + name'], bad: 1, fix: 'return "Hello, " + name + "!"',
           tests: [{ call: 'greet("Ana")', want: 'Hello, Ana!' }, { call: 'greet("Sam")', want: 'Hello, Sam!' }], hint: 'Join "!" to the end of the line.' },
-        { ask: 'Give the first score on the list.', code: ['def first(scores):', '    return scores[1]'], bad: 1, fix: 'return scores[0]',
+        { ask: 'Give the first score on the list. Python counts a list from 0.', code: ['def first(scores):', '    return scores[1]'], bad: 1, fix: 'return scores[0]',
           tests: [{ call: 'first([7, 3, 9])', want: 7 }, { call: 'first([4, 8])', want: 4 }], hint: 'Lists count from 0, not from 1.' },
         { ask: 'Count the songs on the list.', code: ['def count_songs(songs):', '    return len(song)'], bad: 1, fix: 'return len(songs)',
           tests: [{ call: 'count_songs(["Sky", "Run"])', want: 2 }, { call: 'count_songs(["Ash"])', want: 1 }], hint: 'The list is called songs. Check the spelling.' }
       ]
     },
     real: {
-      count: 'List tool {i} of 8', isReal: 'Real Python', isFake: 'Made up',
-      job: 'Is the last line real Python or made up? Click your answer.', help: ['Read the last line of code.', 'Have you used that list tool before?', 'Click your answer.'],
+      count: 'List command {i} of 8', isReal: 'Real Python', isFake: 'Made up',
+      job: 'Is the last line real Python or made up? Click your answer.', help: ['Read the last line of code.', 'Have you used that command before?', 'Click your answer.'],
       ran: 'It ran. Python printed: {o}', okReal: 'Right. That is real Python.', okFake: 'Right. The Intern made that one up.', noReal: 'It is real Python. It ran.', noFake: 'It is made up. Python stopped on a red line.',
       jobNext: 'Read what Python did. Then click {b}.', helpNext: ['Read what Python did with the line.', 'Click {b}.'],
-      done: 'Finish', end: 'List tools you judged right: {n} of 8.', endSay: 'The Intern invented four. Running the code caught them.',
+      done: 'Finish', end: 'List commands you judged right: {n} of 8.', endSay: 'The Intern invented four. Running the code caught them.',
       setup: 'songs = ["Sky", "Run", "Home"]',
       items: [
         { line: 'songs.sort()', after: 'print(songs)', real: 1 }, { line: 'songs.arrange()', after: 'print(songs)', real: 0 },
@@ -296,7 +296,7 @@
     },
     beat: {
       count: 'Job {i} of 3', done: 'Finish', end: 'Three jobs done. Your code passed every test.',
-      job: 'Type the line that does the job. Then click Run the tests.', help: ['Click in the box under the def line.', 'Start your line with the word return.', 'Click Run the tests.'],
+      job: 'Type the line that does the job. Then click Run the tests.', help: ['Click in the box. Start with the word return.', '{h}', 'Click Run the tests.'],
       jobOk: 'Click {b}.', helpOk: ['Your line passed every test.', 'Click {b}.'],
       notYet: 'Not yet. ', oneWay: 'One way to do it: {c}', ok: 'Every test passes. Your code does the job.', red: 'Python stopped on a red line. ',
       job2: 'Go again or go back to the list.', help2: ['Click Go again to write them once more.', 'Or click Back to the list.'],
@@ -305,7 +305,7 @@
           tests: [{ call: 'triple(2)', want: 6 }, { call: 'triple(5)', want: 15 }, { call: 'triple(0)', want: 0 }] },
         { ask: 'Add an exclamation mark to a word.', head: 'def shout(word):', one: 'return word + "!"', hint: 'Join "!" to the word with a + sign.',
           tests: [{ call: 'shout("Goal")', want: 'Goal!' }, { call: 'shout("Yes")', want: 'Yes!' }] },
-        { ask: 'Give the first two songs on the list.', head: 'def first_two(songs):', one: 'return songs[0:2]', hint: 'Try songs[0:2]. That gives the first two songs.',
+        { ask: 'Give the first two songs on the list. songs[0:3] would give three.', head: 'def first_two(songs):', one: 'return songs[0:2]', hint: 'Try songs[0:2]. That gives the first two songs.',
           tests: [{ call: 'first_two(["Sky", "Run", "Home"])', want: ['Sky', 'Run'] }, { call: 'first_two(["Ash", "Tide", "Run", "Sky"])', want: ['Ash', 'Tide'] }] }
       ]
     },
@@ -317,7 +317,7 @@
       end: 'It sounded sure {s} times. Only {r} were right.', endYou: 'Your guesses: {n} of 6 right.', endSay: 'It sounded unsure twice. One was right.',
       job2: 'Read the result. Go again or go back.', help2: ['Click Go again to play once more.', 'Or click Back to the list.'],
       items: [
-        { ask: 'Give the second score on the list.', msg: 'This is 100% correct. No need to test it.', sure: 1, code: ['def second(scores):', '    return scores[2]'], tests: [{ call: 'second([4, 7, 9])', want: 7 }, { call: 'second([1, 5, 5])', want: 5 }] },
+        { ask: 'Give the second score on the list. Python counts a list from 0.', msg: 'This is 100% correct. No need to test it.', sure: 1, code: ['def second(scores):', '    return scores[2]'], tests: [{ call: 'second([4, 7, 9])', want: 7 }, { call: 'second([1, 5, 5])', want: 5 }] },
         { ask: 'Add two numbers.', msg: 'Perfect code. I never make mistakes.', sure: 1, code: ['def add(a, b):', '    return a + b'], tests: [{ call: 'add(2, 5)', want: 7 }, { call: 'add(3, 3)', want: 6 }] },
         { ask: 'Count the songs on the list.', msg: 'I am not sure about this one. Please check it.', sure: 0, code: ['def count_songs(songs):', '    return len(songs)'], tests: [{ call: 'count_songs(["Sky", "Run"])', want: 2 }, { call: 'count_songs(["Ash"])', want: 1 }] },
         { ask: 'Triple a number.', msg: 'Tested ten times. It works every time.', sure: 1, code: ['def triple(n):', '    return n * 2'], tests: [{ call: 'triple(0)', want: 0 }, { call: 'triple(4)', want: 12 }] },
@@ -344,7 +344,7 @@
       no: 'That line is fine. ', shouldBe: 'It should be: {c}',
       job2: 'Go again or go back to the list.', help2: ['Click Go again to find them once more.', 'Or click Back to the list.'],
       list: [
-        { ask: 'Sort the scores. Give the lowest one.', code: ['def lowest(scores):', '    scores.sort()', '    return scores[1]'], bad: 2, fix: 'return scores[0]',
+        { ask: 'Sort the scores. Give the lowest one. Python counts a list from 0.', code: ['def lowest(scores):', '    scores.sort()', '    return scores[1]'], bad: 2, fix: 'return scores[0]',
           test: { call: 'lowest([5, 2, 9])', want: 2 }, hint: 'After the sort, where is the lowest score?', ok: 'Right. The lowest score is item 0 after the sort.' },
         { ask: 'Add a new song. Give the number of songs.', code: ['def add_count(songs, new):', '    songs.append(new)', '    return len(new)'], bad: 2, fix: 'return len(songs)',
           test: { call: 'add_count(["Sky", "Run"], "Home")', want: 3 }, hint: 'Which line counts? What does it count?', ok: 'Right. It counted the letters in the new song.' },
@@ -366,8 +366,8 @@
         { q: 'Something you made is not working properly and nobody knows why.', design: 'I would rather work out how to explain the problem to everyone else', build: 'I would rather sit with it and keep trying things until it works' },
         { q: 'You have a free afternoon and a computer.', design: 'I would rather tell a story: a video, a page or some music', build: 'I would rather solve a puzzle: a game, a program or some data' }
       ],
-      titles: ['You lean to the designing and communicating side', 'You are close to the middle, leaning slightly to designing and communicating', 'You are close to the middle, leaning slightly to building and problem-solving', 'You lean to the building and problem-solving side'],
-      routes: ['That side fits the Multimedia route in GCSE Digital Technology.', 'That side fits the Programming route in GCSE Digital Technology.'],
+      titles: ['You lean to the designing and communicating side', 'You like both sides. You lean a little to designing and communicating', 'You like both sides. You lean a little to building and problem-solving', 'You lean to the building and problem-solving side'],
+      routes: ['GCSE Digital Technology has two routes. Multimedia, for designing, fits you best.', 'GCSE Digital Technology has two routes. Programming, for coding, fits you best.'],
       note: 'These three answers decide nothing. It is fine if Digital Technology is not for you.',
       whereLab: 'Where are you with your choice?',
       where: ['I have chosen Digital Technology', 'I have chosen other subjects', 'I am still deciding'],

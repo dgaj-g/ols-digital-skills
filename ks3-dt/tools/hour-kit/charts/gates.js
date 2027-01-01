@@ -15,7 +15,7 @@ const radii = svg => (svg.match(/<circle [^>]*>/g) || []).map(r => +/ r="([\d.]+
   L.forEach(c => { for (let f = -1; f <= 1; f++) for (let t = -1; t < T; t++) { n++; const want = c.fair ? f === 1 : f === 0 && t === c.trick; if (E.judgeCase(c, { f, t }) !== want) bad++; } if (E.judgeCase(c, null)) bad++; });
   const sc = L[0], fr = L[2], sh = L[3], rr = radii(E.circles({ vals: sh.vals }));
   const claims = [ E.looks(sc.vals[1][1], sc.vals[0][1], sc.start) === 3, /three times/.test(sc.head), sc.why.indexOf(String(sc.start)) > 0,
-    fr.vals[1][1] === 3 * fr.vals[0][1], /three times/.test(fr.head), near(heights(E.bars({ vals: fr.vals }))[1] / heights(E.bars({ vals: fr.vals }))[0], 3),
+    fr.vals[1][1] === 3 * fr.vals[0][1], /three times/i.test(fr.head), near(heights(E.bars({ vals: fr.vals }))[1] / heights(E.bars({ vals: fr.vals }))[0], 3),
     sh.vals[1][1] === 2 * sh.vals[0][1], near((rr[1] * rr[1]) / (rr[0] * rr[0]), 4), /four times/.test(sh.why),
     L.filter(c => c.fair).length === 1, L.filter(c => !c.fair).map(c => c.trick).sort().join() === '0,1,2', L.every(c => c.fair || (c.why && c.hint && c.fairSay)) ];
   const hb = heights(E.bars({ vals: sc.vals, start: sc.start })), hf = heights(E.bars({ vals: sc.vals }));

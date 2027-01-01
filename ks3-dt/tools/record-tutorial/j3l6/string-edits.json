@@ -887,9 +887,9 @@
     "last": true
   },
   "c1.show2": {
-    "from": "age is the column. < means less than. It keeps people under 20.",
-    "to": "< means less than, so this keeps people under 20.",
-    "why": "V85 (16 Nov): the J3 L7 help standard (job line, Stuck? Show me) and the late shift; screens cut to 25 words or fewer",
+    "from": "< means less than, so this keeps people under 20.",
+    "to": "< means less than. > means more than. This rule keeps people under 20.",
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
     "last": true
   },
   "c1.show3": {
@@ -900,9 +900,9 @@
     "last": true
   },
   "c1.h1": {
-    "from": "The column is sleep_hours. The sign for eight or more is >=.",
-    "to": "The column is sleep_hours. Eight or more is >=.",
-    "why": "V85 (16 Nov): the J3 L7 help standard (job line, Stuck? Show me) and the late shift; screens cut to 25 words or fewer",
+    "from": "The column is sleep_hours. Eight or more is >=.",
+    "to": "The column is sleep_hours. Eight or more is written >= 8.",
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
     "last": true
   },
   "c1.h2": {
@@ -1686,7 +1686,7 @@
           "numbers": "There are enough rows. What do the numbers show?",
           "few": "Look at how many rows your rule kept.",
           "cherry": "Do these days show the whole summer, or only the best days?",
-          "cause": "The numbers are real. But could something else be the real cause?"
+          "cause": "The numbers are real. What else could be the cause?"
         },
         "items": [
           {
@@ -1822,7 +1822,7 @@
             ],
             "stamp": "SPIKE",
             "reason": "cause",
-            "no": "Look at the ages of the Old Town people. Could their age explain how much they use their phones?",
+            "no": "Look at the ages. Could age be the real reason?",
             "ok": "SPIKE. All the Old Town people are teenagers. Their age explains the phone use, not the place they live.",
             "claim": {
               "col": "phone_hours",
@@ -2762,7 +2762,7 @@
   },
   "j3-06 › nightdesk › config › strings › late › heads › reasonNo › cause": {
     "from": "The numbers are real. Could something else cause it?",
-    "to": "The numbers are real. But could something else be the real cause?",
+    "to": "The numbers are real. What else could be the cause?",
     "why": "cold read v85 r1: both readers failed it ('Cause it' has no antecedent for 'it'.); then cold read v85 r2 own call: both said \"cause what the headline says\" loops back; reader B's fix is shorter, one question"
   },
   "j3-06 › nightdesk › config › strings › late › heads › items[1] › ok": {
@@ -2777,7 +2777,7 @@
   },
   "j3-06 › nightdesk › config › strings › late › heads › items[7] › no": {
     "from": "Look at their ages. Could age explain the phones?",
-    "to": "Look at the ages of the Old Town people. Could their age explain how much they use their phones?",
+    "to": "Look at the ages. Could age be the real reason?",
     "why": "cold read v85 r1: both readers failed it ('Could age explain the phones?' uses 'the phones' to mean how long they use phones; she must translate it.)"
   },
   "j3-06 › nightdesk › config › strings › late › heads › items[7] › ok": {
@@ -3284,5 +3284,202 @@
     "to": "SPIKE. Pet owners average {a:cafe_visits} café visits. Everyone else averages {r:cafe_visits}. The numbers are almost the same, so pet owners do not visit far more.",
     "last": true,
     "why": "V104 text pass (29 Nov): every sentence 14 words or fewer"
+  },
+  "c2.predict": {
+    "from": "Fionn wrote \"most\". Six of 18 is…",
+    "to": "Fionn wrote \"most\". 6 of the 18 teens is…",
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
+    "last": true
+  },
+  "c3.compare1": {
+    "from": "Those 7 days had 3,158 visitors a day.",
+    "to": "Those 7 days averaged 3,158 visitors a day.",
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
+    "last": true
+  },
+  "c3.compare2": {
+    "from": "All 92 days had 2,215 visitors a day.",
+    "to": "All 92 days averaged 2,215 visitors a day.",
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
+    "last": true
+  },
+  "c5.ask": {
+    "from": "Keep people outside Old Town who gave the bus any stars.",
+    "to": "Keep people outside Old Town who rated the bus. Ratings are 1 to 5 stars. 0 means no rating.",
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
+    "last": true
+  },
+  "stamp.reasons.cherry": {
+    "from": "Only the best bit",
+    "to": "Only the best part was counted",
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
+    "last": true
+  },
+  "stamp.reasons.cause": {
+    "from": "One did not cause the other",
+    "to": "One thing did not cause the other",
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
+    "last": true
+  },
+  "help.next": {
+    "from": [
+      "Read the screen from the top.",
+      "Then press the button with the ring."
+    ],
+    "to": [
+      "Read the lines on the screen.",
+      "Then press the button with the ring."
+    ],
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
+    "last": true
+  },
+  "help.askEmpty": {
+    "from": [
+      "Click a column name in the word bank.",
+      "Click a sign, then type a number.",
+      "Press Enter. Check the count."
+    ],
+    "to": [
+      "More than is >. Less than is <.",
+      "\"Or more\" is >=. \"Or less\" is <=.",
+      "Click a column, then a sign. Type the number."
+    ],
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
+    "last": true
+  },
+  "help.stampNone": {
+    "from": [
+      "Do the numbers back the headline?",
+      "Yes: press PRINT. No: press SPIKE."
+    ],
+    "to": [
+      "True? Enough people? Enough days?",
+      "All yes: press PRINT. Any no: SPIKE."
+    ],
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
+    "last": true
+  },
+  "help.stampReason": {
+    "from": [
+      "Now choose the reason that fits best."
+    ],
+    "to": [
+      "Click the reason that fits your stamp best."
+    ],
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
+    "last": true
+  },
+  "help.at": {
+    "from": null,
+    "to": {
+      "opening": [
+        "Today you check headlines for a newspaper.",
+        "Press Start to begin."
+      ],
+      "facts": [
+        "Fionn’s facts are in these two tables.",
+        "Press Show me the desk."
+      ],
+      "title": [
+        "Read the headline. Could it be false?",
+        "Press Check it to find out."
+      ],
+      "show": [
+        "Read the rule Dee typed in the box.",
+        "See which rows the table keeps.",
+        "Then press Got it. Your turn is next."
+      ],
+      "stampshow": [
+        "PRINT means true. SPIKE means do not print.",
+        "Read the reason Dee chose.",
+        "Then press Got it."
+      ],
+      "ring": [
+        "You check one more headline, with a clock running.",
+        "Press Start the clock when you are ready."
+      ],
+      "letter": [
+        "Marie says why the headline was wrong.",
+        "Press Fix the stamp to put it right."
+      ]
+    },
+    "why": "31 Dec 2026 clarity pass: every watch-and-read screen gets help of its own",
+    "last": true
+  },
+  "close.exit.1.options.2": {
+    "from": "One did not cause the other",
+    "to": "One thing did not cause the other",
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
+    "last": true
+  },
+  "recapPool.3.options.0": {
+    "from": "Only the best bit",
+    "to": "Only the best part was counted",
+    "why": "31 Dec 2026 clarity pass: a newcomer could not tell what this meant or what to do",
+    "last": true
+  },
+  "common.minsLeft": {
+    "from": null,
+    "to": "Minutes left: {m}",
+    "why": "the shared minutes-left line, listed here on 31 Dec 2026",
+    "last": true
+  },
+  "help.at.opening.0": {
+    "from": "Today you check headlines for a newspaper.",
+    "to": "Tonight you check headlines for a newspaper.",
+    "why": "31 Dec 2026 clarity pass: a fresh reader had to read it twice",
+    "last": true
+  },
+  "help.at.stampshow.0": {
+    "from": "PRINT means true. SPIKE means do not print.",
+    "to": "PRINT means it is true. SPIKE means do not print.",
+    "why": "31 Dec 2026 clarity pass: a fresh reader had to read it twice",
+    "last": true
+  },
+  "help.askEmpty.0": {
+    "from": "More than is >. Less than is <.",
+    "to": "> means more than. < means less than.",
+    "why": "31 Dec 2026 clarity pass: a fresh reader had to read it twice",
+    "last": true
+  },
+  "help.askEmpty.1": {
+    "from": "\"Or more\" is >=. \"Or less\" is <=.",
+    "to": "For \"or more\", use >=. For \"or less\", use <=.",
+    "why": "31 Dec 2026 clarity pass: a fresh reader had to read it twice",
+    "last": true
+  },
+  "help.askEmpty.2": {
+    "from": "Click a column, then a sign. Type the number.",
+    "to": "Click a column name, then a sign. Type the number.",
+    "why": "31 Dec 2026 clarity pass: a fresh reader had to read it twice",
+    "last": true
+  },
+  "help.stampNone.0": {
+    "from": "True? Enough people? Enough days?",
+    "to": "Is it true? Were enough people or days counted?",
+    "why": "31 Dec 2026 clarity pass: a fresh reader had to read it twice",
+    "last": true
+  },
+  "help.stampNone.1": {
+    "from": "All yes: press PRINT. Any no: SPIKE.",
+    "to": "Both yes? Press PRINT. If not, press SPIKE.",
+    "why": "31 Dec 2026 clarity pass: a fresh reader had to read it twice",
+    "last": true
+  },
+  "help.at.ring": {
+    "from": null,
+    "to": null,
+    "gone": true,
+    "why": "31 Dec 2026: the key ring is now called callin, because ring is a word the platform keeps for itself; the words are unchanged",
+    "last": true
+  },
+  "help.at.callin": {
+    "from": null,
+    "to": [
+      "You check one more headline, with a clock running.",
+      "Press Start the clock when you are ready."
+    ],
+    "why": "31 Dec 2026: the key ring is now called callin, because ring is a word the platform keeps for itself; the words are unchanged",
+    "last": true
   }
 }

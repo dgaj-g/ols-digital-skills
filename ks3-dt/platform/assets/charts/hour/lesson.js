@@ -166,7 +166,7 @@
     },
     which: function () {
       var W = S.which, it = W.items[st.w], d = D[it.data], pk = st.wp[st.w], picked = pk >= 0, last = st.w === 3, nl = last ? W.checkAll : W.nextTable, bad = picked && st.wbad[st.w] === pk;
-      return { chip: 3, job: picked ? f(W.jobNext, { b: nl }) : W.job, help: picked ? f(W.helpNext, { b: nl }) : W.help, state: st.w + (picked ? 'b' : 'a') + (bad ? 'x' : ''),
+      return { chip: 3, job: bad ? f(W.jobBad, { t: S.types[pk], b: nl }) : picked ? f(W.jobNext, { b: nl }) : W.job, help: picked && !bad ? f(W.helpNext, { b: nl }) : W.help, state: st.w + (picked ? 'b' : 'a') + (bad ? 'x' : ''),
         stage: kick(f(W.count, { i: st.w + 1 })) + table(d.title, d.vals, d.pound, 1) +
           two(paper(d.title, picked ? E.draw(pk, { vals: d.vals, side: d.side, pound: d.pound, alt: d.title }) : empty(), { strap: 0 }) + msg(bad ? say(W.lookAgain + (pk === 0 && it.bar ? it.bar : it.nudge), 'new verdict no') : ''),
             lab(W.lab) + typePick('type', pk) + row((st.w ? btn('prev', W.backTable, 1) : '') + btn('next', nl, 0, picked && !bad, null, !picked)), 'ch-low'),
@@ -330,8 +330,8 @@
       var nl = B ? S.next : F.nextB, good = pass();
       return { chip: 5, job: x.ok ? f(F.jobOk, { b: nl }) : B ? F.jobB : F.jobA, help: x.ok ? f(F.helpOk, { b: nl }) : B ? F.helpB : F.helpA, state: x.ph + (x.ok ? 'k' : x.said ? 'n' : '') + (good ? 'p' : ''),
         stage: two('<div class="ch-paper ch-stretchbox"><h3 class="ch-head">' + esc(F.head) + '</h3><div class="ch-chart" id="chChart">' + E.stretch(x.w, x.h) + '</div></div>' +
-            '<p class="say ch-gauge" id="chAngle">' + esc(f(F.angle, { n: ang() })) + '</p>' + msg(x.ok ? say(B ? F.okB : F.okA, 'new verdict ok') : x.said ? say(f(B ? F.noB : F.noA, { n: ang() }), 'new verdict no') : ''),
-          lab(F.wide) + slider('chW', R.wMin, R.wMax, 10, x.w, '', x.ok) + lab(F.tall) + slider('chH', R.hMin, R.hMax, 10, x.h, '', x.ok) + backRow(x.ok ? btn('next', nl, 0, 1) : btn('check', S.check, 0, good)), 'ch-wide'),
+            '<p class="say ch-gauge" id="chAngle">' + esc(f(F.angle, { n: ang() })) + '</p>',
+          lab(F.wide) + slider('chW', R.wMin, R.wMax, 10, x.w, '', x.ok) + lab(F.tall) + slider('chH', R.hMin, R.hMax, 10, x.h, '', x.ok) + backRow(x.ok ? btn('next', nl, 0, 1) : btn('check', S.check, 0, good)) + msg(x.ok ? say(B ? F.okB : F.okA, 'new verdict ok') : x.said ? say(f(B ? F.noB : F.noA, { n: ang() }), 'new verdict no') : ''), 'ch-wide'),
         spot: x.ok || good ? null : '#chW', spotTag: S.tagDrag,
         acts: { check: function () { if (pass()) { x.ok = 1; x.said = 0; snd('ding'); } else { x.said = 1; snd('thud'); } },
           next: function () { x.ph++; x.ok = 0; x.said = 0; if (x.ph > 1) { x.n = 1; snd('fanfare'); } }, back: back },

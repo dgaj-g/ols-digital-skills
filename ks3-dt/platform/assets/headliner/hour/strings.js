@@ -15,7 +15,7 @@
       { id: 'poster', label: 'The festival poster', min: 3 },
       { id: 'close', label: 'Finish', min: 8 }
     ],
-    common: { ifNoQuotes: 'Words inside an IF need quote marks round them, like "Book her". Numbers and box names do not.', noEq: 'Put = at the start of the sum. Without =, the box shows your typing, not the answer.', fillEmptyOne: '{boxes} is still empty. Drag the square down to {to}, or press Fill down.', fillEmptyMany: '{boxes} are still empty. Drag the square down to {to}, or press Fill down.', next: 'Next', start: 'Start', check: 'Check', fill: 'Fill down', fillPick: 'Click {from} first. Then press Fill down.', fillNow: '{from} is right. Now press Fill down to copy it down to {to}.', back: 'Back', hint: 'Give me a hint', hint2: 'Another hint', hint3: 'Show me the answer', gotIt: 'Got it', tryAgain: 'Try again', skip: 'I know this. Skip.', watched: 'I have watched. Now I will try.', youAreHere: 'You are here', partOf: 'Part {n} of {total}', minsLeft: 'Minutes left in this hour: {m}', pause: 'Pause', paused: 'Paused. Nothing is lost. Press Pause again to carry on.', welcomeBack: 'Welcome back. You were on {where}. Your sheet is exactly as you left it.', welcomeWhere: { donow: 'the Do now questions', open: 'the screen called The job', poster: 'the festival poster', close: 'the last part' }, outOfTime: 'Time is nearly up. Finish this part. Then press Finish in the row of parts at the top. The other parts stay open for next time.', xp: '+{n} points', done: 'Done', lighter: 'This computer shows the lesson in a simpler way.', nextTime: 'Next time', soundOn: 'Sound is on', soundOff: 'Sound is off', doneWhen: 'This part is done when {what}.' },
+    common: { ifNoQuotes: 'Words inside an IF need quote marks round them, like "Book her". Numbers and box names do not.', noEq: 'Put = at the start of the sum. Without =, the box shows your typing, not the answer.', fillEmptyOne: '{boxes} is still empty. Drag the square down to {to}, or press Fill down.', fillEmptyMany: '{boxes} are still empty. Drag the square down to {to}, or press Fill down.', next: 'Next', start: 'Start', check: 'Check', fill: 'Fill down', fillPick: 'Click {from} first. Then press Fill down.', fillNow: '{from} is right. Now press Fill down to copy it down to {to}.', back: 'Back', hint: 'Give me a hint', hint2: 'Another hint', hint3: 'Show me the answer', gotIt: 'Got it', tryAgain: 'Try again', skip: 'I know this. Skip.', watched: 'I have read this. Now I will try.', youAreHere: 'You are here', partOf: 'Part {n} of {total}', minsLeft: 'Minutes left in this hour: {m}', pause: 'Pause', paused: 'Paused. Nothing is lost. Press Pause again to carry on.', welcomeBack: 'Welcome back. You were on {where}. Your sheet is exactly as you left it.', welcomeWhere: { donow: 'the Do now questions', open: 'the screen called The job', poster: 'the festival poster', close: 'the last part' }, outOfTime: 'Time is nearly up. Finish this part. Then press Finish in the row of parts at the top. The other parts stay open for next time.', xp: '+{n} points', done: 'Done', lighter: 'This computer shows the lesson in a simpler way.', nextTime: 'Next time', soundOn: 'Sound is on', soundOff: 'Sound is off', doneWhen: 'This part is done when {what}.' },
     donow: { kicker: 'Do now', intro: 'Here are five questions from earlier lessons. Click the answer you think is right.', progress: 'Question {n} of 5', right: 'Right.', wrong: 'Not that one. The right answer is shown.', finish: 'The warm-up is done. Now for today’s job.', button: 'On to the job' },
     opening: {
       kicker: 'J2 · Lesson 6',
@@ -48,9 +48,9 @@
     c1: {
       title: 'Part 1 · The grid',
       goal: 'In this part you make one box do one sum. It is done when D3 shows the ticket money.',
-      show1: 'Watch. 1,200 tickets sell at £25 each. The * key means times.',
+      show1: 'Here is how it works. B3 holds the number of tickets, 1,200. C3 holds the price of each ticket, £25. To get the ticket money, multiply B3 by C3. The * key means times.',
       showDemo: '=B3*C3',
-      show2: 'Watch. Enter is pressed, and D3 shows 30000. The sum is still there in the Sum bar. The box itself only shows the answer.',
+      show2: 'If you type this sum in D3 and press Enter, D3 will show 30,000. The sum stays in the Sum bar. D3 shows only the answer.',
       ask: 'Your turn. Click D3, type =B3*C3 and press Enter.',
       h1: 'Click D3 first. Then type the = sign.',
       h2: 'After the =, type B3, then *, then C3.',
@@ -61,8 +61,8 @@
       trick: 'Sorry! Tickets are 1,300, not 1,200. Can you change it?',
       predict: 'Guess first. After B3 becomes 1,300, what will D3 show?',
       predictOptions: ['32,500', '30,000', '31,300'],
-      predictRight: 'Yes. 1,300 times 25 is 32,500. Now change B3 and see.',
-      predictWrong: 'Not that one. 1,300 times 25 is 32,500. Now change B3 and see.',
+      predictRight: 'Yes. 1,300 times 25 is 32,500. Click Next. Then change B3 and watch D3.',
+      predictWrong: 'Not that one. 1,300 times 25 is 32,500. Click Next. Then change B3 and watch D3.',
       change: 'Click B3, type 1300 and press Enter.',
       changeJudge: { ok: 'D3 changed on its own. You never touched it.', no: 'B3 is not 1,300 yet. Click it, type 1300, press Enter.' },
       back: 'Aoife again. The 1,200 tickets were right after all. Sorry! Change B3 back to 1200.',
@@ -73,9 +73,9 @@
       title: 'Part 2 · The copy',
       goal: 'In this part you copy a sum down and add things up. It is done when D12 shows the profit. Profit is the money left after everything is paid.',
       show1: 'D4 and D5 need the same sum as D3. They use the numbers one row lower.',
-      show2: 'Watch the little square at the bottom right of D3 being dragged down.',
-      show3: 'The sum is copied. D4 reads =B4*C4: the box names moved down too.',
-      ask: 'Drag the square on D3 down to D5. Or click D3, then Fill down.',
+      show2: 'When you click D3, a little square shows at its bottom right corner. On the next screen you will drag that square down to D5.',
+      show3: 'Dragging the square copies the sum. The sum in D4 will be =B4*C4, because the box names move down one row too.',
+      ask: 'Click D3. Then drag its little square down to D5, or click Fill down.',
       h1: 'Click D3. The small square sits at its bottom right corner.',
       h2: 'Press and hold the left mouse button on the square. Drag down over D4 and D5. Then let go.',
       h3: 'Click D3, then press Fill down. It does the drag for you.',
@@ -107,8 +107,8 @@
       goal: 'In this part the sheet answers a yes-or-no question by itself. It is done when D13 shows words.',
       show1: 'IF is a kind of sum that asks a question. Then it picks which words to show.',
       showDemo: '=IF(B3>1000,"Big night","Quiet night")',
-      show2: 'The > sign asks: is B3 more than 1,000? Yes, so it says Big night.',
-      show3: 'Put three things in the brackets, in this order. Type the question first. Then type the words for yes. Last, type the words for no.',
+      show2: 'This is only an example, so do not type it. The > sign means "more than". So the sum asks: is B3 more than 1,000? It is, so a box with this sum would show Big night.',
+      show3: 'Three things go in the brackets. First the question. Then the words for yes. Then the words for no.',
       ask: 'Click D13 and write an IF sum. If the profit is more than 0, it must show Book her. Otherwise it must show Not yet.',
       h1: 'Type =IF( to start. Then type the question D12>0. Then type a comma.',
       h2: 'Next type "Book her" in quote marks, then a comma. Then type "Not yet" in quote marks. Last, type a closing bracket.',
@@ -122,7 +122,7 @@
       goal: 'In this part Aoife asks three questions on the phone. You get 90 seconds for each. It is done when she has three answers.',
       ring: 'Aoife is calling',
       pickUp: 'Answer the call',
-      intro: 'Aoife is phoning with three questions from Ivy Rain’s manager. You get 90 seconds for each question. If time runs out, Aoife asks that question again. The second time, there is no clock.',
+      intro: 'I have three questions from Ivy Rain’s manager. You get 90 seconds for each one. If time runs out, I will ask it again. The second time, there is no clock.',
       timer: '{s} seconds left',
       q: [
         { ask: 'If we charge £30 a ticket, do we make money?', predict: 'What do you think, before you try?', change: 'Change C3 to 30, then read D13.', hint: 'Click C3. Type 30 and press Enter. Then look at D13 at the bottom of the sheet. Book her means yes. Not yet means no.', yes: 'Tell her: yes, we make money', no: 'Tell her: no, we lose money', right: 'yes', line: 'At £30 the profit is £4,300, and D13 says Book her.' },
@@ -142,7 +142,7 @@
       goal: 'In this part you add VAT, a tax, to the shop prices. It is done when one box changes every price.',
       intro1: 'This is the Shop tab. It holds what we sell. VAT is a tax added to every price.',
       intro2: 'The VAT rate is in B1. Today it is 0.2, which means 20%. It can change later.',
-      show1: 'To add VAT, multiply the price by (1 + rate). The rate is 0.2, so that is times 1.2. For the T-shirt, type =B3*(1+B1).',
+      show1: 'The new price is the old price plus the tax. The tax is 0.2 of the price. In 1 + 0.2, the 1 stands for the old price and the 0.2 stands for the tax. For the T-shirt, the sum in C3 is =B3*(1+B1).',
       showDemo: '=B3*(1+B1)',
       ask: 'Click C3 and type the T-shirt sum: =B3*(1+B1). Press Enter.',
       h1: 'Click C3, then type = and B3.',
@@ -151,8 +151,8 @@
       h3code: '=B3*(1+B1)',
       judge: { empty: 'C3 is still empty.', typed: 'The number is right, but you typed it. Type a sum instead.', error: 'The computer cannot read that. Check the brackets.', wrong: 'That is not £14.40. Multiply the price by (1 + rate): B3*(1+B1).', 'no-follow': 'The number is right, but the boxes are wrong. Use B3 and B1.', ok: 'C3 shows £14.40 for a T-shirt. Now fill it down to C6 for the other items.' },
       ask2: 'Fill C3 down to C6.',
-      wobble: 'Look at C4, C5 and C6. Something has gone wrong.',
-      wobbleWhy1: 'Click C4. Its sum reads =B4*(1+B2). The copy moved B1 down to B2.',
+      wobble: 'C4 shows #VALUE!. This means its sum used a word. C5 and C6 are wrong too. Their sums used a price as the VAT rate.',
+      wobbleWhy1: 'Look at the Sum bar. The sum in C4 is =B4*(1+B2). When the sum was copied down, B1 changed to B2.',
       wobbleWhy2: 'But B2 is the word Price, not the rate. The rate must not move.',
       pin1: 'Pin the rate box so copies cannot move it. Write it as $B$1. The two $ signs are the pin.',
       pin2: 'A pinned box stays put when the sum is copied.',
@@ -167,8 +167,8 @@
       whatif: 'VAT might go up to 25% next year. What would the hoodie cost?',
       predict: 'Guess first. After the VAT in B1 goes up to 25%, what will C4 show?',
       predictOptions: ['37.50', '36.00', '37.00'],
-      predictRight: 'Yes. The hoodie costs £30. With VAT at 25%, you multiply by 1.25. £30 times 1.25 is £37.50. Now change B1 and see.',
-      predictWrong: 'Not that one. The hoodie costs £30. With VAT at 25%, you multiply by 1.25. £30 times 1.25 is £37.50. Now change B1 and see.',
+      predictRight: 'Yes. The hoodie costs £30. With VAT at 25%, you multiply the price by 1.25. £30 times 1.25 is £37.50. Click Next. Then change B1 and watch C4.',
+      predictWrong: 'Not that one. The hoodie costs £30. With VAT at 25%, you multiply the price by 1.25. £30 times 1.25 is £37.50. Click Next. Then change B1 and watch C4.',
       change: 'Click B1, type 0.25 and press Enter.',
       changeJudge: { ok: 'Every price changed. One pinned box controls all of them.', no: 'B1 is not 0.25 yet. Click it, type 0.25, press Enter.', pct: 'Look at C4: the hoodie now costs £780. In B1, 20% is written 0.2, so 25% is written 0.25. Type 0.25 and press Enter.' },
       doneLine: 'Part 5 is done. You can pin a box with $ signs, and you know why it matters.'
@@ -216,9 +216,9 @@
 
 /* Added 26 Oct 2026 after the first measured walk: a second test in Part 1, two predictions in Part 2, a live test of IF in Part 3, a second what-if in Part 5, and three free-time challenges. V104 (29 Nov): two more judged challenges, the fee and the T-shirts, so five in all. */
 (function (S) {
-  Object.assign(S.c1, { trick2: 'Here is one more change. The ticket price goes up to £30.', predict2: 'What will D3 show?', predictOptions2: ['36,000', '30,000', '35,000', '1,230'], predictRight2: 'Yes. 1,200 times 30 is 36,000. Now change C3 and see.', predictWrong2: 'It will show 36,000, because 1,200 times 30 is 36,000. Now change C3 and see.', change2: 'Click C3, type 30, press Enter.', changeJudge2: { ok: 'D3 jumped to 36,000. You changed one number and the sum did the rest.', no: 'C3 should hold 30. Click C3, type 30, press Enter.' }, back2: 'Put the price back. Click C3, type 25, press Enter.', backJudge2: { ok: 'D3 is back to 30,000. You changed two numbers and never typed the sum again.', no: 'C3 should say 25 again. Click C3, type 25, press Enter.' } });
-  Object.assign(S.c2, { predictD6: 'Before you write it: 30,000 + 1,500 + 4,800 is…', predictD6Options: ['36,300', '35,300', '36,800', '31,500'], predictD6Right: 'Yes, the answer is 36,300. Now type the sum in D6 so that it shows 36,300.', predictD6Wrong: 'The answer is 36,300. Now type the sum in D6 so that it shows 36,300.', predictD12: 'Money in is 36,300. Money out is 38,000. Profit will be…', predictD12Options: ['below zero', 'above zero', 'exactly zero'], predictD12Right: 'Yes. The money out is bigger than the money in. Write the sum in D12 and look for the minus sign.', predictD12Wrong: 'The money out is bigger than the money in, so profit is below zero. Write the sum in D12 and look for the minus sign.' });
-  Object.assign(S.c3, { testKicker: 'Test it', test1: 'Wait. What if Ivy Rain’s fee were £9,000 instead of £18,000?', testPredict: 'What will D13 say? Pick one.', testOptions: ['Book her', 'Not yet'], testRight: 'Yes. A cheaper fee leaves a profit above zero. Now try it.', testWrong: 'A cheaper fee leaves a profit above zero, so D13 says Book her. Now try it.', testChange: 'Click D10, type 9000, press Enter.', testChangeJudge: { ok: 'D12 is now 7,300 and D13 says Book her. You did not retype any sum.', no: 'D10 is not 9000 yet. Click D10, type 9000, press Enter.' }, testBack: 'Sadly her fee is £18,000 after all. Click D10, type 18000, press Enter.', testBackJudge: { ok: 'D13 says Not yet again. Your sheet now answers in words.', no: 'D10 is not 18000 yet. Click D10, type 18000, press Enter.' } });
+  Object.assign(S.c1, { trick2: 'Here is one more change. The ticket price goes up to £30.', predict2: 'Guess first. After C3 becomes 30, what will D3 show?', predictOptions2: ['36,000', '30,000', '35,000', '1,230'], predictRight2: 'Yes. 1,200 times 30 is 36,000. Click Next. Then change C3 and watch D3.', predictWrong2: 'Not that one. D3 will show 36,000, because 1,200 times 30 is 36,000. Click Next. Then change C3 and watch D3.', change2: 'Click C3, type 30, press Enter.', changeJudge2: { ok: 'D3 jumped to 36,000. You changed one number and the sum did the rest.', no: 'C3 should hold 30. Click C3, type 30, press Enter.' }, back2: 'Put the price back. Click C3, type 25, press Enter.', backJudge2: { ok: 'D3 is back to 30,000. You changed two numbers and never typed the sum again.', no: 'C3 should say 25 again. Click C3, type 25, press Enter.' } });
+  Object.assign(S.c2, { predictD6: 'Next you will add up all the money coming in. The total goes in D6. Guess first: 30,000 + 1,500 + 4,800 is…', predictD6Options: ['36,300', '35,300', '36,800', '31,500'], predictD6Right: 'Yes, the answer is 36,300. Click Next. Then type a sum in D6. The sum should make D6 show 36,300.', predictD6Wrong: 'The answer is 36,300. Click Next. Then type a sum in D6. The sum should make D6 show 36,300.', predictD12: 'Next you will work out the profit. Money in is 36,300 and money out is 38,000. Guess first: the profit will be…', predictD12Options: ['below zero', 'above zero', 'exactly zero'], predictD12Right: 'Yes. The money out is bigger than the money in. Click Next. Then type the sum in D12. Look for a minus sign in the answer.', predictD12Wrong: 'The money out is bigger than the money in, so profit is below zero. Click Next. Then type the sum in D12. Look for a minus sign in the answer.' });
+  Object.assign(S.c3, { testKicker: 'Test it', test1: 'Wait. What if Ivy Rain’s fee were £9,000 instead of £18,000?', testPredict: 'Guess first. With a fee of £9,000, what will D13 say? Pick one.', testOptions: ['Book her', 'Not yet'], testRight: 'Yes. A cheaper fee leaves a profit above zero. Click Next. Then try the £9,000 fee yourself.', testWrong: 'A cheaper fee leaves a profit above zero, so D13 says Book her. Click Next. Then try the £9,000 fee yourself.', testChange: 'Click D10, type 9000, press Enter.', testChangeJudge: { ok: 'D12 is now 7,300 and D13 says Book her. You did not retype any sum.', no: 'D10 is not 9000 yet. Click D10, type 9000, press Enter.' }, testBack: 'Sadly her fee is £18,000 after all. Click D10, type 18000, press Enter.', testBackJudge: { ok: 'D13 says Not yet again. Your sheet now answers in words.', no: 'D10 is not 18000 yet. Click D10, type 18000, press Enter.' } });
   Object.assign(S.c5, { predict2: 'Next you will change the hoodie price in B4 to £40. Before you do, which boxes in column C will change?', predict2Options: ['C4 only', 'C3 to C6', 'C4 and C5', 'None'], predict2Right: 'Yes, only C4 changes. Each row uses its own price and the one pinned rate in B1.', predict2Wrong: 'Not that one. Only C4 changes. Each row uses its own price and the one pinned rate in B1.', change2: 'Click B4, type 40, press Enter.', change2Judge: { ok: 'C4 now shows 50.00. You changed one price, so only C4 changed.', no: 'B4 is not 40 yet. Click B4, type 40, press Enter.' } });
   Object.assign(S.close, { freeOf: 'Challenge {n} of {of}', wholeShirts: 'Type a whole number of T-shirts, such as 500.', wholePounds: 'For this challenge, use whole pounds only. For example, type 27, not 27.50.',
     setB3: 'First, B3 must say 1,200. Click B3, type 1200, press Enter.', setC3: 'First, C3 must say 25. Click C3, type 25, press Enter.', setD10: 'First, D10 must say 18,000. Click D10, type 18000, press Enter.',

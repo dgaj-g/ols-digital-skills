@@ -28,10 +28,10 @@
    "minutes": 4,
    "config": {
     "clearance": "J3 · LESSON 3 OF 17",
-    "headline": "One name can hold a whole set of things.",
+    "headline": "In code, one name can hold a whole list of things, such as songs.",
     "lines": [
      "Python calls it a list.",
-     "Today you build a playlist engine with songs you choose."
+     "Today you build a playlist engine: a program that keeps your songs, changes the list and prints it."
     ],
     "cta": "Start the film",
     "help": "Read the words as they appear, then click Start the film. A list is one name holding many things, in order. Nothing here is marked.",
@@ -50,7 +50,7 @@
    "config": {
     "src": "assets/video/j3/j3-l3-a.mp4",
     "intro": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
-    "fallback": "If the film will not play, carry on. The next cards say it all in writing.",
+    "fallback": "If the film will not play, carry on. The next screens explain it as you go.",
     "chapters": [
      {
       "t": 0,
@@ -69,7 +69,7 @@
       "label": "Adding one on the end"
      }
     ],
-    "help": "Click play. To jump to a part, click a button under the film. The next cards say the same in writing. Nothing here is marked.",
+    "help": "Click play. To jump to a part, click a button under the film. The next screens explain it again as you go. Nothing here is marked.",
     "job": "Watch the first film about lists.",
     "showMe": [
      "Click play, or click a button under the film.",
@@ -91,9 +91,9 @@
    "config": {
     "kicker": "The Prediction Match",
     "title": "Predict what the code prints",
-    "intro": "Six rounds against someone in this room. Nobody wins or loses points.",
+    "intro": "You see a short program. Say what it will print. Then it runs, and you see who was right. You play six rounds against somebody in this room.",
     "steps": [
-     "Pick what it prints, then lock it in."
+     "Pick what it will print. Then click Lock in my prediction. A prediction is what you think will happen."
     ],
     "beginLabel": "Start the Match",
     "finishLabel": "Leave the Match and carry on with the lesson",
@@ -216,7 +216,7 @@
     "sealTitle": "You played all six rounds.",
     "scoreSay": "You got {right} of {of} right. Only you see that number.",
     "revealSay": "You were playing against **{names}**.",
-    "sealSay": "Rounds 5 and 6 were not scored. They used things you have not been taught yet.",
+    "sealSay": "Rounds 5 and 6 do not count in your score. They used things you have not been taught yet.",
     "doneLabel": "Continue",
     "limitMs": 4000,
     "words": {
@@ -296,7 +296,7 @@
     "job": "Predict what six short programs will print, before they run.",
     "showMe": [
      "Click Start the Match.",
-     "Click what you think Python will print.",
+     "Click what you think Python will print. If there is a space to type in, type your answer there.",
      "Click Lock in my prediction, then Next round."
     ],
     "lockedNoteTyped": "Type your answer, then click Lock in my prediction. You see the real answer after that.",
@@ -311,7 +311,7 @@
    "config": {
     "src": "assets/video/j3/j3-l3-b.mp4",
     "intro": "This is the second film. It has no sound. Its last part explains round 6.",
-    "fallback": "If the film will not play, carry on. The next cards say it all in writing.",
+    "fallback": "If the film will not play, carry on. The next screens explain it as you go.",
     "chapters": [
      {
       "t": 0,
@@ -326,7 +326,7 @@
       "label": "Putting the titles in order, and the trap that catches people"
      }
     ],
-    "help": "Click play. To jump to a part, click a button under the film. The next cards say the same in writing. Nothing here is marked.",
+    "help": "Click play. To jump to a part, click a button under the film. The next screens explain it again as you go. Nothing here is marked.",
     "job": "Watch the second film about lists.",
     "showMe": [
      "Click play, or click a button under the film.",
@@ -343,7 +343,7 @@
     "mode": "worked",
     "kicker": "Build 1",
     "title": "A playlist engine, already written",
-    "intro": "Read the program, press Run this program, and watch what the console prints. You type nothing on this card.",
+    "intro": "First you work on three short programs. This one is already written, so you type nothing. Read it, then click Run this program. After these three, you write your own playlist engine.",
     "beginLabel": "Open the program",
     "runLabel": "Run this program",
     "continueLabel": "Continue",
@@ -554,7 +554,7 @@
      "other": "Python stopped at the line named above. Check every bracket and speech mark on it.",
      "value": "Python could not use what is inside the brackets. The title in remove( ) must match a title in the list exactly. Check the capital letters."
     },
-    "help": "1. Move the four lines you need into Your program.\n2. Leave the two wrong lines where they are.\n3. Type into every gap.\n4. Click Run my program. Run it as often as you like.\n\nOne wrong line uses a word that lists do not have. The other asks for a position not in the list.\nTo undo a line, click the Put this line back button next to it. The line goes back to The lines. Its typed words go with it.",
+    "help": "1. Move the four lines you need into Your program. Put them in order.\n2. Leave the two wrong lines where they are.\n3. Type into every gap.\n4. Click Run my program. Run it as often as you like.\n\nOne wrong line has a word after the dot that does not work on a list. Look for [3] to find the other. It changes position 3 and adds no new title.\nTo take a line out of Your program, click the Put this line back button next to it. The line goes back under the heading The lines. Anything you typed in that line is cleared.",
     "builds": [
      {
       "id": "a3",
@@ -711,14 +711,14 @@
      "value": "Python could not use what is inside the brackets. The title in remove( ) must match a title in the list exactly. Check the capital letters."
     },
     "limitMs": 5000,
-    "help": "1. Click Start writing.\n2. Type your program in the box headed Your engine.\n3. Line 1 must say import random.\n4. Click Run my engine. Each job says done when it works.\n\nIf you are stuck, click Write the shape for me.\nTo see the shape without titles, click Show me the shape.",
+    "help": "1. Click Start writing.\n2. Type your program in the box headed Your engine.\n3. Line 1 must say import random. This line fetches the tool that picks a song by chance.\n4. Click Run my engine. When one of the five jobs works, it is marked done.\n\nThe shape is an outline of the program. The song titles are left out.\nIf you are stuck, click Write the shape for me. The shape then appears where you type.\nIf you only want to look at the shape, click Show me the shape.",
     "builds": [
      {
       "id": "engine",
       "mode": "editor",
       "saveAs": "l3playlist",
       "goalLine": "Write a playlist engine for your five songs.",
-      "brief": "random.choice(playlist) picks a song. Line 1 must say import random.",
+      "brief": "random.choice(playlist) picks one song by chance. Python does not load that tool by itself. So line 1 must say import random, which fetches it.",
       "starter": [
        "import random",
        "playlist = [\"\", \"\", \"\", \"\", \"\"]",
@@ -753,7 +753,7 @@
         "id": "shuffle",
         "probe": "varies",
         "label": "It prints a song picked at random.",
-        "nudge": "Your program does not pick a song at random yet. Line 1 must say import random. Use random.choice( ) on the line that prints Tonight."
+        "nudge": "Your program does not pick a song at random yet. Line 1 must say import random. Then add a line like this: print(\"Tonight: \" + random.choice(playlist)). If your list has a different name, use that name."
        },
        {
         "id": "sort",
@@ -835,7 +835,7 @@
     "backLabel": "Back to the extra jobs",
     "doneTick": "job done",
     "runLabel": "Run this program",
-    "howLine": "Click a line to move it into **Your program**. Type into every gap, then click Run this program.",
+    "howLine": "Click each line you need, in the order the program should run them. Each one moves into **Your program**. One line is wrong, so leave it out. Then click Run this program.",
     "trayLabel": "The lines",
     "progLabel": "Your program",
     "trayEmpty": "Every line has been moved across.",
@@ -1044,7 +1044,7 @@
       ]
      }
     ],
-    "help": "Answer the one marked question, about .append( ). Then finish the screen called \"How did it go?\". After that, you see the right answer.",
+    "help": "Answer the one marked question. It is about .append( ). Two more screens come next. The first is called Build the loop. The second is called How did it go? You see the right answer after those two screens.",
     "job": "Answer one marked question on your own.",
     "showMe": [
      "Click Ready.",

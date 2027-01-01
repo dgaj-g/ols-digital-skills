@@ -14,7 +14,7 @@
     for (var i = 0; i < (card || []).length; i++) { var c = card[i].trim(); if (c.indexOf(name + '(') === 0) return c; }
     return name === 'look' ? 'look()' : name + '(10)';
   }
-  function forExample(card) { for (var i = 0; i < (card || []).length; i++) if (/^for /.test(card[i].trim())) return card[i].trim(); return 'for i in range(20):'; }
+  function forExample(card) { for (var i = 0; i < (card || []).length; i++) if (/^for /.test(card[i].trim())) return card[i].trim(); return 'for i in range( ):'; }
   var NEEDS_NUMBER = { forward: 1, left: 1, right: 1, say: 1 };
   var NO_COUNT = 'while True has no count. Use for and range.';
   /* what is inside the brackets: a number, i, i * n or n * i. Gives { v } or { msg } or null */
@@ -31,7 +31,7 @@
   }
   /* one line, no spaces at its start: what it is, or what is wrong with it */
   function readLine(s, n, opts) {
-    var card = opts.card, known = opts.known, m, cantRead = { msg: 'BEEP cannot read line ' + n + '. The lines to type are on the card.' };
+    var card = opts.card, known = opts.known, m, cantRead = { msg: 'BEEP cannot read line ' + n + '. Check its spelling, brackets and colon.' };
     if (/^while\b/i.test(s)) {
       if (!/^while\s+True\s*:$/.test(s)) return cantRead;
       if (opts.whileOk) return { stmt: { type: 'for', n: Infinity, endless: true } };
@@ -87,7 +87,7 @@
       var st = r.stmt; st.line = i;
       if (ind === 4) {
         if (!open) return { ok: false, line: i, msg: 'Line ' + (i + 1) + ' starts with spaces, but there is no for line above it.' };
-        if (st.type === 'for') return { ok: false, line: i, msg: 'BEEP cannot read line ' + (i + 1) + '. The lines to type are on the card.' };
+        if (st.type === 'for') return { ok: false, line: i, msg: 'BEEP cannot read line ' + (i + 1) + '. Check its spelling, brackets and colon.' };
         open.body.push(st); continue;
       }
       if (open && !open.body.length) return { ok: false, line: i, msg: 'Put 4 spaces before ' + s + ', so it is part of the job.' };

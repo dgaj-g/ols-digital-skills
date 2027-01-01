@@ -40,7 +40,7 @@
      ]
     },
     "cta": "Accept the side quest",
-    "help": "This card is for reading and watching. Before now, you only filed pretend files. In this side quest, you use your real Drive. The website checks it. It takes about twenty minutes. You can use any device. Watch the film, then click Accept the side quest at the bottom.",
+    "help": "This card is for reading and watching. Before now, you only sorted pretend files. This time you make real folders in your own Drive. The website checks your folders. The side quest takes about twenty minutes. You can use any device. Watch the film, then click Accept the side quest at the bottom.",
     "job": "Watch the film, then click Accept the side quest.",
     "showMe": [
      "Click the film to play it. Watch to the end.",
@@ -55,7 +55,7 @@
    "title": "Build your Drive Vault",
    "minutes": 7,
    "config": {
-    "intro": "Google Drive follows your C2k login to any device. Build your real Vault in it.",
+    "intro": "You can open your Google Drive on any device with your C2k login. Make your Vault in your Drive. Your Vault is a School folder with a DT Work folder inside it.",
     "steps": [
      {
       "icon": "🗄️",
@@ -177,7 +177,7 @@
       "text": "Open DT Work. Click + New, Google Docs, then Blank document.",
       "confirm": "My first file is in DT Work",
       "lines": [
-       "Click Untitled document. Type your codename.",
+       "Click Untitled document. Type your codename, which is your secret agent name.",
        "Click the white page. Type a sentence."
       ],
       "clip": {
@@ -188,11 +188,11 @@
        "end": 92,
        "note": "In the film, the file is called Test Document. Name your file with your codename instead."
       },
-      "job": "Make a Google Doc in DT Work. Name it with your codename.",
+      "job": "Make a Google Doc in DT Work. Name it with your codename, the secret agent name on this website.",
       "showMe": [
        "In DT Work, click + New, then Google Docs.",
        "Click Blank document.",
-       "Click Untitled document. Type your codename.",
+       "Click Untitled document. Type your codename, which is your secret agent name.",
        "Click the white page. Type a sentence.",
        "Close that tab, then click the tick box here."
       ]
@@ -300,7 +300,7 @@
        "src": "assets/video/shared/sq-onedrive.mp4",
        "label": "Show me how",
        "title": "Opening your OneDrive",
-       "note": "The grid of dots sits at the top left of every Microsoft 365 page. Each card after this has its own short film.",
+       "note": "The grid of dots sits at the top left of every Microsoft 365 page. The film also makes a Word file. You do not need to make one.",
        "captions": [
         {
          "from": 0,
@@ -787,7 +787,7 @@
     "difficulty": true,
     "comment": true,
     "help": "Under each sentence, click I can, Getting there or Not yet.\nThen click Easy, Just right or Tricky to say how today felt.\nOnly your teacher reads what you write in the comment box.\nAnswer every sentence before you leave this screen.",
-    "closingNote": "Your points may have unlocked something new. Open your Agent Kit to see what it is.",
+    "closingNote": "Your points may have unlocked something new. To see it, click your name at the top right and open your Agent Kit.",
     "job": "Tell your teacher honestly how today went.",
     "showMe": [
      "Click one button under each sentence.",

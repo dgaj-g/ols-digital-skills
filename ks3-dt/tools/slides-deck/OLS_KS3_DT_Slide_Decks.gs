@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2026-12-31 from contentVersion 2026-12-31e.
+ * Built 2027-01-01 from contentVersion 2026-12-31f.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -10738,32 +10738,32 @@ var DECKS = {
    {
     "id": "warrant",
     "chunk": "warrant",
-    "label": "STOP · The Workshop Warrant",
+    "label": "STOP · The Workshop Quiz",
     "stop": true,
     "slides": [
      {
       "kind": "stop",
       "bg": "stop",
       "beacon": "3",
-      "heading": "STOP — The Workshop Warrant",
+      "heading": "STOP — The Workshop Quiz",
       "bullets": [
-       "Your Warrant is your proof that you know your way around the Workshop.",
+       "This quiz is your proof that you know your way around the Workshop.",
        "Six questions, and every one of them is about this hour.",
        "Read the reason underneath every answer. It tells you why the answer was right or wrong."
       ],
-      "notes": "WHERE THE CLASS IS: Snapshot finished, facing front. Tell them this stop is a short one — it is, and saying so keeps the room with you.\n\nSAY: \"The Warrant is your proof that you know your way around the Workshop. Six questions, all of them about this hour — nothing from outside it. Read the reason underneath every answer, every single time.\"\n\nWHY: the reason under a marked answer is the teaching, and pupils will click past it if nobody tells them not to. It is the one habit worth establishing in the first hour of the year.\n\nWHEN TO MOVE: straight on."
+      "notes": "WHERE THE CLASS IS: Snapshot finished, facing front. Tell them this stop is a short one — it is, and saying so keeps the room with you.\n\nSAY: \"The quiz is your proof that you know your way around the Workshop. Six questions, all of them about this hour — nothing from outside it. Read the reason underneath every answer, every single time.\"\n\nWHY: the reason under a marked answer is the teaching, and pupils will click past it if nobody tells them not to. It is the one habit worth establishing in the first hour of the year.\n\nWHEN TO MOVE: straight on."
      },
      {
       "kind": "bullets",
       "bg": "section",
-      "heading": "What the Warrant looks like",
+      "heading": "What the quiz looks like",
       "shot": "warrant-intro",
       "bullets": [
-       "A card tells you what the Warrant is. Then the six questions start.",
+       "A card tells you what the quiz is. Then the six questions start.",
        "Click an answer and the screen tells you straight away whether you were right, with a short reason underneath.",
        "After the sixth question a badge lands, and your first new look is waiting on your year map."
       ],
-      "notes": "WHERE THE CLASS IS: about to start the Warrant.\n\nSAY: \"The picture on the right is the card that opens it. Then six questions that behave the way the earlier ones did.\"\n\nTHEN SAY: \"The new look is not inside the lesson. It appears when you get back to your year map at the end.\"\n\nWHY: otherwise the pupils who finish first go hunting for it inside the lesson.\n\nWHILE THEY WORK: the Live tab shows how the class did question by question. Anything most of the room got wrong is worth a sentence to everybody rather than a conversation at every desk.\n\nWHEN TO MOVE: when the badge cards have landed."
+      "notes": "WHERE THE CLASS IS: about to start the quiz.\n\nSAY: \"The picture on the right is the card that opens it. Then six questions that behave the way the earlier ones did.\"\n\nTHEN SAY: \"The new look is not inside the lesson. It appears when you get back to your year map at the end.\"\n\nWHY: otherwise the pupils who finish first go hunting for it inside the lesson.\n\nWHILE THEY WORK: the Live tab shows how the class did question by question. Anything most of the room got wrong is worth a sentence to everybody rather than a conversation at every desk.\n\nWHEN TO MOVE: when the badge cards have landed."
      }
     ]
    },
@@ -10781,7 +10781,7 @@ var DECKS = {
        "Next comes From Blocks to Python — four lessons long.",
        "The first of them is Lesson 2, Translation Bureau, and it starts from your very first line of Python."
       ],
-      "notes": "WHERE THE CLASS IS: Warrant done, reading one card on their own.\n\nSAY: \"One card about what you build next, then two screens and we are finished.\"\n\nWHY: nobody should leave the first hour of the year not knowing where it is going. The card names the block and the next lesson, and says plainly that nothing is assumed.\n\nWHEN TO MOVE: as soon as the card is confirmed."
+      "notes": "WHERE THE CLASS IS: Quiz done, reading one card on their own.\n\nSAY: \"One card about what you build next, then two screens and we are finished.\"\n\nWHY: nobody should leave the first hour of the year not knowing where it is going. The card names the block and the next lesson, and says plainly that nothing is assumed.\n\nWHEN TO MOVE: as soon as the card is confirmed."
      }
     ]
    },

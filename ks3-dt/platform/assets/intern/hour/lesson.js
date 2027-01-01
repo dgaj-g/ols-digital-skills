@@ -364,15 +364,16 @@
     'x-quick': function () {
       var Q = S.quick, x = xget('quick');
       if (x.ph === 0) return { chip: 5, job: Q.job0, help: Q.help0, state: 'q0', stage: '<div class="card">' + say(Q.say0) + say(Q.rule0) + '</div>' + backRow(btn('go', Q.go, 0, 1)),
-        acts: { go: function () { x.ph = 1; x.score = 0; quickT.left = Shell.FAST ? 6 : 90; quickT.ord = shuffle(Q.pool.map(function (_, i) { return i; })); quickT.k = 0; snd('on'); }, back: back }, auto: one(act('go')) };
+        acts: { go: function () { x.ph = 1; x.score = 0; x.last = ''; quickT.left = Shell.FAST ? 6 : 90; quickT.ord = shuffle(Q.pool.map(function (_, i) { return i; })); quickT.k = 0; snd('on'); }, back: back }, auto: one(act('go')) };
       if (x.ph === 2) return endScreen('quick', f(Q.end, { n: x.score }), Q.job2, Q.help2, x.best >= 0 ? stat(f(X.best, { n: x.best })) : '');
       if (!quickT.ord.length) quickT.ord = shuffle(Q.pool.map(function (_, i) { return i; }));
       var it = Q.pool[quickT.ord[quickT.k % quickT.ord.length]], truth = E.allPass(E.code(it.code), it.tests);
       return { chip: 5, job: Q.job1, help: Q.help1, state: 'q1', spot: '#inAns', spotTag: S.tagChoose,
         stage: '<div class="in-bar"><span class="in-clock" id="inLeft">' + esc(f(Q.left, { s: Math.max(1, Math.ceil(quickT.left)) })) + '</span><span class="in-score">' + esc(f(Q.score, { n: x.score })) + '</span></div>' +
-          two(jobCard(it.ask) + codeBox(it.code, { lab: 0 }), '<div class="pick in-ans" id="inAns" data-group="' + esc(S.tagChoose) + '">' + btn('ans', Q.yes, 0, 0, 1) + btn('ans', Q.no, 0, 0, 0) + '</div>' + backRow()),
+          two(jobCard(it.ask) + codeBox(it.code, { lab: 0 }), '<div class="pick in-ans" id="inAns" data-group="' + esc(S.tagChoose) + '">' + btn('ans', Q.yes, 0, 0, 1) + btn('ans', Q.no, 0, 0, 0) + '</div>' + (x.last ? say(x.last, 'new verdict ' + (x.lastHit ? 'ok' : 'no')) : '') + backRow()),
         acts: { ans: function (a) {
-          if ((+a === 1) === truth) { x.score++; snd('ding'); } else { quickT.left -= 3; snd('thud'); }
+          var hit = (+a === 1) === truth; x.last = (hit ? Q.lastOk : Q.lastNo) + ' ' + it.why; x.lastHit = hit ? 1 : 0;
+          if (hit) { x.score++; snd('ding'); } else { quickT.left -= 3; snd('thud'); }
           quickT.k++; if (quickT.k >= quickT.ord.length) { quickT.ord = shuffle(quickT.ord); quickT.k = 0; }
         }, back: function () { x.ph = 0; back(); } },
         auto: one(act('ans', truth ? 1 : 0)) };
@@ -473,7 +474,7 @@
       var it = B.list[x.i], nl = x.i < B.list.length - 1 ? S.next : B.done, lines = [it.head, '    ' + (x.run || '')], rs = x.run !== null ? E.tests(E.code(lines), it.tests) : null;
       var c = E.clean(x.val), tip = x.tries >= 2 ? f(B.oneWay, { c: it.one }) : it.hint;
       var said = x.ok ? say(B.ok, 'new verdict ok') : x.said ? say((x.said === 'red' ? B.red : B.notYet) + tip, 'new verdict no') : '';
-      return { chip: 5, job: x.ok ? f(B.jobOk, { b: nl }) : B.job, help: x.ok ? f(B.helpOk, { b: nl }) : B.help, state: 't' + x.i + x.ok + x.tries,
+      return { chip: 5, job: x.ok ? f(B.jobOk, { b: nl }) : B.job, help: x.ok ? f(B.helpOk, { b: nl }) : f(B.help, { h: it.hint }), state: 't' + x.i + x.ok + x.tries,
         spot: x.ok || c ? null : '#inLine', spotTag: S.tagType, focus: x.ok ? null : '#inLine', input: onLine(x, '', 1),
         stage: kick(f(B.count, { i: x.i + 1 })) + two(jobCard(it.ask) + codeBox(lines, x.ok ? { lab: S.myCodeLab, good: 1 } : { inp: 1, val: x.val, lab: S.myCodeLab }),
           cap(S.testsLab) + cards(it.tests, rs) + msg(said) + backRow(x.ok ? btn('next', nl, 0, 1) : enterBtn('run', S.runTests, !!c, 1))),

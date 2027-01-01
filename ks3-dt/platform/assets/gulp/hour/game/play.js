@@ -34,7 +34,7 @@ function row(bs,h){return new Promise(function(res){$('row').innerHTML='';bs.for
 function next(t,h){return row([{t:t||'Next',v:1,g:1}],h);}
 function ask(ph,btn){return new Promise(function(res){$('row').innerHTML='';var i=document.createElement('input'),b=document.createElement('button');i.placeholder=ph;i.maxLength=14;b.className='g';b.textContent=btn;function go(){var v=i.value.trim().replace(/[<>]/g,'');if(!v){i.focus();return;}$('row').innerHTML='';help(null);res(v);}b.onclick=go;i.onkeydown=function(e){e.stopPropagation();if(e.key==='Enter')go();};$('row').append(i,b);i.focus();help(function(){return{el:i,t:'Type any name here. Then press Enter.'};});});}
 /* ---------- the clock: Pip turning purple ---------- */
-var CK=null;function clock(sec,t,onOut){CK={left:sec,all:sec,out:onOut||function(){if(S.abort)S.abort();}};$('clock').style.display='block';$('clock').firstChild.textContent=t||'Pip is turning purple';}
+var CK=null;function clock(sec,t,onOut){CK={left:sec,all:sec,out:onOut||function(){if(S.abort)S.abort();}};$('clock').style.display='block';CK.t=(t||'Seconds of air for Pip')+': ';$('clock').firstChild.textContent=CK.t+Math.ceil(sec);}
 function clockOff(){CK=null;$('clock').style.display='none';}
 /* ---------- the drawing on top: outlines, dots, speech ---------- */
 var over=null,say=null;function talk(who,s,ms){say={w:who,s:s,till:S.t+(ms||2200)/1000};}
@@ -75,6 +75,6 @@ function shoot(o){return new Promise(function(res){var fr=o.have||[],th=o.ths||[
 async function play(n,fps,set,times){for(var t=0;t<(times||1);t++)for(var i=0;i<n;i++){set(i,t);if($('film').children[i]){[].forEach.call($('film').children,function(d,j){d.className=j===i?'on':'';});}FX.step();await wait(1000/fps);}}
 function title(t,ms){$('card').textContent=t;$('card').style.display='flex';return wait(ms||1300).then(function(){$('card').style.display='none';});}
 var last=0;function frame(n){var raw=Math.min(.25,(n-last)/1000),dt=Math.min(.05,raw)*SP;last=n;if(!LIVE()){S.dt=0;if(HOST&&HOST.id()!==null){Clay.draw();requestAnimationFrame(frame);return;}dt=0;raw=0;}S.dt=dt;S.t+=dt;tickWaits(raw*1000*SP);if(performance.now()>helpT&&helpT){hide();helpT=0;}
- if(CK&&!CK.stop){var slow=$('tip').style.display==='block'?.3:1;CK.left-=dt*slow;var f=1-Math.max(0,CK.left)/CK.all;if(S.gulp)S.gulp.fade('Pip',f*.85);$('clock').querySelector('b').style.width=(100-f*100)+'%';if(CK.left<=0){var o=CK.out;CK.stop=1;if(o)o();}}
+ if(CK&&!CK.stop){var slow=$('tip').style.display==='block'?.3:1;CK.left-=dt*slow;$('clock').firstChild.textContent=CK.t+Math.max(0,Math.ceil(CK.left));var f=1-Math.max(0,CK.left)/CK.all;if(S.gulp)S.gulp.fade('Pip',f*.85);$('clock').querySelector('b').style.width=(100-f*100)+'%';if(CK.left<=0){var o=CK.out;CK.stop=1;if(o)o();}}
  if(act&&act.tick)act.tick(dt);Clay.draw();ox.setTransform(2,0,0,2,0,180);ox.clearRect(0,-90,W,H0+90);barX=1e9;if(over)over();var mw=barX<1e9?Math.max(300,barX-28):760;if(mw!==barW){barW=mw;$('job').style.maxWidth=mw+'px';}drawPose();if(pose||S.hint)aim();
  if(say){if(S.t>say.till)say=null;else{var w=say.w==='gulp'?[S.gulp.s.x-2.6,4.75]:say.w==='me'&&S.hero.pose?[S.hero.pose.x,S.hero.pose.y+2.75]:say.w;var z=PX(w[0],w[1]);bubble(say.s,z[0],Math.max(92,z[1]));}}requestAnimationFrame(frame);}

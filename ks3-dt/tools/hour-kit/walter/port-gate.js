@@ -58,7 +58,7 @@ const WANT = {
   'hour/game/plays.css': '000f20385fb65be9bd3fb536440ca1a5f7d1e0a845552917680d56dec6d72d80',
   'hour/game/plays.js': 'a2d473efdb1400912bf265db7fdb1c2e5148a049a3589e78e2752c7de014df20',
   'hour/game/ui.css': '0545cf62a2d49a4bccaac40b45c3b8bbc70fd48daf3c9f361d49b66bce91abf0',
-  'hour/game/ui.js': '198f6f3e5a0af669f9cef68b9d67197ebed4c2589272879050c147b44019ab98',
+  'hour/game/ui.js': 'ebe1e156e25a0eab8b61c162ac1b3a6bcbd63a4349b8ac0546c7a255b7959451',
   'hour/host.js': '32b37dbb3cc0d4153bf462ffe0cf3a85769b455d51cbec6987e17834de59e8a1',
   'hour/lesson.css': '4839d93cdd901db2fefedd2f004458353821b990789ebb57f696ec603af4cb35',
   'hour/lesson.js': '62d0333657d1e207eaa3716b7c50019255ffe6725b16b8cb9a2d594632d5866a',

@@ -30,7 +30,7 @@
     "clearance": "J2 · LESSON 3 OF 17",
     "headline": "Today your program asks a question and waits.",
     "lines": [
-     "You build one like this."
+     "A program that talks to you like this is called a chatbot. Today you build one."
     ],
     "demoTitle": "A chatbot, running",
     "demoStepMs": 1500,
@@ -72,7 +72,7 @@
      }
     ],
     "cta": "Start the film",
-    "help": "Words appear a few at a time. A small chatbot runs under the first line. Somebody typed every line it says. It keeps whatever you type as words, even a number. Read the card, then click Start the film. Nothing here is marked.",
+    "help": "The words on this card appear a few at a time. Lower down the card, a small chatbot is talking. You only watch this chatbot. You make your own later.\n1. Read the card.\n2. Click Start the film.\nNothing here is marked.",
     "demoAfterLine": 1,
     "job": "Read the card and watch the chatbot, then start the film.",
     "showMe": [
@@ -157,7 +157,7 @@
     },
     "errorWords": {
      "name": "Python does not know a box (a variable) with that name. Check that it is spelled the same as the box name further up.",
-     "type": "The + sign can only join words to words. Put the number inside speech marks.",
+     "type": "The + sign can only join words to words. Look for a number next to a + sign. Did you type the number yourself? Then put speech marks round it. Is the number kept in a box (a variable)? Then put the box name inside the brackets of str( ), like this: str(age).",
      "badinput": "Python could not read that line at all. Check that speech marks and brackets come in pairs. The line must start at the left, with no spaces in front.",
      "eof": "Something was opened on that line and never closed. Look for a bracket or a speech mark with no partner.",
      "unindent": "Every line in this program must start at the far left. Take out the spaces at the start of the line.",
@@ -354,7 +354,7 @@
     },
     "errorWords": {
      "name": "Python does not know a box (a variable) with that name. Check that it is spelled the same as the box name further up.",
-     "type": "The + sign can only join words to words. Put the number inside speech marks.",
+     "type": "The + sign can only join words to words. Look for a number next to a + sign. Did you type the number yourself? Then put speech marks round it. Is the number kept in a box (a variable)? Then put the box name inside the brackets of str( ), like this: str(age).",
      "badinput": "Python could not read that line. Check that every speech mark and bracket has a partner. Check the spaces at the start of the line.",
      "eof": "A bracket or speech mark on that line has no partner. Add the missing one.",
      "unindent": "Every line in this program must start at the far left. Take out the spaces at the start of the line.",
@@ -370,7 +370,7 @@
       "check": {
        "kind": "clean",
        "usesReplies": true,
-       "repliesSay": "Your bot did not print your answer. Keep only the input( ) line with gaps. Put the two wrong lines back on the left."
+       "repliesSay": "Your bot did not print your answer. Use the input( ) line that has gaps, not the one that is already filled in. Put the two wrong lines back on the left."
       },
       "goalLine": "Build a bot that asks your own question, then replies using the answer.",
       "brief": "Type one box name into both box gaps. Two lines are wrong. Leave them on the left.",
@@ -387,7 +387,7 @@
           "size": 8,
           "max": 16,
           "ph": "",
-          "label": "a name for the box the answer goes into"
+          "label": "a name for the box the answer goes into (one word, no spaces)"
          },
          {
           "key": "t3a_q",
@@ -429,11 +429,11 @@
       ],
       "matchedSay": "It works. You wrote the question and the reply yourself.",
       "notYetSay": "Your bot is not working yet. Read the console. If the bot asked nothing, add the input( ) line. If Python does not know a name, spell both box names the same.",
-      "runCheckedSay": "You wrote the question, so you choose the answer to type. Press Run my bot and read what your bot says.",
+      "runCheckedSay": "When you have filled every gap, click Run my bot and read what the bot says. You wrote some of the words, so this card cannot tell you what the bot will say.",
       "actions": [
        "Read all six lines on the left.",
        "Four of these lines make the bot work. Move those four into Your program.",
-       "Put the opening line first, then the question. Next comes the reply that uses the answer. The finished line goes last.",
+       "Put the greeting first: \"Bench bot, ready.\" Second is the input( ) line that has gaps in it. Third is the reply that starts \"Nice one.\" Last is the line that says \"That is me finished.\"",
        "Leave the **two mistakes** where they are.",
        "Type into every gap.",
        "Press **Run my bot**, then type your answer in the reply space that appears."
@@ -582,7 +582,7 @@
     },
     "errorWords": {
      "name": "Python does not know a box (a variable) with that name. Check that it is spelled the same as the box name further up.",
-     "type": "The + sign can only join words to words. Put the number inside speech marks.",
+     "type": "The + sign can only join words to words. Look for a number next to a + sign. Did you type the number yourself? Then put speech marks round it. Is the number kept in a box (a variable)? Then put the box name inside the brackets of str( ), like this: str(age).",
      "badinput": "Python could not read that line. Check that every speech mark and bracket has a partner. Check the spaces at the start of the line.",
      "eof": "A bracket or speech mark on that line has no partner. Add the missing one.",
      "unindent": "Every line in this program must start at the far left. Take out the spaces at the start of the line.",
@@ -595,7 +595,7 @@
      "QQTESTTWO"
     ],
     "stopLabel": "Running out of time? Click here to carry on with the rest of the lesson.",
-    "help": "Watch the film, then press Start writing. Type your program, or click a ready-made line and change its words. Do not type real names.\n\nPick easy questions, because another pupil will answer them. Press Run my bot and answer your bot's questions. If Python stops, read the console.",
+    "help": "1. Watch the film.\n2. Press Start writing.\n3. Think of easy questions, because another pupil will answer them.\n4. Type your program. Or click a ready-made line and change its words.\n5. Not sure how to begin? Click Write the shape for me. Then change the words inside the speech marks.\n6. Press Run my bot and answer your bot's questions.\n7. If Python stops, read the console.\nDo not type real names.",
     "builds": [
      {
       "id": "mybot",
@@ -699,7 +699,7 @@
     "title": "Your bot goes to someone else",
     "intro": "Their bot comes to you. Chat with it, then write two sentences.",
     "steps": [
-     "You see only their **call sign**."
+     "You do not see their name. You see a made-up one, like **Spanner 7**."
     ],
     "beginLabel": "Open the workshop door",
     "phaseCount": 4,
@@ -713,8 +713,8 @@
     "testLead": "Answer their bot honestly. When it finishes, the report button turns on.",
     "soloTestTitle": "Your own bot, from the other side",
     "soloTestLead": "Test your own bot as a stranger would. Then write the report you would like to get about your bot.",
-    "testDoneSay": "You have finished with their bot. Now tell them what you found.",
-    "testBrokeSay": "Their bot stopped early. That is a real find, and it is exactly what the report is for.",
+    "testDoneSay": "The bot has finished. Click Write the report and say what you found.",
+    "testBrokeSay": "The bot stopped early. The pupil who made it should know. Click Write the report. Then write what happened.",
     "relayBot": "bot",
     "relayYou": "tester",
     "reportLabel": "Write the report",
@@ -744,41 +744,41 @@
     "strandedSay": "Your partner may have left. Nothing is lost. Test your own bot, or leave the Swap.",
     "strandedSoloLabel": "Test my own bot instead",
     "soloKicker": "On your own",
-    "soloTitle": "You are testing your own bot.",
+    "soloTitle": "You are testing your own bot, because nobody is free to swap.",
     "soloLead": "Test your own bot as a stranger would. Then write the report you would like to get about your bot.",
     "soloGoLabel": "Take the tester's seat",
     "sealingSay": "Closing the Swap…",
     "sealKicker": "SWAP CLOSED",
     "sealTitle": "The Swap is finished.",
     "revealSay": "Your partner was **{names}**.",
-    "noReportSay": "Their report did not arrive before the Swap closed. Yours was sent, and they will see it.",
+    "noReportSay": "No report came back to you before the Swap closed. The report you wrote was sent.",
     "sealSay": "Your bot has now been used by somebody who did not build it. Real programs get tested in exactly that way.",
     "doneLabel": "Continue",
     "consoleLabels": {
      "title": "The console",
-     "idle": "Nothing has run yet. Their bot's lines appear here as it runs.",
-     "running": "Running their bot…",
-     "printedLead": "Their bot printed this:",
-     "nothingLead": "Their bot ran, and it printed nothing at all.",
+     "idle": "Nothing has run yet. What the bot says will show here.",
+     "running": "Running the bot…",
+     "printedLead": "The bot printed this:",
+     "nothingLead": "The bot ran, and it printed nothing at all.",
      "errorLead": "Python stopped, and this is exactly what it said:",
-     "offline": "Python did not load, so their bot cannot run. Nothing you wrote is lost."
+     "offline": "Python did not load, so the bot cannot run. Tell your teacher. Everything you wrote is still safe."
     },
     "chatLabels": {
      "title": "The conversation",
-     "idle": "Nothing has been said yet. Their bot speaks first, and then a reply space appears for your answer.",
+     "idle": "Nothing has been said yet. The bot speaks first. Then a space appears for you to type your answer.",
      "botWho": "The bot",
      "userWho": "You",
      "replyLabel": "Your reply",
      "sendLabel": "Send"
     },
     "errorWords": {
-     "name": "Their bot stopped. It uses a box name that was never made. Put that in your report.",
-     "type": "Their bot stopped. It joined a number onto words with a +. Put that in your report.",
-     "badinput": "Their bot stopped. Python could not read one line. Put that in your report.",
-     "eof": "Their bot stopped. A bracket or speech mark was never closed. Put that in your report.",
-     "unindent": "Their bot stopped. Some lines do not start at the far left. Put that in your report.",
-     "timelimit": "Their bot ran too long, so it was stopped. Part of it may repeat without stopping. Put that in your report.",
-     "other": "Their bot stopped on the line named above. Write what happened in your report."
+     "name": "The bot stopped. It uses a box (a variable) that was never made. Put that in your report.",
+     "type": "The bot stopped. It joined a number onto words with a +. Put that in your report.",
+     "badinput": "The bot stopped. Python could not read one line. Put that in your report.",
+     "eof": "The bot stopped. A bracket or speech mark was never closed. Put that in your report.",
+     "unindent": "The bot stopped. Some lines do not start at the far left. Put that in your report.",
+     "timelimit": "The bot ran too long, so it was stopped. Part of it may repeat without stopping. Put that in your report.",
+     "other": "The bot stopped. Python's message above gives the line number. Write what happened in your report."
     },
     "sendLabel": "Send",
     "words": {
@@ -851,12 +851,12 @@
      "leaveLine": "Right, you're away. Grand. Absolutely grand.",
      "exitMs": 1600
     },
-    "help": "Your bot goes to another pupil, and their bot comes to you. You see only a call sign, like Spanner 7.\n\nChat with their bot, then click Write the report. Write one sentence in each space and send it. Do not type real names, because your teacher reads every message.",
+    "help": "Your bot goes to another pupil, and their bot comes to you. You do not see their name. You see a made-up one, like Spanner 7.\n1. Chat with their bot.\n2. Click Write the report.\n3. Write one sentence in each space.\n4. Click Send my report.\nDo not type real names. Your teacher reads every message.",
     "leaveTitle": "Leave the Swap now?",
     "leaveAsk": "You have done {done} of the {all} parts. Leave now and you keep it all, but miss the Swap badge.",
     "leaveYes": "Leave the Swap",
     "ownBotSay": "You stopped waiting for a partner, so you are testing your own bot.",
-    "job": "Test somebody else’s bot, then write them a short report.",
+    "job": "Chat with the bot on your screen, then write a short report about it.",
     "showMe": [
      "Click Open the workshop door.",
      "Chat with the other pupil’s bot by typing your replies.",
@@ -910,7 +910,7 @@
     },
     "errorWords": {
      "name": "Python does not know a box (a variable) with that name. Check that it is spelled the same as the box name further up.",
-     "type": "The + sign can only join words to words. Put the number inside speech marks.",
+     "type": "The + sign can only join words to words. Look for a number next to a + sign. Did you type the number yourself? Then put speech marks round it. Is the number kept in a box (a variable)? Then put the box name inside the brackets of str( ), like this: str(age).",
      "badinput": "Python could not read that line at all. Check that speech marks and brackets come in pairs. The line must start at the left, with no spaces in front.",
      "eof": "Something was opened on that line and never closed. Look for a bracket or a speech mark with no partner.",
      "unindent": "Every line in this program must start at the far left. Take out the spaces at the start of the line.",
@@ -918,7 +918,7 @@
      "other": "Python stopped at the line named above. Check every bracket and speech mark on it."
     },
     "sendLabel": "Send",
-    "help": "There are three extra jobs. None is marked or saved. Pick one, or click Running out of time? at the bottom. A job left half done starts again next time.",
+    "help": "Every job here is extra. You get no points, and nothing is saved.\n1. Pick a job from the list.\n2. Move the lines you need into Your program. Fill in any gaps.\n3. Each job has one line that is a mistake. Do not move it into Your program.\n4. Click Run this program.\n5. To go on with the lesson, click the button at the bottom.",
     "builds": [
      {
       "id": "j2x3-fourth",
@@ -985,7 +985,7 @@
        }
       ],
       "matchedSay": "It works. Your bot asked a question and kept the answer. Then it replied using the answer. This time every word is your own.",
-      "runCheckedSay": "You chose your bot's words, so this card cannot check them. Press Run this program and read what your bot says.",
+      "runCheckedSay": "Fill every gap with your own words. Then press Run this program, answer your bot, and read what it says.",
       "example": {
        "lead": "Here is one way your bot could talk. Somebody else wrote these words:",
        "lines": [
@@ -1039,7 +1039,7 @@
       "title": "Job 3 — the neater way to join words",
       "whiff": "A shortcut real Python programmers use every day.",
       "goalLine": "Print one sentence twice: the way you know, then the neater way.",
-      "brief": "Here is a shorter way to put a box (a variable) inside a message. Put an f before the speech marks. Write the box name inside curly brackets { }. One of the four lines has no f, so leave it out. Build the other three.",
+      "brief": "Here is a shorter way to put a box (a variable) inside a message. The new line has an f just before the first speech mark. The box name sits inside curly brackets { }. One line has curly brackets but no f. Leave that line out. Build your program with the other three lines.",
       "lines": [
        {
         "t": "team = \"Down\""

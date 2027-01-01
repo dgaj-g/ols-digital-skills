@@ -59,7 +59,7 @@
     if (pend) { pend.cur = 1; if (B.join === 'or' && q.length) q[q.length - 1].push(pend); else q.push([pend]); }
     return '<div class="qq-sign qq-mine solid" id="qq-q">' + (q.length ? qH(q) : '<span class="qq-empty">' + esc(S.b.empty) + '</span>') + '</div>'; }
   function pb(arg, label, cls) { return '<button data-act="b" data-arg="' + arg + '" class="qq-pb' + (cls ? ' ' + cls : '') + '">' + esc(label) + '</button>'; }
-  function pal(B) { var ph = E.bPhase(B), k = B.cur, h = '<span class="qq-ask solid">' + esc(S.b.pick[ph]) + '</span>';
+  function pal(B, fire) { var ph = E.bPhase(B), k = B.cur, h = '<span class="qq-ask solid">' + esc(S.b.pick[fire && ph === 'done' ? 'fire' : ph]) + '</span>';
     if (ph === 'field') h += pb('not', S.b.not, 'qq-kw' + (k && k.not ? ' on' : '')) + E.ORDER.map(function (x) { return pb('f:' + x, S.f[x]); }).join('');
     else if (ph === 'op') h += E.FIELDS[k.f].ops.map(function (o) { return pb('op:' + o, S.b[OPK[o]], o === 'BETWEEN' ? 'qq-kw' : ''); }).join('');
     else if (ph === 'done') h += pb('and', S.b.plusAnd, 'qq-kw') + pb('or', S.b.plusOr, 'qq-kw');
@@ -69,14 +69,22 @@
     return '<div class="qq-tools">' + btn(act, label, 0, 1, null, !E.bReady(B)) + '<button data-act="b" data-arg="undo" class="ghost sm"' + (none ? ' disabled' : '') + '>' + esc(S.b.undo) + '</button><button data-act="b" data-arg="clear" class="ghost sm"' + (none ? ' disabled' : '') + '>' + esc(S.b.clear) + '</button></div>'; }
   function bDo(pack, a) { var p = String(a).split(':'); return E.bPack(E.bStep(E.bOpen(pack), p[0], p[1])); }
   /* what help rings next on the builder, aimed at target T in the order she has started */
+  /* the part she is about to start, said in the order's own words */
+  function fWhy(H, q, B, fk) { var k = [].concat.apply([], q)[E.size(B.q)]; return H.own || !H.fAge ? f(H.f, { f: S.f[fk] }) : fk === 'age' ? H.fAge : fk === 'camp' ? H.fCamp : f(k && k.not ? H.fNot : H.f, { v: S.v[k && k.f === fk ? k.v : ''] || S.f[fk] }); }
+  function own(t) { var o = {}, k; for (k in S.bh) o[k] = S.bh[k]; o.f = t || S.bh.fOwn; o.v = o.vCamp = S.bh.vOwn; o.own = 1; return o; }
+  function kTxt(k) { return (k.not ? S.b.not + ' ' : '') + S.f[k.f] + ' ' + (k.op === 'BETWEEN' ? S.b.btw + ' ' + k.v + ' ' + S.b.to + ' ' + k.v2 : k.op + ' ' + vL(k.f, k.v)); }
+  /* the part of a query that decided it for this ticket: what matched, or the first part that did not */
+  function whyQ(q, tk) { var miss = q.filter(function (r) { return !r.some(function (k) { return E.match(k, tk); }); })[0];
+    return miss ? miss.map(kTxt).join(' ' + S.b.or + ' ') : q.map(function (r) { return kTxt(r.filter(function (k) { return E.match(k, tk); })[0]); }).join(' ' + S.b.and + ' '); }
+  function ruleQ(q) { var L = S.dry.rule, or = q.some(function (r) { return r.length > 1; }); return or && q.length > 1 ? L.br : [].concat.apply([], q).some(function (k) { return k.not; }) ? L.not : or ? L.or : q.length > 1 ? L.and : ''; }
   function guideTo(B, T, act, label, whyRun, H, X) { var n = E.bNext(B, E.bAim(B, T), PP), p = n.split(':'), l, why; H = H || S.bh;
     if (n === 'run') return { n: n, spot: sel(act), help: [clickB(label), whyRun || H.run] };
     if (n === 'undo') { l = S.b.undo; why = H.undo; }
     else if (n === 'and' || n === 'or') { l = n === 'and' ? S.b.plusAnd : S.b.plusOr; why = H[n]; }
     else if (n === 'not') { l = S.b.not; why = H.not; }
-    else if (p[0] === 'f') { l = S.f[p[1]]; why = f(H.f, { f: l }); }
+    else if (p[0] === 'f') { l = S.f[p[1]]; why = fWhy(H, E.bAim(B, T), B, p[1]); }
     else if (p[0] === 'op') { l = S.b[OPK[p[1]]]; why = H[OPK[p[1]]]; }
-    else { l = vL(B.cur.f, B.cur.f === 'age' ? p[1] : p[1]); why = E.bPhase(B) === 'v2' ? H.v2 : f(H.v, { v: l, m: X ? X.m : '', n: X ? X.n : '' }); }
+    else { l = vL(B.cur.f, B.cur.f === 'age' ? p[1] : p[1]); why = E.bPhase(B) === 'v2' ? H.v2 : f(B.cur.f === 'camp' && H.vCamp || H.v, { v: l, m: X ? X.m : '', n: X ? X.n : '' }); }
     return { n: n, spot: sel('b', n), help: [clickB(l), why] }; }
 
   /* ---------- shared bits ---------- */
@@ -126,7 +134,7 @@
     };
     function fld(cls) { return field(function (p) { return { c: (has(G.got, p.id) ? 'me' : '') + (ph !== 'ready' && hands.indexOf(p.id) > -1 && hands.indexOf(p.id) < c ? ' co' : '') + (G.bad === p.id ? ' bad' : ''), a: ph === 'play' ? 'hit' : null }; }, cls); }
     if (ph === 'ready') return { chip: 0, job: f(T.job.ready, D), help: fl(T.help.ready), state: 'ready', spot: sel('start'), spotTag: S.tagPress,
-      stage: two(fld('dim'), kick(T.kick) + say(f(T.say, D)) + row(btn('start', S.start, 0, 1))), acts: acts, auto: function () { return [sel('start')]; } };
+      stage: two(fld('dim'), kick(T.kick) + say(T.say) + say(f(T.say2, D)) + keyLine() + row(btn('start', S.start, 0, 1))), acts: acts, auto: function () { return [sel('start')]; } };
     if (ph === 'play') {
       clock('hook' + G.play, function (dt) { G.t += dt / 1000; var k = E.hookCo(G.t, day); setBar('qq-clk', H.secs - G.t, H.secs); setTxt('qq-left', left(G.t));
         if (k !== RT.c) { RT.c = k; hands.slice(0, k).forEach(function (id) { var e = $('qq-t' + id); if (e) e.classList.add('co'); }); setTxt('qq-co', f(T.co, { n: k })); }
@@ -147,7 +155,7 @@
 
   SCREENS.about = function () { var T = S.about;
     return { chip: 0, job: T.job, help: T.help, state: 'about', spot: sel('next'), spotTag: S.tagPress,
-      stage: '<div class="qq-about">' + kick(T.kick) + big(T.big) + say(T.say) + row(btn('next', T.btn, 0, 1)) + '</div>',
+      stage: '<div class="qq-about">' + kick(T.kick) + big(T.big) + say(f(T.say, { n: E.N })) + say(T.say2) + row(btn('next', T.btn, 0, 1)) + '</div>',
       acts: { next: function () { go('mega'); Shell.firstDone(); } }, auto: function () { return [sel('next')]; } }; };
 
   /* ---------- MEGAPHONE (and Crack his query, Fix it, Spotlight): build the query before the clock runs out ---------- */
@@ -192,7 +200,7 @@
     txt = o.mode === 'crack' ? f(T.order, { n: O.n }) : o.mode === 'spot' ? T.order : f(S.race.orders[O.k], KZ ? kzFills(O) : fills(O));
     top = band('<p class="say qq-order' + (KZ ? ' qq-kz' : '') + '">' + esc(txt) + '</p>' + (KZ ? lab(f(S.mega.need, { n: O.n }), 'qq-need') : '') + lab(f(S.race.order, { i: G.i + 1, n: n }), 'qq-n') + lab(f(S.race.won, { w: won }), 'qq-me') + (HANDS ? lab(f(S.race.co, { c: E.raceCo(O, G.t), m: O.n }), 'qq-co', 'qq-co') : '') + (ph === 'play' ? bar('qq-clk', FAST ? 'tick' : null) : ''), o);
     if (ph === 'play') {
-      g = guideTo(B, O.q, 'run', S.b.run); fmask = G.fb ? E.mask(E.qParse(G.fb.q)) : null;
+      g = guideTo(B, O.q, 'run', S.b.run, 0, T.f ? own(T.f) : 0); fmask = G.fb ? E.mask(E.qParse(G.fb.q)) : null;
       h = field(function (p) { var want = has(O.want, p.id), c = '';
         if (fmask) c = fmask[p.id] ? (want ? 'lit' : 'extra') : (want ? 'miss' : '');
         if (HANDS && O.hands.indexOf(p.id) < E.raceCo(O, G.t) && want) c += ' co';
@@ -202,9 +210,9 @@
       clock(o.scr + 'p' + G.play + '.' + G.i, function (dt) { var k; G.t += dt / 1000; setBar('qq-clk', O.secs - G.t, O.secs);
         if (HANDS) { k = E.raceCo(O, G.t); if (k !== RT.c) { RT.c = k; O.hands.slice(0, k).forEach(function (id) { var e = $('qq-t' + id); if (e) e.classList.add('co'); }); setTxt('qq-co', f(S.race.co, { c: k, m: O.n })); } }
         if (G.t >= O.secs) { lost(); redraw(); } });
-      return { chip: o.chip, job: KZ ? T.job.kz : T.job.play, help: !KZ ? g.help : g.n === 'v:' + O.f[O.hide] ? [g.help[0], f(S.mega.help.kz, { n: O.n })] : g.help.concat(S.mega.help.kzOther),   /* the lost-word reason belongs only to the lost word */
+      return { chip: o.chip, job: KZ ? f(T.job.kz, { n: O.n }) : T.job.play, help: !KZ ? g.help : g.n === 'v:' + O.f[O.hide] ? [g.help[0], f(S.mega.help.kz[0], { n: O.n })] : g.help.concat(f(S.mega.help.kzOther, { n: O.n })),   /* the lost-word reason belongs only to the lost word */
         state: 'play' + G.i + '.' + g.n + (G.fb ? 'f' : ''), spot: g.spot, spotTag: tagOf(g),
-        stage: top + two(h, bBoard(B) + (G.fb ? say(f(S.race.fb[G.fb.k], { x: G.fb.x, m: G.fb.m }), 'new qq-fb') + (R.pen ? lab(f(T.pen, { n: R.pen }), 'qq-pen') : '') : '') + pal(B) + tools(B, 'run', S.b.run)),
+        stage: top + two(h, bBoard(B) + (G.fb ? say(f(S.race.fb[o.mode === 'spot' && G.fb.m ? (G.fb.x ? 'star' : 'starNone') : G.fb.k], { x: G.fb.x, m: G.fb.m }), 'new qq-fb') + (R.pen ? lab(f(T.pen, { n: R.pen }), 'qq-pen') : '') : '') + pal(B) + tools(B, 'run', S.b.run)),
         acts: acts, after: function () { setBar('qq-clk', O.secs - G.t, O.secs); }, auto: function () { return [g.spot]; } };
     }
     hold(o.scr + 'h' + G.play + '.' + G.i, ph === 'lit' ? 1.7 : 2.8, nextOrder);
@@ -251,15 +259,15 @@
     R = round(); gold = R.cs.some(function (k) { return k.gold; }); kind = R.cs.length > 1 ? (gold ? 'Storm' : 'StormB') : gold ? 'Gold' : '';
     if (ph === 'set') {
       fix = E.dryFix(R.cs, G.tk); df = fix ? E.diff(fix, G.tk) : [];
-      if (df.length) { l = vL(df[0], fix[df[0]]); g = { n: df[0] + fix[df[0]], spot: sel('set', df[0] + ':' + fix[df[0]]), help: [f(T.help['set' + kind][0], { b: l }), T.help['set' + kind][1]].concat(df.length > 1 ? [f(T.help.twoSet, { n: df.length })] : []) }; }
+      if (df.length) { l = vL(df[0], fix[df[0]]); g = { n: df[0] + fix[df[0]], spot: sel('set', df[0] + ':' + fix[df[0]]), help: [f(T.help['set' + kind][0], { b: l }), T.help['set' + kind][1]].slice(0, df.length > 1 && R.cs.length < 2 ? 1 : 2).concat(df.length > 1 ? [f(T.help.twoSet, { n: df.length })] : []) }; }
       else g = { n: 'fire', spot: sel('fire'), help: T.help['fire' + kind] };
       clock(o.scr + 's' + G.play + '.' + G.i, function (dt) { G.t += dt / 1000; setBar('qq-clk', R.secs - G.t, R.secs); if (G.t >= R.secs) { fire(); redraw(); } });
       return { chip: o.chip, job: T.job[kind === 'Storm' ? 'storm' : kind === 'StormB' ? 'stormB' : gold ? 'gold' : 'play'], help: g.help, state: 'set' + G.i + '.' + g.n, spot: g.spot, spotTag: tagOf(g),
-        stage: status(1) + '<div class="qq-dry">' + cannons(R) + mine(1) + '<div class="qq-firec">' + btn('fire', T.fire, 0, 1) + '</div></div>',
+        stage: status(1) + '<div class="qq-dry">' + cannons(R) + mine(1) + '<div class="qq-firec">' + (R.cs.length < 2 && ruleQ(R.cs[0].q) ? lab(ruleQ(R.cs[0].q), 'qq-rule') : '') + btn('fire', T.fire, 0, 1) + '</div></div>',
         acts: acts, after: function () { setBar('qq-clk', R.secs - G.t, R.secs); }, auto: function () { return [g.spot]; } };
     }
-    hold(o.scr + 'r' + G.play + '.' + G.i, G.last.ok ? 1.5 : 2.4, after);
-    l = R.cs.length > 1 ? (G.last.ok ? (R.cs.some(function (k) { return k.gold; }) ? T.res.both : T.res.bothB) : T.res.one) : gold ? (G.last.ok ? T.res.got : T.res.lostp) : (G.last.ok ? T.res.dry : T.res.wet);
+    hold(o.scr + 'r' + G.play + '.' + G.i, G.last.ok ? 2.2 : 3.6, after);
+    l = R.cs.length > 1 ? (G.last.ok ? (R.cs.some(function (k) { return k.gold; }) ? T.res.both : T.res.bothB) : R.cs.map(function (k, i) { return !!k.gold === !!G.last.hits[i] ? '' : f(k.gold ? T.res.lostp : T.res.wet, { p: whyQ(k.q, G.tk) }); }).filter(Boolean)[0]) : f(gold ? (G.last.ok ? T.res.got : T.res.lostp) : (G.last.ok ? T.res.dry : T.res.wet), { p: whyQ(R.cs[0].q, G.tk) });
     return { chip: o.chip, job: S.g.job.hold, help: T.help['res' + (R.cs.length > 1 ? 'Storm' : kind)], state: 'res' + G.i + (G.last.ok ? 'y' : 'n'), spot: '#qq-say', spotTag: S.tagLook,
       stage: status(0) + '<div class="qq-dry">' + cannons(R, G.last.hits) + mine(0, (G.last.ok ? 'safe' : 'sad') + (R.cs.some(function (k, i) { return !k.gold && G.last.hits[i]; }) ? ' wet' : '') + (R.cs.some(function (k, i) { return k.gold && G.last.hits[i]; }) ? ' prize' : '')) + '<div class="qq-firec"><p class="say new ' + (G.last.ok ? 'qq-ok' : 'qq-no') + '" id="qq-say">' + esc(l) + '</p>' + (G.last.ok ? lab(f(S.g.plus, { s: G.last.pts }), 'qq-plus') : '') + holdBar() + '</div></div>',
       acts: acts, auto: function () { return [sel('tick')]; } };
@@ -492,10 +500,10 @@
       return { chip: 5, job: T.job.hold, help: T.help.hold, state: 'back' + G.i, spot: '#qq-say', spotTag: S.tagLook, cls: 'qq-fightw',
         stage: top + two(crews(m), board(R.coQ, 'show') + '<p class="say new qq-no" id="qq-say">' + esc(f(T.back, { a: o.hit, b: o.own })) + '</p>' + row(lab(f(S.g.plus, { s: Math.max(0, R.coNet) }), 'qq-plus qq-plusco')) + holdBar()),
         acts: acts, auto: function () { return [sel('tick')]; } }; }
-    gd = guideTo(B, R.best, 'fire', T.fireBtn, T.help.run);
+    gd = guideTo(B, R.best, 'fire', T.fireBtn, T.help.run, own());
     clock('x-fight' + G.play + '.' + G.i, function (dt) { G.t += dt / 1000; setBar('qq-clk', SEC - G.t, SEC); if (G.t >= SEC) { shoot(); redraw(); } });
     return { chip: 5, job: T.job.play, help: [T.help.aim].concat(gd.help), state: 'build' + G.i + '.' + gd.n, spot: gd.spot, spotTag: tagOf(gd), cls: 'qq-fightw',
-      stage: top + two(crews(null), bBoard(B) + pal(B) + tools(B, 'fire', T.fireBtn)), acts: acts, after: function () { setBar('qq-clk', SEC - G.t, SEC); }, auto: function () { return [gd.spot]; } };
+      stage: top + two(crews(null), bBoard(B) + pal(B, 1) + tools(B, 'fire', T.fireBtn)), acts: acts, after: function () { setBar('qq-clk', SEC - G.t, SEC); }, auto: function () { return [gd.spot]; } };
   };
 
   /* ---------- Bullseye: light an exact number of tickets she cannot see; three shots, Cormac shoots too ---------- */
@@ -533,10 +541,10 @@
       return { chip: 5, job: T.job.hold, help: T.help.hold, state: 'res' + G.i + (hit ? 'h' : G.miss == null ? 'n' : 'm'), spot: '#qq-nl', spotTag: S.tagLook, cls: 'qq-bullw',
         stage: top + two(facts() + line(1), big(hit ? f(T.hit, { n: R.n }) : G.miss == null ? T.none : f(T.near, { a: G.lit }), 'new ' + (hit ? 'qq-ok' : 'qq-no')) + say(f(T.coLit, { b: R.co }), 'new') + row(lab(f(S.g.plus, { s: G.pm || 0 }), 'qq-plus') + lab(f(S.g.plus, { s: E.bullPts(R.coMiss) }), 'qq-plus qq-plusco')) + holdBar()),
         acts: acts, after: place, auto: function () { return [sel('tick')]; } }; }
-    gd = guideTo(B, R.q, 'fire', T.fireBtn, T.help.run);
+    gd = guideTo(B, R.q, 'fire', T.fireBtn, T.help.run, own());
     clock('x-bull' + G.play + '.' + G.i, function (dt) { G.t += dt / 1000; setBar('qq-clk', SEC - G.t, SEC); if (G.t >= SEC) { timeUp(); redraw(); } });
     return { chip: 5, job: f(T.job.play, { n: R.n }), help: [f(T.help.aim, { n: R.n })].concat(gd.help), state: 'build' + G.i + '.' + G.shot + '.' + gd.n + (G.fb ? G.fb.k.charAt(0) : ''), spot: gd.spot, spotTag: tagOf(gd), cls: 'qq-bullw',
-      stage: top + two(facts() + line(0), bBoard(B) + pal(B) + tools(B, 'fire', T.fireBtn) + (G.fb ? '<p class="say new qq-no" id="qq-say">' + esc(f(T[G.fb.k], { n: G.fb.n })) + '</p>' : '')),
+      stage: top + two(facts() + line(0), bBoard(B) + pal(B, 1) + tools(B, 'fire', T.fireBtn) + (G.fb ? '<p class="say new qq-no" id="qq-say">' + esc(f(T[G.fb.k], { n: G.fb.n })) + '</p>' : '')),
       acts: acts, after: function () { place(); setBar('qq-clk', SEC - G.t, SEC); }, auto: function () { return [gd.spot]; } };
   };
 

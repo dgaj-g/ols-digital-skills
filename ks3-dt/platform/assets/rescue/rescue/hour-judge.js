@@ -277,7 +277,7 @@
       if (c.raw === '') return bad('The gap is empty. Put a name in the brackets.');
       if (q != null && /^\w+$/.test(q)) {
         if (st.calls.length >= 3) return bad('Your code already has 3 calls. Press Run my code.');
-        return good('"' + q + '" will go into the gap of rescue.', { st: next({ mode: 'direct', n: st.n + 1, calls: st.calls.concat([q]) }), ready: true });
+        return good('"' + q + '" will go into the gap of rescue. ' + (st.calls.length >= 2 ? 'Now press Run my code.' : 'Now add a rescue line for the next name.'), { st: next({ mode: 'direct', n: st.n + 1, calls: st.calls.concat([q]) }), ready: true });
       }
       hit = null; for (i = 0; i < gang.length; i++) if (gang[i].toLowerCase() === c.raw.toLowerCase()) hit = gang[i];
       if (hit) return bad(hit + ' is a word, so it needs speech marks round it.');

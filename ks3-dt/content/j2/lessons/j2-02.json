@@ -30,8 +30,8 @@
     "clearance": "J2 · LESSON 2 OF 17",
     "headline": "Same job. Different language.",
     "lines": [
-     "Today you work at a translation bureau: Scratch in, Python out.",
-     "Python does the same jobs, but you type it."
+     "Today you work at a translation office. Your job is to change Scratch blocks into lines of Python.",
+     "Python is a language for writing programs. It does the same jobs as Scratch, but you type it."
     ],
     "cta": "Start the film",
     "help": "Wait for the card to finish typing, then click the button at the bottom. Your teacher may read it with the class. Nothing here is marked.",
@@ -69,7 +69,7 @@
       "label": "Reading a whole program"
      }
     ],
-    "help": "Click play to start the film. Under the film are four part buttons. Click one to jump to that part. The cards after the film show everything again. You do not need to come back to it. Nothing here is marked.",
+    "help": "Click play to start the film. Under the film are four buttons, one for each part of the film. Click a button to jump to that part. You do not need to remember it all. The next screen shows the blocks again and says what each one does. Nothing here is marked.",
     "job": "Watch the film about blocks and Python.",
     "showMe": [
      "Click play, or click a button under the film.",
@@ -91,7 +91,7 @@
    "config": {
     "kicker": "Badge 1 — the matching desk",
     "title": "Six blocks, six lines of Python",
-    "intro": "Match each block to the Python line doing the same job.",
+    "intro": "Six Scratch blocks and six Python lines do the same six jobs. Match them up.",
     "steps": [
      "Click a block, then a Python line."
     ],
@@ -395,7 +395,7 @@
           "key": "start",
           "slot": "____",
           "label": "Type the number that has to go in the box to start with.",
-          "ph": "0",
+          "ph": "?",
           "size": 4,
           "max": 4
          }
@@ -414,7 +414,7 @@
       "title": "Two counters",
       "whiff": "Use two variables at once, and print them in the right order.",
       "goalLine": "**Two counters.** This program keeps two variables at the same time. It prints what is in both of them.",
-      "brief": "The stars start at 0 and go up by 1 each time. The score does not go up like that. One line sets score to its number straight away. Read The target below. The stars line prints first. The score line prints second. Put your print lines in that order.",
+      "brief": "This program has two boxes (variables), called stars and score. The stars box starts at 0. Each line that adds to stars adds 1. The score box is different. One line puts its number straight into the box. Read The target below. It shows the stars first and the score second. Put your two print lines in that order.",
       "target": [
        "Stars: 2",
        "Score: 4"
@@ -482,7 +482,7 @@
       ]
      }
     ],
-    "help": "Extra jobs carry no points. Click a job, build it, then click Run my program. When your teacher calls time, click \"Nearly time up? Click here to finish the rest of the lesson.\"",
+    "help": "Extra jobs are not worth any points. Click a job. Start with the lines that give each box (variable) its first number. Then add the lines that change a box. The print lines go last. Then click Run my program. When your teacher says time is nearly up, click the \"Nearly time up?\" button.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
     "job": "Try an extra job if you have time. You do not have to.",
@@ -517,11 +517,11 @@
       "text": "You build a chatbot. It asks a question and uses the answer."
      }
     ],
-    "help": "Two cards to read, then the last two screens. Nothing here is marked. Click Continue at the bottom of each card.",
+    "help": "There are two cards to read here. Click Start to see the first one. Read it, then click the button at the bottom of the card. Do the same with the second card. Nothing here is marked.",
     "job": "Read two cards about what you did today.",
     "showMe": [
      "Click Start, then read the card.",
-     "Click Done to go on."
+     "Click the button at the bottom of each card."
     ]
    }
   },

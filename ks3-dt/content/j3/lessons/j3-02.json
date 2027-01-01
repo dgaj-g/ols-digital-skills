@@ -28,13 +28,13 @@
    "minutes": 5,
    "config": {
     "clearance": "J3 · LESSON 2 OF 17",
-    "headline": "Every day on a film set starts with one sheet of paper.",
+    "headline": "Tonight your film is shown for the first time, at a theatre called THE HARBOUR LIGHT.",
     "lines": [
-     "Today you write Python that prints it.",
-     "No Python is needed to start."
+     "Your team needs a call sheet. It is one page with the theatre's name, the time the doors open and the money made from selling seats.",
+     "Today you write code that puts the call sheet on the screen. The code is in Python, a coding language. In Python this is called printing. You do not need to know any Python yet."
     ],
     "cta": "Start the film",
-    "help": "Read the words as they appear, then click Start the film. Today you print a call sheet, the one page a film crew works from. Nothing here is marked.",
+    "help": "Read the words as they appear, then click Start the film. Nothing here is marked.",
     "job": "Read today’s call sheet, then click Start the film.",
     "showMe": [
      "Read the words as they appear.",
@@ -91,7 +91,7 @@
    "config": {
     "kicker": "Badge 1 — the top of the call sheet",
     "title": "Make the console say it",
-    "intro": "Match The target exactly.",
+    "intro": "The console is the box that shows what your program prints. Make it show exactly what The target shows.",
     "steps": [
      "Fill Your program, then click Run my program.",
      "NOT YET? Compare the console with The target."
@@ -137,7 +137,7 @@
      {
       "id": "j3b-title",
       "tab": "1 · Title",
-      "goalLine": "**Build 1.** Print the theatre's name at the top of the call sheet.",
+      "goalLine": "**Build 1.** Print the theatre's name, THE HARBOUR LIGHT, at the top of the call sheet.",
       "brief": "print( ) is the Python word for putting something on the console. Words inside its brackets and speech marks come out exactly as you typed them.",
       "target": [
        "THE HARBOUR LIGHT"
@@ -195,7 +195,7 @@
     "help": "Drag the lines you want into Your program, and type into any gap. Then click Run my program. The console must print exactly what The target shows. If Python stops, you see Python's own words and a plain-English explanation. You can run as many times as you like.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
-    "job": "Build two programs. Each must print exactly what the call sheet asks for.",
+    "job": "Build two short programs. Each must print exactly what The target shows.",
     "showMe": [
      "Click Open the call sheet.",
      "Drag the lines you need into Your program.",
@@ -299,7 +299,7 @@
       ],
       "job": "Build 3: put the theatre's name in a box (a variable). Use the box twice.",
       "showMe": [
-       "Drag the lines into Your program, in order.",
+       "Drag only the lines you need into Your program. Put them in order.",
        "Type in any gap.",
        "Click Run my program."
       ],
@@ -357,7 +357,7 @@
       ],
       "job": "Build 4: make Python work out how much money the seats bring in.",
       "showMe": [
-       "Drag the lines into Your program, in order.",
+       "Drag only the lines you need into Your program. Put them in order.",
        "Type in any gap.",
        "Click Run my program."
       ],
@@ -368,13 +368,13 @@
       ]
      }
     ],
-    "help": "Drag the lines into the order you want, and type into any gap. Then click Run my program. The console must print exactly what The target shows. A line with = makes a box with a name on it (a variable). A line with print( ) puts something on the console. If Python stops, you see Python's own words and a plain-English explanation. You can run as many times as you like.",
+    "help": "Drag only the lines you need, and put them in order. Some lines are wrong, so leave them where they are. Type into each gap. Then click Run my program. The console must print exactly what The target shows. A line with = makes a box with a name on it (a variable). A line with print( ) puts something on the console. A mistake can make Python stop. Then you see the message Python wrote and a plain-English explanation. You can run your program as many times as you like.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
-    "job": "Build two more programs, keeping the theatre name in a variable.",
+    "job": "Build two more programs. This time you keep words and numbers in named boxes, called variables.",
     "showMe": [
      "Click Open the call sheet.",
-     "Drag the lines into Your program, in order.",
+     "Drag only the lines you need into Your program. Put them in order.",
      "Type in any gap, then click Run my program."
     ]
    }
@@ -388,7 +388,7 @@
     "extrasMode": true,
     "kicker": "Optional — the encore sheet",
     "title": "The encore sheet",
-    "intro": "These jobs are extra and carry no points. Stop when your teacher calls time. Leaving a job starts it again next time.",
+    "intro": "These jobs are extra and give you no points. Stop when your teacher tells you to. If you leave a job before it is finished, you start it from the beginning next time.",
     "reviewIntro": "You have finished this lesson — these jobs stay open any time.",
     "finishLabel": "Nearly time up? Click here to finish the rest of the lesson.",
     "backLabel": "Back to the encore sheet",
@@ -466,7 +466,7 @@
       ],
       "job": "Pick a price and a number of seats that bring in 300 pounds.",
       "showMe": [
-       "Drag the lines into Your program, in order.",
+       "Drag the lines into Your program. Put them in order.",
        "Type your own price and seats in the gaps.",
        "Click Run my program."
       ],
@@ -509,8 +509,8 @@
       ],
       "job": "Print the money before and after the price goes up.",
       "showMe": [
-       "Drag the lines into Your program, in order.",
-       "There is nothing to type. Put the lines in order.",
+       "Drag only the lines you need into Your program. Put them in order.",
+       "One line is wrong. Leave it where it is.",
        "Click Run my program."
       ],
       "doneJob": "It works. Click Back to the encore sheet.",
@@ -556,8 +556,8 @@
       ],
       "job": "Print all three call sheet lines with one program.",
       "showMe": [
-       "Drag the lines into Your program, in order.",
-       "There is nothing to type. Put the lines in order.",
+       "Drag only the lines you need into Your program. Put them in order.",
+       "Some lines are wrong. Leave them where they are.",
        "Click Run my program."
       ],
       "doneJob": "It works. Click Back to the encore sheet.",
@@ -605,7 +605,7 @@
      {
       "icon": "🎵",
       "title": "Next lesson: more than one thing in a box",
-      "text": "You build a playlist engine. A playlist holds many values, in order."
+      "text": "You will write a program that keeps a list of songs. One box with a name on it (a variable) can hold the whole list, in order."
      }
     ],
     "help": "Two cards to read, then the last two screens. Nothing here is marked. Click Continue at the bottom of each card.",
@@ -658,7 +658,7 @@
     "statements": [
      "I can print exactly the words I want.",
      "I can reuse a value stored in a variable.",
-     "I can use the console to explain what happened."
+     "I can read the console to work out what went wrong."
     ],
     "difficulty": true,
     "comment": true,

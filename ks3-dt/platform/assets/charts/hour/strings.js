@@ -98,7 +98,7 @@
           why: 'Five weeks are left out. Sales rose in those weeks.',
           hint: 'Count the weeks in the table. Then count them on the chart.',
           fairSay: 'Now all eight weeks show. Sales rose until Week 6.' },
-        { id: 'fair', head: 'Ivy Rain drew three times the crowd of The Larks', kind: 'bar', table: 'People in the crowd', side: 'People in the crowd', vals: [['The Larks', 350], ['Ivy Rain', 1050]], start: 0, fair: 1, trick: -1,
+        { id: 'fair', head: 'Three times as many people watched Ivy Rain as The Larks', kind: 'bar', table: 'People in the crowd', side: 'People in the crowd', vals: [['The Larks', 350], ['Ivy Rain', 1050]], start: 0, fair: 1, trick: -1,
           why: 'The scale starts at 0. The bars and numbers are labelled.',
           hint: 'Check the scale, the labels and the numbers. Is anything wrong?' },
         { id: 'shape', head: 'T-shirt sales have exploded!', kind: 'circles', table: 'T-shirts sold', side: 'T-shirts sold', vals: [['Last year', 200], ['This year', 400]], start: 0, fair: 0, trick: 2,
@@ -130,9 +130,9 @@
 
     /* ---------- Part 2: make it lie ---------- */
     lieA: {
-      looks: 'This year\'s bar looks {x} times as tall.', really: 'Really it is {x} times as big.',
-      job: 'Drag the slider until this year\'s bar looks twice as tall. Then click Check.',
-      help: ['Drag the slider under the chart.', 'Watch the line that says how tall it looks.', 'Stop at 2 times or more. Click Check.'],
+      looks: 'This year\'s bar looks {x} times as tall as last year\'s.', really: 'The real numbers are 250 and 300. That is only {x} times as many cars.',
+      job: 'Your turn: drag until this year\'s bar looks twice as tall. Click Check.',
+      help: ['Drag right. The bottom of the scale moves up.', 'One bar starts to look much taller.', 'Stop at 2 times or more. Click Check.'],
       no: 'Not yet. The bar looks only {x} times as tall.',
       ok: 'That is the trick. The numbers are true, but the picture lies.',
       jobOk: 'Read the line under the chart. Then click Next.', helpOk: ['Read the line under the chart.', 'Click Next.']
@@ -156,7 +156,7 @@
     which: {
       count: 'Table {i} of 4', lab: 'Which chart fits this best?',
       job: 'Choose the chart that fits this table best.',
-      jobNext: 'Click {b}.',
+      jobNext: 'Click {b}.', jobBad: 'You chose {t}. Choose a different chart. Then click {b}.',
       help: ['Bar: separate things.', 'Line: change over time.', 'Pie: parts of one whole.'],
       helpNext: ['You can still change your choice.', 'Click {b}.'],
       nextTable: 'Next table', checkAll: 'Check all four', backTable: 'Table before',
@@ -190,7 +190,7 @@
       helpSend: ['Look at your chart once more.', 'Click Send to four readers.'],
       repKicker: 'What the four readers said',
       readers: ['A parent', 'A stall holder', 'A neighbour', 'A ticket holder'],
-      clear: 'Clear to me.', later: 'Still reading',
+      clear: 'Clear to me.', later: 'Waiting for your next chart',
       says: {
         pie: 'I cannot see how the crowd changed through the day.',
         scale: 'The scale starts at {n}, so the changes look too big.',
@@ -221,7 +221,7 @@
         { id: 'spot', t: 'Spot it fast', d: 'Fair or not fair? Judge charts for 90 seconds.' },
         { id: 'fix', t: 'Fix the chart', d: 'Three charts that trick people. Put each one right.' },
         { id: 'pie', t: 'Pie trouble', d: 'A pie chart that adds up to too much.' },
-        { id: 'stretch', t: 'Stretch it', d: 'Make one line look steep, then flat.' },
+        { id: 'stretch', t: 'Stretch it', d: 'Change the shape of a chart. Make its line look steep, then flat.' },
         { id: 'read', t: 'Read the scale', d: 'Work out how big the gap really is.' },
         { id: 'own', t: 'Your own chart', d: 'Type your own numbers. Draw a fair chart.' },
         { id: 'trick', t: 'Name the trick', d: 'Six more charts. Say what is wrong with each one.' },
@@ -232,10 +232,10 @@
       jobEnd: 'Go again or go back to the list.', helpEnd: ['Click Go again for another try.', 'Or click Back to the list.']
     },
     spot: {
-      say0: 'A chart is fair when its scale starts at 0 and shows numbers.',
+      say0: 'In this game, check two things. Fair: the scale starts at 0 and shows numbers. Not fair: anything else.',
       rule0: 'A wrong answer costs 3 seconds.',
       go: 'Start the 90 seconds',
-      job0: 'Click Start the 90 seconds.', help0: ['Read the two lines.', 'Click Start the 90 seconds.'],
+      job0: 'Click Start the 90 seconds.', help0: ['Read the box.', 'Click Start the 90 seconds.'],
       job1: 'Fair or not fair? Click your answer.', help1: ['Look at the bottom of the scale.', 'From 0 with numbers: Fair.', 'Anything else: Not fair.'],
       score: 'Charts right so far: {n}', left: '{s} seconds left',
       end: 'Time is up. Charts you judged right: {n}.',
@@ -275,10 +275,10 @@
       head: 'Tickets sold in the first six weeks',
       wide: 'How wide the chart is', tall: 'How tall the chart is',
       angle: 'The line climbs at {n} degrees.',
-      jobA: 'Make the line look steep: 55 degrees or more. Then click Check.',
-      jobB: 'Now make it look flat: 15 degrees or less. Then click Check.',
-      helpA: ['Drag the two sliders.', 'A tall, narrow chart looks steep.', 'Click Check.'],
-      helpB: ['Drag the two sliders.', 'A wide, low chart looks flat.', 'Click Check.'],
+      jobA: 'Make it look steep: drag until it says 55 degrees or more. Click Check.',
+      jobB: 'Make it look flat: drag until it says 15 degrees or less. Click Check.',
+      helpA: ['Drag How wide to the left.', 'Drag How tall to the right.', 'Stop at 55 degrees or more. Click Check.'],
+      helpB: ['Drag How wide to the right.', 'Drag How tall to the left.', 'Stop at 15 degrees or less. Click Check.'],
       noA: 'Not yet. The line climbs at only {n} degrees.', noB: 'Not yet. The line still climbs at {n} degrees.',
       okA: 'Steep. It looks like sales shot up.', okB: 'Flat. The same numbers now look dull.',
       end: 'You never changed a number. Only the shape of the chart.',
@@ -327,7 +327,7 @@
         { pic: 'h1', q: 'How many tickets were sold in Week 1 and Week 2 together?', a: 130, hint: 'Add the first two numbers on the line.', ok: 'Right. The two weeks sold 130 tickets together.' }
       ],
       count: 'Question {i} of 5', lab: 'Your answer', done: 'Done',
-      job: 'Find the answer on the chart. Type it, then click Check.', help: ['Read the question beside the chart.', 'Find the numbers on the chart.', 'Type your answer. Click Check.'],
+      job: 'Find the answer on the chart. Type it, then click Check.', help: ['Find the bar or point the question names.', 'Read its number on the chart.', 'Type your answer. Click Check.'],
       jobOk: 'Read the line under the chart. Then click {b}.', helpOk: ['Read the line under the chart.', 'Click {b}.']
     },
     miss: {

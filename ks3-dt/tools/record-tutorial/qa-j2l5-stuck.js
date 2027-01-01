@@ -357,7 +357,7 @@ async function main() {
     await page.screenshot({ path: path.join(SHOTS, 'w2-open.png') });
     await page.close();
   });
-  for (const [at, fi, word] of [['w3', 1, /walls of the fold on the map/], ['w4', 2, /walls of the field on the map/]]) {
+  for (const [at, fi, word] of [['w3', 1, /walls of the sheepfold on the map/], ['w4', 2, /walls of the field on the map/]]) {
     await run('walls ' + at, async () => {
       const page = await open(b, S1, 'at=' + at);
       must(await advance(page, "!!document.querySelector('#panel .slot textarea:not([readonly])') && document.querySelector('#tourtip').classList.contains('hide')", 40000), at + ': the field task shows');

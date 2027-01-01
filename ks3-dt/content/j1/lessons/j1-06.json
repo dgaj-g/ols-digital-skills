@@ -32,7 +32,7 @@
      "trioHoldSay": "You will work as a team of three. Please wait for your third partner.",
      "soloKicker": "NO PARTNER",
      "soloTitle": "There is nobody left to pair you with.",
-     "soloLine": "You work on the patient on your own today.",
+     "soloLine": "You work on your own today.",
      "soloButton": "Continue"
     },
     "help": "You and your partner share one patient. Press Begin when you are both here."

@@ -14,39 +14,39 @@ const WANT = {
   'hour/game/boxesview.js': '9655199ae5d480a8869adcff2c8a7fa0b9bcf29bd8723a8763f4b0bb7c8abfe7',
   'hour/game/chase.js': 'cec78397faca1496bd171333bad9ed80bdf869383b8c50b0677100333db394db',
   'hour/game/chaseview.js': '96bcc6ee4d70b38ac17cede16a4c00d04a43b338db51ecbb2f45eb02fce9239a',
-  'hour/game/club.js': 'feb9aa294f075eacb4d3dfe5e1367502ad37f046cd332f0fb9d69debe3d8ff0f', /* 27 Dec 2026: 1 time is not "1 times"; design had 626e1cfc */
+  'hour/game/club.js': 'c3d21a681c3c07dd31bbebd4b28fa312fd13442579471fb9b9dfdbb93c1d738f', /* 27 Dec 2026: 1 time is not "1 times"; design had 626e1cfc */
   'hour/game/cutlive.js': '0f4a96be8b1f9c383ce559e98427f95f050dfa3488af009726f1ccfa53a5f3b4',
   'hour/game/duel.js': '480fd3cd4779f17f460ad8a64b097dc73d69c000307b724f1b28d7d7570e0fc6',
   'hour/game/duelview.js': 'a7963543f67e64ea0af117448dee10d20737842babe3993473ac906a4a84ed3b', /* 27 Dec 2026: 1 person is not "1 people"; design had 1cd5a7de */
-  'hour/game/extras.js': '921c773b4e2ad58f417bbb99a79d201035e67dab7e036cfec0ebe1a7285d0d20', /* 27 Dec 2026: a best score is saved the moment a go ends; leaving from the first card is not a score of 0; a lost corridor is not a score; design had 56b983ff */
+  'hour/game/extras.js': '0db6ad67ca4a62e9df6902758cb6049c75e71eea7e72defe83fb7b7b5800e2d2', /* 27 Dec 2026: a best score is saved the moment a go ends; leaving from the first card is not a score of 0; a lost corridor is not a score; design had 56b983ff */
   'hour/game/flick.js': '3aaa5d8e58eba6a5b131cb4dcffe9dd1c7d25dca3f20b3dbeea78a77648f62e7',
   'hour/game/flickview.js': '086925e78986648477731bd05cad78aad07cb6fad8e21756a527314b11c6f060',
   'hour/game/glimpse.js': 'fdec2d394d18c33a2f03fdc320ec5bb5be11e08f78029d455a36774b543e9f27',
   'hour/game/glimpseview.js': 'b577926c200d13a974cccf507af282ac035ea11792526b5dc8ede97711eec81f',
   'hour/game/hall.js': '4da9705ef2e9e5f61e2eafd530f6a14b9b1aac67eb5f5c49e01ed2df19698052',
-  'hour/game/hallview.js': '69f08bbb340ae5ff4bb4393dbf0d5bb8e7b96f46346840d10367641721a025e4', /* 27 Dec 2026: the person who runs after them is never one of the people who left; design had 90df2b15 */
+  'hour/game/hallview.js': 'ebdefcc23b02b178540bd248cdb8af2043fee0b8a9b351a2595b66d8dcee3050', /* 27 Dec 2026: the person who runs after them is never one of the people who left; design had 90df2b15 */
   'hour/game/hide.js': '16089243a4da81c6596d18183d9a3082e46af3d6bb91b8a0097ba908435bb42e',
   'hour/game/hunt.js': '98688c083d429d1db7551332c2545a38dc94a43bcf8dbaa61796405051fe3ee5',
   'hour/game/knight.js': '2e74ac6a3a5ab4c01c91b2e4593dd5e94a589e9bcaa2facc891a575a735ad893',
   'hour/game/knightview.js': '737b854cce3f327d3092a4970496fe102ad24ba2bc011269604642f538e5804f',
   'hour/game/lid.js': 'f72e2daa5b157ef6f458b90d04eb63d7da12f413c6a1bcad4f98dbe817165dd8',
-  'hour/game/lidview.js': 'dd7cce51d5f92726d5e11848b1112874eaca0a257d2cc05b543b765e884aba70', /* 27 Dec 2026: a way back to More to try, the best score is kept, 1 person is not "1 people", and the help after the lid says what each button does; 1 second is not "1 seconds"; design had 2bb6288c */
-  'hour/game/new3.js': 'daf1897422a072b95c45ea263ced35931886fe4dfefe281854f166a31dca201d', /* 28 Dec 2026: the help on "I am going again" gives the way she really lost; 27 Dec 2026: a way back to More to try; the person who runs after them is never one of the people who left; design had 1fd0f0ff */
+  'hour/game/lidview.js': '5030053600649e8d034abc75f65e1c3ff74d20a2a521219af78aa73e851e2e3d', /* 27 Dec 2026: a way back to More to try, the best score is kept, 1 person is not "1 people", and the help after the lid says what each button does; 1 second is not "1 seconds"; design had 2bb6288c */
+  'hour/game/new3.js': 'c7bc0c056351e811335d3c9e8632a070992b83ba71aeca4f8873f0d655e84e24', /* 28 Dec 2026: the help on "I am going again" gives the way she really lost; 27 Dec 2026: a way back to More to try; the person who runs after them is never one of the people who left; design had 1fd0f0ff */
   'hour/game/own.js': '6365dde6f509dedc160cdcde317f826e4536c332217979a50c237463a77c8b48', /* 27 Dec 2026: the help on an extra said to keep playing after the go had ended; design had 985a211a */
   'hour/game/paper.js': 'e9c1de5ba54611fbf59f137afa3eca951930d72bda3402386cc288b9a0d42b74',
   'hour/game/plates.js': '70b0dfcdc9d215d6ef66afa4cf724fb03b8d1dd24e6fb4b0d7c7546a71e8b0b7',
   'hour/game/platesview.js': '4eaf31b5e4eadc6296d5d0e8fa7dbcae3fc70594686022ec87452a3fc1499530', /* 27 Dec 2026: 1 person is not "1 people"; design had 3510fc5d */
-  'hour/game/play.js': '7ddbd2380f3d05defa37042770b2360dc825f1b777d2403cc204bdd2f176374a', /* 27 Dec 2026: the game fits its frame again when the size changes; it does not start when one of its files was lost; the person who runs after them is never one of the people who left; 1 member has, not "1 members have"; design had a6961ec6 */
-  'hour/game/posters.js': 'bac8a9a1d60f1da316538dee5674401d4a08e5d7c1ab619231c3749657440386',
+  'hour/game/play.js': '81300b8b55f1ddafaacbb41e6cf99b3d80f12b1fc143e0ad1797cedcee7f53ab', /* 27 Dec 2026: the game fits its frame again when the size changes; it does not start when one of its files was lost; the person who runs after them is never one of the people who left; 1 member has, not "1 members have"; design had a6961ec6 */
+  'hour/game/posters.js': '6b59f16c4fb3d12a2dca5a94d3bada90e8223e8e938e0a109229cc2c2201903f',
   'hour/game/shell.js': '16e89a09095c56620cf8447791fd4487452ca79dd054c18cce98300412af2053', /* 28 Dec 2026: the help pointer stays inside the picture when the thing it follows leaves it (ring-gate.js); 28 Dec 2026: the help on "Try again" said she starts close to where she lost, but that half starts again; 27 Dec 2026: the game fits its frame again when the size changes, and two help lines say what the button does, and the help words never cover the job line or a button however crowded the picture is; design had e0d49316 */
   'hour/game/stage.js': 'a8133156e03be1265fb8d01b6633c2269ea5cb33683ba1399a02f5456ff6b959',
   'hour/game/tin.js': 'b7eea563ca975c92371727f44cba5e21de893e66c1ce7aa184f1741829632da1',
   'hour/game/tinview.js': 'ad31fdd603073a6e6bfc5d50b54b73586f551f510504346ab0a6ac0d18a27e56', /* 27 Dec 2026: how many biscuits the other boxes have taken home is on white paper, not straight on the chessboard floor; 1 second is not "1 seconds"; design had 8f91b067 */
   'hour/game/tower.js': '36c92f9583c2190c298e665a9e3ab488fd16b3dabc69a39cbdbbee93f8660ae9',
-  'hour/game/towerview.js': '11f345ea96436240ed777f4e4a9da92a0932b3634ca171db76950a61fffae9b2', /* 28 Dec 2026: the help on "Try that again" gives the way she really lost; 27 Dec 2026: 1 second is not "1 seconds"; design had 34232d0a */
+  'hour/game/towerview.js': 'b7e674e6d5a5981bd70746da149a5f96eb6426a375674575b132b5ca0a1a54d0', /* 28 Dec 2026: the help on "Try that again" gives the way she really lost; 27 Dec 2026: 1 second is not "1 seconds"; design had 34232d0a */
   'hour/game/view.js': '27a28d8aeb43bc94da03069d667cb0ef2f964d27307583d2ffa1463cdbecba79',
   'hour/game/view2.js': '08ddccb4e51fb199010428c818adc12151bb30711950d975e7cb364c5a940611', /* 27 Dec 2026: what a tall member says on the way out is no longer hidden behind the score board; design had 6da8851d */
-  'hour/game/view3.js': '513ebc6a3c67624fa6f8de36ae9ee0d19e7a99662b360527d43d9ab3412b06a5',
+  'hour/game/view3.js': 'edf8cf3b6ed8ac1f5cf13c9a7461e96b770c03bda38f1e7a896263ea9920e6db',
   'hour/game/warmer.js': '4f2b0b4b2cbfb483f1ac1e3284560aa1f086cc1aa61315a5acf33d9b5e1e2486',
   'hour/game/warmerview.js': '4cd9611a5ac70f8cd6cff3cea9e3980ee6e89b64ac02cb65acaa1aeac7aa9ecd',
   'hour/host.js': '32b37dbb3cc0d4153bf462ffe0cf3a85769b455d51cbec6987e17834de59e8a1',
@@ -66,7 +66,7 @@ const WANT = {
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
   'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
-  'hour/strings.js': 'b12cb0e87184edb66142c5e6a5e242dde94e66105c38b3665398441df585e734' /* 27 Dec 2026: the line about the minutes left also reads right for 1; design had ff1937b4 */
+  'hour/strings.js': 'c2d7946c61a232c9476b67c1fb189deb41756ec2397bd70335d09db98c9a4ec6' /* 27 Dec 2026: the line about the minutes left also reads right for 1; design had ff1937b4 */
 };
 const sha = b => crypto.createHash('sha256').update(b).digest('hex'), N = Object.keys(WANT).length;
 const walk = d => fs.readdirSync(path.join(A, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);

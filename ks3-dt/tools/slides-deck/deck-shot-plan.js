@@ -495,7 +495,7 @@ const DECK_SHOTS = {
           !document.querySelector('.chunk-host .q-card');
       },
       mustShow: /six quick questions/i,   /* V93 trimmed the card's first line (26 Nov) */
-      says: 'the card that opens the Workshop Warrant'
+      says: 'the card that opens the Workshop Quiz'
     },
     selfeval: {
       chunk: 'selfeval',
@@ -1629,7 +1629,7 @@ const BRIEF_SHOTS = {
       }
     },
     '06-warrant.png': {
-      chunk: 'warrant', says: 'a Warrant question after answering: the verdict and the reason',
+      chunk: 'warrant', says: 'a quiz question after answering: the verdict and the reason',
       /* ── .q-feedback EXISTS FROM THE START, HIDDEN, AND THAT COST THIS ROW A
          RUN. `engines.js` renders `<div class="q-feedback" hidden></div>` with the
          question, so "does a feedback box exist" is true on an unanswered card —

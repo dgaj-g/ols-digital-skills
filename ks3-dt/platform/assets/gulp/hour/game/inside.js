@@ -1,6 +1,6 @@
 /* 7b. inside Gulp: three leaps out of his tummy. The bend in picture 1 sets how far she can move in pictures 2 to 4. */
 SC.inside=async function(){var i,r,st=Clay.stand(-3),X0=-3;
- bg('garden');S.gulp.has(S.left);S.hero.show(1);S.hero.set(Clay.stand(-2));S.gulp.set({x:9,o:.2,l:0,ang:.6});job('Gulp is back. The film was only a snack.');
+ bg('garden');S.gulp.has(S.left);S.hero.show(1);S.hero.set(Clay.stand(-2));S.gulp.set({x:9,o:.2,l:0,ang:.6});job('Gulp is back. He ate your film, and he is still hungry.');
  await ease(900,function(t){S.gulp.set({x:9-t*8.2,o:.2+t*.8,h:Math.abs(Math.sin(t*12))*.3});});rec();S.hero.show(0);S.gulp.set({o:.05,h:0,x:-1});FX.gulp();rec();talk('gulp','GULP!',1300);await wait(900);
  bg('tummy');S.gulp.set({x:30});S.hero.show(1);S.hero.set(st);
  var soup=prop('soup',0,-1.4,'#ff9f43'),pad=prop('biscuit',X0,0),goal=null,T=170,LV=[[-.2,.6],[.8,.4],[1.2,1.3]],n=0,tries=0,last=0;
