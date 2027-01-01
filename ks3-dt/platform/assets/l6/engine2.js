@@ -160,7 +160,7 @@
         var w = others.filter(function (s) { var pr = S.presence[s]; return pr.here && !pr.gone && !PARTS.some(function (k) { return S.parts[k].status === 'out' && S.parts[k].by === s; }); })[0];
         if (w) return { kind: 'cardWait', text: fmt(U.cardWait, { p: L.callsigns[w] }) };
       }
-      if (S.my.out) return S.my.out === 'board' ? { kind: 'cardBoard', text: U.cardBoard } : { kind: 'card', text: U.card };
+      if (S.my.out) return S.my.out === 'board' ? { kind: 'cardBoard', text: fmt(U.cardBoard) } : { kind: 'card', text: fmt(U.card) };
       if (!free().length) return { kind: 'wait', text: U.wait };
       return { kind: 'pull', text: U.pull };
     }

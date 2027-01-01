@@ -65,7 +65,7 @@ function evs(){S.ev.splice(0).forEach(function(e){var k=e[0],a=e[1],p=S.pos(S.na
  if(k==='van'){snd('honk');var s=THE[a];tell(s[0].toUpperCase()+s.slice(1)+(a==='cousins'||a==='balloons'||a==='lights'||a==='chairs'?' are':' is')+' coming!','Get them to 90. Do not let Nan see.');}
  if(k==='sight'){snd('ta');seen[a]=1;say='';pop.push({s:'She stopped!',x:p[0],y:p[1]-112,l:1.6,f:'#1e7a3a'});}
  if(k==='in'){S.got[a]=1;snd('pop');party(14);pop.push({s:'In!',x:1290,y:90,l:1.6,f:'#1e7a3a',z:28});}
- if(k==='strike'){snd('boom');shake=.5;say=a.k==='saw'?SAW[a.v]:'I have been HERE already!';sayT=2.4;tell(a.k==='saw'?'Nan saw '+THE[a.v]+'!':'You sent Nan down the same road twice.',a.n<S.o.strikes?'She is getting cross. '+(S.o.strikes-a.n)+(S.o.strikes-a.n>1?' more':' more')+' and she goes home.':'',3.4);}
+ if(k==='strike'){snd('boom');shake=.5;say=a.k==='saw'?SAW[a.v]:'I have been HERE already!';sayT=2.4;tell(a.k==='saw'?'Nan saw '+THE[a.v]+'!':'You sent Nan down the same road twice.',a.n<S.o.strikes?'She is getting cross. '+(S.o.strikes-a.n)+(S.o.strikes-a.n>1?' more':' more')+' and she marches straight home.':'',3.4);}
  if(k==='fed'){say='Right. I am going HOME.';sayT=60;tell('Nan has had enough. She is marching home!','She will not read signs now. Get everybody in first!',9);}
  if(k==='cut'){snd('boom');shake=.6;tell('A digger cut a road!','Send them another way. There is always another way.',5);}});}
 function step(dt){if(mode!=='go'||!S)return;S.step(dt);tot+=dt;evs();if(sayT>0){sayT-=dt;if(sayT<=0)say='';}if(lineT>0){lineT-=dt;if(lineT<=0)job(JOB[0],JOB[1]);}

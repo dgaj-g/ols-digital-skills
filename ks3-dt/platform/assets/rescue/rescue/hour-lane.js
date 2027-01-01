@@ -224,6 +224,13 @@
         ask();
       } });
     }
+    /* 31 Dec clarity: Stuck names the line to type; with 5 in the plan it points at Run */
+    var told = false;
+    H.onStuck = function () {
+      if (n >= 5 || !H.input) return false;
+      if (!told) { told = true; H.help(['Type dash() and press Enter. Do this until you have 5.']); }
+      H.beatHelp(); return true;
+    };
     ask();
   } });
 
@@ -306,7 +313,7 @@
   H.def('l_mend', { ch: 3, save: true, enter: function (arg) {
     world({ held: true, pack: BACK, logs: true, wall: WALL_HELD, mood: 'worried', perch: 840 });
     var again = arg.again || (save.fails.lane || 0) > 0, t0 = -1, over = false, helped = 0, EXACT = 'Type print("jump")';
-    function help(n) { if (n > helped) { helped = n; H.help([n === 1 ? 'The new line prints the word jump.' : EXACT]); } }
+    function help(n) { if (n > helped) { helped = n; H.help([n === 1 ? 'The new line is a print line, like the 2 run lines. It prints the word jump.' : EXACT]); } }
     H.card({ k: 'THE LANE', h: HEAD_MEND, sub: 'The clock starts when you type.', run: 'Run the plan', runOff: true, help: again ? [EXACT] : [] });
     if (again) helped = 2;
     /* "Stuck? Show me" (V91): the next of the two help lines, as a wrong try would bring it */

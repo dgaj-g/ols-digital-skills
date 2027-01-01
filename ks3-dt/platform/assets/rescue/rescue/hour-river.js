@@ -179,6 +179,13 @@
     H.fn(fnHtml());
     H.card({ k: 'THE RIVER', h: 'Use your function to carry Bobby over the river.' });
     blinkThen('Now it is Bobby\'s turn. Use your function again.', function () {
+      /* 31 Dec clarity: Stuck gives the line to type */
+      var told = false;
+      H.onStuck = function () {
+        if (!H.input) return false;
+        if (!told) { told = true; H.help(['cross is your function. Type cross() and press Enter.']); }
+        H.beatHelp(); return true;
+      };
       H.ask({ judge: J.bobby, good: function (res) {
         H.say(null); H.wait();
         if (res.kind === 'ahead') { after(res.msg, function () { H.go('r_lesson'); }); return; }
@@ -274,6 +281,13 @@
     H.fn(fnNew());
     H.card({ k: 'THE RIVER', h: 'Type cross("Bobby") to carry Bobby over the river.' });
     blinkThen('Now fill the gap with Bobby\'s name.', function () {
+      /* 31 Dec clarity: Stuck gives the line to type */
+      var told = false;
+      H.onStuck = function () {
+        if (!H.input) return false;
+        if (!told) { told = true; H.help(['Type cross("Bobby") and press Enter. The brackets and the speech marks all count.']); }
+        H.beatHelp(); return true;
+      };
       H.ask({ judge: J.call2, good: function (res) {
         H.fb('', ''); H.say(null); H.wait(); el.hinp.value = 'cross("' + res.shown + '")';
         intoGap(res.shown, function () {

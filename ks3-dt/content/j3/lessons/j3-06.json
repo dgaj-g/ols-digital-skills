@@ -105,8 +105,8 @@
       "reasons": {
        "numbers": "The numbers say no",
        "few": "Too few people",
-       "cherry": "Only the best bit",
-       "cause": "One did not cause the other",
+       "cherry": "Only the best part was counted",
+       "cause": "One thing did not cause the other",
        "backed": "The numbers back it"
       },
       "confirm": "Stamp it",
@@ -159,9 +159,9 @@
       "showKicker": "Dee shows you",
       "show1": "A rule has a column, a sign and a number.",
       "showDemo": "age < 20",
-      "show2": "< means less than, so this keeps people under 20.",
+      "show2": "< means less than. > means more than. This rule keeps people under 20.",
       "ask": "Keep only the people who slept eight hours or more.",
-      "h1": "The column is sleep_hours. Eight or more is >=.",
+      "h1": "The column is sleep_hours. Eight or more is written >= 8.",
       "h2": "Write sleep_hours, then >=, then 8.",
       "h3": "Type this, then press Enter.",
       "h3code": "sleep_hours >= 8",
@@ -209,7 +209,7 @@
        "ok": "Right. 6 of the 18 teens use their phone that much.",
        "wrong": "Your rule keeps {got} rows, not 6. Check both rules."
       },
-      "predict": "Fionn wrote \"most\". Six of 18 is…",
+      "predict": "Fionn wrote \"most\". 6 of the 18 teens is…",
       "options": [
        "One in three",
        "Most of them",
@@ -244,8 +244,8 @@
        "wrong": "Your rule keeps {got} days, not 7. Check both ends."
       },
       "compareKicker": "Now compare",
-      "compare1": "Those 7 days had 3,158 visitors a day.",
-      "compare2": "All 92 days had 2,215 visitors a day.",
+      "compare1": "Those 7 days averaged 3,158 visitors a day.",
+      "compare2": "All 92 days averaged 2,215 visitors a day.",
       "predict": "What did Fionn do?",
       "options": [
        "Took the best week and called it the summer.",
@@ -302,7 +302,7 @@
       "showDemo": "NOT area = \"Old Town\"",
       "show2": "Here: everyone outside Old Town.",
       "show3": "Put NOT first.",
-      "ask": "Keep people outside Old Town who gave the bus any stars.",
+      "ask": "Keep people outside Old Town who rated the bus. Ratings are 1 to 5 stars. 0 means no rating.",
       "h1": "You need two rules: one for Old Town and one for the stars. Put NOT at the start of the Old Town rule.",
       "h2": "Join the two with AND.",
       "h3": "Type this, then press Enter.",
@@ -450,7 +450,7 @@
         "options": [
          "The numbers say no",
          "Too few people",
-         "One did not cause the other"
+         "One thing did not cause the other"
         ]
        },
        {
@@ -545,9 +545,41 @@
      },
      "help": {
       "next": [
-       "Read the screen from the top.",
+       "Read the lines on the screen.",
        "Then press the button with the ring."
       ],
+      "at": {
+       "opening": [
+        "Tonight you check headlines for a newspaper.",
+        "Press Start to begin."
+       ],
+       "facts": [
+        "Fionn’s facts are in these two tables.",
+        "Press Show me the desk."
+       ],
+       "title": [
+        "Read the headline. Could it be false?",
+        "Press Check it to find out."
+       ],
+       "show": [
+        "Read the rule Dee typed in the box.",
+        "See which rows the table keeps.",
+        "Then press Got it. Your turn is next."
+       ],
+       "stampshow": [
+        "PRINT means it is true. SPIKE means do not print.",
+        "Read the reason Dee chose.",
+        "Then press Got it."
+       ],
+       "callin": [
+        "You check one more headline, with a clock running.",
+        "Press Start the clock when you are ready."
+       ],
+       "letter": [
+        "Marie says why the headline was wrong.",
+        "Press Fix the stamp to put it right."
+       ]
+      },
       "story": [
        "Read each text from Dee.",
        "Then press Open the desk."
@@ -557,9 +589,9 @@
        "Then press Next."
       ],
       "askEmpty": [
-       "Click a column name in the word bank.",
-       "Click a sign, then type a number.",
-       "Press Enter. Check the count."
+       "> means more than. < means less than.",
+       "For \"or more\", use >=. For \"or less\", use <=.",
+       "Click a column name, then a sign. Type the number."
       ],
       "askRed": [
        "Read the red line.",
@@ -611,11 +643,11 @@
        "Choose the answer that fits them."
       ],
       "stampNone": [
-       "Do the numbers back the headline?",
-       "Yes: press PRINT. No: press SPIKE."
+       "Is it true? Were enough people or days counted?",
+       "Both yes? Press PRINT. If not, press SPIKE."
       ],
       "stampReason": [
-       "Now choose the reason that fits best."
+       "Click the reason that fits your stamp best."
       ],
       "stampReady": [
        "Press Stamp it."
@@ -737,7 +769,7 @@
         "numbers": "There are enough rows. What do the numbers show?",
         "few": "Look at how many rows your rule kept.",
         "cherry": "Do these days show the whole summer, or only the best days?",
-        "cause": "The numbers are real. But could something else be the real cause?"
+        "cause": "The numbers are real. What else could be the cause?"
        },
        "items": [
         {
@@ -810,7 +842,7 @@
           "These {n} people use their phones {a:phone_hours} hours a day. The rest average {r:phone_hours}.",
           "These {n} people are {a:age} years old on average. The rest average {r:age}."
          ],
-         "no": "Look at the ages of the Old Town people. Could their age explain how much they use their phones?",
+         "no": "Look at the ages. Could age be the real reason?",
          "ok": "SPIKE. All the Old Town people are teenagers. Their age explains the phone use, not the place they live."
         },
         {
@@ -1525,7 +1557,7 @@
       "options": [
        "The numbers say no",
        "Too few people",
-       "One did not cause the other"
+       "One thing did not cause the other"
       ]
      },
      {
@@ -1580,7 +1612,7 @@
     ],
     "difficulty": true,
     "comment": true,
-    "lockedNote": "Answer each sentence and how today felt. Then you can send.",
+    "lockedNote": "Click one button in each row. Then click Send & finish.",
     "doneTitle": "Everything you did is saved. If there is time, click The late shift.",
     "scoreLine": "You got {n} of the {total} questions right.",
     "optionLines": true,

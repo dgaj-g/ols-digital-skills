@@ -28,6 +28,16 @@
       { at: 'strip',   say: '', pair: true },
       { at: 'bar',     say: 'This line always tells you what to do next.' }
     ],
+    /* 31 Dec 2026 clarity: the help while the job cards are open (it used to replay the tour of the table) */
+    tourCards: [
+      { at: 'cardpic',  say: 'Look at the part. Read what {me} said.' },
+      { at: 'cardlist', say: 'Which job stopped? Click that card.' }
+    ],
+    tourBoard: [
+      { at: 'cardpic',  say: 'This part stays in. Read what {me} said.' },
+      { at: 'cardlist', say: 'Click the job that matches {his} words.' }
+    ],
+    heard: '{me} says:',
     tourStrip: 'This shows what {p} is doing right now.',
     tourStrip3: 'This shows what {p} and {q} are doing.', /* V108 (T1): 10 words with two callsigns */
     teamTrio: 'You are {s}, with {p} and {q}.', /* V108 (T1): the team step of a three in 10 words (three callsigns are 6) */
@@ -38,15 +48,15 @@
     together3: '{p} and {q} are at the same table. You work on {me} together.',
     alone: 'You work alone on {me}.',
     pull: 'Click a part to take it out.',
-    card: 'Pick the job that part was doing.',
-    cardBoard: 'That one stays in. Pick the job it does.',
-    again: 'Not that one. Click another job card.',
+    card: 'Read what {me} said. Then click the job this part did.',
+    cardBoard: 'That one stays in. Read what {me} said. Then click its job.',
+    again: 'Not that one. Read what {me} says. Click another job card.',
     told: '{me} told you the job. It is written on the chart.',
     wait: 'Your partner has the last part. If they take over a minute, it goes back in.',
     /* V114 J1-A: a part held over a minute while she had nothing to take went back in */
     freed: '{p} took over a minute, so the part went back in. Click it to take it out.',
     freedMine: 'You took over a minute, so the part went back in for {p}.',
-    cardWait: '{p} is waiting for you. Pick the job for this part.',
+    cardWait: '{p} is waiting for you. Click the job this part did.',
     done: 'The chart is complete.', /* V108 (N1): the line under it says who found how many, and how many {me} told */
     lost: '{p} got there first. Click another part.',
     theirs: '{p} has that one. Click another part.',
@@ -54,7 +64,7 @@
     quiet: '{me} has gone quiet.',
     took: 'You took this part out.',
     stays: 'This part stays in.',
-    which: 'Which job was it doing?',
+    which: 'Which job did this part do?',
     whichBoard: 'What is its job?',
     chart: '{me}’s chart',
     chartSub: 'Which part does which job? The answers go here.',

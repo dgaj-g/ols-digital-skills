@@ -29,7 +29,7 @@
       if (!o.motion) anim = 0; T.ani.classList.toggle('on', !!anim);
       if (anim) { animate(L.length === 1 ? i : null); return; }
       if (L.length > 1) { head(L.length + ' layers selected'); el('p', '', pan, i.g ? 'They are grouped, so they move together.' : 'Group them to keep them together, or line them up in Position.'); return; }
-      if (i && i.k) { head('Locked layer'); el('p', '', pan, 'Unlock it in Layers to change it.'); return; }
+      if (i && i.k) { head('This part is locked'); el('p', '', pan, 'It cannot move. To change it, click its padlock in Layers.'); return; }
       if (i && i.t === 'p') { head('Picture'); var P = o.pics[i.n];
         if (ed.crop) { el('p', '', pan, 'Drag the bars at the edges. Drag the picture to move it inside.'); btn(pan, 'Done', function () { ed.endCrop(); }, '', 'big'); return; }
         if (P.cut !== undefined) btn(pan, P.isCut ? 'Bring background back' : 'Remove background', function () { cutOut(i); }, '', 'big' + (P.isCut ? ' q' : ''));

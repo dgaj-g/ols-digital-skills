@@ -75,6 +75,12 @@ function slideRefs(brief) {
   return refs;
 }
 
+/* Since 31 Dec 2026 (his ruling: every lesson opens by setting the scene) a deck may open with a
+   scene slide headed "What today is about", which does the objectives' job, and a scene slide
+   whose kicker starts STOP AND LOOK is a stop slide. */
+function opensOnTheDay(s) { return s.kind === 'scene' && /^What today is about/.test(s.heading || ''); }
+function stopsTheClass(s) { return s.kind === 'scene' && /^STOP AND LOOK/.test(s.kicker || ''); }
+
 function checkPair(deck, lesson) {
   const errs = [];
   const id = deck.lesson;
@@ -105,14 +111,14 @@ function checkPair(deck, lesson) {
 
   /* (b) the opening pair */
   if (flat.length < 2 || flat[0].s.kind !== 'title' ||
-      !(flat[1].s.kind === 'objectives' || (inHour && flat[1].s.kind === 'bullets'))) {
+      !(flat[1].s.kind === 'objectives' || opensOnTheDay(flat[1].s) || (inHour && flat[1].s.kind === 'bullets'))) {
     errs.push(id + ': the deck must open title then objectives (DFM 219c) — it opens ' +
       flat.slice(0, 2).map(f => f.s.kind || '?').join(' then '));
   }
 
   /* (c) a stopping section carries a stop slide */
   (deck.sections || []).forEach(sec => {
-    if (sec.stop && !(sec.slides || []).some(s => s.kind === 'stop')) {
+    if (sec.stop && !(sec.slides || []).some(s => s.kind === 'stop' || stopsTheClass(s))) {
       errs.push(id + ': section "' + sec.id + '" is marked as a stop, but carries no stop slide — ' +
         'the room would be asked to face front with nothing on the board saying so');
     }
@@ -188,6 +194,14 @@ pairs.forEach(p => {
   f = clone(goodDeck); f.sections[0].slides[1].kind = 'bullets';
   ok(checkPair(f, goodLesson).errs.some(e => /title then objectives/.test(e)),
     'a deck that does not open title + objectives is REJECTED (DFM 219c)');
+
+  f = clone(goodDeck); Object.assign(f.sections[0].slides[1], { kind: 'scene', heading: 'The story' });
+  ok(checkPair(f, goodLesson).errs.some(e => /title then objectives/.test(e)),
+    'a deck whose second slide is a scene that is NOT about the day is REJECTED');
+
+  f = clone(goodDeck); Object.assign(f.sections[1].slides[0], { kind: 'scene', kicker: 'BEFORE YOU START' });
+  ok(checkPair(f, goodLesson).errs.some(e => /carries no stop slide/.test(e)),
+    'a stopping section whose only scene does not stop the class is REJECTED');
 
   f = clone(goodDeck); f.sections[1].slides[0].kind = 'bullets';
   ok(checkPair(f, goodLesson).errs.some(e => /carries no stop slide/.test(e)),

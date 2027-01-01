@@ -495,7 +495,7 @@ const DECK_SHOTS = {
           !document.querySelector('.chunk-host .q-card');
       },
       mustShow: /six quick questions/i,   /* V93 trimmed the card's first line (26 Nov) */
-      says: 'the card that opens the Workshop Warrant'
+      says: 'the card that opens the Workshop Quiz'
     },
     selfeval: {
       chunk: 'selfeval',
@@ -556,7 +556,7 @@ const DECK_SHOTS = {
       },
       /* the sentence that changes how the class works — "Nothing wrong here is a
          real answer" — has to be IN the picture, not merely on the page */
-      mustShow: /eight real cases/i,   /* V93 trimmed the card's first line (26 Nov) */
+      mustShow: /six short stories/i,   /* the card's first line, reworded 1 Jan 2027 */
       says: 'the card that opens the Studio Code and explains the judging job'
     },
     'portfolio-q': {
@@ -1221,7 +1221,7 @@ const DECK_SHOTS = {
           c.querySelectorAll('.pyx-row.is-bot').length >= 2 &&
           !!c.querySelector('.pyx-row.is-user');
       },
-      mustShow: /Room \d/,
+      mustShow: /Room (number )?\d/,
       mustNotShow: /simulated|pixel/i,
       says: 'one room of the class adventure playing: the strip naming the room, its story, and the word the player typed'
     },
@@ -1629,7 +1629,7 @@ const BRIEF_SHOTS = {
       }
     },
     '06-warrant.png': {
-      chunk: 'warrant', says: 'a Warrant question after answering: the verdict and the reason',
+      chunk: 'warrant', says: 'a quiz question after answering: the verdict and the reason',
       /* ── .q-feedback EXISTS FROM THE START, HIDDEN, AND THAT COST THIS ROW A
          RUN. `engines.js` renders `<div class="q-feedback" hidden></div>` with the
          question, so "does a feedback box exist" is true on an unanswered card —
@@ -1668,12 +1668,12 @@ const BRIEF_SHOTS = {
   /* ═══════════════ J3 LESSON 1's BRIEF (17 Aug 2026) ═════════════════════ */
   'j3-01': {
     '01-briefing.png': {
-      chunk: 'briefing', says: 'the opening card, including what January\'s options actually mean',
+      chunk: 'briefing', says: 'the opening card, with what today is about',
       at: () => {
         const d = document.querySelector('.chunk-host .dossier');
         if (!d) return false;
         const cta = d.querySelector('.dossier-cta');
-        return !!cta && !cta.hidden && /the studio is open/i.test(d.textContent || '');
+        return !!cta && !cta.hidden && /harbour light/i.test(d.textContent || '');
       }
     },
     '02-orientation.png': {

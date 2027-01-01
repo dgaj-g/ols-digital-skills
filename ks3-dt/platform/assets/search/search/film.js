@@ -23,7 +23,7 @@
   var T_WORK = 7.0, T_HILL = 18.0, T_CLOSE = 23.6, T_END = 36.4;
   /* the words on the picture. Each stays at least 1.2 s and 0.35 s a word. */
   var CAPS = [
-    [7.4, 11.6, 'The Workshop’s drone has been asleep all winter.'],
+    [7.4, 11.6, 'BEEP the drone has been asleep all winter.'],
     [18.6, 23.7, 'Dusk on the hill. Nuala’s torch is down by the gate.'],
     [26.2, 32.0, 'The lamb is under the far wall. Snow is landing on her nose.'],
     [32.3, 36.3, 'She cannot see Nuala. Nuala cannot see her.']

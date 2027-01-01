@@ -9,7 +9,7 @@
     chips: ['Start', 'Break the sheet', 'Build the tables', 'Race the sheet', 'Close the case', 'More to try', 'End questions'],
     endBtn: 'Go to the end questions', endDone: 'See your result',
     helpStuck: 'Still stuck? Ask the person beside you. Then put your hand up.',
-    tagChoose: 'Choose one', tagPress: 'Click this', tagType: 'Type here', tagRow: 'Click a row', tagCell: 'Click a cell', tagForm: 'Click a form', tagPrice: 'Click a price', tagTable: 'Click a table', tagHead: 'Click a heading',
+    tagChoose: 'Choose one', tagSame: 'Compare these', tagPress: 'Click this', tagType: 'Type here', tagRow: 'Click a row', tagCell: 'Click a cell', tagForm: 'Click a form', tagPrice: 'Click a price', tagTable: 'Click a table', tagHead: 'Click a heading',
     next: 'Next', start: 'Start', check: 'Check', yes: 'Yes.', right: 'Right.', notThat: 'Not that one.',
     quiz: { right: 'Right.', wrong: 'Not that one. The green one is right.', nextQ: 'Next question', count: 'Question {i} of {of}',
       jobNext: 'See if you were right. Then click {b}.', helpNext: ['See if you were right.', 'Click {b}.'] },
@@ -137,28 +137,28 @@
     },
     desk: {
       r: 'Redundant data', i: 'Inconsistent data', rSay: 'Redundant data: the same fact stored twice.', iSay: 'Inconsistent data: two copies that do not agree.',
-      job: 'Compare the new slip with the sheet. Then click its stamp.',
+      job: 'Compare the two cards. Then click Redundant data or Inconsistent data.',
       help: ['Compare the two cards, line by line.', 'All the same? Click Redundant data.', 'Something different? Click Inconsistent data.'],
-      sheetLab: 'The sheet says', slipLab: 'New slip', leftAt: 'Slips left: {n}', runAt: '{n} in a row', intro: 'Eight new slips. A wrong or slow stamp loses a cupcake.',
-      okR: 'Yes. The sheet already has that. It is redundant data.', noR: 'Look again. Every line matches, so it is redundant data.',
-      okI: { form: 'Caught it. That box was going to {v}.', price: 'Caught it. Somebody was going to pay {v}.', name: 'Caught it. {v} would look like a new pupil.' },
-      noI: { form: 'Too late. That box went to {v}, not {t}.', price: 'Too late. The bill says {v}, not {t}.', name: 'Too late. The sheet thinks {v} is a new pupil.' },
+      sheetLab: 'The sheet says', slipLab: 'New slip', leftAt: 'Slips left: {n}', runAt: '{n} in a row', intro: 'Eight new order slips. A wrong or slow answer loses a cupcake.',
+      okR: 'Last slip: right. The sheet already had that, so it was redundant data.', noR: 'Look again. Every line matches, so it is redundant data.',
+      okI: { form: 'Last slip: caught it. That box was going to {v}.', price: 'Last slip: caught it. Somebody was going to pay {v}.', name: 'Last slip: caught it. {v} would look like a new pupil.' },
+      noI: { form: 'These do not match, so it is inconsistent data. That box went to {v}, not {t}.', price: 'These do not match, so it is inconsistent data. The bill says {v}, not {t}.', name: 'These do not match, so it is inconsistent data. The sheet thinks {v} is a new pupil.' },
       again: 'That slip comes round again.', scoreAt: 'Cupcakes saved: {n} of {m}',
-      all: 'Eight out of eight. You saved every cupcake.', most: 'All eight slips are sorted.', sayEnd: 'One inconsistent form sent the box for Sarah to 9C.',
+      all: 'Eight out of eight. You saved every cupcake.', most: 'All eight slips are sorted.', sayEnd: 'One row said Sarah was in 9C. So her box went to 9C.',
       secsAt: 'Seconds left: {n}', slow: 'Too slow. That cupcake is gone.', slowR: 'Every line matches, so it is redundant data.', rule: 'Three in a row wins a cupcake back.', back: 'Three in a row. You win a cupcake back.'
     },
 
     /* ---------- Part 2: build the tables, then clean them ---------- */
     split: { no: 'Not there.', told: 'It goes in the {t} table.', empty: 'No headings yet' },
     build: {
-      say: 'One typing error lost a box. Split the sheet into three tables.',
+      say: 'One typing error lost a box. Split the sheet into three tables, so each fact is typed once.',
       job0: 'Click a heading. Then click the table it belongs in.', job1: 'Now click the table this heading belongs in.', jobB: 'Click Build it to see your tables.', jobFix: 'Read what went wrong. Then click Change my tables.',
       help: ['Click one heading.', 'Is it about a pupil, a cake or an order?', 'Click that table.'],
       helpB: ['Every heading has a table now.', 'Click Build it.'], helpFix: ['Read what went wrong.', 'Click Change my tables.', 'Move that heading to a different table.'],
       go: 'Build it', change: 'Change my tables', rowsAt: '{n} rows',
       one: 'That is the sheet you started with.', oneSay: 'Use all three tables.',
       again: '{h} is typed again in every order.', againSay: 'It could go wrong the same way again.',
-      rows: '{h} is not about a {t}.', rowsSay: 'Your {T} table has {n} rows.', things: { pupils: 'pupil', cakes: 'cake' },
+      rows: '{h} is not about a {t}.', rowsSay: 'Your {T} table has {n} rows, but there are not {n} {t}s.', things: { pupils: 'pupil', cakes: 'cake' },
       home: '{h} belongs in the {t} table.',
       bigEnd: 'Three tables. Each one is about one thing.', sayEnd: 'There is no Sarah M. in 9C. That row sent the box away.', sayEnd2: 'Some of these rows are fake. You clear them next.'
     },
@@ -213,7 +213,7 @@
       bigEnd: 'Both Jacks lied to you.', sayEnd: 'Orders 7 and 9 prove it.', sayEnd2: 'Aoife and Sam told the truth, so both are cleared.'
     },
     slip: {
-      big: 'Sarah finds the empty box, with a slip on it.', noteLab: 'The slip', noteAt: 'Order {i}, for {f}. Signed for by {n}.',
+      big: 'Sarah finds the empty box, with a slip on it.', noteLab: 'The slip', noteAt: 'Order {i}, the missing box for Sarah, sent to {f}. Signed for by {n}.',
       say: 'That fits both Jacks. Who do you accuse?', job0: 'Accuse one of them.', help0: ['Both names match. Both forms match.', 'Nobody can tell yet, so take a guess.', 'Click one Jack.'], accAt: '{n}, pupil {p}',
       big1: 'Wait. There is writing on the back.', backLab: 'The back of the slip', backAt: 'Pupil number {p}',
       job1: 'Click the pupil the slip names.', help1: ['Read the pupil number on the slip.', 'Find it in the Pupils table.', 'Click that pupil.'], no1: 'That is pupil {k}. The slip says pupil number {p}.',
@@ -224,7 +224,7 @@
 
     /* ---------- Part 4: close the case ---------- */
     bill: {
-      stem: 'The old sheet says Sarah owes £36.80. What should it say, in pounds?', say: 'Sarah has a clue. First, she wants her bill fixed.',
+      stem: 'The old sheet says Sarah owes £36.80. What should it say, in pounds?', say: 'Every pupil, cake and order now has a number. The Orders table uses numbers, not names. Sarah is pupil 1. She has a clue, but first she wants her bill fixed.',
       how: 'Add the orders for pupil 1. Then multiply by £1.50.', work: '10 + 8 + 6 = 24 cupcakes. 24 × £1.50 = £36.',
       help: ['Find the orders for pupil 1.', 'Add them. Multiply by the cupcake price.', 'Type the answer. Click Check.'],
       sayEnd: 'Her bill is £36. The old sheet said £36.80, which is 80p too much.'
@@ -243,7 +243,7 @@
       bigEnd: 'Five cells for one price change.', guessOk: 'Your guess was right.', guessNo: 'You guessed {g}.'
     },
     new1: {
-      job: 'Now the database. Click the cupcake price in the Cakes table.', help: ['The price is stored in one table only.', 'Find Cupcake in the Cakes table.', 'Click its price.'],
+      job: 'Your linked tables are a database. Click the cupcake price in the Cakes table.', help: ['The price is stored in one table only.', 'Find Cupcake in the Cakes table.', 'Click its price.'],
       noCake: 'That is not the cupcake.', noOrders: 'The price is not stored in Orders.', noPupils: 'The price is not stored in Pupils.',
       bigEnd: 'One cell. Every bill is right again.', sayEnd: 'Sarah now owes 24 cupcakes × £1.75 = £42.',
       billsLab: 'Every bill, before and now', billHeads: ['Bill before', 'Bill now'], raceLab: 'The race', oldAt: 'Old sheet: {n} cells, {s} seconds', newAt: 'Your tables: 1 cell, {s} seconds', oldNo: 'Old sheet: {n} cells', newNo: 'Your tables: 1 cell',
@@ -264,7 +264,7 @@
     },
     out: {
       rankLab: 'Your detective rank', ranks: ['Detective', 'Inspector', 'Chief Inspector'], rankAt: [0, 8, 12],
-      say: 'Each fact is stored once, so there is only one copy to get right.', say2: 'Key fields link the tables.', fgAt: 'Right first go: {n} of {m}',
+      say: 'Each fact is stored once, so there is only one copy to get right.', say2: 'Key fields link the tables.', fgAt: 'Puzzles right first go: {n} of {m}',
       job: 'Click Next for more to try.', help: ['The main part is finished.', 'Click Next.'],
       accOk: 'Your accusation was right.', accNo: 'Your accusation was wrong, but the number put it right.'
     },

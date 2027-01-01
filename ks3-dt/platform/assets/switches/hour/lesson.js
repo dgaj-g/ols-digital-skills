@@ -117,7 +117,7 @@
     },
     make: function (sp, w) {
       var F = S.make, bare = sp.mode === 'bare' && w.tries < 2, showT = sp.mode === 'seen' || w.tries >= 2, t = E.value(w.bits);
-      var h = say(F[(sp.mode === 'blind' || sp.mode === 'byte') && (showT || w.ok) ? 'sayShown' : { seen: 'saySeen', blind: 'sayBlind', bare: 'sayBare', byte: 'sayByte' }[sp.mode]]) +
+      var h = say(F[(sp.mode === 'blind' || sp.mode === 'byte') && (showT || w.ok) ? 'sayShown' : { seen: 'saySeen', blind: 'sayBlind', bare: bare ? 'sayBare' : 'sayBareShown', byte: 'sayByte' }[sp.mode]]) +
         '<div class="sw-lock">' + lampRow(w.bits, { act: 'tog', labels: bare ? 0 : null, keep: 1, off: w.ok, group: S.tagSwitches }) + '<div class="sw-side">' + plate(sp.t) + (showT || w.ok ? total(w.bits, 1) : '') + '</div></div>';
       if (w.ok) h += say(f(F.ok, { sum: sumText(w.bits), n: sp.t }), 'new verdict ok') + nextBtn();
       else h += (w.msg >= 0 ? say(f(F.no, { t: w.msg, n: sp.t }) + costText(), 'new verdict no') : '') + '<div class="row">' + tryBtn() + '</div>';
@@ -224,7 +224,7 @@
     var at = w.wrong.length ? w.wrong[0] : w.let.findIndex(function (c) { return !c; });
     var live = !(w.ok || w.told);
     scr.cls = 'sw-wide';
-    scr.spot = live && at >= 0 ? '.sw-grp[data-g="' + at + '"]' : null; scr.spotTag = S.tagStart;
+    scr.spot = live && at >= 0 ? '.sw-grp[data-g="' + at + '"] .sw-row' : null; scr.spotTag = S.tagStart;
     scr.focus = live && at >= 0 ? '.sw-let[data-i="' + at + '"]' : null;
     scr.input = function (el) {
       if (!el.classList.contains('sw-let')) return;

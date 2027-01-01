@@ -287,8 +287,8 @@ const EXPECT = {
      `extras` entry, because the zone grants nothing and writes nothing. */
   'j3-2': { xp: 57, chunks: 9, presses: 28, marks: 13, badges: 2 }
 };
-const OUT = path.join('/Users/damiengartland/Desktop/Claude Work/KS3 DT Platform',
-  'qa-l2-l5-review', 'l' + NUM.toLowerCase() + (WHO === 'anya' ? '' : '-' + WHO));
+const OUT = path.join(process.env.KS3DT_SIT_OUT || '/Users/damiengartland/Desktop/Claude Work/KS3 DT Platform/qa-l2-l5-review',
+  'l' + NUM.toLowerCase() + (WHO === 'anya' ? '' : '-' + WHO));
 fs.mkdirSync(OUT, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const GHOST_WAIT = 420;

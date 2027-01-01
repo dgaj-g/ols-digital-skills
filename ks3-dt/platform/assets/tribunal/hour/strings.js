@@ -28,11 +28,11 @@
       helpSoon: ['You stopped with lots of time to spare.', 'Try again: let the bar fill further.', 'Stop just before the bar is full.'],
       jobSoon: 'Click Try again. Or click your first verdict.',
       soonBig: 'Stopped at {s} seconds. Safe, but very early. Let it listen longer.',
-      big: "Conor plays Maeve's voice to an AI app.", who: 'They are classmates. The app can copy a voice.', ask: 'How long dare you let it listen?',
+      big: "Conor plays Maeve's voice to an AI app.", who: 'It can copy voices.', ask: 'How long is safe?',
       job: 'Click Play the clip. Stop it before the bar is full.', jobRun: 'Click Stop the clip just before the bar is full.',
       help: ['Click Play the clip.', 'A bar fills up on the right.', 'Click Stop the clip before the bar is full.'],
       helpRun: ['The clip is playing now.', 'The bar fills as the AI listens.', 'Click Stop the clip before the bar is full.'],
-      wave: "Maeve's voice message", need: 'What the AI has heard', secs: '{s} seconds', play: 'Play the clip', stop: 'Stop the clip', again: 'Try again', best: 'Your closest stop: {s} seconds',
+      wave: "Maeve's voice message", need: 'AI has heard', secs: '{s} seconds', play: 'Play the clip', stop: 'Stop the clip', again: 'Try again', best: 'Your closest stop: {s} seconds',
       stamps: ['Stopped in time', 'Voice copied', 'Too soon'],
       winBig: 'Stopped at {s} seconds. It needs about three.', loseBig: 'Too late. It needed about three seconds.',
       defs: 'A verdict is your decision. A safeguard is a rule that makes something safer.'

@@ -85,7 +85,7 @@ async function mine(o,g){const P=strip([0,1,2,3].map(i=>({c:SKY[i]}))),ST0=[['wa
   const need=(P,left)=>first&&left.length?`Your turn! Make the next adventure. <b>Change panel${left.length>1?'s':''} ${left.join(', ').replace(/, (\d)$/,' and $1')}.</b>`:!P.some(p=>p.L.some(l=>l.t))?'Now somebody has to <b>say something</b>.':'';
   await desk(P,{key:'page',base,need,hint:(P,left)=>{const n=first&&left[0],p=n&&P[n-1];
    if(n===1)return HP.bring('trampoline',p,235,205,'Drag <b>the trampoline</b> into panel 1. What will she do with it?');
-   if(n===2)return HP.cur(p,'Click <b>panel 2</b> to work on it.')||HP.tab('Zadie','Open <b>Zadie</b>. It has her faces and how she stands.')||HP.hit('#shelf [data-f=lol]','Pick a <b>new face</b> for her. This one is laughing.');
+   if(n===2)return HP.cur(p,'Click <b>panel 2</b> to work on it.')||HP.tab('Zadie','Click <b>Zadie</b>. Her faces and ways to stand are there.')||HP.hit('#shelf [data-f=lol]','Pick a <b>new face</b> for her. This one is laughing.');
    if(n===3)return HP.cur(p,'Click <b>panel 3</b> to work on it.')||HP.tab('Background','Open <b>Background</b>. It has the sky, the roof and the close-up.')||HP.hit('#shelf [data-z="1"]','<b>Close-up</b> brings the picture right up to her face.');
    if(n===4)return HP.bring('crocodile',p,240,205,'Drag <b>the crocodile</b> into panel 4. He always says something.');
    if(!P.some(p=>p.L.some(l=>l.t)))return HP.tab('Text','Open <b>Text</b> to give somebody words.')||HP.type('#wd','Hold on, Kevin!','Click in the box and type some words. Anything you like.');

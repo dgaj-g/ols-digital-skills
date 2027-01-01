@@ -9,7 +9,7 @@
  },
  "common.watched": {
   "from": "I watched it. Now me.",
-  "to": "I have watched. Now I will try."
+  "to": "I have read this. Now I will try."
  },
  "common.outOfTime": {
   "from": "Time is nearly up. Finish this part. Then press Finish in the strip at the top. The other parts stay open for next time.",
@@ -50,7 +50,7 @@
  },
  "c1.show2": {
   "from": "Press Enter and the box shows 30000. The sum stays hidden behind it.",
-  "to": "Watch. Enter is pressed, and D3 shows 30000. The sum is still there in the Sum bar. The box itself only shows the answer."
+  "to": "If you type this sum in D3 and press Enter, D3 will show 30,000. The sum stays in the Sum bar. D3 shows only the answer."
  },
  "c1.judge.no-follow": {
   "from": "The number is right, but the sum uses the wrong boxes. Use B3 and C3, so it changes when they change.",
@@ -82,7 +82,7 @@
  },
  "c2.show2": {
   "from": "Watch. Drag the little square at the bottom right of D3 down.",
-  "to": "Watch the little square at the bottom right of D3 being dragged down."
+  "to": "When you click D3, a little square shows at its bottom right corner. On the next screen you will drag that square down to D5."
  },
  "c2.h2": {
   "from": "Press on the square and drag down over D4 and D5. Let go.",
@@ -114,19 +114,19 @@
  },
  "c2.predictD6Right": {
   "from": "Yes, 36,300. Now make D6 say it.",
-  "to": "Yes, the answer is 36,300. Now type the sum in D6 so that it shows 36,300."
+  "to": "Yes, the answer is 36,300. Click Next. Then type a sum in D6. The sum should make D6 show 36,300."
  },
  "c2.predictD6Wrong": {
   "from": "It is 36,300. Now make D6 say it.",
-  "to": "The answer is 36,300. Now type the sum in D6 so that it shows 36,300."
+  "to": "The answer is 36,300. Click Next. Then type a sum in D6. The sum should make D6 show 36,300."
  },
  "c2.predictD12Right": {
   "from": "Yes. Out is bigger than in. Write the sum and see the minus sign.",
-  "to": "Yes. The money out is bigger than the money in. Write the sum in D12 and look for the minus sign."
+  "to": "Yes. The money out is bigger than the money in. Click Next. Then type the sum in D12. Look for a minus sign in the answer."
  },
  "c2.predictD12Wrong": {
   "from": "Out is bigger than in, so profit sits below zero. Write the sum and see.",
-  "to": "The money out is bigger than the money in, so profit is below zero. Write the sum in D12 and look for the minus sign."
+  "to": "The money out is bigger than the money in, so profit is below zero. Click Next. Then type the sum in D12. Look for a minus sign in the answer."
  },
  "c3.show1": {
   "from": "IF asks a question, then picks words.",
@@ -134,7 +134,7 @@
  },
  "c3.show3": {
   "from": "The brackets hold the question, then the yes words, then the no words.",
-  "to": "Put three things in the brackets, in this order. Type the question first. Then type the words for yes. Last, type the words for no."
+  "to": "Three things go in the brackets. First the question. Then the words for yes. Then the words for no."
  },
  "c3.ask": {
   "from": "In D13: if the profit is more than 0, say Book her. Otherwise say Not yet.",
@@ -170,7 +170,7 @@
  },
  "c4.intro": {
   "from": "Ivy Rain’s manager is on the phone with three questions. You have 90 seconds for each one. If time runs out, Aoife asks again with no clock.",
-  "to": "Aoife is phoning with three questions from Ivy Rain’s manager. You get 90 seconds for each question. If time runs out, Aoife asks that question again. The second time, there is no clock."
+  "to": "I have three questions from Ivy Rain’s manager. You get 90 seconds for each one. If time runs out, I will ask it again. The second time, there is no clock."
  },
  "c4.q.1.ask": {
   "from": "He says at £30 only 1,000 tickets sell. Do we still make money?",
@@ -206,11 +206,11 @@
  },
  "c5.predictRight": {
   "from": "Yes. The hoodie is 30, and 30 times 1.25 is 37.50. Now change B1 and see.",
-  "to": "Yes. The hoodie costs £30. With VAT at 25%, you multiply by 1.25. £30 times 1.25 is £37.50. Now change B1 and see."
+  "to": "Yes. The hoodie costs £30. With VAT at 25%, you multiply the price by 1.25. £30 times 1.25 is £37.50. Click Next. Then change B1 and watch C4."
  },
  "c5.predictWrong": {
   "from": "Not that one. The hoodie is 30, and 30 times 1.25 is 37.50. Now change B1 and see.",
-  "to": "Not that one. The hoodie costs £30. With VAT at 25%, you multiply by 1.25. £30 times 1.25 is £37.50. Now change B1 and see."
+  "to": "Not that one. The hoodie costs £30. With VAT at 25%, you multiply the price by 1.25. £30 times 1.25 is £37.50. Click Next. Then change B1 and watch C4."
  },
  "c5.doneLine": {
   "from": "Part 5 is done. You can pin a box, and you know why.",
@@ -676,5 +676,85 @@
   "from": null,
   "to": "Click C3, then press Fill down. It does the drag for you.",
   "why": "V114 stuck fixes (STUCK_FIXES_V114_SPEC.md)"
+ },
+ "c1.show1": {
+  "from": "Watch. 1,200 tickets sell at £25 each. The * key means times.",
+  "to": "Here is how it works. B3 holds the number of tickets, 1,200. C3 holds the price of each ticket, £25. To get the ticket money, multiply B3 by C3. The * key means times."
+ },
+ "c1.predictRight": {
+  "from": "Yes. 1,300 times 25 is 32,500. Now change B3 and see.",
+  "to": "Yes. 1,300 times 25 is 32,500. Click Next. Then change B3 and watch D3."
+ },
+ "c1.predictWrong": {
+  "from": "Not that one. 1,300 times 25 is 32,500. Now change B3 and see.",
+  "to": "Not that one. 1,300 times 25 is 32,500. Click Next. Then change B3 and watch D3."
+ },
+ "c1.predict2": {
+  "from": "What will D3 show?",
+  "to": "Guess first. After C3 becomes 30, what will D3 show?"
+ },
+ "c1.predictRight2": {
+  "from": "Yes. 1,200 times 30 is 36,000. Now change C3 and see.",
+  "to": "Yes. 1,200 times 30 is 36,000. Click Next. Then change C3 and watch D3."
+ },
+ "c1.predictWrong2": {
+  "from": "It will show 36,000, because 1,200 times 30 is 36,000. Now change C3 and see.",
+  "to": "Not that one. D3 will show 36,000, because 1,200 times 30 is 36,000. Click Next. Then change C3 and watch D3."
+ },
+ "c2.show3": {
+  "from": "The sum is copied. D4 reads =B4*C4: the box names moved down too.",
+  "to": "Dragging the square copies the sum. D4 will get =B4*C4. The box names move down one row too."
+ },
+ "c2.ask": {
+  "from": "Drag the square on D3 down to D5. Or click D3, then Fill down.",
+  "to": "Click D3. Then drag its little square down to D5, or click Fill down."
+ },
+ "c2.predictD6": {
+  "from": "Before you write it: 30,000 + 1,500 + 4,800 is…",
+  "to": "Next you will add up all the money coming in. The total goes in D6. Guess first: 30,000 + 1,500 + 4,800 is…"
+ },
+ "c2.predictD12": {
+  "from": "Money in is 36,300. Money out is 38,000. Profit will be…",
+  "to": "Next you will work out the profit. Money in is 36,300 and money out is 38,000. Guess first: the profit will be…"
+ },
+ "c3.show2": {
+  "from": "The > sign asks: is B3 more than 1,000? Yes, so it says Big night.",
+  "to": "This is only an example, so do not type it. The > sign means \"more than\". So the sum asks: is B3 more than 1,000? It is, so a box with this sum would show Big night."
+ },
+ "c3.testPredict": {
+  "from": "What will D13 say? Pick one.",
+  "to": "Guess first. With a fee of £9,000, what will D13 say? Pick one."
+ },
+ "c3.testRight": {
+  "from": "Yes. A cheaper fee leaves a profit above zero. Now try it.",
+  "to": "Yes. A cheaper fee leaves a profit above zero. Click Next. Then try the £9,000 fee yourself."
+ },
+ "c3.testWrong": {
+  "from": "A cheaper fee leaves a profit above zero, so D13 says Book her. Now try it.",
+  "to": "A cheaper fee leaves a profit above zero, so D13 says Book her. Click Next. Then try the £9,000 fee yourself."
+ },
+ "c5.show1": {
+  "from": "To add VAT, multiply the price by (1 + rate). The rate is 0.2, so that is times 1.2. For the T-shirt, type =B3*(1+B1).",
+  "to": "The new price is the old price plus the tax. The tax is 0.2 of the price. Look at 1 + 0.2. The 1 stands for the old price. The 0.2 stands for the tax. For the T-shirt, the sum in C3 is =B3*(1+B1)."
+ },
+ "c5.ask2": {
+  "from": "Fill C3 down to C6.",
+  "to": "Click C3. Drag its little square down to C6, or click Fill down."
+ },
+ "c5.wobble": {
+  "from": "Look at C4, C5 and C6. Something has gone wrong.",
+  "to": "C4 shows #VALUE!. This means its sum used a word. C5 and C6 are wrong too. Their sums used a price as the VAT rate."
+ },
+ "c5.wobbleWhy1": {
+  "from": "Click C4. Its sum reads =B4*(1+B2). The copy moved B1 down to B2.",
+  "to": "Look at the Sum bar. The sum in C4 is =B4*(1+B2). Copying the sum down changed B1 to B2."
+ },
+ "c5.ask3": {
+  "from": "Click C3, type =B3*(1+$B$1), press Enter. Then fill down to C6.",
+  "to": "Click C3, type =B3*(1+$B$1), press Enter. Then click Fill down."
+ },
+ "common.minsLeft": {
+  "from": "{m} minutes left in this hour",
+  "to": "Minutes left in this hour: {m}"
  }
 }

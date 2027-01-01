@@ -21,8 +21,8 @@ function drawCut(H){var e=H.eye,pr=null;if(e){var gx=e.h.x+(e.st==='come'?(1-Mat
  sciss(H.tip[0],H.tip[1],H.path?Math.abs(Math.sin(S.t*18))*.42+.08:.32,H.inBeam(H.tip));
  x.fillStyle='rgba(30,12,0,'+(.25+.06*Math.sin(S.t*2))+')';x.fillRect(0,0,W,6);
  /* what is left: cardboard, her suspicion, the coats, the clock */
- bar3(868,14,170,H.left,H.left<.25?'#ff3b30':'#f3cf9b','Cardboard left');bar3(1050,14,170,H.sus,H.sus>.6?'#ff3b30':'#be4bdb','Mrs Pringle is sure');
- for(i=0;i<3;i++){var cx=884+i*30;pp([cx-9,58,cx+9,58,cx+12,84,cx-12,84],i<H.out.length?'#ff3b30':'rgba(255,255,255,.35)',2);}tx(H.out.length+' of 3 walked out',1048,72,15,'#fff');clockFace([1300,52,40]);fxs();}
+ bar3(868,14,170,H.left,H.left<.25?'#ff3b30':'#f3cf9b','Cardboard left');bar3(1050,14,170,H.sus,H.sus>.6?'#ff3b30':'#be4bdb','She thinks you are inside');
+ for(i=0;i<3;i++){var cx=884+i*30;pp([cx-9,58,cx+9,58,cx+12,84,cx-12,84],i<H.out.length?'#ff3b30':'rgba(255,255,255,.35)',2);}tx(H.out.length+' of 3 gave up',1048,72,15,'#fff');clockFace([1300,52,40]);fxs();}
 function bar3(a,b,w,v,c,t){x.fillStyle='rgba(40,16,0,.62)';x.fillRect(a-5,b-5,w+10,40);x.fillStyle='rgba(255,255,255,.2)';x.fillRect(a,b+19,w,11);x.fillStyle=c;x.fillRect(a,b+19,w*Math.max(0,Math.min(1,v)),11);tx(t,a+1,b+8,15,'#fff','left');}
 function sciss(a,b,o,hot){x.save();x.translate(a,b);x.rotate(.7);[-1,1].forEach(function(q){x.save();x.rotate(q*o);pp([-4,0,4,0,2,-0,1,-34+34,5,40,-5,40],'#dee2e6',2);x.strokeStyle=hot?'#ff3b30':'#e8590c';x.lineWidth=6;x.beginPath();x.arc(q*4,53,11,0,7);x.stroke();x.restore();});x.restore();}
 

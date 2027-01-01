@@ -556,7 +556,7 @@ console.log('\n== 8. both clouds are first-class DT homes (DFM 252) ==');
 
   /* Neither cloud may be described as the one DT actually uses. */
   const briefWords = JSON.stringify(chunk('sq-brief').config);
-  check(/two clouds: Google Drive and OneDrive/i.test(briefWords) && /same folders in both/i.test(briefWords),
+  check(/(two clouds|have two): Google Drive and OneDrive/i.test(briefWords) && /same folders in both/i.test(briefWords),
     'and the first card says plainly that she builds the same folders in both clouds');
 
   /* The honest asymmetry (DFM 252d): only Drive is machine-checked, and the

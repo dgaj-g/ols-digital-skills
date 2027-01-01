@@ -11,7 +11,7 @@
    "ring": null,
    "inset": null,
    "says": "the real if/else block on the neutral demo, both parts labelled",
-   "contentVersion": "2026-12-31d",
+   "contentVersion": "2027-01-01b",
    "px": "1440x768"
   },
   "contracts": {
@@ -23,9 +23,9 @@
    "contentAnchor": "Track: a variable counts. A variable is a number the game remembers, like the score.",
    "cardText": "OLS GAMES · COMMISSIONS · One brief for every game · React: an if/else chooses · Track: a variable counts. A variable is a number the game remembers, like the score. · End: the game finishes · Works: passes four tests · Catch It · Catch the falling apples. · OPEN · Maze Escape · Get the beetle out. · OPEN · Quiz Master · Host a quiz show. · OPEN",
    "says": "the contracts desk, all three still open",
-   "contentVersion": "2026-12-31d",
+   "contentVersion": "2027-01-01b",
    "crop": null,
-   "chunkHash": "145fc874d179",
+   "chunkHash": "0d7a4deb93a1",
    "px": "1892x1024"
   },
   "film": {
@@ -37,7 +37,7 @@
    "contentAnchor": "This film teaches only the if/else block. Next, your blueprint lists the blocks to add to your game.",
    "cardText": "Masterclass: Making Your Game React · From sequence to selection · The if/else block · This film teaches only the if/else block. Next, your blueprint lists the blocks to add to your game. · Done watching",
    "says": "the masterclass player and its two chapters",
-   "contentVersion": "2026-12-31d",
+   "contentVersion": "2027-01-01b",
    "crop": null,
    "chunkHash": "eae27461490d",
    "px": "1748x1484"
@@ -47,14 +47,14 @@
    "kind": "app",
    "chunkId": "build",
    "selector": ".chunk-host .std-tool",
-   "textSnippet": "📍 In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite.",
-   "contentAnchor": "📍 In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite.",
-   "cardText": "1 · THE KIT · Start here. · Your kit cannot choose, count or end yet. A yellow note in it, the STUDIO NOTE, shows where your blocks go. · ⬇️ Download the Catch It kit · Open the Scratch editor ↗ · 📍 In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite. · The kit is open in Scratch, and I found its STUDIO NOTE comment",
+   "textSnippet": "📍 Load it in Scratch. Your blocks go at the yellow STUDIO NOTE on the Apple sprite.",
+   "contentAnchor": "📍 Load it in Scratch. Your blocks go at the yellow STUDIO NOTE on the Apple sprite.",
+   "cardText": "1 · THE KIT · Start here. · Your kit is a half-made game. · ⬇️ Download the Catch It kit · Open the Scratch editor ↗ · 📍 Load it in Scratch. Your blocks go at the yellow STUDIO NOTE on the Apple sprite. · The kit is open in Scratch, and I found its STUDIO NOTE comment",
    "says": "the Studio Desk at the top of the sprint, QA checks still locked",
-   "contentVersion": "2026-12-31d",
+   "contentVersion": "2027-01-01b",
    "crop": null,
-   "chunkHash": "415a455de764",
-   "px": "912x1054"
+   "chunkHash": "7e188d1d7e1e",
+   "px": "912x908"
   },
   "press": {
    "name": "press",
@@ -65,14 +65,14 @@
    "contentAnchor": "🙈 Touring? This means you are playing other games. First, go to 2 classmates' desks and play their games. Remember each studio name, so you can find the games. Then come back to this page. Click those games on the marquee, the board of games below, and write your reviews.",
    "cardText": "OLS GAMES · PRESS NIGHT · The gallery floor · Press passes: 2 to spend · Half the class shows first. The other half plays. Your teacher says which half you are in, and when to swap. · 🎪 Exhibiting? This means you are showing your game. Keep this page open beside Scratch. Run your game full screen. Welcome players and show them the controls. Reviews of your game appear below. Is your game not finished? Show it anyway. · 🙈 Touring? This means you are playing other games. First, go to 2 classmate",
    "says": "Press Night down to the first studio really on the marquee",
-   "contentVersion": "2026-12-31d",
+   "contentVersion": "2027-01-01b",
    "crop": {
     "to": ".gal-marquee-grid .gal-marquee-card",
     "keepFrac": 0.76,
     "from": null,
     "fromFrac": 0
    },
-   "chunkHash": "2c6aaef86f10",
+   "chunkHash": "772d977456bb",
    "px": "1892x1466"
   },
   "selfeval": {
@@ -80,18 +80,18 @@
    "kind": "app",
    "chunkId": "selfeval",
    "selector": ".chunk-host .se-card",
-   "textSnippet": "Answer each sentence and how today felt. Then you can send.",
-   "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
-   "cardText": "How did it go? · I can use if/else so my game reacts differently. · ✓ I can · ≈ Getting there · ✗ Not yet · I can check my game against a checklist before sharing. · ✓ I can · ≈ Getting there · ✗ Not yet · I can find bugs in a game that looks finished. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
+   "textSnippet": "I can check my game against a checklist before sharing.",
+   "contentAnchor": "I can check my game against a checklist before sharing.",
+   "cardText": "How did it go? · I can use if/else so my game reacts differently. · ✓ I can · ≈ Getting there · ✗ Not yet · I can check my game against a checklist before sharing. · ✓ I can · ≈ Getting there · ✗ Not yet · I can find bugs in a game that looks finished. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Click one button in each row. Then click Send & finish. · Send & finish",
    "says": "the top of the compulsory How did it go? screen: its heading and the first rating row, untouched",
-   "contentVersion": "2026-12-31d",
+   "contentVersion": "2027-01-01b",
    "crop": {
     "to": ".se-row .se-chips",
     "keepFrac": 0.222,
     "from": null,
     "fromFrac": 0
    },
-   "chunkHash": "77a4961f1746",
+   "chunkHash": "826f62f1a889",
    "px": "1372x351"
   },
   "open-contract": {
@@ -102,8 +102,8 @@
    "textSnippet": "STUDIO NAME Sign the contract",
    "contentAnchor": null,
    "cardText": "STUDIO NAME Sign the contract",
-   "chunkHash": "145fc874d179",
-   "contentVersion": "2026-12-31d",
+   "chunkHash": "0d7a4deb93a1",
+   "contentVersion": "2027-01-01b",
    "px": "1224x366",
    "by": "opening-shots",
    "marks": {
@@ -126,11 +126,11 @@
    "kind": "app",
    "chunkId": "build",
    "selector": ".std-tool",
-   "textSnippet": "📍 In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite.",
-   "contentAnchor": "📍 In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite.",
-   "cardText": "1 · THE KIT Start here. Your kit cannot choose, count or end yet. A yellow note in it, the STUDIO NOTE, shows where your blocks go. ⬇️ Download the Catch It kit Open the Scratch editor ↗ 📍 In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite. The kit is open in Scratch, and I found its STUDIO NOTE comment",
-   "chunkHash": "415a455de764",
-   "contentVersion": "2026-12-31d",
+   "textSnippet": "📍 Load it in Scratch. Your blocks go at the yellow STUDIO NOTE on the Apple sprite.",
+   "contentAnchor": "📍 Load it in Scratch. Your blocks go at the yellow STUDIO NOTE on the Apple sprite.",
+   "cardText": "1 · THE KIT Start here. Your kit is a half-made game. ⬇️ Download the Catch It kit Open the Scratch editor ↗ 📍 Load it in Scratch. Your blocks go at the yellow STUDIO NOTE on the Apple sprite. The kit is open in Scratch, and I found its STUDIO NOTE comment",
+   "chunkHash": "7e188d1d7e1e",
+   "contentVersion": "2027-01-01b",
    "px": "884x524",
    "by": "opening-shots",
    "marks": {}
@@ -143,8 +143,8 @@
    "textSnippet": "Click the green flag. Catch just one apple, and watch the score before and after.",
    "contentAnchor": "Click the green flag. Catch just one apple, and watch the score before and after.",
    "cardText": "1 The catch scores ▲ THE TEST Click the green flag. Catch just one apple, and watch the score before and after. I tried it — let me say what happened",
-   "chunkHash": "415a455de764",
-   "contentVersion": "2026-12-31d",
+   "chunkHash": "7e188d1d7e1e",
+   "contentVersion": "2027-01-01b",
    "px": "1520x470",
    "by": "opening-shots",
    "marks": {
@@ -170,8 +170,8 @@
    "textSnippet": "Catch the falling apples.",
    "contentAnchor": "Catch the falling apples.",
    "cardText": "Catch It Catch the falling apples. OPEN Quiz Master Host a quiz show. OPEN",
-   "chunkHash": "145fc874d179",
-   "contentVersion": "2026-12-31d",
+   "chunkHash": "0d7a4deb93a1",
+   "contentVersion": "2027-01-01b",
    "px": "1640x604",
    "by": "opening-shots",
    "marks": {
@@ -248,8 +248,8 @@
    "textSnippet": "🗺️ Open the blueprint 🎥 The worked example & the tests 🎥 The idea — watch the first half again",
    "contentAnchor": "🗺️ Open the blueprint 🎥 The worked example & the tests 🎥 The idea — watch the first half again",
    "cardText": "2 · THE BLUEPRINT Keep this open while you build. Add the blocks in order. Step 3 is the big one, at the STUDIO NOTE. 🗺️ Open the blueprint 🎥 The worked example & the tests 🎥 The idea — watch the first half again",
-   "chunkHash": "415a455de764",
-   "contentVersion": "2026-12-31d",
+   "chunkHash": "7e188d1d7e1e",
+   "contentVersion": "2027-01-01b",
    "px": "884x524",
    "by": "opening-shots",
    "marks": {}
@@ -262,8 +262,8 @@
    "textSnippet": "Try each test in Scratch. Click what really happened. A fail shows the fix.",
    "contentAnchor": "Try each test in Scratch. Click what really happened. A fail shows the fix.",
    "cardText": "3 · THE QA DESK Test once your game runs. Try each test in Scratch. Click what really happened. A fail shows the fix. 1 The catch scores ▼ 2 A miss costs a life ▼ 3 One fall, one outcome ▼ 4 Game over means over ▼",
-   "chunkHash": "415a455de764",
-   "contentVersion": "2026-12-31d",
+   "chunkHash": "7e188d1d7e1e",
+   "contentVersion": "2027-01-01b",
    "px": "884x524",
    "by": "opening-shots",
    "marks": {}
@@ -274,24 +274,24 @@
    "chunkId": "press",
    "selector": ".gal-marquee-head, .gal-marquee-grid",
    "textSnippet": "The marquee — pick a studio, play it at their desk, then review it here",
-   "contentAnchor": null,
-   "cardText": "The marquee — pick a studio, play it at their desk, then review it here BRAMBLE ROW STUDIO Comet Catch Move the tray with the arrow keys. Catch the comets before they land. A CATCHING GAME PAPER LANTERN GAMES Lantern Drop Move the lantern left and right. Catch the sparks before they land. A CATCHING GAME",
-   "chunkHash": "2c6aaef86f10",
-   "contentVersion": "2026-12-31d",
-   "px": "1093x387",
+   "contentAnchor": "Read the claim, click T or F. Three rounds, no second guesses.",
+   "cardText": "The marquee — pick a studio, play it at their desk, then review it here BRAMBLE ROW STUDIO Comet Catch Move the tray with the arrow keys. Catch the comets before they land. A CATCHING GAME PAPER LANTERN GAMES Lantern Drop Move the lantern left and right. Catch the sparks before they land. A CATCHING GAME QUICKFIRE QUIZ CO True or False? Read the claim, click T or F. Three rounds, no second guesses. A CATCHING GAME",
+   "chunkHash": "772d977456bb",
+   "contentVersion": "2027-01-01b",
+   "px": "1180x418",
    "by": "opening-shots",
    "marks": {
     "studio": [
-     40,
-     110,
-     290,
-     36
+     50,
+     121,
+     488,
+     35
     ],
     "game": [
-     559,
-     73,
-     522,
-     303
+     604,
+     79,
+     564,
+     328
     ]
    }
   },
@@ -303,8 +303,8 @@
    "textSnippet": "File the review · signed",
    "contentAnchor": null,
    "cardText": "File the review · signed",
-   "chunkHash": "2c6aaef86f10",
-   "contentVersion": "2026-12-31d",
+   "chunkHash": "772d977456bb",
+   "contentVersion": "2027-01-01b",
    "px": "1144x454",
    "by": "opening-shots",
    "marks": {

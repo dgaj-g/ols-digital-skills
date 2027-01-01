@@ -4,7 +4,7 @@ window.S = {
   lesson: { code: 'J3 · Lesson 6', title: 'The Night Desk', slot: 'Data Newsroom' },
   rail: { late: 'Late shift', donow: 'Do now', open: 'The job', c1: '1 · The question', c2: '2 · Two at once', c3: '3 · One week', c4: '4 · Either one', c5: '5 · Leave out', c6: '6 · The rush', front: 'Front page', close: 'Finish' },
   common: { next: 'Next', partOf: 'Part {n} of 9', minsLeft: 'Minutes left: {m}', pause: 'Pause', paused: 'Paused. Nothing is lost.', resume: 'Carry on', here: 'You are here', xp: '{n} points', hintN: 'Hint {n} of 3', hint: 'Hint', ask: 'Ask the table', clear: 'Clear', showing: 'Showing {n} of {all} {what}', people: 'people', days: 'days', andMore: 'and {n} more rows', bank: 'Word bank: click a word to add it.', boxHint: 'Type a rule, then press Enter' },
-  stamp: { PRINT: 'PRINT', SPIKE: 'SPIKE', why: 'Why?', reasons: { numbers: 'The numbers say no', few: 'Too few people', cherry: 'Only the best bit', cause: 'One did not cause the other', backed: 'The numbers back it' }, confirm: 'Stamp it', missing: 'Pick a stamp and a reason first.', stamped: 'You stamped it {stamp}. Your reason: {reason}.' },
+  stamp: { PRINT: 'PRINT', SPIKE: 'SPIKE', why: 'Why?', reasons: { numbers: 'The numbers say no', few: 'Too few people', cherry: 'Only the best part was counted', cause: 'One thing did not cause the other', backed: 'The numbers back it' }, confirm: 'Stamp it', missing: 'Pick a stamp and a reason first.', stamped: 'You stamped it {stamp}. Your reason: {reason}.' },
   donow: { kicker: 'Do now', intro: 'Here are five quick questions from earlier lessons. Click an answer to see if it is right.', progress: 'Question {n} of 5', right: 'Right.', wrong: 'Not that one. The green one is right.', finish: 'You have done all five questions. Next is tonight’s job.', button: 'Start tonight' },
   opening: { kicker: 'Tonight', line1: 'You will check if headlines are telling the truth.', line2: 'Posts, adverts and the news are not always true.', button: 'Start' },
   story: { kicker: '10:02 pm · Dee Lavery, editor', from: 'Dee', b1: 'Fionn, our reporter, went home sick.', b2: 'Check his six headlines before midnight.', b3: 'Stamp PRINT on the true ones. Stamp SPIKE on the rest. SPIKE means you throw the headline in the bin.', readAll: 'Show all the texts', go: 'Open the desk' },
@@ -12,8 +12,8 @@ window.S = {
   tour: { kicker: 'The desk', s1: 'This is the table. Each row is one person.', s2: 'Type a rule in this box. The table keeps only rows that fit.', s3: 'This is the count. It shows how many rows are left.', next: 'Next', done: 'Next' },
   c1: {
     title: 'The question', headline: 'Eight hours of sleep lifts exam scores', byline: 'Fionn · page 3',
-    showKicker: 'Dee shows you', show1: 'A rule has a column, a sign and a number.', showDemo: 'age < 20', show2: '< means less than, so this keeps people under 20.',
-    ask: 'Keep only the people who slept eight hours or more.', h1: 'The column is sleep_hours. Eight or more is >=.', h2: 'Write sleep_hours, then >=, then 8.', h3: 'Type this, then press Enter.', h3code: 'sleep_hours >= 8',
+    showKicker: 'Dee shows you', show1: 'A rule has a column, a sign and a number.', showDemo: 'age < 20', show2: '< means less than. > means more than. This rule keeps people under 20.',
+    ask: 'Keep only the people who slept eight hours or more.', h1: 'The column is sleep_hours. Eight or more is written >= 8.', h2: 'Write sleep_hours, then >=, then 8.', h3: 'Type this, then press Enter.', h3code: 'sleep_hours >= 8',
     judge: { ok: 'Right. 17 people. A rule like this is a query.', wrong: 'Your rule keeps {got} rows, not 17. Check the sign.' },
     compareKicker: 'Now compare', compare1: 'Those 17 scored 61.0 on average.', compare2: 'The other 43 scored 65.3.', predict: 'Is the headline true?', options: ['No. The people who slept eight hours or more scored lower.', 'Yes. Sleep lifted the scores.'], right: 'Right. The numbers say the opposite.', wrong: 'No. People who slept eight or more hours scored lower than others, not higher.',
     stampShowKicker: 'How Dee stamps', stampShow1: 'Fionn asked only three people.', stampShow2: 'Dee stamped it SPIKE: do not print.', stampShow3: 'Her reason: too few people.',
@@ -24,7 +24,7 @@ window.S = {
     showKicker: 'Dee shows you', show1: 'AND keeps rows where both rules are true.', showDemo: 'age < 20 AND pet = "dog"', show2: 'Here: teens who have a dog.', show3: 'Words go in quotes. Numbers do not.',
     ask: 'Keep teens who use their phone five hours or more.', h1: 'For teens, use age < 20. For five hours or more, use phone_hours >= 5.', h2: 'Put AND between the two rules.', h3: 'Type this, then press Enter.', h3code: 'age < 20 AND phone_hours >= 5',
     judge: { ok: 'Right. 6 of the 18 teens use their phone that much.', wrong: 'Your rule keeps {got} rows, not 6. Check both rules.' },
-    predict: 'Fionn wrote "most". Six of 18 is…', options: ['One in three', 'Most of them', 'Half of them'], right: 'Right. Six of eighteen is one in three.', wrong: 'Six of eighteen is one in three. One in three is not most.',
+    predict: 'Fionn wrote "most". 6 of the 18 teens is…', options: ['One in three', 'Most of them', 'Half of them'], right: 'Right. Six of eighteen is one in three.', wrong: 'Six of eighteen is one in three. One in three is not most.',
     stampAsk: 'Now you stamp it.', stampOk: 'SPIKE. The numbers say no: 6 of 18 is not most.', stampNo: 'Six of the 18 teens use their phone five hours or more. Is that most of them?', reasonNo: 'Eighteen teens is enough. The problem is the word "most".', doneLine: 'You have done two headlines. Four are left.'
   },
   c3: {
@@ -32,7 +32,7 @@ window.S = {
     showKicker: 'Dee shows you', show1: 'BETWEEN keeps every number from the first to the second.', showDemo: 'temp_c BETWEEN 20 AND 22', show2: 'Here: summer days at 20, 21 or 22 degrees.',
     ask: 'Fionn only looked at days 40 to 46. Keep those days.', h1: 'The column is day_no.', h2: 'Write day_no, then BETWEEN, then the first day. Then write AND and the last day.', h3: 'Type this, then press Enter.', h3code: 'day_no BETWEEN 40 AND 46',
     judge: { ok: 'Right. Your rule keeps 7 days. Those days are regatta week, the week of the boat races.', wrong: 'Your rule keeps {got} days, not 7. Check both ends.' },
-    compareKicker: 'Now compare', compare1: 'Those 7 days had 3,158 visitors a day.', compare2: 'All 92 days had 2,215 visitors a day.', predict: 'What did Fionn do?', options: ['Took the best week and called it the summer.', 'Added the days up wrong.', 'He did nothing wrong. 3,000 is the right number.'], right: 'Right. One good week is not the whole summer.', wrong: 'He took the best week. All 92 days had only 2,215 visitors a day.',
+    compareKicker: 'Now compare', compare1: 'Those 7 days averaged 3,158 visitors a day.', compare2: 'All 92 days averaged 2,215 visitors a day.', predict: 'What did Fionn do?', options: ['Took the best week and called it the summer.', 'Added the days up wrong.', 'He did nothing wrong. 3,000 is the right number.'], right: 'Right. One good week is not the whole summer.', wrong: 'He took the best week. All 92 days had only 2,215 visitors a day.',
     stampAsk: 'Now you stamp it.', stampOk: 'SPIKE. Fionn used only the best week. Regatta week is not the whole summer.', stampNo: 'Can seven days show the whole summer?', reasonNo: 'Those seven days are real, but they were the best week of the summer.', doneLine: 'You have done three headlines. Three are left.'
   },
   c4: {
@@ -46,7 +46,7 @@ window.S = {
   c5: {
     title: 'Leave out', headline: 'Outside Old Town, everyone loves the new bus', byline: 'Fionn · page 4',
     showKicker: 'Dee shows you', show1: 'NOT flips a rule. It keeps the rows the rule throws out.', showDemo: 'NOT area = "Old Town"', show2: 'Here: everyone outside Old Town.', show3: 'Put NOT first.',
-    ask: 'Keep people outside Old Town who gave the bus any stars.', h1: 'You need two rules: one for Old Town and one for the stars. Put NOT at the start of the Old Town rule.', h2: 'Join the two with AND.', h3: 'Type this, then press Enter.', h3code: 'NOT area = "Old Town" AND bus_stars > 0',
+    ask: 'Keep people outside Old Town who rated the bus. Ratings are 1 to 5 stars. 0 means no rating.', h1: 'You need two rules: one for Old Town and one for the stars. Put NOT at the start of the Old Town rule.', h2: 'Join the two with AND.', h3: 'Type this, then press Enter.', h3code: 'NOT area = "Old Town" AND bus_stars > 0',
     judge: { ok: 'Right. Your rule keeps 4 people.', wrong: 'Your rule keeps {got} rows. Look at the part about stars. Giving any stars means giving more than 0 stars.' },
     compareKicker: 'Now compare', compare1: 'All four gave five stars.', compare2: 'The other 40 people outside Old Town did not rate the bus.', predict: 'Fionn wrote "everyone". He had…', options: ['Ratings from four people', 'Ratings from 44 people', 'Ratings from all 60 people'], right: 'Right. Four people cannot tell us what all 44 think.', wrong: 'Four people rated it. They cannot tell us what all 44 think.',
     stampAsk: 'Now you stamp it.', stampOk: 'SPIKE. The reason is too few people. Only 4 of the 44 people outside Old Town rated the bus.', stampNo: 'Just 4 of 44 rated the bus. Is that everyone?', reasonNo: 'The four did love it. But four is too few.', doneLine: 'You have done five headlines. One is left.'
@@ -71,7 +71,7 @@ window.S = {
     exitTitle: 'Last five questions', exitOf: 'Question {n} of 5', exitRight: 'Right.', exitWrong: 'Not that one. The green one is right.', exitDone: 'You have finished the last five questions.',
     exit: [
       { stem: 'Which rule keeps teens who live in Hill?', options: ['age < 20 AND area = "Hill"', 'age < 20 OR area = "Hill"', 'NOT age < 20'] },
-      { stem: 'Fionn wrote that most teens use their phone five hours a day. Only six of the 18 teens do. Eighteen teens is enough people to check. Why does Dee spike the headline?', options: ['The numbers say no', 'Too few people', 'One did not cause the other'] },
+      { stem: 'Fionn wrote that most teens use their phone five hours a day. Only six of the 18 teens do. Eighteen teens is enough people to check. Why does Dee spike the headline?', options: ['The numbers say no', 'Too few people', 'One thing did not cause the other'] },
       { stem: 'day_no BETWEEN 40 AND 46 keeps how many days?', options: ['7', '6', '40'] },
       { stem: 'Hot days have more ice cream sales and more sea rescues. Which sentence explains this best?', options: ['The heat causes both', 'Ice cream causes rescues', 'Rescued swimmers then buy ice cream'] },
       { stem: 'Which rule keeps everyone except Old Town?', options: ['NOT area = "Old Town"', 'area = "Old Town"', 'area = "Old" AND area = "Town"'] }],
@@ -297,7 +297,7 @@ window.S.recapPool = [
   { id: 'r-j3-601', lesson: 'j3-06', stem: 'An editor stamps a headline PRINT or SPIKE, meaning do not print. A reporter wrote: most teens are on their phones five hours a day. A table of 18 teens shows only 6 do. Which stamp?', options: ['SPIKE: the numbers say no', 'PRINT: the numbers back it', 'SPIKE: one did not cause the other'] },
   { id: 'r-j3-602', lesson: 'j3-06', stem: 'A table has a column called pet. Which rule keeps every person with a dog or a cat?', options: ['pet = "dog" OR pet = "cat"', 'pet = "dog" AND pet = "cat"', 'NOT pet = "dog"'] },
   { id: 'r-j3-603', lesson: 'j3-06', stem: 'A table has a column called day_no. Which rule (a question for the table) keeps days 40 to 46, both included?', options: ['day_no BETWEEN 40 AND 46', 'day_no > 40 AND day_no < 46', 'day_no = 40 OR 46'] },
-  { id: 'r-j3-604', lesson: 'j3-06', stem: 'An editor spikes a headline, which means the headline is not printed. A reporter used the busiest week to describe the whole summer. Which reason should the editor give?', options: ['Only the best bit', 'Too few people', 'The numbers say no'] },
+  { id: 'r-j3-604', lesson: 'j3-06', stem: 'An editor spikes a headline, which means the headline is not printed. A reporter used the busiest week to describe the whole summer. Which reason should the editor give?', options: ['Only the best part was counted', 'Too few people', 'The numbers say no'] },
   { id: 'r-j3-605', lesson: 'j3-06', stem: 'Hot days bring more ice creams and more sea rescues. What caused the rescues?', options: ['The heat brought the swimmers', 'The ice cream', 'Rescued swimmers then buy ice cream'] }
 ];
 
@@ -343,10 +343,11 @@ window.S.recapPool = [
     donowEnd: 'press Start tonight.', after: 'read the line, then press {btn}.', afterOk: 'read the green line, then press {btn}.'
   };
   S.help = {
-    next: ['Read the screen from the top.', 'Then press the button with the ring.'],
+    next: ['Read the lines on the screen.', 'Then press the button with the ring.'],
+    at: { opening: ['Tonight you check headlines for a newspaper.', 'Press Start to begin.'], facts: ['Fionn’s facts are in these two tables.', 'Press Show me the desk.'], title: ['Read the headline. Could it be false?', 'Press Check it to find out.'], show: ['Read the rule Dee typed in the box.', 'See which rows the table keeps.', 'Then press Got it. Your turn is next.'], stampshow: ['PRINT means it is true. SPIKE means do not print.', 'Read the reason Dee chose.', 'Then press Got it.'], callin: ['You check one more headline, with a clock running.', 'Press Start the clock when you are ready.'], letter: ['Marie says why the headline was wrong.', 'Press Fix the stamp to put it right.'] },
     story: ['Read each text from Dee.', 'Then press Open the desk.'],
     tour: ['Read the line beside the ring.', 'Then press Next.'],
-    askEmpty: ['Click a column name in the word bank.', 'Click a sign, then type a number.', 'Press Enter. Check the count.'],
+    askEmpty: ['> means more than. < means less than.', 'For "or more", use >=. For "or less", use <=.', 'Click a column name, then a sign. Type the number.'],
     askRed: ['Read the red line.', 'Fix one part, then press Enter.', 'Press Hint if you need more.'],
     askTyped: ['Press Enter to run your rule.', 'Then read the line under it.'],
     shape: {
@@ -359,8 +360,8 @@ window.S.recapPool = [
     },
     ok: ['Read the green line.', 'Then press the button under it.'],
     predict: ['Look at the numbers on the desk.', 'Choose the answer that fits them.'],
-    stampNone: ['Do the numbers back the headline?', 'Yes: press PRINT. No: press SPIKE.'],
-    stampReason: ['Now choose the reason that fits best.'],
+    stampNone: ['Is it true? Were enough people or days counted?', 'Both yes? Press PRINT. If not, press SPIKE.'],
+    stampReason: ['Click the reason that fits your stamp best.'],
     stampReady: ['Press Stamp it.'],
     stampWrong: ['Read the red line.', 'Try another stamp or reason.'],
     front: ['Type your name in the box.', 'Then press Print my page.'],
@@ -382,7 +383,7 @@ window.S.recapPool = [
     heads: {
       next: 'Next headline', stampAsk: 'Now stamp it.', wrong: 'Your rule keeps {got} rows. Read what to keep again.',
       no: { PRINT: 'Compare the two numbers. Do they back the headline?', numbers: 'Compare the two numbers. Do they back the headline?', few: 'Look at how many rows your rule kept.', cherry: 'Do these days show the whole summer, or only the best days?' },
-      reasonNo: { backed: 'The numbers agree with the headline. Which reason says that?', numbers: 'There are enough rows. What do the numbers show?', few: 'Look at how many rows your rule kept.', cherry: 'Do these days show the whole summer, or only the best days?', cause: 'The numbers are real. But could something else be the real cause?' },
+      reasonNo: { backed: 'The numbers agree with the headline. Which reason says that?', numbers: 'There are enough rows. What do the numbers show?', few: 'Look at how many rows your rule kept.', cherry: 'Do these days show the whole summer, or only the best days?', cause: 'The numbers are real. What else could be the cause?' },
       items: [
         { t: 'people', head: 'Hill people go to the café less than everyone else', ask: 'Keep the people who live in Hill.', rule: 'area = "Hill"', card: ['These {n} people average {a:cafe_visits} café visits.', 'The other {rn} people average {r:cafe_visits}.'], stamp: 'PRINT', reason: 'backed', ok: 'PRINT. Hill averages {a:cafe_visits} visits. Everyone else averages {r:cafe_visits}.', claim: { col: 'cafe_visits', dir: 'less' } },
         { t: 'people', head: 'Fish owners are the café’s best customers', ask: 'Keep the people who own a fish.', rule: 'pet = "fish"', card: ['These {n} people average {a:cafe_visits} café visits.', 'The other {rn} people average {r:cafe_visits}.'], stamp: 'SPIKE', reason: 'few', ok: 'SPIKE. Only {n} people own a fish. That is too few people to trust the average.', claim: { col: 'cafe_visits', dir: 'more', few: true } },
@@ -391,7 +392,7 @@ window.S.recapPool = [
         { t: 'days', head: 'Wet days have fewer visitors', ask: 'Keep the days with more than 5 mm of rain.', rule: 'rain_mm > 5', card: ['These {n} wet days average {a:visitors} visitors.', 'The other {rn} days average {r:visitors} visitors.'], stamp: 'PRINT', reason: 'backed', ok: 'PRINT. Wet days average {a:visitors} visitors. Other days average {r:visitors}.', claim: { col: 'visitors', dir: 'less' } },
         { t: 'days', head: 'A scorching summer: 30 degrees at the harbour', ask: 'Keep the days of 30 degrees or more.', rule: 'temp_c >= 30', card: ['{n} day reached 30 degrees.', 'The other {rn} days averaged {r:temp_c} degrees.'], stamp: 'SPIKE', reason: 'cherry', ok: 'SPIKE. Just {n} day hit 30 degrees. The rest averaged {r:temp_c}.', claim: { col: 'temp_c', dir: 'more', few: true } },
         { t: 'people', head: 'Old Town people use their phones more than everyone else', ask: 'Keep the people who live in Old Town.', rule: 'area = "Old Town"', card: ['These {n} people use their phones {a:phone_hours} hours a day.', 'The other {rn} people average {r:phone_hours} hours.'], stamp: 'PRINT', reason: 'backed', ok: 'PRINT. Old Town averages {a:phone_hours} hours. Everyone else averages {r:phone_hours}.', claim: { col: 'phone_hours', dir: 'more' } },
-        { t: 'people', head: 'Living in Old Town makes you use your phone more', ask: 'Keep the people who live in Old Town again.', rule: 'area = "Old Town"', card: ['These {n} people use their phones {a:phone_hours} hours a day. The rest average {r:phone_hours}.', 'These {n} people are {a:age} years old on average. The rest average {r:age}.'], stamp: 'SPIKE', reason: 'cause', no: 'Look at the ages of the Old Town people. Could their age explain how much they use their phones?', ok: 'SPIKE. All the Old Town people are teenagers. Their age explains the phone use, not the place they live.', claim: { col: 'phone_hours', dir: 'more', cause: 'area = "Old Town" AND age >= 20' } },
+        { t: 'people', head: 'Living in Old Town makes you use your phone more', ask: 'Keep the people who live in Old Town again.', rule: 'area = "Old Town"', card: ['These {n} people use their phones {a:phone_hours} hours a day. The rest average {r:phone_hours}.', 'These {n} people are {a:age} years old on average. The rest average {r:age}.'], stamp: 'SPIKE', reason: 'cause', no: 'Look at the ages. Could age be the real reason?', ok: 'SPIKE. All the Old Town people are teenagers. Their age explains the phone use, not the place they live.', claim: { col: 'phone_hours', dir: 'more', cause: 'area = "Old Town" AND age >= 20' } },
         { t: 'days', head: 'July was the busiest month at the harbour', ask: 'Keep the days in July.', rule: 'month = "July"', refs: { june: 'month = "June"', aug: 'month = "August"' }, card: ['July days average {a:visitors} visitors.', 'June averaged {x:visitors:june}. August averaged {x:visitors:aug}.'], stamp: 'PRINT', reason: 'backed', ok: 'PRINT. July averaged {a:visitors} visitors, more than June or August.', claim: { col: 'visitors', dir: 'most', others: ['june', 'aug'] } },
         { t: 'days', head: 'August was the driest month', ask: 'Keep the days in August.', rule: 'month = "August"', refs: { june: 'month = "June"', july: 'month = "July"' }, card: ['August days average {a:rain_mm} mm of rain.', 'June averaged {x:rain_mm:june} mm. July averaged {x:rain_mm:july} mm.'], stamp: 'SPIKE', reason: 'numbers', ok: 'SPIKE. August had the most rain, not the least.', claim: { col: 'rain_mm', dir: 'least', others: ['june', 'july'], wrong: true } },
         { t: 'people', head: 'Cat owners are older than everyone else', ask: 'Keep the people who own a cat.', rule: 'pet = "cat"', card: ['These {n} people are {a:age} years old on average.', 'The other {rn} people average {r:age} years.'], stamp: 'PRINT', reason: 'backed', ok: 'PRINT. Cat owners average {a:age} years. Everyone else averages {r:age}.', claim: { col: 'age', dir: 'more' } },

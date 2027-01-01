@@ -2,7 +2,7 @@
  "width": 1366,
  "height": 484,
  "fails": false,
- "minutes": 10.576,
+ "minutes": 10.681000000000003,
  "records": [
   {
    "screen": "donow",
@@ -37,8 +37,8 @@
   {
    "screen": "story",
    "chapter": "open",
-   "words": 34,
-   "proseWords": 34,
+   "words": 38,
+   "proseWords": 38,
    "keys": 0,
    "film": 5,
    "acts": 2,
@@ -46,9 +46,9 @@
     "10:02 pm · Dee Lavery, editor",
     "Fionn, our reporter, went home sick.",
     "Check his six headlines before midnight.",
-    "PRINT the true ones. SPIKE the rest. SPIKE means you throw the headline in the bin."
+    "Stamp PRINT on the true ones. Stamp SPIKE on the rest. SPIKE means you throw the headline in the bin."
    ],
-   "secs": 19.7
+   "secs": 21.1
   },
   {
    "screen": "facts",
@@ -96,8 +96,8 @@
   {
    "screen": "c1-show",
    "chapter": "c1",
-   "words": 28,
-   "proseWords": 28,
+   "words": 32,
+   "proseWords": 32,
    "keys": 0,
    "film": 1.56,
    "acts": 1,
@@ -105,9 +105,9 @@
     "Showing 60 of 60 people",
     "Dee shows you",
     "A rule has a column, a sign and a number.",
-    "< means less than, so this keeps people under 20."
+    "< means less than. > means more than. This rule keeps people under 20."
    ],
-   "secs": 13.36
+   "secs": 14.76
   },
   {
    "screen": "c1-ask",
@@ -224,17 +224,17 @@
   {
    "screen": "c2-predict",
    "chapter": "c2",
-   "words": 30,
-   "proseWords": 15,
+   "words": 32,
+   "proseWords": 17,
    "keys": 0,
    "film": 0,
    "acts": 2,
    "prose": [
     "Showing 6 of 60 people",
     "Two at once",
-    "Fionn wrote \"most\". Six of 18 is…"
+    "Fionn wrote \"most\". 6 of the 18 teens is…"
    ],
-   "secs": 13.299999999999999
+   "secs": 13.999999999999998
   },
   {
    "screen": "c2-stamp",
@@ -304,8 +304,8 @@
    "film": 0,
    "acts": 2,
    "prose": [
-    "Those 7 days had 3,158 visitors a day.",
-    "All 92 days had 2,215 visitors a day.",
+    "Those 7 days averaged 3,158 visitors a day.",
+    "All 92 days averaged 2,215 visitors a day.",
     "Showing 7 of 92 days",
     "Now compare",
     "What did Fionn do?"
@@ -321,8 +321,8 @@
    "film": 0,
    "acts": 4,
    "prose": [
-    "Those 7 days had 3,158 visitors a day.",
-    "All 92 days had 2,215 visitors a day.",
+    "Those 7 days averaged 3,158 visitors a day.",
+    "All 92 days averaged 2,215 visitors a day.",
     "Showing 7 of 92 days",
     "One week",
     "Now you stamp it."
@@ -437,17 +437,17 @@
   {
    "screen": "c5-ask",
    "chapter": "c5",
-   "words": 30,
-   "proseWords": 18,
+   "words": 38,
+   "proseWords": 26,
    "keys": 40,
    "film": 0,
    "acts": 2,
    "prose": [
     "Showing 60 of 60 people",
     "Leave out",
-    "Keep people outside Old Town who gave the bus any stars."
+    "Keep people outside Old Town who rated the bus. Ratings are 1 to 5 stars. 0 means no rating."
    ],
-   "secs": 23.3
+   "secs": 26.1
   },
   {
    "screen": "c5-compare",

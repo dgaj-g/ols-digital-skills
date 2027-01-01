@@ -3,7 +3,7 @@
  "year": "j1",
  "num": 2,
  "title": "Make It Move",
- "tagline": "Your first physical computer reacts to you.",
+ "tagline": "Make a tiny computer react to you.",
  "mode": "quest",
  "durationMin": 60,
  "objectives": [
@@ -19,9 +19,9 @@
    "minutes": 2,
    "config": {
     "clearance": "YEAR 8 · LESSON 2 OF 17",
-    "headline": "Today you make a computer react.",
+    "headline": "Make a tiny computer react.",
     "lines": [
-     "Every machine has an input, then an output."
+     "Your press is the input. Its reaction is the output."
     ],
     "images": [
      {
@@ -57,7 +57,7 @@
    "minutes": 7,
    "config": {
     "src": "assets/video/l2/l2-tutorial.mp4",
-    "intro": "Build along on your own computer. Later, partners send their program to the micro:bit from one computer.",
+    "intro": "Pause the film. Copy each step on your computer. Later, you and your partner share one micro:bit.",
     "fallback": "If the film does not load, do not worry. Your teacher can show you the steps. The challenge cards repeat them later.",
     "chapters": [
      {
@@ -78,7 +78,7 @@
      }
     ],
     "help": "Click play, or click a chapter to jump to it. If your program does not work, click the chapter called Test it properly. Working with a partner? Send the program to the micro:bit from one computer only.",
-    "job": "Watch the film and build along with it in MakeCode.",
+    "job": "Watch the film. Copy each step in MakeCode, the website for building programs.",
     "showMe": [
      "Click play, or click a chapter button.",
      "Build each program on your own screen as you watch.",
@@ -99,7 +99,7 @@
    },
    "config": {
     "title": "The Signal Relay Ladder",
-    "intro": "Four rungs to climb. You both build each one. Take turns testing on the micro:bit.",
+    "intro": "Act out rung 1. Then you both build every rung. Take turns testing.",
     "makecode": {
      "url": "https://makecode.microbit.org/",
      "label": "Open MakeCode"
@@ -107,7 +107,7 @@
     "unplugged": {
      "title": "Rung 1 — The Human Circuit",
      "lines": [
-      "Stand up. Pick roles: a sensor notices, an actuator reacts.",
+      "Stand up. Choose jobs: sensor (notices) or actuator (reacts).",
       "Sensor mimes a button press. Actuator throws both arms up.",
       "New trigger: sensor mimes a shake. Actuator waves both hands.",
       "Swap jobs and run both signals again.",
@@ -127,12 +127,12 @@
     "rungs": [
      {
       "id": "r2",
-      "title": "Rung 2 — Your First Signal",
-      "target": "Your challenge: make button B show a happy face.",
-      "hint": "Start with the film's shape: an 'on button pressed' block. Put 'show icon' inside it. Change the event's A to B. Pick the happy face. A block floating on its own never runs.",
+      "title": "Rung 2 — Happy Face on Button B",
+      "target": "Your heart from the film stays on button A. Your challenge: make button B show a happy face.",
+      "hint": "Start the same way as the film, with an 'on button pressed' block. Put 'show icon' inside it. Change the A on that block to B. Pick the happy face in 'show icon'. A block that is not inside another block never runs.",
       "testSteps": [
-       "Press Download in MakeCode.",
-       "Flash it: drag the downloaded file onto the MICROBIT drive.",
+       "Plug in the micro:bit. Press Download in MakeCode.",
+       "Drag the file onto the MICROBIT drive. This is flashing.",
        "Press the real button B. See the happy face?",
        "No micro:bit working? The simulator counts today."
       ]
@@ -148,7 +148,7 @@
       "imgCap": "Pick this ghost from the show icon block.",
       "imgSmall": true,
       "testSteps": [
-       "Download, then drag the file onto the MICROBIT drive.",
+       "Click Download, then drag the file onto the MICROBIT drive.",
        "Give it a real shake. Does the ghost appear?",
        "Press A and B. Do they still work?"
       ]
@@ -157,7 +157,7 @@
       "id": "r4",
       "title": "Rung 4 — The Vanishing Ghost",
       "target": "Your challenge: on a shake, show the ghost for one second, then clear it.",
-      "hint": "Inside 'on shake', put three blocks. Use this order: show icon, pause (ms) 1000, clear screen. The pause keeps the ghost on the screen for one second. Without it, the ghost vanishes at once. The heart from button A stays on the screen. Its script, 'on button A pressed', has no clear screen block.",
+      "hint": "Inside 'on shake', put three blocks. Use this order: show icon, pause (ms) 1000, clear screen. The pause keeps the ghost on the screen for one second. Without it, the ghost vanishes at once. The heart from button A will still show and stay there. That is fine. The button A blocks do not have a 'clear screen' block.",
       "hintImg": "assets/img/l2/rung4.png",
       "testSteps": [
        "Flash it and shake. Ghost, pause, gone, every time?",
@@ -170,7 +170,7 @@
     ],
     "stretch": {
      "title": "Stretch — Two Buttons at Once",
-     "target": "Your stretch challenge: press A and B together to show a heart. After half a second, show a happy face.",
+     "target": "Press A and B together: show a heart. After half a second, show a happy face.",
      "testSteps": [
       "Flash it. Press A and B together.",
       "Heart, pause, happy face, every time?"
@@ -179,7 +179,7 @@
      "soloDoneLabel": "I built it! ⭐"
     },
     "introSolo": "Four rungs to climb, on your own today. The micro:bit is the judge.",
-    "help": "1. Read the rung card.\n2. Build it in MakeCode. Keep MakeCode in its own tab.\n3. Test it on the real micro:bit.\n4. Click It worked!\nStuck? Click Debug Hint. It costs 2 XP. Or click Watch the film again. You keep your place.",
+    "help": "1. Read the rung card.\n2. Build it in MakeCode. Keep MakeCode in its own tab.\n3. Test it on the real micro:bit.\n4. Click It worked!\nStuck? Click Debug Hint. It costs 2 XP. Or click Watch the film again. You keep your place.\nOn the stretch, use an 'on button pressed' block. Change its A to A+B.",
     "film": {
      "src": "assets/video/l2/l2-tutorial.mp4",
      "chapters": [
@@ -217,7 +217,7 @@
     "soloJob": "Climb the four rungs on your own, testing each build on the real micro:bit.",
     "stageJobs": {
      "unplugged": {
-      "job": "Act out the circuit with your partner. Swap roles, then tick the box.",
+      "job": "Act out input and output with your partner. Swap roles, then tick the box.",
       "showMe": [
        "Read each line and act it out together.",
        "Swap roles and run both signals again.",
@@ -234,7 +234,7 @@
       "job": "Build this rung in MakeCode. Test it on the real micro:bit.",
       "showMe": [
        "Read the challenge and the steps on the card.",
-       "Build it in MakeCode, then test it on the micro:bit.",
+       "Build it in MakeCode. Stuck? Click Debug Hint.",
        "When it works, click It worked!"
       ]
      },
@@ -285,8 +285,8 @@
      },
      {
       "icon": "🎯",
-      "title": "Drag it in",
-      "text": "Drag the .hex file into DT Work."
+      "title": "Save it",
+      "text": "Drag the .hex from Downloads into DT Work."
      }
     ],
     "passText": "Your program is now saved in your Drive. Sign in on any computer and it is there. Next lesson, carry on where you stopped.",
@@ -295,7 +295,7 @@
     "demo": {
      "src": "assets/video/shared/save-to-drive.mp4",
      "open": true,
-     "note": "The film's program is just an example. Yours is make-it-move.hex.",
+     "note": "The film shows an example. Yours has make-it-move in its name.",
      "head": "Watch first"
     },
     "checkLabel": "Run the inspection",
@@ -421,6 +421,12 @@
          "The screen clears, then a heart shows"
         ]
        }
+      ],
+      "job": "Answer five questions about inputs and outputs.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -478,6 +484,12 @@
          "clear screen"
         ]
        }
+      ],
+      "job": "Answer five questions about what makes a program start.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -507,7 +519,7 @@
        },
        {
         "id": "e12ps-3",
-        "stem": "How many milliseconds is half a second?",
+        "stem": "The pause block counts in milliseconds (ms). How many milliseconds is half a second?",
         "options": [
          "500",
          "50",
@@ -535,6 +547,12 @@
          "So the program runs faster"
         ]
        }
+      ],
+      "job": "Answer five questions about making a program pause.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -592,6 +610,12 @@
          "Clearing the screen"
         ]
        }
+      ],
+      "job": "Answer five questions about inputs and outputs in everyday machines.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      }
     ]
@@ -603,7 +627,7 @@
    "title": "Exit Check",
    "minutes": 2,
    "config": {
-    "intro": "They are marked. Answer on your own: your teacher sees how the class did.",
+    "intro": "These two questions are marked. Answer on your own. Your teacher sees how the class did.",
     "items": [
      {
       "id": "ex2-1",
@@ -683,10 +707,10 @@
      {
       "icon": "🧹",
       "title": "Clear the micro:bit",
-      "text": "An empty program clears it.",
+      "text": "Wipe it clean.",
       "lines": [
-       "Click the button below.",
-       "Drag it onto the MICROBIT drive.",
+       "Click Get the empty program.",
+       "Drag the file onto the MICROBIT drive.",
        "Press A and B: nothing happens."
       ],
       "link": {
@@ -706,7 +730,7 @@
       "title": "Switch it off",
       "text": "Find the black button on the back.",
       "lines": [
-       "Hold it 5 seconds, until the red light fades.",
+       "Hold it for 5 seconds. The red light fades.",
        "Unplug it and hand it back."
       ],
       "img": "assets/img/l2/microbit-reset.jpg",
@@ -749,7 +773,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send.",
+    "lockedNote": "Click one button in each row. Then click Send & finish.",
     "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson."
    }
   }

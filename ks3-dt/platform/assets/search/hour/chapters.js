@@ -187,7 +187,7 @@
       if (V.ft >= 12.6 && !heard.rotor) { heard.rotor = 1; Snd.rotor(0.6, 1); }
       return V.mode === 'workshop';
     });
-    await U.film("The Workshop's drone has been asleep all winter.");
+    await U.film("BEEP the drone has been asleep all winter.");
     V.ft = Math.max(V.ft, 8.5); V.ftMax = 12.8;
     await U.film(null, { delay: 2 });
     V.ft = Math.max(V.ft, 12.8); V.ftMax = 16;
@@ -423,7 +423,7 @@
     var mine = '<div class="mine"><span class="cap">Your loop: 3 lines</span>' + LOOP.map(U.code).join('\n') + '</div>';
     await pages([
       function () { return U.screen({ step: 'THE TRACKS · STEP 6 OF 6', h: 'Here is what you just did.',
-        html: '<div class="cmp"><div class="long"><span class="cap">The long way: ' + long.length + ' lines</span>' + long.map(function (l) { return '<div>' + U.esc(l) + '</div>'; }).join('') + '</div>' + mine + '</div>' +
+        html: '<div class="cmp"><div class="long"><span class="cap">' + (LONG.length ? 'You typed ' : 'The long way: ') + long.length + ' lines</span>' + long.map(function (l) { return '<div>' + U.esc(l) + '</div>'; }).join('') + '</div>' + mine + '</div>' +
           '<p>' + (LONGWON ? 'The long way needed 40 lines. You typed them all in time, but most people cannot.' : 'The long way needs 40 lines to light all 20 prints. The snow covered the trail before you had typed all 40.') + '</p><p>Your loop did the same job in 3 lines.</p><p>range(20) said how many times, so BEEP did the job 20 times.</p>' }).done; },
       function (b) { return quiz({ step: 'THE TRACKS · STEP 6 OF 6', h: 'Another trail has 12 prints. Which first line lights them all?', back: b, pre: '<div class="cmp">' + mine + '</div>',
         opts: shuffle([['for i in range(12):', 'Yes. range(12) does the job 12 times.', true], ['for i in range(20):', 'That does the job 20 times. This trail has 12 prints.'], ['forward(12)', 'That flies 12 metres, once. A loop needs for and range.']]) }); }
@@ -500,7 +500,7 @@
     if (p.length !== 1 || body.length !== 2 || body[0].op !== 'forward') return { msg: FALLBACK };
     var n = lp.n, off = { n: n, w: W };
     if (n === W && st.litN === W) return { pass: true };
-    if (n < W) return { off: off, msg: plural(n, 'round') + ' lit ' + plural(n, 'wall') + '. ' + (fi ? 'Count the ' + (fi === 1 ? "fold's" : "field's") + ' walls again.' : n === W - 1 ? 'One wall is still dark. Count again.' : 'This field has more walls than that.') };
+    if (n < W) return { off: off, msg: plural(n, 'round') + ' lit ' + plural(n, 'wall') + '. ' + (fi ? 'Count the ' + (fi === 1 ? "sheepfold's" : "field's") + ' walls again.' : n === W - 1 ? 'One wall is still dark. Count again.' : 'This field has more walls than that.') };
     var x = n - W;
     return { off: off, msg: plural(n, 'round') + ', but only ' + W + ' walls. BEEP flew ' + (x === 1 ? 'the first wall twice.' : x < W ? 'the first ' + x + ' walls twice.' : 'round the field more than once.') };
   }
@@ -602,8 +602,8 @@
     U.panelOff(); await flyToCorner(1);
     var keep = '', tries = 0, res;
     for (;;) {
-      res = await fieldTask({ fi: 1, step: 'THE WALLS · STEP 3 OF 5', h: 'Count the walls of the fold, put in the number, then click Run.', sub: 'A sheepfold is a stone pen for sheep.',
-        sign: 'At each corner, turn left(60).', help: 'Count the walls one by one, going round.', clock: ['The drifts bury the fold in', 45], keep: keep, tries: tries });
+      res = await fieldTask({ fi: 1, step: 'THE WALLS · STEP 3 OF 5', h: 'Count the walls of the sheepfold, put in the number, then click Run.', sub: 'A sheepfold is a stone pen for sheep.',
+        sign: 'At each corner, turn left(60).', help: 'Count the walls one by one, going round.', clock: ['The drifts bury the sheepfold in', 45], keep: keep, tries: tries });
       if (res.pass) break;
       keep = res.text; tries = res.tries; await mapFail(1);
     }
@@ -800,7 +800,7 @@
   }
   async function squareTask(card, keep, tries) {
     var failed, failP = new Promise(function (r) { failed = r; }), drive = { on: true }, last = 0, lines, r;
-    var tk = task({ step: STEP3(3), h: 'Type these 3 lines, then click Run.', card: card, help: 'Round 1: 0 metres. Round 2: 10 metres. Round 3: 20 metres.', tries: tries, rows: 3, onFirstKey: function () { U.clock.start(); } });
+    var tk = task({ step: STEP3(3), h: 'Type these 3 lines, then click Run.', card: card, help: 'BEEP should fly 0 metres in round 1, 10 metres in round 2 and 20 metres in round 3.', tries: tries, rows: 3, onFirstKey: function () { U.clock.start(); } });
     if (keep) tk.box.set(keep);
     H3.fade = 0; H3.baa = 0;
     U.clock.show('Her bleat will be gone in', 45); U.clock.onEnd = function () { failed('fail'); };
@@ -990,7 +990,7 @@
     H4.ribbons = []; H4.walls = [0, 0, 0, 0]; homeSet('yard'); H4.nuala = { x: LN.yard[0][0], y: LN.yard[0][1] + 30 };
     var dad = ['for i in range(4):', '    forward(100)', '    left(80)'];
     await guessScreen({ step: STEP4(3), above: 'The yard has 4 walls. BEEP lights each one, turning at each corner.', lines: dad, read: READ_HOME, where: 'yard',
-      guesses: shuffle(['Lights all 4 walls', 'Drifts off the walls', 'Never stops']), right: 'Drifts off the walls',
+      guesses: shuffle(['Lights all 4 walls', 'Flies away from the walls', 'Never stops']), right: 'Flies away from the walls',
       after: function () { return 'left(80) is not a square corner. The light missed the walls.'; } });
     homeReset('yard');
     await fixTask({ step: STEP4(3), h: 'Change one number to fix the turn, then click Run.', lines: dad, read: READ_HOME, where: 'yard',

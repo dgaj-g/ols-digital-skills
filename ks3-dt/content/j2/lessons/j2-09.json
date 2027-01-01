@@ -30,7 +30,7 @@
     "options": [
      "It lights the same tickets or fewer.",
      "It always lights more tickets.",
-     "It lights every ticket in the field.",
+     "It lights every ticket.",
      "It deletes tickets from the database."
     ]
    },
@@ -98,9 +98,9 @@
     },
     "enjoy": 1,
     "felt": [
-     "I can build a search using AND, OR or BETWEEN.",
+     "I can build a query using AND, OR or BETWEEN.",
      "I can say how AND and OR change my results.",
-     "I can fix my own search when it gives too many or too few results."
+     "I can fix my own query when it gives too many or too few results."
     ]
    }
   }

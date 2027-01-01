@@ -893,8 +893,8 @@ async function c11Vault(ctx) {
   check(/PARTNER FOUND|GROUP OF THREE/.test(popText), 'pairing announces itself with a pop-up before the Vault opens');
   check(/You[’']ve been paired!|You[’']re a three!/.test(popText), 'it says so in plain words: ' + popText.slice(0, 44));
   check(/Agent \S/.test(popText), 'it names the partner call sign');
-  check(/secret until the Vault is sealed/.test(popText), 'it says the identity stays secret until the Vault is sealed');
-  check(/keep real names (out of the message box, including your own|secret)/i.test(popText), 'it warns to keep real names out of the channel');
+  check(/until all the files are in their folders/.test(popText), 'it says how long real names stay out: until all the files are in their folders');
+  check(/(do not type|keep) real names/i.test(popText), 'it warns to keep real names out of the messages');
   check(/your teacher (can read|reads) every message/i.test(popText), 'it warns that the teacher reads every message');
   await page.evaluate(() => { const b = document.querySelector('.pair-pop button'); if (b) b.click(); });
   await sleep(700);

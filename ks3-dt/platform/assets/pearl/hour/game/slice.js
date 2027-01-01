@@ -8,7 +8,7 @@ SC.chop=async function(){
  /* reel two: clips that drag on. Cut on the join and the grey part drops off. */
  async function trim(){var N=19,CW=84,F=[],bits=[],HP=4+Math.min(2,ez()),hp=HP,sc=0,run_=0,made=0,home=0,t=0,nxt=.5,trail=[],dn=0,note='',nT=-9,ks=G.slice().sort(function(){return Math.random()-.5;}),D_=['barn','list'];D_.forEach(im);Street.clear();Toy.view(0);crowd(8,{now:1});
   job('These clips start well, then get boring.','Slice where the grey part begins. Film makers call that trimming.');await next();
-  job('Trim off the grey part.','Slice right on the join.');
+  job('Trim off the grey part.','Hold the mouse button down and slice across where the grey part begins.');
   var r=await run({tick:function(d,end){t+=d;if(hp<=0)return end(0);if(made>=N&&!F.length)return end(1);if(made<N&&(nxt-=d)<=0){nxt=Math.max(1.35,2.3-made*.07);toss();if(made>7&&made<N&&Math.random()<.4)toss();}
      F.forEach(function(f){f.a+=d/f.T;var u=f.a;f.x=f.x0+(1240-f.x0)*u;f.y=400-Math.sin(Math.min(1,u*.93)*Math.PI)*f.h-u*70;if(u>=1&&!f.gone){f.gone=1;home++;if(f.len-f.g*CW>34){hp--;run_=0;note='That bit dragged on!';nT=S.t;FX.bad();watching().slice(0,2).forEach(function(p){leave(p,'So boring.');});}else FX.pop();}});F=F.filter(function(f){return!f.gone;});bits.forEach(function(b){b.x+=b.vx*d;b.y+=b.vy*d;b.vy+=700*d;b.r+=b.vr*d;});bits=bits.filter(function(b){return b.y<520;});trail=trail.filter(function(q){return S.t-q[2]<.14;});},
    down:function(m){dn=1;trail=[[m[0],m[1],S.t]];},move:function(m,b){if(!b){dn=0;return;}if(!dn){dn=1;trail=[];}var l=trail[trail.length-1];trail.push([m[0],m[1],S.t]);if(l)hit(l,m);},up:function(){dn=0;},

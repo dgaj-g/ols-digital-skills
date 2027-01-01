@@ -153,6 +153,10 @@ function readScreen(page) {
   });
 }
 
+function jobLine(page) {
+  return page.evaluate(() => { const j = document.getElementById('job-wrap'); return j && !j.hidden ? (j.innerText || '').replace(/\s+/g, ' ').trim() : ''; });
+}
+
 async function boot(page) {
   await page.goto(URL, { waitUntil: 'domcontentloaded' });
   await sleep(1500);
@@ -235,6 +239,8 @@ async function boot(page) {
     check(scr.afterAttached, 'the rally-after box is attached to the live document, not a detached card');
     check(/teams are secret/i.test(scr.afterText), 'the suspense text really rendered: ' + JSON.stringify(scr.afterText.slice(0, 80)));
     await page.screenshot({ path: path.join(OUT, 'rally-fixed-suspense.png') });
+    const line = await jobLine(page);
+    check(/scores are (sent|saved)/i.test(line), 'the job line moved on once the scores were sent: ' + JSON.stringify(line));
 
     /* the poller must keep running against the LIVE box - the old bug also
        switched the reveal off, so a passing suspense room is not enough */
@@ -243,10 +249,30 @@ async function boot(page) {
       const t = document.querySelector('.rally-counter-text');
       return t ? (t.textContent || '') : '';
     });
-    check(/reporting in|landing/i.test(polling), 'the reveal poller is alive and writing to the live counter: ' + JSON.stringify(polling));
+    check(/sent in (her|their) scores|landing/i.test(polling), 'the reveal poller is alive and writing to the live counter: ' + JSON.stringify(polling));
   }
   check(errs.length === 0, 'zero console errors: ' + JSON.stringify(errs.slice(0, 3)));
   await page.close();
+
+  /* ---------- 4. the job line (1 Jan 2027) ----------
+     After the badge the part is mounted again. Until V143 the starting job line was written AFTER the part had
+     named its own, so she was still told to play two goes. The control puts that order back. */
+  console.log('\n== control run: the job line written after the part ==');
+  const old = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  let swapped = false;
+  await old.route(/\/platform\/app\.js/, async function (route) {
+    const src = fs.readFileSync(path.join(REPO, 'ks3-dt/platform/app.js'), 'utf8');
+    const body = src.replace(/ShowMe\.mount\(ch\);\n(\s*)engine\.mount\(host, ch, App\.engineCtx\(ch\)\);/, 'engine.mount(host, ch, App.engineCtx(ch));\n$1ShowMe.mount(ch);');
+    swapped = body !== src;
+    await route.fulfill({ body: body, contentType: 'application/javascript' });
+  });
+  await boot(old);
+  if (await toRally(old, 'job-line control') && await transmit(old)) {
+    await sleep(2500);
+    const was = await jobLine(old);
+    check(swapped && /two goes/i.test(was), 'CONTROL REPRODUCES THE STALE JOB LINE: ' + JSON.stringify(was));
+  } else check(false, 'the job-line control run sent its scores');
+  await old.close();
   await browser.close();
 
   console.log('');

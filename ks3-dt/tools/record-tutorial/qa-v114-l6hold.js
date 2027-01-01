@@ -28,7 +28,7 @@ const NEW = {
   wait: 'Your partner has the last part. If they take over a minute, it goes back in.',
   freed: '{p} took over a minute, so the part went back in. Click it to take it out.',
   freedMine: 'You took over a minute, so the part went back in for {p}.',
-  cardWait: '{p} is waiting for you. Pick the job for this part.'
+  cardWait: '{p} is waiting for you. Click the job this part did.'
 };
 const sign = s => L.callsigns[s];
 const fill = (t, s) => t.replace('{p}', sign(s));

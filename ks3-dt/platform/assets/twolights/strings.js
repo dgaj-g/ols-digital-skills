@@ -52,7 +52,8 @@
     'pause.carry': 'Carry on',
     'pause.curtain': 'The story is paused. Marigold waits.',
     'late.btn': 'Short of time? Show the lines to type',
-    'late.line': 'Type these lines into your code. Then Marigold comes home.',
+    'late.line': 'These are the lines to fix. When your screen says Fix, make each line look like this.',
+    'late.at': 'Line {n}', 'late.end': 'New last line', 'late.under': 'New line, under the print line',
     /* ---- the banner ---- */
     'banner.pair': 'You keep the North Light with someone in this room.',
     'banner.trio': 'You keep the North Light with two people in this room.',
@@ -113,11 +114,13 @@
     'job.fix.clean.horn.solo': 'The horn sounded. Now name the fault.',
     'job.fix.clean.radio.solo': 'The radio got {n}. Now name the fault.',
     'job.fix.clean.next.solo': 'Fixed. Now name the fault.',
-    'job.name.reader': 'You are the Reader. Click the card that names the fault you fixed.',
+    'job.name.reader': 'You are the Reader. What kind of fault did you just fix? Click its card.',
     'job.name.fixer': 'Your partner names the fault. Watch the cards.',
-    'job.name.solo': 'Click the card that names the fault you fixed.',
+    'job.name.solo': 'What kind of fault did you just fix? Click its card.',
+    'job.name.reader.red': 'You are the Reader. The red below is the next fault. Click the card for the one you just fixed.',
+    'job.name.solo.red': 'The red below is the next fault. Click the card for the one you just fixed.',
     'job.name.right': 'Yes. You earn one coin.',
-    'job.name.wrong': 'Not that one. The right card is lit. No coin this time.',
+    'job.name.wrong': 'Not that one. Read the lit card to see why. No coin this time.',
     /* ---- the judge ---- */
     'judge.wasright': 'Line {n} was right before. Put it back.',
     'judge.notpart': 'Line {n} is not part of this program. Delete it.',
@@ -126,6 +129,8 @@
     'means.TypeError': 'Words and a number cannot be joined. Put str( ) round the number.',
     'means.IndentationError': 'This line should be pushed in under def.',
     'means.silent': 'Nothing is red and nothing happened. A function was never called.',
+    'means.silent.lamp': 'Nothing is red, but the lamp is still off. A function was never called.',
+    'means.silent.horn': 'Nothing is red, but the horn did not sound. A function was never called.',
     'means.none': 'The radio got None. A function printed but handed nothing back.',
     /* ---- the fault cards ---- */
     'fault.red': 'RED',
@@ -137,6 +142,7 @@
     'fault.none.line': 'The function printed a number but gave nothing back.',
     /* ---- help ---- */
     'help.btn': 'Help',
+    'help.point.3': 'Click line {n}. You fix it on the next step.',
     'help.more': 'More help',
     'help.close': 'Close',
     'job.fix.inside': 'Your {name}() is inside the function. Delete the spaces in front of it.',
@@ -191,9 +197,9 @@
     'partner.reading': 'Your partner is still reading. Wait for them.',
     'partner.watching': 'Your partner is still watching the example. Wait for them.',
     /* ---- the boat ---- */
-    'boat.rocks': 'Marigold hit the rocks and starts again. Your code is kept.',
+    'boat.rocks': 'Marigold hit the rocks before the fault was fixed. She starts again. Your code is kept, so carry on.',
     /* ---- the link ---- */
-    'link.slow': 'The link to your partner is slow. Share one computer and take turns.',
+    'link.slow': 'Your partner’s computer cannot be reached. Carry on by yourself: you do both jobs.',
     'link.gone': 'Your partner has gone quiet. Keep going on your own.',
     'link.back': 'Your partner is back.',
     /* ---- reminders and the teach pages ---- */
@@ -223,11 +229,11 @@
     'r.watch': 'Watch a fault being fixed',
     /* ---- the worked examples ---- */
     'w.title': 'Watch a fault being fixed.',
-    'w.run': 'Run.',
-    'w.run.red': 'Run. Read the red: first its line number, then the fault’s name.',
+    'w.run': 'First, run the code and see what happens.',
+    'w.run.red': 'Run. Read the red. It gives the line number, then Python’s name for the mistake.',
     'w.point': 'Point: line {n}.',
     'w.fix': 'Fix: {text}',
-    'w.name': 'Name: {text}.',
+    'w.name': 'Name the kind of fault: {text}.',
     'w.skip': 'Skip, I know this',
     'w.turn': 'Now it is your turn. Next you each get a job.',
     'w.turn.solo': 'Now it is your turn. Press RUN.',

@@ -29,7 +29,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webp': 'image/webp' };
 const SCREENS = [
   { at: 'h2', right: 'Lights 5 gates. One stays dark.', wrong: 'Lights all 6 gates' },
-  { at: 'h3', right: 'Drifts off the walls', wrong: 'Never stops' },
+  { at: 'h3', right: 'Flies away from the walls', wrong: 'Never stops' },
   { at: 'h4', right: 'Never stops', wrong: 'Stops at the barn' }
 ];
 const SIZES = [[1366, 625], [1366, 768], [1280, 720], [1920, 1080]];

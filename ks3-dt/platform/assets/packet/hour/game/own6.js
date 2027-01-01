@@ -80,7 +80,7 @@ XP.draw=function(){return J.xgo('draw','Draw the cable!',D.sub('draw',['A messag
    if(g.fall){if(g.fall.y<SEA+30)R.drawBarry(c,g.fall.x,g.fall.y,.5,{dir:1,arm:1,face:1,hold:'cake',rot:0});if(g.fall.s)for(i=0;i<7;i++)D.el(c,g.fall.x-36+i*12,SEA-Math.sin(Math.min(1,g.fall.t)*3)*(20+i%3*16),6,9,'#fff');}
    else{c.save();var up=g.hop>0?Math.sin(g.hop/.9*Math.PI)*62:0;c.translate(g.bx,g.by-up);c.rotate(g.ba+(up?g.hop*7:0));D.bx(c,-20,-7,40,7,RED,4);c.translate(0,-6);R.drawBarry(c,0,0,.5,{dir:1,arm:1,face:'happy',hold:'cake'});c.restore();if(g.p.length&&g.tip()[2]-g.b<150&&g.wait<=0&&!g.over)D.tx(c,'Draw!',g.bx+10,g.by-86,26,BAD,'center',CREAM);}
    c.restore();
-   D.bx(c,470,108,300,8,'rgba(23,50,74,.25)',4);D.bx(c,470,108,300*clamp((g.bx||0)/g.home,0,1),8,RED,4);D.badge(c,90,782,112,12,RED);D.el(c,470+300*clamp((g.bx||0)/g.home,0,1),112,8,8,GOLD);
+   D.bx(c,470,108,300,8,'rgba(23,50,74,.25)',4);D.bx(c,470,108,300*clamp((g.bx||0)/g.home,0,1),8,RED,4);D.badge(c,90,782,112,12,RED);D.el(c,470+300*clamp((g.bx||0)/g.home,0,1),112,8,8,GOLD);D.tx(c,'How far to number 90',620,134,16,NAVY,'center',CREAM);
    D.tx(c,'Cable',898,117,18,NAVY,'right',CREAM);D.bx(c,906,104,130,14,'rgba(23,50,74,.25)',6);D.bx(c,906,104,130*clamp(g.cab/1500,0,1),14,g.cab<260&&T%.4<.2?BAD:'#e8590c',6);
    D.hearts(c,g.hp,4,1222,122);D.tx(c,'Points: '+g.pts,1130,122,24,NAVY,'center',CREAM);P.draw(c,dt);if(g.over)D.end(c,g.over==='home'?'Barry is at Nan\'s! +'+g.bon:g.over==='late'?'Nan has gone to bed!':'Barry is soaked!',g.over==='home');c.restore();}});return g.pts;},
  function(n){return'You scored '+n+(n===1?' point. Barry went exactly where your cable went.':n?' points. Barry went exactly where your cable went.':' points. Barry can only go where your cable goes.');});};
@@ -142,7 +142,7 @@ XP.swing=function(){return J.xgo('swing','Swing, Barry!',D.sub('swing',['Barry i
    c.save();c.translate(g.x,g.y);c.rotate(g.h?-Math.atan2(g.x-g.h.x,g.y-g.h.y):g.back?0:clamp(g.vx/1400,-.4,.4)+(g.vy<0?-.15:.25));R.drawBarry(c,0,34,.55,{dir:g.vx<0?-1:1,arm:1,face:g.over==='home'||g.h?'happy':1,wet:g.back?1:0});c.restore();
    if(!g.h&&!g.back&&g.vy>240)D.tx(c,'Aaaagh!',g.x,g.y-58,20,BAD,'center',CREAM);if(g.free===1&&!g.over)D.tx(c,'Hold, then let go',g.x,g.y+62,20,BLUE,'center',CREAM);
    g.geese.forEach(function(o){honk(c,o.x,o.y,-1,T);});c.restore();
-   var fr=clamp(g.x/g.home,0,1);D.bx(c,470,108,300,8,'rgba(23,50,74,.25)',4);D.bx(c,470,108,300*fr,8,RED,4);D.badge(c,90,782,112,12,RED);D.el(c,470+300*fr,112,8,8,GOLD);D.tx(c,'Pieces: '+g.got+' of 8',910,113,18,NAVY,'center',CREAM);
+   var fr=clamp(g.x/g.home,0,1);D.bx(c,470,108,300,8,'rgba(23,50,74,.25)',4);D.bx(c,470,108,300*fr,8,RED,4);D.badge(c,90,782,112,12,RED);D.el(c,470+300*fr,112,8,8,GOLD);D.tx(c,'How far to number 90',620,134,16,NAVY,'center',CREAM);D.tx(c,'Pieces: '+g.got+' of 8',910,113,18,NAVY,'center',CREAM);
    D.hearts(c,g.hp,4,1222,122);D.tx(c,'Points: '+g.pts,1110,122,24,NAVY,'center',CREAM);P.draw(c,dt);if(g.over)D.end(c,g.over==='home'?'Barry is at Nan\'s! +'+g.bon:g.over==='late'?'Nan has gone to bed!':'Barry is soaked!',g.over==='home');c.restore();}});return g.pts;},
  function(n){return'You scored '+n+(n===1?' point. Each router passed Barry on to the next one.':n?' points. Each router passed Barry on to the next one.':' points. Barry never got to the next router.');});};
 })();

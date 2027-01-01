@@ -2159,8 +2159,8 @@
       /* The Do-Now is built here rather than authored per lesson, so its round
          "?" help is carried here too (review finding S-2: every lesson's help
          must be about THAT screen). */
-      chunks.push({ id: '_recap', engine: 'recap', title: 'Do-Now', minutes: 3, config: {
-        help: 'Five quick questions from past lessons. Click the answer you think is right, read the reason that comes back, move on. Never graded, never public — it is a warm-up, not a test.',
+      chunks.push({ id: '_recap', engine: 'recap', title: 'Warm up', minutes: 3, config: {
+        help: 'Five quick questions from past lessons. Click the answer you think is right. Read the reason, then go on to the next one. This is a warm-up, not a test.',
         /* catching up on her own, nobody else is logging in (25 Nov live walk) */
         soloTitle: 'First, a quick warm-up'
       } });
@@ -2283,8 +2283,12 @@
       ShowMe.hide();
       return;
     }
-    engine.mount(host, ch, App.engineCtx(ch));
+    /* The part's starting job line goes up FIRST, so a part that names the job of the screen it opens on
+       (sayStage at mount: the Rally after the scores are sent, a part reopened half-way) has the last word.
+       The other way round, the starting line was written back over it: after sending her scores a J1 L3 pupil
+       was still told to play two goes and send them (1 Jan 2027). */
     ShowMe.mount(ch);
+    engine.mount(host, ch, App.engineCtx(ch));
   }
   /* Re-mount the chunk that is already on screen, from its saved draft.
      Added 2 Aug 2026 for the Reaction Rally wedge (review finding S-1): every

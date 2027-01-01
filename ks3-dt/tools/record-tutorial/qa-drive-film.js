@@ -112,7 +112,7 @@ const filmState = (page) => page.evaluate(() => {
   check(l2 && /1 minute 50 seconds|1 minute 4[0-9] seconds|2 minutes/.test(l2.len),
     'the length line is MEASURED off the file, not typed into content: "' + (l2 ? l2.len.trim() : '') + '"');
   const l2note = await page.evaluate(() => (document.querySelector('.af-demo-note') || {}).textContent || '');
-  check(/just an example/.test(l2note) && /make-it-move\.hex/.test(l2note),
+  check(/just an example|shows an example/.test(l2note) && /make-it-move/.test(l2note),
     'the note warns off the example AND names her own file: "' + l2note.trim().slice(0, 70) + '…"');
   const l2steps = await page.evaluate(() => document.querySelectorAll('.af-steps li').length);
   check(l2steps === 3, 'the three written steps are still there underneath, for anyone the film fails (' + l2steps + ')');
