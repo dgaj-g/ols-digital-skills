@@ -21,7 +21,7 @@ async function pSay(){B9=S.belief=.55;S.bshow=undefined;
  S.belief=null;}
 async function pStart2(){G.mark('start');
  cast({box:1,girl:{},who:[['G',470,{up:1}],[6,320,{board:1}],['P',1060,{cross:1}]],say:['There is a girl in that box. I know it!',1010,112,1010,146,250]});
- job('Gerry runs your chess club. He promised everybody a machine that answers questions.','It is not built yet, so you are hiding inside the box. Mrs Pringle wants to catch you.');await row([{t:'Shut the lid',v:1,g:1}]);await pSay();
+ job('Gerry promised the chess club a machine that answers questions.','It is not built, so hide in the box. Mrs Pringle wants to catch you.');await row([{t:'Shut the lid',v:1,g:1}]);await pSay();
  cast({box:1,girl:{wide:1},note:1,nx:915,ny:150,who:[['G',470,{up:1}],[6,320,{board:1}],['P',1060,{cross:1}]],say:['I have nowhere else to go on a Friday.',290,150,320,200]});
  job('The chess club shuts for good at nine tonight.','Members left because nobody answered their questions. The club stays open only if this machine works.');await row([{t:'So what is the plan?',v:1,g:1}]);
  cast({box:1,girl:{wide:1},note:1,nx:915,ny:150,who:[['G',470,{up:1,wide:1}],[6,320,{board:1}],['P',1060,{cross:1}]],say:['Quick! They are coming back at half past six!',250,120,440,176]});

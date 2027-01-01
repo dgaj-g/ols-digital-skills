@@ -17,7 +17,7 @@ const WANT = {
   'hour/game/extras.js': '1efdbb8e76331fa0ce2c9a013b5b743c4b1606a8495b6c703560319e4f95b703',
   'hour/game/film.js': '7c7c2adc1b218550809d8f1f8998cbf33db448d94ce756f9785607e781c29b5e',
   'hour/game/flat.js': '6fb84814c713929fbd40bf5f521a3968cf6d5467d8204e6e4932df76d934f390',
-  'hour/game/fool.js': 'da4abf5c4b2d15010b27d5308bbeb5fe12263679e6a91860c157ef8a9e9b8e87',
+  'hour/game/fool.js': '3fe3c1fa147aa9ed92b19f1e7ef6b1738cbb18599eac63ec6a98d6060195d01a',
   'hour/game/inside.js': 'aa54ec8dba7819f0af2779473268617840afcbe3fcc1b17816d9d482a112e1fe',
   'hour/game/laugh.js': '007b494be4f7042025f8d93704b1165833e6d184cdb197b15c087cbb1032f8a6',
   'hour/game/launch.js': '76c767a5089aecd3fe0f6b1ec98714b38b465631d11e2df1cb336523e0b74009',
