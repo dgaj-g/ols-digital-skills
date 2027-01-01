@@ -201,7 +201,8 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !U.paused) { e.preventDefault(); U.pause(); } });
   document.addEventListener('visibilitychange', function () { if (document.hidden && !U.paused) U.pause(); });
   var T0 = Date.now(), MINS = +Q.get('mins') || 0;
-  U.minutes = function () { return (Date.now() - T0) / 60000 + MINS; };
+  /* 1 Jan 2027: the warm-up and the teacher's opening slides have used about 10 minutes before this clock starts */
+  U.minutes = function () { return 10 + (Date.now() - T0) / 60000 + MINS; };
   U.note = function (text) { var n = $('#note'); if (!n) { n = document.createElement('div'); n.id = 'note'; document.body.appendChild(n); } n.textContent = text; n.classList.remove('hide'); };
 
   /* gate 14: Python written inside a sentence (range(20), for i in range(9), while True) is drawn bold and gold like the card */

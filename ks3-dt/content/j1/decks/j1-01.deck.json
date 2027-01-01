@@ -26,32 +26,74 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Lesson 1 · Mission Control",
-     "sub": "Your first Digital Technology lesson — J1 · Lesson 1 of 17",
-     "notes": "WHERE THE CLASS IS: sitting down, logged in to the computer, nothing else open.\n\nSAY: welcome them in properly. Names, smiles, no screens yet — the lesson starts with you, not the computers.\n\nWHEN TO MOVE: as soon as the room is settled."
+     "sub": "Your first Digital Technology lesson",
+     "notes": "WHEN: pupils are sitting down and logged in to the computer. Nothing else is open. These opening slides take about six minutes.\n\nDO: welcome them in. Ask them to take their hands off the mouse and look at the board. Take the register now.\n\nSAY: this is your first Digital Technology lesson. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "In this lesson you will…",
-     "bullets": [
-      "Log in with your own account — and learn how to keep it safe.",
-      "Learn the rules of the DT rooms.",
-      "Find your way around the lesson website, and earn your first badges.",
-      "Show what you already know — nothing today is a test.",
-      "Choose the codename that will be yours all year."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is Digital Technology?",
+         "It is the subject where you learn how computers work. You also make things with them, such as games."
+        ],
+        [
+         "What do you do today?",
+         "You get ready for the whole year. You learn to keep your account safe and to find your saved work."
+        ],
+        [
+         "Where do you do it?",
+         "On our class website. Every lesson this year is there, on one screen called **Mission Control**."
+        ],
+        [
+         "What do you finish with?",
+         "Five badges, and a secret **codename** that you choose yourself."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: still eyes front.\n\nSAY: read the five lines out. Tell them the fourth one matters — nothing today is a test, and nobody can fail anything.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: before anybody clicks anything, I will tell you what this lesson is about. Read each question aloud. Then read its answer.\n\nASK: what do you already use a computer for? Take two or three answers.\n\nTHEN SAY: some of you have used computers a lot, and some of you have not. That does not matter today. Everybody starts at the same place."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What today is",
-     "bullets": [
-      "Your very first Digital Technology lesson at Our Lady's.",
-      "Today gets you set up for the whole year: log in, find your way around, and know where your work is saved.",
-      "You will earn your first badges as you go — and finish with a codename of your own."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, in six steps",
+     "sub": "You do them in this order.",
+     "show": [
+      {
+       "label": 210,
+       "rows": [
+        [
+         "1. Warm up",
+         "Three practice questions show you how the website works."
+        ],
+        [
+         "2. Badges 1 and 2",
+         "You learn to keep your account safe. Then you find your way around the website."
+        ],
+        [
+         "3. The Vault",
+         "You share a set of folders with a partner. You put each file in the right one."
+        ],
+        [
+         "4. Your real folders",
+         "You open your own Google Drive, where your school work is saved."
+        ],
+        [
+         "5. The Licence Exam",
+         "You answer 16 questions, to show what you know today."
+        ],
+        [
+         "6. Your codename",
+         "You pick a secret name and make five promises."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: set the tone — calm and unhurried, everyone gets there.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: these are the six steps. Read each row aloud.\n\nTHEN SAY: I will stop the class before step 3, step 5 and step 6, and show you what to do. So you do not have to remember it all now.\n\nALSO SAY: a badge is a part of the lesson. When you finish the part, you earn its badge."
     },
     {
      "kind": "bullets",
@@ -69,19 +111,84 @@
      "notes": "SAY: deliver these as OUR rules, not the website's. The website revisits them later in the hour — you are giving the answers first, on purpose.\n\nWHEN TO MOVE: straight on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the lessons work",
-     "size": 15,
-     "shot": "warmup",
-     "bullets": [
-      "Everything lives on one screen called Mission Control — seventeen lessons on one board, all year.",
-      "The main parts of each lesson are named sections called badges. Finish one, earn its badge.",
-      "Badges bring points called XP. XP unlocks new colours for the website later in the year — it is private to you and your teacher, and nobody is ranked.",
-      "Click an answer and you find out straight away whether you were right — and why. Read the reason every time.",
-      "The green Stuck? Show me button is on every screen — and your teacher is always the last step."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "sub": "Every part of every lesson has these things on it.",
+     "show": [
+      {
+       "labels": "open-question",
+       "up": [
+        [
+         "Your job now",
+         "This line tells you what to do. Read it first, every time.",
+         "job"
+        ],
+        [
+         "Stuck? Show me",
+         "Click this if you do not know what to do. It shows you the steps.",
+         "help"
+        ]
+       ],
+       "down": [
+        [
+         "The answers",
+         "Click the one that you think is right.",
+         "answers"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: point at the picture on the right — this is what every marked answer looks like: the verdict, the reason, then Next. Tell them to read the reason every single time, because that is where the learning is.\n\nIf the connection to the website slows down, a clicked answer says Checking… for a few seconds instead of answering straight away — worth one calm sentence if it happens.\n\nWHEN TO MOVE: straight on."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: this is a real question from your warm-up. The most important part is the line at the top. It starts with \"Your job now\". If you ever wonder what you are supposed to be doing, read that line.\n\nASK: where do you click if you still do not know what to do? The answer is the green button, \"Stuck? Show me\"."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What happens when you click an answer",
+     "show": [
+      {
+       "cards": [
+        [
+         "warmup",
+         "You find out straight away",
+         "The website tells you if you were right. Then it tells you why. Read the reason, then click **Next**."
+        ]
+       ]
+      },
+      {
+       "bar": "Does the screen say **Checking**? Wait a few seconds. The website is not broken."
+      }
+     ],
+     "notes": "DO: point to the red answer, the green answer and the reason under them.\n\nSAY: this pupil picked the wrong answer. Nothing bad happened. The website showed the right one, and then gave the reason. Read the reason every time, because that is how you learn it.\n\nTHEN SAY: you also earn points, called XP. They are private. Only you and I can see them, and nobody is put in order."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "You do not know what to do",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "The screen says it is locked",
+         "Finish the part before it. Then it opens."
+        ],
+        [
+         "You forgot your password",
+         "Put your hand up. Nobody is in trouble for this."
+        ],
+        [
+         "Something looks strange or broken",
+         "Put your hand up and tell your teacher."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read each row aloud.\n\nTHEN SAY: the last one matters. If something looks wrong, tell me. You are never in trouble for telling me."
     }
    ]
   },
@@ -143,7 +250,7 @@
       "Read the Welcome together, then work to the END OF BADGE 2 — and stop there.",
       "Your screen tells you everything else. If you are stuck, press the green Stuck? Show me button, then put your hand up."
      ],
-     "notes": "WHERE THE CLASS IS: about to touch their screens for the first time.\n\nSAY: the Welcome screen is worth reading ALOUD together — it types itself out, so wait for the last line, then read it while they follow on their own screens.\n\nThen they work alone: warm-up, Badge 1, Badge 2. Say the stop rule now — \"when you finish Badge 2, stop and look up.\"\n\nWalk the room. Quietly hand a credential slip to anyone whose login will not work.\n\nWHEN TO MOVE: when the first pupils finish Badge 2, stop the whole room for the Vault."
+     "notes": "WHEN: after the four Google screens.\n\nDO: get everybody to the Welcome screen together. It types itself out, so wait for the last line. Then read it aloud while they follow on their own screens.\n\nSAY: now you work on your own. Do the warm-up, then Badge 1, then Badge 2. When you finish Badge 2, stop and look up.\n\nLEAVE THIS SLIDE UP while they work. Walk around the room. If a pupil's login will not work, quietly give the pupil their login slip."
     }
    ]
   },
@@ -154,22 +261,89 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "STOP — eyes front · The Vault",
-     "shots": [
-      "vault-door",
-      "vault-waiting",
-      "vault-matched"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: the Vault",
+     "sub": "The Vault is a set of folders. A folder keeps files together so that you can find them again.",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "What is your job?",
+         "Six files have just arrived. Put each one in the folder where it belongs."
+        ],
+        [
+         "Who do you work with?",
+         "A partner. The website picks somebody in this room, at another computer."
+        ],
+        [
+         "How do you talk?",
+         "You type messages to each other on the screen."
+        ],
+        [
+         "How do you win?",
+         "Get all six files into the right folders. Try to get each one right the first time."
+        ]
+       ]
+      }
      ],
-     "bullets": [
-      "You are about to be PAIRED with someone in this class — the website chooses, and it will tell you who.",
-      "You share one Vault between two screens and take turns at the controls.",
-      "Agree in the chat BEFORE a file moves — and say why: \"it goes there because…\"",
-      "If the Vault throws a file back, you were wrong — talk it out and go again."
+     "notes": "WHEN: when most pupils have finished Badge 2.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read each question aloud. Then read its answer.\n\nTHEN SAY: you and your partner look at the same folders on two screens. If your partner moves a file, you see it move. So you have to agree first."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "How you get your partner",
+     "show": [
+      {
+       "cards": [
+        [
+         "vault-waiting",
+         "First, you wait",
+         "Click **Open the Vault**. Then stay on this screen until somebody else is ready."
+        ],
+        [
+         "vault-matched",
+         "Then you get a partner",
+         "The website tells you who your partner is."
+        ]
+       ]
+      },
+      {
+       "bar": "Only one of you can move files at a time. The screen says whose turn it is."
+      }
      ],
-     "notes": "WHERE THE CLASS IS: they have just finished Badge 2. Screens ignored, eyes front.\n\nSAY: \"You are about to be paired with someone in this class — the website chooses, and they are probably not beside you. You share one Vault between two screens and take turns. Agree in the chat BEFORE a file moves. If the Vault throws a file back, you were wrong — talk it out and go again.\"\n\nPoint at each picture in turn: the door they will read, the waiting card while a partner is found, and the pop-up that names their partner. Naming these now is what stops thirty hands going up.\n\nTHEN send them in. On your own screen open the Live tab — the pairing panel shows who is waiting and who is paired; press Solo run beside anyone left stranded.\n\nExpect the room to get noisy. That is the activity working.\n\nWHEN TO MOVE: when most Vaults are sealed, stop the room again."
+     "notes": "DO: point to the first picture, then the second.\n\nSAY: if you see \"Waiting to be paired\", it is working. Do not leave that screen. Your partner is probably not beside you.\n\nALSO SAY: if the class has an odd number of pupils, one group has three people in it. That is fine.\n\nDO: on the Live tab, check that everybody has a partner. If a pupil is left waiting, use Solo run for that pupil."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Inside the Vault",
+     "show": [
+      {
+       "labels": "open-vault",
+       "up": [
+        [
+         "The Inbox",
+         "Your six files start here.",
+         "inbox"
+        ]
+       ],
+       "down": [
+        [
+         "The folders",
+         "Drag each file into one of these. If it comes back, it was the wrong folder.",
+         "folders"
+        ],
+        [
+         "Never save this",
+         "Use this folder for a file that nobody should keep.",
+         "never"
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: before you move a file, type a message to your partner. Say where you think it goes, and say why. For example, \"It goes there because it is for school.\"\n\nLEAVE THIS SLIDE UP while they play. They need about eight minutes."
     }
    ]
   },
@@ -180,19 +354,34 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "2",
-     "heading": "The Real Vault",
-     "shots": [
-      "realvault"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Now find your real folders",
+     "sub": "The Vault was only for practice. Your real folders are in **Google Drive**.",
+     "show": [
+      {
+       "labels": "open-drive",
+       "down": [
+        [
+         "Show me how",
+         "Click this to see how to do the step.",
+         "how",
+         1,
+         [
+          30,
+          72,
+          442
+         ]
+        ],
+        [
+         "The tick box",
+         "Do the step first. Then tick this box.",
+         "tick"
+        ]
+       ]
+      }
      ],
-     "bullets": [
-      "The Vault you just filed was pretend — the real one is called Google Drive.",
-      "Yours follows YOUR login: any computer in school, and at home tonight.",
-      "Find the + New button — a side quest after this lesson builds your folders there."
-     ],
-     "notes": "WHERE THE CLASS IS: Vaults sealed, still facing front.\n\nDO: show YOUR own Drive on the board — drive.google.com, and the + New button.\n\nSAY: \"The Vault you just filed was pretend — this is the real one. Yours follows YOUR login: any computer in the school, and at home tonight.\"\n\nThen let them find theirs and tick the steps.\n\nWHEN TO MOVE: two or three minutes, no more."
+     "notes": "WHEN: when the Vault is finished.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board. Show your own Google Drive on the board, at drive.google.com. Point to the + New button.\n\nSAY: Google Drive opens with your school login, on any computer, in school or at home. This is where your work is saved. You open a new tab, go to drive.google.com and look for these things in your own Drive. Then come back to the lesson and tick the box.\n\nTHEN SAY: you have about two minutes."
     }
    ]
   },
@@ -203,21 +392,30 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "3",
-     "heading": "STOP — The Licence Exam",
-     "shots": [
-      "exam-question",
-      "exam-saved"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: the Licence Exam",
+     "sub": "You answer 16 questions on your own, without talking.",
+     "show": [
+      {
+       "cards": [
+        [
+         "exam-question",
+         "Pick an answer",
+         "Read the question. Click the answer that you think is right."
+        ],
+        [
+         "exam-saved",
+         "Look for these words",
+         "The screen only says **Answer saved**. It does not tell you if you were right."
+        ]
+       ]
+      },
+      {
+       "bar": "You cannot fail this. If you do not know an answer, make your best guess."
+      }
      ],
-     "bullets": [
-      "You will answer sixteen quick questions on your own, in silence.",
-      "It is NOT a test: you cannot fail it, and nobody marks it.",
-      "It is a photograph of what you know TODAY — in June you will see how far you have come.",
-      "The screen says \"Answer saved\" and nothing else. That is it working."
-     ],
-     "notes": "WHERE THE CLASS IS: back from the Real Vault, facing front.\n\nSAY, before they touch it: \"Quiet and on your own now. It is not a test: you cannot fail it, and I am not marking it. It is a photograph of what you know today — in June we will look at it again and you will see how far you have come. The screen says Answer saved and nothing else. That is it working.\"\n\nPoint at the second picture as you say the last line — it is the one that worries them.\n\nThe room now goes quiet. If someone says it is not marking, one calm reminder to the class settles it.\n\nNothing for you to mark afterwards: scores land in the Live tab's Baseline column.\n\nWHEN TO MOVE: when the room has finished."
+     "notes": "WHEN: when everybody is back from Google Drive.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: it is called an exam, but you cannot fail it. It shows what you know today. In June we look at it again, and you will see how much more you know.\n\nDO: point to the words \"Answer saved\" in the second picture.\n\nTHEN SAY: in the other parts of this lesson, the website told you if you were right. This part does not. It is still working.\n\nLEAVE THIS SLIDE UP while they answer. They need about eight minutes."
     }
    ]
   },
@@ -228,20 +426,66 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "4",
-     "heading": "STOP — Your Codename",
-     "shots": [
-      "codename"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: choose your codename",
+     "sub": "The website uses your codename instead of your real name.",
+     "show": [
+      {
+       "labels": "open-codename",
+       "up": [
+        [
+         "Your codename",
+         "This is the name you have now.",
+         "name",
+         1,
+         [
+          1150,
+          1150,
+          108
+         ]
+        ]
+       ],
+       "down": [
+        [
+         "Shuffle",
+         "Click this to get a different name. Use it as often as you like.",
+         "shuffle"
+        ],
+        [
+         "Keep this name",
+         "Click this when you have a name you love.",
+         "keep"
+        ]
+       ]
+      }
      ],
-     "bullets": [
-      "Shuffle as often as you like until you find a name you love.",
-      "Once you press and hold to sign, the name is yours for the WHOLE YEAR.",
-      "Then sign the five promises — read them properly, they are real.",
-      "Give the last message thirty seconds of quiet — it is about you."
+     "notes": "WHEN: when everybody has finished the exam.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nDO: point to each thing first. Then read its label aloud.\n\nSAY: shuffle as often as you like. But take care, because you keep this name for the whole year. So do not click \"Keep this name\" until you are sure."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Then make your five promises",
+     "show": [
+      {
+       "labels": "open-oath",
+       "up": [
+        [
+         "The five promises",
+         "Read all five. They are the real rules for using our computers.",
+         "lines"
+        ]
+       ],
+       "down": [
+        [
+         "Hold to sign",
+         "Press this button and keep it pressed until it fills up.",
+         "sign"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: exam finished, facing front.\n\nSAY: let it be fun, but give two warnings first. \"Shuffle as often as you like — but once you hold that button down and sign, the name is yours for the whole year.\" And the signing is press-and-hold, so nobody signs by accident.\n\nGive the closing message thirty seconds of quiet — it tells them that finding this hard at first is normal, and that they belong here. It is the best thirty seconds of the hour.\n\nWHEN TO MOVE: when the room has signed."
+     "notes": "DO: point to the promises, then the button.\n\nSAY: one quick click does not work here. Press the button and keep holding it.\n\nALSO SAY: after this there is a short message for you. Read it slowly. It is about finding new things hard, and that is normal."
     },
     {
      "kind": "bullets",
@@ -254,7 +498,7 @@
       "The comment box comes to your teacher and nobody else.",
       "Everyone finishes both screens before leaving."
      ],
-     "notes": "SAY: \"Last question — this one is marked, so think. Then tell me honestly how today felt. The comment box comes to me and nobody else.\"\n\nNobody leaves without finishing How did it go? It is how you hear from the pupils who never put a hand up.\n\nWHEN TO MOVE: when both screens are done."
+     "notes": "SAY: there is one last question, and this one is marked. Then tell me honestly how today felt. Only I can read what you write in the comment box.\n\nALSO SAY: if you finish early, open Extra jobs and pick one.\n\nLEAVE THIS SLIDE UP. Nobody leaves before finishing \"How did it go?\"."
     }
    ]
   },
@@ -269,11 +513,11 @@
      "heading": "Before you leave",
      "sub": "See you in a fortnight.",
      "bullets": [
-      "Sign out properly — if you stay signed in, the next person at this machine IS you.",
-      "Chairs in, area tidy.",
-      "In the next lesson, you will make a real computer react — you will press its buttons and make its lights do what you say."
+      "Sign out. If you do not, the next person here can see your work.",
+      "Push in your chair, and leave the desk tidy.",
+      "Next lesson, you make a small computer do things. You press its buttons and light up its lights."
      ],
-     "notes": "SAY: hold the room to the two rules the lesson just taught — sign out, tidy up. \"If you stay signed in, the next person at this machine IS you as far as the school is concerned.\"\n\nThen tell them what is coming: next lesson they make a real computer react to a button press."
+     "notes": "SAY: there are two jobs before you stand up. Sign out first. If you do not, the next person here can see your work. Then push your chair in and leave the desk tidy.\n\nTHEN SAY: next lesson, you get a tiny computer to work with. You press a button on it, and it does what you told it to do."
     }
    ]
   }

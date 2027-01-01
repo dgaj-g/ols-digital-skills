@@ -60,6 +60,357 @@
    "chunkHash": "6a784de1f342",
    "contentVersion": "2026-12-30a",
    "px": "2048x712"
+  },
+  "open-slice": {
+   "name": "open-slice",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "chop",
+   "textSnippet": "Slice adverts and repeats. Let every new picture fly into the projector.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 49 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 49 Pause Slice adverts and repeats. Let every new picture fly into the projector. Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-trim": {
+   "name": "open-trim",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "chop",
+   "textSnippet": "Trim off the grey part. Hold the mouse button down and slice across where the grey part begins.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 48 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 48 Pause Trim off the grey part. Hold the mouse button down and slice across where the grey part begins. Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-dark": {
+   "name": "open-dark",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "scary",
+   "textSnippet": "Hold Space to make it dark. Let go when his popcorn starts to jump. That is the BANG.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 47 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 47 Pause Hold Space to make it dark. Let go when his popcorn starts to jump. That is the BANG. Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-words": {
+   "name": "open-words",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "words",
+   "textSnippet": "Shot 2 of 6 When he talks, press 1 or 2. Is there time to read the long one?",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 45 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 45 Pause Shot 2 of 6 When he talks, press 1 or 2. Is there time to read the long one? Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-button": {
+   "name": "open-button",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "mine",
+   "textSnippet": "Keep Button alive. Fill the street.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 44 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 44 Pause Keep Button alive. Fill the street. The film ends in Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "shots": [
+     412,
+     402,
+     816,
+     104
+    ],
+    "him": [
+     1332,
+     228,
+     95,
+     172
+    ],
+    "clock": [
+     1192,
+     55,
+     247,
+     64
+    ]
+   }
+  },
+  "open-people": {
+   "name": "open-people",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "trailer",
+   "textSnippet": "Watch the people, not the film.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 42 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 42 Pause Watch the people, not the film. Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-more": {
+   "name": "open-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Click a game to play.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 40 Pause Go to the end questions The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 40 Pause Go to the end questions Your job now: Click a game to play. Stuck? Show me Your job now: Click a game to play. Stuck? Show me The Pearl is saved. Now try these. Dance for ever Not played yet The tune gets faster. Keep the street dancing. Not played yet How late dare you? Not played yet A new film, and the big moment comes sooner. Not played yet Big Dez is back Not played yet Scare him with a girl and her dog. Not played yet Name it for ever Not played yet MegaMax never stops. Keep your name on your clips. Not played yet The film that never was Not played yet Mix both films into a new one. Not played yet",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x755",
+   "by": "opening-shots-game",
+   "marks": {
+    "end": [
+     1368,
+     2,
+     248,
+     50
+    ],
+    "tile": [
+     1048,
+     202,
+     458,
+     274
+    ]
+   }
+  },
+  "open-popcorn": {
+   "name": "open-popcorn",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "start",
+   "textSnippet": "Nora needs a queue. Fire popcorn at hungry people! Click a little in front of them. Feed four in a row for a BIG POP!",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Pause Nora needs a queue. Fire popcorn at hungry people! Click a little in front of them. Feed four in a row for a BIG POP! Doors open in Stuck? Show me Stuck? Show me",
+   "chunkHash": "1c091ba9e761",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "clock": [
+     1192,
+     55,
+     247,
+     64
+    ],
+    "cannon": [
+     735,
+     295,
+     225,
+     210
+    ]
+   }
+  },
+  "open-street": {
+   "name": "open-street",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "street",
+   "textSnippet": "Someone is shouting for a feeling. Give it to them! Use the changes you found. You may need two clips.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 49 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 49 Pause Someone is shouting for a feeling. Give it to them! Use the changes you found. You may need two clips. Last bus in Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "clips": [
+     86,
+     402,
+     1468,
+     104
+    ],
+    "clock": [
+     1192,
+     55,
+     247,
+     64
+    ]
+   }
+  },
+  "open-hold": {
+   "name": "open-hold",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "dare",
+   "textSnippet": "What is he hiding? Your rival MegaMax plays the same shot. Hold on longer than they do, then press Space to cut.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 49 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 49 Pause What is he hiding? Your rival MegaMax plays the same shot. Hold on longer than they do, then press Space to cut. Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-dez": {
+   "name": "open-dez",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "scary",
+   "textSnippet": "Pick four clips to scare him. Order matters. Each one must be worse than the one before.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 48 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 48 Pause Pick four clips to scare him. Order matters. Each one must be worse than the one before. Dez nods off in Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "slots": [
+     344,
+     259,
+     954,
+     132
+    ],
+    "clock": [
+     1192,
+     55,
+     247,
+     64
+    ]
+   }
+  },
+  "open-beat": {
+   "name": "open-beat",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "beat",
+   "textSnippet": "Hit the notes on the line. Miss too many and the street stops dancing.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 48 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 48 Pause Hit the notes on the line. Miss too many and the street stops dancing. Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-poster": {
+   "name": "open-poster",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "poster",
+   "textSnippet": "Make it mad and easy to read. Click things to stick them on.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 48 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 48 Pause Bigger Smaller ▲ ▼ Turn Take off Words Words Words New words Put it up Make it mad and easy to read. Click things to stick them on. First bus in Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "tools": [
+     790,
+     322,
+     834,
+     128
+    ],
+    "up": [
+     1280,
+     382,
+     147,
+     68
+    ],
+    "clock": [
+     1192,
+     55,
+     247,
+     64
+    ]
+   }
+  },
+  "open-van": {
+   "name": "open-van",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "poster",
+   "textSnippet": "Move your words above the van. Only the top half shows now.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 47 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 47 Pause Bigger Smaller ▲ ▼ Turn Take off Words Words Words New words Put it up Move your words above the van. Only the top half shows now. Next bus in Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-name": {
+   "name": "open-name",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "duel",
+   "textSnippet": "Click your four clips to put your studio’s name on them. Then keep it on all four for 3 seconds.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 47 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 47 Pause Click your four clips to put your studio’s name on them. Then keep it on all four for 3 seconds. Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-trailer": {
+   "name": "open-trailer",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "trailer",
+   "textSnippet": "Make them laugh 😂 Click clips to add them. Drag an orange edge to trim.",
+   "cardText": "The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 47 Pause The Pearl The queue Clips Big Dez Your tune Your words Your trailer More to try End questions Minutes of the lesson left: 47 Pause Bouncy Racing Creepy Dreamy My tune Name the makers Captions Title Title Title Test it on the street Open the doors More clips 1.5 s 1.2 s ◀ ▶ − + Take out Make them laugh 😂 Click clips to add them. Drag an orange edge to trim. Doors open in Stuck? Show me Stuck? Show me",
+   "chunkHash": "6a784de1f342",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "strip": [
+     41,
+     302,
+     1094,
+     94
+    ],
+    "clips": [
+     6,
+     404,
+     1628,
+     100
+    ],
+    "panel": [
+     1068,
+     112,
+     568,
+     160
+    ],
+    "test": [
+     1080,
+     216,
+     206,
+     46
+    ],
+    "open": [
+     1290,
+     216,
+     158,
+     46
+    ],
+    "clock": [
+     1192,
+     55,
+     247,
+     64
+    ]
+   }
   }
  }
 }

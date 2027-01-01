@@ -1,0 +1,287 @@
+{
+ "lesson": "j1-07",
+ "shots": {
+  "open-clock": {
+   "name": "open-clock",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "ready",
+   "textSnippet": "Your job now: Start the clock.",
+   "cardText": "Switches & Secrets Start Door 1 Door 2 Door 3 Door 4 More to try End questions Pause Your job now: Start the clock. Stuck? Show me You have 35 minutes to get out. There are four doors. A wrong try at a lock costs 15 seconds. 1 2 3 4 Start the clock",
+   "chunkHash": "90cf4b62282e",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x558",
+   "by": "opening-shots",
+   "marks": {
+    "start": [
+     32,
+     454,
+     340,
+     93
+    ],
+    "doors": [
+     34,
+     319,
+     440,
+     114
+    ]
+   }
+  },
+  "open-find": {
+   "name": "open-find",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "door",
+   "textSnippet": "Your job now: Make every pattern you can with these two switches.",
+   "cardText": "Switches & Secrets Start Door 1 Door 2 Door 3 Door 4 More to try End questions Pause Your job now: Make every pattern you can with these two switches. Stuck? Show me DOOR 1 \u00b7 STEP 1 OF 5 Time left to get out: 34:56 A pattern is which lamps are on and which are off. Make them all to open the lock. Patterns found: 1 of 4",
+   "chunkHash": "90cf4b62282e",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x492",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     44,
+     100,
+     1148,
+     48
+    ],
+    "help": [
+     1271,
+     84,
+     337,
+     80
+    ],
+    "time": [
+     1145,
+     186,
+     463,
+     68
+    ],
+    "lamp": [
+     64,
+     336,
+     138,
+     136
+    ],
+    "found": [
+     388,
+     339,
+     464,
+     130
+    ]
+   }
+  },
+  "open-p1": {
+   "name": "open-p1",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "door",
+   "textSnippet": "Your job now: Make every pattern you can with these two switches.",
+   "cardText": "Switches & Secrets Start Door 1 Door 2 Door 3 Door 4 More to try End questions Pause Your job now: Make every pattern you can with these two switches. Stuck? Show me DOOR 1 \u00b7 STEP 1 OF 5 Time left to get out: 34:53 A pattern is which lamps are on and which are off. Make them all to open the lock. Patterns found: 1 of 4",
+   "chunkHash": "90cf4b62282e",
+   "contentVersion": "2027-01-01a",
+   "px": "884x200",
+   "by": "opening-shots"
+  },
+  "open-p2": {
+   "name": "open-p2",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "door",
+   "textSnippet": "Your job now: Turn on one lamp at a time. Find what each lamp is worth.",
+   "cardText": "Switches & Secrets Start Door 1 Door 2 Door 3 Door 4 More to try End questions Pause Your job now: Turn on one lamp at a time. Find what each lamp is worth. Stuck? Show me DOOR 2 \u00b7 STEP 1 OF 11 Time left to get out: 34:44 The lock shows what your lamps add up to. ? ? ? ? ? The lamps add up to 0",
+   "chunkHash": "90cf4b62282e",
+   "contentVersion": "2027-01-01a",
+   "px": "621x212",
+   "by": "opening-shots"
+  },
+  "open-word": {
+   "name": "open-word",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "door",
+   "textSnippet": "Your job now: Work out the secret word. Then try the lock.",
+   "cardText": "Switches & Secrets Start Door 1 Door 2 Door 3 Door 4 More to try End questions Pause Your job now: Work out the secret word. Then try the lock. Stuck? Show me DOOR 3 \u00b7 STEP 2 OF 5 Time left to get out: 34:36 Five lamps make one letter. A is 1, B is 2, up to Z at 26. 16 8 4 2 1 16 8 4 2 1 16 8 4 2 1 A 1 B 2 C 3 D 4 E 5 F 6 G 7 H 8 I 9 J 10 K 11 L 12 M 13 N 14 O 15 P 16 Q 17 R 18 S 19 T 20 U 21 V 22 W 23 X 24 Y 25 Z 26 Try the lock",
+   "chunkHash": "90cf4b62282e",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x862",
+   "by": "opening-shots",
+   "marks": {
+    "lamps": [
+     52,
+     338,
+     440,
+     102
+    ],
+    "box": [
+     52,
+     452,
+     440,
+     92
+    ],
+    "abc": [
+     32,
+     584,
+     1280,
+     150
+    ],
+    "go": [
+     32,
+     750,
+     290,
+     93
+    ]
+   }
+  },
+  "open-p3": {
+   "name": "open-p3",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "door",
+   "textSnippet": "Your job now: Work out the secret word. Then try the lock.",
+   "cardText": "Switches & Secrets Start Door 1 Door 2 Door 3 Door 4 More to try End questions Pause Your job now: Work out the secret word. Then try the lock. Stuck? Show me DOOR 3 \u00b7 STEP 2 OF 5 Time left to get out: 34:33 Five lamps make one letter. A is 1, B is 2, up to Z at 26. 16 8 4 2 1 16 8 4 2 1 16 8 4 2 1 A 1 B 2 C 3 D 4 E 5 F 6 G 7 H 8 I 9 J 10 K 11 L 12 M 13 N 14 O 15 P 16 Q 17 R 18 S 19 T 20 U 21 V 22 W 23 X 24 Y 25 Z 26 Try the lock",
+   "chunkHash": "90cf4b62282e",
+   "contentVersion": "2027-01-01a",
+   "px": "1312x182",
+   "by": "opening-shots"
+  },
+  "open-p4": {
+   "name": "open-p4",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "door",
+   "textSnippet": "Your job now: Read the dial. Click the number the needle is on.",
+   "cardText": "Switches & Secrets Start Door 1 Door 2 Door 3 Door 4 More to try End questions Pause Your job now: Read the dial. Click the number the needle is on. Stuck? Show me DOOR 4 \u00b7 STEP 5 OF 7 Time left to get out: 34:22 A number from 0 to 9 comes down a long, crackly wire. READING 1 OF 3 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9",
+   "chunkHash": "90cf4b62282e",
+   "contentVersion": "2027-01-01a",
+   "px": "532x354",
+   "by": "opening-shots"
+  },
+  "open-dial": {
+   "name": "open-dial",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "door",
+   "textSnippet": "Your job now: Read the dial. Click the number the needle is on.",
+   "cardText": "Switches & Secrets Start Door 1 Door 2 Door 3 Door 4 More to try End questions Pause Your job now: Read the dial. Click the number the needle is on. Stuck? Show me DOOR 4 \u00b7 STEP 5 OF 7 Time left to get out: 34:24 A number from 0 to 9 comes down a long, crackly wire. READING 1 OF 3 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9",
+   "chunkHash": "90cf4b62282e",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x650",
+   "by": "opening-shots",
+   "marks": {
+    "dial": [
+     32,
+     318,
+     500,
+     323
+    ],
+    "nums": [
+     592,
+     397,
+     624,
+     165
+    ]
+   }
+  },
+  "open-more": {
+   "name": "open-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Choose something to try.",
+   "cardText": "Switches & Secrets Start Door 1 Door 2 Door 3 Door 4 More to try End questions Minutes of the lesson left: 60 Pause Go to the end questions Your job now: Choose something to try. Stuck? Show me Set a secret Lock a word in lamps for the person beside you. Speed locks Open as many locks as you can in 60 seconds. Hidden picture Set eight rows of lamps. A picture appears. Colours are numbers Mix a colour with six switches. Bigger or smaller Two rows of lamps. Click the bigger number. Your word in lamps Type a word. See it as bits. Riddles in lamps Four riddles. Each answer is hidden in lamps. Draw in bytes Draw your own picture. See its eight numbers. Double it The lamps move one place. Work out the new number. Tangled switches Five puzzles. Each switch flips more than one lamp.",
+   "chunkHash": "90cf4b62282e",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x1238",
+   "by": "opening-shots",
+   "marks": {
+    "end": [
+     1165,
+     12,
+     427,
+     76
+    ],
+    "tile": [
+     48,
+     303,
+     1544,
+     932
+    ]
+   }
+  },
+  "open-worth": {
+   "name": "open-worth",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "door",
+   "textSnippet": "Your job now: Turn on one lamp at a time. Find what each lamp is worth.",
+   "cardText": "Switches & Secrets Start Door 1 Door 2 Door 3 Door 4 More to try End questions Pause Your job now: Turn on one lamp at a time. Find what each lamp is worth. Stuck? Show me DOOR 2 \u00b7 STEP 1 OF 11 Time left to get out: 34:47 The lock shows what your lamps add up to. ? ? ? ? ? The lamps add up to 0",
+   "chunkHash": "90cf4b62282e",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x552",
+   "by": "opening-shots",
+   "marks": {
+    "job": [
+     44,
+     84,
+     1191,
+     96
+    ],
+    "time": [
+     1145,
+     202,
+     463,
+     68
+    ],
+    "lamps": [
+     64,
+     352,
+     589,
+     180
+    ],
+    "total": [
+     689,
+     416,
+     504,
+     52
+    ]
+   }
+  },
+  "open-off": {
+   "name": "open-off",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hook",
+   "textSnippet": "Your job now: Click the switch.",
+   "cardText": "Switches & Secrets Start Door 1 Door 2 Door 3 Door 4 More to try End questions Pause Your job now: Click the switch. Stuck? Show me It is dark. There is one switch.",
+   "chunkHash": "90cf4b62282e",
+   "contentVersion": "2027-01-01a",
+   "px": "272x304",
+   "by": "opening-shots"
+  },
+  "open-on": {
+   "name": "open-on",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hook",
+   "textSnippet": "Your job now: Read this. Then click Next.",
+   "cardText": "Switches & Secrets Start Door 1 Door 2 Door 3 Door 4 More to try End questions Pause Your job now: Read this. Then click Next. Stuck? Show me You are locked in. Four locked doors stand in your way. Every lock is a row of switches. Next",
+   "chunkHash": "90cf4b62282e",
+   "contentVersion": "2027-01-01a",
+   "px": "272x372",
+   "by": "opening-shots"
+  }
+ }
+}

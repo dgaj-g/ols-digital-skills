@@ -57,7 +57,9 @@ let LT=performance.now(),TICK=null;(function loop(){const n=performance.now(),dt
 function fx(t,x,y,c='#14284b',ms=1000){const e=el('fx',t);e.style.cssText=`left:${x}px;bottom:${y}px;color:${c}`;e.animate([{transform:'translate(-50%,0) scale(.6)',opacity:1},{transform:'translate(-50%,-14px) scale(1.15)',opacity:1,offset:.2},{transform:'translate(-50%,-50px) scale(1)',opacity:0}],{duration:ms,easing:'ease-out'}).onfinish=()=>e.remove()}
 function shake(e=$('#stage')){e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
 /* words round the edge */
-const job=t=>{$('#job').innerHTML=t},ttl=t=>{$('#ttl').textContent=t},chip=(...a)=>{$('#end').innerHTML=a.map(t=>`<i>${t}</i>`).join('')};
+/* the job line always fits its bar: first smaller letters, then without the part's name (the row of names shows it too) */
+let fitKey='';const fitJob=()=>{const j=$('#job'),T=$('#top'),key=()=>j.textContent+'|'+j.offsetWidth;if(key()===fitKey)return;const down=(from,to)=>{for(let n=from;n>=to;n--){j.style.fontSize=n+'px';if(j.offsetHeight<=42)return 1;}return 0;};T.classList.remove('tight');if(!down(19,15)){T.classList.add('tight');down(19,12);}fitKey=key();};new ResizeObserver(fitJob).observe($('#job'));addEventListener('load',()=>{fitKey='';fitJob();});if(document.fonts)document.fonts.ready.then(()=>{fitKey='';fitJob();});
+const job=t=>{$('#job').innerHTML=t;fitJob();},ttl=t=>{$('#ttl').textContent=t},chip=(...a)=>{$('#end').innerHTML=a.map(t=>`<i>${t}</i>`).join('')};
 const go=t=>new Promise(r=>{const b=$('#go');b.textContent=t;b.hidden=false;b.onclick=()=>{b.hidden=true;snd('set');r()}});
 /* every card here is a loss: the next go is a little easier, up to four times */
 let EASE=1;

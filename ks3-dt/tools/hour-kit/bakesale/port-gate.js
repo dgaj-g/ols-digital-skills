@@ -12,7 +12,7 @@ const WANT = {
   'hour/lesson.css': 'fe3f914b96ac31ad42eb43d641e7299c0015d474174cbd20f55c0d44d3f72701',
   'hour/lesson.js': '016f8040d10e532c7dfcdd67857bddc6849389a49666049fb036274baac7521d',
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
-  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
+  'hour/shell.js': '16119b4d950e6b34fea799009cf1fdd546338e9fded6e6e9cd0e1edcb197fb97', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': 'd967501cabc36f064a9398db70bf0982b3d59b7f0f3224011d8f60f2950834f6' /* 28 Dec 2026 (before: acadd800): the line about the minutes left also reads right for 1 */
 };

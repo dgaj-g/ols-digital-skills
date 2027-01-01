@@ -13,22 +13,24 @@ without his word (DFM 221); his approvals are not re-opened (DFM 273a).
 
 | lesson | sentence |
 |---|---|
-| `1` | Check you have it   [ledger row engines.js:3156] |
-| `1` | Learn your way around   [ledger row engines.js:3171] |
-| `1` | Solo mission — your own answers only.   [ledger row engines.js:3606] |
-| `1` | 🤝 Agree together before you release each file.   [ledger row engines.js:3277] |
-| `2` | A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.   [ledger row engines.js:3886] |
-| `2` | No screens yet — you two are the circuit   [ledger row engines.js:4617] |
-| `2` | ★ = extra challenge.   [ledger row engines.js:4420] |
-| `3` | A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.   [ledger row engines.js:3886] |
-| `3` | Time! Hands off. Read the number on the micro:bit.   [ledger row engines.js:10056] |
-| `3` | ★ = extra challenge.   [ledger row engines.js:4420] |
-| `4` | A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.   [ledger row engines.js:3886] |
-| `4` | ALL CASES CLOSED — GO   [ledger row engines.js:10376] |
-| `4` | Build shipped — the fixed game is in your Drive.   [ledger row engines.js:10740] |
-| `4` | Open the case board   [ledger row engines.js:10322] |
-| `4` | broken game secured ✓   [ledger row engines.js:10371] |
-| `j2-2` | A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.   [ledger row engines.js:3886] |
-| `j2-3` | A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.   [ledger row engines.js:3886] |
-| `j2-4` | A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.   [ledger row engines.js:3886] |
+| `1` | Check you have it   [ledger row engines.js:3170] |
+| `1` | Learn your way around   [ledger row engines.js:3185] |
+| `1` | Solo mission — your own answers only.   [ledger row engines.js:3620] |
+| `1` | 🤝 Agree together before you release each file.   [ledger row engines.js:3291] |
+| `2` | Here are five quick questions from past lessons. Click an answer, then read why it is right or wrong. This is not a test.   [ledger row engines.js:3900] |
+| `2` | No screens for this part. You two act it out.   [ledger row engines.js:4633] |
+| `2` | ★ = extra challenge.   [ledger row engines.js:4436] |
+| `3` | Here are five quick questions from past lessons. Click an answer, then read why it is right or wrong. This is not a test.   [ledger row engines.js:3900] |
+| `3` | Time! Hands off. Read the number on the micro:bit.   [ledger row engines.js:10076] |
+| `3` | ★ = extra challenge.   [ledger row engines.js:4436] |
+| `4` | ALL CASES CLOSED — GO   [ledger row engines.js:10396] |
+| `4` | Finished. The fixed game is in your Drive.   [ledger row engines.js:10760] |
+| `4` | Here are five quick questions from past lessons. Click an answer, then read why it is right or wrong. This is not a test.   [ledger row engines.js:3900] |
+| `4` | Open the case board   [ledger row engines.js:10342] |
+| `4` | you have the broken game ✓   [ledger row engines.js:10391] |
+| `j2-2` | Here are five quick questions from past lessons. Click an answer, then read why it is right or wrong. This is not a test.   [ledger row engines.js:3900] |
+| `j2-3` | Here are five quick questions from past lessons. Click an answer, then read why it is right or wrong. This is not a test.   [ledger row engines.js:3900] |
+| `j2-4` | Here are five quick questions from past lessons. Click an answer, then read why it is right or wrong. This is not a test.   [ledger row engines.js:3900] |
+| `j3-2` | Here are five quick questions from past lessons. Click an answer, then read why it is right or wrong. This is not a test.   [ledger row engines.js:3900] |
+| `j3-3` | Here are five quick questions from past lessons. Click an answer, then read why it is right or wrong. This is not a test.   [ledger row engines.js:3900] |
 

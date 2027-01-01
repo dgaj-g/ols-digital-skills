@@ -3322,7 +3322,8 @@ button.agent-chip:hover { border-color: var(--gold-hi); box-shadow: 0 0 0 4px rg
    rebuilt in the Workbench's own copper rather than J1's navy \2014  extend, never
    regress. Everything here is scoped under .insp, so no existing lesson can be
    touched by it. */
-.insp { width: min(1000px, 96vw); margin: 0 auto; padding: 20px 20px 26px;
+/* wider than the column it sits in, so auto margins would push it off to the right: half the difference each side */
+.insp { width: min(1000px, 96vw); margin: 0 calc((100% - min(1000px, 96vw)) / 2); padding: 20px 20px 26px;
   border-radius: var(--r-lg); position: relative;
   background:
     radial-gradient(120% 90% at 15% 0%, rgba(var(--gold-rgb), 0.09), transparent 55%),

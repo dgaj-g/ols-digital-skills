@@ -84,6 +84,138 @@
    "crop": null,
    "chunkHash": "bab7433389a6",
    "px": "1372x1402"
+  },
+  "open-screen": {
+   "name": "open-screen",
+   "kind": "app",
+   "chunkId": "workbench",
+   "selector": ".step-card",
+   "textSnippet": "A padlock means your class has not reached that lesson yet. Your teacher opens each one on the day.",
+   "contentAnchor": "A padlock means your class has not reached that lesson yet. Your teacher opens each one on the day.",
+   "cardText": "STEP 2 OF 5 🔒 A padlock is normal A padlock means your class has not reached that lesson yet. Your teacher opens each one on the day. I understand what a padlock means",
+   "chunkHash": "c7e9509b6197",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x428",
+   "by": "opening-shots",
+   "marks": {
+    "back": [
+     28,
+     134,
+     189,
+     68
+    ],
+    "saved": [
+     1143,
+     144,
+     126,
+     49
+    ],
+    "name": [
+     1426,
+     10,
+     204,
+     63
+    ],
+    "job": [
+     38,
+     326,
+     1053,
+     38
+    ],
+    "help": [
+     1110,
+     311,
+     267,
+     69
+    ]
+   }
+  },
+  "open-flag": {
+   "name": "open-flag",
+   "kind": "app",
+   "chunkId": "inspection",
+   "selector": ".insp-stage, .insp-actions",
+   "textSnippet": "File my inspection report",
+   "contentAnchor": "File my inspection report",
+   "cardText": "⚑ STATION 1 ⚑ STATION 2 ⚑ STATION 3 ⚑ STATION 4 ⚑ STATION 5 File my inspection report",
+   "chunkHash": "ccd0ab182b49",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1097",
+   "by": "opening-shots",
+   "marks": {
+    "st1": [
+     24,
+     211,
+     299,
+     652
+    ],
+    "flag": [
+     347,
+     211,
+     299,
+     652
+    ],
+    "file": [
+     603,
+     998,
+     434,
+     90
+    ],
+    "count": [
+     10,
+     939,
+     1620,
+     42
+    ]
+   }
+  },
+  "open-snapshot": {
+   "name": "open-snapshot",
+   "kind": "app",
+   "chunkId": "snapshot",
+   "selector": ".q-card",
+   "textSnippet": "A program says: if the temperature is under 10, show a coat picture. Otherwise, show a sun picture. The temperature is 14. What does it show?",
+   "contentAnchor": "A program says: if the temperature is under 10, show a coat picture. Otherwise, show a sun picture. The temperature is 14. What does it show?",
+   "cardText": "3 OF 12 A program says: if the temperature is under 10, show a coat picture. Otherwise, show a sun picture. The temperature is 14. What does it show? A The coat picture B Both pictures C The sun picture D Nothing at all",
+   "chunkHash": "4f4a0f841e46",
+   "contentVersion": "2027-01-01c",
+   "px": "1344x898",
+   "by": "opening-shots",
+   "marks": {
+    "answers": [
+     72,
+     311,
+     1200,
+     524
+    ]
+   }
+  },
+  "open-extras": {
+   "name": "open-extras",
+   "kind": "app",
+   "chunkId": "extras",
+   "selector": ".card",
+   "textSnippet": "Your main work is done and saved. These jobs are extra. You get no points for them. Stop when your teacher calls time.",
+   "contentAnchor": "Your main work is done and saved. These jobs are extra. You get no points for them. Stop when your teacher calls time.",
+   "cardText": "OPTIONAL — EXTRA JOBS Extra jobs Your main work is done and saved. These jobs are extra. You get no points for them. Stop when your teacher calls time. Robot Routes Follow each set of instructions in your head, like a robot. Score Keeper Keep track of a score as a game changes it. Safe or Scam? Five questions about scams, links and staying safe online. Spreadsheet Sense Five questions about the boxes, rows, columns and charts in a spreadsheet. Finish the rest of the lesson",
+   "chunkHash": "8e7301ee0aae",
+   "contentVersion": "2027-01-01c",
+   "px": "1544x1260",
+   "by": "opening-shots",
+   "marks": {
+    "finish": [
+     72,
+     1113,
+     446,
+     84
+    ],
+    "jobs": [
+     72,
+     376,
+     1400,
+     153
+    ]
+   }
   }
  }
 }

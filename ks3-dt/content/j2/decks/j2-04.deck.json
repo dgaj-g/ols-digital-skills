@@ -26,59 +26,223 @@
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Lesson 4 · Adventure Engine",
      "sub": "Your program chooses what happens next. — J2 · Lesson 4 of 17",
-     "notes": "WHERE THE CLASS IS: coming in, logging in, opening the class link from Google Classroom. The lesson does not open on today's work — it opens on the Do-Now, a short set of questions from the last three lessons. The questions mark themselves as each pupil answers them, but nothing in it counts, and nothing about it is shown to the class.\n\nSAY: \"Log in, open the class link, and work through the Do-Now questions on your own screen. When they hand you over to today's first card, stop and look up.\"\n\nWHY: it is revision, and it gives you a settled room to take the register in.\n\nWHEN TO MOVE: when most of the room is sitting on today's first card, stop everybody, eyes front, and go on."
+     "notes": "WHEN: pupils are logged in and working through the warm-up questions. When the screen gets to the card that says \"Today your program chooses what happens next\", they stop there. These opening slides take about seven minutes.\n\nDO: ask everybody to take their hands off the mouse and look at the board.\n\nSAY: today this class writes a game together. First I will show you what kind of game it is, and what you will do this hour."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "In this lesson you will…",
-     "bullets": [
-      "Write an if line and an else line, so your program does one thing or the other.",
-      "A road is one thing that can happen next in the story. Add a third road with the word elif, so your program can do a third thing.",
-      "Test your room — the piece of the story you write — by trying every word a player could type, not just the one you expect.",
-      "Write one room of a text adventure. A text adventure is a story that a program tells you one piece at a time, and a room is one piece of it. Then play through the rooms your classmates wrote."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a text adventure?",
+         "A game made only of words. You read where you are, then you type **what you want to do**."
+        ],
+        [
+         "What could your programs do before?",
+         "Last lesson your chatbot asked a question. It did the same thing whatever you typed."
+        ],
+        [
+         "What is new today?",
+         "Your program **chooses**. A different answer makes a different thing happen."
+        ],
+        [
+         "What do you finish with?",
+         "One room of a game. The whole class can play it."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY these as they are written. All four are things each pupil will have DONE by the end of the hour, not things she will have heard about.\n\nWHY IT MATTERS: every program these pupils have written so far ran its lines from the top to the bottom and did the same thing every time. From today a program can read what a person typed and then decide which lines to run. That last sentence is the whole hour, and it is worth saying out loud.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: who has played a game where your choice changed the story? Take two or three answers.\n\nTHEN SAY: a long time ago, whole games were made like this, with no pictures at all. Today you find out how the choosing part works."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "The one new idea today",
-     "bullets": [
-      "Every program you have written runs its lines from the top to the bottom, the same every time.",
-      "Today your program reads what the player typed, and then it CHOOSES which lines to run.",
-      "The line that chooses is a fork. The fork is the line that starts with if.",
-      "Nothing else about writing Python changes today."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Here is one room being played",
+     "sub": "The player is in the school canteen, after the bell has gone.",
+     "show": [
+      {
+       "beside": "open-talk",
+       "share": 0.5,
+       "with": [
+        [
+         "The room tells you",
+         "The first three blue boxes say where you are and what is going on."
+        ],
+        [
+         "The room asks you",
+         "It asks one question. Look for the two words that you are allowed to type."
+        ],
+        [
+         "The player types",
+         "This player typed **trolley**. It is in the yellow box."
+        ],
+        [
+         "Something happens",
+         "The room answers. Then the player goes through a door into the next room."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: \"There is one new idea today and everything else is what you already do. Your program reads what the player typed, and then it chooses which lines to run. The line that does the choosing is called a fork, and it starts with the word if.\"\n\nDO NOT explain elif or else yet, and do not write either word up. The objectives slide named elif; leave it at the name. The film shows both of them working before it names them. In the film, each thing that can happen next is called a road. A pupil who has watched one road run in the film understands each word when the film names it. Explain the words now, and you take that understanding away.\n\nWHEN TO MOVE: straight on.",
-     "shot": "briefing"
+     "notes": "DO: read the canteen room aloud from the top, like a story. Stop at the question.\n\nASK: what would you type, trolley or window? Take a quick show of hands.\n\nSAY: now read on. This player typed trolley, so they followed the trolley.\n\nASK: what do you think happens if somebody types window? Take one or two answers. The point to reach is that a different part of the story would come up.\n\nALSO SAY: this room plays on the first card of the lesson, so you will see it again in a minute."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "How the hour is laid out",
-     "bullets": [
-      "First you watch a short film on your own screen. It has no sound.",
-      "Then you do three training builds. You fix a room, you put a room in order, and you add a road to a room.",
-      "Then you write your own room: a place in this school, one question, and two roads.",
-      "Then you play the class adventure: five rooms, one after another, written by your classmates."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "How does a program choose?",
+     "sub": "Think of a road that splits. The place where it splits is called a **fork**.",
+     "show": [
+      {
+       "beside": "open-fork",
+       "share": 0.54,
+       "with": [
+        [
+         "The word is kept",
+         "The player typed **left**. The program keeps it in a box called **choice**."
+        ],
+        [
+         "Each signpost checks it",
+         "Is it the same as my word? If it is, the green lamp comes on."
+        ],
+        [
+         "Only one road is used",
+         "The lit road happens. The program skips the other two."
+        ],
+        [
+         "There is a road for anything else",
+         "The bottom road is for any word that no signpost knows."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY it as written. Pupils work far better when they know the shape of the hour, and the last line is the one to land: the room each pupil writes is not an exercise, it goes into an adventure the whole class plays.\n\nTHE SETTING, said once: the adventure is set in this school after the bell has gone — everybody has gone home, the doors are still open, and odd things happen. Every pupil writes ONE room of it.\n\nWHEN TO MOVE: straight on."
+     "notes": "DO: point to each part as you read about it: the box on the left, the signposts in the middle, and the roads on the right.\n\nASK: the player types right. Which lamp comes on, and which road is used? The answer is the second lamp, and the middle road.\n\nASK: the player types banana. What happens? The answer is that no lamp comes on, so the program uses the bottom road.\n\nTHEN SAY: this picture is from the film. You will see it move in a few minutes."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "Four things before we start",
-     "bullets": [
-      "Your room goes into the class adventure with a NUMBER on it. Your name is never shown.",
-      "When you press RUN, your room really runs. If it stops, read the plain line under what Python said.",
-      "Every hint is free. The grey button that says Show me the shape never costs a point.",
-      "The website checks every road of your room before your room joins the adventure."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What that fork looks like in Python",
+     "sub": "It is the same fork, with the same three roads.",
+     "show": [
+      {
+       "beside": "open-code",
+       "share": 0.44,
+       "with": [
+        [
+         "It asks the question",
+         "The answer goes in the box called choice. You did this last lesson.",
+         "ask"
+        ],
+        [
+         "if",
+         "Did they type left? **If** they did, the line under it runs.",
+         "first"
+        ],
+        [
+         "elif",
+         "This is short for \"else if\". If it was not left, did they type right?",
+         "second"
+        ],
+        [
+         "else",
+         "This is for anything else. It catches every other word.",
+         "other"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY the first one and mean it: nobody in the class will know which room is whose, and that is deliberate — a room stands on what happens in it, not on who wrote it.\n\nSAY the second one as a rule for the whole hour: when a program stops, the console (the panel that shows what the program printed) shows what Python said and one plain line underneath it. The plain line is written for an eleven-year-old, and it nearly always tells her the fix.\n\nTHE LAST ONE: the website plays each pupil's room three times before it will publish it — once with each of the two words the room offers, and once with a word nobody planned for. The screen calls this the path check. If the room breaks on any of the three plays, the pupil is shown which one. Say this now, so that the path check is expected when it appears and not a surprise.\n\nWHEN TO MOVE: send them into the opening card. It says the same things on their own screens, it plays one room of the adventure at the bottom, and its button reads Start the film."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: there are three new words today: if, elif and else. Say them with me.\n\nASK: why are some lines pushed in from the left? The answer is that they belong to the line above them. They only run if that road is chosen.\n\nALSO SAY: look at the two equals signs, side by side, in the if line. Two equals signs ask a question: are these the same? One equals sign puts something in a box. Remember that difference, because you will need it very soon."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: our school, after the bell",
+     "sub": "Everybody in this class writes one room of the same game.",
+     "show": [
+      {
+       "three": [
+        [
+         "First you train",
+         "You fix the canteen, put a corridor in order, and finish the library."
+        ],
+        [
+         "Then you write a room",
+         "You choose a place in school, a question, and what happens next."
+        ],
+        [
+         "Then you all play",
+         "The website joins the rooms together. You walk through doors into other rooms."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: the game is set in this school, after everybody has gone home. Read the three boxes aloud.\n\nASK: which place in school would be a good one at night? Take a few ideas: the gym, the stage, the science lab, the store room.\n\nTHEN SAY: other people will walk into your room, so make it interesting. Nobody sees your name on it. They only see a number. Do not type anybody's real name in it."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 240,
+       "rows": [
+        [
+         "1. The film",
+         "You see a fork working. It has no sound."
+        ],
+        [
+         "2. Three training builds",
+         "You practise with three rooms that somebody else started."
+        ],
+        [
+         "3. Your room",
+         "You write your own room, then add it to the class game."
+        ],
+        [
+         "4. The class adventure",
+         "You play up to five rooms in a row."
+        ],
+        [
+         "5. Extra jobs",
+         "You can pick one if you have time."
+        ],
+        [
+         "6. The last screens",
+         "A question, a short puzzle, then how it went."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: these are the six steps. Read each row aloud.\n\nTHEN SAY: I will stop the class before the builds, before your own room, and before the class adventure. I will show you what to do each time. So you do not have to remember it all now."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "You do not know what to do",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "The room just sits there",
+         "It is waiting for you. Type a word beside **Your choice**. Then click **Send**."
+        ],
+        [
+         "The console goes red",
+         "Read the last line in it. It tells you in easy words what to check."
+        ],
+        [
+         "The wrong thing happens",
+         "Check your spelling. Python does not know that **Lamp** and **lamp** are the same word."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read each row aloud.\n\nALSO SAY: the console is the dark panel where Python tells you what happened.\n\nTHEN SAY: the last row is new today. Your program checks if two words are the same. A capital letter or a wrong letter makes them different.\n\nDO: tell the class to read the first card, and then to click Start the film."
     }
    ]
   },
@@ -86,18 +250,36 @@
    "id": "film",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "The film — on your own screen",
-     "shot": "film",
-     "bullets": [
-      "It has no sound. Every word you need is written on the screen.",
-      "It is in three parts. The three buttons under the film jump to each part.",
-      "The middle part is the one to watch twice: a program with a fork in it, choosing a road.",
-      "When the film finishes, press Done watching."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "First: the film",
+     "show": [
+      {
+       "beside": "open-film",
+       "share": 0.5,
+       "with": [
+        [
+         "Watch it on your own screen",
+         "Click the white arrow to play it. It lasts six and a half minutes."
+        ],
+        [
+         "There is no sound",
+         "Nothing is wrong with your computer. Read the words in the film."
+        ],
+        [
+         "Three parts",
+         "Each button goes to one part. The middle part shows the signposts.",
+         "parts"
+        ],
+        [
+         "Done watching",
+         "Click this when the film is over.",
+         "done"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to start the film on their own screens. Nothing to cue up at the front.\n\nSAY: \"It is silent, and it is in three parts. The middle part has the new idea in it. Watch for a signpost with a lamp on it. The lamp lights up when the word in the box matches the word on the signpost, and then the road under it runs. When the film finishes, carry on to the next card.\"\n\nWHAT THEY WILL SEE: the picture is the film card with its three chapter buttons — A room of a text adventure, The fork: if, elif and else, Reading a whole room.\n\nWHILE THEY WATCH: circulate. A pupil who says the film will not play carries on to the next card, which says everything the film shows in writing — the card itself tells her so.\n\nWHEN TO MOVE: when most of the room has finished the film, stop everybody for the next slide."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: watch the lamps on the signposts. See which one comes on, and which lines of the program run.\n\nTHEN SAY: when the film is over, click Done watching. Then stop and look up.\n\nLEAVE THIS SLIDE UP while they watch. Walk around the room and help anybody who could not log in."
     }
    ]
   },
@@ -105,62 +287,133 @@
    "id": "training",
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "STOP — eyes front · The training builds",
-     "bullets": [
-      "Three builds, and they get harder as you go.",
-      "The first one is already written. Run it, read what Python says, and fix the fork line.",
-      "The second is a room in pieces, and you put it in order.",
-      "The third has one road written, and you add the other two.",
-      "The first and the third training builds are real programs. They run when you press RUN. If one stops, look under what Python said. There is a line there in plain words. Read that line."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: three training builds",
+     "sub": "You work on your own. Each build asks you to do a bit more.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "1. The canteen",
+         "The room is already written, but it has one wrong symbol. You run it, and then you fix it."
+        ],
+        [
+         "2. The corridor",
+         "You get eight lines in the wrong order. You have **one go**, so check before you click."
+        ],
+        [
+         "3. The library",
+         "One road is already there. You add the second road, and the road for anything else."
+        ],
+        [
+         "How do you win?",
+         "Finish all three. Then you get a badge called Fork Builder."
+        ],
+        [
+         "What if you are wrong?",
+         "In builds 1 and 3, you can change it and run it as many times as you like."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: film finished, eyes front. One minute here saves you ten walking the room.\n\nSAY: \"There are three training builds, and they get harder. The first one is already written for you: it is the canteen room from the opening card, with one symbol wrong in it on purpose. Press RUN, read what Python says, and put it right. The second one is a room in eight pieces, and you put them in order. The third has one road done, and you add the other two.\"\n\nTHEN SAY: \"The first and the third really run. When you press RUN, the room asks you a question and waits for you to type, exactly as your chatbot did last lesson.\"\n\nDO NOT walk anybody through the third build from the front. It earns the first badge, and it is meant to be worked out.\n\nWHEN TO MOVE: next slide, then send them in."
+     "notes": "WHEN: when most pupils have finished the film.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: now you practise. Read each row aloud.\n\nASK: in build 2 you only get one go. What has to come first, the question or the fork? The answer is the question. The program cannot check an answer that nobody has given yet.\n\nWATCH OUT FOR: do not tell the class what the wrong symbol in build 1 is. Python stops there and tells them what to check. Reading it is the job."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "When Python stops",
-     "shot": "console",
-     "bullets": [
-      "Press RUN my room on the first build and it stops. That is on purpose.",
-      "The console shows what Python said, in red.",
-      "Under it is one line in plain English, saying what to look at.",
-      "The fork line asks a question with TWO equals signs. One equals sign puts something into a box (a variable).",
-      "Fix the line, press RUN my room again, and type trolley when the room asks."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Build 1: the canteen",
+     "show": [
+      {
+       "beside": "open-canteen",
+       "share": 0.6,
+       "with": [
+        [
+         "The program",
+         "This is the canteen room that you saw at the start, written in Python."
+        ],
+        [
+         "A yellow gap",
+         "This is the only part that you can change. Click in it and type."
+        ],
+        [
+         "Show me the shape",
+         "This shows you how the lines of a room are set out. Use it any time."
+        ],
+        [
+         "Run my room",
+         "Click this. Then look just under it. The room plays there.",
+         "run"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to press RUN on the first build, which has a mistake planted in it: the fork line has one equals sign where it needs two.\n\nSAY it with the picture up, pointing at the red and then at the line under it: \"When you press RUN, Python stops on the fork line. The red is exactly what Python said. The line under it is in plain English, and it tells you what to look at. A fork asks a question, and a question takes two equals signs.\"\n\nWHAT THEY WILL SEE: the picture is the first build after RUN — the room's lines above, and the console underneath with Python's message in red and the plain line under it.\n\nTHE ONE TO STRESS: nothing is lost when a program stops. The lines stay where they are and RUN can be pressed as often as it takes.\n\nWHEN TO MOVE: next slide."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: click Run my room first, before you change anything. Python will stop, and you will see red words. That is meant to happen. Read the easier words under them.\n\nTHEN SAY: when it works, play the room twice. Type trolley the first time and window the second time. You should see two different stories.\n\nALSO SAY: if the room stops after its question, it is waiting for you to type a word and click Send."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "A room in pieces",
-     "bullets": [
-      "Training build 2 gives you the eight lines of a working room, out of order.",
-      "The place comes first, then the question. The fork cannot check an answer nobody has given yet.",
-      "Each road has its own door line, pushed in under it.",
-      "Click a line to move it into Your program, or drag it. Press Put this line back to send one back.",
-      "You get one go. Afterwards the screen shows you the order that works."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Build 3: the library",
+     "sub": "Five lines are already in your program. You add the other two roads.",
+     "show": [
+      {
+       "beside": "open-road",
+       "share": 0.52,
+       "with": [
+        [
+         "Your program",
+         "The grey lines stay where they are. Your lines go under them.",
+         "fixed"
+        ],
+        [
+         "The lines",
+         "There are eight lines on the left. You need **six**. Two have mistakes, so leave them there."
+        ],
+        [
+         "A yellow gap",
+         "Two lines have one. Type your word in one, and what happens in the other."
+        ],
+        [
+         "The order",
+         "First the elif road, with its three lines. Then the else road, with its three lines."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the first build fixed, about to open the second.\n\nSAY: \"Eight lines of a working room, out of order. Think about what has to come first: the room cannot check an answer before it has asked the question. And a door line belongs to the road above it, so it is pushed in under that road.\"\n\nWHAT THEY WILL SEE: the lines in a column on the left, headed The lines, and the order they build on the right, headed Your program. A line moves across when it is clicked or dragged, and the button beside it that says Put this line back sends it back.\n\nTHE ONE TO STRESS: one go. The screen shows the working order afterwards whether the pupil got it right or not, so a wrong go still teaches.\n\nWHEN TO MOVE: next slide."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: every road is made of three lines. The first line is the sign, the second is the story, and the third is the door.\n\nASK: how can a line be wrong? Look at how many equals signs it has, and look at whether it is pushed in. Do not say which lines they are.\n\nTHEN SAY: when it is built, run it three times. Type lamp, then your second word, then banana."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "Add a road, then the path check",
-     "shot": "pathcheck",
-     "bullets": [
-      "Training build 3 has one road already written, and those lines cannot be moved.",
-      "You add the second road with elif, and the road for anything else with else.",
-      "Two of the lines you are given are mistakes on purpose. Leave those where they are.",
-      "When you press RUN my room, the website plays your room three times and shows you a table: the path check.",
-      "Each row is one play: what the player typed, what the room said, and which door they went through."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The path check",
+     "sub": "When you run build 3, the website plays your room too. It shows you this table.",
+     "show": [
+      {
+       "beside": "pathcheck",
+       "share": 0.56,
+       "with": [
+        [
+         "Each row is one go",
+         "The website tried three words: left, right, and banana."
+        ],
+        [
+         "Why banana?",
+         "Nobody planned for it. A good room can cope with any word at all."
+        ],
+        [
+         "Door",
+         "Green means the player got out. **No door** means they are stuck in the room.",
+         "door"
+        ],
+        [
+         "How do you fix it?",
+         "Add the door line to the end of that road. Then run the room again."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to open the third build, the one that earns the first badge.\n\nSAY it with the picture up, pointing at the table: \"This is the path check. When you press RUN, the website plays your room three times — once with each word that has a road of its own, and once with a word nobody planned for. Each play gets one row. The last column is the door the player went through. If it says no door, the road for that word has no door line, and the adventure would have nowhere to go.\"\n\nWHAT THEY WILL SEE: the picture is the path check as the website draws it after a run: three rows, the word typed, what the room said, and the door.\n\nTHE ONE TO STRESS: the third play uses a word that is not in the question. That is what else is for: it catches everything else, so nobody gets stuck.\n\nDO NOT walk the class through Build 3 from the front of the room. They do it themselves.\n\nWHEN TO MOVE: send them in. Walk the room."
+     "notes": "DO: point to each thing first. Then read its label aloud. Tell the class that this picture shows a different room, one that is not finished yet.\n\nASK: which word works in this room? The answer is left. It goes to door A.\n\nASK: what is wrong with right and banana? The answer is that there is no door at the end of that road, so the player cannot leave.\n\nALSO SAY: you will see this table again when you write your own room.\n\nLEAVE THIS SLIDE UP while they work. They need about fifteen minutes for all three builds."
     }
    ]
   },
@@ -168,60 +421,135 @@
    "id": "myroom",
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "2",
-     "heading": "STOP — eyes front · Your room",
-     "bullets": [
-      "You each write one room. It is set in this school, after the bell has gone.",
-      "Your room has a place, one question, and two roads the player can take.",
-      "Decide your two words first. The question must SAY them.",
-      "Put a door line on every road. If a road has no door line, the adventure cannot move on.",
-      "The card lists five jobs your room has to do. When all five say done, you publish your room. It joins the class adventure with a number on it, not your name."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: you write your own room",
+     "sub": "You have about thirteen minutes. Every word in it is yours.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "What is your job?",
+         "Write one room, in a place in this school. Ask one question with two choices."
+        ],
+        [
+         "What do you need first?",
+         "A place and **two words**. The player types one of them, so keep them short."
+        ],
+        [
+         "What goes at the end?",
+         "Every road ends with a door. Then the player can get to the next room."
+        ],
+        [
+         "What must you leave out?",
+         "Real names, and anything unkind. The whole class will play your room."
+        ],
+        [
+         "How do you win?",
+         "Your room does its five jobs. Then you get a badge called Room Builder."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the three training builds are finished, and eyes are front. This is the biggest block of the hour and the STOP slide is worth the minute.\n\nSAY: \"Now you write your own room. Pick a place in this school. Decide the two words the player can type before you write anything. Then write one question — it has to say those two words. Write two roads, one for each word, and a road for anything else. Every road ends with a door line.\"\n\nTHEN SAY: \"The card opens on a plan with the five jobs your room has to do. Read it, type your two words, then press Start writing. The short film on that card shows a room being written and what the path check tells you.\"\n\nTHE ONE TO STRESS: nobody's name goes on a room. When a room is published it gets a number, and that is all anybody sees.\n\nWHEN TO MOVE: next slide."
+     "notes": "WHEN: when most pupils have the badge for build 3.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: now it is your turn to write one. Read each question aloud. Then read its answer.\n\nDO: make one up together. Ask for a place, such as the gym. Ask what the player can see there, such as a rope and a locked cupboard. Then ask for two short words, such as rope and cupboard. Tell pupils not to use this one.\n\nASK: what would our question be? A good answer is: Do you climb the rope or open the cupboard? Type rope or cupboard."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
      "heading": "First you plan",
-     "shot": "plan",
-     "bullets": [
-      "The card starts with a plan. The plan lists the five jobs your room has to do, in order. A short film is on the card too.",
-      "Under the plan are two boxes for your two words. Type them before you start.",
-      "The website uses your two words to test your room, so the question must say them.",
-      "Then press Start writing."
+     "show": [
+      {
+       "beside": "open-plan",
+       "share": 0.56,
+       "with": [
+        [
+         "The film",
+         "It is just above this list. It shows a room that does all five jobs."
+        ],
+        [
+         "Five jobs",
+         "Your room has to do all of these. Each one is ticked when it works.",
+         "jobs"
+        ],
+        [
+         "Two words",
+         "Type the two words that the player can choose. Your question must use **both**.",
+         "words"
+        ],
+        [
+         "Start writing",
+         "Click this when you have watched the film and typed your words."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY, with the picture up: \"The card starts with a plan. It lists five jobs, in order. One: say where the player is, and ask one question that says your two words. Two: a road for your first word. Three: a road for your second word. Four: a door for anything else. Five: the two roads tell different stories. Under the plan are two boxes. Type your two words into them before you press Start writing.\"\n\nWHAT THEY WILL SEE: the picture is the card — the five jobs, the film, the two word boxes, and the Start writing button.\n\nTHE ONE TO STRESS: the two words are not decoration. The website plays the room with each of them, and the first of the five jobs checks that the question says them. If the question does not say them, the first job stays at not yet.\n\nWHEN TO MOVE: next slide."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: watch the film on the card. It is under four minutes long and it has no sound.\n\nTHEN SAY: choose your two words carefully. The website uses them to test your room. So spell them the same way in your question and in your program."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "Then you type",
-     "shot": "bench",
-     "bullets": [
-      "Your two words are pinned above the black space where you type.",
-      "The five jobs are listed across the top. Each one says not yet until your room really does it.",
-      "Beside the black space are ready-made lines. Click one, then change its CAPITAL words.",
-      "There is a button that says Put the shape in for me. It puts the whole shape into your room, and every CAPITAL word is still yours to change."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Then you write",
+     "show": [
+      {
+       "beside": "open-bench",
+       "share": 0.58,
+       "with": [
+        [
+         "The five jobs",
+         "They all say **not yet**. They change after you run your room.",
+         "jobs"
+        ],
+        [
+         "Your room",
+         "Type your program here. Press Enter to start a new line.",
+         "code"
+        ],
+        [
+         "Put the shape in for me",
+         "This puts all the lines in. Then you change the words in capitals."
+        ],
+        [
+         "Further down the page",
+         "**Lines you can use** are there to click. **Run my room** is at the very bottom."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY, with the picture up, pointing at each part: \"Your two words are pinned at the top so you cannot forget them. The five jobs are across the top and every one says not yet. The black space is where you type. Beside it are ready-made lines: click one, it goes in where your cursor is, and you change the words in capitals.\"\n\nWHAT THEY WILL SEE: the picture is the typing screen before anything has been typed — the pinned words, the five jobs all saying not yet, the empty black space, and the ready-made lines beside it.\n\nTHE ONE TO STRESS: a job ticks only when the pupil presses RUN my room and the room really does that job. Typing the line is not enough; running it is.\n\nWHEN TO MOVE: next slide."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: you do not have to remember how the lines are written. Click Put the shape in for me. Every word in capitals is there for you to change.\n\nTHEN SAY: change the place, the question, your two words, and the three stories. Keep the speech marks and the brackets where they are.\n\nWATCH OUT FOR: a pupil with an empty page. Ask for a place and two words out loud first. Then ask them to click Put the shape in for me."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "The path check, and Publish",
-     "bullets": [
-      "Press RUN my room and the website plays your room three times: your first word, your second word, and banana.",
-      "The path check appears under the five jobs. If a row says no door, the road for that word has no door line. The road for a word you did not plan for is the else road.",
-      "After a run, look under the line that says whether your room works. Every job that still says not yet is listed there again, with what to fix.",
-      "When all five jobs say done, the Publish button wakes up.",
-      "Publish sends your room into the class adventure. You are told its number."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Run it, then add it to the class game",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "1. Run my room",
+         "Play your room. Type one of your words, as a player would."
+        ],
+        [
+         "2. Read the path check",
+         "Is there a door in all three rows? If not, that road needs its door line."
+        ],
+        [
+         "3. Read the five jobs",
+         "Any job that still says **not yet** tells you what to change."
+        ],
+        [
+         "4. Publish my room",
+         "This button comes up when all five jobs are done. It adds your room to the class game."
+        ],
+        [
+         "5. The twist",
+         "Your room is finished. You can add a second question to it, or click **No thanks**."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: \"Press RUN my room, and the website plays your room three times: once with each of your words, and once with banana — a word nobody planned for. The path check appears under the console, and each play gets one row. If a row says no door, the road for that word has no door line. When all five jobs say done, the Publish button wakes up. Press it, and your room is in the adventure, with a number.\"\n\nWHAT THEY WILL SEE: after a run, the path check table under the console, the five jobs ticking as the room does them, and — when all five are done — the Publish my room to the class adventure button switching on.\n\nTHE ONE TO STRESS: a room that is published and then changed has to be published again. The screen says so.\n\nWHEN TO MOVE: send them in. This runs about fifteen minutes. Walk the room. The question that unsticks almost everybody is: what does the path check say in its last column?"
+     "notes": "SAY: read each row aloud.\n\nASK: your path check says No door beside banana. Which road do you look at? The answer is the else road, because banana is a word that nobody planned for.\n\nALSO SAY: the twist is a choice. It gives you no extra points. If time is short, click No thanks.\n\nWATCH OUT FOR: capital letters. If all five jobs work but the website says that a room is not finished, some of the words in capitals have not been changed yet.\n\nLEAVE THIS SLIDE UP while they write."
     }
    ]
   },
@@ -229,46 +557,132 @@
    "id": "adventure",
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "3",
-     "heading": "STOP — eyes front · The class adventure",
-     "bullets": [
-      "You play five rooms, one after another. They come from the rooms this class wrote.",
-      "Read the room, then type one of the words it offers you.",
-      "The door sends you into another room. It could be one you have never seen, or it could be your own.",
-      "Play it all the way to the end. The badge is for playing all five.",
-      "Play again for a different path."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: the class adventure",
+     "sub": "Now you play. You walk through up to five rooms, one after another.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "Whose rooms are they?",
+         "Some are from this class. Some are the training rooms. You see a number, not a name."
+        ],
+        [
+         "What is your job?",
+         "Read the room. Then type one of the words that it gives you, and click **Send**."
+        ],
+        [
+         "Which room is next?",
+         "The website picks it. You might even walk into your own room."
+        ],
+        [
+         "How do you win?",
+         "Play to **The end**. Then you get a badge called Adventurer."
+        ],
+        [
+         "What if you stop early?",
+         "You do not get the badge this time. You can come back and play again."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: rooms published, eyes front. Pupils will arrive here at different times, and that is fine — the adventure plays on each pupil's own screen.\n\nSAY: \"If you published your room, it is in. Now you play: five rooms, one after another, chosen from the rooms this class wrote. Read the room, type one of the words it offers, and the door takes you somewhere else. Nobody's name is on any room. Play all five — that is what earns the badge — and then play again for a different path.\"\n\nTHE ONE TO STRESS: a room that is not working is skipped by the screen itself, and the adventure moves on. Nobody is held up by a broken room.\n\nWHEN TO MOVE: next slide, then send them in."
+     "notes": "WHEN: when the first few pupils have added their room to the class game.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: this is the game that you all wrote. Read each question aloud. Then read its answer.\n\nASK: what happens if you type a word that the room did not give you? The answer is that the else road runs. Nothing breaks, because the writer planned for it.\n\nALSO SAY: if you are still writing, keep going. The game will be there when you finish."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "Playing a room",
-     "shot": "play",
-     "bullets": [
-      "The strip at the top says which room you are in, and how many rooms are in the adventure.",
-      "The room tells its story, then asks its question. You type a word and press Send.",
-      "The door line is shown as a note: You go through door A.",
-      "Then the next room loads. Read it from the top: it is somebody else’s room."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "When you play a room",
+     "show": [
+      {
+       "beside": "play",
+       "share": 0.56,
+       "with": [
+        [
+         "Room number 4",
+         "This is the room that you are in. Your own room has a green label."
+        ],
+        [
+         "You typed a word",
+         "This player typed **Tuesday**. Nobody planned for that word."
+        ],
+        [
+         "The room coped",
+         "So the else road ran. It had its own story.",
+         "story"
+        ],
+        [
+         "You go through a door",
+         "The next room opens by itself. Wait a few seconds.",
+         "door"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY, with the picture up: \"The strip at the top tells you which room you are in. The room tells its story, asks its question, and waits. Type one of the words it offers and press Send. The door line comes up as a note, and then the next room loads — somebody else's.\"\n\nWHAT THEY WILL SEE: the picture is one room playing — the strip at the top, the room's lines, the player's word, and the door note.\n\nTHE ONE TO STRESS: type one of the words the room offers. Anything else goes down the room's anything-else road, which is allowed, but the story is better if you play along.\n\nWHEN TO MOVE: next slide."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: when a new room opens, read it from the top. It is a different place, and somebody else wrote it.\n\nALSO SAY: do not click the button at the bottom yet. It ends the adventure. Play to the end first.\n\nWATCH OUT FOR: a pupil who says that the screen has stopped. If it says Finding the next room, it is working. Ask them to wait a few seconds."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "The end, and the way on",
-     "shot": "end",
-     "bullets": [
-      "After five rooms the screen says THE END and lists the rooms you went through.",
-      "Your first whole adventure earns the badge.",
-      "Press the Play again button, and you take a different path through the rooms in the class adventure.",
-      "To move on, press the button that says Finish the adventure and carry on with the lesson."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "At the end of the adventure",
+     "show": [
+      {
+       "beside": "end",
+       "share": 0.56,
+       "with": [
+        [
+         "The end",
+         "You played them all, so you get your badge."
+        ],
+        [
+         "The rooms you went through",
+         "Each number is one room. Green means that it was your own."
+        ],
+        [
+         "Play again",
+         "You get different rooms in a different order. Use this if there is time."
+        ],
+        [
+         "Finish the adventure",
+         "This orange button takes you on to the rest of the lesson."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: \"After five rooms you reach the end, and the screen lists the rooms you went through. Your first whole adventure earns the badge. Play again if there is time — it takes a different path — or press the button that carries you on.\"\n\nWHAT THEY WILL SEE: the end card — THE END, the list of room numbers, Play again, and Finish the adventure and carry on with the lesson.\n\nTHE ONE TO STRESS: if a pupil tries to leave before the fifth room, the screen asks her first, and leaving early earns no badge. The screen says so.\n\nWHEN TO MOVE: send them in. This runs about ten minutes."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: when you see The end, you have a choice. Play again, or carry on with the lesson.\n\nLEAVE THIS SLIDE UP while they play. They need about seven minutes."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Finished? Try an extra job",
+     "show": [
+      {
+       "beside": "open-extras",
+       "share": 0.56,
+       "with": [
+        [
+         "Four extra jobs",
+         "Each one is another room to build. Pick any of them.",
+         "jobs"
+        ],
+        [
+         "They are extra",
+         "They carry no points, and nothing is saved."
+        ],
+        [
+         "Look out",
+         "Jobs 1, 2 and 3 each have one line with a mistake. Leave that line out."
+        ],
+        [
+         "When time is nearly up",
+         "Click this button. It takes you to the rest of the lesson.",
+         "finish"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils have finished the adventure. Nobody else needs to stop.\n\nSAY: if you have finished the adventure, look at this. Read the four boxes aloud.\n\nWATCH OUT FOR: about six minutes before the end, ask everybody to move on. Pupils in the adventure click Finish the adventure. Pupils in an extra job go back to the list and click the button at the bottom."
     }
    ]
   },
@@ -276,19 +690,34 @@
    "id": "finishing",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "The end of the lesson",
-     "shot": "extras",
-     "bullets": [
-      "There is one marked question at the end. Your teacher sees how the class did on it.",
-      "Then you put five lines of a fork in order. You get one go, and the working order is shown afterwards.",
-      "Then you do the How did it go? screen. Everybody does it.",
-      "Before those, you get a screen with four extra jobs on it. None of them is marked, and none of them is saved.",
-      "Nearly time up? The button at the bottom of that screen carries you straight on."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The last three screens",
+     "sub": "Do these on your own. Everybody does all three.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "1. One question",
+         "It is about the line that starts with **if**. Read all the answers before you choose."
+        ],
+        [
+         "2. Build the program",
+         "Put five lines in order. You have **one go**, so read it from top to bottom first."
+        ],
+        [
+         "3. How did it go?",
+         "Say honestly how today went. Only your teacher reads it."
+        ],
+        [
+         "When are you finished?",
+         "When the screen says **Lesson finished**."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: \"There is one marked question at the end. Then there is a short ordering puzzle, and you get one go at it. Then comes the screen that asks how the hour went — everybody does that one, because it is how your teacher hears from the whole class.\"\n\nWHAT THEY WILL SEE: the picture is the extra jobs screen — four jobs, none of them marked — with the button at the bottom that says Is the hour nearly up? Click here to finish the rest of the lesson.\n\nTHE ONE TO STRESS: the extra jobs are for pupils with time. Nobody is held up by them; the button at the bottom carries everybody on.\n\nWHEN TO MOVE: when the room is on the last screens, move to the closing slide."
+     "notes": "SAY: there are three short screens left. Read each row aloud.\n\nWATCH OUT FOR: do not talk the class through the question or the puzzle. You can see afterwards how they did.\n\nLEAVE THIS SLIDE UP. Nobody leaves before finishing \"How did it go?\"."
     }
    ]
   },
@@ -305,7 +734,7 @@
       "Sign out every time. If you do not, anything the next person does will look as if you did it.",
       "Your room is saved, and it stays in the class adventure."
      ],
-     "notes": "SAY the sign-out line every lesson without exception. On shared C2k machines it is the single habit that matters most.\n\nSAY: \"Your room is saved and it stays in the adventure. You do not need to write it down.\"\n\nLAST THING: if a pupil landed in her own room while playing, she will want to tell you. Let her — it is the best evidence the hour worked."
+     "notes": "SAY: there are two jobs before you stand up. Sign out first. If you stay signed in, anything the next person does looks like you did it. Then push your chair in and leave your area tidy.\n\nTHEN SAY: your room is saved, and it stays in the class adventure. Today your program made a choice. That is one of the most important things that a program can do."
     }
    ]
   }

@@ -26,58 +26,211 @@
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Lesson 3 · Chatbot Workshop",
      "sub": "Your program asks. Somebody answers. — J2 · Lesson 3 of 17",
-     "notes": "WHERE THE CLASS IS: coming in, logging in, opening the class link from Google Classroom. The lesson does not open on today's work — it opens on the Do-Now, a short set of questions from the last two lessons that mark themselves as each pupil answers them. Nothing in it is graded and nothing about it is shown to the class.\n\nSAY: \"Log in, open the class link, and work through the warm-up on your own screen. When it hands you over to today's first card, stop and look up.\"\n\nWHY: it is revision, and it gives you a settled room to take the register in.\n\nWHEN TO MOVE: when most of the room is sitting on today's first card, stop everybody, eyes front, and go on."
+     "notes": "WHEN: pupils are logged in and working through the warm-up questions. When the screen gets to the card about the chatbot, they stop there. These opening slides take about seven minutes.\n\nDO: ask everybody to take their hands off the mouse and look at the board.\n\nSAY: today you write a program that talks to people. First I will show you what that means, and what you will do this hour."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "In this lesson you will…",
-     "bullets": [
-      "Make a program stop and wait for somebody to type something.",
-      "Keep what was typed, and use it later in the same program.",
-      "Write a chatbot of your own, in your own words.",
-      "Test somebody else's chatbot, and write down what you found."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a chatbot?",
+         "A program that **asks you a question**, then uses your answer in its reply."
+        ],
+        [
+         "What do you know already?",
+         "Last lesson your programs printed words. They never asked anybody anything."
+        ],
+        [
+         "What is new today?",
+         "Your program **stops and waits** until a person types an answer."
+        ],
+        [
+         "What do you finish with?",
+         "A chatbot of your own. Somebody else in this room will use it."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY these as they are written. All four are things she will have DONE by the end of the hour, not things she will have heard about.\n\nWHY IT MATTERS: every program these pupils have written so far did exactly the same thing every time it ran. From today a program can do something different depending on what a person types into it. That is the whole hour in one sentence, and it is worth saying out loud.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: who has talked to a chatbot? Where was it? Take two or three answers. Good ones are a shop website, a bank, or an app that helps with homework.\n\nTHEN SAY: today you find out how a simple one is made."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "The one new idea today",
-     "bullets": [
-      "A program can STOP in the middle and wait for a person.",
-      "Whatever that person types is kept in a name, like any other value.",
-      "The rest of the program can then use it.",
-      "Nothing else about writing Python changes today."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "A chatbot does three jobs",
+     "sub": "This kind of chatbot cannot think. A person typed every word that it says.",
+     "show": [
+      {
+       "three": [
+        [
+         "1. Ask",
+         "It shows you a question. Then it stops and waits for you to type."
+        ],
+        [
+         "2. Keep",
+         "It puts your answer in a box with a name on it. That box is called a **variable**."
+        ],
+        [
+         "3. Reply",
+         "It takes your answer out of the box and uses it in a sentence."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: \"There is one new idea today and everything else is what you already do. A program can stop halfway through, wait for somebody to type something, and then carry on using whatever was typed.\"\n\nDO NOT put the word input( ) on the board yet. The film shows it happening before it is named, and a pupil who has seen it happen understands the word when it arrives. Naming it here costs you that.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: think of a waiter in a café. The waiter asks what you want, writes it down, and then says it back to you. A chatbot does the same three jobs. Read the three boxes aloud.\n\nASK: what would go wrong if the waiter did not write it down? The answer is that there would be nothing to say back. The program has the same problem if it does not keep your answer.\n\nALSO SAY: some chatbots that you can use online are far bigger than this one. Today we make the simple kind."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "How the hour is laid out",
-     "bullets": [
-      "A short film on your own screen, then three training builds.",
-      "Then twelve minutes writing a chatbot that is yours.",
-      "Then you swap: you test a partner's bot and they test yours.",
-      "Two short screens at the end, and both are quick."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Here is a chatbot talking to somebody",
+     "sub": "You will see this one on the first card of the lesson.",
+     "show": [
+      {
+       "beside": "open-talk",
+       "share": 0.5,
+       "with": [
+        [
+         "It asks",
+         "The blue boxes are the program. It asked this question, and then it waited.",
+         "asks"
+        ],
+        [
+         "A person types",
+         "The yellow boxes are a person. This person typed a name.",
+         "person"
+        ],
+        [
+         "It uses the answer",
+         "Look for the name. The program kept it, and now it says it back.",
+         "reply"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY it as written. Pupils work far better when they know the shape of the hour, and the Swap in particular is easier to run if the room already knows it is coming.\n\nWHEN TO MOVE: straight on."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nASK: how many questions did the program ask? The answer is two: the name, and the breakfast.\n\nASK: look at the very last blue box. Which answers did it use? The answer is both of them, the name and the toast.\n\nTHEN SAY: your own chatbot will do that too. It asks two questions, and its last line uses both answers."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "Two things before we start",
-     "bullets": [
-      "Everything you write today is read by somebody else in this room.",
-      "So write your bot's words the way you would speak to a person here.",
-      "Nothing you type is marked for spelling.",
-      "If your program stops with a red message, that is normal. Read the plain line underneath it."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: you work in a chatbot workshop",
+     "sub": "From here on we call a chatbot a **bot**.",
+     "show": [
+      {
+       "three": [
+        [
+         "First you train",
+         "You fix one bot, put another one in order, and fill the gaps in a third one."
+        ],
+        [
+         "Then you make your own",
+         "You choose the two questions. You write every word that your bot says."
+        ],
+        [
+         "Then you swap",
+         "Somebody else in this room chats with your bot. You chat with theirs."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY the first two as a pair, and mean them. The Swap is the reason: a pupil's own sentences will be read by a classmate within the hour, and saying so now is worth more than any rule said afterwards.\n\nSAY: \"If your program stops and Python puts up a message, that is not you being told off. Every one of those messages has a plain English line under it saying what to look at. Read that line.\"\n\nWHEN TO MOVE: straight on to the film slide, then let them go."
+     "notes": "SAY: for the next hour you work in a place where bots are made. Read the three boxes aloud.\n\nTHEN SAY: remember the last box all through the lesson. Another person is going to use your bot. So choose questions that anybody can answer, and do not type anybody's real name in it."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "1. The film",
+         "You see how a program stops and waits. It has no sound."
+        ],
+        [
+         "2. Three training builds",
+         "You practise with three bots that somebody else started."
+        ],
+        [
+         "3. Your bot",
+         "You write your own. You have about twelve minutes."
+        ],
+        [
+         "4. The Chatbot Swap",
+         "You test a bot, and somebody tests yours."
+        ],
+        [
+         "5. Extra jobs",
+         "You can pick one if you have time."
+        ],
+        [
+         "6. The last two screens",
+         "You answer one question, then say how it went."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: these are the six steps. Read each row aloud.\n\nTHEN SAY: I will stop the class before the builds, before your own bot, and before the Swap. I will show you what to do each time. So you do not have to remember it all now."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What a chatbot looks like in Python",
+     "sub": "This one is from the film. It is only three lines long.",
+     "show": [
+      {
+       "beside": "open-program",
+       "share": 0.58,
+       "with": [
+        [
+         "It says hello",
+         "**print** means show this on the screen.",
+         "greet"
+        ],
+        [
+         "It asks and keeps",
+         "**input( )** asks the question and waits. Your answer goes in the box called pet.",
+         "ask"
+        ],
+        [
+         "It replies",
+         "It prints a sentence with your answer in the middle of it.",
+         "reply"
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each line first. Then read its label aloud.\n\nSAY: Python starts at the top line and works down. When it gets to line 2, it stops. Nothing else happens until somebody types an answer.\n\nASK: a person types the word dog. What does the last line show? The answer is: A dog. Good choice.\n\nALSO SAY: look at the word pet. It is on line 2 and on line 3, and it is spelled the same way both times. That matters. Python will not guess what you meant."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "You do not know what to do",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "The program just sits there",
+         "It is waiting for you. Type your answer beside **Your reply**. Then click **Send**."
+        ],
+        [
+         "The console goes red",
+         "Read the last line in it. It tells you in easy words what to look at."
+        ],
+        [
+         "You cannot start typing code",
+         "Look for a button called **Show me the shape** or **Write the shape for me**."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read each row aloud.\n\nALSO SAY: the console is the dark panel where Python tells you what happened. And the word shape only means how a line is set out.\n\nTHEN SAY: the second row is the one that catches people out. A chatbot that is waiting for you looks as if it is broken. It is not.\n\nDO: tell the class to read the first card, and then to click Start the film."
     }
    ]
   },
@@ -85,18 +238,36 @@
    "id": "film",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "The film — on your own screen",
-     "bullets": [
-      "It plays on your own computer, not on the board.",
-      "It has no sound, so every word you need is written on the screen.",
-      "It is in three parts, and the buttons underneath jump to any part.",
-      "The film lasts just over four minutes. Watch it once, then move on to the next card."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "First: the film",
+     "show": [
+      {
+       "beside": "open-film",
+       "share": 0.5,
+       "with": [
+        [
+         "Watch it on your own screen",
+         "Click the white arrow to play it. It lasts just over four minutes."
+        ],
+        [
+         "There is no sound",
+         "Nothing is wrong with your computer. Read the words in the film."
+        ],
+        [
+         "Three parts",
+         "Each button goes to one part. Use them if you want to see something again.",
+         "parts"
+        ],
+        [
+         "Done watching",
+         "Click this when the film is over.",
+         "done"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to start the film on their own machines, headphones not needed.\n\nSAY: \"The film is on your screen, not mine. It has no sound at all, so you will not miss anything if the room is noisy. Just over four minutes. Watch it once and then keep going. Everything the film shows is written again on the cards after it, so you will not lose anything by moving on.\"\n\nWHAT THEY WILL SEE: a player with three buttons under it, named \"What a chatbot really is\", \"The program stops and waits\" and \"Reading the whole program\". A pupil can jump to any part while she is on this screen.\n\nDO NOT play it on the board. It is written to be read at each pupil's own pace, and reading it as a class removes the pausing that makes it work.\n\nWHILE IT RUNS: these four minutes are your chance to walk the room and check everybody is actually on it.\n\nWHEN TO MOVE: when most of the room is past it — the build cards explain themselves, so the stragglers can catch up there.",
-     "shot": "film"
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: watch what the program does when it gets to the line with input in it. That is the new thing today.\n\nTHEN SAY: when the film is over, click Done watching. Then stop and look up.\n\nLEAVE THIS SLIDE UP while they watch. Walk around the room and help anybody who could not log in."
     }
    ]
   },
@@ -104,62 +275,127 @@
    "id": "bench",
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "STOP — eyes front · The training builds",
-     "bullets": [
-      "Three builds, and they get harder as you go.",
-      "The first one is already written: read it and run it.",
-      "The second is in pieces and you put it in order.",
-      "The third has gaps in it and you fill them in.",
-      "Every one of them RUNS. If it stops, read the plain line under the red."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: three training builds",
+     "sub": "You work on your own. Each build asks you to do a bit more.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "1. Fix a bot",
+         "The bot is already written, but it has one mistake. You run it, and then you fix it."
+        ],
+        [
+         "2. Put it in order",
+         "You get four lines in the wrong order. You have **one go**, so check before you click."
+        ],
+        [
+         "3. Fill the gaps",
+         "You build two short bots and type the missing words. Leave the wrong lines out."
+        ],
+        [
+         "How do you win?",
+         "Finish all three. Then you get a badge called Gap Filler."
+        ],
+        [
+         "What if you are wrong?",
+         "In builds 1 and 3, you can change it and run it as many times as you like."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: film finished, eyes front. One minute here saves you ten walking the room.\n\nSAY: \"Three training builds, and they get harder. The first one is already written for you — read it, run it, and watch what happens when it asks you something. The second one is in pieces and you put the pieces in order. The third has gaps and you fill them.\"\n\nTHEN SAY: \"All three of them actually run. When you press RUN the program does what it says, including stopping and waiting for you.\"\n\nDO NOT walk anybody through build three from the front. It is the one that is marked, and it is meant to be worked out.\n\nWHEN TO MOVE: next slide, then send them in."
+     "notes": "WHEN: when most pupils have finished the film.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: now you practise. Read each row aloud.\n\nASK: in build 2 you only get one go. So what should you do before you click Check my program? The answer is to read your four lines from top to bottom and ask if that order makes sense.\n\nWATCH OUT FOR: do not tell the class what the mistake in build 1 is. Python tells them, and reading it is the job."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "What a build screen looks like",
-     "bullets": [
-      "The program is on the left. The console — where it talks — is on the right.",
-      "RUN is at the bottom. Nothing happens until it is pressed.",
-      "When the program asks a question, a box appears and the program waits.",
-      "Type an answer, press the button, and the program carries on."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "When a bot asks you a question",
+     "sub": "This is build 1 after the pupil clicked **Run this bot**.",
+     "show": [
+      {
+       "beside": "open-waiting",
+       "share": 0.5,
+       "with": [
+        [
+         "Run this bot",
+         "This button makes the bot start. The program itself is just above it."
+        ],
+        [
+         "The conversation",
+         "This is where the bot talks to you. It has asked something, and now it waits.",
+         "bot"
+        ],
+        [
+         "The console",
+         "It says **Running your program**. That is right. It goes on when you click **Send**.",
+         "console"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY it while the picture is up, pointing at each part. Most of the questions you will be asked in the next ten minutes are answered by this slide.\n\nWHAT THEY WILL SEE: the picture is the first build the moment its bot has asked its question — the program on the left, the conversation and the reply space on the right, and RUN switched off until the answer is sent.\n\nTHE ONE TO STRESS: the program WAITS. A pupil who does not realise the program has stopped on purpose thinks it has crashed.\n\nWHEN TO MOVE: send them in. Walk the room.",
-     "shot": "asks"
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nASK: this pupil says that the computer has frozen. What would you tell them? The answer is that it is waiting. They need to type an answer beside Your reply, and then click Send.\n\nALSO SAY: first the screen asks which bot you want to fix. Pick the one you like. They both have the same kind of mistake."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
      "heading": "When Python stops",
-     "shot": "console",
-     "size": 15,
-     "bullets": [
-      "If Python stops, the console goes red and shows Python's own words.",
-      "Under them is one line in plain English saying what to look at.",
-      "Read that line first. It tells you which line of your program to check.",
-      "A stopped run costs you nothing. Fix the line and press RUN again.",
-      "The first build stops on purpose. The mistake is in there for you to find."
+     "sub": "In build 1 this happens on purpose. Nobody has broken anything.",
+     "show": [
+      {
+       "rows": [
+        [
+         "You see red words",
+         "Those are Python's own words. They end with the number of the line to look at."
+        ],
+        [
+         "You see easier words under them",
+         "Read these. They tell you what to check."
+        ],
+        [
+         "What do you do next?",
+         "Change one thing in the yellow space. Then click **Run this bot** again."
+        ],
+        [
+         "What does it cost you?",
+         "Nothing. Everybody who writes programs sees red words every day."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to press RUN on the first build, which has a mistake planted in it on purpose.\n\nSAY it with the picture up: \"When your program stops, this is what you see. Python's own words come first. The line under them is in plain English, and it tells you what to look at. Read that line first.\"\n\nWHAT THEY WILL SEE: the picture is the console after the first build's planted mistake — Python's own error words, and the plain line underneath. The two always appear together. The plain line is the one to point at.\n\nTHE ONE TO STRESS: a stopped run is not a failure and costs nothing. Build 1 stops on purpose — the wrong word is planted — so every pupil meets this screen in the first two minutes and knows what it means before she meets it on her own bot.\n\nTHE HELP THAT ACTUALLY HELPS — three questions, in this order: What did the console print? What did you want it to print? Which one line are you going to change? You do not need to know any Python to ask those, and they are worth more than an answer would be.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: in a minute, every single person here will see red words in the console. That is meant to happen. Read each row aloud.\n\nASK: which words should you read, the red ones or the ones under them? The answer is both, but the easier ones tell you what to do.\n\nWATCH OUT FOR: if a pupil is stuck, ask them to read the easier words aloud to you. That is nearly always enough."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The lines are in the wrong order",
-     "shot": "tray",
-     "size": 15,
-     "bullets": [
-      "In Training build 3 you get the lines out of order. The order on the left is not a hint. You work out the correct order yourself.",
-      "Click a line to move it into Your program, or drag it.",
-      "Some lines have gaps in them. You type your own words into the gaps.",
-      "To take a line back, press the button beside it that says Put this line back.",
-      "RUN switches on as soon as there is at least one line in Your program."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "How to fill the gaps in build 3",
+     "show": [
+      {
+       "beside": "open-gaps",
+       "share": 0.56,
+       "with": [
+        [
+         "The lines",
+         "Click a line to move it across. Some are wrong, so leave those here."
+        ],
+        [
+         "A yellow gap",
+         "Type in it. The small words under it tell you what goes there."
+        ],
+        [
+         "Your program",
+         "Your lines go here. Python starts at number 1 and works down.",
+         "prog"
+        ],
+        [
+         "Run my bot",
+         "Click this orange button. Then answer your bot, as you did in build 1."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to open the third training build, the one that carries the first badge.\n\nSAY it with the picture up, pointing at each part: \"The lines are on the left, and your program is on the right. The lines come up in a different order every time, so the order on the left is not a hint. You work out the correct order yourself.\"\n\nWHAT THEY WILL SEE: the picture is the third build before a line has been moved — the shuffled lines with their gaps, the empty program, and the RUN button still switched off.\n\nTHE ONE TO STRESS: the platform shuffles the lines afresh every time the card opens, for every pupil — the screen does not announce this, but it is true — so two neighbours see different orders, and the position of a line on the next desk tells her nothing. That is worth saying out loud, kindly, once.\n\nWHILE THEY WORK: a line can be added by clicking it instead of dragging it, which is worth saying to anyone struggling with the mouse. To take a line back she presses the button beside it that says Put this line back; clicking the line itself does nothing.\n\nWHEN TO MOVE: send them in. Walk the room."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: two of the lines have a gap for the name of the box. Type the same name in both of them, spelled the same way.\n\nASK: why does it have to be the same? The answer is that the first line puts the answer in the box, and the other line has to find that box again.\n\nLEAVE THIS SLIDE UP while they work. They need about sixteen minutes for all three builds."
     }
    ]
   },
@@ -167,45 +403,70 @@
    "id": "mybot",
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "2",
-     "heading": "STOP — eyes front · Your own bot",
-     "bullets": [
-      "Twelve minutes. The bot is yours and every word in it is yours.",
-      "It has to ask two things and use BOTH answers before it finishes.",
-      "First, watch the film on the card called Your bot. It lasts just over two minutes.",
-      "You can use the four ready-made lines on the card. The name on each line tells you what that line does. Using them is not cheating.",
-      "Somebody in this room is going to read every word you write."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: you write your own bot",
+     "sub": "You have about twelve minutes. Every word in it is yours.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "What is your job?",
+         "Write a bot that asks two questions. Its last line must use both answers."
+        ],
+        [
+         "What do you do first?",
+         "Watch the short film on the card. Then click **Start writing**."
+        ],
+        [
+         "What is a good question?",
+         "One that anybody can answer quickly, like a favourite food or a favourite colour."
+        ],
+        [
+         "What must you leave out?",
+         "Real names, and anything unkind. Another pupil will read your words."
+        ],
+        [
+         "How do you win?",
+         "Your bot does its three jobs. Then you get a badge called Bot Builder."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the three training builds finished, eyes front. This is the biggest single block of the hour and the room needs to know what \"finished\" looks like before it starts.\n\nSAY: \"Twelve minutes. You are writing a chatbot and every word it says is yours. There are only two rules: it has to ask two things, and it has to use both answers before it finishes.\"\n\nTHEN SAY: \"There is a short film on that card and I want you to watch it first. It shows the two things people get stuck on.\"\n\nTHEN SAY, and say it plainly: \"Somebody else in this room is going to run your bot in about fifteen minutes and read every word of it. Write it for them.\"\n\nABOUT THE READY-MADE LINES: there are four, each named by the job it does, and a pupil who cannot start can click one and it lands in her program with the words still to change. Tell the room the ready-made lines are there, and that using them is not cheating — the words are still hers.\n\nWHEN TO MOVE: next slide, then twelve minutes of walking the room."
+     "notes": "WHEN: when most pupils have the badge for build 3.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: now it is your turn to write one. Read each question aloud. Then read its answer.\n\nASK: I want to ask \"What did you do last summer?\" Is that a good question for a bot? Take a few answers. The point to reach is that people would give long answers, and the reply would not make sense.\n\nTHEN SAY: so ask for one word. What is your favourite food? What is your favourite animal?"
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "First you plan",
-     "shot": "plan",
-     "size": 15,
-     "bullets": [
-      "You see the PLAN first. It shows the goal, the film, and the three jobs. The jobs are in the order you do them.",
-      "Watch the film on the card before you type anything. It lasts just over two minutes.",
-      "Press the button marked Start writing. The card turns into the page where you type."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The page where you write your bot",
+     "show": [
+      {
+       "beside": "open-bench",
+       "share": 0.58,
+       "with": [
+        [
+         "Three jobs",
+         "This is what your bot has to do. They are only ticked after you run it.",
+         "jobs"
+        ],
+        [
+         "Your bot",
+         "Type your program here. Press Enter to start a new line.",
+         "code"
+        ],
+        [
+         "Write the shape for me",
+         "This button is under your bot. It puts in starter lines for you to change."
+        ],
+        [
+         "Further down the page",
+         "There are ready-made lines that you can click. Under them is **Run my bot**."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY, with the picture up: \"The card starts by telling you what your bot has to do — three jobs, in order. There is a short film on it, and I want you to watch that first. When you press Start writing, the card turns into the page where you type, and those same three jobs move up to the top so you can see them the whole time.\"\n\nWHAT THEY WILL SEE: the picture is the PLAN face — the goal, the film, the three jobs, and the Start writing button. Nothing can be typed on this face, and that is deliberate: she reads what the bot has to do before she can start.\n\nWHEN TO MOVE: next slide."
-    },
-    {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Then you type",
-     "shot": "bench",
-     "size": 15,
-     "bullets": [
-      "Your three jobs sit along the top of the page.",
-      "You type in the black space underneath. There is room for as many lines as you need.",
-      "Four ready-made lines sit under the black space. The name on each line tells you what that line does. Click one and it lands in your program.",
-      "The three jobs tick only after you press RUN. Each job ticks if your bot really does that job."
-     ],
-     "notes": "SAY, with the picture up, pointing at each part: \"Your three jobs are along the top. You type in the black space underneath. The four ready-made lines are under it, and clicking one puts it into your program.\"\n\nWHAT THEY WILL SEE: the picture is the page where she types, before a character has been typed — the three jobs along the top, the empty box, and the four ready-made lines under it.\n\nTHE ONE TO STRESS: the three jobs are not read off her program. They watch her program while it RUNS. So a pupil who has written the right thing but not pressed RUN still sees \"not checked yet\" beside every job, and that is correct rather than broken.\n\nIF SHE ASKS why it will not tick: \"Have you run it since you changed it?\" answers most of it.\n\nABOUT THE READY-MADE LINES: using them is not cheating — the words are still hers to change.\n\nThe card deliberately shows one thing at a time. The conversation and the console are not on the page when she arrives. They appear when she presses RUN — the console first, saying it is running, and the conversation the first time her bot asks something.\n\nWHEN TO MOVE: send them in."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: you do not have to remember how a line is written. You can click a ready-made line, and it goes into your program. Then you change the words inside the speech marks.\n\nALSO SAY: when you run your bot, answer it like a real person would. If it does not use both answers in the last line, the third job will not be ticked.\n\nWATCH OUT FOR: a pupil with an empty page. Ask for two easy questions out loud first. Then ask them to click Write the shape for me.\n\nLEAVE THIS SLIDE UP while they write."
     }
    ]
   },
@@ -213,61 +474,130 @@
    "id": "swap",
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "3",
-     "heading": "STOP — eyes front · The Swap",
-     "bullets": [
-      "You are about to be given a partner. The website chooses.",
-      "You are not told who they are, and they are not told who you are.",
-      "You each get a call sign — Spanner 7, Chisel 3 — and that is what you are.",
-      "You run their bot. They run yours. Then you each write a short report.",
-      "The report goes to them. Write the one you would want back."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: the Chatbot Swap",
+     "sub": "You test somebody else's bot. They test yours.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "Who is your partner?",
+         "The website chooses somebody in this room. You are not told who it is."
+        ],
+        [
+         "What are you called?",
+         "You each get a made-up name, such as Spanner 7."
+        ],
+        [
+         "What is your job?",
+         "Chat with their bot. Then write two sentences: one good thing and one thing to change."
+        ],
+        [
+         "What do you get back?",
+         "Your partner writes about your bot too. You read what they said."
+        ],
+        [
+         "What is the rule?",
+         "Be kind and be helpful. Do not type real names. Your teacher can read every message."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: bots written, eyes front. THIS SLIDE IS THE ONE TO SLOW DOWN ON, especially the first time you run a paired activity.\n\nSAY: \"In a moment the website is going to pair you with somebody else in this room. You do not choose, and I do not choose — it pairs whoever is ready at the same time.\"\n\nTHEN SAY: \"You are not told who your partner is and they are not told who you are. You are each given a call sign instead — you might be Spanner 7 and they might be Chisel 3. The screen tells you yours. Use it.\"\n\nTHEN SAY: \"You run their bot, they run yours, and then you each write a short report back. Write the report you would want to get.\"\n\nWHY NO REAL NAMES: an honest report is much easier to write, and much easier to read, when neither pupil knows whose it is. Say that out loud — pupils find it reassuring rather than strange.\n\nIF THE CLASS IS AN ODD NUMBER: the website holds the last three pupils and puts them in one group of three, so nobody is left waiting for a partner who is not coming. You do not have to do anything.\n\nIF SOMEBODY IS STILL WAITING: they are not stuck, and they do not need you. A cartoon chatbot called Fred keeps them company, and after a short wait the screen itself offers \"Test my own bot instead\" — which takes that pupil through the whole Swap alone, on their own bot, badge included. The same offer appears for a pupil whose partner's bot never arrives. Nothing on this screen needs a teacher to release it, which is what makes it safe on a cover day.\n\nWHEN TO MOVE: next slide, then send them in."
+     "notes": "WHEN: when the first few pupils have the badge for their own bot.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: this is why I asked you to choose easy questions. Read each question aloud. Then read its answer.\n\nASK: which of these would help you more? \"It was good.\" Or: \"I liked the joke about pizza, but the second question was hard to answer.\" The answer is the second one, because it tells you what to keep and what to change."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "While you wait",
-     "shot": "wait",
-     "size": 15,
-     "bullets": [
-      "You might have to wait for a partner. Nothing is wrong: stay on this screen.",
-      "While you wait, a cartoon chatbot called Fred keeps you company. Talk to him if you like.",
-      "The moment somebody is ready, the screen changes by itself.",
-      "Have you been waiting a while? The screen offers you a button to test your own bot instead."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "If you have to wait for a partner",
+     "sub": "Nothing is wrong. Stay on this screen until somebody else is ready.",
+     "show": [
+      {
+       "beside": "wait",
+       "share": 0.5,
+       "with": [
+        [
+         "Why am I waiting?",
+         "A partner is somebody who has finished a bot too. The screen changes by itself when there is one."
+        ],
+        [
+         "This is Fred",
+         "Fred is a chatbot, not a person. You can chat with him while you wait.",
+         "fred"
+        ],
+        [
+         "When time is nearly up",
+         "Click this button to leave the Swap. You keep everything you have earned.",
+         "leave"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: bots finished at different times, so pupils reach the Swap at different times — the first ones through will wait.\n\nSAY it with the picture up: \"If you get this screen, you are in the queue and nothing is wrong. The website pairs whoever is ready at the same time. Fred is there to talk to while you wait.\"\n\nWHAT THEY WILL SEE: the picture is the waiting card, with Fred on it. Fred is a chatbot, and the card says so — he is not a pupil.\n\nIF SOMEBODY IS STILL WAITING: they do not need you. After a longer wait the screen itself offers \"Test my own bot instead\", which takes that pupil through the whole Swap alone, on her own bot, badge included. Nothing on this screen needs a teacher to release it.\n\nWHEN TO MOVE: next slide."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: if you finish first, you see this screen first. It is not broken, and you do not need to put your hand up.\n\nALSO SAY: if nobody is free for a while, a button comes up and you can test your own bot instead. That is fine. You still write the report."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "You have a partner",
-     "shot": "matched",
-     "size": 15,
-     "bullets": [
-      "This card appears the moment the website has found you a partner.",
-      "The screen tells you your partner's call sign. It also tells you what you are called on their screen.",
-      "Real names stay secret — theirs and yours. Keep them out of anything you type.",
-      "Press Start the Swap. Your bot goes to them, and theirs comes to you."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "When you test their bot",
+     "show": [
+      {
+       "beside": "tester",
+       "share": 0.5,
+       "with": [
+        [
+         "The conversation",
+         "Their bot talks to you here. You have not seen its questions before."
+        ],
+        [
+         "Answer it",
+         "Type your answer. Then click **Send**.",
+         "reply"
+        ],
+        [
+         "Write the report",
+         "This button is near the bottom. It works when their bot has finished."
+        ],
+        [
+         "Your report is on its way",
+         "When you see **Sending your report**, wait a few seconds. It is working."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY it with the picture up: \"This is the card you get when you have a partner. It tells you their call sign and yours. That is the only name either of you sees. Press Start the Swap.\"\n\nWHAT THEY WILL SEE: the picture is the PARTNER FOUND card, with two call signs on it — hers, and her partner's. The names on the picture are examples: every pair gets its own.\n\nTHE ONE TO STRESS: real names stay out of everything typed, including her own. You can see who is paired with whom on the Live tab, by call sign with real names in brackets.\n\nWHEN TO MOVE: next slide."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: write one sentence in each space. Then click Send my report. After that, you can watch somebody use your bot.\n\nWATCH OUT FOR: pupils do not all start at the same time. You can see who is paired with whom on your own staff screen.\n\nLEAVE THIS SLIDE UP while they swap. They need about seven minutes."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "size": 15,
-     "heading": "What the Swap looks like",
-     "bullets": [
-      "First you are in the tester's seat: their bot runs on your screen, exactly as they wrote it.",
-      "You answer its questions like anybody would.",
-      "When their bot has finished, the button marked Write the report turns on.",
-      "There are two spaces: one for a thing that worked, and one for a thing you would change.",
-      "Then you swap seats. They test your bot while you watch every line, and their report on YOUR bot comes back to you."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Finished the Swap? Try an extra job",
+     "show": [
+      {
+       "beside": "open-extras",
+       "share": 0.56,
+       "with": [
+        [
+         "Three extra jobs",
+         "Each one is another program to build. Pick any of them.",
+         "jobs"
+        ],
+        [
+         "They are extra",
+         "They carry no points, and you do not have to finish one."
+        ],
+        [
+         "Look out",
+         "Every job has one line with a mistake in it. Leave that line out."
+        ],
+        [
+         "When time is nearly up",
+         "Click this button. It takes you to the rest of the lesson.",
+         "finish"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY, with the picture up: \"First you are the tester. Your partner's bot runs on your screen. Answer it like anybody would, and when it has finished, write the report.\"\n\nWHAT THEY WILL SEE: the picture is the tester's seat — a partner's bot running on her screen, mid-conversation, with the reply space waiting for her answer.\n\nTHE ONE TO STRESS: they are TESTING, not marking. The report is two short spaces, one sentence in each: one thing that worked, and one thing they would change. It is not a grade, and there is no score anywhere on the screen.\n\nTWO WAITS THAT ARE NOT FAULTS: when a pupil presses Send my report, the screen says \"Sending your report…\" for a moment while it travels. Then she waits for her partner's report about her bot, which arrives a few seconds after her partner presses Send my report. Neither wait is a freeze.\n\nWHAT YOU CAN SEE, on your own screen: open the class link yourself and sign in with your staff account — the same address the pupils use opens the teacher's view for a staff login. Click its Live tab. The Pairing panel there shows who is paired with whom, by call sign with real names in brackets, and its Channel button opens what a pair has actually sent each other. Use it if you need it — and tell the class it exists. A pupil who knows that the teacher can read the messages writes a better report.\n\nWHEN TO MOVE: send them in. This runs about eleven minutes.",
-     "shot": "tester"
+     "notes": "WHEN: when the first few pupils have finished the Swap. Nobody else needs to stop.\n\nSAY: if you have finished the Swap, look at this. Read the four boxes aloud.\n\nWATCH OUT FOR: about six minutes before the end, ask everybody in the Swap or in an extra job to click the button that starts with \"Running out of time?\"."
     }
    ]
   },
@@ -286,7 +616,7 @@
       "Then How did it go? — two ratings and a private line to me.",
       "Nobody leaves without finishing that one."
      ],
-     "notes": "SAY: \"One marked question at the end. You are told whether you were right, and why, at the very end of the lesson — after the How did it go? screen.\"\n\nABOUT THE COMMENT BOX on the How did it go? screen: it goes to you and to nobody else. Pupils use it properly when they are told that plainly.\n\nWHAT THEY WILL SEE: the picture is the extra-jobs screen — three jobs, none of them ticked, and the button at the bottom that carries her straight on.\n\nEXTRA JOBS: every pupil lands on the extra-jobs screen after the Swap — it is not a reward for finishing early. There are three of them, they are worth no points at all, nothing there is marked or saved, and there is a button to carry straight on. Say so — a pupil who thinks she is missing marks will rush the ones that matter.\n\nWHEN TO MOVE: straight on to the closer.",
+     "notes": "SAY: there is one last question, and this one is marked. Do it on your own. You find out if you were right at the very end, after the last screen.\n\nTHEN SAY: then tell me honestly how today went. Only I can read what you write in the comment box.\n\nWATCH OUT FOR: do not talk the class through the question. You can see afterwards how they did.\n\nLEAVE THIS SLIDE UP. Nobody leaves before finishing \"How did it go?\".",
      "shot": "extras"
     }
    ]
@@ -300,11 +630,11 @@
      "heading": "Before you leave",
      "sub": "See you in a fortnight.",
      "bullets": [
-      "Finish How did it go? Nobody leaves without it.",
-      "Sign out every time. Anything the next person does looks like you.",
+      "Finish the screen called “How did it go?” Nobody leaves until it is done.",
+      "Sign out every time. If you do not, anything the next person does will look as if you did it.",
       "Your bot is saved. It will still be there next lesson."
      ],
-     "notes": "SAY the sign-out line every lesson without exception. On shared C2k machines it is the single habit that matters most.\n\nSAY: \"Your bot is saved. You do not need to write it down or email it to yourself.\"\n\nLAST THING: if the room has been noisy about the Swap, it is worth one sentence — \"the reports you wrote each other were better than I expected\" — said honestly. It sets up the next paired lesson."
+     "notes": "SAY: there are two jobs before you stand up. Sign out first. If you stay signed in, anything the next person does looks like you did it. Then push your chair in and leave your area tidy.\n\nTHEN SAY: today your program asked a question and used the answer. Next time, your program makes a choice. What happens next will depend on what the person types."
     }
    ]
   }

@@ -756,5 +756,15 @@
  "common.minsLeft": {
   "from": "{m} minutes left in this hour",
   "to": "Minutes left in this hour: {m}"
+ },
+ "chapters.0.label": {
+  "from": "Do now",
+  "to": "Warm up",
+  "why": "1 Jan 2027: the first questions are called Warm up in every lesson"
+ },
+ "donow.kicker": {
+  "from": "Do now",
+  "to": "Warm up",
+  "why": "1 Jan 2027: the first questions are called Warm up in every lesson"
  }
 }

@@ -1,0 +1,254 @@
+{
+ "lesson": "j3-08",
+ "shots": {
+  "open-hook": {
+   "name": "open-hook",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hook",
+   "textSnippet": "Your job now: Read what the Intern says. Click Ship it to use its code.",
+   "cardText": "The Intern Start Test it The inbox Your own test Your call More to try End questions Pause Your job now: Read what the Intern says. Click Ship it to use its code. Stuck? Show me THE INTERN IS AN AI HELPER. IT WRITES CODE FOR YOU. THE JOB Add two prices for the café till. THE INTERN Done! Tested and working. THE INTERN'S CODE 1 def total(a, b): 2 return a * b Ship it",
+   "chunkHash": "35e57139a8be",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x390",
+   "by": "opening-shots",
+   "marks": {
+    "ship": [
+     827,
+     64,
+     173,
+     92
+    ]
+   }
+  },
+  "open-screen": {
+   "name": "open-screen",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "test",
+   "textSnippet": "Your job now: Click Run the tests.",
+   "cardText": "The Intern Start Test it The inbox Your own test Your call More to try End questions Minutes of the lesson left: 50 Pause Your job now: Click Run the tests. Stuck? Show me THE JOB Add two prices for the café till. THE INTERN Done! Tested and working. THE INTERN'S CODE 1 def total(a, b): 2 return a * b TEST CARDS total(2, 2) should give 4 Not run yet total(2, 5) should give 7 Not run yet total(1, 3) should give 4 Not run yet Each test card says what the code should give. The word return sends the answer out of the code. Run the tests",
+   "chunkHash": "36106c1da458",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x653",
+   "by": "opening-shots",
+   "marks": {
+    "help": [
+     1314,
+     132,
+     299,
+     86
+    ],
+    "pause": [
+     1473,
+     3,
+     140,
+     71
+    ],
+    "cards": [
+     829,
+     262,
+     782,
+     197
+    ],
+    "run": [
+     829,
+     555,
+     260,
+     88
+    ]
+   }
+  },
+  "open-card": {
+   "name": "open-card",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "test",
+   "textSnippet": "Your job now: Click the line of code that is wrong.",
+   "cardText": "The Intern Start Test it The inbox Your own test Your call More to try End questions Minutes of the lesson left: 50 Pause Your job now: Click the line of code that is wrong. Stuck? Show me THE JOB Add two prices for the café till. THE INTERN Done! Tested and working. THE INTERN'S CODE 1 def total(a, b): 2 return a * b TEST CARDS total(2, 2) should give 4 Passed total(2, 5) should give 7 Failed: it gave 10 total(1, 3) should give 4 Failed: it gave 3 Two tests failed. One line of the code is wrong.",
+   "chunkHash": "36106c1da458",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x140",
+   "by": "opening-shots",
+   "marks": {
+    "call": [
+     62,
+     28,
+     400,
+     84
+    ],
+    "want": [
+     770,
+     28,
+     90,
+     84
+    ],
+    "got": [
+     1130,
+     28,
+     475,
+     84
+    ]
+   }
+  },
+  "open-inbox": {
+   "name": "open-inbox",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "inbox",
+   "textSnippet": "Your job now: Click a ticket to open it.",
+   "cardText": "The Intern Start Test it The inbox Your own test Your call More to try End questions Minutes of the lesson left: 50 Pause Your job now: Click a ticket to open it. Stuck? Show me Four jobs came back from the Intern. Test each one. Record what you saw. Ticket 1 Count the songs on the list. Not opened yet Ticket 2 Greet a player by name. Not opened yet Ticket 3 Add up three scores. Not opened yet Ticket 4 Put the songs in A to Z order. Not opened yet Check all four",
+   "chunkHash": "36106c1da458",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x616",
+   "by": "opening-shots",
+   "marks": {
+    "one": [
+     826,
+     208,
+     788,
+     150
+    ]
+   }
+  },
+  "open-ticket": {
+   "name": "open-ticket",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "ticket",
+   "textSnippet": "Your job now: Click Run the tests.",
+   "cardText": "The Intern Start Test it The inbox Your own test Your call More to try End questions Minutes of the lesson left: 50 Pause Your job now: Click Run the tests. Stuck? Show me TICKET 1 OF 4 THE JOB Count the songs on the list. THE INTERN All done. It counts perfectly. THE INTERN'S CODE 1 def count_songs(songs): 2 return len(songs[0]) TEST CARDS count_songs([\"Run\", \"Sky\"]) should give 2 Not run yet count_songs([\"Home\", \"Tide\", \"Ash\"]) should give 3 Not run yet count_songs([\"Sky\"]) should give 1 Not run yet Run the tests Back to the inbox",
+   "chunkHash": "36106c1da458",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x670",
+   "by": "opening-shots",
+   "marks": {
+    "cards": [
+     829,
+     168,
+     782,
+     310
+    ],
+    "run": [
+     829,
+     478,
+     260,
+     88
+    ]
+   }
+  },
+  "open-own": {
+   "name": "open-own",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "own",
+   "textSnippet": "Your job now: Type a number and its double. Then click Run my test.",
+   "cardText": "The Intern Start Test it The inbox Your own test Your call More to try End questions Minutes of the lesson left: 50 Pause Your job now: Type a number and its double. Then click Run my test. Stuck? Show me THE JOB Double a number. THE INTERN I tested it with 2. It passed. THE INTERN'S CODE 1 def double(n): 2 return n + 2 THE INTERN'S OWN TEST double(2) should give 4 Passed YOUR TEST The Intern's one test passed. Write a test of your own. Number to double What it should give Run my test",
+   "chunkHash": "36106c1da458",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x537",
+   "by": "opening-shots",
+   "marks": {
+    "mine": [
+     829,
+     92,
+     782,
+     366
+    ]
+   }
+  },
+  "open-list": {
+   "name": "open-list",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "own",
+   "textSnippet": "Your job now: Choose a list and the right answer. Then click Run my test.",
+   "cardText": "The Intern Start Test it The inbox Your own test Your call More to try End questions Minutes of the lesson left: 50 Pause Your job now: Choose a list and the right answer. Then click Run my test. Stuck? Show me THE JOB Give the last song on the list. THE INTERN I tested it with three songs. It passed. THE INTERN'S CODE 1 def last_song(songs): 2 return songs[2] THE INTERN'S OWN TEST last_song([\"Sky\", \"Run\", \"Home\"]) should give \"Home\" Passed YOUR TEST This code passed the Intern's test too. Build your own test. How many songs are on your list? 2 songs 3 songs 4 songs 5 songs Run my test",
+   "chunkHash": "36106c1da458",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x611",
+   "by": "opening-shots",
+   "marks": {
+    "size": [
+     829,
+     275,
+     782,
+     88
+    ]
+   }
+  },
+  "open-day": {
+   "name": "open-day",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "day",
+   "textSnippet": "Your job now: Run the test cards. Then ship it, mend it or send it back.",
+   "cardText": "The Intern Start Test it The inbox Your own test Your call More to try End questions Minutes of the lesson left: 50 Pause Your job now: Run the test cards. Then ship it, mend it or send it back. Stuck? Show me Time now: 9:00 TICKET 1 OF 3 THE JOB Join a first name and a surname with a space. THE INTERN Done. This one was simple. THE INTERN'S CODE 1 def full_name(first, last): 2 return first + \" \" + lst TEST CARDS full_name(\"Ana\", \"Bell\") should give \"Ana Bell\" Run · 5 minutes full_name(\"Sam\", \"Orr\") should give \"Sam Orr\" Run · 5 minutes full_name(\"Jo\", \"Lee\") should give \"Jo Lee\" Run · 5 minutes Ship it Mend a line · 20 minutes Send it back · 30 minutes",
+   "chunkHash": "36106c1da458",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x707",
+   "by": "opening-shots",
+   "marks": {
+    "run": [
+     852,
+     238,
+     242,
+     62
+    ],
+    "acts": [
+     837,
+     542,
+     766,
+     146
+    ],
+    "ship": [
+     829,
+     536,
+     144,
+     76
+    ],
+    "back": [
+     1200,
+     612,
+     392,
+     80
+    ]
+   }
+  },
+  "open-menu": {
+   "name": "open-menu",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Choose something to try.",
+   "cardText": "The Intern Start Test it The inbox Your own test Your call More to try End questions Minutes of the lesson left: 50 Pause Go to the end questions Your job now: Choose something to try. Stuck? Show me Quick review Does the code do the job? Judge fast for 90 seconds. Mend it Three broken lines. Type each one right. Made up or real? Eight commands for lists. The Intern invented four of them. Ask it better Choose the request that gets better code. Break it Find three numbers that make the code fail. What will it print? Read the code. Say what appears. Beat the Intern Write the line yourself. The tests judge you. It sounds sure Guess from its message. Then run the tests. Keep it out What should never be pasted into an AI tool? Find the line Longer code. Click the one line that is wrong.",
+   "chunkHash": "36106c1da458",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x740",
+   "by": "opening-shots",
+   "marks": {
+    "end": [
+     1262,
+     3,
+     350,
+     71
+    ],
+    "tile": [
+     1213,
+     224,
+     400,
+     195
+    ]
+   }
+  }
+ }
+}

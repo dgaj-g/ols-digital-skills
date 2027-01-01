@@ -42,6 +42,315 @@
    "crop": null,
    "chunkHash": "facf754df5d1",
    "px": "2052x1826"
+  },
+  "open-film": {
+   "name": "open-film",
+   "kind": "app",
+   "chunkId": "film",
+   "selector": ".card.video-card",
+   "textSnippet": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
+   "contentAnchor": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
+   "cardText": "First words in Python (the film) Watch on your own computer. There is no sound. The buttons underneath jump to each part. What Python is print, exactly A box with a name on it (a variable) Reading an error without fear Done watching",
+   "chunkHash": "90a901a5ac2b",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1404",
+   "by": "opening-shots",
+   "marks": {
+    "parts": [
+     69,
+     1151,
+     1503,
+     65
+    ],
+    "done": [
+     69,
+     1242,
+     335,
+     102
+    ]
+   }
+  },
+  "open-build": {
+   "name": "open-build",
+   "kind": "app",
+   "chunkId": "callsheet-a",
+   "selector": ".pyrun-target, .pyrun-run",
+   "textSnippet": "THE TARGET — MAKE THE CONSOLE PRINT EXACTLY THIS",
+   "contentAnchor": null,
+   "cardText": "THE TARGET — MAKE THE CONSOLE PRINT EXACTLY THIS THE HARBOUR LIGHT Run my program",
+   "chunkHash": "c593f6c161fd",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x874",
+   "by": "opening-shots",
+   "marks": {
+    "target": [
+     12,
+     12,
+     1400,
+     189
+    ],
+    "tray": [
+     12,
+     350,
+     686,
+     300
+    ],
+    "prog": [
+     726,
+     350,
+     686,
+     300
+    ],
+    "run": [
+     12,
+     757,
+     375,
+     107
+    ]
+   }
+  },
+  "open-moved": {
+   "name": "open-moved",
+   "kind": "app",
+   "chunkId": "callsheet-a",
+   "selector": ".pyrun-cols, .pyrun-run",
+   "textSnippet": "the theatre name, exactly as the target shows it",
+   "contentAnchor": "the theatre name, exactly as the target shows it",
+   "cardText": "THE LINES Every line is in your program. YOUR PROGRAM 1. print(\"\") the theatre name, exactly as the target shows it Put this line back Run my program",
+   "chunkHash": "c593f6c161fd",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x536",
+   "by": "opening-shots",
+   "marks": {
+    "gap": [
+     838,
+     142,
+     424,
+     68
+    ],
+    "back": [
+     836,
+     315,
+     245,
+     53
+    ],
+    "run": [
+     12,
+     418,
+     375,
+     107
+    ]
+   }
+  },
+  "open-venue": {
+   "name": "open-venue",
+   "kind": "app",
+   "chunkId": "callsheet-b",
+   "selector": ".pyrun-target, .pyrun-run",
+   "textSnippet": "THE TARGET — MAKE THE CONSOLE PRINT EXACTLY THIS",
+   "contentAnchor": "Thank you for coming to THE HARBOUR LIGHT",
+   "cardText": "THE TARGET — MAKE THE CONSOLE PRINT EXACTLY THIS Tonight at THE HARBOUR LIGHT Thank you for coming to THE HARBOUR LIGHT Run my program",
+   "chunkHash": "facf754df5d1",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x1266",
+   "by": "opening-shots",
+   "marks": {
+    "target": [
+     12,
+     12,
+     1400,
+     236
+    ],
+    "gap": [
+     38,
+     882,
+     634,
+     137
+    ],
+    "tray": [
+     12,
+     443,
+     686,
+     598
+    ]
+   }
+  },
+  "open-extras": {
+   "name": "open-extras",
+   "kind": "app",
+   "chunkId": "extras",
+   "selector": ".card.pyrun-hub",
+   "textSnippet": "The price changes half way through the night. The same line prints the money twice, with two different answers.",
+   "contentAnchor": "The price changes half way through the night. The same line prints the money twice, with two different answers.",
+   "cardText": "OPTIONAL — THE ENCORE SHEET The encore sheet These jobs are extra. They give no points. Stop when your teacher says. A job you leave starts again. The encore Nobody tells you the price or how many seats. You decide, as long as the money comes out right. The price goes up The price changes half way through the night. The same line prints the money twice, with two different answers. The whole call sheet Every line you built tonight goes into one program, in an order that works. Nearly time up? Click here to finish the rest of the lesson.",
+   "chunkHash": "abff6121a81b",
+   "contentVersion": "2027-01-01c",
+   "px": "1544x1132",
+   "by": "opening-shots",
+   "marks": {
+    "jobs": [
+     72,
+     376,
+     1400,
+     543
+    ],
+    "finish": [
+     72,
+     985,
+     845,
+     84
+    ]
+   }
+  },
+  "open-lines": {
+   "name": "open-lines",
+   "kind": "film-frame",
+   "src": "assets/video/j3/j3-l2.mp4",
+   "tSeconds": 100,
+   "filmHash": "cfecbb8c6213",
+   "crop": [
+    86,
+    150,
+    640,
+    300
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "two print lines in a program",
+   "contentVersion": "2027-01-01c",
+   "px": "640x300",
+   "by": "opening-shots",
+   "marks": {
+    "first": [
+     34,
+     96,
+     520,
+     66
+    ],
+    "second": [
+     34,
+     166,
+     520,
+     66
+    ]
+   }
+  },
+  "open-box": {
+   "name": "open-box",
+   "kind": "film-frame",
+   "src": "assets/video/j3/j3-l2.mp4",
+   "tSeconds": 170,
+   "filmHash": "cfecbb8c6213",
+   "crop": [
+    86,
+    140,
+    740,
+    310
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "one line that fills a box and two lines that use it",
+   "contentVersion": "2027-01-01c",
+   "px": "740x310",
+   "by": "opening-shots",
+   "marks": {
+    "fill": [
+     24,
+     70,
+     530,
+     64
+    ],
+    "use": [
+     24,
+     142,
+     690,
+     130
+    ]
+   }
+  },
+  "open-screen": {
+   "name": "open-screen",
+   "kind": "app",
+   "chunkId": "callsheet-a",
+   "selector": ".card.pyrun-card",
+   "textSnippet": "print( ) is the Python word for putting something on the console. Words inside its brackets and speech marks come out exactly as you typed them.",
+   "contentAnchor": "print( ) is the Python word for putting something on the console. Words inside its brackets and speech marks come out exactly as you typed them.",
+   "cardText": "1 · TITLE 2 · TIMES Build 1. Print the theatre's name, THE HARBOUR LIGHT, at the top of the call sheet. print( ) is the Python word for putting something on the console. Words inside its brackets and speech marks come out exactly as you typed them. THE TARGET — MAKE THE CONSOLE PRINT EXACTLY THIS THE HARBOUR LIGHT How it works: click or drag a line into Your program. Python runs the top line first. THE LINES print(\"\") the theatre name, exactly as the target shows it YOUR PROGRAM Nothing here yet. Click a line to move it across, or drag it. Move at least one line into Your program. Then the Run my program button turns on. Run my program THE CONSOLE Nothing has run yet. Build your program, then click Run my program.",
+   "chunkHash": "c593f6c161fd",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x896",
+   "by": "opening-shots",
+   "marks": {
+    "back": [
+     32,
+     11,
+     221,
+     80
+    ],
+    "job": [
+     44,
+     235,
+     1229,
+     44
+    ],
+    "help": [
+     1296,
+     217,
+     312,
+     80
+    ],
+    "tabs": [
+     153,
+     402,
+     1335,
+     54
+    ],
+    "goal": [
+     138,
+     464,
+     1365,
+     78
+    ],
+    "target": [
+     153,
+     661,
+     1335,
+     180
+    ]
+   }
+  },
+  "open-nearly": {
+   "name": "open-nearly",
+   "kind": "app",
+   "chunkId": "callsheet-a",
+   "selector": ".pyrun-cols, .pyrun-verdict",
+   "textSnippet": "The console did not print what The target shows. Read what the console says, under your program. Then change one thing and click Run my program again.",
+   "contentAnchor": "The console did not print what The target shows. Read what the console says, under your program. Then change one thing and click Run my program again.",
+   "cardText": "THE LINES Every line is in your program. YOUR PROGRAM 1. print(\"\") the theatre name, exactly as the target shows it Put this line back NOT YET The console did not print what The target shows. Read what the console says, under your program. Then change one thing and click Run my program again. Look at line 1 of the console. A capital letter is different. It should say THE HARBOUR LIGHT.",
+   "chunkHash": "c593f6c161fd",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x1132",
+   "by": "opening-shots",
+   "marks": {
+    "typed": [
+     838,
+     142,
+     424,
+     68
+    ],
+    "console": [
+     12,
+     552,
+     1400,
+     266
+    ],
+    "verdict": [
+     12,
+     846,
+     1400,
+     275
+    ]
+   }
   }
  }
 }

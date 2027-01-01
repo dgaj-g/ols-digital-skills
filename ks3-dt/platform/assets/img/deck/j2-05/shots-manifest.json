@@ -1,0 +1,283 @@
+{
+ "lesson": "j2-05",
+ "shots": {
+  "open-message": {
+   "name": "open-message",
+   "kind": "app",
+   "chunkId": "search",
+   "selector": "#panel, #film, #clock, #msg, #tourtip",
+   "screen": "film",
+   "textSnippet": "NUALA · 4:52 pm Our lamb's gone. It's getting dark. Snow's coming. Please. she's only 3 we",
+   "cardText": "NUALA · 4:52 pm Our lamb's gone. It's getting dark. Snow's coming. Please. she's only 3 weeks old Next | NUALA · 4:52 pm Our lamb's gone. It's getting dark. Snow's coming. Please. she's only 3 weeks old Next Pause Warm up · 1 The tracks · 2 The walls · 3 The growing square · 4 The way home · Home Stuck? Show me",
+   "chunkHash": "f22ff6ee954a",
+   "contentVersion": "2027-01-01c",
+   "px": "840x800",
+   "by": "opening-shots-page"
+  },
+  "open-clock": {
+   "name": "open-clock",
+   "kind": "app",
+   "chunkId": "search",
+   "selector": "#panel, #film, #clock, #msg, #tourtip",
+   "screen": "t3",
+   "textSnippet": "The clock starts when you type. 0:55 THE TRACKS · STEP 3 OF 6 Now light all 20 prints. Use",
+   "cardText": "The clock starts when you type. 0:55 THE TRACKS · STEP 3 OF 6 Now light all 20 prints. Use the same 2 lines for each print. Type as many lines as you like, then click Run. Run as often as you like. 2 LINES FOR EACH PRINT forward(10) look() Run | The clock starts when you type. 0:55 The lamb, out in the snow THE TRACKS · STEP 3 OF 6 Now light all 20 prints. Use the same 2 lines for each print. Type as many lines as you like, then click Run. Run as often as you like. 2 LINES FOR EACH PRINT forward(10) look() Run Pause Warm up · 1 The tracks · 2 The walls · 3 The growing square · 4 The way home · Home Stuck? Show me",
+   "chunkHash": "f22ff6ee954a",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x954",
+   "by": "opening-shots-page",
+   "marks": {
+    "card": [
+     1090,
+     365,
+     486,
+     134
+    ],
+    "box": [
+     1092,
+     516,
+     482,
+     136
+    ],
+    "run": [
+     1476,
+     665,
+     99,
+     57
+    ],
+    "step": [
+     1090,
+     167,
+     486,
+     22
+    ],
+    "clock": [
+     41,
+     28,
+     1558,
+     90
+    ]
+   }
+  },
+  "open-loop": {
+   "name": "open-loop",
+   "kind": "app",
+   "chunkId": "search",
+   "selector": "#panel, #film, #clock, #msg, #tourtip",
+   "screen": "t6",
+   "textSnippet": "THE TRACKS · STEP 5 OF 6 Type these 3 lines, then click Run. for i in range(20): ····forwa",
+   "cardText": "THE TRACKS · STEP 5 OF 6 Type these 3 lines, then click Run. for i in range(20): ····forward(10) ····look() Run | The lamb, out in the snow THE TRACKS · STEP 5 OF 6 Type these 3 lines, then click Run. for i in range(20): ····forward(10) ····look() Run Pause Warm up · 1 The tracks · 2 The walls · 3 The growing square · 4 The way home · Home Stuck? Show me",
+   "chunkHash": "f22ff6ee954a",
+   "contentVersion": "2027-01-01c",
+   "px": "1140x820",
+   "by": "opening-shots-page",
+   "marks": {
+    "card": [
+     422,
+     231,
+     652,
+     199
+    ],
+    "box": [
+     424,
+     453,
+     646,
+     237
+    ],
+    "run": [
+     940,
+     706,
+     133,
+     77
+    ],
+    "step": [
+     422,
+     63,
+     652,
+     29
+    ],
+    "line1": [
+     476,
+     250,
+     428,
+     52
+    ],
+    "dots": [
+     480,
+     304,
+     92,
+     106
+    ]
+   }
+  },
+  "open-field": {
+   "name": "open-field",
+   "kind": "app",
+   "chunkId": "search",
+   "selector": "#panel, #film, #clock, #msg, #tourtip",
+   "screen": "w2",
+   "textSnippet": "THE WALLS · STEP 2 OF 5 Count the walls round this field. Put that number where the ? is. ",
+   "cardText": "THE WALLS · STEP 2 OF 5 Count the walls round this field. Put that number where the ? is. Then type the 3 lines and click Run. for i in range(?): ····forward(100) ····left(90) Run | The lamb, out in the snow THE WALLS · STEP 2 OF 5 Count the walls round this field. Put that number where the ? is. Then type the 3 lines and click Run. for i in range(?): ····forward(100) ····left(90) Run Pause Warm up · 1 The tracks · 2 The walls · 3 The growing square · 4 The way home · Home Stuck? Show me",
+   "chunkHash": "f22ff6ee954a",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x954",
+   "by": "opening-shots-page",
+   "marks": {
+    "card": [
+     1090,
+     336,
+     486,
+     149
+    ],
+    "box": [
+     1092,
+     501,
+     482,
+     136
+    ],
+    "run": [
+     1476,
+     649,
+     99,
+     57
+    ],
+    "step": [
+     1090,
+     167,
+     486,
+     22
+    ]
+   }
+  },
+  "open-count": {
+   "name": "open-count",
+   "kind": "app",
+   "chunkId": "search",
+   "selector": "#panel, #film, #clock, #msg, #tourtip",
+   "screen": "g2",
+   "textSnippet": "THE GROWING SQUARE · STEP 2 OF 5 Type these 2 lines, then click Run. Listen to BEEP count.",
+   "cardText": "THE GROWING SQUARE · STEP 2 OF 5 Type these 2 lines, then click Run. Listen to BEEP count. for i in range(3): ····say(i) Run | The lamb, out in the snow THE GROWING SQUARE · STEP 2 OF 5 Type these 2 lines, then click Run. Listen to BEEP count. for i in range(3): ····say(i) Run Pause Warm up · 1 The tracks · 2 The walls · 3 The growing square · 4 The way home · Home Stuck? Show me",
+   "chunkHash": "f22ff6ee954a",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x954",
+   "by": "opening-shots-page",
+   "marks": {
+    "card": [
+     1090,
+     292,
+     486,
+     109
+    ],
+    "box": [
+     1092,
+     417,
+     482,
+     136
+    ],
+    "run": [
+     1476,
+     565,
+     99,
+     57
+    ],
+    "step": [
+     1090,
+     167,
+     486,
+     22
+    ]
+   }
+  },
+  "open-guess": {
+   "name": "open-guess",
+   "kind": "app",
+   "chunkId": "search",
+   "selector": "#panel, #film, #clock, #msg, #tourtip",
+   "screen": "h2",
+   "textSnippet": "THE WAY HOME · STEP 2 OF 5 Read Dad's flight. What will it do? The lane has 6 gates. BEEP ",
+   "cardText": "THE WAY HOME · STEP 2 OF 5 Read Dad's flight. What will it do? The lane has 6 gates. BEEP lights each one. for i in range(5): ····forward(100) ····look() Run Never stops Lights all 6 gates Lights 5 gates. One stays dark. | THE WAY HOME · STEP 2 OF 5 Read Dad's flight. What will it do? The lane has 6 gates. BEEP lights each one. for i in range(5): ····forward(100) ····look() Run Never stops Lights all 6 gates Lights 5 gates. One stays dark. Pause Warm up · 1 The tracks · 2 The walls · 3 The growing square · 4 The way home · Home Stuck? Show me",
+   "chunkHash": "f22ff6ee954a",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x954",
+   "by": "opening-shots-page",
+   "marks": {
+    "step": [
+     1090,
+     167,
+     486,
+     22
+    ],
+    "box": [
+     1092,
+     338,
+     482,
+     136
+    ],
+    "run": [
+     1476,
+     487,
+     99,
+     57
+    ],
+    "opts": [
+     1090,
+     556,
+     486,
+     209
+    ]
+   }
+  },
+  "open-flight": {
+   "name": "open-flight",
+   "kind": "app",
+   "chunkId": "flight",
+   "selector": "#panel, #film, #clock, #msg, #tourtip",
+   "screen": "flight",
+   "textSnippet": "HOME Pick a card. Write a loop that draws it. Triangle Pentagon Star Stairs Growing Draw 3",
+   "cardText": "HOME Pick a card. Write a loop that draws it. Triangle Pentagon Star Stairs Growing Draw 3 equal sides. BEEP must end where it began. Run Finish | HOME Pick a card. Write a loop that draws it. Triangle Pentagon Star Stairs Growing Draw 3 equal sides. BEEP must end where it began. Run Finish Pause Warm up · 1 The tracks · 2 The walls · 3 The growing square · 4 The way home · Home Stuck? Show me",
+   "chunkHash": "d0fdca9d3c83",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x954",
+   "by": "opening-shots-page"
+  },
+  "open-bar": {
+   "name": "open-bar",
+   "kind": "app",
+   "chunkId": "search",
+   "selector": "#panel, #film, #clock, #msg, #tourtip",
+   "screen": "w2",
+   "textSnippet": "THE WALLS · STEP 2 OF 5 Count the walls round this field. Put that number where the ? is. ",
+   "cardText": "THE WALLS · STEP 2 OF 5 Count the walls round this field. Put that number where the ? is. Then type the 3 lines and click Run. for i in range(?): ····forward(100) ····left(90) Run | The lamb, out in the snow THE WALLS · STEP 2 OF 5 Count the walls round this field. Put that number where the ? is. Then type the 3 lines and click Run. for i in range(?): ····forward(100) ····left(90) Run Pause Warm up · 1 The tracks · 2 The walls · 3 The growing square · 4 The way home · Home Stuck? Show me",
+   "chunkHash": "f22ff6ee954a",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x322",
+   "by": "opening-shots-page",
+   "marks": {
+    "strip": [
+     0,
+     257,
+     1640,
+     45
+    ],
+    "pause": [
+     28,
+     260,
+     92,
+     40
+    ],
+    "names": [
+     148,
+     261,
+     896,
+     38
+    ],
+    "stuck": [
+     1414,
+     258,
+     199,
+     46
+    ]
+   }
+  }
+ }
+}

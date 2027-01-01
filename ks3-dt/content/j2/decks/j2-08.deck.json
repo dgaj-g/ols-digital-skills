@@ -26,31 +26,202 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "The Bake Sale Mystery",
-     "sub": "You sort messy information into a database that makes sense.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a bake sale sheet and some missing cupcakes. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "A box of cupcakes is missing, and the order sheet is to blame",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about six minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today is about keeping information in order, so that nothing gets lost. Somebody lost a box of cupcakes because of an untidy order sheet. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: why one big sheet goes wrong",
-     "bullets": [
-      "The same fact gets typed again and again.",
-      "Soon the copies stop agreeing.",
-      "A database stores each fact once."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a database?",
+         "It is a set of **tables that are linked together**, so that each fact is stored only once."
+        ],
+        [
+         "Who uses one?",
+         "Your school, your doctor and every online shop. They keep names, prices and orders in one."
+        ],
+        [
+         "What is wrong with one big sheet?",
+         "The same facts get typed again and again. Sooner or later, somebody types one of them wrong."
+        ],
+        [
+         "What will you do?",
+         "Find the mistakes in a messy sheet. Then turn it into a **database**, and use it to solve a mystery."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has found the missing cupcakes.\n\nSAY: read the three lines aloud. Do not explain them now. The parts teach them one at a time."
+     "notes": "SAY: read each question aloud. Ask for a guess before you read the answer.\n\nASK: what facts does the school store about you? Look for answers like your name, your form and a phone number for home.\n\nTHEN SAY: the key word today is database. It means tables that are linked together. By the end of the hour you will have made one."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Find the missing orders, then answer five warm-up questions.",
-      "Follow the clues through four parts.",
-      "Then try more activities, in any order.",
-      "Last, answer five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: where are the cupcakes?",
+     "sub": "The school had a bake sale. Pupils ordered cakes, and somebody typed every order into one big sheet.",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "Sarah Murphy",
+         "Sarah says: “I ordered **24** cupcakes.” The sheet does not seem to agree."
+        ],
+        [
+         "The missing box",
+         "One box of **six cupcakes** never reached Sarah. Somebody else has it."
+        ],
+        [
+         "The suspects",
+         "Jack Byrne, Aoife Kelly and Sam Murphy. Or was it only a mistake?"
+        ],
+        [
+         "You",
+         "You are the detective. The clues are all in the orders."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: six cupcakes are missing and you are going to find who has them. The order desk has a clock, so read fast. One screen asks you to work out a bill, and you may use paper. Do not tell anyone who has the cupcakes. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: read the story aloud, one row at a time. These are made-up pupils. Nobody in this room is a suspect.\n\nASK: if the sheet is wrong, what could have happened to the box? Take two or three ideas. One good idea is that it was sent to the wrong form class.\n\nTHEN SAY: keep the names in your head. You will choose your first suspect after the warm-up, and you find out at the end if you were right.\n\nWATCH OUT FOR: Sarah Murphy and Sam Murphy have the same surname, and they are two different pupils.\n\nDo not say who has the box, even if you know."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The bake sale sheet",
+     "sub": "This is the first thing you will see. Learn how to read it now.",
+     "show": [
+      {
+       "beside": "open-hook",
+       "share": 0.6,
+       "with": [
+        [
+         "Every row is one order",
+         "Row 1 says that Sarah Murphy, in 9B, ordered 10 cupcakes.",
+         "row"
+        ],
+        [
+         "Some pupils ordered twice",
+         "They have more than one row, so their facts are typed more than once."
+        ],
+        [
+         "Cupcakes counted for Sarah",
+         "Your first job is to find Sarah’s other orders. This number goes up each time.",
+         "count"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the sheet that caused the trouble. Point to row 1. Then read it aloud, one cell at a time: the name, the form, the cake, the price and how many.\n\nASK: what does row 2 tell us? The answer is that Jack Byrne in 9A ordered 4 brownies, at £1.20 each.\n\nTHEN SAY: on your first screen, you click the other rows that are orders from Sarah. Read the names slowly, because they were typed in a hurry.\n\nDo not point to Sarah’s other rows. Finding them is the pupils’ first job."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "sub": "This is the screen where you choose your first suspect.",
+     "show": [
+      {
+       "beside": "open-screen",
+       "share": 0.6,
+       "with": [
+        [
+         "Pause",
+         "This stops everything, also the clock. Click **Carry on** to go back.",
+         "pause"
+        ],
+        [
+         "Stuck? Show me",
+         "This button tells you how to do the job you are on.",
+         "help"
+        ],
+        [
+         "Your job now",
+         "Read this line first on every screen. It changes, so keep reading it."
+        ],
+        [
+         "The row of names",
+         "These are the parts of the lesson. The **gold** one is yours now."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: every screen has these four things. Point to each thing first. Then read its box aloud.\n\nDO: point to the row of names near the top, from Start to End questions.\n\nASK: what should you read first on every screen? The answer is the line that starts with \"Your job now\".\n\nTHEN SAY: when you get here, choose anyone you like. It is only a first guess."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "1. Start",
+         "Find Sarah’s orders. Then do the warm-up."
+        ],
+        [
+         "2. Break the sheet",
+         "Find the typing errors. See what they did."
+        ],
+        [
+         "3. Build the tables",
+         "Split one big sheet into three small tables."
+        ],
+        [
+         "4. Race the sheet",
+         "Change one price. See which way is quicker."
+        ],
+        [
+         "5. Close the case",
+         "Check the clues. Work out who has the box."
+        ],
+        [
+         "6. More to try",
+         "Choose from twelve extra activities."
+        ],
+        [
+         "7. End questions",
+         "Answer five questions. Say how it went."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read the seven steps aloud. They have the same names as the row at the top of your screen.\n\nTHEN SAY: you work at your own speed. I will stop you for a few minutes at each part, to show you what is coming.\n\nASK: which step is the one where you find out who has the box? The answer is step 5, Close the case.\n\nALSO SAY: one part has a clock. I will show it to you before you need it."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "You do not know what to do next.",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "You click a row and it is wrong.",
+         "Nothing is lost. Read the name and the form again, then click another row."
+        ],
+        [
+         "You forget what a word means.",
+         "Look at the board. The new words will be on the slides for each part."
+        ],
+        [
+         "You know who has the box.",
+         "Well done. Keep it to yourself, because other pupils are still working it out."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Click **Pause** at the top right. Click **Carry on** to go back."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,52 +230,285 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Part 1 · Break the sheet",
-     "bullets": [
-      "Redundant data is the same fact stored more than once.",
-      "Inconsistent data is copies of one fact that do not agree.",
-      "A club sheet has a phone number typed three times. One of them is wrong."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · THREE MINUTES",
+     "heading": "Break the sheet: find the typing errors",
+     "sub": "These three rows are all Sarah Murphy. The facts about Sarah should be the same in each one.",
+     "show": [
+      {
+       "beside": "open-faults",
+       "share": 0.6,
+       "with": [
+        [
+         "Row 1 is right",
+         "It is highlighted. Compare the other two rows with it.",
+         "row"
+        ],
+        [
+         "Look at one cell at a time",
+         "Check the name, the form and the price. Click a cell that is different."
+        ],
+        [
+         "What the faults did",
+         "Each error caused some trouble. Read what it was when it appears here.",
+         "did"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are at the first part.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: compare each row with the bright row at the top. Click a cell that does not match it. The club sheet on this slide is a different example.\n\nTHE PICTURE: there are four faults to find but three question marks, because two of the faults are the same kind.\n\nTHE ORDER DESK: this part ends with a clock. A slow or wrong answer loses a cupcake. Three right answers in a row win one back.",
-     "shot": "bakesale-break"
+     "notes": "WHEN: when the first few pupils have chosen a suspect. This slide and the next two take three minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: this is where the trouble started. Point to each thing first. Then read its box aloud.\n\nASK: row 1 says 10 cupcakes and row 3 says 8. Is that an error? The answer is no. Those are two different orders, so the number can be different.\n\nTHEN SAY: there are four errors to find. After that, you follow Jack as he moves to a new form. You change his form in every row that has his name.\n\nTHE PICTURE: there are four errors but three question marks, because two of the errors are the same kind.\n\nDo not point to the cells that are wrong."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Part 2 · Build the tables",
-     "bullets": [
-      "Make one table for each kind of thing.",
-      "A club sheet splits into two tables: Members and Clubs.",
-      "The phone number goes in Members. The room goes in Clubs."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · THREE MINUTES",
+     "heading": "Break the sheet: two new words",
+     "sub": "These are the two things that go wrong in one big sheet.",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "Redundant data",
+         "The **same fact stored more than once**. Example: Art Club is in Room 12, and that is typed in thirty rows."
+        ],
+        [
+         "Inconsistent data",
+         "**Copies of one fact that do not agree**. Example: one row says Room 12. Another row says Room 21."
+        ],
+        [
+         "How are they linked?",
+         "If a fact is stored once, there is only one copy to get right. With thirty copies, one can go wrong."
+        ]
+       ]
+      },
+      {
+       "bar": "The same again? **Redundant**. Different? **Inconsistent**."
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Break the sheet.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: click a heading, then click the table it belongs in. Split the sheet your own way first. The screen builds your tables, and you can change them. The club sheet on this slide is a different example.",
-     "shot": "bakesale-build"
+     "notes": "SAY: you need two new words for the next job. Read each row aloud, with its example.\n\nDO: ask the class to say both words after you: redundant, inconsistent.\n\nASK: a library sheet has the same book title typed in five rows, and every copy is the same. Which word? The answer is redundant data.\n\nASK: now one of the five says the book has 200 pages, and the others say 300. Which word? The answer is inconsistent data."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Part 3 · Race the sheet",
-     "bullets": [
-      "Store a fact once. Change it once.",
-      "A club member gets a new phone number.",
-      "Change it in the Members table and it is right everywhere."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · THREE MINUTES",
+     "heading": "Break the sheet: the order desk",
+     "sub": "Eight new order slips arrive, one at a time. Is each one redundant or inconsistent?",
+     "show": [
+      {
+       "beside": "open-desk",
+       "share": 0.52,
+       "with": [
+        [
+         "1. Read both cards",
+         "**The sheet says** is the old copy. **New slip** is the new one.",
+         "slip"
+        ],
+        [
+         "2. Click one button",
+         "Same facts? **Redundant data**. Something different? **Inconsistent data**.",
+         "pick"
+        ],
+        [
+         "Look after your cupcakes",
+         "A wrong or slow answer loses one. Three right in a row wins one back.",
+         "tray"
+        ],
+        [
+         "There is a clock",
+         "Each slip after the first has about 20 seconds. **Pause** stops the clock."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Build the tables.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: first work out the bill. You may use paper. Then a price goes up. Guess how many cells must change, then race the old sheet against your new tables. The club on this slide is a different example.",
-     "shot": "bakesale-test"
+     "notes": "SAY: this is the part with the clock. Point to each thing first. Then read its box aloud.\n\nASK: look at the two cards on the board. Is anything different? The answer is no. Both say Jack Byrne in 9C, so you click Redundant data.\n\nTHEN SAY: the first slip has no clock, so take your time with it. If you get a slip wrong, it comes round again. Nobody is out of the game.\n\nDO: tell pupils to click Carry on.\n\nLEAVE THIS SLIDE UP while they play."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Part 4 · Close the case",
-     "bullets": [
-      "A key field is different in every record.",
-      "In a club, only one person is member number 7.",
-      "Other tables store that number, not the name."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Build the tables: three small tables",
+     "sub": "One big sheet caused all this trouble. Now you split it, so that each fact is typed once.",
+     "show": [
+      {
+       "beside": "open-build",
+       "share": 0.58,
+       "with": [
+        [
+         "1. Click a heading",
+         "These five headings came from the big sheet.",
+         "heads"
+        ],
+        [
+         "2. Click its table",
+         "Ask yourself: is this fact about a **pupil**, a **cake** or an **order**?",
+         "boxes"
+        ],
+        [
+         "3. Click Build it",
+         "Do this when all five headings have a table. If one is wrong, you can move it.",
+         "go"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Race the sheet.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: a note on your screen gives a name and a cake. Click the number for that pupil and the number for that cake. You can find both numbers in the tables. Then click Save order. The club on this slide is a different example.\n\nTWO ENDINGS: there are two pupils called Jack Byrne in 9C. The box is with pupil 2 on some screens and pupil 5 on others, so two pupils side by side can both be right. Ask them which pupil number was on the slip.",
-     "shot": "bakesale-link"
+     "notes": "WHEN: when the first few pupils finish the order desk. This slide and the next one take two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: now you start to build the database. Point to each thing first. Then read its box aloud.\n\nASK: a vet has three tables: Pets, Owners and Visits. Where does the name of the dog go? The answer is Pets. Where does the phone number of the owner go? The answer is Owners.\n\nTHEN SAY: do the same with the cake orders. After that, you tidy the list of names. Two rows that are the same pupil become one row.\n\nDo not say where the five headings go."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Build the tables: table, field and record",
+     "sub": "These three words are the names for the parts of a database.",
+     "show": [
+      {
+       "beside": "open-point",
+       "share": 0.4,
+       "with": [
+        [
+         "A table",
+         "It holds facts about **one kind of thing**. This table is about pupils."
+        ],
+        [
+         "A record goes across",
+         "It is **one row**. This record holds everything about Sarah Murphy.",
+         "record"
+        ],
+        [
+         "A field goes down",
+         "It is **one column**. Pupil name is a field. It holds the name of every pupil."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: you need these three words for the rest of the hour. Point to each thing first. Then read its box aloud.\n\nDO: move your hand across Sarah’s row and say \"record\". Then move your hand down the list of names and say \"field\". Ask the class to do it with you.\n\nASK: how many records are in this table? The answer is four, one for each pupil.\n\nASK: how many fields? The answer is two.\n\nDO: tell pupils to click Carry on.\n\nLEAVE THIS SLIDE UP while they build."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Race the sheet: how to read linked tables",
+     "sub": "Every pupil, every cake and every order now has a number.",
+     "show": [
+      {
+       "beside": "open-bill",
+       "share": 0.56,
+       "with": [
+        [
+         "Find order 5",
+         "It is in the **Orders** table. It says pupil 4, cake 3, and how many: 5.",
+         "orders"
+        ],
+        [
+         "Who is pupil 4?",
+         "Look in the **Pupils** table. Pupil 4 is Sam Murphy."
+        ],
+        [
+         "What is cake 3?",
+         "Look in the **Cakes** table. Cake 3 is a flapjack."
+        ],
+        [
+         "So order 5 says:",
+         "Sam Murphy wants 5 flapjacks. The numbers **link** the tables."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils finish Build the tables. This slide and the next one take two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: the Orders table looks strange, because it is all numbers. Here is how to read it. Point to order 5. Then point to pupil 4, and then to cake 3, as you read the boxes.\n\nASK: what does order 2 say? The answer is that Jack Byrne wants 4 brownies.\n\nTHEN SAY: your first job in this part is to work out the right bill for Sarah. Find the orders for pupil 1, and add up how many. Then multiply by the price of a cupcake. You may use paper.\n\nDo not give the answer to the bill."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Race the sheet: change one price",
+     "sub": "The price of a cupcake goes up to £1.75. You change it in two places, and the screen times you.",
+     "show": [
+      {
+       "beside": "open-old",
+       "share": 0.58,
+       "with": [
+        [
+         "First, make a guess",
+         "How many cells do you have to change on the old sheet?"
+        ],
+        [
+         "Then use the old sheet",
+         "Find each row with a cupcake. Click its price to change it."
+        ],
+        [
+         "Watch the numbers",
+         "They show how many cells you changed, and how long it took.",
+         "tally"
+        ],
+        [
+         "Click Done",
+         "Then make the same change in your linked tables. Which one is quicker?",
+         "done"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: now you race the old sheet against your new tables. Point to each thing first. Then read its box aloud.\n\nASK: a shop has a thousand orders in one big sheet, and one price goes up. What is the problem? Look for these answers: it takes a long time, and it is easy to miss one.\n\nTHEN SAY: be careful. If you miss a cell, the sheet has two prices for the same cake. That is inconsistent data.\n\nDO: tell pupils to click Carry on.\n\nDo not say how many cells change."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Close the case: what is a key field?",
+     "sub": "You need one more idea before you can catch anybody.",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "What is it?",
+         "A **key field** is a field that is **different in every record**. No two records have the same one."
+        ],
+        [
+         "An example",
+         "The number plate on a car. Many cars are red, and many are the same make. No two have the same plate."
+        ],
+        [
+         "Why do we need it?",
+         "It tells you **exactly which one** you mean. Other tables can use it as a link."
+        ]
+       ]
+      },
+      {
+       "bar": "To find the key field, look down each column. Does anything repeat? Then it is not the key."
+      }
+     ],
+     "notes": "WHEN: when the first few pupils finish Race the sheet. This slide and the next one take two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: read the three rows aloud. Then read the bar at the bottom.\n\nASK: a car park wants to find one car. Is it better to ask for a red car, or for a number plate? The answer is the number plate, because only one car has it.\n\nTHEN SAY: on your screen, you have to find the key field in the Pupils table.\n\nDo not say which field it is."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Close the case: how you catch the culprit",
+     "sub": "You do these five jobs in order.",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "1. Ask Aoife",
+         "Aoife tells you who got the box. Click that pupil."
+        ],
+        [
+         "2. Link two orders",
+         "Read the note. Click the right pupil number and cake number."
+        ],
+        [
+         "3. Find the liars",
+         "Two people are lying. Check the Orders table. Then click **True** or **Lie**."
+        ],
+        [
+         "4. Accuse one pupil",
+         "Read the last clue slowly. Then choose."
+        ],
+        [
+         "5. Write your report",
+         "Choose an answer for each line. Then click **Check**."
+        ]
+       ]
+      },
+      {
+       "bar": "Use the tables to check what people say. Do not guess."
+      }
+     ],
+     "notes": "SAY: this is the last of the four parts, and it is the one where you solve the mystery. Read the five jobs aloud.\n\nASK: somebody says, \"I only ordered flapjacks.\" How could you check? The answer is to find the pupil number, then look for that number in the Orders table, and read the cake numbers beside it.\n\nTHEN SAY: when your report is right, you get a detective rank. Do not tell anybody who has the box.\n\nDO: tell pupils to click Carry on.\n\nLEAVE THIS SLIDE UP while they solve the case.\n\nTWO ENDINGS, for you only: there turn out to be two pupils called Jack Byrne in 9C. The box is with pupil 2 on some screens and with pupil 5 on others. So two pupils who sit side by side can both be right. If they argue, ask each one which pupil number was on the slip."
     }
    ]
   },
@@ -113,18 +517,33 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "More to try",
-     "bullets": [
-      "A new case · Set your own case · Field, record or table?",
-      "Find the key · Sort the library · Change it once",
-      "Follow the link · Same pupil? · Add an order",
-      "Bad keys · Festival helpers · Your own table",
-      "Choose any, in any order. You can go to the end questions at any time."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Case closed! What can you do next?",
+     "sub": "There are twelve more activities. Choose any of them, in any order.",
+     "show": [
+      {
+       "beside": "open-more",
+       "share": 0.6,
+       "with": [
+        [
+         "Go to the end questions",
+         "Click this when your teacher tells you, or when you have tried enough.",
+         "end"
+        ],
+        [
+         "Choose an activity",
+         "Read what each one is. Then click its box to open it.",
+         "tile"
+        ],
+        [
+         "Not sure which one?",
+         "Start with **A new case**. There are ten more mysteries, and they get harder."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the fastest pupils have finished the four parts. Leave this slide up while the rest of the class finishes.\n\nSAY: start with A new case. There are ten, and they get harder. You can go back to the list at any time.\n\nTHE TWELVE: A new case: Ten more things go missing. The cases get harder. Set your own case: Choose a thief and clues. Can your partner solve it? Field, record or table: Race the clock. Name 12 highlighted parts. Find the key: Three new tables. Find the key field in each. Sort the library: Split a library sheet into three tables. Change it once: Count the cells that change. Old sheet or new tables? Follow the link: Race the clock. Five questions about the tables. Same pupil: Eight pairs of slips. Same pupil or not? Add an order: Three new orders arrive. Add them the right way. Bad keys: Test five fields. Could each one be the key field? Festival helpers: Race the clock. Three sheets, nine wrong cells. Your own table: Design a table and choose its key field.",
-     "shot": "bakesale-more"
+     "notes": "WHEN: when the first few pupils close the case. This takes one minute. Leave the slide up until the end questions.\n\nSAY: if your case is closed, choose anything from this list. If you are still on one of the four parts, keep going, because you have plenty of time.\n\nALSO SAY: you do not have to do all twelve. Some of them have a clock, and Pause stops it.\n\nTHE TWELVE:\nA new case: ten more things go missing, and the cases get harder.\nSet your own case: choose a thief and the clues, then see if a partner can solve it.\nField, record or table?: name 12 highlighted parts, against the clock.\nFind the key: find the key field in three new tables.\nSort the library: split a library sheet into three tables.\nChange it once: count the cells that change, on the old sheet and in the new tables.\nFollow the link: five questions about the tables, against the clock.\nSame pupil?: eight pairs of slips. Are they the same pupil or not?\nAdd an order: three new orders arrive, and you add them the right way.\nBad keys: test five fields. Could each one be the key field?\nFestival helpers: three sheets with nine wrong cells, against the clock.\nYour own table: design a table and choose its key field."
     }
    ]
   },
@@ -136,13 +555,13 @@
      "kind": "closer",
      "bg": "closer",
      "heading": "Before the bell",
-     "sub": "See you in a fortnight.",
+     "sub": "",
      "bullets": [
-      "Click Go to the end questions now. It is at the top of the screen.",
+      "Click **Go to the end questions**. It is at the top of the screen.",
       "Answer the five questions. Then say how it went and if you enjoyed it.",
       "Everything you did is saved."
      ],
-     "notes": "WHEN: five minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: when the end questions are done, ask one pupil what redundant data is. Ask another pupil what a key field is for."
+     "notes": "WHEN: five minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of something. Your work is saved.\n\nALSO SAY: if you cannot see the button yet, click Stuck? Show me, or put your hand up.\n\nTHEN: when the class has finished, ask one pupil what redundant data is. The answer is the same fact stored more than once. Ask another pupil what a key field is for. The answer is that it tells you exactly which record you mean."
     }
    ]
   }

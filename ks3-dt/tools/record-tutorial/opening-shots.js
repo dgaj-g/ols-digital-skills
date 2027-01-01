@@ -11,15 +11,15 @@ const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.arg
 const ID = process.argv[2], BASE = arg('--base') || 'http://localhost:8461', DUMP = arg('--dump'), ONLY = arg('--only') ? arg('--only').split(',') : null;
 const P = require('./opening-shots/' + ID + '.js'), YEAR = ID.slice(0, 2), NUM = +ID.slice(3);
 const ROOT = path.join(__dirname, '..', '..'), OUT = path.join(ROOT, 'platform', 'assets', 'img', 'deck', ID), MAN = path.join(OUT, 'shots-manifest.json');
-const WHO = YEAR === 'j3' ? ['Demo-10A', 'orla', 'orla.mccann@demo', 3] : ['Demo-8A', 'cara', 'cara.devlin@demo', 1];
+const WHO = YEAR === 'j3' ? ['Demo-10A', 'orla', 'orla.mccann@demo', 3] : YEAR === 'j2' ? ['Demo-9A', 'aoife', 'aoife.mcgrath@demo', 2] : ['Demo-8A', 'cara', 'cara.devlin@demo', 1];
 const URL_ = BASE + '/ks3-dt/platform/index.html?class=' + WHO[0] + '&as=' + WHO[1], z = ms => new Promise(r => setTimeout(r, ms));
-const lesson = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', YEAR, 'lessons', ID + '.json'), 'utf8')), chunk = lesson.chunks.find(c => c.id === 'hour');
-const cut = JSON.parse(JSON.stringify(chunk)); for (const k of ['job', 'showMe', 'soloJob', 'soloShowMe', 'felt', 'again']) if (cut.config) delete cut.config[k];
-const chunkHash = crypto.createHash('md5').update(JSON.stringify(cut)).digest('hex').slice(0, 12);
+const lesson = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', YEAR, 'lessons', ID + '.json'), 'utf8'));
+/* the fingerprint of the packed chunk a picture belongs to: 'hour', or the chunk a shot names (a lesson that opens with one screen before the warm-up) */
+const hashOf = id => { const cut = JSON.parse(JSON.stringify(lesson.chunks.find(c => c.id === id))); for (const k of ['job', 'showMe', 'soloJob', 'soloShowMe', 'felt', 'again']) if (cut.config) delete cut.config[k]; return crypto.createHash('md5').update(JSON.stringify(cut)).digest('hex').slice(0, 12); };
 const contentVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'index.json'), 'utf8')).contentVersion;
 (async () => {
   const b = await puppeteer.launch({ headless: 'shell', args: ['--mute-audio'], protocolTimeout: 120000 }), p = await b.newPage();
-  const SIZE = P.size || [1366, 520]; const view = (w, h) => p.setViewport({ width: w, height: h, deviceScaleFactor: 2 }); await view(...SIZE);
+  const SIZE = P.size || [1366, 520]; const view = (w, h, d) => p.setViewport({ width: w, height: h, deviceScaleFactor: d || 2 });   /* size: [w, h, 6] = a close-up, 6 pixels to the point */ await view(...SIZE);
   await p.goto(URL_, { waitUntil: 'domcontentloaded' }); await z(2500);
   await p.evaluate(([cls, email, year, num]) => {
     const db = JSON.parse(localStorage.getItem('ks3dt-dev')), kk = cls + ':' + email, now = Math.floor((Date.now() - 1767225600000) / 60000);
@@ -71,11 +71,11 @@ const contentVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'in
     const g = s.pad === undefined ? (s.part && typeof s.part[0] !== 'number' ? 8 : 0) : s.pad, c = m.part ? [Math.max(0, m.part[0] - g), Math.max(0, m.part[1] - g), 0, 0] : [0, 0, fb.width, Math.min(fb.height, m.low + 10)];
     if (m.part) { c[2] = Math.min(fb.width, m.part[0] + m.part[2] + g) - c[0]; c[3] = Math.min(fb.height, m.part[1] + m.part[3] + g) - c[1]; }
     const file = path.join(DUMP || OUT, 'shot-' + s.name + '.png'); await p.screenshot({ path: file, clip: { x: fb.x + c[0], y: fb.y + c[1], width: c[2], height: c[3] } });
-    const wide = Math.min(Math.round(c[2] * 2), s.wide || 1640); execFileSync('magick', [file, '-resize', wide + 'x', '-colors', '256', '-strip', 'PNG8:' + file]);
+    const wide = Math.min(Math.round(c[2] * (s.size && s.size[2] || 2)), s.wide || 1640); execFileSync('magick', [file, '-resize', wide + 'x', '-colors', '256', '-strip', 'PNG8:' + file]);
     const png = fs.readFileSync(file), W = png.readUInt32BE(16), H = png.readUInt32BE(20), k = W / c[2], marks = {};
     for (const q in m.marks) marks[q] = [m.marks[q][0] - c[0], m.marks[q][1] - c[1], m.marks[q][2], m.marks[q][3]].map(v => Math.round(v * k));
     Object.assign(marks, s.px);   /* px: marks set by eye, in pixels of the finished picture */
-    got[s.name] = { name: s.name, kind: 'app', chunkId: 'hour', selector: '#chunk-host iframe.see-frame', screen: (await ev(() => App.info().scr)), textSnippet: m.job, cardText: m.words, chunkHash, contentVersion, px: W + 'x' + H, by: 'opening-shots' };
+    got[s.name] = { name: s.name, kind: 'app', chunkId: s.chunk || 'hour', selector: '#chunk-host iframe.see-frame', screen: (await ev(() => App.info().scr)), textSnippet: m.job, cardText: m.words, chunkHash: hashOf(s.chunk || 'hour'), contentVersion, px: W + 'x' + H, by: 'opening-shots' };
     if (s.marks) got[s.name].marks = marks;
     console.log('  took', s.name, W + 'x' + H, Math.round(png.length / 1024) + 'K');
     for (const q of s.after || []) { await act(q); await z(150); }
@@ -93,6 +93,6 @@ const contentVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'in
   }
   await b.close();
   const miss = want.filter(s => !got[s.name]).map(s => s.name); if (miss.length) { console.log('opening shots: FAILED, never reached ' + miss.join(', ')); process.exit(1); }
-  if (!DUMP) { const m = JSON.parse(fs.readFileSync(MAN, 'utf8')); Object.assign(m.shots, got); fs.writeFileSync(MAN, JSON.stringify(m, null, 1)); }
+  if (!DUMP) { const m = fs.existsSync(MAN) ? JSON.parse(fs.readFileSync(MAN, 'utf8')) : { lesson: ID, shots: {} }; Object.assign(m.shots, got); fs.writeFileSync(MAN, JSON.stringify(m, null, 1)); }
   console.log('opening shots: ' + Object.keys(got).length + ' taken'); process.exit(0);
 })().catch(e => { console.log('opening shots: FAILED ' + e.message); process.exit(1); });

@@ -38,7 +38,7 @@ const WANT = {
   'hour/more/roll.jpg': '6a036616b60516863c607cd83813743e18147e8cedd4ae5510ef077c625a9c8a',
   'hour/more/roofs.jpg': 'cda674a48632ce19b491693f34a49f46a4b70af4f39984feb6326104bec7c878',
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
-  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
+  'hour/shell.js': '16119b4d950e6b34fea799009cf1fdd546338e9fded6e6e9cd0e1edcb197fb97', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': '5df3a2e3d0f8b7f1947ef9d897556e282ac8c91c11fc11e6aa2f89577342c1b5'   // changed on the platform, 27 Dec 2026: the minutes line said "1 minutes" (the design's file was 0424f30731cf98cc876fc50bb4b21853a7f7bef3bf462cb87f9071814dc4591b)
 };

@@ -27,7 +27,21 @@
    "contentVersion": "2027-01-01b",
    "crop": null,
    "chunkHash": "5fb33f9fe507",
-   "px": "1372x1302"
+   "px": "1372x1302",
+   "marks": {
+    "margo": [
+     46,
+     522,
+     1280,
+     446
+    ],
+    "leave": [
+     318,
+     1118,
+     735,
+     110
+    ]
+   }
   },
   "matched": {
    "name": "matched",
@@ -116,7 +130,33 @@
    "contentVersion": "2027-01-01b",
    "crop": null,
    "chunkHash": "f4cbcbe5e52a",
-   "px": "1692x1650"
+   "px": "1692x1650",
+   "marks": {
+    "jobs": [
+     74,
+     198,
+     1544,
+     334
+    ],
+    "code": [
+     74,
+     536,
+     1544,
+     616
+    ],
+    "shape": [
+     74,
+     1214,
+     404,
+     214
+    ],
+    "run": [
+     74,
+     1446,
+     372,
+     126
+    ]
+   }
   },
   "extras": {
    "name": "extras",
@@ -131,6 +171,305 @@
    "crop": null,
    "chunkHash": "842a382e7d3d",
    "px": "1572x1068"
+  },
+  "open-rack": {
+   "name": "open-rack",
+   "kind": "film-frame",
+   "src": "assets/video/j3/j3-l3-a.mp4",
+   "tSeconds": 68,
+   "filmHash": "8f2f527497a3",
+   "crop": [
+    130,
+    235,
+    1010,
+    290
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "a rack of three boxes called playlist, with 0, 1 and 2 under them",
+   "contentVersion": "2027-01-01c",
+   "px": "1010x290",
+   "by": "opening-shots",
+   "marks": {
+    "label": [
+     10,
+     185,
+     150,
+     66
+    ],
+    "boxes": [
+     188,
+     11,
+     648,
+     182
+    ],
+    "nums": [
+     260,
+     231,
+     500,
+     50
+    ]
+   }
+  },
+  "open-top3": {
+   "name": "open-top3",
+   "kind": "film-frame",
+   "src": "assets/video/j3/j3-l3-b.mp4",
+   "tSeconds": 62,
+   "filmHash": "2efd3b5cd2da",
+   "crop": [
+    86,
+    76,
+    1110,
+    400
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "the program that prints Now Playing and three titles",
+   "contentVersion": "2027-01-01c",
+   "px": "1110x400",
+   "by": "opening-shots",
+   "marks": {}
+  },
+  "open-screen": {
+   "name": "open-screen",
+   "kind": "app",
+   "chunkId": "assembly-2",
+   "selector": ".card.parsons-card",
+   "textSnippet": "🎯 Put the lines in order. First make the list. Then add a title. Then take a title out. Then print the list.",
+   "contentAnchor": "🎯 Put the lines in order. First make the list. Then add a title. Then take a title out. Then print the list.",
+   "cardText": "Put the 4 lines in the order that works: 🎯 Put the lines in order. First make the list. Then add a title. Then take a title out. Then print the list. Click a line to move it into Your program. Drag a line to change the order. THE LINES playlist.remove(\"Curtain Up\") playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"] print(playlist) playlist.append(\"The Long Way Round\") YOUR PROGRAM Nothing here yet — drag or click a block across. Move every line into Your program. Then you can click this button. Check my program",
+   "chunkHash": "c5c73f75ceeb",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x896",
+   "by": "opening-shots",
+   "marks": {
+    "help": [
+     1296,
+     217,
+     312,
+     80
+    ],
+    "job": [
+     44,
+     235,
+     1229,
+     44
+    ],
+    "goal": [
+     138,
+     396,
+     1362,
+     74
+    ],
+    "prog": [
+     615,
+     754,
+     872,
+     142
+    ]
+   }
+  },
+  "open-order": {
+   "name": "open-order",
+   "kind": "app",
+   "chunkId": "assembly-2",
+   "selector": ".parsons-cols, .parsons-check",
+   "textSnippet": "playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"]",
+   "contentAnchor": "playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"]",
+   "cardText": "THE LINES playlist.remove(\"Curtain Up\") playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"] print(playlist) playlist.append(\"The Long Way Round\") YOUR PROGRAM Nothing here yet — drag or click a block across. Check my program",
+   "chunkHash": "c5c73f75ceeb",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x862",
+   "by": "opening-shots",
+   "marks": {
+    "tray": [
+     12,
+     12,
+     457,
+     662
+    ],
+    "prog": [
+     497,
+     12,
+     915,
+     662
+    ],
+    "check": [
+     12,
+     745,
+     412,
+     107
+    ]
+   }
+  },
+  "open-run": {
+   "name": "open-run",
+   "kind": "app",
+   "chunkId": "assembly-1",
+   "selector": ".pyw-prog, .pyw-stage",
+   "textSnippet": "Nothing has run yet. Press Run this program when you are ready.",
+   "contentAnchor": "Nothing has run yet. Press Run this program when you are ready.",
+   "cardText": "THE PROGRAM playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"] playlist.append(\"The Long Way Round\") playlist.remove(\"Curtain Up\") print(\"Now Playing - Top 3\") for song in playlist[0:3]: print(song) THE CONSOLE Nothing has run yet. Press Run this program when you are ready.",
+   "chunkHash": "230c72161345",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x920",
+   "by": "opening-shots",
+   "marks": {
+    "shape": [
+     12,
+     491,
+     336,
+     84
+    ],
+    "run": [
+     12,
+     610,
+     389,
+     107
+    ],
+    "console": [
+     12,
+     745,
+     1400,
+     163
+    ]
+   }
+  },
+  "open-gaps": {
+   "name": "open-gaps",
+   "kind": "app",
+   "chunkId": "assembly-3",
+   "selector": ".pyrun-cols",
+   "textSnippet": "Your program has no lines in it yet. Click a line in the list called The lines. That line moves into Your program.",
+   "contentAnchor": "Your program has no lines in it yet. Click a line in the list called The lines. That line moves into Your program.",
+   "cardText": "THE LINES playlist.(\"Curtain Up\") the job that takes one out print(len()) the name of the list playlist[3] = \"The Long Way Round\" playlist.add(\"The Long Way Round\") playlist.append(\"\") a title of your own to add on the end playlist = [\"Opening Night\", \"Curtain Up\", \"Last Bus Home\"] YOUR PROGRAM Your program has no lines in it yet. Click a line in the list called The lines. That line moves into Your program.",
+   "chunkHash": "f31244f6dec4",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x1132",
+   "by": "opening-shots",
+   "marks": {
+    "tray": [
+     12,
+     12,
+     686,
+     1109
+    ],
+    "prog": [
+     726,
+     12,
+     686,
+     1109
+    ]
+   }
+  },
+  "open-round": {
+   "name": "open-round",
+   "kind": "app",
+   "chunkId": "match",
+   "selector": ".duel-strip, .duel-locked-note",
+   "textSnippet": "Pick one, then lock it in. Nothing is shown until you do.",
+   "contentAnchor": "Pick one, then lock it in. Nothing is shown until you do.",
+   "cardText": "1 2 3 4 5 6 Pick one, then lock it in. Nothing is shown until you do.",
+   "chunkHash": "5fb33f9fe507",
+   "contentVersion": "2027-01-01c",
+   "px": "1224x1190",
+   "by": "opening-shots",
+   "marks": {
+    "strip": [
+     12,
+     12,
+     1200,
+     52
+    ],
+    "code": [
+     12,
+     230,
+     1200,
+     163
+    ],
+    "answers": [
+     12,
+     422,
+     1200,
+     564
+    ],
+    "lock": [
+     12,
+     1013,
+     459,
+     107
+    ]
+   }
+  },
+  "open-extras": {
+   "name": "open-extras",
+   "kind": "app",
+   "chunkId": "extras",
+   "selector": ".card.pyrun-hub",
+   "textSnippet": "These jobs are extra and carry no points. Do one, all three, or none.",
+   "contentAnchor": "These jobs are extra and carry no points. Do one, all three, or none.",
+   "cardText": "EXTRA JOBS Three extra things to try These jobs are extra and carry no points. Do one, all three, or none. Job 1 — print only the titles marked Live A taste of next year: the program decides which ones to print. Job 2 — the list in reverse One line puts the whole list back to front. Job 3 — what else can go in a list? This one is an experiment: a list will hold anything you put in it. Leave the extra jobs and carry on with the lesson",
+   "chunkHash": "842a382e7d3d",
+   "contentVersion": "2027-01-01c",
+   "px": "1544x1036",
+   "by": "opening-shots",
+   "marks": {
+    "jobs": [
+     72,
+     325,
+     1400,
+     498
+    ],
+    "finish": [
+     72,
+     889,
+     732,
+     84
+    ]
+   }
+  },
+  "open-film": {
+   "name": "open-film",
+   "kind": "app",
+   "chunkId": "film-a",
+   "selector": ".card.video-card",
+   "textSnippet": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
+   "contentAnchor": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
+   "cardText": "A list is a rack of boxes (the film) Watch on your own computer. There is no sound. The buttons underneath jump to each part. One box, then a rack of them Counting starts at 0 How many things are in the list? Adding one on the end Done watching",
+   "chunkHash": "b11496dd4b0f",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1404",
+   "by": "opening-shots",
+   "marks": {
+    "done": [
+     69,
+     1242,
+     335,
+     102
+    ]
+   }
+  },
+  "open-film2": {
+   "name": "open-film2",
+   "kind": "app",
+   "chunkId": "film-b",
+   "selector": ".card.video-card",
+   "textSnippet": "This is the second film. It has no sound. Its last part explains round 6.",
+   "contentAnchor": "This is the second film. It has no sound. Its last part explains round 6.",
+   "cardText": "Taking things out, and putting them in order (the film) This is the second film. It has no sound. Its last part explains round 6. Taking one out Taking just the first three Putting the titles in order, and the trap that catches people Done watching",
+   "chunkHash": "18eec4116966",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1404",
+   "by": "opening-shots",
+   "marks": {
+    "done": [
+     69,
+     1242,
+     335,
+     102
+    ]
+   }
   }
  }
 }

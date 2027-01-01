@@ -17,7 +17,8 @@ const CFG = fs.existsSync(path.join(__dirname, 'opening-shots', LESSON + '.js'))
 function filmFrame(FILM) {
   const src = path.join(__dirname, '../../platform', FILM.src), out = path.join(DIR, 'shot-' + FILM.name + '.png'), [x, y, w, h] = FILM.crop, marks = {};
   for (const k in FILM.marks || {}) { const m = FILM.marks[k]; marks[k] = [m[0] - x, m[1] - y, m[2], m[3]]; }
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(FILM.t), '-i', src, '-frames:v', '1', '-vf', 'crop=' + [w, h, x, y].join(':'), out]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', ...(FILM.t ? ['-ss', String(FILM.t)] : []), '-i', src,   /* t: 0 = a still photograph */
+    '-frames:v', '1', '-vf', 'crop=' + [w, h, x, y].join(':'), out]);
   return { name: FILM.name, kind: 'film-frame', src: FILM.src, tSeconds: FILM.t, filmHash: require('crypto').createHash('md5').update(fs.readFileSync(src)).digest('hex').slice(0, 12), crop: FILM.crop, ring: null, inset: null,
     says: FILM.says || 'a moment from the film', contentVersion: T.CONTENT_VERSION, px: w + 'x' + h, by: 'opening-shots', marks };
 }
@@ -28,7 +29,7 @@ const want = SHOTS.filter(s => !ONLY || ONLY.split(',').includes(s.name)), got =
   const page = await T.pupil(ctx, 'anya', LESSON, true);
   if (want.some(s => s.crowd)) for (const who of CFG.crowd) await T.stagePressNight(ctx, page, LESSON, who);
   const act = q => page.evaluate(q => {
-    const e = [...document.querySelectorAll('.chunk-host ' + q[1].replace(/^\.chunk-host /, ''))].find(x => x.offsetParent !== null); if (!e) throw new Error('nothing to ' + q[0] + ': ' + q[1]);
+    const e = [...document.querySelectorAll('.chunk-host ' + q[1].replace(/^\.chunk-host /, ''))].find(x => x.offsetParent !== null && (q[0] !== 'click' || !q[2] || x.innerText.trim() === q[2])); if (!e) throw new Error('nothing to ' + q[0] + ': ' + q.slice(1).join(' '));
     if (q[0] === 'click') e.click(); if (q[0] === 'open' && !e.closest('.open')) e.click();
     if (q[0] === 'wait') return;
     if (q[0] === 'type') { e.value = q[2]; e.dispatchEvent(new Event('input', { bubbles: true })); }

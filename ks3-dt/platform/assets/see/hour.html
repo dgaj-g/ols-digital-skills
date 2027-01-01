@@ -249,7 +249,8 @@ var saveT = null;
 function sendSave() { saveT = null; if (!FRAMED) return; var p = pack(); lastPack = JSON.stringify(p).length; post('save', { save: p }); }
 function save() { st.rev = (st.rev || 0) + 1; st.ink = strokes.length ? take() : null; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} if (FRAMED && !saveT) saveT = setTimeout(sendSave, 1500); }
 document.addEventListener('visibilitychange', function () { if (document.hidden && saveT) { clearTimeout(saveT); sendSave(); } });
-function elapsedMin() { return (Date.now() - st.t0) * SPEED / 60000; }
+/* 1 Jan 2027: the warm-up and the teacher's opening slides have used about 10 minutes before this clock starts */
+function elapsedMin() { return 10 + (Date.now() - st.t0) * SPEED / 60000; }
 
 var pad = document.getElementById('pad'), ctx = pad.getContext('2d');
 var strokes = [], cur = null, CUR = {}, PV = [], memo = new WeakMap(), play = 0, helpOpen = false, sp = null, ghost = null, demoOn = 0, demoTok = 0, demoRuns = 0, idleAt = Date.now(), nudge = 0;

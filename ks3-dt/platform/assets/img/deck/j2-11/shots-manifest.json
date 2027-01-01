@@ -60,6 +60,365 @@
    "chunkHash": "bfe48a0e062c",
    "contentVersion": "2026-12-30g",
    "px": "2049x941"
+  },
+  "open-sign": {
+   "name": "open-sign",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "sign",
+   "textSnippet": "Drag the size until the giant can read the sign.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Pause Gert’s Hotel Drag the size until the giant can read the sign. giant Stuck? Show me Gert’s Hotel Come in That giant went to the witch Try again",
+   "chunkHash": "68225a45fffa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "sign": [
+     518,
+     332,
+     176,
+     58
+    ],
+    "inn": [
+     930,
+     410,
+     324,
+     308
+    ]
+   }
+  },
+  "open-witch": {
+   "name": "open-witch",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "sign",
+   "textSnippet": "The witch is back for your letters! If she flies over the sign, make it grow. If she sits on it, shrink it.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Pause Gert’s Hotel The witch is back for your letters! If she flies over the sign, make it grow. If she sits on it, shrink it. grow shrink Stuck? Show me Gert Come in She ate your sign Paint a new one",
+   "chunkHash": "68225a45fffa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "help": [
+     1380,
+     56,
+     258,
+     60
+    ],
+    "panel": [
+     1218,
+     126,
+     420,
+     224
+    ]
+   }
+  },
+  "open-sky": {
+   "name": "open-sky",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "dark",
+   "textSnippet": "Change the colour of the sky. Each colour brings a different visitor. There are 10. Read Gert’s clues and meet at least 7.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 51 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 51 Pause Secret skies Change the colour of the sky. Each colour brings a different visitor. There are 10. Read Gert’s clues and meet at least 7. colour of the sky Stuck? Show me Gert’s Hotel Come in the sky",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-hide": {
+   "name": "open-hide",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "dark",
+   "textSnippet": "The witch wants your sign. Hide it! Make the letters the same colour as the sky.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 49 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 49 Pause Hide the sign The witch wants your sign. Hide it! Make the letters the same colour as the sky. Hide it! Stuck? Show me Gert’s Hotel Come in",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panel": [
+     1220,
+     156,
+     420,
+     306
+    ]
+   }
+  },
+  "open-cat": {
+   "name": "open-cat",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "cat",
+   "textSnippet": "The cat only sleeps in round things. Click a room and round its corners.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 48 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 48 Pause No corners The cat only sleeps in round things. Click a room and round its corners. round Stuck? Show me Gert’s Hotel Come in the rooms",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "sign": [
+     412,
+     314,
+     390,
+     86
+    ],
+    "rooms": [
+     404,
+     488,
+     452,
+     126
+    ],
+    "door": [
+     540,
+     616,
+     132,
+     104
+    ]
+   }
+  },
+  "open-roll": {
+   "name": "open-roll",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "cat",
+   "textSnippet": "Round corners make the hotel roll. Square corners stop it. Stop beside each guest, and stay out of the sea!",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 47 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 47 Pause The runaway hotel Round corners make the hotel roll. Square corners stop it. Stop beside each guest, and stay out of the sea! Round Square Stuck? Show me You rolled past a guest! Go back",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panel": [
+     1220,
+     160,
+     420,
+     206
+    ]
+   }
+  },
+  "open-bears": {
+   "name": "open-bears",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "bears",
+   "textSnippet": "Bears are falling off a beanstalk! Make the gap between the rooms as wide as each bear, to catch it.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 46 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 46 Pause Just right Bears are falling off a beanstalk! Make the gap between the rooms as wide as each bear, to catch it. gap Stuck? Show me Too many mistakes Catch them again",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panel": [
+     1212,
+     154,
+     426,
+     206
+    ]
+   }
+  },
+  "open-words": {
+   "name": "open-words",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "button",
+   "textSnippet": "Guests do exactly what the button says. Type an action, like Dance. Find 6 actions that work!",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 45 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 45 Pause The door Guests do exactly what the button says. Type an action, like Dance. Find 6 actions that work! exactly Stuck? Show me Gert’s Hotel Go away the door",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-door": {
+   "name": "open-door",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "button",
+   "textSnippet": "Type Come in for a guest. Type an action, like Dance, to trick the witch. Each trick works once. Be ready before they reach the door.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 43 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 43 Pause Type Come in for a guest. Type an action, like Dance, to trick the witch. Each trick works once. Be ready before they reach the door. Come in action witch once Stuck? Show me Gert’s Hotel Come in She is in the kitchen Try again",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panel": [
+     1214,
+     164,
+     420,
+     146
+    ]
+   }
+  },
+  "open-sneak": {
+   "name": "open-sneak",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "sneak",
+   "textSnippet": "Make a big change so a guest leaves her. Each change works once. Press Undo before she turns round!",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 42 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 42 Pause Make a big change so a guest leaves her. Each change works once. Press Undo before she turns round! big Undo Stuck? Show me Gingerbread Inn Come in the sign the sky the rooms the hotel the door",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panel": [
+     1214,
+     162,
+     420,
+     130
+    ]
+   }
+  },
+  "open-race": {
+   "name": "open-race",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "race",
+   "textSnippet": "A coach full of guests! Give each one what they ask for before the bar under them runs out.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 41 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 41 Pause The Gingerbread Inn A coach full of guests! Give each one what they ask for before the bar under them runs out. coach Stuck? Show me Gert’s Hotel Come in the sign the sky the rooms the hotel",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-code": {
+   "name": "open-code",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "race",
+   "textSnippet": "These guests ask in web code! Click a part of the page to see which words it uses.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 39 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 39 Pause The Gingerbread Inn These guests ask in web code! Click a part of the page to see which words it uses. web code Stuck? Show me Gert’s Hotel Come in",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panel": [
+     1214,
+     164,
+     424,
+     306
+    ]
+   }
+  },
+  "open-page": {
+   "name": "open-page",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "mine",
+   "textSnippet": "Make the page. Give the witch the five things. The rest is up to you.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 38 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 38 Pause Your own page Make the page. Give the witch the five things. The rest is up to you. up to you Stuck? Show me My page Door The witch wants the sign the sky the rooms the hotel the door",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panel": [
+     1214,
+     166,
+     420,
+     128
+    ]
+   }
+  },
+  "open-night": {
+   "name": "open-night",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "mine",
+   "textSnippet": "Opening night. Everybody reacts to your page.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 35 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 35 Pause Your own page Opening night. Everybody reacts to your page. your Stuck? Show me The Swamp Spa Dance Finish Change it. Get more than 4 guests",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-pick": {
+   "name": "open-pick",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "own",
+   "textSnippet": "Who is it for? Pick three. They will bring their friends.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 33 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 33 Pause Your own place Who is it for? Pick three. They will bring their friends. three Stuck? Show me Moonlight Cafe Come in The giant I like huge letters. The giant huge The quiet giant I like small letters. The quiet giant small Princess Pearl I like a bright sky. Princess Pearl bright The owl I like a dark sky. The owl dark The cat I like round rooms. The cat round The tidy giant I like square corners. The tidy giant square The bear I need wide gaps. The bear wide Cinders I like rooms close together. Cinders close",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "card": [
+     1156,
+     212,
+     328,
+     168
+    ]
+   }
+  },
+  "open-place": {
+   "name": "open-place",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "own",
+   "textSnippet": "Make it look like your place. Change at least three things and keep your three happy. Then Open my doors appears.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 32 Pause Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 32 Pause Your own place Make it look like your place. Change at least three things and keep your three happy. Then Open my doors appears. your Open my doors Stuck? Show me Moonlight Cafe Come in Your three want huge bright round Fraunces Aa Aa Aa Aa Aa Aa",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panel": [
+     1214,
+     164,
+     424,
+     416
+    ]
+   }
+  },
+  "open-more": {
+   "name": "open-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Pick what to play next.",
+   "cardText": "Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 31 Pause Go to the end questions Gert’s Hotel The sign The dark The cat The bears The door The race Sorry A page Smashed Your place More to try End questions Minutes of the lesson left: 31 Pause Go to the end questions Your job now: Pick what to play next. Stuck? Show me Your job now: Pick what to play next. Stuck? Show me Your place is open! What will you do next? The magic mirror Not played yet Make your page match the one in the mirror. Not played yet Rush hour Not played yet Everybody at once, and they ask in web code. Not played yet Smack the witch Not played yet She is after your sign again. Bonk her with it. Not played yet Boo! Not played yet Hide the sign in the sky. Then scare her. Not played yet Every trick Not played yet The door knows 14 tricks. Can you find them all? Not played yet Somewhere new Not played yet Open another place, with a new look and new guests. Not played yet",
+   "chunkHash": "bfe48a0e062c",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x755",
+   "by": "opening-shots-game",
+   "marks": {
+    "end": [
+     1372,
+     2,
+     264,
+     44
+    ],
+    "tile": [
+     1056,
+     210,
+     446,
+     268
+    ]
+   }
   }
  }
 }

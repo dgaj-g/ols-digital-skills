@@ -73,7 +73,9 @@ function inn(x){$('#inn')&&$('#inn').remove();const e=document.createElement('di
 function fx(t,x,y,c,ms=900){const e=document.createElement('div');e.className='fx';e.textContent=t;e.style.cssText=`left:${x}px;bottom:${y}px;color:${c};transform:translateX(-50%)`;$('#world').append(e);e.animate([{translate:'0 0',opacity:1},{translate:'0 -30px',opacity:1,offset:.65},{translate:'0 -46px',opacity:0}],{duration:ms,easing:'ease-out'});setTimeout(()=>e.remove(),ms)}
 function shake(e){e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
 /* words and boxes round the edge */
-const job=t=>{$('#job').innerHTML=t},ttl=t=>{$('#ttl').textContent=t},score=(h,w)=>{$('#end').innerHTML=h===null?'':`<i>${window.US?'Your guests':'Hotel guests'} ${h}</i>`+(w===undefined?'':`<i>Witch’s guests ${w}</i>`)};
+/* the job line always fits its bar: first smaller letters, then without the part's name (the row of names shows it too) */
+let fitKey='';const fitJob=()=>{const j=$('#job'),T=$('#top'),key=()=>j.textContent+'|'+j.offsetWidth;if(key()===fitKey)return;const down=(from,to)=>{for(let n=from;n>=to;n--){j.style.fontSize=n+'px';if(j.offsetHeight<=45)return 1;}return 0;};T.classList.remove('tight');if(!down(18,15)){T.classList.add('tight');down(18,12);}fitKey=key();};new ResizeObserver(fitJob).observe($('#job'));addEventListener('load',()=>{fitKey='';fitJob();});if(document.fonts)document.fonts.ready.then(()=>{fitKey='';fitJob();});
+const job=t=>{$('#job').innerHTML=t;fitJob();},ttl=t=>{$('#ttl').textContent=t},score=(h,w)=>{$('#end').innerHTML=h===null?'':`<i>${window.US?'Your guests':'Hotel guests'} ${h}</i>`+(w===undefined?'':`<i>Witch’s guests ${w}</i>`)};
 const go=t=>new Promise(r=>{const b=$('#go');b.innerHTML=`<i>${t}</i> <b>Go on</b>`;b.hidden=false;b.onclick=()=>{b.hidden=true;snd('set');r()}});
 /* every card here is a loss: the next go is a little slower, up to four times */
 let EASE=1;

@@ -10,7 +10,7 @@ const WANT = {
   'hour/lesson.css': '5592aa2cf2a9e0c6e5c2dd25782856ecb46158c330d2c108039ed012cb2d8e8d',
   'hour/lesson.js': '8e751ebc5515bad2eaededbb46ddb28b2b90ef437e34f414ca37fe9048829a56',
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
-  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
+  'hour/shell.js': '16119b4d950e6b34fea799009cf1fdd546338e9fded6e6e9cd0e1edcb197fb97', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': 'd24cde7a8d04c38870c080f1668c8f8f9f646646cab14a7f2261c01744d4e0a9' /* 28 Dec 2026 (before: fb2083b5): one 'I can' line made plainer, two readers. Earlier: 28 Dec 2026 (before: 8af8fdc7): the line about the minutes left also reads right for 1 */
 };

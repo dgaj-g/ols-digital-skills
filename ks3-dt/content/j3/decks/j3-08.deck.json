@@ -26,31 +26,206 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "The Intern",
-     "sub": "Today you use AI to help you write code, and learn where it cannot be trusted.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a café till the Intern wrote, and one button: Ship it. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "Today you check code that an AI helper wrote, before anybody uses it.",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about eight minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: many people now ask an AI to write things for them. That includes computer code. Today you are the person who checks that code. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: AI writes code fast. You check it.",
-     "bullets": [
-      "AI code can look right, sound sure and still be wrong.",
-      "A test is the way to find out.",
-      "You decide what ships."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "What is an AI helper?",
+         "A program that writes for you when you ask it. It can write a letter, a poem or **code**."
+        ],
+        [
+         "What is the problem?",
+         "It can sound very sure and still be **wrong**."
+        ],
+        [
+         "What is a test?",
+         "You run the code and see if it gives the **right answer**."
+        ],
+        [
+         "Why learn this?",
+         "Code runs shops, games and hospitals. Somebody must check it before people use it."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has clicked Ship it and seen the customer complain.\n\nSAY: read the three lines aloud. Do not explain them now. The four parts teach them one at a time."
+     "notes": "SAY: read each question aloud. Ask for a guess before you read the answer.\n\nASK: who has used an AI helper? Was anything it told you wrong? Take two or three answers.\n\nTHEN SAY: the key word today is test. A test is how you find out if code is right. You do not have to guess, and you do not have to believe what the AI says about it."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Two minutes on screen, then five warm-up questions.",
-      "Work through four parts in order.",
-      "Then try more activities, in any order.",
-      "Last, answer five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: you work with the Intern",
+     "sub": "An intern is somebody new at work, who is still learning. Here, the Intern is an AI.",
+     "show": [
+      {
+       "beside": "open-hook",
+       "share": 0.58,
+       "with": [
+        [
+         "The job",
+         "This is what the code must do. First, it must add up prices for a café."
+        ],
+        [
+         "The Intern",
+         "This is the message from the AI. It tells you how the work went."
+        ],
+        [
+         "The Intern’s code",
+         "This is what it wrote. It has only two lines."
+        ],
+        [
+         "Ship it",
+         "To **ship** code is to put it to use. The café will use this code.",
+         "ship"
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: nothing in the four parts can be failed. If a test fails or an answer is wrong, the screen says so and you try again. The last part's clock is part of the story: it never stops you. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: point to the job, then the message, then the code. Read each box aloud.\n\nASK: what does it mean to ship code? The answer is to put it to use, so that real people depend on it.\n\nASK: the Intern says \"Tested and working\". Would you use the code straight away? Take a few answers. Do not say who is right.\n\nTHEN SAY: this is the first screen of your lesson. You will find out what happens when the café uses this code."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "How to read the code today",
+     "sub": "This piece of code works out how old you will be next year.",
+     "show": [
+      {
+       "label": 330,
+       "rows": [
+        [
+         "def next_age(age):",
+         "**def** makes a new command. Its name is **next_age**. It needs one thing: your age."
+        ],
+        [
+         "return age + 1",
+         "**return** sends the answer out. Here the answer is your age and one more."
+        ],
+        [
+         "next_age(13)",
+         "This runs the command with the number **13**. The answer that comes out is **14**."
+        ]
+       ]
+      },
+      {
+       "bar": "A test: next_age(13) should give 14. Does it?"
+      }
+     ],
+     "notes": "SAY: every piece of code today looks like this. The first line gives the command its name. The last line sends out the answer. The word return is the new one.\n\nASK: what does next_age(12) give? The answer is 13.\n\nASK: you want to test this code with the number 30. What should it give? The answer is 31. You worked that out first, before you ran anything. That is how every test works.\n\nWATCH OUT FOR: pupils who think return prints something. It does not. It only sends the answer out of the command."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "show": [
+      {
+       "beside": "open-screen",
+       "share": 0.6,
+       "with": [
+        [
+         "Pause",
+         "This stops the lesson clock. Click **Carry on** to go back.",
+         "pause"
+        ],
+        [
+         "Stuck? Show me",
+         "This button tells you how to do the job you are on.",
+         "help"
+        ],
+        [
+         "Test cards",
+         "Each card is one test. It says what the code **should** give.",
+         "cards"
+        ],
+        [
+         "Run the tests",
+         "Click this to see what the code **does** give.",
+         "run"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: first find the line near the top that says \"Your job now\". It tells you what to do on every screen, and it changes. Then point to each thing in the boxes and read its box aloud.\n\nASK: what should you read first on every screen? The answer is the line that starts with \"Your job now\".\n\nASK: who works out the right answer, you or the code? The answer is you. The test card says the right answer, and then you see if the code agrees."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 280,
+       "rows": [
+        [
+         "1. Start",
+         "Ship the café code. Then answer five questions."
+        ],
+        [
+         "2. Test it",
+         "Test the café code and mend it."
+        ],
+        [
+         "3. The inbox",
+         "Test four more pieces of code."
+        ],
+        [
+         "4. Your own test",
+         "Choose the numbers for a test yourself."
+        ],
+        [
+         "5. Your call",
+         "Check three jobs in one working day."
+        ],
+        [
+         "6. More to try",
+         "Choose from ten extra activities."
+        ],
+        [
+         "7. End questions",
+         "Answer five questions about today."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read the seven steps aloud. The five questions in step 1 are about lessons you have already done. They are not about today.\n\nTHEN SAY: you work at your own speed. I will stop you for a minute or two at each part, to show you what is coming."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 330,
+       "rows": [
+        [
+         "You do not know what to do.",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "You do not understand the code.",
+         "Read **The job** first. Then read only the line with **return**."
+        ],
+        [
+         "A test failed.",
+         "That is not your mistake. The **code** is wrong, and your test found it."
+        ],
+        [
+         "You typed a line and broke it.",
+         "Change one thing and run it again. Some screens can **put the Intern’s code back**."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Click **Pause** at the top right. Click **Carry on** to go back."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nALSO SAY: look at the third one. In this lesson, a failed test is good news. It means that you caught the problem before a customer did.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,50 +234,255 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Test it",
-     "bullets": [
-      "A test calls the code with values where you already know the answer.",
-      "total(2, 5) should give 7.",
-      "If the code gives something else, the test fails."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Test it: what a failed test tells you",
+     "sub": "A failed test card gives you three clues about the café code.",
+     "show": [
+      {
+       "labels": "open-card",
+       "up": [
+        [
+         "The numbers",
+         "The two prices we put in",
+         "call",
+         0.3
+        ],
+        [
+         "Failed",
+         "What the code really gave",
+         "got",
+         0.3
+        ]
+       ],
+       "down": [
+        [
+         "Should give",
+         "The right answer",
+         "want",
+         0.3
+        ]
+       ]
+      },
+      {
+       "bar": "Click the line that is wrong. Type it again. Then run the tests again."
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are done and pupils are running three tests on the café till.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: you know the right answer before you run the code. The test shows whether the code agrees."
+     "notes": "WHEN: when the first few pupils finish the five warm-up questions. This takes two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: this is one test card from the café code, close up. Read the three labels aloud.\n\nASK: a juice is £2 and a pizza is £5. What should the till charge? The answer is £7. What did it charge? The answer is £10.\n\nASK: what could somebody do with 2 and 5 to get 10? Let pupils think about it. They will find the line on their own screen.\n\nDO: point to the words at the bottom. Read the three steps aloud. Then tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The inbox",
-     "bullets": [
-      "AI code can turn out four ways.",
-      "A red line: it made something up.",
-      "Every test fails: it did the wrong job.",
-      "Some tests fail: one small slip.",
-      "Every test passes."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The inbox: test four more jobs",
+     "sub": "Each job that comes back from the Intern is called a ticket.",
+     "show": [
+      {
+       "beside": "open-inbox",
+       "share": 0.56,
+       "with": [
+        [
+         "1. Click a ticket",
+         "It opens. You see the job, the code and the test cards.",
+         "one"
+        ],
+        [
+         "2. Click Run the tests",
+         "Look at every card. Which passed? Which failed?"
+        ],
+        [
+         "3. Click what you saw",
+         "There are four choices. Then go **Back to the inbox**."
+        ],
+        [
+         "4. Click Check all four",
+         "It works when you have opened every ticket."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Test it are testing four pieces of code from the Intern.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: run the tests on each piece and record what you saw. Not every piece is broken."
+     "notes": "WHEN: when the first few pupils finish Test it. This slide and the next one take two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: you do not mend the code in this part. You only test it and record what you saw.\n\nASK: do you have to do the tickets in order? The answer is no. You can open any one first.\n\nALSO SAY: after you check all four, a ticket may be marked \"Look again\". Open it, run the tests again and read the cards slowly."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Your own test",
-     "bullets": [
-      "One passing test proves very little.",
-      "total(2, 2) gives 4 whether the code adds or multiplies.",
-      "Test with values the AI did not try."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The inbox: what did you see?",
+     "sub": "You choose one of these four after you run the tests on a ticket.",
+     "show": [
+      {
+       "label": 400,
+       "rows": [
+        [
+         "A red error line",
+         "Python stopped. It could not run the code at all."
+        ],
+        [
+         "It runs. Every test fails.",
+         "The code works, but it does a **different job**."
+        ],
+        [
+         "Some tests pass. Some fail.",
+         "The code is right only **some of the time**."
+        ],
+        [
+         "Every test passes.",
+         "These tests found nothing wrong."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished The inbox are writing a test of their own.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: the Intern ran one test and it passed. Choose a value that would catch it out."
+     "notes": "SAY: imagine that you ask four people to bring you a cup of tea. The first does not understand you and brings nothing. The second brings you coffee. The third brings tea, but only on some days. The fourth brings tea every time.\n\nASK: which person is like \"It runs. Every test fails\"? The answer is the second. Something came, but it was the wrong thing.\n\nWATCH OUT FOR: pupils who click a result after they look at only one card. They must look at every card on the ticket.\n\nDO: tell pupils to click Carry on.\n\nDo not say which ticket has which result."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Your call",
-     "bullets": [
-      "Test first.",
-      "Then ship it, mend it or send it back.",
-      "Shipping broken code costs the most."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Your own test: why is one test not enough?",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "Think of a stopped clock",
+         "Its hands always say **3 o’clock**. It is broken."
+        ],
+        [
+         "Test it at 3 o’clock",
+         "The clock is right! It **passes** your test."
+        ],
+        [
+         "Test it at 4 o’clock",
+         "The clock is wrong. Now you know that it is broken."
+        ]
+       ]
+      },
+      {
+       "bar": "Broken code can pass one test by luck. So try a different test."
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Your own test are running a working day of three tickets.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: every choice costs time on the clock. The clock is part of the story: it never stops you, and you can try the day again."
+     "notes": "WHEN: when the first few pupils finish The inbox. This slide and the next two take about three minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: if your room has a clock on the wall, point to it. Ask what would happen if it stopped now.\n\nASK: I look at a stopped clock at exactly 3 o'clock. It says 3 o'clock. Is the clock working? The answer is no. I was lucky with the time I chose.\n\nTHEN SAY: in the next part, the Intern did only one test, and it passed. Your job is to choose a better test."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Your own test: choose a number",
+     "sub": "The Intern tested its code once. You choose the next test.",
+     "show": [
+      {
+       "beside": "open-own",
+       "share": 0.6,
+       "with": [
+        [
+         "The Intern’s own test",
+         "It is at the bottom left. It passed."
+        ],
+        [
+         "1. Number to double",
+         "Type any whole number in the first empty box."
+        ],
+        [
+         "2. What it should give",
+         "Work out the answer **yourself**. Type it in the second box."
+        ],
+        [
+         "3. Run my test",
+         "Did your test pass? Then try a **different** number."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: the job is to double a number. To double a number is to add it to itself. Point to the two white boxes.\n\nASK: if you type 10 in the first box, what do you type in the second? The answer is 20.\n\nSAY: you are trying to catch the code out. If your test passes, you have not caught it yet. Try another number.\n\nDo not say which numbers catch it."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Your own test: now use a list",
+     "sub": "The next code should give you the last song on a list.",
+     "show": [
+      {
+       "beside": "open-list",
+       "share": 0.58,
+       "with": [
+        [
+         "1. How many songs?",
+         "Choose how long your list is. Your list then appears.",
+         "size"
+        ],
+        [
+         "2. Which song?",
+         "Click the song that is **last** on your list."
+        ],
+        [
+         "3. Run my test",
+         "Did it pass? Choose a list with a different length."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: a list in Python is inside square brackets. Each song has speech marks around it. Point to the Intern's own test at the bottom left. Its list has three songs: Sky, Run and Home.\n\nASK: what is the last song on that list? The answer is Home. Your own list will have other songs.\n\nDO: tell pupils to click Carry on.\n\nDo not say which length catches the code out."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Your call: one working day",
+     "sub": "You check three tickets. The day starts at 9:00. Every choice uses up time.",
+     "show": [
+      {
+       "beside": "open-day",
+       "share": 0.58,
+       "with": [
+        [
+         "Time now",
+         "It is at the top left. It moves only when you choose something."
+        ],
+        [
+         "Run · 5 minutes",
+         "Run one test card. Each card costs 5 minutes."
+        ],
+        [
+         "Ship it",
+         "You trust the code. Put it to use.",
+         "ship"
+        ],
+        [
+         "Mend it or send it back",
+         "Type a line again yourself, or ask the Intern to do it.",
+         "back"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils finish Your own test. This slide and the next one take two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: this is the last of the four parts. You are in charge of the whole day. Point to the time, then to each button.\n\nASK: is this a real clock? The answer is no. It moves only when you click something, so you can take your time to think.\n\nSAY: your aim is to ship all three tickets, with no complaints, as early as you can."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Your call: what does each choice cost?",
+     "show": [
+      {
+       "label": 360,
+       "rows": [
+        [
+         "Run one test card",
+         "**5 minutes**"
+        ],
+        [
+         "Mend a line yourself",
+         "**20 minutes**"
+        ],
+        [
+         "Send it back to the Intern",
+         "**30 minutes**, and you must test the new code too"
+        ],
+        [
+         "Ship code that is wrong",
+         "**2 hours**, because people complain and you put it right"
+        ]
+       ]
+      },
+      {
+       "bar": "You can try the day again to finish earlier."
+      }
+     ],
+     "notes": "SAY: read the four costs aloud.\n\nASK: to run all three test cards takes 15 minutes. To ship broken code costs 2 hours. Which is the better deal? The answer is to run the tests.\n\nASK: when should you mend a line yourself, and when should you send it back? Look for: mend it if you can see what is wrong. Send it back if you cannot.\n\nDO: tell pupils to click Carry on.\n\nDo not say which tickets are right and which are wrong."
     }
    ]
   },
@@ -111,17 +491,33 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "More to try",
-     "bullets": [
-      "Quick review · Mend it · Made up or real?",
-      "Ask it better · Break it · What will it print?",
-      "Beat the Intern · It sounds sure",
-      "Keep it out · Find the line",
-      "Choose any, in any order. You can go to the end questions at any time."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "After the working day: what can you do next?",
+     "sub": "There are ten more activities. Choose any of them, in any order.",
+     "show": [
+      {
+       "beside": "open-menu",
+       "share": 0.6,
+       "with": [
+        [
+         "Go to the end questions",
+         "Click this when your teacher tells you, or when you have tried enough.",
+         "end"
+        ],
+        [
+         "Choose an activity",
+         "Read what each one is. Then click its box to open it.",
+         "tile"
+        ],
+        [
+         "Not sure which one?",
+         "Start with **Quick review**. Then try **Made up or real?**"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the fastest pupils have finished Your call. Leave this slide up while the rest of the class finishes the four parts.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nTHE TEN: Quick review: Does the code do the job? Judge fast for 90 seconds. Mend it: Three broken lines. Type each one right. Made up or real?: Eight list tools. The Intern invented four of them. Ask it better: Choose the request that gets better code. Break it: Find three numbers that make the code fail. What will it print?: Read the code. Say what appears. Beat the Intern: Write the line yourself. The tests judge you. It sounds sure: Guess from its message. Then run the tests. Keep it out: What should never be pasted into an AI tool? Find the line: Longer code. Click the one line that is wrong."
+     "notes": "WHEN: when the first few pupils finish Your call. This takes one minute. Leave the slide up until the end questions.\n\nSAY: if you finish the four parts, you come to this screen. You choose what to do next.\n\nALSO SAY: nobody has to do all ten. Everything you do is saved.\n\nTHE TEN: Quick review, Mend it, Made up or real?, Ask it better, Break it, What will it print?, Beat the Intern, It sounds sure, Keep it out and Find the line."
     }
    ]
   },
@@ -133,13 +529,13 @@
      "kind": "closer",
      "bg": "closer",
      "heading": "Before the bell",
-     "sub": "See you in a fortnight.",
+     "sub": "",
      "bullets": [
-      "Click Go to the end questions now. It is at the top of every screen.",
+      "Click **Go to the end questions**. It is at the top right of the screen.",
       "Answer the five questions. Then say how it went and if you enjoyed it.",
       "Everything you did is saved."
      ],
-     "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: when the end questions are done, ask one pupil where they might use AI to help with code. Ask another what they will do before they trust what it writes."
+     "notes": "WHEN: about six minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of an activity. Your work is saved.\n\nALSO SAY: after the five questions, there are three short questions about choosing your GCSE subjects. There is no right or wrong answer to those.\n\nTHEN: when the class has finished, ask one pupil what a test is. Look for: you run the code and see if it gives the right answer. Ask another pupil what they will do the next time an AI writes something for them. Look for: check it before I use it."
     }
    ]
   }

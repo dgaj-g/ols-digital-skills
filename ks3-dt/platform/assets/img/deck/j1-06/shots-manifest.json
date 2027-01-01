@@ -1,4 +1,171 @@
 {
  "lesson": "j1-06",
- "shots": {}
+ "shots": {
+  "open-patient": {
+   "name": "open-patient",
+   "kind": "app",
+   "chunkId": "c1",
+   "selector": "#doorface, #doorname, #doorright, #together, #beginbtn",
+   "textSnippet": "Bernadette With your partner · You are Dr Marmalade There are seven parts inside her. Take each one out and find its job. Dr Custard is your partner, at another PC in this room. Begin the operation Yo",
+   "cardText": "Bernadette With your partner · You are Dr Marmalade There are seven parts inside her. Take each one out and find its job. Dr Custard is your partner, at another PC in this room. Begin the operation Your job now: Read the card, then press Begin the operation. Stuck? Show me",
+   "chunkHash": "f02ec22db8f9",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x484",
+   "by": "opening-shots-l6",
+   "marks": {
+    "face": [
+     36,
+     36,
+     424,
+     331
+    ],
+    "partner": [
+     489,
+     166,
+     1115,
+     66
+    ],
+    "begin": [
+     489,
+     255,
+     333,
+     72
+    ]
+   }
+  },
+  "open-table": {
+   "name": "open-table",
+   "kind": "app",
+   "chunkId": "c2",
+   "selector": "#top, #main, #bar",
+   "textSnippet": "1 Meet the patient 2 The operation 3 Chart complete You are Dr Marmalade. Dr Custard works with you. Bernadette Go on then. I am wide awake. I want to watch. Inside Bernadette. Bernadette’s chart Whic",
+   "cardText": "1 Meet the patient 2 The operation 3 Chart complete You are Dr Marmalade. Dr Custard works with you. Bernadette Go on then. I am wide awake. I want to watch. Inside Bernadette. Bernadette’s chart Which part does which job? The answers go here. 1 Not found yet. 2 Not found yet. 3 Not found yet. 4 Not found yet. 5 Not found yet. 6 Not found yet. 7 Not found yet. 0 of 7 jobs on the chart Your job now: Click a part to take it out. Dr Custard is looking at Bernadette. Stuck? Show me",
+   "chunkHash": "9c37b51cc853",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x834",
+   "by": "opening-shots-l6",
+   "marks": {
+    "says": [
+     289,
+     185,
+     648,
+     82
+    ],
+    "parts": [
+     19,
+     338,
+     917,
+     391
+    ],
+    "chart": [
+     956,
+     128,
+     664,
+     586
+    ],
+    "job": [
+     22,
+     773,
+     506,
+     35
+    ],
+    "partner": [
+     1037,
+     779,
+     309,
+     23
+    ]
+   }
+  },
+  "open-question": {
+   "name": "open-question",
+   "kind": "app",
+   "chunkId": "c3",
+   "selector": "#top, #main",
+   "textSnippet": "Round 1 of 4 · Ward round · Question 1 of 6 · Against Dr Custard You are Dr Marmalade Leave the contest 0 The library computer says: All my files are gone. I cannot find a single one. memory graphics ",
+   "cardText": "Round 1 of 4 · Ward round · Question 1 of 6 · Against Dr Custard You are Dr Marmalade Leave the contest 0 The library computer says: All my files are gone. I cannot find a single one. memory graphics card processor power supply mother­board fan storage drive Points so far A Dr Marmalade (you) 0 B Dr Custard 0 right not right answered, but the answer is hidden for now Dr Custard is still on this question. Your job now: Click the part this computer needs. Stuck? Show me",
+   "chunkHash": "290ea3c75a4e",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x479",
+   "by": "opening-shots-l6",
+   "marks": {
+    "says": [
+     229,
+     127,
+     685,
+     125
+    ],
+    "parts": [
+     40,
+     263,
+     874,
+     147
+    ],
+    "points": [
+     955,
+     75,
+     671,
+     404
+    ]
+   }
+  },
+  "open-order": {
+   "name": "open-order",
+   "kind": "app",
+   "chunkId": "c3",
+   "selector": "#card",
+   "textSnippet": "Round 3 of 4 · Inside Bernadette's head · Question 3 of 3 · Against Dr Custard You are Dr Marmalade Leave the contest Put the four steps from the film in order, first to last. 1 Memory holds the instr",
+   "cardText": "Round 3 of 4 · Inside Bernadette's head · Question 3 of 3 · Against Dr Custard You are Dr Marmalade Leave the contest Put the four steps from the film in order, first to last. 1 Memory holds the instruction Move up Move down 2 The processor does what the instruction says Move up Move down 3 The answer goes back into memory Move up Move down 4 The processor reads the instruction Move up Move down Lock in this order Points so far A Dr Marmalade (you) 11 B Dr Custard 11 right not right answered, but the answer is hidden for now Dr Custard is still on this question. Your job now: Move the four steps into the right order, then press Lock in this order. Stuck? Show me",
+   "chunkHash": "290ea3c75a4e",
+   "contentVersion": "2027-01-01a",
+   "px": "1334x670",
+   "by": "opening-shots-l6",
+   "marks": {
+    "steps": [
+     38,
+     95,
+     1258,
+     432
+    ],
+    "lock": [
+     38,
+     543,
+     415,
+     103
+    ]
+   }
+  },
+  "open-cards": {
+   "name": "open-cards",
+   "kind": "app",
+   "chunkId": "c2",
+   "selector": "#cardimg, #cardcap, #cardsay, #cardh, #cardq, #cardlist",
+   "textSnippet": "1 Meet the patient 2 The operation 3 Chart complete You are Dr Marmalade. Dr Custard works with you. You took this part out. Bernadette says: Pet, what was I doing? I have forgotten. Just now. Which j",
+   "cardText": "1 Meet the patient 2 The operation 3 Chart complete You are Dr Marmalade. Dr Custard works with you. You took this part out. Bernadette says: Pet, what was I doing? I have forgotten. Just now. Which job did this part do? Does all her thinking Stops her getting too hot Draws the picture on her screen Keeps her files, even when she is off Brings the electricity in from the wall Remembers what she is doing right now Joins all the other parts together Bernadette’s chart Which part does which job? The answers go here. 1 Not found yet. 2 Not found yet. 3 Not found yet. 4 Not found yet. 5 Not found yet. 6 Not found yet. 7 Not found yet. 0 of 7 jobs on the chart Your job now: Read what Bernadette said. Then click the job this part did. Dr Custard is looking at Bernadette. Stuck? Show me",
+   "chunkHash": "9c37b51cc853",
+   "contentVersion": "2027-01-01a",
+   "px": "1312x636",
+   "by": "opening-shots-l6",
+   "marks": {
+    "part": [
+     28,
+     28,
+     477,
+     358
+    ],
+    "says": [
+     28,
+     454,
+     477,
+     141
+    ],
+    "jobs": [
+     533,
+     86,
+     751,
+     463
+    ]
+   }
+  }
+ }
 }

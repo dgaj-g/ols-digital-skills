@@ -26,52 +26,236 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Lesson 5 · Loop Machines",
-     "sub": "J2 · Lesson 5 of 17",
-     "notes": "WHERE THE CLASS IS: the class is coming in, logging in and opening the class link. The lesson opens on the Do-Now. This is three questions from earlier lessons, and they mark themselves. Take the register while the class works on it.\n\nSAY: \"Today is Lesson 5, Loop Machines. Log in, open the class link, and work through the three questions. When they are done, stop and look up.\"\n\nDO NOT describe what comes after the Do-Now. What pupils meet on screen is meant to be a surprise, so say nothing about it beyond these slides."
+     "sub": "A lamb is lost in the snow. You write the code that flies the rescue drone.",
+     "notes": "WHEN: pupils are logged in and answering the three warm-up questions. When their screen says \"Your brain is warmed up\", they stop there. These opening slides take about seven minutes.\n\nDO: take the register during the warm-up. Then ask everybody to take their hands off the mouse and look at the board.\n\nSAY: today you learn how to make a computer do the same job many times without typing it many times. You will use it to fly a drone over a hill and look for a lost lamb. First I will show you how it works."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "Today you meet loops",
-     "bullets": [
-      "A loop makes the computer do the same job many times.",
-      "You write the job once, then say how many times.",
-      "You will also meet a counter called i. You will also meet three bugs, which are mistakes in a program."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a loop?",
+         "It is a few lines of code that the computer does **again and again**."
+        ],
+        [
+         "How do you write one?",
+         "You write the job **once**. Then you say how many times to do it."
+        ],
+        [
+         "Why does it matter?",
+         "Typing the same lines over and over takes ages. A loop saves you all that typing."
+        ],
+        [
+         "What will you do with it?",
+         "Every loop you write flies a **drone**. You see straight away if it works."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY these as they are written. Do not explain loops now: the lesson explains each idea just before you use it."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: what do you do again and again every day? Take two or three answers, for example brushing your teeth, or climbing the stairs one step at a time.\n\nTHEN SAY: computers never get bored of doing the same thing. The hard part is telling them exactly what to do, and how many times."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Say it once, do it many times",
+     "sub": "Here are three ways to ask for eight claps.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "The long way",
+         "Clap. Clap. Clap. Clap. Clap. Clap. Clap. Clap."
+        ],
+        [
+         "The short way",
+         "Do this 8 times: clap."
+        ],
+        [
+         "In Python",
+         "**for i in range(8):** Then the job goes on the line below."
+        ]
+       ]
+      },
+      {
+       "bar": "The number in the brackets is **how many times**. Each time is called one **round** of the loop."
+      }
+     ],
+     "notes": "DO: read the long way aloud, one word at a time, and get the class to clap each time. Then read the short way, and let the class clap eight times.\n\nASK: which one was easier for me to say? The short way. Did you still do all eight claps? Yes.\n\nSAY: a loop is the short way. Look at the Python. The number in the brackets after range is how many times. The line underneath is the job.\n\nASK: what would I change to get twelve claps? Only the number.\n\nALSO SAY: each time the computer does the job, we call that one round of the loop."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: a lamb is lost",
+     "sub": "It is nearly five o'clock on a winter evening, in the mountains.",
+     "show": [
+      {
+       "beside": "open-message",
+       "share": 0.5,
+       "with": [
+        [
+         "Nuala",
+         "She lives on a farm. Her lamb is missing, it is getting dark and snow is coming."
+        ],
+        [
+         "BEEP",
+         "BEEP is a drone with a bright torch. It can fly over the hill and look."
+        ],
+        [
+         "You",
+         "BEEP cannot fly by itself. It does only what **your code** tells it to do."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the first thing you will see. Read the message aloud, and then the words under the photo.\n\nASK: why does Nuala need help so quickly? It will soon be dark, and the snow will cover the lamb's footprints.\n\nSAY: BEEP the drone can see in the dark. It has a torch, but it waits for instructions. Read the other two boxes aloud.\n\nALSO SAY: I am not going to tell you how the story ends. You will find out when you get there."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "sub": "The hill is on the left. You type on the right.",
+     "show": [
+      {
+       "beside": "open-clock",
+       "share": 0.6,
+       "with": [
+        [
+         "The clock",
+         "Some steps are timed. It starts **when you type**, so read everything first.",
+         "clock"
+        ],
+        [
+         "The white card",
+         "These are the lines to type. Copy them exactly.",
+         "card"
+        ],
+        [
+         "The dark box",
+         "Click in here. Then type your lines.",
+         "box"
+        ],
+        [
+         "Run",
+         "Click it when you have typed all the lines. BEEP flies, and you watch.",
+         "run"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: nearly every screen today looks like this. Read the four boxes aloud and point to each part of the picture.\n\nDO: point to the little drone on the hill. That is BEEP.\n\nASK: this screen says \"light all 20 prints\". Whose prints are they? The lamb's footprints in the snow. Every print you light up is a clue that shows which way the lamb went.\n\nALSO SAY: you will probably run out of time on this step. Nearly everybody does, and it is meant to be that way. BEEP flies back, and then you learn a quicker way."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Along the bottom of every screen",
+     "show": [
+      {
+       "labels": "open-bar",
+       "down": [
+        [
+         "Pause",
+         "Stops everything. Click it again to carry on.",
+         "pause",
+         0.3
+        ],
+        [
+         "The names",
+         "Yellow is the part you are on. A tick means finished.",
+         "names",
+         0.36
+        ],
+        [
+         "Stuck? Show me",
+         "Click it, and it tells you what to do next.",
+         "stuck",
+         0.3
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this dark bar is always at the bottom of your screen. Read the three labels aloud.\n\nASK: which part is this pupil on? The walls, because it is yellow. Which parts are finished? The warm-up and The tracks. They have a tick.\n\nALSO SAY: if you have to leave the room, click Pause before you go. The clock stops too."
     },
     {
      "kind": "bullets",
      "bg": "section",
      "heading": "Headphones on",
      "bullets": [
-      "Sound is part of this lesson. Put your headphones on now.",
-      "The lesson works with the sound off too. Every sound is shown as a picture on the screen.",
-      "Sound turns on the first time you click a button. Until then, nothing makes a sound."
+      "Put your headphones on now. You will hear BEEP, the wind and the lamb.",
+      "No headphones? You can still do it all. Every sound is also shown on the screen.",
+      "The sound begins when you click a button for the first time."
      ],
-     "notes": "SAY: \"Headphones on now, please. Sound is part of today. If you have no headphones, everything still works with the sound off.\""
+     "notes": "SAY: headphones on now, please, but leave one ear free until I have finished talking. Read the three lines aloud.\n\nALSO SAY: if you have no headphones, turn your sound off. The screen shows you every sound in words or pictures.",
+     "sub": ""
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "On your own",
-     "bullets": [
-      "You work on your own screen at your own speed. You do not wait for anyone, and no one waits for you.",
-      "Every program you type really runs. If it is wrong, the screen tells you what it did and what to change.",
-      "If you need to leave the room, click Pause at the bottom left of your screen. It stops everything."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "1. The tracks",
+         "Follow the footprints. Write your first loop."
+        ],
+        [
+         "2. The walls",
+         "Search along the walls of three fields."
+        ],
+        [
+         "3. The growing square",
+         "Search the open hill with a square that gets bigger."
+        ],
+        [
+         "4. The way home",
+         "Fix three flights that have mistakes in them."
+        ],
+        [
+         "Home",
+         "See how the story ends."
+        ],
+        [
+         "End questions",
+         "Answer five questions. Then say how it went."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: \"Today you work on your own, at your own speed. Every program you type really runs. If your program is wrong, the screen tells you what it did and what to change. If you need to leave the room, click Pause before you go.\""
+     "notes": "SAY: here is the whole lesson in order. Read each step aloud.\n\nSAY: there are four parts, and each one teaches you one new thing about loops. Everybody works on their own screen, at their own speed. If you finish early, there is a drawing game with BEEP at the end.\n\nALSO SAY: if a line comes up that says \"Running out of time?\", you can click Home to stop there. Your place is saved."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Read every screen",
-     "bullets": [
-      "Every screen tells you one thing. Read it, then click Next.",
-      "When it says type, type all the lines. Then click Run.",
-      "If something goes wrong, read the yellow sentence. It tells you the fix."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "You do not know what to do.",
+         "Read the big white words on the right again. Then click **Stuck? Show me**."
+        ],
+        [
+         "BEEP does the wrong thing.",
+         "Read the **orange line** under your code. It tells you what to fix."
+        ],
+        [
+         "You still cannot see the mistake.",
+         "Check each line against the card. Look at every bracket and the **:** at the end of line 1."
+        ],
+        [
+         "The clock runs out.",
+         "That is fine. BEEP flies back, and you try again."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: \"Read before you type. You see the next screen only when you click Next.\""
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nALSO SAY: a mistake cannot break anything. BEEP flies back to the start and you have another go. After two wrong tries, the screen puts a ring round the line to look at.\n\nDO: tell the class to click \"Start today's lesson\".\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -81,16 +265,159 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "Click Start the hour on your screen",
-     "bullets": [
-      "Open the class link and click Start the hour.",
-      "If you need to leave the room, click Pause at the bottom left of your screen.",
-      "If your screen says “Running out of time”, finish the chapter you are on and click Home."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The tracks: how to read a loop",
+     "sub": "This loop lights up all 20 footprints.",
+     "show": [
+      {
+       "beside": "open-loop",
+       "share": 0.55,
+       "with": [
+        [
+         "Line 1 says how many times",
+         "**range(20)** means do it 20 times. The line ends with a colon, the two dots.",
+         "line1"
+        ],
+        [
+         "The next lines are the job",
+         "Fly 10 metres, then switch the torch on. These two lines are repeated."
+        ],
+        [
+         "The four small dots are spaces",
+         "They show which lines are **inside** the loop. Do not type the dots. The box puts the spaces in for you."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY it once: \"Open the class link and click Start the hour. If you need to leave the room, click Pause. If your screen says “Running out of time”, finish the chapter you are on and click Home.\"\n\nTHEN: say nothing until the last screens. Walk around the room. A stuck pupil's screen names the fix in one sentence. After two wrong tries it circles the exact lines on the pupil's screen. A pupil who is quiet and typing is working."
+     "notes": "WHEN: when the first few pupils reach step 5 of The tracks. This takes one minute.\n\nDO: ask everybody to click Pause at the bottom left and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: this is your first loop. Read the boxes aloud and point to each line on the card.\n\nASK: which two lines does BEEP do again and again? The two lines with dots in front of them.\n\nASK: what if there were only 12 footprints? What would you change? Change the 20 to 12.\n\nDO: tell pupils to click Pause again to carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The walls: you choose the number",
+     "sub": "Now there is a question mark in the loop.",
+     "show": [
+      {
+       "beside": "open-field",
+       "share": 0.58,
+       "with": [
+        [
+         "1. Count",
+         "Look at the field that BEEP is beside. How many walls go round it?"
+        ],
+        [
+         "2. Type the loop",
+         "Type the three lines. Put your number where the **?** is.",
+         "card"
+        ],
+        [
+         "3. Run",
+         "BEEP flies along one wall in each round of the loop.",
+         "run"
+        ],
+        [
+         "What is left(90)?",
+         "It turns BEEP to the left, like turning the corner of a square room."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach The walls. This takes one minute.\n\nDO: ask everybody to click Pause at the bottom left and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: stand up. Walk three steps, then turn left. Walk three more steps, then turn left again.\n\nSAY: this is how BEEP flies round a field. It flies along a wall, and then it turns. That is one round of the loop. Read the boxes aloud.\n\nASK: how do you find out what number to type? Count the walls. Do not count them aloud for the class, because that is the job on the screen.\n\nALSO SAY: you get three fields, and they are not the same shape. Count again every time.\n\nDO: tell pupils to click Pause again to carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The growing square: what is i?",
+     "sub": "There are no footprints or walls on the open hill.",
+     "show": [
+      {
+       "beside": "open-count",
+       "share": 0.58,
+       "with": [
+        [
+         "How do you search here?",
+         "Fly a small square. Then fly a bigger one round it, and a bigger one again."
+        ],
+        [
+         "BEEP has to keep count",
+         "**i** is the loop's counter. It is a number that changes in every round."
+        ],
+        [
+         "say(i)",
+         "BEEP says the number out loud. Listen for the first number it says.",
+         "card"
+        ],
+        [
+         "Then use i",
+         "When i gets bigger, you can make BEEP fly further."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach The growing square. This takes one minute.\n\nDO: ask everybody to click Pause at the bottom left and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: draw a small square on the board. Draw a bigger one round it, and then a bigger one.\n\nSAY: real rescue teams search like this when they do not know where to look. Read the boxes aloud.\n\nASK: where have we met a name that holds a number before? It is a variable, from the last two lessons. The letter i is a variable too, and the loop changes it for you.\n\nALSO SAY: listen to the first number that BEEP says. It surprises a lot of people.\n\nDO: tell pupils to click Pause again to carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The way home: find the bug",
+     "sub": "A mistake in a program is called a **bug**. There are three flights, with one bug in each.",
+     "show": [
+      {
+       "beside": "open-guess",
+       "share": 0.58,
+       "with": [
+        [
+         "1. Read the code",
+         "Do not change anything yet. Look at the map as well.",
+         "box"
+        ],
+        [
+         "2. Guess",
+         "What will BEEP do? Click the answer you think is right.",
+         "opts"
+        ],
+        [
+         "3. Run it",
+         "Watch where BEEP goes. Were you right?"
+        ],
+        [
+         "4. Fix it",
+         "Change the part that is wrong. Run it again. Then give the bug its name."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach The way home. This slide and the next one take two minutes together.\n\nDO: ask everybody to click Pause at the bottom left and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: these three flights were written by Nuala's dad. They nearly work. Read the four boxes aloud.\n\nASK: why do we guess before we click Run? If BEEP does something you did not expect, you know where to look for the mistake.\n\nDO: do not work out this flight for the class. Go straight to the next slide."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Three bugs that loops often have",
+     "sub": "You will meet all three. Here is what each name means.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "Off by one",
+         "The loop runs one time too few, or one time too many."
+        ],
+        [
+         "Wrong turn",
+         "The number of turns is right, but BEEP turns by the wrong amount."
+        ],
+        [
+         "Never stops",
+         "Nobody told the loop when to finish, so it keeps going. Click **Stop it**."
+        ]
+       ]
+      },
+      {
+       "bar": "Everybody who writes code makes these mistakes. Finding them is part of the job."
+      }
+     ],
+     "notes": "SAY: programmers give these mistakes names, because everybody makes them. Read each box aloud.\n\nASK: a staircase has twelve steps, but you only count eleven. Which bug is that like? Off by one.\n\nASK: a song plays over and over, and nobody can turn it off. Which bug is that like? Never stops.\n\nDO: tell pupils to click Pause again to carry on.\n\nLEAVE THIS SLIDE UP while pupils fix the three flights."
     }
    ]
   },
@@ -103,10 +430,43 @@
      "bg": "section",
      "heading": "The last screens",
      "bullets": [
-      "First you answer five questions. Then you fill in the screen called “How did it go?”",
-      "If there is time, you can do the part called Free flight. You can keep going until the bell."
+      "Answer the five questions about loops. Do these on your own.",
+      "Fill in the screen called “How did it go?” Then click **Send & finish**.",
+      "If there is time left, click **Free flight**."
      ],
-     "notes": "SAY: \"At the end there are five questions, then the screen called How did it go? Everybody does both. If there is time after that, you can use Free flight until the bell.\""
+     "notes": "WHEN: when most pupils have reached Home, or about ten minutes before the bell.\n\nSAY: read the three lines aloud. Everybody does the five questions and \"How did it go?\".\n\nALSO SAY: if your screen says \"Running out of time?\", you can click Home now. Your place is saved.",
+     "sub": ""
+    },
+    {
+     "kind": "scene",
+     "kicker": "IF THERE IS TIME",
+     "heading": "Free flight: draw with BEEP",
+     "sub": "Nobody marks this part. It is for fun.",
+     "show": [
+      {
+       "beside": "open-flight",
+       "share": 0.6,
+       "with": [
+        [
+         "1. Pick a card",
+         "Each card is a shape. The triangle is a good one to start with."
+        ],
+        [
+         "2. Write a loop",
+         "This time you write the lines. How many sides does the shape have?"
+        ],
+        [
+         "3. Run it",
+         "BEEP draws the shape with light. A tick means you did it."
+        ],
+        [
+         "Want to stop?",
+         "Click **Finish**."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils click Free flight.\n\nSAY: if you have finished, this is yours until the bell. Read the boxes aloud.\n\nALSO SAY: you know everything you need: how many times, how far to fly and how much to turn. If a shape goes wrong, look at it. It usually shows you which number to change. After two tries, a hint appears."
     }
    ]
   },
@@ -122,9 +482,9 @@
      "bullets": [
       "Finish the screen called “How did it go?” Nobody leaves until it is done.",
       "Sign out before you leave the computer.",
-      "Your place is saved. Do not tell other classes what happens in the story. They have not played it yet."
+      "Other classes have not done this lesson yet. Please do not tell them how the story ends."
      ],
-     "notes": "SAY the sign-out line every lesson without exception. On shared C2k machines it is the single habit that matters most. Remind them to keep today a surprise for other classes."
+     "notes": "SAY: read the three lines aloud.\n\nASK: who can tell me what a loop is, in one sentence? Take two answers. Listen for the same job, done many times.\n\nASK: what two things does every loop need? The job, and how many times to do it.\n\nDO: remind everybody to sign out."
     }
    ]
   }

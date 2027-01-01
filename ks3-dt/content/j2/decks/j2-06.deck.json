@@ -26,54 +26,283 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "The Headliner",
-     "sub": "Today you make a computer do your sums for you. When one number changes, it redoes every sum on its own. People use spreadsheets to plan parties, trips and whole festivals.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, logging in and opening the class link. The lesson opens on the Do-Now: five questions from earlier lessons that mark themselves. Take the register while the class works on it.\n\nSAY: read the sentences on the slide aloud, once, then stop. Say nothing about what happens on screen. The hour is a surprise."
+     "sub": "Today you help to plan a music festival. You build a grid that does all the money sums for you.",
+     "notes": "WHEN: pupils are doing the five warm-up questions. Take the register. When most are finished, ask everybody to stop and look at the board.\n\nDO: ask everybody to take their hands off the keyboard and mouse.\n\nSAY: today you plan the money for a music festival. You do not work the sums out in your head. You build a grid that does them for you.\n\nASK: you want to put on a concert. What would you have to pay for? What would bring money in? Take three or four answers."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "What you will do today",
-     "bullets": [
-      "Write a sum that uses box names, like =B3*C3.",
-      "Change one number and watch every sum change.",
-      "Copy a sum down a column.",
-      "Make a box answer in words with IF.",
-      "Pin a box with $ signs so it does not move when you copy a sum."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a spreadsheet?",
+         "A grid of boxes that can do sums. We call one page of it a **sheet**."
+        ],
+        [
+         "What is clever about it?",
+         "Change one number, and every sum that uses it is done again at once."
+        ],
+        [
+         "Who uses one?",
+         "Shops, hospitals, clubs, and anybody who plans a trip or a party."
+        ],
+        [
+         "What will you do?",
+         "Build a money plan for a festival. Then use it to make a big decision."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: these are the five things. Do not explain them now. The screens teach them one at a time, with an example before every task."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: who has seen a spreadsheet before? Where was it? Excel and Google Sheets are two that pupils may know.\n\nTHEN SAY: if you have never used one, that is fine. The lesson starts from the very beginning."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Headphones on",
-     "bullets": [
-      "The hour has sound. Put your headphones on now.",
-      "No headphones? Press the speaker button to turn sound off.",
-      "Every sound also has its words on the screen. With the sound off, you can still read every word."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Why not just use a calculator?",
+     "sub": "Think about a school trip. 30 pupils pay £8 each.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "With a calculator",
+         "You work out 30 times 8. Then 2 more pupils want to come. You start again."
+        ],
+        [
+         "With a sheet",
+         "You change 30 to 32. The sheet does the sum again by itself."
+        ],
+        [
+         "With lots of sums",
+         "A festival has tickets, parking, a stage and more. One change could mean ten new sums."
+        ]
+       ]
+      },
+      {
+       "bar": "You tell the sheet **how** to do the sum. After that, it does the sum every time."
+      }
      ],
-     "notes": "SAY: headphones on. If you have none, turn the sound off with the speaker button."
+     "notes": "SAY: read the top line. Then read the three rows.\n\nASK: 30 pupils pay £8 each. How much money is that? 240 pounds. Now 32 pupils pay £8. How much? 256 pounds.\n\nTHEN SAY: you had to do that sum twice. A sheet only has to be told once. That is the big idea today."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "On your own",
-     "bullets": [
-      "You work through your own screens at your own pace.",
-      "Stuck? Press Give me a hint. The last hint shows the exact sum.",
-      "Hints never cost you anything."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: the festival needs you",
+     "show": [
+      {
+       "beside": "open-message",
+       "share": 0.52,
+       "with": [
+        [
+         "Who is Aoife?",
+         "Aoife is helping to run the Lumen festival. She needs somebody to plan the money."
+        ],
+        [
+         "What went wrong?",
+         "The money plan was on a computer that stopped working. It is gone."
+        ],
+        [
+         "Who is Ivy Rain?",
+         "A famous singer. She is the **headliner**, which means the main act."
+        ],
+        [
+         "What is the question?",
+         "Can the festival pay for Ivy Rain? Aoife needs a yes or a no by 8 pm."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: this is your own hour. Stuck means press the hint button, not put your hand up."
+     "notes": "SAY: this is how the story starts. Read the three messages on the left aloud. Then read the boxes.\n\nASK: what does headliner mean? The main act, the one most people buy a ticket to see.\n\nASK: why not just say yes? The festival could lose money.\n\nALSO SAY: nobody knows the answer yet. You have to work it out."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Read every screen",
-     "bullets": [
-      "Every screen says what to do and when it is done.",
-      "The strip at the top shows which part you are in.",
-      "Lost? Read the screen again from the top."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Aoife sends you the numbers",
+     "sub": "All these numbers are already on your sheet when you start.",
+     "show": [
+      {
+       "beside": "open-numbers",
+       "share": 0.52,
+       "with": [
+        [
+         "Money in",
+         "People pay for tickets, car parking and T-shirts."
+        ],
+        [
+         "Money out",
+         "The festival pays for the stage, the toilets and Ivy Rain."
+        ],
+        [
+         "Profit",
+         "The money that is left when you take **money out** away from **money in**."
+        ],
+        [
+         "Loss",
+         "If more money goes out than comes in, the festival makes a loss."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: nothing on these screens is decoration. Read every line."
+     "notes": "SAY: read the list on the left. Then read the four boxes.\n\nASK: a cake stall takes in £50. The ingredients cost £20. What is the profit? 30 pounds.\n\nASK: another stall takes in £20, and the ingredients cost £50. What do we call that? A loss. It loses 30 pounds.\n\nDO: do not work out the festival's profit. That is the pupils' job."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "show": [
+      {
+       "beside": "open-sheet",
+       "share": 0.58,
+       "with": [
+        [
+         "The words on the right",
+         "They tell you what to do next. Read them first, every time.",
+         "panel"
+        ],
+        [
+         "Give me a hint",
+         "There are up to three. The last one shows the exact sum."
+        ],
+        [
+         "The Sum bar",
+         "You click a box. Its sum shows up here."
+        ],
+        [
+         "The yellow box",
+         "This is the box you have to use."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the screen you work on for most of the lesson. The sheet is on the left. The words are on the right.\n\nDO: point to each thing as you read its box. The Sum bar is the white line along the top of the sheet. The yellow box is in the Total column.\n\nALSO SAY: if you are stuck, ask for a hint. You get a few points less after a hint, but you get to finish the job."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Every box has a name",
+     "sub": "Find the letter at the top. Then find the number at the side.",
+     "show": [
+      {
+       "beside": "open-sheet",
+       "share": 0.58,
+       "with": [
+        [
+         "B3",
+         "Column B, row 3. It says 1200. That is how many tickets."
+        ],
+        [
+         "C3",
+         "Column C, row 3. It is the price of one ticket, £25."
+        ],
+        [
+         "D3",
+         "Column D, row 3. It is empty. Your first sum goes here."
+        ],
+        [
+         "Letter first",
+         "It works like a seat in a cinema: the letter, then the number."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: box names are in every sum today, so let's practise. Read the boxes aloud and point to each one.\n\nASK: what is in box A4? Car parking. What is in box B4? 300.\n\nASK: what is the name of the box that holds the price of a T-shirt? C5.\n\nALSO SAY: if a sum goes wrong, check the box names first."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Headphones on, and work on your own",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "Headphones",
+         "The lesson has sound. Put your headphones on now."
+        ],
+        [
+         "No headphones?",
+         "Press **Sound is on** at the bottom left to turn it off. You can read every word."
+        ],
+        [
+         "Your own speed",
+         "Everybody works alone. It is not a race."
+        ],
+        [
+         "You see an example first",
+         "Before each new kind of sum, the screen shows you one and explains it."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read the four lines aloud.\n\nDO: give the class a moment to put headphones on. Check that nobody has the sound up too loud.\n\nALSO SAY: read the example before you press the button. The example shows you how to do the next job."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "1. The grid",
+         "Write your first sum."
+        ],
+        [
+         "2. The copy",
+         "Copy a sum down the sheet, to save typing."
+        ],
+        [
+         "3. The decision",
+         "Make a box answer with words: Book her, or Not yet."
+        ],
+        [
+         "4. The call",
+         "Answer three quick questions on the phone."
+        ],
+        [
+         "5. Pin a box",
+         "Stop a box name from changing when you copy."
+        ],
+        [
+         "Then finish",
+         "See your poster and badges. Answer five questions."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: these are the parts, in order. Read each line aloud.\n\nALSO SAY: a strip along the top of your screen shows every part. The yellow one is where you are. A green tick means that part is done.\n\nTHEN SAY: I will stop the class when we reach a new part. I will show you what it looks like first."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "You do not know what to type.",
+         "Read the words on the right again. Then press **Give me a hint**."
+        ],
+        [
+         "The box shows your typing.",
+         "Did you start with **=**? Every sum has to start with it."
+        ],
+        [
+         "Nothing happens.",
+         "Did you press **Enter**? The sheet waits until you do."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Press **Pause** at the bottom left. Press it again to carry on."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read the four rows aloud. These are the things that catch people out.\n\nASK: what does every sum start with? The equals sign.\n\nASK: what do you press when you have typed your sum? Enter.\n\nSAY: now press On to the job.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -83,16 +312,151 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "Start now",
-     "bullets": [
-      "Open the link and sign in with your school account.",
-      "Start with the five warm-up questions.",
-      "When a screen says Finish, you are done."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Part 1: The grid",
+     "sub": "You write one sum. Then you change a number and see what the sheet does.",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "=B3*C3",
+         "This sum means: take the number in B3 and times it by the number in C3."
+        ],
+        [
+         "What is the star?",
+         "The * means **times**. Hold Shift and press 8."
+        ],
+        [
+         "Why not type 1200*25?",
+         "If you use box names, the answer changes when the numbers change."
+        ],
+        [
+         "Guess first",
+         "You guess what will happen. Then you change a number and check."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: go. Leave the deck on this slide for the rest of the hour."
+     "notes": "WHEN: when the first few pupils reach 1 The grid. This takes one minute.\n\nDO: ask everybody to press Pause at the bottom left and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: read the top line. Then read each row.\n\nASK: B3 is the number of tickets. C3 is the price of one. So what does this sum work out? All the money from tickets.\n\nASK: what does the star mean? Times.\n\nDO: tell pupils to press Pause again to carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Part 2: The copy",
+     "sub": "You have three sums to write. They are nearly the same, so you copy the first one.",
+     "show": [
+      {
+       "beside": "open-copy",
+       "share": 0.62,
+       "with": [
+        [
+         "Fill down",
+         "Click the box with the sum in it. Then press this button.",
+         "fill"
+        ],
+        [
+         "Or drag",
+         "Drag the little blue square at the corner of the box down to D5."
+        ],
+        [
+         "What happens?",
+         "The sheet copies the sum into each row. Row 4 uses the numbers in row 4."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach 2 The copy. This takes one minute.\n\nDO: ask everybody to press Pause at the bottom left and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: read the top line. Then read the three boxes and point to the button.\n\nASK: the sum in row 3 is B3 times C3. What will the sum in row 4 be? B4 times C4. The sheet changes the row number for you.\n\nALSO SAY: dragging can be fiddly. If it does not work, use the button.\n\nDO: tell pupils to press Pause again to carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Part 3: The decision",
+     "sub": "A sheet can answer with words too. You use a sum called **IF**.",
+     "show": [
+      {
+       "beside": "open-if",
+       "share": 0.46,
+       "with": [
+        [
+         "First, a question",
+         "Is B3 more than 1000?"
+        ],
+        [
+         "Next, the words for yes",
+         "If the answer is yes, the box shows Big night."
+        ],
+        [
+         "Last, the words for no",
+         "If the answer is no, the box shows Quiet night."
+        ],
+        [
+         "Do not type this one",
+         "It is only an example. The next screen gives you your own."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach 3 The decision. This takes two minutes.\n\nDO: ask everybody to press Pause at the bottom left and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: ask everybody who is wearing a jumper to put a hand up. Ask the others to put a hand on the desk.\n\nSAY: you just did an IF. I asked a question. If the answer was yes, you did one thing. If it was no, you did another. Now read the boxes aloud.\n\nASK: B3 holds 1200. Which words does the example show? Big night, because 1200 is more than 1000.\n\nASK: what would it show if B3 held 500? Quiet night.\n\nALSO SAY: check three small things. Words need quote marks round them. There is a comma between each thing. The sign > means more than.\n\nDO: tell pupils to press Pause again to carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Part 4: The call",
+     "sub": "Aoife rings you. Ivy Rain's manager has three questions.",
+     "show": [
+      {
+       "beside": "open-call",
+       "share": 0.54,
+       "with": [
+        [
+         "1. Guess",
+         "Press Yes or No before you try anything."
+        ],
+        [
+         "2. Try it",
+         "Change the number on your sheet. Look at D13 to see the answer."
+        ],
+        [
+         "3. Tell her",
+         "Press the answer that your sheet gave you."
+        ],
+        [
+         "Out of time?",
+         "The same question comes back with no clock. You lose nothing."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach 4 The call. This takes one minute.\n\nDO: ask everybody to press Pause at the bottom left and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: read the top line and the four boxes. You get 90 seconds for each question. That is longer than it sounds.\n\nASK: where on your sheet do you find the answer? Box D13, the one you made in Part 3.\n\nALSO SAY: this is why people build sheets. Somebody asks a question, and you have the answer in a few seconds.\n\nDO: tell pupils to press Pause again to carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Part 5: Pin a box",
+     "sub": "You work out the shop prices. This time the copy goes **wrong**, and it is meant to.",
+     "show": [
+      {
+       "beside": "open-pin",
+       "share": 0.62,
+       "with": [
+        [
+         "What is VAT?",
+         "A tax that is added to the price of most things. Here it is 20%."
+        ],
+        [
+         "What is #VALUE!?",
+         "The sheet's way of saying: I cannot do this sum. Nothing is broken."
+        ],
+        [
+         "What should you do?",
+         "Press **Next**. The screen shows you how to fix it, by pinning a box."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach 5 Pin a box. This takes two minutes.\n\nDO: ask everybody to press Pause at the bottom left and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: this part is on a new page of the sheet, called Shop. Read the three boxes aloud.\n\nASK: when you copy a sum down a row, what happens to the box names in it? They move down a row too. Most of the time that is what you want.\n\nTHEN SAY: here, one box should stay still. That is the box with the tax in it. To keep it still, you pin it, like a notice on a board. The screen shows you how.\n\nDO: tell pupils to press Pause again to carry on.\n\nLEAVE THIS SLIDE UP while pupils finish Part 5."
     }
    ]
   },
@@ -105,11 +469,45 @@
      "bg": "section",
      "heading": "The last screens",
      "bullets": [
-      "When you reach the badges, you are nearly finished.",
-      "You answer five last questions about today. Then you fill in a short page about how it went.",
-      "Press Finish. Everything you made is saved."
+      "See your festival poster. Then press **Finish the hour**.",
+      "Answer the five questions about today. Do these on your own.",
+      "Fill in the screen called “How did it go?” Then press **Send & finish**.",
+      "If there is time left, press **Free time**."
      ],
-     "notes": "SAY: when you see your badges, you have about ten minutes left. Finish the last questions."
+     "notes": "WHEN: when most pupils have reached the festival poster, or about ten minutes before the bell.\n\nSAY: read the lines aloud. Everybody does the five questions and \"How did it go?\".\n\nALSO SAY: if your screen says that time is nearly up, finish the part you are on. Then press Finish at the end of the strip along the top.",
+     "sub": ""
+    },
+    {
+     "kind": "scene",
+     "kicker": "IF THERE IS TIME",
+     "heading": "Free time: five challenges",
+     "sub": "Nobody marks these. Your sheet is ready for you to play with.",
+     "show": [
+      {
+       "beside": "open-free",
+       "share": 0.62,
+       "with": [
+        [
+         "The challenge",
+         "Read what you have to find. You get a new one each time.",
+         "panel"
+        ],
+        [
+         "Stuck? Show me",
+         "Press this to get help with the challenge."
+        ],
+        [
+         "How do you find it?",
+         "Try a number. Look at the profit in D12. Then try a better number."
+        ],
+        [
+         "Want to stop?",
+         "Press **Done**."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils press Free time.\n\nSAY: if you have finished, this is yours until the bell. Read the boxes aloud.\n\nASK: you try a price and there is a big profit. Should you go higher or lower to find the lowest price that works? Lower. Keep going until it stops working. Then go back one."
     }
    ]
   },
@@ -121,12 +519,13 @@
      "kind": "closer",
      "bg": "closer",
      "heading": "Before you leave",
-     "sub": "See you in a fortnight.",
+     "sub": "",
      "bullets": [
-      "Your work is saved. You have nothing to print.",
-      "Finished early? The last screen offers more to try."
+      "Finish the screen called “How did it go?” Nobody leaves until it is done.",
+      "Your work is saved. There is nothing to print.",
+      "Sign out before you leave the computer."
      ],
-     "notes": "SAY: everything is saved. See you in a fortnight."
+     "notes": "SAY: read the three lines aloud.\n\nASK: why is a spreadsheet better than a calculator for planning something? Change one number, and every sum is done again.\n\nASK: what does every sum start with? The equals sign.\n\nASK: could the festival pay for Ivy Rain with the first numbers Aoife sent? Let somebody tell the story of what they found.\n\nDO: remind everybody to sign out."
     }
    ]
   }

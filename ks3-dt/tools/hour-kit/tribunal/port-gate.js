@@ -10,7 +10,7 @@ const WANT = {
   'hour/lesson.css': '7408569df3e2865c1e2122d3f83e7bc3d52805d12f8b822aaef58d2f06ac6a36',
   'hour/lesson.js': '7876195d6973ea3a2541c6962891208f0ec3ae439927b1276daa88f17aa92736', /* 30 Dec 2026 (before: 0479513d): clearer words for a newcomer */
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
-  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
+  'hour/shell.js': '16119b4d950e6b34fea799009cf1fdd546338e9fded6e6e9cd0e1edcb197fb97', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': '4301d9b20c64d5fdb431059b80e62148daa165ebcde5226e933062845c178a9d' /* 31 Dec 2026 (before: e720f18a): reworded after a fresh read */
 };

@@ -26,54 +26,265 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "The Night Desk",
-     "sub": "Today you find out if a headline is telling the truth. You check it against the facts it came from. Your feed, adverts and the news tell you things every day. Some are not true.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, logging in and opening the class link. The lesson opens on the Do-Now: five questions from earlier lessons that mark themselves. Take the register while the class works on it.\n\nSAY: read the sentences on the slide aloud, once, then stop. Say nothing about what happens on screen. The hour is a surprise."
+     "sub": "Today you find out if a headline is telling the truth. You check it against the facts it came from.",
+     "notes": "WHEN: pupils are logged in and answering the warm-up questions. When their screen says \"Your brain is warmed up\", they stop there. These opening slides take about nine minutes.\n\nDO: take the register during the warm-up. Then ask everybody to take their hands off the keyboard and mouse and look at the board.\n\nSAY: you see headlines every day, on your phone, in adverts and on the news. Some of them are not true. Today you learn to check them for yourself."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "What you will do today",
-     "bullets": [
-      "Ask a table a question by typing a rule.",
-      "Join two rules with AND or OR. AND needs both. OR needs one.",
-      "Use BETWEEN to keep every number from one end to the other.",
-      "Use NOT to keep the rows that a rule does not match.",
-      "Say if the numbers back a headline. If they do not, say why."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "What is data?",
+         "**Data** is facts that have been collected. For example, the answers to a survey."
+        ],
+        [
+         "What will you do?",
+         "You type a **rule** into a computer. The rule picks out just the facts you need."
+        ],
+        [
+         "Why bother?",
+         "A headline can sound right and still be wrong. The facts show you which."
+        ],
+        [
+         "What do you need?",
+         "Nobody expects you to know any of this yet. Every new rule is shown to you first."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: these are the five things. Do not explain them now. The screens teach them one at a time, with an example before every ask."
+     "notes": "SAY: data is a word for facts that somebody has collected. If I asked everyone in this room how they got to school, your answers would be data.\n\nASK: where do you see headlines or claims that might not be true? Take two or three answers. For example: adverts, videos, posts that friends share.\n\nTHEN SAY: a computer can search through a big pile of facts very quickly. But you have to tell it what to look for. What you type is called a rule. You will learn five kinds of rule today, and each one comes with an example."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Headphones on",
-     "bullets": [
-      "The hour has sound. Put your headphones on now.",
-      "No headphones? Press the speaker button to turn sound off.",
-      "Every sound has its words on the screen too. Nothing is lost."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: a newspaper, two hours before midnight",
+     "show": [
+      {
+       "beside": "open-message",
+       "share": 0.56,
+       "with": [
+        [
+         "Dee",
+         "Dee is the **editor**. She decides what goes in the newspaper."
+        ],
+        [
+         "Fionn",
+         "Fionn is the reporter. He wrote six headlines, then went home sick."
+        ],
+        [
+         "You",
+         "Check his headlines before midnight. That is when the paper is printed."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: headphones on. If you have none, turn the sound off with the speaker button."
+     "notes": "SAY: this is the message that starts your story. It is two minutes past ten at night in a town called Rathmore.\n\nDO: read Dee's message aloud from the board.\n\nSAY: an editor is the person who decides what goes in a newspaper. A reporter finds the stories and writes them. Fionn, the reporter, has gone home sick and nobody has checked his work.\n\nASK: what could go wrong if a newspaper prints something untrue? Any sensible answer. For example: people believe it, or somebody is blamed for something that did not happen."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "On your own",
-     "bullets": [
-      "You work through your own screens at your own pace.",
-      "Stuck? Press Hint. The last hint shows the rule.",
-      "Hints never cost you anything."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The facts are in a table",
+     "sub": "Fionn asked 60 people in the town some questions. These are their answers.",
+     "show": [
+      {
+       "beside": "open-table",
+       "share": 0.6,
+       "with": [
+        [
+         "Read across: a row",
+         "Each **row** is one person. The first row is all about Aoife."
+        ],
+        [
+         "Read down: a column",
+         "Each **column** is one fact about everybody. This one is their age."
+        ],
+        [
+         "Look above the table",
+         "It tells you how many people are showing. Here, all 60."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: this is your own hour. Stuck means press the hint button, not put your hand up."
+     "notes": "DO: point along Aoife's row with your finger. Then point down the age column.\n\nSAY: a row goes across. Each row is one person. A column goes down. Each column is one fact about every person.\n\nASK: how many hours did Niamh sleep? (9.1 hours. Find Niamh's row, then read across to sleep_hours.)\n\nASK: which pet does Saoirse have? (A cat.)\n\nTHEN SAY: the column names have a line between the words, like sleep_hours. Type them exactly as they look. There is also a second table, about 92 summer days at the harbour. It works the same way, but each row is one day."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Read every screen",
-     "bullets": [
-      "Every screen says what to do and when it is done.",
-      "The strip at the top shows which part you are in.",
-      "Lost? Read the screen again from the top."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "How to read a rule",
+     "sub": "A rule tells the table which rows to keep. This one is **age < 20**.",
+     "show": [
+      {
+       "label": 150,
+       "rows": [
+        [
+         "age",
+         "First, the **column**. It says which fact to look at."
+        ],
+        [
+         "<",
+         "Next, the **sign**. This one means \"less than\"."
+        ],
+        [
+         "20",
+         "Last, the **number**."
+        ],
+        [
+         "age < 20",
+         "Together: keep people whose age is less than 20."
+        ]
+       ]
+      },
+      {
+       "bar": "Other signs: **>** more than, **>=** or more, **<=** or less, **=** the same as."
+      }
      ],
-     "notes": "SAY: nothing on these screens is decoration. Read every line."
+     "notes": "SAY: every rule today is built the same way. A column, then a sign, then what you are looking for.\n\nDO: read the rule from left to right, one row of the slide at a time.\n\nASK: what would age > 60 keep? (Everybody older than 60.)\n\nASK: how would you write \"14 or more\"? (age >= 14. The arrow comes first, then the equals sign.)\n\nWATCH OUT FOR: pupils mix up < and >. The wide, open side always faces the bigger number."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What happens when you type a rule",
+     "show": [
+      {
+       "picture": "open-rule",
+       "share": 0.72
+      },
+      {
+       "bar": "The table hides everybody the rule does not fit. Here, 18 of the 60 people are under 20. Nobody is deleted."
+      }
+     ],
+     "notes": "SAY: here is the same rule on your screen. Look at the words above the table. Before, it said 60 of 60 people. Now it says 18 of 60.\n\nSAY: the other 42 people are not deleted. They are only hidden. When you type a new rule, the table starts again with everybody.\n\nASK: why is that number useful when you are checking a headline? (It tells you how many people the headline is really about.)"
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "PRINT it or SPIKE it?",
+     "sub": "For each headline you check the facts. Then you choose a stamp.",
+     "show": [
+      {
+       "beside": "open-stamped",
+       "share": 0.54,
+       "with": [
+        [
+         "PRINT",
+         "The facts back the headline. It can go in the newspaper."
+        ],
+        [
+         "SPIKE",
+         "The facts do not back it. **Spike** means throw it in the bin."
+        ],
+        [
+         "Give your reason",
+         "Dee spiked this one. Fionn had asked only three people."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the big decision, and you make it six times. PRINT means the facts agree with the headline. SPIKE means they do not. Newspapers really do use the word spike for a story they throw away.\n\nSAY: Dee does this one for you. The headline says the harbour café is the town favourite.\n\nASK: Fionn asked three people. Why is that not enough? (There are lots of people in a town. Three people cannot speak for all of them.)\n\nTHEN SAY: you always pick a reason as well as a stamp. Some of his headlines may be fine, so check before you stamp."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "1. Get ready",
+         "Put your headphones on. Read Dee's message."
+        ],
+        [
+         "2. Learn a rule",
+         "Dee shows you a new kind of rule."
+        ],
+        [
+         "3. Type your own",
+         "Type a rule to check the headline."
+        ],
+        [
+         "4. Stamp it",
+         "Choose PRINT or SPIKE, then a reason."
+        ],
+        [
+         "5. Repeat",
+         "There are six headlines. The last has a clock."
+        ],
+        [
+         "6. Finish",
+         "See your front page. Answer five questions."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: steps two, three and four are the heart of the lesson. Learn a rule, type your own, then stamp the headline. You do that for every headline.\n\nSAY: at the end, the headlines you chose are on the front page of the newspaper, with your name on it.\n\nDO: tell pupils to put their headphones on when they begin. If somebody has none, they press \"Sound is on\" at the top right to turn the sound off. Every sound has words on the screen too."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "show": [
+      {
+       "beside": "open-desk",
+       "share": 0.6,
+       "with": [
+        [
+         "Pause",
+         "This stops everything. Nothing is lost.",
+         "pause"
+        ],
+        [
+         "Stuck? Show me",
+         "This shows you what to do on this screen.",
+         "stuck"
+        ],
+        [
+         "The question",
+         "Read this first. It says who to keep.",
+         "ask"
+        ],
+        [
+         "Type a rule, top left",
+         "Type here. Then press Enter."
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: there are two halves. The question is on the right. The table and the place to type are on the left. Read the right side first, then type on the left.\n\nSAY: the green bar near the top always says your job now. Under the typing line are the column names and signs. Click one and it types itself, so you do not have to worry about spelling.\n\nASK: you have typed your rule. What do you press? (Enter on the keyboard, or the yellow button, Ask the table.)"
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "beside": "open-help",
+       "share": 0.54,
+       "with": [
+        [
+         "Your rule does not work",
+         "Check the spelling of the column. Words need quotes: \"dog\"."
+        ],
+        [
+         "You do not know what to do",
+         "Press **Stuck? Show me**. It is always free."
+        ],
+        [
+         "You want more help",
+         "Press **Hint**. There are three. Each one takes a few points off."
+        ],
+        [
+         "Still stuck",
+         "Ask the person beside you. Then put your hand up."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is what you see when you press Stuck? Show me. It gives you the steps, and it shows you where to type.\n\nSAY: the third hint gives you the whole rule to copy. Using it is fine. Read it, work out why it is right, then type it.\n\nWATCH OUT FOR: a pupil who has tried a rule several times and is only changing the number. Ask them to read the question to you, then ask which column it is about.\n\nDO: tell pupils to begin.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -83,16 +294,112 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "Start now",
-     "bullets": [
-      "Open the link and sign in with your school account.",
-      "Start with the five warm-up questions.",
-      "When a screen says Finish, you are done."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Five reasons to give",
+     "sub": "Each time you stamp a headline, you also say why.",
+     "show": [
+      {
+       "label": 330,
+       "rows": [
+        [
+         "The numbers say no",
+         "\"Most of us cycle to school.\" But only 4 out of 25 do."
+        ],
+        [
+         "Too few people",
+         "You ask two friends. Then you write \"everybody agrees\"."
+        ],
+        [
+         "Only the best part was counted",
+         "You tell people your best test mark and hide the rest."
+        ],
+        [
+         "One thing did not cause the other",
+         "Umbrellas and puddles come together. Rain causes both."
+        ],
+        [
+         "The numbers back it",
+         "The facts agree with the words. This is the one for PRINT."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: go. Leave the deck on this slide for the rest of the hour."
+     "notes": "WHEN: when the first few pupils reach the stamps in part 1, The question.\n\nDO: ask everybody to press Pause, at the top right, and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: the five reasons on your screen are short. Here is what each one means, with an everyday example.\n\nDO: read each row aloud. Then try this one. Tell the class: \"I asked one person at the door. They like maths. So everyone in this room likes maths.\"\n\nASK: which reason fits? (Too few people.)\n\nTHEN SAY: the one about causes is the trickiest. Two things can happen on the same day without one making the other happen.\n\nDO: tell pupils to press Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "AND or OR?",
+     "sub": "You can join two rules together. The word in the middle changes everything.",
+     "show": [
+      {
+       "picture": "open-and",
+       "share": 0.5
+      },
+      {
+       "label": 110,
+       "rows": [
+        [
+         "AND",
+         "**Both** rules must be true. Here: under 20 and has a dog. Fewer rows are left."
+        ],
+        [
+         "OR",
+         "**Either** rule can be true. One is enough. More rows are left."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach part 2, Two at once.\n\nDO: ask everybody to press Pause, at the top right, and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: try it with the class. Ask pupils to stand up if they like football AND music. Count them and ask them to sit. Then ask pupils to stand up if they like football OR music.\n\nASK: which time did more people stand? (OR. You only needed one of them.)\n\nSAY: in everyday talk, \"and\" sounds like more. In a rule it gives you fewer, because each row must pass both tests.\n\nALSO SAY: you need OR in part 4. Write the column name on both sides of it. Words need quotes, like \"dog\". Numbers do not.\n\nDO: tell pupils to press Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "BETWEEN and NOT",
+     "show": [
+      {
+       "cards": [
+        [
+         "open-between",
+         "BETWEEN keeps a run of numbers",
+         "The first and last numbers are both kept."
+        ],
+        [
+         "open-not",
+         "NOT keeps the opposite",
+         "Put NOT at the very start of the rule."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach part 3, One week.\n\nDO: ask everybody to press Pause, at the top right, and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: ask pupils to put a hand up if their birthday is between the 10th and the 20th of a month. Point out that the 10th and the 20th both count.\n\nSAY: BETWEEN works the same way. You type the lower number first. Then AND, then the higher number.\n\nDO: now ask pupils to put a hand up if they did NOT walk to school today.\n\nSAY: NOT turns a rule round. It keeps everybody the rule would have hidden. You need it in part 5.\n\nASK: what does BETWEEN 5 AND 8 keep? (5, 6, 7 and 8.)\n\nDO: tell pupils to press Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The last headline has a clock",
+     "show": [
+      {
+       "beside": "open-clock",
+       "share": 0.56,
+       "with": [
+        [
+         "Three minutes",
+         "Two rules to type, then one stamp. The clock starts when you click."
+        ],
+        [
+         "Get ready first",
+         "Look at the signs again: **>=** or more, **<** less than."
+        ],
+        [
+         "If time runs out",
+         "The story carries on. You get another go at the stamp."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach part 6, The rush.\n\nDO: ask everybody to press Pause, at the top right, and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: this is the only part with a clock. Newspapers print at a fixed time, and they do not wait.\n\nASK: which sign means \"or more\"? (The one with the arrow first and then the equals sign, >=.)\n\nTHEN SAY: if the clock beats you, do not worry. You keep everything you have done, and you can put it right.\n\nDO: tell pupils to press Carry on."
     }
    ]
   },
@@ -105,11 +412,27 @@
      "bg": "section",
      "heading": "The last screens",
      "bullets": [
-      "When you reach the badges, you are nearly finished.",
-      "Five last questions on today, then one about how it felt.",
-      "Press Finish. Everything you did is saved."
+      "First comes your front page, then your badges.",
+      "Five last questions are marked. Answer them on your own.",
+      "Then say how today went, and press Send & finish."
      ],
-     "notes": "SAY: when you see your badges, you have about ten minutes left. Finish the last questions."
+     "notes": "WHEN: when the first few pupils reach the front page.\n\nSAY: type your name for the page, then press Print my page. It stays on the screen. Nothing comes out of the printer.\n\nSAY: after the badges there are five questions, and these are marked. Do them on your own. Then tell me honestly how today went. Only I can read what you write in the comment box.\n\nWATCH OUT FOR: do not talk the class through the questions. You can see afterwards how they did.\n\nLEAVE THIS SLIDE UP. Nobody leaves before finishing \"How did it go?\"."
+    },
+    {
+     "kind": "scene",
+     "kicker": "IF THERE IS TIME",
+     "heading": "The late shift",
+     "sub": "Five extra jobs. Nothing here is marked.",
+     "show": [
+      {
+       "picture": "open-late",
+       "share": 0.66
+      },
+      {
+       "bar": "Pick any job. Not sure? Start with **Fix the rule**. When the hour is nearly up, press **Finish the lesson**."
+      }
+     ],
+     "notes": "WHEN: when somebody has finished \"How did it go?\" and there is time left.\n\nSAY: press The late shift. There are five jobs, and they use the same rules as today. In Count first, you guess how many rows a rule will keep. In Rule race, you pick the right rule against a clock.\n\nSAY: you can go back to the menu at any time and try another one. When I say the hour is nearly up, press Finish the lesson."
     }
    ]
   },
@@ -126,7 +449,7 @@
       "Your work is saved. You have nothing to hand in.",
       "Finished early? The last screen offers more to try."
      ],
-     "notes": "SAY: everything is saved. See you in a fortnight."
+     "notes": "SAY: there are two jobs before you stand up. Sign out first. If you stay signed in, anything the next person does looks like you did it. Then push your chair in and leave your area tidy.\n\nASK: what will you ask yourself the next time you see a surprising headline? Any good answer. For example: how many people did they ask?\n\nTHEN SAY: everything you did is saved. See you next time."
     }
    ]
   }

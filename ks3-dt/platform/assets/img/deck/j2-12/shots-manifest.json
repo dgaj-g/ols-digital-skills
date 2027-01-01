@@ -60,6 +60,390 @@
    "chunkHash": "d6a1e4ca5422",
    "contentVersion": "2026-12-30g",
    "px": "2049x941"
+  },
+  "open-pier": {
+   "name": "open-pier",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "ride",
+   "textSnippet": "The number is the seconds for one turn. Smaller is faster! Fill his fun bar, but keep his hat on.",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Pause The first ride The number is the seconds for one turn. Smaller is faster! Fill his fun bar, but keep his hat on. faster Stuck? Show me .wheel Fun",
+   "chunkHash": "4b274bf2c632",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panel": [
+     964,
+     243,
+     574,
+     143
+    ]
+   }
+  },
+  "open-wheel": {
+   "name": "open-wheel",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "ride",
+   "textSnippet": "The number is the seconds for one turn. Smaller is faster! Fill his fun bar, but keep his hat on.",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Pause The first ride The number is the seconds for one turn. Smaller is faster! Fill his fun bar, but keep his hat on. faster Stuck? Show me .wheel Fun",
+   "chunkHash": "4b274bf2c632",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "help": [
+     1425,
+     57,
+     200,
+     50
+    ],
+    "panel": [
+     965,
+     243,
+     570,
+     143
+    ],
+    "clock": [
+     763,
+     58,
+     226,
+     46
+    ],
+    "happy": [
+     1003,
+     58,
+     420,
+     46
+    ]
+   }
+  },
+  "open-throw": {
+   "name": "open-throw",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "ride",
+   "textSnippet": "Pinch the thief stole a hat! Throw him off the wheel, past the 10 metre flag. Let go when he is going up.",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Pause The first ride Pinch the thief stole a hat! Throw him off the wheel, past the 10 metre flag. Let go when he is going up. Pinch 10 metre up Stuck? Show me 10 m 20 m 30 m .wheel Let go! space",
+   "chunkHash": "4b274bf2c632",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "letgo": [
+     558,
+     630,
+     228,
+     82
+    ],
+    "flags": [
+     1370,
+     600,
+     222,
+     80
+    ]
+   }
+  },
+  "open-board": {
+   "name": "open-board",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "board",
+   "textSnippet": "When a cat steps on a board, point at it to throw the cat over the gap. Then point away.",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 59 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 59 Pause Mind the gap When a cat steps on a board, point at it to throw the cat over the gap. Then point away. point Stuck? Show me .board:hover",
+   "chunkHash": "d6a1e4ca5422",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panel": [
+     511,
+     178,
+     714,
+     142
+    ],
+    "across": [
+     1003,
+     58,
+     420,
+     46
+    ]
+   }
+  },
+  "open-boat": {
+   "name": "open-boat",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "fling",
+   "textSnippet": "This boat is far away. If you miss, a flag shows where the cat landed.",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 58 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 58 Pause Special delivery This boat is far away. If you miss, a flag shows where the cat landed. Stuck? Show me .catapult Let go!",
+   "chunkHash": "d6a1e4ca5422",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "letgo": [
+     500,
+     438,
+     150,
+     80
+    ],
+    "boat": [
+     1130,
+     500,
+     212,
+     188
+    ]
+   }
+  },
+  "open-signs": {
+   "name": "open-signs",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "signs",
+   "textSnippet": "Read what each cat wants, then click the right sign. Pinch paints wrong addresses on them. When he pops up, click him!",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 58 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 58 Pause This way Read what each cat wants, then click the right sign. Pinch paints wrong addresses on them. When he pops up, click him! wrong addresses Stuck? Show me #sea Cakes Cakes Bath Bath Beds Beds #tea <a #tea #bath #bed #sea",
+   "chunkHash": "d6a1e4ca5422",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panel": [
+     328,
+     309,
+     384,
+     114
+    ],
+    "pinch": [
+     523,
+     478,
+     104,
+     130
+    ]
+   }
+  },
+  "open-ghost": {
+   "name": "open-ghost",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "ghost",
+   "textSnippet": "You are the ghosts! Press space as the car reaches each door. The closer the car is, the more points you get.",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 58 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 58 Pause The ghost train You are the ghosts! Press space as the car reaches each door. The closer the car is, the more points you get. space points Stuck? Show me ghost 1 ghost 2 ghost 3 0 .ghost1 .ghost2 .ghost3 BOO! space",
+   "chunkHash": "d6a1e4ca5422",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panels": [
+     225,
+     115,
+     1365,
+     196
+    ],
+    "boo": [
+     722,
+     630,
+     196,
+     82
+    ]
+   }
+  },
+  "open-toms": {
+   "name": "open-toms",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "toms",
+   "textSnippet": "Pinch is throwing tomatoes! Make each Tom jump just before one reaches him.",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 58 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 58 Pause The Three Toms Pinch is throwing tomatoes! Make each Tom jump just before one reaches him. Stuck? Show me 1 1 2 2 3 3 The Toms are covered in tomato Try again",
+   "chunkHash": "d6a1e4ca5422",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "hits": [
+     1216,
+     58,
+     200,
+     46
+    ],
+    "pinch": [
+     1490,
+     468,
+     96,
+     158
+    ]
+   }
+  },
+  "open-squeeze": {
+   "name": "open-squeeze",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "phone",
+   "textSnippet": "Pinch is throwing hats. Each ring shows where one will land. Get a cat there! Wide page: a row. Small page: a tower.",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 57 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 57 Pause The big squeeze Pinch is throwing hats. Each ring shows where one will land. Get a cat there! Wide page: a row. Small page: a tower. ring Stuck? Show me 795 px @media",
+   "chunkHash": "d6a1e4ca5422",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "rule": [
+     1011,
+     117,
+     556,
+     137
+    ],
+    "handle": [
+     1008,
+     370,
+     58,
+     196
+    ]
+   }
+  },
+  "open-scooter": {
+   "name": "open-scooter",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "queenie",
+   "textSnippet": "Go fast to jump the gaps. Go slow past the cats. Catch Pinch!",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 57 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 57 Pause Faster! Go fast to jump the gaps. Go slow past the cats. Catch Pinch! fast slow Stuck? Show me go slow go fast go slow .scooter",
+   "chunkHash": "d6a1e4ca5422",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "gap": [
+     693,
+     425,
+     158,
+     100
+    ],
+    "boat": [
+     770,
+     58,
+     240,
+     46
+    ]
+   }
+  },
+  "open-golden": {
+   "name": "open-golden",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "heist",
+   "textSnippet": "Get Tuppence over the wall and the sea to the Golden Hat. The trampoline is new. Its number is how many seconds it waits before it opens. Set all three numbers, then press Go.",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 57 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 57 Pause The Golden Hat Get Tuppence over the wall and the sea to the Golden Hat. The trampoline is new. Its number is how many seconds it waits before it opens. Set all three numbers, then press Go. Golden Hat trampoline Go Stuck? Show me 80 px .board .catapult .trampoline Go!",
+   "chunkHash": "d6a1e4ca5422",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panels": [
+     155,
+     120,
+     1092,
+     196
+    ],
+    "go": [
+     1488,
+     368,
+     108,
+     84
+    ]
+   }
+  },
+  "open-yours": {
+   "name": "open-yours",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "own",
+   "textSnippet": "This pier is all yours. A cat tells you what it would like. Click a thing on the pier, then change it.",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 57 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 57 Pause Your own pier This pier is all yours. A cat tells you what it would like. Click a thing on the pier, then change it. yours Stuck? Show me .wheel { Delete none spin swing bounce float shake .wheel:hover none grow jump turn hide Day Sunset Night Two things that do the SAME move, but one starts later.",
+   "chunkHash": "d6a1e4ca5422",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "panel": [
+     1122,
+     119,
+     512,
+     368
+    ],
+    "tray": [
+     5,
+     686,
+     1112,
+     76
+    ]
+   }
+  },
+  "open-day": {
+   "name": "open-day",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "own",
+   "textSnippet": "You are open! Happy cats give you hats, and thieves steal them. Get 28 hats. When a thief reaches one of your things, point at that thing to throw him off.",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 56 Pause Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 56 Pause Your own pier You are open! Happy cats give you hats, and thieves steal them. Get 28 hats. When a thief reaches one of your things, point at that thing to throw him off. 28 hats point Stuck? Show me My pier Thief Thief",
+   "chunkHash": "d6a1e4ca5422",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x764",
+   "by": "opening-shots-game",
+   "marks": {
+    "hats": [
+     1107,
+     58,
+     150,
+     46
+    ],
+    "thief": [
+     724,
+     620,
+     92,
+     48
+    ]
+   }
+  },
+  "open-more": {
+   "name": "open-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Pick what to play next.",
+   "cardText": "Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 56 Pause Go to the end questions Hold On to Your Hats! The wheel The gap Special delivery This way Ghost train The Toms The squeeze Queenie Golden Hat Your pier More to try End questions Minutes of the lesson left: 56 Pause Go to the end questions Your job now: Pick what to play next. Stuck? Show me Your job now: Pick what to play next. Stuck? Show me Your pier is open! What will you play next? All aboard! Not played yet Throw every cat into a boat before they sail. Not played yet Copycats Not played yet Make your cat move just like the boss cat. Not played yet In the dark Not played yet Five ghost rides. No seconds on the track. Not played yet Boing! Not played yet Bounce the cats across. Three wet cats ends it. Not played yet Busload! Not played yet They all want something. Send each cat to the right place, fast. Not played yet Hat trick Not played yet Twelve goes at the Golden Hat. The wall moves. Not played yet",
+   "chunkHash": "d6a1e4ca5422",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x755",
+   "by": "opening-shots-game",
+   "marks": {
+    "end": [
+     1416,
+     2,
+     204,
+     42
+    ],
+    "tile": [
+     1050,
+     203,
+     456,
+     276
+    ]
+   }
   }
  }
 }

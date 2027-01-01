@@ -26,45 +26,160 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "The Operation",
-     "sub": "KS3 Digital Technology · J1 · Lesson 6",
-     "notes": "WHERE THE CLASS IS: coming in, sitting at any PC and logging in.\n\nSAY: welcome them in. Ask them to log in and open the class link.\n\nWHEN TO MOVE: when most pupils are logged in, stop the room. Eyes front."
+     "sub": "Find out what is inside a computer — J1 · Lesson 6 of 17",
+     "notes": "WHEN: pupils are coming in and logging in. They open the class link, but they do not open Lesson 6 yet.\n\nSAY: welcome. Log in, open the class link, and then look at the board. Do not open Lesson 6 until I tell you.\n\nWHY: the website puts pupils into twos in the order they open the lesson. It works best if everybody opens it together.\n\nTHEN SAY: these opening slides take about four minutes."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "In this lesson you will…",
-     "bullets": [
-      "Name the seven main parts inside a computer and say what each one does.",
-      "Say what the operating system is and what it does.",
-      "Say how the processor and memory work together, step after step."
-     ],
-     "notes": "WHERE THE CLASS IS: eyes front.\n\nSAY: read the three aims slowly.\n\nWHEN TO MOVE: straight on."
-    },
-    {
-     "kind": "bullets",
-     "bg": "section",
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
      "heading": "What today is about",
-     "size": 15,
-     "bullets": [
-      "A computer is a box of parts. Each part has one job.",
-      "Today you open one up, on screen, and fix it.",
-      "Then you find out who tells the parts what to do.",
-      "You work with a partner. The website picks your partner."
+     "show": [
+      {
+       "rows": [
+        [
+         "What do you do?",
+         "You open up a computer on your screen. You take its parts out, one at a time."
+        ],
+        [
+         "What do you find out?",
+         "There are seven main parts inside a computer. Each part has **one job**."
+        ],
+        [
+         "How do you find out?",
+         "You take a part out and see what goes wrong. That tells you what the part was for."
+        ],
+        [
+         "Who do you work with?",
+         "A partner at another PC in this room. The website picks your partner."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: eyes front.\n\nSAY: read the four lines. A computer is a box of parts. Each part has one job. Today you open one up, on screen, and fix it.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: what do you think is inside the computer in front of you? Take three or four answers. Do not say who is right. They will find out.\n\nTHEN SAY: nobody is going to open a real PC today. It all happens on your screen."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Getting started",
-     "size": 15,
-     "bullets": [
-      "Sign in to the class website.",
-      "Open Lesson 6.",
-      "The website finds your partner. Wait for the screen to say who.",
-      "Do not log in on two PCs."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "How do you find out what a part does?",
+     "sub": "Think about a bicycle.",
+     "show": [
+      {
+       "three": [
+        [
+         "Take one part out",
+         "Somebody takes the **chain** off a bicycle."
+        ],
+        [
+         "See what goes wrong",
+         "You push the pedals. They turn, but the bicycle does not move."
+        ],
+        [
+         "Work out its job",
+         "So the chain’s job is to make the wheel turn when you pedal."
+        ]
+       ]
+      },
+      {
+       "bar": "Today you do the same with a computer: take a part out, see what goes wrong, work out its job."
+      }
      ],
-     "notes": "WHERE THE CLASS IS: at their PCs, about to open Lesson 6.\n\nSAY: read the four lines. The website pairs pupils in the order they arrive. If the class is an odd number, the last three work as a team of three.\n\nWHEN TO MOVE: when every pair has pressed Begin and the patient is on the table. The room now runs itself."
+     "notes": "SAY: read the three boxes in order.\n\nASK: what if somebody takes the brakes off? What goes wrong, and so what is the job of the brakes? The answer is that you cannot stop, so their job is to stop the bicycle.\n\nTHEN SAY: that is the whole idea of today. Take one part out. See what goes wrong. That tells you its job."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "This is Bernadette. She is your patient.",
+     "sub": "She is a computer, and you are a doctor for the day.",
+     "show": [
+      {
+       "beside": "open-patient",
+       "share": 0.52,
+       "with": [
+        [
+         "Bernadette",
+         "She talks to you in writing. There is no sound.",
+         "face"
+        ],
+        [
+         "Her problem",
+         "Nobody wrote down which part inside her does which job."
+        ],
+        [
+         "Your doctor name",
+         "The website gives you a name, like **Dr Marmalade**."
+        ],
+        [
+         "Your partner",
+         "You see only a doctor name. You find out who it is near the end.",
+         "partner"
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to the face on the picture. Then read each box aloud.\n\nSAY: a patient is somebody a doctor looks after. Your patient is a computer.\n\nALSO SAY: if there is an odd number of us, the last three work as a team of three.\n\nTHEN SAY: you and your partner work on the same Bernadette. If your partner takes a part out, you see it on your screen too."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, in five steps",
+     "sub": "You do them in this order.",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "1. The operation",
+         "You and your partner work together. Find the job of all seven parts."
+        ],
+        [
+         "2. The contest",
+         "Now you play **against** your partner. Four rounds, 17 questions."
+        ],
+        [
+         "3. Extra jobs",
+         "Six more things to try, until your teacher says stop."
+        ],
+        [
+         "4. Exit check",
+         "Four questions, on your own."
+        ],
+        [
+         "5. Finish",
+         "Answer **How did it go?** Everybody does this before they leave."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: these are the five steps. Read each row aloud.\n\nTHEN SAY: what you learn in step 1 is what you need to win in step 2. So read carefully, and do not rush the operation."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "You do not know what to do",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "You click the wrong job",
+         "That is fine. Read what Bernadette says again. Then click a different job."
+        ],
+        [
+         "Nothing is happening",
+         "Your partner may still be thinking. The screen tells you when you have to wait."
+        ],
+        [
+         "Your screen goes wrong",
+         "Reload the page. You come back to the same place."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read each row aloud.\n\nALSO SAY: open the lesson on one PC only. If you log in on two, the website thinks you are two people.\n\nNEXT: now everybody opens Lesson 6 together. Each screen says who your partner is. Read the cards about Bernadette, and then click **Begin the operation**. When you can see her parts, stop and look at the board."
     }
    ]
   },
@@ -74,16 +189,67 @@
    "label": "The operation",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The operation",
-     "size": 15,
-     "bullets": [
-      "Seven parts come out. Each one has a job card.",
-      "You and your partner share one patient and take turns.",
-      "Read what the patient says on screen. There is no sound."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "This is the operating table",
+     "show": [
+      {
+       "beside": "open-table",
+       "share": 0.62,
+       "with": [
+        [
+         "Bernadette talks here",
+         "Read what she says every time. It is your only clue."
+        ],
+        [
+         "Her parts",
+         "Click a part to take it out. The parts have no names yet."
+        ],
+        [
+         "Her chart",
+         "There is a line for each of the seven jobs. Your answers go here.",
+         "chart"
+        ],
+        [
+         "Your job now",
+         "This line tells you what to do next.",
+         "job"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: working in pairs on the operating table, for about sixteen minutes.\n\nSAY: nothing, once they are in. Walk round and ask one question: what did the patient just say? Never tell them which card is right.\n\nWHEN TO MOVE: when most pairs are on the contest."
+     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nDO: point to each place on the picture as you read its box.\n\nSAY: click one part. It comes out, and Bernadette tells you what has gone wrong.\n\nASK: where does your answer go when you get it right? The answer is on her chart.\n\nALSO SAY: the small words beside your job line tell you what your partner is doing. You both work at the same time."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "You took a part out. What next?",
+     "show": [
+      {
+       "beside": "open-cards",
+       "share": 0.56,
+       "with": [
+        [
+         "The part",
+         "This is what you took out.",
+         "part"
+        ],
+        [
+         "What Bernadette says",
+         "She tells you what she cannot do without it."
+        ],
+        [
+         "Seven jobs",
+         "Ask yourself: which of these has she lost? Click that one.",
+         "jobs"
+        ]
+       ]
+      },
+      {
+       "bar": "One of the things inside her is not a part at all. See if you can spot it."
+      }
+     ],
+     "notes": "DO: point to the part, then to what Bernadette says, then to the list of jobs.\n\nSAY: do not guess from the picture. Read what she says. Then look for the job that has stopped.\n\nWATCH OUT FOR: a pupil who clicks down the list until one works. Ask: \"What did Bernadette just say?\" Never tell them which job is right.\n\nALSO SAY: if you hold a part for more than a minute, it goes back in. You can take it out again.\n\nLEAVE THIS SLIDE UP while they work. The operation takes about fourteen minutes. When all seven jobs are on the chart, the screen offers the contest.\n\nNEXT: when the first pairs reach the contest, stop the class and show the next slide."
     }
    ]
   },
@@ -93,17 +259,97 @@
    "label": "The contest",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The contest",
-     "size": 15,
-     "bullets": [
-      "Four rounds against your partner.",
-      "The same question on both screens.",
-      "Nobody sees your answer until you have both answered.",
-      "One point for each right answer."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Now you play against your partner",
+     "sub": "The contest has four rounds. You get one point for each right answer.",
+     "show": [
+      {
+       "label": 330,
+       "rows": [
+        [
+         "1. Ward round",
+         "Six more computers are broken. Click the part that each one needs."
+        ],
+        [
+         "2. Who is in charge?",
+         "Something has to tell all the parts what to do. Find out what it is."
+        ],
+        [
+         "3. Inside Bernadette’s head",
+         "Watch a short film of her doing a sum. Then answer three questions about it."
+        ],
+        [
+         "4. The real names",
+         "Match each job to the real name of the part."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: each pupil playing against the partner, for about twenty-four minutes.\n\nSAY: read the four lines. A pupil who answers fast waits for the partner. Encourage the slower one, not the fast one.\n\nWHEN TO MOVE: about minute 45, or when most pairs are on the extra jobs. Pupils who finish the contest do the extra jobs until you call STOP."
+     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: you were partners. Now you are playing against each other. Read each row aloud.\n\nALSO SAY: a ward is a room in a hospital with many patients. On a ward round, a doctor visits them one after another.\n\nALSO SAY: in round 4, some names have letters after them in brackets. The letters are the short name for the same part.\n\nALSO SAY: if you have no partner, you play against Bernadette. If you are still doing the operation, finish it first. Your contest will be waiting."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "What a question looks like",
+     "sub": "This one is from round 1.",
+     "show": [
+      {
+       "beside": "open-question",
+       "share": 0.64,
+       "with": [
+        [
+         "The problem",
+         "Read what the broken computer says."
+        ],
+        [
+         "The parts",
+         "Click the one this computer needs. Now they have names."
+        ],
+        [
+         "The points",
+         "Your row says **you**. Each dot is one question.",
+         "points"
+        ]
+       ]
+      },
+      {
+       "bar": "You both get the same question. Nobody sees the answer until you have **both** answered."
+      }
+     ],
+     "notes": "DO: point to each part of the picture as you read its box.\n\nSAY: answer on your own. Do not say your answer out loud, because your partner can hear you.\n\nASK: you have answered, and nothing has happened. Is it broken? The answer is no. Your partner is still thinking, so wait.\n\nWATCH OUT FOR: a fast pupil who tries to hurry a slow one. There are no points for speed."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "One question is different",
+     "sub": "In round 3, you put four steps in order.",
+     "show": [
+      {
+       "beside": "open-order",
+       "share": 0.56,
+       "with": [
+        [
+         "Four steps",
+         "They are from the film, but they are mixed up.",
+         "steps"
+        ],
+        [
+         "**Move up** and **Move down**",
+         "Click these until the step that happens first is at the top."
+        ],
+        [
+         "**Lock in this order**",
+         "Click this when you are sure. You cannot change it after that.",
+         "lock"
+        ]
+       ]
+      },
+      {
+       "bar": "The film is short and has no sound, so watch it closely the first time."
+      }
+     ],
+     "notes": "SAY: read each box aloud. The steps on the board are in the wrong order. I am not going to tell you the right one.\n\nLEAVE THIS SLIDE UP while they play. The contest takes about twenty minutes.\n\nALSO SAY, when the first pairs finish: now you see your partner's real name. After that there are six extra jobs. Do them in any order. They have no points, and you carry on until I say stop."
     }
    ]
   },
@@ -114,16 +360,29 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "STOP · Exit check",
-     "size": 15,
-     "bullets": [
-      "Four questions, on your own.",
-      "Then How did it go?"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The end of the lesson",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "1. Stop what you are doing",
+         "Still in the contest? Click **Leave the contest**. Then click **Finish the lesson**."
+        ],
+        [
+         "2. Exit check",
+         "Four questions about today. Do them on your own. Your teacher sees your answers."
+        ],
+        [
+         "3. How did it go?",
+         "Tell your teacher honestly. Everybody does this before they leave."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: some pupils are on the extra jobs. Some are finishing the contest. Stop the room. Ask for eyes on you for one minute.\n\nSAY: \"STOP. If you are still in the contest, click Leave the contest. Then click Finish the lesson. Four questions come next. Answer them on your own. They are marked, and I see every answer on my Live tab.\"\n\nWHEN TO MOVE: tell them to start the four questions. When most pupils have finished the How did it go? screen, put the last slide up."
+     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read each row aloud. Then wait until everybody has clicked **Finish the lesson**.\n\nALSO SAY: the screen does not tell you the answers until you have finished all four questions.\n\nALSO SAY: if you did not finish the contest, that is all right. You keep the points you have."
     }
    ]
   },
@@ -137,10 +396,11 @@
      "bg": "closer",
      "heading": "Before you leave",
      "bullets": [
-      "Sign out.",
-      "Leave the PC as you found it."
+      "Sign out. If you do not, the next person here can see your work.",
+      "Push in your chair, and leave the desk tidy.",
+      "Today you took a computer apart and worked out what every part does."
      ],
-     "notes": "WHERE THE CLASS IS: finishing How did it go?\n\nSAY: end on what they achieved. Today you took a computer apart and put it right. See you in a fortnight.\n\nWHEN TO MOVE: before anyone leaves, check that every pupil has finished How did it go? and signed out."
+     "notes": "WHEN: pupils have finished How did it go?\n\nSAY: read the first two lines, and wait for the class to do them.\n\nASK: you shut the computer down. Which part still has your work in it? The answer is the storage drive. ASK: which part does all the thinking? The answer is the processor. ASK: what tells all the parts what to do? The answer is the operating system. On these PCs, that is Windows.\n\nTHEN SAY: read the last line. See you next time."
     }
    ]
   }

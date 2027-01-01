@@ -102,7 +102,21 @@
    "contentVersion": "2027-01-01b",
    "crop": null,
    "chunkHash": "c5f010a12a93",
-   "px": "1372x1302"
+   "px": "1372x1302",
+   "marks": {
+    "fred": [
+     55,
+     533,
+     1257,
+     426
+    ],
+    "leave": [
+     96,
+     1108,
+     1176,
+     84
+    ]
+   }
   },
   "matched": {
    "name": "matched",
@@ -130,7 +144,27 @@
    "contentVersion": "2027-01-01b",
    "crop": null,
    "chunkHash": "c5f010a12a93",
-   "px": "1372x1500"
+   "px": "1372x1500",
+   "marks": {
+    "reply": [
+     66,
+     885,
+     1241,
+     132
+    ],
+    "report": [
+     66,
+     1252,
+     297,
+     86
+    ],
+    "leave": [
+     66,
+     1359,
+     1177,
+     88
+    ]
+   }
   },
   "extras": {
    "name": "extras",
@@ -145,6 +179,243 @@
    "crop": null,
    "chunkHash": "709af9c8772e",
    "px": "1572x1068"
+  },
+  "open-waiting": {
+   "name": "open-waiting",
+   "kind": "app",
+   "chunkId": "training-1",
+   "selector": ".pyrun-run, .pyw-stage",
+   "textSnippet": "And what may I call you?",
+   "contentAnchor": "And what may I call you?",
+   "cardText": "Run this bot THE CONVERSATION THE BOT And what may I call you? Your reply Send THE CONSOLE Running your program…",
+   "chunkHash": "623cf7ca1480",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x872",
+   "by": "opening-shots",
+   "marks": {
+    "run": [
+     12,
+     12,
+     309,
+     107
+    ],
+    "bot": [
+     12,
+     291,
+     1400,
+     378
+    ],
+    "reply": [
+     14,
+     534,
+     1396,
+     133
+    ],
+    "console": [
+     12,
+     697,
+     1400,
+     163
+    ]
+   }
+  },
+  "open-gaps": {
+   "name": "open-gaps",
+   "kind": "app",
+   "chunkId": "training-3",
+   "selector": ".pyrun-cols, .pyrun-run",
+   "textSnippet": "a name for the box the answer goes into (one word, no spaces) · the question the bot asks — write your own",
+   "contentAnchor": "a name for the box the answer goes into (one word, no spaces) · the question the bot asks — write your own",
+   "cardText": "THE LINES input(\"What is your favourite colour?\") colour = \"What is your favourite colour?\" = input(\"\") a name for the box the answer goes into (one word, no spaces) · the question the bot asks — write your own print(\"That is me finished.\") print(\"Nice one. \" + + \" it is.\") the same box name you typed on the line with input( ) in it YOUR PROGRAM 1. print(\"Bench bot, ready.\") Put this line back Run my bot",
+   "chunkHash": "e4513860ebea",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x1328",
+   "by": "opening-shots",
+   "marks": {
+    "tray": [
+     12,
+     12,
+     686,
+     1170
+    ],
+    "prog": [
+     726,
+     12,
+     686,
+     1170
+    ],
+    "gap": [
+     38,
+     395,
+     634,
+     311
+    ],
+    "run": [
+     12,
+     1210,
+     296,
+     107
+    ]
+   }
+  },
+  "open-bench": {
+   "name": "open-bench",
+   "kind": "app",
+   "chunkId": "mybot",
+   "selector": ".pye-strip-h, .pye-starter",
+   "textSnippet": "Not sure where to start? Press Write the shape for me. It puts in starter lines. You still write your own words.",
+   "contentAnchor": "Not sure where to start? Press Write the shape for me. It puts in starter lines. You still write your own words.",
+   "cardText": "WHAT YOUR BOT HAS TO DO Not sure where to start? Press Write the shape for me. It puts in starter lines. You still write your own words. Write the shape for me",
+   "chunkHash": "743de12bce59",
+   "contentVersion": "2027-01-01c",
+   "px": "1544x1024",
+   "by": "opening-shots",
+   "marks": {
+    "jobs": [
+     12,
+     57,
+     1520,
+     167
+    ],
+    "code": [
+     12,
+     252,
+     1520,
+     592
+    ],
+    "shape": [
+     12,
+     929,
+     380,
+     84
+    ]
+   }
+  },
+  "open-program": {
+   "name": "open-program",
+   "kind": "film-frame",
+   "src": "assets/video/j2/j2-l3-a.mp4",
+   "tSeconds": 166,
+   "filmHash": "2aa1d2890b3c",
+   "crop": [
+    86,
+    76,
+    1110,
+    280
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "a whole chatbot program: one line to greet, one to ask and keep, one to reply",
+   "contentVersion": "2027-01-01c",
+   "px": "1110x280",
+   "by": "opening-shots",
+   "marks": {
+    "greet": [
+     44,
+     54,
+     640,
+     56
+    ],
+    "ask": [
+     44,
+     121,
+     640,
+     56
+    ],
+    "reply": [
+     44,
+     188,
+     690,
+     56
+    ]
+   }
+  },
+  "open-talk": {
+   "name": "open-talk",
+   "kind": "app",
+   "chunkId": "workshop",
+   "selector": ".dossier-demo .pyx",
+   "textSnippet": "Last word: Sorcha likes toast, so I like Sorcha.",
+   "contentAnchor": "Last word: Sorcha likes toast, so I like Sorcha.",
+   "cardText": "A CHATBOT THE BOT Hello. What is your first name? THE PERSON TYPING Sorcha THE BOT Nice to meet you, Sorcha. THE BOT What did you have for breakfast, Sorcha? THE PERSON TYPING Toast THE BOT Toast is a great choice, Sorcha. THE BOT Last word: Sorcha likes toast, so I like Sorcha.",
+   "chunkHash": "088b85425bcb",
+   "contentVersion": "2027-01-01c",
+   "px": "1204x1146",
+   "by": "opening-shots",
+   "marks": {
+    "asks": [
+     42,
+     105,
+     986,
+     126
+    ],
+    "person": [
+     176,
+     251,
+     986,
+     126
+    ],
+    "reply": [
+     42,
+     397,
+     986,
+     126
+    ]
+   }
+  },
+  "open-extras": {
+   "name": "open-extras",
+   "kind": "app",
+   "chunkId": "extras",
+   "selector": ".card.pyrun-hub",
+   "textSnippet": "Running out of time? Click here to carry on with the rest of the lesson.",
+   "contentAnchor": "Running out of time? Click here to carry on with the rest of the lesson.",
+   "cardText": "EXTRA JOBS The Workshop's extra jobs These three jobs are extra. They carry no points, and nothing is saved. Job 1 — a bot that asks about the weekend One question, one reply, all your own words. Job 2 — make it louder Print one message between two lines of dashes. Job 3 — the neater way to join words A shortcut real Python programmers use every day. Running out of time? Click here to carry on with the rest of the lesson.",
+   "chunkHash": "709af9c8772e",
+   "contentVersion": "2027-01-01c",
+   "px": "1544x1036",
+   "by": "opening-shots",
+   "marks": {
+    "jobs": [
+     72,
+     325,
+     1400,
+     498
+    ],
+    "finish": [
+     72,
+     889,
+     1016,
+     84
+    ]
+   }
+  },
+  "open-film": {
+   "name": "open-film",
+   "kind": "app",
+   "chunkId": "film-a",
+   "selector": ".card.video-card",
+   "textSnippet": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
+   "contentAnchor": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
+   "cardText": "How a program waits for you (the film) Watch on your own computer. There is no sound. The buttons underneath jump to each part. What a chatbot really is The program stops and waits Reading the whole program Done watching",
+   "chunkHash": "f14a6e76624d",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1404",
+   "by": "opening-shots",
+   "marks": {
+    "parts": [
+     69,
+     1151,
+     1503,
+     65
+    ],
+    "done": [
+     69,
+     1242,
+     335,
+     102
+    ]
+   }
   }
  }
 }

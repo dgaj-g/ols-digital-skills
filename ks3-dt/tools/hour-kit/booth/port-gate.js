@@ -10,7 +10,7 @@ const WANT = {
   'hour/lesson.css': '78d54ab33dfc3052e9627d5223e698d250bc3a62e6fbe2f93ed4124b0addd492', /* 30 Dec 2026 (before: e023ac4c): clearer words for a newcomer */
   'hour/lesson.js': 'e84666273e4f4201ddf7560185e2f29bf332b3e6d43d5f3acd0bd2a3931d84de', /* 30 Dec 2026 (before: 6bcc5f7a): clearer words for a newcomer */
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef', /* 28 Dec 2026 (before: 63636275): the private comment box is on the last screen */
-  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
+  'hour/shell.js': '16119b4d950e6b34fea799009cf1fdd546338e9fded6e6e9cd0e1edcb197fb97', /* 28 Dec 2026 (before: 29e8d83c): the private comment box is on the last screen */
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/strings.js': '9facb574dcf1845566a128df8d4c7ab12b5f8996a16e358b23f8a79842fb9b5c' /* 31 Dec 2026 (before: 3f53beed): reworded after a fresh read */
 };

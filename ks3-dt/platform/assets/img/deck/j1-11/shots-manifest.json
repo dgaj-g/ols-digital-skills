@@ -60,6 +60,395 @@
    "chunkHash": "662959584d94",
    "contentVersion": "2026-12-30g",
    "px": "2049x941"
+  },
+  "open-dogs": {
+   "name": "open-dogs",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "tug",
+   "textSnippet": "2 of 6 dogs look at Walter SAUSAGES Do what each dog asks: Is that a crumb? Make him bigger. His edges are hard to see. Change the colour behind him. Is he a star? Put a star behind him.",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 59 Pause Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 59 Pause Templates Media Text Shapes Background Bring background back Crop Flip 100% ↶ ↷ Position Duplicate Group Delete − + 2 of 6 dogs look at Walter SAUSAGES Do what each dog asks: Is that a crumb? Make him bigger. His edges are hard to see. Change the colour behind him. Is he a star? Put a star behind him. 2 of 6 dogs look at Walter Do what each dog asks: Is that a crumb? Make him bigger. His edges are hard to see. Change the colour behind him. Is he a star? Put a star behind him. Stuck? Show me",
+   "chunkHash": "662959584d94",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x881",
+   "by": "opening-shots-game",
+   "marks": {
+    "count": [
+     1272,
+     104,
+     356,
+     54
+    ],
+    "asks": [
+     1272,
+     248,
+     356,
+     344
+    ],
+    "sausage": [
+     1275,
+     782,
+     352,
+     88
+    ],
+    "board": [
+     460,
+     325,
+     780,
+     390
+    ],
+    "undo": [
+     450,
+     113,
+     80,
+     45
+    ]
+   }
+  },
+  "open-words": {
+   "name": "open-words",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "words",
+   "textSnippet": "A NOTE FROM ORLA Pick a design on the left. Double-click its words and type your own, so people want Walter. Then tell them when and where to meet him: Saturday 11 am, Hillside Dog Rescue. Orla Test it on drivers",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 59 Pause Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 59 Pause Templates Media Text Shapes Background YOUR BIG WORDS When and where YOUR BIG WORDS YOUR BIG WORDS When and where When and where YOUR BIG WORDS When and where YOUR BIG WORDS YOUR BIG WORDS When and where When and where YOUR BIG WORDS When and where YOUR BIG WORDS YOUR BIG WORDS When and where When and where ↶ ↷ Position Duplicate Group Delete − + STILL WAITING FOR YOU STILL WAITING FOR YOU Saturday 11 am Hillside Dog Rescue Saturday 11 am Hillside Dog Rescue A NOTE FROM ORLA Pick a design on the left. Double-click its words and type your own, so people want Walter. Then tell them when and where to meet him: Saturday 11 am, Hillside Dog Rescue. Orla Test it on drivers A NOTE FROM ORLA Test it on drivers T 🔓 T 🔓 🔓 Stuck? Show me",
+   "chunkHash": "662959584d94",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x881",
+   "by": "opening-shots-game",
+   "marks": {
+    "tools": [
+     6,
+     112,
+     106,
+     505
+    ],
+    "designs": [
+     135,
+     150,
+     275,
+     435
+    ],
+    "note": [
+     1330,
+     150,
+     293,
+     294
+    ],
+    "test": [
+     1330,
+     460,
+     293,
+     59
+    ],
+    "layers": [
+     1322,
+     530,
+     308,
+     212
+    ],
+    "board": [
+     460,
+     313,
+     830,
+     416
+    ],
+    "stuck": [
+     1008,
+     110,
+     214,
+     50
+    ]
+   }
+  },
+  "open-shadow": {
+   "name": "open-shadow",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "night",
+   "textSnippet": "MILL ROAD, NO LIGHTS Make the cars stop for Shadow. 0 stopped Car 5 is the singing teacher. What would make her stop?",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 57 Pause Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 57 Pause Templates Media Text Shapes Background Bebas Playfair Caveat Space Nunito 170 ⌖ Bold Left Centre Right 0 0 0 110% 100% ↶ ↷ Position Duplicate Group Delete − + MEET SHADOW MEET SHADOW MILL ROAD, NO LIGHTS Make the cars stop for Shadow. 0 stopped Car 5 is the singing teacher. What would make her stop? MILL ROAD, NO LIGHTS 0 stopped Car 5 is the singing teacher. What would make her stop? T 🔓 🔓 Stuck? Show me",
+   "chunkHash": "662959584d94",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x881",
+   "by": "opening-shots-game",
+   "marks": {
+    "cars": [
+     1330,
+     210,
+     295,
+     66
+    ],
+    "stopped": [
+     1322,
+     266,
+     310,
+     112
+    ],
+    "board": [
+     440,
+     163,
+     872,
+     717
+    ],
+    "colour": [
+     135,
+     395,
+     285,
+     145
+    ]
+   }
+  },
+  "open-door": {
+   "name": "open-door",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "door",
+   "textSnippet": "WALTER’S SIGN Put your own words on it. Five callers are coming. What will your sign make them do? Give me an ideaHang it on his door",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 56 Pause Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 56 Pause Templates Media Text Shapes Background Bebas Playfair Caveat Space Nunito 210 ⌖ Bold Left Centre Right 0 0 0 100% 100% ↶ ↷ Position Duplicate Group Delete − + FREE HUGS FREE HUGS WALTER’S SIGN Put your own words on it. Five callers are coming. What will your sign make them do? Give me an ideaHang it on his door WALTER’S SIGN Put your own words on it. Five callers are coming. What will your sign make them do? Give me an idea Hang it on his door T 🔓 🔓 🔓 Stuck? Show me",
+   "chunkHash": "662959584d94",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x881",
+   "by": "opening-shots-game",
+   "marks": {
+    "job": [
+     1330,
+     120,
+     300,
+     165
+    ],
+    "idea": [
+     1330,
+     313,
+     292,
+     58
+    ],
+    "hang": [
+     1330,
+     384,
+     292,
+     58
+    ]
+   }
+  },
+  "open-duke": {
+   "name": "open-duke",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "mine",
+   "textSnippet": "MAKE IT MOVE Click Duke, then Animate. Choose how he arrives. Then do the same with each lot of words. 3 things move so far. You can have 4. Switch it on",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 56 Pause Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 56 Pause Templates Media Text Shapes Background How does it arrive? Rise Drop Pan Pop Stomp Tumble Wiggle Fade ↶ ↷ Position Animate ▶ Play Duplicate Group Delete − + WALK ME WALK ME Saturday 11 am Saturday 11 am Hillside Dog Rescue Hillside Dog Rescue MAKE IT MOVE Click Duke, then Animate. Choose how he arrives. Then do the same with each lot of words. 3 things move so far. You can have 4. Switch it on MAKE IT MOVE 3 things move so far. You can have 4. Switch it on T 🔓 T 🔓 T 🔓 🔓 Stuck? Show me",
+   "chunkHash": "662959584d94",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x881",
+   "by": "opening-shots-game",
+   "marks": {
+    "animate": [
+     620,
+     112,
+     92,
+     42
+    ],
+    "arrive": [
+     130,
+     128,
+     295,
+     314
+    ],
+    "job": [
+     1330,
+     145,
+     292,
+     182
+    ],
+    "on": [
+     1330,
+     393,
+     292,
+     60
+    ],
+    "play": [
+     718,
+     112,
+     92,
+     42
+    ]
+   }
+  },
+  "open-more": {
+   "name": "open-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Pick what to play next.",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 55 Pause Go to the end questions Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 55 Pause Go to the end questions Your job now: Pick what to play next. Stuck? Show me Your job now: Pick what to play next. Stuck? Show me Walter has a home! What will you do next? Pepper’s turn Not played yet New sausage tricks. Can you win all six dogs? Not played yet Sid wants a bad board Not played yet Make the worst board in town, on purpose. Not played yet Sid is back Not played yet Five mornings. Beat the bus every time. Not played yet The job machine Not played yet Spin for a mad customer, and make their board. Not played yet The long road Not played yet Read the boards. Three misses and you stop. Not played yet",
+   "chunkHash": "662959584d94",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x753",
+   "by": "opening-shots-game",
+   "marks": {
+    "tile": [
+     140,
+     206,
+     445,
+     260
+    ],
+    "end": [
+     1373,
+     5,
+     240,
+     38
+    ],
+    "machine": [
+     368,
+     476,
+     445,
+     260
+    ]
+   }
+  },
+  "open-van": {
+   "name": "open-van",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "rush",
+   "textSnippet": "MAKE IT FIT A phone STILL WAITING FOR YOU Saturday 11 am Hillside Dog Rescue Orla Lovely. Load it! When somebody rings, a box covers the top of the phone. Keep your words below it. Load it on the van",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 58 Pause Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 58 Pause Templates Media Text Shapes Background ↶ ↷ Position Duplicate Group Delete − + STILL WAITING FOR YOU STILL WAITING FOR YOU Saturday 11 am Hillside Dog Rescue Saturday 11 am Hillside Dog Rescue MAKE IT FIT A phone STILL WAITING FOR YOU Saturday 11 am Hillside Dog Rescue Orla Lovely. Load it! When somebody rings, a box covers the top of the phone. Keep your words below it. Load it on the van MAKE IT FIT STILL WAITING FOR YOU STILL WAITING FOR YOU Saturday 11 am Hillside Dog Rescue Saturday 11 am Hillside Dog Rescue Orla Load it on the van T 🔓 T 🔓 🔓 Stuck? Show me The van leaves in 3:25",
+   "chunkHash": "662959584d94",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x881",
+   "by": "opening-shots-game",
+   "marks": {
+    "clock": [
+     447,
+     182,
+     225,
+     105
+    ],
+    "fit": [
+     1326,
+     100,
+     302,
+     262
+    ],
+    "orla": [
+     1326,
+     368,
+     302,
+     186
+    ],
+    "load": [
+     1326,
+     562,
+     302,
+     66
+    ],
+    "board": [
+     687,
+     183,
+     380,
+     675
+    ]
+   }
+  },
+  "open-sid": {
+   "name": "open-sid",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "prank",
+   "textSnippet": "0 of 9 put right. The bus comes in 2:58 Sid Every gentleman needs a moustache.",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 58 Pause Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Minutes of the lesson left: 58 Pause Templates Media Text Shapes Background They are grouped, so they move together. ↶ ↷ Position Duplicate Ungroup Delete − + BUY MORE SAUSAGES BUY MORE SAUSAGES Saturday 11 am Hillside Dog Rescue Saturday 11 am Hillside Dog Rescue Sid was here Sid was here 0 of 9 put right. The bus comes in 2:58 Sid Every gentleman needs a moustache. 0 of 9 put right. The bus comes in 2:58 Sid 🔓 🔓 T 🔒 🔓 🔓 T 🔓 T 🔓 🔓 Stuck? Show me",
+   "chunkHash": "662959584d94",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x881",
+   "by": "opening-shots-game",
+   "marks": {
+    "count": [
+     1322,
+     104,
+     308,
+     86
+    ],
+    "says": [
+     1330,
+     195,
+     292,
+     110
+    ],
+    "layers": [
+     1326,
+     390,
+     302,
+     430
+    ],
+    "board": [
+     460,
+     313,
+     830,
+     415
+    ]
+   }
+  },
+  "open-result": {
+   "name": "open-result",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "start",
+   "textSnippet": "Orla A driver has only a few seconds. A few big, clear words work best. Now look at the board I made for Walter. Show me Walter’s board Drive again",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Pause Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Pause FREE CHIPS FREE CHIPS Today at Rosa’s Today at Rosa’s FREE CHIPS FREE CHIPS Today at Rosa’s Today at Rosa’s You scored 361 points. You beat Orla’s 300! Which boards can a driver read from far away? FREE CHIPS FREE CHIPS Today at Rosa’s Today at Rosa’s Two big words. Easy! DUCK RACE DUCK RACE Bring a duck Bring a duck Two big words. Easy! Lost parrot. Answers to Kevin. Does not answer politely. Lost parrot. Answers to Kevin. Does not answer politely. Thin, curly letters Disco at 7 Disco at 7 Teachers may dance Teachers may dance The words match the background Newtown Choir would like to invite one more loud person to join us on Tuesdays, because Mrs Quinn has moved to Spain and nobody can hear us any more. Newtown Choir would like to invite one more loud person to join us on Tuesdays, because Mrs Quinn has moved to Spain and nobody can hear us any more. Too many small words Orla A driver has only a few seconds. A few big, clear words work best. Now look at the board I made for Walter. Show me Walter’s board Drive again Orla A driver has only a few seconds. A few big, clear words work best. Now look at the board I made for Walter. Show me Walter’s board Drive again Stuck? Show me",
+   "chunkHash": "d023c1a30038",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x881",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-drive": {
+   "name": "open-drive",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "start",
+   "textSnippet": "Orla You get one point for every metre away you are when you press it. Then I ask what it said. A wrong answer loses those points. Start the engine",
+   "cardText": "Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Pause Look at Walter! Drive Sausages Words Van Shadow Sid Saturday Last board More to try End questions Pause Orla You get one point for every metre away you are when you press it. Then I ask what it said. A wrong answer loses those points. Start the engine Orla You get one point for every metre away you are when you press it. Then I ask what it said. A wrong answer loses those points. Start the engine Stuck? Show me",
+   "chunkHash": "d023c1a30038",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x881",
+   "by": "opening-shots-game",
+   "marks": {
+    "orla": [
+     45,
+     552,
+     795,
+     294
+    ],
+    "engine": [
+     73,
+     744,
+     275,
+     70
+    ],
+    "board": [
+     890,
+     271,
+     322,
+     170
+    ],
+    "stuck": [
+     1375,
+     77,
+     246,
+     61
+    ]
+   }
   }
  }
 }

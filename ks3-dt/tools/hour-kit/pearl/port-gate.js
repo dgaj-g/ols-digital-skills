@@ -160,7 +160,7 @@ const WANT = {
   'hour/more/scary.jpg': '26e6ebb5a839de5540da5faa7ec368afd896dd8cabf5fd08ad50f01b198119b7',
   'hour/more/trailer.jpg': '068c5f3cdf3275ee1c72fd458a3e00a74e92f48b4dd37bc12ae61e8bc7412f77',
   'hour/shell.css': '6b204cc6625553ac374c356656b5e50fd1307268c2cff07c9c0b1a8553791eef',
-  'hour/shell.js': 'c723cac93d733f88c25ccb2285d4db34872d5817c6b812581279b144cc8490ac',
+  'hour/shell.js': '16119b4d950e6b34fea799009cf1fdd546338e9fded6e6e9cd0e1edcb197fb97',
   'hour/sound.js': 'be840e1c544cfc007723653c81d90c4b1d450cd534cedb3848b1557386f884a9',
   'hour/spr/boat.png': '0ff9faea62d02f40312f2f4acda54d7e74beb4aefa253f74b96f30922c303f0d',
   'hour/spr/ext.png': '95cbd1a3bd3eab09cff9a9cf7ad8b21cddd9444cc2836e4161f65a9253057029',

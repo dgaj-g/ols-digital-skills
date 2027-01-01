@@ -26,31 +26,200 @@
      "bg": "title",
      "kicker": "OUR LADY’S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Web Design 2",
-     "sub": "This pier is a web page. Today you make it move.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. This web page is a seaside pier run by cats. It belongs to a cat called Tuppence, and nothing on it works. First, pupils make the big wheel turn. Then come five warm-up questions from earlier lessons. The screen marks the answers.\n\nSAY: come in, sign in, open the class link and follow your screen."
+     "sub": "This pier is a web page, but nothing on it moves. Make it move, and keep the hats safe.",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about seven minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: last time you changed how a web page looks. Today you make a web page move. This one is a seaside pier, and cats run it. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: make a web page move",
-     "bullets": [
-      "You make things spin, jump, wait and hide.",
-      "You decide what happens when a visitor points at something.",
-      "Then you build a pier that is all yours."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is new today?",
+         "Last time you changed how a page **looks**. Today you make things on a page **move**."
+        ],
+        [
+         "Where have you seen this?",
+         "A button grows when you point at it. A menu slides open. A picture spins while you wait."
+        ],
+        [
+         "How will you do it?",
+         "You change **one number** in the code. Then you watch what moves, and how fast."
+        ],
+        [
+         "Why does it matter?",
+         "A thing that moves gets noticed. But if everything moves, nobody knows where to look."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has made the wheel turn.\n\nSAY: last time you changed how a page looks. Today you make it move. Lots of pages that slide, spin or pop up are made this way.\n\nTHEN: read the three lines aloud. Do not explain more now, because the lesson teaches each change when it is needed."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: think of a website or an app. What moves on it, and when does it move? Take two or three answers. Look for things like a heart that pops when you click it, or a menu that slides in from the side.\n\nTHEN SAY: somebody chose how fast that thing moves. Today you are the one who chooses."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Start the wheel. Then answer five warm-up questions.",
-      "Fix the pier and stop the thief. Then build your own.",
-      "Then there are six more games to play.",
-      "Last, five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: somebody is stealing the hats",
+     "show": [
+      {
+       "beside": "open-throw",
+       "share": 0.58,
+       "with": [
+        [
+         "Tuppence",
+         "She is the kitten selling tickets. She got this pier for her birthday."
+        ],
+        [
+         "The problem",
+         "The pier is broken. Nothing on it moves, so nobody can have any fun."
+        ],
+        [
+         "Pinch the thief",
+         "He is on top of the wheel in a red hat. He steals hats from everybody."
+        ],
+        [
+         "You",
+         "You get the pier moving. Then you use it to throw Pinch off!"
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: a burglar called Pinch is after the hats, and nobody else will stop him. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: this is from the first part of the lesson. Read the boxes aloud.\n\nDO: point to Tuppence in the red and white stall. Then point to Pinch on top of the big wheel. He has just stolen her birthday hat.\n\nALSO SAY: you throw him off the wheel with the red button that says \"Let go!\". Click it while he is on his way up. If he is coming down, he only drops. The little flags on the right show how far he has to fly."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "How to read the code",
+     "sub": "You will see a white panel like this one in almost every part.",
+     "show": [
+      {
+       "beside": "open-pier",
+       "share": 0.58,
+       "with": [
+        [
+         ".wheel",
+         "This is the **name** of the thing you are changing.",
+         "panel"
+        ],
+        [
+         "animation-duration",
+         "This is how long one turn of the wheel takes."
+        ],
+        [
+         "4 s",
+         "This is the number you change. The **s** means seconds."
+        ],
+        [
+         "The line with a dot",
+         "Drag the dot to change the number. The wheel changes at once."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is real code from a real web page. You do not have to learn it. You only need to know how to read it. Read the boxes aloud and point to each bit in the picture.\n\nASK: the wheel takes 4 seconds to turn once. I want it to go faster. Do I make the number bigger or smaller? Smaller, because it then takes less time to go round.\n\nWATCH OUT FOR: most people get this the wrong way round at first. Say it again: a smaller number is less time, and less time is faster."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "sub": "This is the first game. Give this cat a fast ride, but not too fast.",
+     "show": [
+      {
+       "beside": "open-wheel",
+       "share": 0.6,
+       "with": [
+        [
+         "Your job",
+         "Read the line beside **The first ride**. It changes, so keep reading it."
+        ],
+        [
+         "Stuck? Show me",
+         "This button shows you the next thing to do.",
+         "help"
+        ],
+        [
+         "The two counters",
+         "Yellow is what you need. Green is what can go wrong."
+        ],
+        [
+         "How do you win?",
+         "Fill the **Fun** bar. If his hat lifts, slow down, or he falls off."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: the screen looks like this for most of the lesson. Read the boxes aloud and point to each part. The green counter here says \"Cats in the sea\".\n\nASK: in this picture the wheel takes 2.9 seconds to turn. What could go wrong if you make that number tiny? The wheel goes so fast that the cat loses his hat and falls off.\n\nALSO SAY: along the top you can see the names of all the parts. The dark red one is where you are now. Green writing means you have finished that part."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 330,
+       "rows": [
+        [
+         "1. The wheel",
+         "Get it moving. Then five quick questions."
+        ],
+        [
+         "2. The gap, the delivery",
+         "Throw cats over gaps and into boats."
+        ],
+        [
+         "3. The signs, the ghosts",
+         "Send cats to the right place. Say BOO!"
+        ],
+        [
+         "4. The Toms, the squeeze",
+         "Jump over tomatoes. Fit a page on a phone."
+        ],
+        [
+         "5. Queenie, Golden Hat",
+         "Chase Pinch. Then win back the last hat."
+        ],
+        [
+         "6. Your pier",
+         "Build your own pier and open it."
+        ],
+        [
+         "7. More to try",
+         "Choose from six games. Then five questions."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: here is the whole lesson in order. Read each step aloud.\n\nSAY: step 6 is the big one. You build a pier that is all yours and you open it to visitors. Each step before it teaches you one new way to make something move, and you can use them all on your own pier.\n\nALSO SAY: some of you will go straight past the Golden Hat. That is fine. The lesson does it so that you have plenty of time for your own pier."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "You do not know what to do next.",
+         "Read your job again. It is the line near the top. Then click **Stuck? Show me**."
+        ],
+        [
+         "It goes the wrong way.",
+         "Look at the words under the line with the dot, like **fast** and **slow**. Drag the other way."
+        ],
+        [
+         "You lose a game.",
+         "That is fine. The screen tells you what went wrong, and you have another go."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Click **Pause** at the top right. The clock stops too, so you lose no time."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nDO: tell the class to start. Everybody begins with the big wheel.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,75 +228,363 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What :hover means",
-     "bullets": [
-      ":hover works while the pointer is on top of a thing.",
-      "Take the pointer away and it stops.",
-      "transform can then move it, turn it or make it grow."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The gap: point at a board to make it jump",
+     "sub": "The word in the code for pointing at something is **:hover**.",
+     "show": [
+      {
+       "beside": "open-board",
+       "share": 0.6,
+       "with": [
+        [
+         "How a board works",
+         "It jumps when your pointer is **on** it. It drops when you move **off**."
+        ],
+        [
+         "When do you point?",
+         "Wait until the cat is standing on the purple board. Then point."
+        ],
+        [
+         "How high?",
+         "Big cats need a bigger number. Tiny kittens need a smaller one.",
+         "panel"
+        ],
+        [
+         "How do you win?",
+         "Get 6 cats across. If 3 fall in the sea, you try again."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: cats are walking along a pier with gaps in it. Pupils point at a board and it throws the cat across.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: point when the cat is on the board, then move away so that the board goes down.\n\nTHE EXAMPLE: hold one hand flat above a book. That hand is the pointer. Lift the book with your other hand. Take the first hand away and put the book down. The book is only up while the pointer is there.",
-     "shot": "pinch-hover"
+     "notes": "WHEN: when the first few pupils reach The gap. This slide and the next one take two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: read the boxes aloud. Then hold one hand flat above a book. That hand is the pointer. Lift the book with your other hand. Now take the first hand away and put the book down.\n\nSAY: the book is only up while the pointer is there. That is what :hover means.\n\nWATCH OUT FOR: pupils who click the board. They only need to point at it. They must also move the pointer away again, or the board stays up for the next cat."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Duration and delay",
-     "bullets": [
-      "animation-duration is how long one go takes.",
-      "animation-delay is the wait before it starts.",
-      "A smaller duration is faster. A smaller delay starts sooner."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Special delivery: less time throws further",
+     "sub": "The word in the code for a smooth move is **transition**.",
+     "show": [
+      {
+       "beside": "open-boat",
+       "share": 0.6,
+       "with": [
+        [
+         "What is it?",
+         "It is a catapult. It throws a cat through the air into a boat."
+        ],
+        [
+         "A boat far away",
+         "Make the time **shorter**. A quick move throws the cat further.",
+         "boat"
+        ],
+        [
+         "A boat close by",
+         "Make the time **longer**. A slow move is a gentle throw."
+        ],
+        [
+         "How do you win?",
+         "Get 5 cats into boats. If you miss, a flag shows where the cat landed."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils are playing the ghosts on the ghost train. The page writes down when each ghost jumped out, then makes the ghosts jump out at the same times by itself.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: every ghost has its own delay. That is why they do not all jump out together.\n\nTHE EXAMPLE: ask three pupils to clap once each, one second apart. They wait 0 seconds, 1 second and 2 seconds.",
-     "shot": "pinch-delay"
+     "notes": "SAY: this is the part after the boards. Read the boxes aloud.\n\nASK: you miss, and the flag is in front of the boat. The cat did not fly far enough. Do you need more time or less time? Less time, because a quicker move throws further.\n\nALSO SAY: one of the boats moves. Click \"Let go!\" just before it reaches the place where the cat will land.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "One page, two shapes",
-     "bullets": [
-      "On a big screen, boxes sit in a row.",
-      "On a phone, boxes stack up.",
-      "@media tells the page when to change."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "This way: where does a link really go?",
+     "sub": "A **link** is a word you click to go somewhere else.",
+     "show": [
+      {
+       "beside": "open-signs",
+       "share": 0.6,
+       "with": [
+        [
+         "Each sign is a link",
+         "Read what the cat wants. Then click the sign that takes it there."
+        ],
+        [
+         "Check the address",
+         "Point at a sign. The part after **href** is where it really goes.",
+         "panel"
+        ],
+        [
+         "Pinch cheats",
+         "He paints wrong addresses on the signs. When he pops up, click him!"
+        ],
+        [
+         "Is a sign wrong?",
+         "Click the right address in the white panel to mend it."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils pull the edge of a page. When it gets narrow, the row of cats turns into a tower.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: max-width: 600px means that the boxes stack on any screen up to 600 pixels wide.\n\nTHE EXAMPLE: before the class, find a website with boxes that stack when the window is narrow. Show it on the board and make the window narrow.",
-     "shot": "pinch-phone"
+     "notes": "WHEN: when the first few pupils reach This way. This slide and the next one take two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: point to the white panel. The sign says \"Cakes\", and its address is #tea. Point to #tea at the bottom left of the picture too. Then read the boxes aloud.\n\nASK: a sign says \"Beds\", but its address is #sea. Where does the cat go? Into the sea. The words on a link can say anything.\n\nALSO SAY: this matters outside the game too. A message can show a link that says one thing and goes to another. Point at it and read the address before you click."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Make it yours",
-     "bullets": [
-      "Choose what goes on your pier.",
-      "Make something move on its own.",
-      "Choose what happens when somebody points at it."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The ghost train: how long do you wait?",
+     "sub": "The word in the code for waiting is **animation-delay**.",
+     "show": [
+      {
+       "beside": "open-ghost",
+       "share": 0.6,
+       "with": [
+        [
+         "You are the ghosts",
+         "Press the space bar as the car reaches each of the three doors."
+        ],
+        [
+         "The closer, the better",
+         "Press when the car is **right at** the door to get the most points."
+        ],
+        [
+         "What is a delay?",
+         "It is how many seconds a thing waits **before** it moves."
+        ],
+        [
+         "Then the page does it",
+         "It saves when you pressed. Then your ghosts jump out on their own."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils are building a pier of their own. Then it opens for Hat Day, when visitors pay in hats and thieves try to take them.\n\nWHEN: put this slide up when most of the class has started a pier.\n\nSAY: if everything moves at once, nobody knows where to look. Pick one thing to be the star.\n\nTHE EXAMPLE: ask what would move on a pier for tired cats, and how fast. Then ask the same about a pier for kittens.",
-     "shot": "pinch-own"
+     "notes": "SAY: this is the part after the signs. Read the boxes aloud.\n\nDO: ask three pupils to stand up. Say \"go\". The first claps straight away. The second waits one second and then claps. The third waits two seconds and then claps.\n\nSAY: they all heard \"go\" at the same time, but each one had a different delay. The three ghosts work in the same way.\n\nALSO SAY: first of all, you hide the ghosts. Opacity is how solid a thing looks. At 0 you cannot see it at all.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "More to try",
-     "bullets": [
-      "Can you copy a dance after one look?",
-      "How many cats can you throw over the gap?",
-      "Can you get three Golden Hats in a row?"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The Three Toms: make them jump in time",
+     "show": [
+      {
+       "beside": "open-toms",
+       "share": 0.6,
+       "with": [
+        [
+         "Who are they?",
+         "They are three dancing cats. Each one stands on a number."
+        ],
+        [
+         "How do they jump?",
+         "Press **1**, **2** or **3** on the keyboard. That Tom jumps."
+        ],
+        [
+         "Save them from tomatoes",
+         "Pinch throws them from the side. Jump just **before** one arrives.",
+         "pinch"
+        ],
+        [
+         "Then make a dance",
+         "A red line goes round. Press a number when you want that Tom to jump."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: their own piers are open. Quick pupils get here early. Careful pupils have only a few minutes here, and that is fine.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try Copycats. You have to look very closely.",
-     "shot": "pinch-more"
+     "notes": "WHEN: when the first few pupils reach The Toms. This slide and the next one take two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: read the boxes aloud. Point to the numbers under the Toms.\n\nASK: the tomato is coming from the right. Which Tom must jump first? Number 3, then number 2, then number 1.\n\nWATCH OUT FOR: after a while the tomatoes come from both sides. Four hits and the pupil starts that part again."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The squeeze: one page, two shapes",
+     "sub": "The word in the code for this is **@media**.",
+     "show": [
+      {
+       "beside": "open-squeeze",
+       "share": 0.58,
+       "with": [
+        [
+         "A big screen",
+         "There is lots of room, so the cats sit side by side in a **row**."
+        ],
+        [
+         "A phone",
+         "There is no room for a row. The cats sit on top of each other in a **tower**."
+        ],
+        [
+         "How do you change it?",
+         "Drag the red handle to make the page narrow or wide.",
+         "handle"
+        ],
+        [
+         "Catch the hats",
+         "A ring shows where a hat will land. Low ring: a row. High ring: a tower."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the part after the Toms. Read the boxes aloud.\n\nASK: in the picture the ring is high up. Do you need a row or a tower? A tower. So do you drag the red handle to the left or to the right? To the left, because that makes the page narrow.\n\nASK: have you ever looked at the same website on a phone and on a computer? What was different? On a phone, the boxes are usually stacked, so you scroll down to see them.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Queenie: when to go fast and when to go slow",
+     "sub": "Great-Aunt Queenie is 94, and she is going to catch Pinch.",
+     "show": [
+      {
+       "beside": "open-scooter",
+       "share": 0.6,
+       "with": [
+        [
+         "Her scooter",
+         "The number is how long one turn of its wheels takes. Smaller is faster."
+        ],
+        [
+         "A sign says GAP",
+         "Go **fast**, so that she jumps over the hole in the pier.",
+         "gap"
+        ],
+        [
+         "A sign says CATS",
+         "Go **slow**, so that she does not crash into them."
+        ],
+        [
+         "How do you win?",
+         "Get all the hats back from Pinch before his boat leaves."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach Queenie. This slide and the next one take two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: read the boxes aloud. Point to the sign that says \"GAP go fast\".\n\nSAY: change the number as soon as you can read the sign. If you wait until you reach the gap, it is too late.\n\nALSO SAY: near the end a red button says \"Pull!\". Click it again and again, as quickly as you can."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The Golden Hat: three numbers, one throw",
+     "sub": "Get Tuppence over the wall and the sea to her last hat.",
+     "show": [
+      {
+       "beside": "open-golden",
+       "share": 0.6,
+       "with": [
+        [
+         "1. The board",
+         "This throws her up. It must be higher than the wall."
+        ],
+        [
+         "2. The catapult",
+         "This throws her across the sea. A shorter time throws her further."
+        ],
+        [
+         "3. The trampoline",
+         "This waits, then opens. It must open just before she lands on it."
+        ],
+        [
+         "Then click Go!",
+         "Watch where it goes wrong. Change **one** number and try again.",
+         "go"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: some of you will play this next, and some of you will go straight to your own pier. Read the boxes aloud.\n\nDO: point to the wall in the picture. It says \"80 px\", so the wall is 80 pixels high.\n\nASK: the board is set to 110. Is that high enough to get over the wall? Yes, because 110 is more than 80.\n\nSAY: set the three numbers, click Go!, and watch. If you change all three at once, you cannot tell which one helped.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Your own pier: build it",
+     "sub": "Everything you made move today, you can use here.",
+     "show": [
+      {
+       "beside": "open-yours",
+       "share": 0.6,
+       "with": [
+        [
+         "Click a thing",
+         "Click a thing on the pier. The white panel shows what you can change.",
+         "panel"
+        ],
+        [
+         "Add more",
+         "Click a picture in the row along the bottom to add it to your pier."
+        ],
+        [
+         "What should you make?",
+         "A cat at the top left tells you what it would like to see."
+        ],
+        [
+         "Before you open",
+         "Make things move when you **point** at them. Thieves are coming!"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach Your pier. This slide and the next one take two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: read the boxes aloud. Point to the white panel. The top half is how a thing moves all the time. The last row, beside the word \"hover\", is what it does when somebody points at it.\n\nASK: who is your pier for? What would move on a pier for tired old cats, and how fast? What about a pier for kittens? Look for slow, gentle moves for the old cats and quick, bouncy ones for the kittens.\n\nSAY: if everything moves at once, nobody knows where to look. Pick one thing to be the star."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Your own pier: open it",
+     "sub": "Visitors pay you in hats. Thieves come to steal them.",
+     "show": [
+      {
+       "beside": "open-day",
+       "share": 0.6,
+       "with": [
+        [
+         "How do you get hats?",
+         "Make the cats happy. Happy cats give you hats."
+        ],
+        [
+         "Watch for thieves",
+         "A thief has a red label. He walks up to one of your things."
+        ],
+        [
+         "Throw him off",
+         "**Point** at that thing, not at the thief. It moves, and off he goes!"
+        ],
+        [
+         "How do you win?",
+         "Get 28 hats before the pier closes. You can open again.",
+         "hats"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: when your pier is ready, click the red button that says \"Open my pier\". Then this happens. Read the boxes aloud.\n\nDO: point to the two red labels that say \"Thief\" in the picture.\n\nWATCH OUT FOR: a thing that does nothing when you point at it cannot throw anybody off. If thieves keep getting away, go back and give that thing a move, such as \"jump\", in the last row of the white panel.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "More to try: six extra games",
+     "sub": "You see this page after you finish your own pier.",
+     "show": [
+      {
+       "beside": "open-more",
+       "share": 0.6,
+       "with": [
+        [
+         "Go to the end questions",
+         "Click this when your teacher tells you, or when you have tried enough.",
+         "end"
+        ],
+        [
+         "Choose a game",
+         "Read what each one is. Then click its box to open it.",
+         "tile"
+        ],
+        [
+         "Not sure which one?",
+         "Start with **Copycats**. Watch the boss cat closely, then make your cat move in the same way."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils have finished their own pier. This takes one minute. Leave the slide up until the end questions.\n\nSAY: if you have finished, choose any game from this page. You can come back and choose another. If you are still working on your own pier, keep going, because you have plenty of time.\n\nTHE SIX:\nAll aboard!: throw every cat into a boat before the boats leave.\nCopycats: make your cat move just like the boss cat.\nIn the dark: five more rides on the ghost train, and this time there are no seconds on the track.\nBoing!: bounce as many cats across the gaps as you can.\nBusload!: a crowd of cats arrives, and each one wants to go somewhere.\nHat trick: twelve goes at the Golden Hat, and the wall moves."
     },
     {
      "kind": "closer",
      "bg": "closer",
      "heading": "Before the bell",
-     "sub": "Click Go to the end questions.",
+     "sub": "",
      "bullets": [
-      "Five questions about what you did today.",
-      "Then say how it went and if you enjoyed it."
+      "Click **Go to the end questions**. It is at the top of the screen.",
+      "Answer the five questions. Then say how it went and if you enjoyed it.",
+      "Your pier is saved, just as you left it."
      ],
-     "notes": "WHEN: ten minutes before the bell.\n\nSAY: click Go to the end questions now. It is at the top of your screen. If you do not have the button yet, carry on. The button appears 50 minutes after you started.\n\nIF THERE IS TIME: ask two pupils what moves on their pier and what happens when somebody points at it.\n\nNEXT TIME: it is launch day, and the class checks a web page before it is launched."
+     "notes": "WHEN: ten minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of a game. Your work is saved.\n\nALSO SAY: if you do not have the button yet, carry on. It appears 50 minutes after you started.\n\nTHEN: when the class has finished, ask two pupils what moves on their pier. Ask each of them what happens when somebody points at it."
     }
    ]
   }

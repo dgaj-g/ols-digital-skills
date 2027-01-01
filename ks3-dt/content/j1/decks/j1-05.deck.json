@@ -472,8 +472,8 @@
      "sub": "You finish two sentences about the game. Then you send it.",
      "show": [
       {
-       "labels": "open-review",
-       "up": [
+       "beside": "open-review",
+       "with": [
         [
          "I like",
          "Say which part was good, and why.",
@@ -482,18 +482,15 @@
         [
          "I wonder",
          "Give the studio one idea to try next.",
-         "wonder",
-         1,
-         "edge"
-        ]
-       ],
-       "down": [
+         "wonder"
+        ],
         [
          "File the review",
          "Click this button to send your review.",
          "file"
         ]
-       ]
+       ],
+       "share": 0.6
       }
      ],
      "notes": "DO: point to each box first. Then read its label aloud.\n\nSAY: you need at least five words in each box. I can read every review too.\n\nTHEN SAY: when you have sent two reviews, you can read what people said about your game. Then you write one thing that you would change in it. That is called your version 2 note."

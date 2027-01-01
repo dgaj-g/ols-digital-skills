@@ -60,6 +60,353 @@
    "chunkHash": "da3d605c5afa",
    "contentVersion": "2026-12-27d",
    "px": "2049x941"
+  },
+  "open-box": {
+   "name": "open-box",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "start",
+   "textSnippet": "Mrs Pringle is pulling the lid up. Answer her like a machine! Type something a machine would say. Then press Enter.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Pause Mrs Pringle is pulling the lid up. Answer her like a machine! Type something a machine would say. Then press Enter. Say it Say it Stuck? Show me",
+   "chunkHash": "fd6749e8a715",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "job": [
+     10,
+     60,
+     345,
+     162
+    ],
+    "left": [
+     1405,
+     52,
+     228,
+     112
+    ],
+    "type": [
+     610,
+     442,
+     425,
+     68
+    ]
+   }
+  },
+  "open-torch": {
+   "name": "open-torch",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hunt",
+   "textSnippet": "Torch! The light is coming in. Hold the DOWN arrow to keep under it.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 49 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 49 Pause Torch! The light is coming in. Hold the DOWN arrow to keep under it. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "sure": [
+     1120,
+     52,
+     368,
+     122
+    ]
+   }
+  },
+  "open-card": {
+   "name": "open-card",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hunt",
+   "textSnippet": "You have the card Bridie needs. Post it!",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 49 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 49 Pause You have the card Bridie needs. Post it! Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-ear": {
+   "name": "open-ear",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hunt",
+   "textSnippet": "Ssh! Mrs Pringle has her ear to the box. Take your fingers off the keys, so she hears nothing.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 49 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 49 Pause Ssh! Mrs Pringle has her ear to the box. Take your fingers off the keys, so she hears nothing. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-ask": {
+   "name": "open-ask",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hunt",
+   "textSnippet": "Bridie wants to know the night.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause Bridie wants to know the night. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "sure": [
+     1120,
+     52,
+     368,
+     122
+    ],
+    "queue": [
+     1140,
+     195,
+     370,
+     255
+    ],
+    "out": [
+     300,
+     300,
+     160,
+     140
+    ]
+   }
+  },
+  "open-two": {
+   "name": "open-two",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hunt",
+   "textSnippet": "Marta and Bridie are both asking! Who is first? Look at the bars beside them.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause Marta and Bridie are both asking! Who is first? Look at the bars beside them. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "bars": [
+     1140,
+     195,
+     370,
+     255
+    ]
+   }
+  },
+  "open-slope": {
+   "name": "open-slope",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hunt",
+   "textSnippet": "The floor is sloping! Hold SPACE to stay still, or hold an arrow to crawl.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause The floor is sloping! Hold SPACE to stay still, or hold an arrow to crawl. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-hole": {
+   "name": "open-hole",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "cut",
+   "textSnippet": "Cut a hole for each hand. Every hole uses up cardboard. Hold the mouse button down and draw a small ring round the hand.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause Cut a hole for each hand. Every hole uses up cardboard. Hold the mouse button down and draw a small ring round the hand. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "card": [
+     1025,
+     58,
+     232,
+     62
+    ],
+    "inside": [
+     1262,
+     58,
+     230,
+     62
+    ]
+   }
+  },
+  "open-low": {
+   "name": "open-low",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "cut",
+   "textSnippet": "That one is very low. It is Kit! Kit is 11 and cannot reach as high as the others.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause That one is very low. It is Kit! Kit is 11 and cannot reach as high as the others. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-light": {
+   "name": "open-light",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "cut",
+   "textSnippet": "Mrs Pringle is coming to look in. Keep your scissors out of her light.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause Mrs Pringle is coming to look in. Keep your scissors out of her light. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-many": {
+   "name": "open-many",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "cut",
+   "textSnippet": "Eighteen hands now, and Mrs Pringle tapes holes shut. One hole can do for two people, if you cut it between them.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause Eighteen hands now, and Mrs Pringle tapes holes shut. One hole can do for two people, if you cut it between them. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-push": {
+   "name": "open-push",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "chase",
+   "textSnippet": "The stairs by quarter past eight! Move the mouse to catch things. Click to throw an extra at her.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 48 Pause The stairs by quarter past eight! Move the mouse to catch things. Click to throw an extra at her. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "cards": [
+     745,
+     48,
+     790,
+     112
+    ],
+    "extra": [
+     195,
+     458,
+     300,
+     52
+    ],
+    "left": [
+     1085,
+     458,
+     270,
+     52
+    ]
+   }
+  },
+  "open-jump": {
+   "name": "open-jump",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "chase",
+   "textSnippet": "Club night by half past eight! Space bar jumps. Click throws an extra.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 47 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 47 Pause Club night by half past eight! Space bar jumps. Click throws an extra. Jump (space bar) Jump (space bar) Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "cards": [
+     450,
+     48,
+     1090,
+     112
+    ],
+    "jump": [
+     1400,
+     442,
+     182,
+     64
+    ]
+   }
+  },
+  "open-which": {
+   "name": "open-which",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "club",
+   "textSnippet": "Which one is she? Click her box. Hold the mouse on a box to see who is inside.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 47 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 47 Pause Which one is she? Click her box. Hold the mouse on a box to see who is inside. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {
+    "caught": [
+     1025,
+     48,
+     465,
+     98
+    ],
+    "tools": [
+     505,
+     438,
+     662,
+     68
+    ]
+   }
+  },
+  "open-say": {
+   "name": "open-say",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "club",
+   "textSnippet": "Read what is on every box. One of them does not sound like a machine.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 47 Pause Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 47 Pause Read what is on every box. One of them does not sound like a machine. Stuck? Show me",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x509",
+   "by": "opening-shots-game",
+   "marks": {}
+  },
+  "open-more": {
+   "name": "open-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Click a game.",
+   "cardText": "Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 46 Pause Go to the end questions Prototype Sprint Start Hiding Cutting The corridor Club night More to try End questions Minutes of the lesson left: 46 Pause Go to the end questions Your job now: Click a game. Stuck? Show me Your job now: Click a game. Stuck? Show me The club stays open. Now try these. The biscuit tin Not played yet Creep up while she hums. Freeze when she stops. Not played yet The knight’s jump Not played yet Jump like a knight. Beat the broom. Not played yet Flick chess Not played yet Flick her pieces off. She does not wait her turn. Not played yet The poster on the bus Not played yet The bus drives past. Draw the poster from memory. Not played yet Spinning plates Not played yet Keep up what people need. Let the rest fall. Not played yet Hands off! Not played yet Print your poster before Mrs Pringle spoils it. Not played yet Ask Gerry Not played yet You cannot see. Ring the bell and he points. Not played yet Eighteen hands Not played yet Cut holes and save the cardboard. Not played yet The corridor again Not played yet Beat Mrs Pringle to the stage. Not played yet One more look Not played yet They turn the box. They shake it. Hang on! Not played yet Keep the lid down Not played yet Fool all seven in 45 seconds. Not played yet",
+   "chunkHash": "da3d605c5afa",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x755",
+   "by": "opening-shots-game",
+   "marks": {
+    "end": [
+     1362,
+     2,
+     260,
+     54
+    ],
+    "tile": [
+     1155,
+     155,
+     360,
+     212
+    ]
+   }
   }
  }
 }

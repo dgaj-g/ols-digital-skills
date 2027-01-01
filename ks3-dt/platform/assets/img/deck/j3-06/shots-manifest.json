@@ -1,0 +1,319 @@
+{
+ "lesson": "j3-06",
+ "shots": {
+  "open-message": {
+   "name": "open-message",
+   "kind": "app",
+   "chunkId": "nightdesk",
+   "selector": "#hour",
+   "screen": "story",
+   "textSnippet": "The Night Desk Warm up The job You are here 1 · The question 2 · Two at once 3 · One week ",
+   "cardText": "The Night Desk Warm up The job You are here 1 · The question 2 · Two at once 3 · One week 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: read Dee’s texts, then press Open the desk. Stuck? Show me 10:02 PM · DEE LAVERY, EDITOR D Dee Fionn, our reporter, went home sick. Check his six headlines before midnight. Stamp PRINT on the true ones. Stamp SPIKE on the rest. SPIKE means you throw the headline in the bin. Open the desk | The Night Desk Warm up The job You are here 1 · The question 2 · Two at once 3 · One week 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: read Dee’s texts, then press Open the desk. Stuck? Show me 10:02 PM · DEE LAVERY, EDITOR D Dee Fionn, our reporter, went home sick. Check his six headlines before midnight. Stamp PRINT on the true ones. St",
+   "chunkHash": "23ae6554a5f5",
+   "contentVersion": "2027-01-01c",
+   "px": "1072x510",
+   "by": "opening-shots-page"
+  },
+  "open-rule": {
+   "name": "open-rule",
+   "kind": "app",
+   "chunkId": "nightdesk",
+   "selector": "#hour",
+   "screen": "c1-show",
+   "textSnippet": "The Night Desk Warm up The job 1 · The question You are here 2 · Two at once 3 · One week ",
+   "cardText": "The Night Desk Warm up The job 1 · The question You are here 2 · Two at once 3 · One week 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: watch Dee’s rule work, then press Got it. Stuck? Show me Showing 18 of 60 people name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars Aoife 16 Old Town 1.1 6.6 47 9 none 0 Niamh 16 Old Town 4.6 9.1 64 8 dog 0 Saoirse 13 Old Town 4.8 6.1 89 7 cat 0 Cara 16 Old Town 6.5 7.3 47 10 fish 2 Orla 16 Old Town 2.3 8.2 76 5 none 0 Róisín 18 Old Town 2.2 6.3 76 11 none 0 Clodagh 17 Old Town 5.7 6.8 81 9 none 0 Erin 14 Old Town 2.7 5.2 62 2 cat 0 Eimear 16 Old Town 5.9 5.6 80 3 cat 0 Ciara 19 Old Town 2.9 5.6 38 13 dog 0 Grainne 19 Old Town 5.4 9 56 6 none 0 Mairead 19 Old Town 4 6.4 93 9 none 0 Sinead 13 Old Town 6.8 8.4 56 9 none 0 Fiona 13 Old Town 5.7 9.4 52 9 dog 0 Dearbhla ",
+   "chunkHash": "23ae6554a5f5",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x505",
+   "by": "opening-shots-page",
+   "marks": {
+    "box": [
+     21,
+     21,
+     896,
+     57
+    ],
+    "count": [
+     15,
+     90,
+     908,
+     33
+    ],
+    "demo": [
+     989,
+     93,
+     619,
+     53
+    ]
+   }
+  },
+  "open-stamped": {
+   "name": "open-stamped",
+   "kind": "app",
+   "chunkId": "nightdesk",
+   "selector": "#hour",
+   "screen": "c1-stampshow",
+   "textSnippet": "The Night Desk Warm up The job 1 · The question You are here 2 · Two at once 3 · One week ",
+   "cardText": "The Night Desk Warm up The job 1 · The question You are here 2 · Two at once 3 · One week 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: see how Dee stamps a headline, then press Got it. Stuck? Show me Showing 60 of 60 people name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars Aoife 16 Old Town 1.1 6.6 47 9 none 0 Niamh 16 Old Town 4.6 9.1 64 8 dog 0 Saoirse 13 Old Town 4.8 6.1 89 7 cat 0 Cara 16 Old Town 6.5 7.3 47 10 fish 2 Orla 16 Old Town 2.3 8.2 76 5 none 0 Róisín 18 Old Town 2.2 6.3 76 11 none 0 Clodagh 17 Old Town 5.7 6.8 81 9 none 0 Erin 14 Old Town 2.7 5.2 62 2 cat 0 Eimear 16 Old Town 5.9 5.6 80 3 cat 0 Ciara 19 Old Town 2.9 5.6 38 13 dog 0 Grainne 19 Old Town 5.4 9 56 6 none 0 Mairead 19 Old Town 4 6.4 93 9 none 0 Sinead 13 Old Town 6.8 8.4 56 9 none 0 Fiona 13 Old Town 5.7 9.4 52 9 dog 0 D",
+   "chunkHash": "23ae6554a5f5",
+   "contentVersion": "2027-01-01c",
+   "px": "909x477",
+   "by": "opening-shots-page"
+  },
+  "open-stamps": {
+   "name": "open-stamps",
+   "kind": "app",
+   "chunkId": "nightdesk",
+   "selector": "#hour",
+   "screen": "c1-stamp",
+   "textSnippet": "The Night Desk Warm up The job 1 · The question You are here 2 · Two at once 3 · One week ",
+   "cardText": "The Night Desk Warm up The job 1 · The question You are here 2 · Two at once 3 · One week 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: choose a stamp and a reason, then press Stamp it. Stuck? Show me Those 17 scored 61.0 on average. The other 43 scored 65.3. Showing 60 of 60 people name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars Aoife 16 Old Town 1.1 6.6 47 9 none 0 Niamh 16 Old Town 4.6 9.1 64 8 dog 0 Saoirse 13 Old Town 4.8 6.1 89 7 cat 0 Cara 16 Old Town 6.5 7.3 47 10 fish 2 Orla 16 Old Town 2.3 8.2 76 5 none 0 Róisín 18 Old Town 2.2 6.3 76 11 none 0 Clodagh 17 Old Town 5.7 6.8 81 9 none 0 Erin 14 Old Town 2.7 5.2 62 2 cat 0 Eimear 16 Old Town 5.9 5.6 80 3 cat 0 Ciara 19 Old Town 2.9 5.6 38 13 dog 0 Grainne 19 Old Town 5.4 9 56 6 none 0 Mairead 19 Old Town 4 6.4 93 9 none 0 Sinead 13 Old Town",
+   "chunkHash": "23ae6554a5f5",
+   "contentVersion": "2027-01-01c",
+   "px": "909x352",
+   "by": "opening-shots-page",
+   "marks": {
+    "two": [
+     50,
+     245,
+     809,
+     70
+    ]
+   }
+  },
+  "open-desk": {
+   "name": "open-desk",
+   "kind": "app",
+   "chunkId": "nightdesk",
+   "selector": "#hour",
+   "screen": "c1-ask",
+   "textSnippet": "The Night Desk Warm up The job 1 · The question You are here 2 · Two at once 3 · One week ",
+   "cardText": "The Night Desk Warm up The job 1 · The question You are here 2 · Two at once 3 · One week 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: write a rule, then press Enter. Stuck? Show me Ask the table Clear Word bank: click a word to add it. name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars = <> < > <= >= AND OR NOT BETWEEN \" \" Showing 60 of 60 people name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars Aoife 16 Old Town 1.1 6.6 47 9 none 0 Niamh 16 Old Town 4.6 9.1 64 8 dog 0 Saoirse 13 Old Town 4.8 6.1 89 7 cat 0 Cara 16 Old Town 6.5 7.3 47 10 fish 2 Orla 16 Old Town 2.3 8.2 76 5 none 0 Róisín 18 Old Town 2.2 6.3 76 11 none 0 Clodagh 17 Old Town 5.7 6.8 81 9 none 0 Erin 14 Old Town 2.7 5.2 62 2 cat 0 Eimear 16 Old Town 5.9 5.6 80 3 cat 0 Ciara 19 Old Town 2.9 5.6 38 13 dog 0 Gra",
+   "chunkHash": "23ae6554a5f5",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x948",
+   "by": "opening-shots-page",
+   "marks": {
+    "pause": [
+     1345,
+     28,
+     99,
+     46
+    ],
+    "stuck": [
+     1299,
+     127,
+     312,
+     74
+    ],
+    "hint": [
+     995,
+     516,
+     219,
+     78
+    ],
+    "ask": [
+     995,
+     418,
+     585,
+     84
+    ],
+    "job": [
+     40,
+     141,
+     684,
+     48
+    ],
+    "box": [
+     55,
+     249,
+     449,
+     68
+    ],
+    "run": [
+     518,
+     256,
+     240,
+     69
+    ]
+   }
+  },
+  "open-help": {
+   "name": "open-help",
+   "kind": "app",
+   "chunkId": "nightdesk",
+   "selector": "#hour",
+   "screen": "c1-ask",
+   "textSnippet": "The Night Desk Warm up The job 1 · The question You are here 2 · Two at once 3 · One week ",
+   "cardText": "The Night Desk Warm up The job 1 · The question You are here 2 · Two at once 3 · One week 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: write a rule, then press Enter. Stuck? Show me How to do it > means more than. < means less than. For \"or more\", use >=. For \"or less\", use <=. Click a column name, then a sign. Type the number. Still stuck? Ask the person beside you. Then put your hand up. Got it Ask the table Clear Word bank: click a word to add it. name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars = <> < > <= >= AND OR NOT BETWEEN \" \" Showing 60 of 60 people name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars Aoife 16 Old Town 1.1 6.6 47 9 none 0 Niamh 16 Old Town 4.6 9.1 64 8 dog 0 Saoirse 13 Old Town 4.8 6.1 89 7 cat 0 Cara 16 Old Town 6.5 7.3 47 10 fish 2 Orla 16 Old To",
+   "chunkHash": "23ae6554a5f5",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x765",
+   "by": "opening-shots-page"
+  },
+  "open-and": {
+   "name": "open-and",
+   "kind": "app",
+   "chunkId": "nightdesk",
+   "selector": "#hour",
+   "screen": "c2-show",
+   "textSnippet": "The Night Desk Warm up The job 1 · The question 2 · Two at once You are here 3 · One week ",
+   "cardText": "The Night Desk Warm up The job 1 · The question 2 · Two at once You are here 3 · One week 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: watch Dee use AND, then press Got it. Stuck? Show me Showing 3 of 60 people name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars Niamh 16 Old Town 4.6 9.1 64 8 dog 0 Ciara 19 Old Town 2.9 5.6 38 13 dog 0 Fiona 13 Old Town 5.7 9.4 52 9 dog 0 DEE SHOWS YOU AND keeps rows where both rules are true. age < 20 AND pet = \"dog\" Here: teens who have a dog. Words go in quotes. Numbers do not. Got it | The Night Desk Warm up The job 1 · The question 2 · Two at once You are here 3 · One week 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: watch Dee use AND, then press Got it. Stuck? Show me Showing 3 of 60 people nam",
+   "chunkHash": "23ae6554a5f5",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x321",
+   "by": "opening-shots-page",
+   "marks": {
+    "demo": [
+     989,
+     93,
+     619,
+     53
+    ],
+    "count": [
+     15,
+     90,
+     908,
+     33
+    ]
+   }
+  },
+  "open-between": {
+   "name": "open-between",
+   "kind": "app",
+   "chunkId": "nightdesk",
+   "selector": "#hour",
+   "screen": "c3-show",
+   "textSnippet": "The Night Desk Warm up The job 1 · The question 2 · Two at once 3 · One week You are here ",
+   "cardText": "The Night Desk Warm up The job 1 · The question 2 · Two at once 3 · One week You are here 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: watch Dee use BETWEEN, then press Got it. Stuck? Show me Showing 16 of 92 days day_no date month temp_c rain_mm visitors ice_creams_sold sea_rescues 5 5 June June 21 6 2,286 238 2 10 10 June June 20 6 1,938 180 0 21 21 June June 21 8 2,122 214 0 25 25 June June 21 10 2,682 204 0 49 19 July July 20 14 2,573 142 2 50 20 July July 22 5 2,122 251 1 52 22 July July 21 6 2,329 227 0 54 24 July July 22 10 2,790 250 2 56 26 July July 22 12 2,493 245 0 62 1 August August 21 12 2,585 233 1 64 3 August August 21 6 2,170 197 2 65 4 August August 21 2 2,164 175 1 74 13 August August 22 2 2,137 242 2 80 19 August August 22 5 2,574 252 2 83 22 August August 21 3 2,445 233 2 86 25 August August 21 0 2,565",
+   "chunkHash": "23ae6554a5f5",
+   "contentVersion": "2027-01-01c",
+   "px": "909x440",
+   "by": "opening-shots-page",
+   "marks": {
+    "demo": [
+     50,
+     181,
+     809,
+     69
+    ]
+   }
+  },
+  "open-or": {
+   "name": "open-or",
+   "kind": "app",
+   "chunkId": "nightdesk",
+   "selector": "#hour",
+   "screen": "c4-show",
+   "textSnippet": "The Night Desk Warm up The job 1 · The question 2 · Two at once 3 · One week 4 · Either on",
+   "cardText": "The Night Desk Warm up The job 1 · The question 2 · Two at once 3 · One week 4 · Either one You are here 5 · Leave out 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: watch Dee use OR, then press Got it. Stuck? Show me Showing 30 of 60 people name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars Laoise 16 Hill 2.2 8.5 47 0 none 0 Bronagh 18 Marsh 4.7 9.5 47 8 none 0 Shauna 22 Hill 4 6.5 61 4 none 0 Liam 74 Marsh 1.8 5.9 58 5 cat 5 Cormac 26 Hill 2.4 9.1 73 7 cat 0 Dara 46 Marsh 1.5 7 79 8 dog 0 Eoin 35 Hill 3.8 6.6 82 7 none 0 Conor 44 Marsh 3.4 7.3 76 8 dog 0 Tadhg 30 Hill 1.5 6.3 88 5 cat 0 Senan 26 Marsh 2.8 8 68 5 dog 0 Declan 27 Hill 4.2 7.6 35 6 none 0 Ruairí 27 Marsh 1.1 8.6 66 14 cat 0 Donal 53 Hill 4.4 5.7 50 1 dog 0 Seán 50 Marsh 1.4 8.5 46 14 fish 0 Eoghan 62 Hill 3.8 6.2 42 2 none 0 Lorcan 25 Marsh 3.5 5.7 92 13 none 0 M",
+   "chunkHash": "23ae6554a5f5",
+   "contentVersion": "2027-01-01c",
+   "px": "909x446",
+   "by": "opening-shots-page",
+   "marks": {
+    "demo": [
+     50,
+     135,
+     809,
+     69
+    ]
+   }
+  },
+  "open-not": {
+   "name": "open-not",
+   "kind": "app",
+   "chunkId": "nightdesk",
+   "selector": "#hour",
+   "screen": "c5-show",
+   "textSnippet": "The Night Desk Warm up The job 1 · The question 2 · Two at once 3 · One week 4 · Either on",
+   "cardText": "The Night Desk Warm up The job 1 · The question 2 · Two at once 3 · One week 4 · Either one 5 · Leave out You are here 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: watch Dee use NOT, then press Got it. Stuck? Show me Showing 44 of 60 people name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars Laoise 16 Hill 2.2 8.5 47 0 none 0 Bronagh 18 Marsh 4.7 9.5 47 8 none 0 Caoimhe 48 Harbour 2.3 7.9 57 8 cat 0 Shauna 22 Hill 4 6.5 61 4 none 0 Liam 74 Marsh 1.8 5.9 58 5 cat 5 Oisín 61 Harbour 0.9 6.4 74 11 cat 0 Cormac 26 Hill 2.4 9.1 73 7 cat 0 Dara 46 Marsh 1.5 7 79 8 dog 0 Rory 54 Harbour 1.7 5.9 88 11 none 0 Eoin 35 Hill 3.8 6.6 82 7 none 0 Conor 44 Marsh 3.4 7.3 76 8 dog 0 Fionn 36 Harbour 2.8 8 90 0 cat 5 Tadhg 30 Hill 1.5 6.3 88 5 cat 0 Senan 26 Marsh 2.8 8 68 5 dog 0 Padraig 43 Harbour 3.8 5.5 62 3 none 0 Declan 27 Hill 4.2 7.6 35 ",
+   "chunkHash": "23ae6554a5f5",
+   "contentVersion": "2027-01-01c",
+   "px": "909x493",
+   "by": "opening-shots-page",
+   "marks": {
+    "demo": [
+     50,
+     181,
+     809,
+     69
+    ]
+   }
+  },
+  "open-clock": {
+   "name": "open-clock",
+   "kind": "app",
+   "chunkId": "nightdesk",
+   "selector": "#hour",
+   "screen": "c6-ring",
+   "textSnippet": "The Night Desk Warm up The job 1 · The question 2 · Two at once 3 · One week 4 · Either on",
+   "cardText": "The Night Desk Warm up The job 1 · The question 2 · Two at once 3 · One week 4 · Either one 5 · Leave out 6 · The rush You are here Front page Finish Late shift 0 points Pause Sound is on Your job now: press Start the clock. Stuck? Show me D One headline is left. The printing press starts in three minutes. If time runs out, the press prints Fionn’s headline. Start the clock | The Night Desk Warm up The job 1 · The question 2 · Two at once 3 · One week 4 · Either one 5 · Leave out 6 · The rush You are here Front page Finish Late shift 0 points Pause Sound is on Your job now: press Start the clock. Stuck? Show me D One headline is left. The printing press starts in three minutes. If time runs out, the press prints Fionn’s headline. Start the clock",
+   "chunkHash": "23ae6554a5f5",
+   "contentVersion": "2027-01-01c",
+   "px": "1480x380",
+   "by": "opening-shots-page",
+   "marks": {
+    "start": [
+     561,
+     263,
+     357,
+     92
+    ]
+   }
+  },
+  "open-late": {
+   "name": "open-late",
+   "kind": "app",
+   "chunkId": "free",
+   "selector": "#hour",
+   "screen": "late",
+   "textSnippet": "The Night Desk Warm up The job 1 · The question 2 · Two at once 3 · One week 4 · Either on",
+   "cardText": "The Night Desk Warm up The job 1 · The question 2 · Two at once 3 · One week 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift You are here 0 points Pause Sound is on Your job now: choose an extra job, or finish the lesson. Stuck? Show me THE LATE SHIFT The paper is printed. Fionn left more work. Pick one. More headlines Check Fionn’s other headlines. 0 of 17 done Hit the number Write a rule that keeps exactly the number of rows you are asked for. 0 of 14 done Fix the rule Mend Fionn’s broken rules. 0 of 12 done Rule race Pick the right rule before the clock runs out. 0 of 3 done Count first Guess how many rows a rule keeps. 0 of 16 done Finish the lesson | The Night Desk Warm up The job 1 · The question 2 · Two at once 3 · One week 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift You are here 0 points Pause Sound is on Your job now: choose an e",
+   "chunkHash": "167f5d02542b",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x462",
+   "by": "opening-shots-page",
+   "marks": {
+    "tiles": [
+     24,
+     177,
+     1592,
+     177
+    ],
+    "leave": [
+     24,
+     369,
+     262,
+     64
+    ]
+   }
+  },
+  "open-table": {
+   "name": "open-table",
+   "kind": "app",
+   "chunkId": "nightdesk",
+   "selector": "#hour",
+   "screen": "tour",
+   "textSnippet": "The Night Desk Warm up The job You are here 1 · The question 2 · Two at once 3 · One week ",
+   "cardText": "The Night Desk Warm up The job You are here 1 · The question 2 · Two at once 3 · One week 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: see how the desk works, then press Next. Stuck? Show me Ask the table Clear Word bank: click a word to add it. name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars = <> < > <= >= AND OR NOT BETWEEN \" \" Showing 60 of 60 people name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars Aoife 16 Old Town 1.1 6.6 47 9 none 0 Niamh 16 Old Town 4.6 9.1 64 8 dog 0 Saoirse 13 Old Town 4.8 6.1 89 7 cat 0 Cara 16 Old Town 6.5 7.3 47 10 fish 2 Orla 16 Old Town 2.3 8.2 76 5 none 0 Róisín 18 Old Town 2.2 6.3 76 11 none 0 Clodagh 17 Old Town 5.7 6.8 81 9 none 0 Erin 14 Old Town 2.7 5.2 62 2 cat 0 Eimear 16 Old Town 5.9 5.6 80 3 cat 0 Ciara 19 Old Town 2.9 5.6 38 13 ",
+   "chunkHash": "23ae6554a5f5",
+   "contentVersion": "2027-01-01c",
+   "px": "1224x540",
+   "by": "opening-shots-page"
+  },
+  "open-hints": {
+   "name": "open-hints",
+   "kind": "app",
+   "chunkId": "nightdesk",
+   "selector": "#hour",
+   "screen": "c1-ask",
+   "textSnippet": "The Night Desk Warm up The job 1 · The question You are here 2 · Two at once 3 · One week ",
+   "cardText": "The Night Desk Warm up The job 1 · The question You are here 2 · Two at once 3 · One week 4 · Either one 5 · Leave out 6 · The rush Front page Finish Late shift 0 points Pause Sound is on Your job now: write a rule, then press Enter. Stuck? Show me Ask the table Clear Word bank: click a word to add it. name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars = <> < > <= >= AND OR NOT BETWEEN \" \" Showing 60 of 60 people name age area phone_hours sleep_hours exam_score cafe_visits pet bus_stars Aoife 16 Old Town 1.1 6.6 47 9 none 0 Niamh 16 Old Town 4.6 9.1 64 8 dog 0 Saoirse 13 Old Town 4.8 6.1 89 7 cat 0 Cara 16 Old Town 6.5 7.3 47 10 fish 2 Orla 16 Old Town 2.3 8.2 76 5 none 0 Róisín 18 Old Town 2.2 6.3 76 11 none 0 Clodagh 17 Old Town 5.7 6.8 81 9 none 0 Erin 14 Old Town 2.7 5.2 62 2 cat 0 Eimear 16 Old Town 5.9 5.6 80 3 cat 0 Ciara 19 Old Town 2.9 5.6 38 13 dog 0 Gra",
+   "chunkHash": "23ae6554a5f5",
+   "contentVersion": "2027-01-01c",
+   "px": "909x541",
+   "by": "opening-shots-page"
+  }
+ }
+}

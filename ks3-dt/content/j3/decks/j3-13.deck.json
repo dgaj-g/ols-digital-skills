@@ -26,31 +26,204 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Film Trailer",
-     "sub": "You choose the best clips, put them in order, then add the music and the titles.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The Pearl is a small cinema with nobody inside. Pupils throw popcorn to hungry people to bring them to its door. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "You choose film clips, put them in order, and make people want to see the film.",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about eight minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today you make a film trailer. Somebody else filmed the pictures. Your job is to choose them, cut them and put them in order.\n\nASK: what was the last trailer that made you want to see a film? Take two or three answers. Ask what was in it that made them want to go."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: the film trailer",
-     "bullets": [
-      "A trailer is a short film that makes people want to see a longer one.",
-      "You get lots of clips. You will not need them all.",
-      "You cut it, show it to a crowd, and change it."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "label": 290,
+       "rows": [
+        [
+         "What is a film trailer?",
+         "It is a **short film** that makes you want to see a longer one."
+        ],
+        [
+         "What is a clip?",
+         "It is one short piece of film. A trailer is lots of clips in a row."
+        ],
+        [
+         "What is editing?",
+         "It is choosing clips, cutting them and putting them in order."
+        ],
+        [
+         "Why does it matter?",
+         "The same clips can be **funny or scary**. The person who edits them decides."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has people in the street.\n\nSAY: The Pearl closes tomorrow if nobody comes tonight. Your trailer has to fill it.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+     "notes": "SAY: read each question aloud. Ask for a guess before you read the answer.\n\nTHEN SAY: the key word today is editing. Ask the class to say it with you. Editing means choosing the pieces, cutting them, and putting them in order.\n\nGIVE AN EXAMPLE: you film ten minutes of a birthday party on your phone. Nobody wants to watch ten minutes. You keep the cake, the song and the moment the balloon bursts. That is editing.\n\nALSO SAY: people who make videos for work do this every day. You do not need to have done it before."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Bring people into the street. Then answer five warm-up questions.",
-      "Learn to cut, then make your own trailer before the doors open.",
-      "Then five more games to play.",
-      "Last, five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: a cinema with nobody in it",
+     "sub": "It is called The Pearl, and it is very small.",
+     "show": [
+      {
+       "beside": "open-popcorn",
+       "share": 0.58,
+       "with": [
+        [
+         "The Pearl",
+         "It closes tomorrow if nobody comes tonight."
+        ],
+        [
+         "MegaMax",
+         "A huge new cinema across the street. It wants the same people."
+        ],
+        [
+         "Nora",
+         "She runs The Pearl, and she needs your help."
+        ],
+        [
+         "You",
+         "You make the trailer that fills the seats."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: a big cinema called MegaMax is across the street, and it wants your crowd. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: this is a street at night. The small cinema on the left is The Pearl. The huge one on the right is MegaMax. Both want the same people to walk in.\n\nSAY: Nora runs The Pearl. If nobody comes tonight, it closes tomorrow.\n\nASK: how could a tiny cinema with no money get people through its door? (A good answer: show them something that makes them want to come in. That is what a trailer does.)\n\nDO NOT SAY: how the night ends. Let pupils find out."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The first game: popcorn",
+     "sub": "It starts as soon as you open the lesson.",
+     "show": [
+      {
+       "beside": "open-popcorn",
+       "share": 0.6,
+       "with": [
+        [
+         "What is happening?",
+         "Hungry people walk past in the street."
+        ],
+        [
+         "How long have you got?",
+         "This clock counts down to the doors opening.",
+         "clock"
+        ],
+        [
+         "What do you do?",
+         "Click a little **in front** of a person to fire.",
+         "cannon"
+        ],
+        [
+         "How do you win?",
+         "Feed four people in a row for a **BIG POP**."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the very first thing you see, and it starts at once, so be ready.\n\nSAY: you fire popcorn at hungry people, so that they follow it to The Pearl.\n\nWATCH OUT FOR THIS: people keep walking while the popcorn flies. If you click on the person, the popcorn lands behind them. Click a little in front of them.\n\nASK: where do you throw a ball to a friend who is running? (In front of them, so that they meet it.) It is the same here.\n\nALSO SAY: after this game there are five warm-up questions about older lessons. They are not a test."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Every clip gives a feeling",
+     "sub": "You find this out first, before you cut anything.",
+     "show": [
+      {
+       "beside": "open-street",
+       "share": 0.6,
+       "with": [
+        [
+         "Listen to the street",
+         "Somebody shouts for a feeling, like **scary**."
+        ],
+        [
+         "Before the bus comes",
+         "This clock counts down to the last bus.",
+         "clock"
+        ],
+        [
+         "Choose from the clips",
+         "There are nine. You may need **two** clips.",
+         "clips"
+        ],
+        [
+         "Change a clip",
+         "It can feel different when you change it."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: a clip is not only a picture. It makes you feel something. It might be funny, sad or scary.\n\nGIVE AN EXAMPLE: think of a door that opens slowly in the dark. That feels scary. Now think of the same door opening fast, with a dog running through it. That feels funny. It is the same door.\n\nSAY: people in the street shout for a feeling. You find the clip that gives it to them. Sometimes one clip is not enough and you need two.\n\nASK: a clip shows somebody walking home. How could you make it feel scary? (Make it slow, make it dark, or put creepy music on it.)"
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "1. Popcorn",
+         "Bring hungry people to The Pearl."
+        ],
+        [
+         "2. Warm-up",
+         "Five questions about older lessons."
+        ],
+        [
+         "3. Clips",
+         "Give feelings, then slice and trim."
+        ],
+        [
+         "4. Order and sound",
+         "Scare Big Dez. Add music and words."
+        ],
+        [
+         "5. The rush",
+         "Save Button, then make a poster."
+        ],
+        [
+         "6. Your trailer",
+         "Make it, test it and open the doors."
+        ],
+        [
+         "7. The end",
+         "Extra games, then five questions."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: here is the whole lesson in order. Read each step aloud.\n\nSAY: everything before step 6 is practice. Each game teaches you one thing that you need for your own trailer.\n\nALSO SAY: the names along the top of your screen show how far you have got. I will stop you a few times to show you the next part. When I ask, click Pause."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 360,
+       "rows": [
+        [
+         "You do not know what to do.",
+         "Read the white box near the top. Then click **Stuck? Show me**."
+        ],
+        [
+         "The time ran out.",
+         "That is fine. The game tells you what to do next."
+        ],
+        [
+         "You cannot hear anything.",
+         "Check your headphones. You can still do every part by looking."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Click **Pause** at the top right. Click **Carry on** to go back."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nALSO SAY: Stuck? Show me is at the top right of your screen, under Pause. It shows you what to do. It does not cost any points.\n\nDO: check that everybody has headphones on. Then tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,52 +232,230 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Pick, then cut",
-     "bullets": [
-      "Every clip gives people a feeling. Which one do they want?",
-      "Look for the dull bit at the start or the end.",
-      "Stop before the big moment, so people want more."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Cut out the boring parts",
+     "sub": "A trailer is short, so every second has to be worth watching.",
+     "show": [
+      {
+       "beside": "open-trim",
+       "share": 0.58,
+       "with": [
+        [
+         "Slice",
+         "Adverts and repeats fly past. Slice through them."
+        ],
+        [
+         "Let it go",
+         "A **new** picture is good. Let it reach the projector."
+        ],
+        [
+         "Trim",
+         "**Trim** means cut off the start or the end. Slice where the grey part begins."
+        ],
+        [
+         "Hold on",
+         "Wait. Press **Space** just **before** the big moment."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are putting clips on the big screen for people in the street.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: read the feeling the person is asking for. Then look at the faces in the clips.\n\nTHE EXAMPLE: say it aloud. Somebody carries a very tall cake across a room, and trips. If the clip stops there, everybody wants to know what happened to the cake.",
-     "shot": "pearl-street"
+     "notes": "WHEN: when the first few pupils start to slice film. This takes two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: the next three games are all about cutting. Read the four boxes aloud.\n\nGIVE AN EXAMPLE: you film your friend blowing out candles. First there are ten seconds of somebody looking for a lighter. Then come the candles. You cut off the ten seconds. That is trimming.\n\nASK: why would you stop a clip just before the big moment? (Because people want to know what happens, so they come and see the film.)\n\nWATCH OUT FOR THIS: in the trim game, hold the mouse button down and move it across the film. One click does nothing.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Put it together",
-     "bullets": [
-      "Try four clips in one order. Watch who jumps.",
-      "Now swap two of them and watch again.",
-      "What will somebody who cannot hear need?"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Put clips in order: Big Dez",
+     "sub": "Big Dez says that nothing scares him.",
+     "show": [
+      {
+       "beside": "open-dez",
+       "share": 0.6,
+       "with": [
+        [
+         "Before he falls asleep",
+         "This clock shows how long you have.",
+         "clock"
+        ],
+        [
+         "Pick four clips",
+         "Click them in the order you want.",
+         "slots"
+        ],
+        [
+         "Make it grow",
+         "Each clip must be **worse** than the last one."
+        ],
+        [
+         "If he laughs",
+         "Swap two clips and try again."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils are trying to scare Big Dez, cutting to a tune, or writing words for the cat and the dog.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: you do not need new clips. Change the order and look at Dez’s face.\n\nTHE EXAMPLE: ask the class. A door opens. A boy laughs. A cake falls. What story is that? Now start with the cake. Take two answers. Do not say what the order does, because an end question asks about this.",
-     "shot": "pearl-dez"
+     "notes": "WHEN: when the first few pupils meet Big Dez. This slide and the next one take two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: you have the clips. Now the order matters. Big Dez says that nothing scares him, and you have to prove him wrong.\n\nGIVE AN EXAMPLE: a ghost story never starts with the ghost. It starts with a small noise. Then a door moves. Then the light goes out. Then comes the ghost.\n\nASK: what happens if the scariest clip comes first? (Everything after it feels boring.)\n\nNEXT: go straight to the next slide."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Fast and easy to read",
-     "bullets": [
-      "On a moving bus you get a second or two to read.",
-      "Big words. Few words. Nothing on top of them.",
-      "Whose clip is it? Put the name on."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Sound and words",
+     "sub": "Two more things change how a clip feels.",
+     "show": [
+      {
+       "beside": "open-words",
+       "share": 0.58,
+       "with": [
+        [
+         "Music",
+         "Hit the notes when they reach the line. The film cuts on the beat."
+        ],
+        [
+         "Captions",
+         "**Captions** are words on the screen that say what you would hear."
+        ],
+        [
+         "Who needs them?",
+         "Rose wants to watch the film, but she **cannot hear** it."
+        ],
+        [
+         "Long or short?",
+         "Press **1** or **2**. Is there time to read the long one?"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils are keeping Button safe inside the film, making a poster, or putting names back on clips that MegaMax copied.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: read your poster the way somebody on a bus would. Can you read all of it before it goes past?\n\nTHE EXAMPLE: hold up a book cover for one second and put it down. Ask what the class could read.",
-     "shot": "pearl-poster"
+     "notes": "SAY: first you put music on your clips. Then you add captions. Ask the class to say the word captions with you.\n\nASK: when do you use captions at home? (When it is noisy, when somebody is asleep, or when a film is in another language.) Some people need them every time, because they cannot hear the sound.\n\nSAY: if a caption is too long, it goes away before anybody has read it. Short words are often better.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Cut your trailer",
-     "bullets": [
-      "Who is it for? Pick clips for those people.",
-      "Test it. When does somebody leave?",
-      "Change that clip, then test it again."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Save Button: cut from shot to shot",
+     "sub": "Button works at The Pearl, and he has fallen into the film.",
+     "show": [
+      {
+       "beside": "open-button",
+       "share": 0.58,
+       "with": [
+        [
+         "Who is Button?",
+         "He shows people to their seats.",
+         "him"
+        ],
+        [
+         "Arrows and Space",
+         "The arrow keys make him run. **Space** makes him jump."
+        ],
+        [
+         "Change the shot",
+         "A **shot** is one view from a camera. Cut before something hits him."
+        ],
+        [
+         "Your five shots",
+         "Press **1** to **5** to cut to a shot.",
+         "shots"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils are cutting their own trailer before the doors open.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: a test costs nothing. Test early, fix one thing, and test again.\n\nTHE EXAMPLE: draw five boxes in a row on the board, with the third box twice as wide. Say: three people left during this one. Ask what the class would try. Take two answers.",
-     "shot": "pearl-trailer"
+     "notes": "WHEN: when the first few pupils reach the rush. This slide and the next one take two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: this game is fast. Button has fallen into the film. You save him by cutting to a different shot.\n\nSHOW THEM: on your own keyboard, point to the numbers 1 to 5 along the top, the arrow keys, and the Space bar.\n\nASK: why does a film cut from one shot to another? (To show you something new, or to make it feel fast.)\n\nNEXT: go straight to the next slide."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "A poster that people can read from a bus",
+     "sub": "The bus does not stop, so they have only a moment.",
+     "show": [
+      {
+       "beside": "open-poster",
+       "share": 0.58,
+       "with": [
+        [
+         "Before the bus",
+         "Finish before this clock runs out.",
+         "clock"
+        ],
+        [
+         "Make your poster",
+         "Use these buttons for size, place and words.",
+         "tools"
+        ],
+        [
+         "Put it up",
+         "Click this when you are happy with it."
+        ],
+        [
+         "Easy to read",
+         "Use **big** words. Use **few** words. Cover nothing."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: people see your poster from a moving bus. They have about as long as it takes to say one sentence.\n\nASK: what makes a poster hard to read from far away? (Small words, too many words, or a picture on top of the words.)\n\nALSO SAY: you make your own poster here, so make it as mad as you like. It only has to be easy to read.\n\nSAY: after the poster, MegaMax copies your clips. You put your studio's name on them, so that everybody knows who made them.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Now make your own trailer",
+     "sub": "This is the big job. Everything so far was practice for it.",
+     "show": [
+      {
+       "beside": "open-trailer",
+       "share": 0.62,
+       "with": [
+        [
+         "Before the doors open",
+         "This clock shows how long you have.",
+         "clock"
+        ],
+        [
+         "Music and titles",
+         "Choose them here. Titles are big words.",
+         "panel"
+        ],
+        [
+         "Your trailer",
+         "It is the strip in the middle. Drag an orange edge to trim."
+        ],
+        [
+         "Your clips",
+         "Click one to add it. You do not need them all.",
+         "clips"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils choose their film. This slide and the next one take two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: this is the busiest screen today, so we look at it together. Point to each part as you read its box. Start at the bottom, with the clips.\n\nSAY: first you choose a film and who it is for. Somebody who wants to laugh needs different clips from somebody who wants a fright.\n\nWATCH OUT FOR THIS: do not use every clip. A trailer is short. Keep only the clips that give the right feeling.\n\nNEXT: go straight to the next slide."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Test it, then change it",
+     "sub": "People who make films test them on a small crowd first.",
+     "show": [
+      {
+       "beside": "open-people",
+       "share": 0.56,
+       "with": [
+        [
+         "1. Test it",
+         "Click **Test it on the street**. Ten people watch."
+        ],
+        [
+         "2. Watch the people",
+         "Do not watch the film. See **when** somebody leaves."
+        ],
+        [
+         "3. Change that clip",
+         "Trim it, move it or take it out. Then test again."
+        ],
+        [
+         "4. Open the doors",
+         "Click **Open the doors** when your crowd stays."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: you have already seen your trailer, so you cannot tell if it is boring. A new person can. That is why you test it.\n\nASK: three people walk away at the same clip. What does that tell you? (That clip is boring, too long, or in the wrong place. Change that one first.)\n\nSAY: one test is not enough. Test, change one thing, and test again. Keep an eye on the clock.\n\nALSO SAY: if the clock runs out, the doors open with the trailer you have. So add your clips first, and make them better after that.\n\nDO: tell pupils to click Carry on."
     }
    ]
   },
@@ -113,16 +464,37 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "More to try",
-     "bullets": [
-      "Keep a dance going, or put names on clips, for as long as you can.",
-      "Scare Big Dez again with new clips.",
-      "Mix both films to make a trailer for a film that does not exist."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "More to try: five games",
+     "sub": "You see this page after your trailer has been shown.",
+     "show": [
+      {
+       "beside": "open-more",
+       "share": 0.6,
+       "with": [
+        [
+         "Go to the end questions",
+         "Click this when your teacher tells you to.",
+         "end"
+        ],
+        [
+         "Choose a game",
+         "Read what each one is. Then click its box.",
+         "tile"
+        ],
+        [
+         "Play it again",
+         "You can play every game more than once."
+        ],
+        [
+         "Not sure which one?",
+         "Start with **The film that never was**."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the trailer is finished. Quick pupils get here after about 30 minutes. Careful pupils have about ten minutes here.\n\nSAY: choose any game from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try the film that never was. You can use every clip from both films.",
-     "shot": "pearl-more"
+     "notes": "WHEN: when the first few pupils finish their trailer. This takes one minute. Leave the slide up until the end questions.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: your trailer is finished, but the lesson is not. There are five more games here, and you can play them in any order.\n\nDO: if somebody is still working on the trailer, let them finish it. The extra games can wait.\n\nDO: tell pupils to click Carry on."
     }
    ]
   },
@@ -134,12 +506,13 @@
      "kind": "closer",
      "bg": "closer",
      "heading": "Before the bell",
-     "sub": "Click Go to the end questions.",
+     "sub": "",
      "bullets": [
-      "Five questions about what you did today.",
-      "Then say how it went and if you enjoyed it."
+      "Click **Go to the end questions**. It is at the top right of the screen.",
+      "Answer the five questions. Then say how it went and if you enjoyed it.",
+      "Everything you did is saved."
      ],
-     "notes": "WHEN: ten minutes before the bell.\n\nSAY: everyone, click Go to the end questions now. It is at the top of your screen.\n\nIF THERE IS TIME: play two trailers on the board from the Live tab in the teacher tools. Ask the two pupils first. Ask the class who each trailer was for.\n\nNEXT TIME: they use these skills in a bigger job for a client."
+     "notes": "WHEN: about six minutes before the bell.\n\nDO: ask everybody to stop their game and click Go to the end questions.\n\nSAY: answer on your own. If you get one wrong, read why, because it tells you the right idea.\n\nSAY: there are two jobs before you stand up. Sign out first. If you stay signed in, anything the next person does looks like you did it. Then push your chair in and leave your area tidy."
     }
    ]
   }

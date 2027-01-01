@@ -98,8 +98,8 @@
    "textSnippet": "Referee: this is the player's screen. Start when ready.",
    "contentAnchor": "Referee: this is the player's screen. Start when ready.",
    "cardText": "GO 1 OF 2 5 Referee: this is the player's screen. Start when ready. Start the 5 seconds GO 1 −10 − + +10 Run the timer first",
-   "chunkHash": "20378236112a",
-   "contentVersion": "2027-01-01b",
+   "chunkHash": "66238bc5f4aa",
+   "contentVersion": "2027-01-01a",
    "px": "1264x802",
    "by": "opening-shots",
    "marks": {
@@ -125,8 +125,8 @@
    "textSnippet": "Your challenge: make every press of button A count.",
    "contentAnchor": "Your challenge: make every press of button A count.",
    "cardText": "Your challenge: make every press of button A count. It worked! ⚡ Debug Hint (costs 2 XP) 🎥 Watch the film again",
-   "chunkHash": "ff0aaad85359",
-   "contentVersion": "2027-01-01b",
+   "chunkHash": "2127bf83f514",
+   "contentVersion": "2027-01-01c",
    "px": "1184x1012",
    "by": "opening-shots",
    "marks": {

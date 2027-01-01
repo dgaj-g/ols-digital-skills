@@ -1,0 +1,239 @@
+{
+ "lesson": "j2-06",
+ "shots": {
+  "open-numbers": {
+   "name": "open-numbers",
+   "kind": "app",
+   "chunkId": "headliner",
+   "selector": "main",
+   "screen": "numbers",
+   "textSnippet": "7:03 PM · THE NUMBERS A Aoife · Lumen festival Here is everything I know. Tickets: 1,200 a",
+   "cardText": "7:03 PM · THE NUMBERS A Aoife · Lumen festival Here is everything I know. Tickets: 1,200 at £25 each Car parking: 300 cars at £5 each T-shirts: 400 at £12 each Stage and lights: £14,000 Toilets and fences: £6,000 Ivy Rain’s fee: £18,000 Open the plan | J2 · Lesson 6 · The Headliner Warm up The job You are here 1 · The grid 2 · The copy 3 · The decision 4 · The call 5 · Pin a box The festival poster Finish 7:03 PM · THE NUMBERS A Aoife · Lumen festival Here is everything I know. Tickets: 1,200 at £25 each Car parking: 300 cars at £5 each T-shirts: 400 at £12 each Stage and lights: £14,000 Toilets and fences: £6,000 Ivy Rain’s fee: £18,000 Open the plan Pause Sound is on",
+   "chunkHash": "f3ca8d05a9c4",
+   "contentVersion": "2027-01-01c",
+   "px": "1072x838",
+   "by": "opening-shots-page"
+  },
+  "open-sheet": {
+   "name": "open-sheet",
+   "kind": "app",
+   "chunkId": "headliner",
+   "selector": "main",
+   "screen": "c1-ask",
+   "textSnippet": "SUM BAR D3 Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 4 Car par",
+   "cardText": "SUM BAR D3 Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 4 Car parking 300 5 5 T-shirts 400 12 6 Money in 7 8 Stage and lights 14,000 9 Toilets and fences 6,000 10 Ivy Rain’s fee 18,000 11 Money out 12 Profit 13 Book her? PART 1 · THE GRID Your turn. Click D3, type =B3*C3 and press Enter. Give me a hint | J2 · Lesson 6 · The Headliner Warm up The job 1 · The grid You are here 2 · The copy 3 · The decision 4 · The call 5 · Pin a box The festival poster Finish SUM BAR D3 Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 4 Car parking 300 5 5 T-shirts 400 12 6 Money in 7 8 Stage and lights 14,000 9 Toilets and fences 6,000 10 Ivy Rain’s fee 18,000 11 Money out 12 Profit 13 Book her? PART 1 · THE GRID Your turn. Click D3, type =B3*C3 and press Enter. Give me a hint Pause Sound is on",
+   "chunkHash": "f3ca8d05a9c4",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1025",
+   "by": "opening-shots-page",
+   "marks": {
+    "b3": [
+     400,
+     363,
+     171,
+     48
+    ],
+    "d3": [
+     742,
+     363,
+     171,
+     48
+    ],
+    "bar": [
+     252,
+     120,
+     647,
+     51
+    ],
+    "panel": [
+     940,
+     110,
+     611,
+     247
+    ],
+    "hint": [
+     972,
+     263,
+     206,
+     65
+    ]
+   }
+  },
+  "open-strip": {
+   "name": "open-strip",
+   "kind": "app",
+   "chunkId": "headliner",
+   "selector": "main",
+   "screen": "c2-fill",
+   "textSnippet": "SUM BAR Plan Shop Fill down A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 30",
+   "cardText": "SUM BAR Plan Shop Fill down A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 30,000 4 Car parking 300 5 5 T-shirts 400 12 6 Money in 7 8 Stage and lights 14,000 9 Toilets and fences 6,000 10 Ivy Rain’s fee 18,000 11 Money out 12 Profit 13 Book her? PART 2 · THE COPY Click D3. Then drag its little square down to D5, or click Fill down. Give me a hint | J2 · Lesson 6 · The Headliner Warm up The job 1 · The grid 2 · The copy You are here 3 · The decision 4 · The call 5 · Pin a box The festival poster Finish SUM BAR Plan Shop Fill down A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 30,000 4 Car parking 300 5 5 T-shirts 400 12 6 Money in 7 8 Stage and lights 14,000 9 Toilets and fences 6,000 10 Ivy Rain’s fee 18,000 11 Money out 12 Profit 13 Book her? PART 2 · THE COPY Click D3. Then drag its little square down to D5, or click Fill down. Give me a hint Pause Sound is o",
+   "chunkHash": "f3ca8d05a9c4",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x384",
+   "by": "opening-shots-page",
+   "marks": {
+    "strip": [
+     308,
+     18,
+     1307,
+     27
+    ]
+   }
+  },
+  "open-guess": {
+   "name": "open-guess",
+   "kind": "app",
+   "chunkId": "headliner",
+   "selector": "main",
+   "screen": "c1-predict",
+   "textSnippet": "SUM BAR Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 4 Car parkin",
+   "cardText": "SUM BAR Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 4 Car parking 300 5 5 T-shirts 400 12 6 Money in 7 8 Stage and lights 14,000 9 Toilets and fences 6,000 10 Ivy Rain’s fee 18,000 11 Money out 12 Profit 13 Book her? 7:09 PM · AOIFE Sorry! Tickets are 1,300, not 1,200. Can you change it? Guess first. After B3 becomes 1,300, what will D3 show? 32,500 31,300 30,000 | J2 · Lesson 6 · The Headliner Warm up The job 1 · The grid You are here 2 · The copy 3 · The decision 4 · The call 5 · Pin a box The festival poster Finish SUM BAR Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 4 Car parking 300 5 5 T-shirts 400 12 6 Money in 7 8 Stage and lights 14,000 9 Toilets and fences 6,000 10 Ivy Rain’s fee 18,000 11 Money out 12 Profit 13 Book her? 7:09 PM · AOIFE Sorry! Tickets are 1,300, not 1,200. Can you change it? Guess first. After B3 becomes 1,300",
+   "chunkHash": "f3ca8d05a9c4",
+   "contentVersion": "2027-01-01c",
+   "px": "985x807",
+   "by": "opening-shots-page",
+   "marks": {
+    "opts": [
+     66,
+     422,
+     853,
+     324
+    ]
+   }
+  },
+  "open-copy": {
+   "name": "open-copy",
+   "kind": "app",
+   "chunkId": "headliner",
+   "selector": "main",
+   "screen": "c2-fill",
+   "textSnippet": "SUM BAR D3 Plan Shop Fill down A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25",
+   "cardText": "SUM BAR D3 Plan Shop Fill down A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 30,000 4 Car parking 300 5 5 T-shirts 400 12 6 Money in 7 8 Stage and lights 14,000 9 Toilets and fences 6,000 10 Ivy Rain’s fee 18,000 11 Money out 12 Profit 13 Book her? PART 2 · THE COPY Click D3. Then drag its little square down to D5, or click Fill down. Give me a hint | J2 · Lesson 6 · The Headliner Warm up The job 1 · The grid 2 · The copy You are here 3 · The decision 4 · The call 5 · Pin a box The festival poster Finish SUM BAR D3 Plan Shop Fill down A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 30,000 4 Car parking 300 5 5 T-shirts 400 12 6 Money in 7 8 Stage and lights 14,000 9 Toilets and fences 6,000 10 Ivy Rain’s fee 18,000 11 Money out 12 Profit 13 Book her? PART 2 · THE COPY Click D3. Then drag its little square down to D5, or click Fill down. Give me a hint Pause Soun",
+   "chunkHash": "f3ca8d05a9c4",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x538",
+   "by": "opening-shots-page",
+   "marks": {
+    "d3": [
+     742,
+     289,
+     171,
+     48
+    ],
+    "fill": [
+     787,
+     114,
+     112,
+     44
+    ]
+   }
+  },
+  "open-if": {
+   "name": "open-if",
+   "kind": "app",
+   "chunkId": "headliner",
+   "selector": "main",
+   "screen": "c3-show",
+   "textSnippet": "SUM BAR Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 30,000 4 Car",
+   "cardText": "SUM BAR Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 30,000 4 Car parking 300 5 1,500 5 T-shirts 400 12 4,800 6 Money in 36,300 7 8 Stage and lights 14,000 9 Toilets and fences 6,000 10 Ivy Rain’s fee 18,000 11 Money out 38,000 12 Profit -1,700 13 Book her? PART 3 · THE DECISION IF is a kind of sum that asks a question. Then it picks which words to show. Example =IF(B3>1000,\"Big night\",\"Quiet night\") This is only an example, so do not type it. The > sign means \"more than\". So the sum asks: is B3 more than 1,000? It is, so a box with this sum would show Big night. Three things go in the brackets. First the question. Then the words for yes. Then the words for no. I have read this. Now I will try. | J2 · Lesson 6 · The Headliner Warm up The job 1 · The grid 2 · The copy 3 · The decision You are here 4 · The call 5 · Pin a box The festival poster Finish SUM BAR Plan ",
+   "chunkHash": "f3ca8d05a9c4",
+   "contentVersion": "2027-01-01c",
+   "px": "985x1017",
+   "by": "opening-shots-page",
+   "marks": {
+    "demo": [
+     66,
+     250,
+     853,
+     160
+    ]
+   }
+  },
+  "open-call": {
+   "name": "open-call",
+   "kind": "app",
+   "chunkId": "headliner",
+   "selector": "main",
+   "screen": "c4-q1",
+   "textSnippet": "SUM BAR Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 30,000 4 Car",
+   "cardText": "SUM BAR Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 30,000 4 Car parking 300 5 1,500 5 T-shirts 400 12 4,800 6 Money in 36,300 7 8 Stage and lights 14,000 9 Toilets and fences 6,000 10 Ivy Rain’s fee 18,000 11 Money out 38,000 12 Profit -1,700 13 Book her? Not yet PART 4 · THE CALL · 1 OF 3 · 89 SECONDS LEFT If we charge £30 a ticket, do we make money? What do you think, before you try? Yes No | J2 · Lesson 6 · The Headliner Warm up The job 1 · The grid 2 · The copy 3 · The decision 4 · The call You are here 5 · Pin a box The festival poster Finish SUM BAR Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 30,000 4 Car parking 300 5 1,500 5 T-shirts 400 12 4,800 6 Money in 36,300 7 8 Stage and lights 14,000 9 Toilets and fences 6,000 10 Ivy Rain’s fee 18,000 11 Money out 38,000 12 Profit -1,700 13 Book her? Not yet PART 4 · THE CALL · 1 OF 3 ·",
+   "chunkHash": "f3ca8d05a9c4",
+   "contentVersion": "2027-01-01c",
+   "px": "985x653",
+   "by": "opening-shots-page"
+  },
+  "open-pin": {
+   "name": "open-pin",
+   "kind": "app",
+   "chunkId": "headliner",
+   "selector": "main",
+   "screen": "c5-why",
+   "textSnippet": "SUM BAR C4 Plan Shop A B C 1 VAT rate 0.2 2 Item Price £ With VAT £ 3 T-shirt 12 14.40 4 H",
+   "cardText": "SUM BAR C4 Plan Shop A B C 1 VAT rate 0.2 2 Item Price £ With VAT £ 3 T-shirt 12 14.40 4 Hoodie 30 #VALUE! 5 Tote bag 8 104.00 6 Poster 5 155.00 PART 5 · PIN A BOX Look at the Sum bar. The sum in C4 is =B4*(1+B2). Copying the sum down changed B1 to B2. But B2 is the word Price, not the rate. The rate must not move. Next | J2 · Lesson 6 · The Headliner Warm up The job 1 · The grid 2 · The copy 3 · The decision 4 · The call 5 · Pin a box You are here The festival poster Finish SUM BAR C4 Plan Shop A B C 1 VAT rate 0.2 2 Item Price £ With VAT £ 3 T-shirt 12 14.40 4 Hoodie 30 #VALUE! 5 Tote bag 8 104.00 6 Poster 5 155.00 PART 5 · PIN A BOX Look at the Sum bar. The sum in C4 is =B4*(1+B2). Copying the sum down changed B1 to B2. But B2 is the word Price, not the rate. The rate must not move. Next Pause Sound is on",
+   "chunkHash": "f3ca8d05a9c4",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x469",
+   "by": "opening-shots-page",
+   "marks": {
+    "bar": [
+     252,
+     18,
+     647,
+     51
+    ],
+    "b1": [
+     474,
+     166,
+     220,
+     48
+    ],
+    "c4": [
+     693,
+     311,
+     220,
+     48
+    ]
+   }
+  },
+  "open-free": {
+   "name": "open-free",
+   "kind": "app",
+   "chunkId": "free",
+   "selector": "main",
+   "screen": "free",
+   "textSnippet": "SUM BAR Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 4 Car parkin",
+   "cardText": "SUM BAR Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 4 Car parking 300 5 5 T-shirts 400 12 6 Money in 7 8 Stage and lights 14,000 9 Toilets and fences 6,000 10 Ivy Rain’s fee 18,000 11 Money out 12 Profit 13 Book her? FREE TIME · CHALLENGE 1 OF 5 Find the lowest whole-pound ticket price that still books Ivy Rain. Keep 1,200 tickets in B3. Try prices in C3. Stuck? Show me | J2 · Lesson 6 · The Headliner Warm up The job 1 · The grid 2 · The copy 3 · The decision 4 · The call 5 · Pin a box The festival poster Finish You are here SUM BAR Plan Shop A B C D 1 2 Thing How many Each £ Total £ 3 Tickets 1200 25 4 Car parking 300 5 5 T-shirts 400 12 6 Money in 7 8 Stage and lights 14,000 9 Toilets and fences 6,000 10 Ivy Rain’s fee 18,000 11 Money out 12 Profit 13 Book her? FREE TIME · CHALLENGE 1 OF 5 Find the lowest whole-pound ticket price that still books Ivy Rain. Kee",
+   "chunkHash": "95e6d45b09f4",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1025",
+   "by": "opening-shots-page",
+   "marks": {
+    "panel": [
+     940,
+     110,
+     611,
+     282
+    ],
+    "stuck": [
+     972,
+     298,
+     232,
+     65
+    ]
+   }
+  },
+  "open-message": {
+   "name": "open-message",
+   "kind": "app",
+   "chunkId": "headliner",
+   "selector": "main",
+   "screen": "story",
+   "textSnippet": "7:02 PM · A MESSAGE A Aoife · Lumen festival Hi! I am Aoife from the Lumen festival. Our p",
+   "cardText": "7:02 PM · A MESSAGE A Aoife · Lumen festival Hi! I am Aoife from the Lumen festival. Our planner’s laptop has stopped working. The money plan was on it. Tickets go on sale at 8 tonight. Ivy Rain is the headliner, the main act. By 8 her manager needs a yes or no. Can we afford her? Reply: Send me the numbers | J2 · Lesson 6 · The Headliner Warm up The job You are here 1 · The grid 2 · The copy 3 · The decision 4 · The call 5 · Pin a box The festival poster Finish 7:02 PM · A MESSAGE A Aoife · Lumen festival Hi! I am Aoife from the Lumen festival. Our planner’s laptop has stopped working. The money plan was on it. Tickets go on sale at 8 tonight. Ivy Rain is the headliner, the main act. By 8 her manager needs a yes or no. Can we afford her? Reply: Send me the numbers Pause Sound is on",
+   "chunkHash": "f3ca8d05a9c4",
+   "contentVersion": "2027-01-01c",
+   "px": "1072x774",
+   "by": "opening-shots-page"
+  }
+ }
+}

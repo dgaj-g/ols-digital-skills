@@ -81,7 +81,7 @@ async function pageChecks(url) {
   const goTxt2 = await f.evaluate(() => { const b = document.querySelector('[data-act=go]'); return b && !b.disabled ? b.textContent.trim() : ''; });
   await click(f, '[data-act=go]'); await sleep(300);
   let M = await msgs(p); const iS = M.findIndex(m => m.type === 'save'), iD = M.findIndex(m => m.type === 'done');
-  o.firstScreen = (await info(f)).scr !== undefined && /Do now/.test(goTxt2 || goTxt) && iS !== -1 && iD > iS && M[iS].save && M[iS].save.scr === 'p-pick';
+  o.firstScreen = (await info(f)).scr !== undefined && /warm-up/.test(goTxt2 || goTxt) && iS !== -1 && iD > iS && M[iS].save && M[iS].save.scr === 'p-pick';
   const saved = iS !== -1 ? M[iS].save : null; await p.close();
   /* A · the lesson proper opens where the first screen left her: the chooser, not the drawing again */
   ({ p, f } = await framed(url, { who: 'gate1', saved }, 1366, 768));
@@ -161,7 +161,7 @@ async function oldSaveChecks(urlOld, urlNew) {
     order: 'A · the drawing comes before the Do-Now in J3 L7', review: 'A · a re-read leaves out both', others: 'A · every other lesson still opens on its Do-Now',
     resumeNew: 'A · a resume lands on the next chunk', resumeOld: 'A · work begun before V116 never repeats the Do-Now',
     enjoySaved: 'E · the enjoy answer is filed with the end answers (engines.js)', staffCounts: 'E · staff see counts only, never names',
-    firstScreen: 'A · the first screen alone: draw, read "No idea", Go to the Do now (saves, then leaves)', opensAtChooser: 'A · the lesson opens on the chooser, not the drawing again',
+    firstScreen: 'A · the first screen alone: draw, read "No idea", Go to the warm-up (saves, then leaves)', opensAtChooser: 'A · the lesson opens on the chooser, not the drawing again',
     chooserPictures: 'B · six to eight things, each a drawn picture', chooserGreys: 'B · after a pick, only partners that pass stay lit (no cat-like thing offered)',
     herWords: 'B · her two things name every screen (no sun, no fish)', threeEach: 'C · three teaching drawings of each', fourTests: 'C · four tests, three of each saved',
     cardPictures: 'D · the kept card shows her drawings and the cat, drawn from saved strokes', cardCat: 'D · the cat carries its wrong answer and how sure', cardFits: 'D · the card fits at 1366x768, 1024x768, 1280x720, 1920x1080 with no scroll, every picture at least 60 px',

@@ -26,31 +26,205 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Chart Crimes",
-     "sub": "You learn how a chart can tell the truth, and how one can mislead you.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with one chart and a slider to drag. Then come five warm-up questions from earlier lessons. They mark themselves. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "How a chart can use true numbers and still trick you",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about six minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today is about charts that trick people. You will learn how to spot one, and how to make a fair one. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: how a chart can trick you, and how to make an honest one",
-     "bullets": [
-      "A chart can use true numbers and still mislead.",
-      "You learn three tricks to look for.",
-      "You learn three kinds of chart and what each one is for."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a chart for?",
+         "A chart turns numbers into a picture, so that you can understand them quickly."
+        ],
+        [
+         "Can a chart trick you?",
+         "Yes. Every number on it can be true, and the picture can still give you the **wrong idea**."
+        ],
+        [
+         "What will you do today?",
+         "Catch charts that trick people. Learn how the tricks work. Then make an honest chart of your own."
+        ],
+        [
+         "Why does it matter?",
+         "You see charts in the news, in adverts and online. Some of them want you to believe something that is not true."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has dragged the slider on the first chart.\n\nSAY: read the three lines aloud. Do not explain them now. The four parts teach them one at a time."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: where have you seen a chart this week? Take two or three answers. The news, a phone app, homework and adverts are all good ones.\n\nTHEN SAY: by the end of today, you will know what to check before you believe a chart."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Two minutes on one chart, then five warm-up questions.",
-      "Work through four parts in order. Nothing is timed.",
-      "Then try more activities, in any order.",
-      "Last, answer five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "First, how do you read a chart?",
+     "sub": "This chart was in a newsletter. It shows how many tickets were sold.",
+     "show": [
+      {
+       "beside": "open-hook",
+       "share": 0.52,
+       "with": [
+        [
+         "The bars",
+         "There is one bar for each year. A taller bar means a bigger number.",
+         "bar"
+        ],
+        [
+         "The number on top",
+         "This is the real number. Here, 1,150 tickets last year and 1,200 this year."
+        ],
+        [
+         "The scale",
+         "The **scale** is the row of numbers up the side. It tells you what each height means."
+        ],
+        [
+         "Where the scale starts",
+         "Read the number at the bottom. Here it is 1,140, not 0.",
+         "slider"
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: nothing in the four parts is timed, and a wrong answer loses you nothing. If an answer is wrong, the screen says so and you try again. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: you need to know these parts today, so here they are. Point to each thing first. Then read its box aloud.\n\nDO: run your finger up the scale, from 1,140 at the bottom to 1,200 at the top.\n\nASK: look at the two bars quickly. Does it look as if sales went up a little or a lot? Most pupils will say a lot.\n\nASK: now read the two numbers. How many more tickets were sold this year? The answer is 50.\n\nTHEN SAY: this is the first thing you will see on your own screen. You drag the slider to change where the scale starts. Watch what happens to the bars.\n\nDo not say what happens. Pupils find out in the first minute."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: the Lumen newsletter",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "What is Lumen?",
+         "A music festival in a big field. It has bands, food stalls, T-shirts and a car park."
+        ],
+        [
+         "What is the newsletter?",
+         "A page of news about the festival. It uses charts to show how things are going."
+        ],
+        [
+         "What has gone wrong?",
+         "Readers have **complained** about four of its charts. They think the charts are trying to trick them."
+        ],
+        [
+         "What is your job?",
+         "Look at the four charts and decide. Is each one **fair** or **not fair**? Some of them may be fine."
+        ]
+       ]
+      },
+      {
+       "bar": "A **fair** chart gives you the right idea about the numbers. An **unfair** chart gives you the wrong idea."
+      }
+     ],
+     "notes": "SAY: this is the story. Read the four rows aloud. Then read the line at the bottom, because you will use those two words all lesson.\n\nASK: does \"not fair\" mean that the numbers are wrong? The answer is no. The numbers can be right, and the picture can still give the wrong idea.\n\nTHEN SAY: nobody is saying that all four charts are bad. Look at each one carefully before you decide."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "sub": "The chart is on the left. The real numbers and the buttons are on the right.",
+     "show": [
+      {
+       "beside": "open-screen",
+       "share": 0.58,
+       "with": [
+        [
+         "Your job now",
+         "Read this line first on every screen. It changes, so keep reading it."
+        ],
+        [
+         "Stuck? Show me",
+         "This button tells you how to do the job you are on.",
+         "help"
+        ],
+        [
+         "The real numbers",
+         "Check the chart against this table.",
+         "table"
+        ],
+        [
+         "The yellow button",
+         "It is dark until you have answered. Then you can click it to go on.",
+         "next"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: most of your screens look like this one. Point to each thing first. Then read its box aloud.\n\nDO: point to the row of names near the top, from Start to End questions. Those are the parts of the lesson. The gold one is the part you are in now.\n\nASK: what should you read first on every screen? The answer is the line that starts with \"Your job now\".\n\nDo not talk about whether this chart is fair. It is the first one that pupils have to judge."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "1. Start",
+         "Look at one chart. Then do five warm-up questions."
+        ],
+        [
+         "2. Spot the trick",
+         "Judge four charts from the newsletter."
+        ],
+        [
+         "3. Make it lie",
+         "Use two tricks yourself, to see how they work."
+        ],
+        [
+         "4. Pick the chart",
+         "Choose the right kind of chart for some numbers."
+        ],
+        [
+         "5. Make it honest",
+         "Build a fair chart for the newsletter."
+        ],
+        [
+         "6. More to try",
+         "Choose from ten extra activities."
+        ],
+        [
+         "7. End questions",
+         "Answer five questions. Then say how it went."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is your whole lesson, in order. Read the seven steps aloud.\n\nTHEN SAY: nothing in steps 2, 3, 4 and 5 is timed. Take your time and look carefully.\n\nALSO SAY: you will make a chart lie at step 3. You are not learning how to trick people. If you know how a trick works, nobody can use it on you.\n\nASK: how many charts do you judge at step 2? The answer is four."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 280,
+       "rows": [
+        [
+         "You do not know what to do next.",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "The yellow button is dark.",
+         "You have not finished this screen. Look for a question you have not answered."
+        ],
+        [
+         "You got one wrong.",
+         "You lose nothing. Read what the screen says. Then try again."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Click **Pause** at the top right. Click **Carry on** to go back."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,51 +233,229 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Spot the trick",
-     "bullets": [
-      "Look at where the scale starts.",
-      "Count what is on the chart against the table.",
-      "Check the shapes are the right size."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Spot the trick: five tricks to look for",
+     "sub": "You are about to judge four charts. These are the five things that can be wrong.",
+     "show": [
+      {
+       "label": 330,
+       "rows": [
+        [
+         "The scale does not start at 0",
+         "Small differences look huge. Read the bottom number."
+        ],
+        [
+         "Some of the numbers are left out",
+         "The chart hides part of the story. Count the numbers in the table."
+        ],
+        [
+         "The shapes are the wrong size",
+         "One shape looks far bigger than its number says it should."
+        ],
+        [
+         "There are no labels or numbers",
+         "You cannot tell what the chart is counting, or how many."
+        ],
+        [
+         "It is the wrong kind of chart",
+         "The numbers would be easier to understand on a different chart."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are done and pupils are judging four newsletter charts.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: check each chart against its table of real numbers. Some charts may be fair."
+     "notes": "WHEN: when the first few pupils finish the warm-up. This slide and the next one take two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: you have met the first trick already, on the chart with the slider. Here are all five. Read each row aloud.\n\nASK: a chart shows only the last three weeks, but the table has eight. Which trick is that? The answer is that some of the numbers are left out.\n\nTHEN SAY: your screen shows you these same five tricks. You do not have to remember them.\n\nDo not say which trick is on which chart."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Make it lie",
-     "bullets": [
-      "A scale that does not start at 0 makes a small gap look big.",
-      "Two bars show 70 and 80. The scale starts at 60.",
-      "The 80 bar looks twice as tall.",
-      "From 0, the two bars are nearly level.",
-      "Hiding some hours on a line chart can change the story."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Spot the trick: how to judge a chart",
+     "sub": "Do this four times, once for each chart.",
+     "show": [
+      {
+       "beside": "open-case",
+       "share": 0.56,
+       "with": [
+        [
+         "1. Read the headline",
+         "It is at the top of the chart. What does it want you to think?"
+        ],
+        [
+         "2. Check the real numbers",
+         "Does the picture match them?",
+         "table"
+        ],
+        [
+         "3. Choose",
+         "Click **Fair** or **Not fair**. If it is **Not fair**, choose the trick it uses.",
+         "pick"
+        ],
+        [
+         "4. Go to the next chart",
+         "After all four, click **Check all four**.",
+         "next"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Spot the trick.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: the numbers on the chart are true. Only the picture is false. That is how a chart lies."
+     "notes": "SAY: this is how you judge a chart. Point to each thing first. Then read its box aloud.\n\nASK: do you have to find a trick on every chart? The answer is no. Some of them may be fair.\n\nALSO SAY: if you change your mind, click Chart before to go back. After you check, the screen tells you which ones to look at again.\n\nDO: tell pupils to click Carry on.\n\nLEAVE THIS SLIDE UP while they judge the four charts.\n\nDo not say whether this chart is fair."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Pick the chart",
-     "bullets": [
-      "Bar: separate things.",
-      "Line: change over time.",
-      "Pie: parts of one whole."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Make it lie: change the scale",
+     "sub": "Now you use the first trick yourself. Make a small rise look like a big one.",
+     "show": [
+      {
+       "beside": "open-lie",
+       "share": 0.56,
+       "with": [
+        [
+         "The headline is not true",
+         "It says that car parking doubled."
+        ],
+        [
+         "The real numbers",
+         "250 cars last year and 300 this year. That is not double.",
+         "table"
+        ],
+        [
+         "How tall does it look?",
+         "Drag the slider under the chart, and watch this line change.",
+         "gauge"
+        ],
+        [
+         "Then click Check",
+         "Stop when this year’s bar looks **twice as tall**.",
+         "check"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Make it lie.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: ask what the numbers are before you choose. Separate things, change over time, or parts of one whole?"
+     "notes": "WHEN: when the first few pupils finish Spot the trick. This slide and the next one take two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: at this part, you are the one who makes the chart lie. Point to each thing first. Then read its box aloud.\n\nASK: if the number of cars had really doubled from 250, what would it be? The answer is 500.\n\nTHEN SAY: the number of cars does not change when you drag the slider. Only the picture changes.\n\nDo not say where to stop the slider."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Make it honest",
-     "bullets": [
-      "An honest chart is the right kind of chart.",
-      "Its scale starts at 0.",
-      "Its title says what it shows, and a label runs up the side.",
-      "Every number is in."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Make it lie: hide some numbers",
+     "sub": "This is the second trick. This chart shows the burgers sold in each hour of one day.",
+     "show": [
+      {
+       "beside": "open-hours",
+       "share": 0.58,
+       "with": [
+        [
+         "The line",
+         "It goes up when more burgers are sold. It goes down when fewer are sold."
+        ],
+        [
+         "Hours on the chart",
+         "Click an hour to hide it. Click it again to bring it back.",
+         "hours"
+        ],
+        [
+         "Your job",
+         "Hide hours until the line only goes **down**. Keep three hours or more. Then click **Check**.",
+         "check"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Pick the chart are building their own chart.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: four readers look at your chart. Read what confused them, change your chart and send it again."
+     "notes": "SAY: after the car park, you get this chart. The headline says that nobody wants burgers any more. Point to each thing first. Then read its box aloud.\n\nASK: when did the stall sell the most burgers? The answer is 18:00, when it sold 100.\n\nTHEN SAY: when you have finished, show your chart to the person beside you. Ask if they can tell what you hid.\n\nDO: tell pupils to click Carry on.\n\nDo not say which hours to hide."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Pick the chart: which kind fits?",
+     "sub": "You get four tables of numbers. Choose the best kind of chart for each one.",
+     "show": [
+      {
+       "label": 150,
+       "rows": [
+        [
+         "Bar",
+         "It compares **separate things**. Example: the number of pupils who like cats, dogs or rabbits best."
+        ],
+        [
+         "Line",
+         "It shows **change over time**. Example: how tall a plant is at the end of each week."
+        ],
+        [
+         "Pie",
+         "It shows **parts of one whole**. Example: how you spend the 24 hours of one day."
+        ]
+       ]
+      },
+      {
+       "bar": "Ask yourself: are these separate things, a change over time, or the parts of one whole?"
+      }
+     ],
+     "notes": "WHEN: when the first few pupils finish Make it lie. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: there are three kinds of chart in this lesson, and each one is good at a different job. Read each row aloud, with its example.\n\nASK: the temperature outside, measured every hour. Which chart? The answer is a line chart, because it is a change over time.\n\nASK: the heights of five mountains. Which chart? The answer is a bar chart, because they are separate things.\n\nTHEN SAY: on your screen, read the table first. Then click Bar, Line or Pie, and your chart appears. You can change your mind before you click Check all four.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Make it honest: build a fair chart",
+     "sub": "The newsletter needs a chart of the number of visitors on the field.",
+     "show": [
+      {
+       "beside": "open-honest",
+       "share": 0.58,
+       "with": [
+        [
+         "The real numbers",
+         "Use all of this table. It shows the visitors for each hour of Saturday.",
+         "table"
+        ],
+        [
+         "Five tabs",
+         "Click a tab, and choose one thing. Then click the next tab. Do all five.",
+         "tabs"
+        ],
+        [
+         "Watch your chart",
+         "It appears in the white space. It changes each time you choose."
+        ],
+        [
+         "Send to four readers",
+         "When all five tabs are done, click this.",
+         "send"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils finish Pick the chart. This slide and the next one take two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board.\n\nSAY: this is the last of the four parts. This time you make the chart, and it has to be honest. Point to each thing first. Then read its box aloud.\n\nTHEN SAY: the five tabs are Chart, Scale, Title, Side label and Hours. A tick appears on a tab when you have chosen something there.\n\nASK: which tricks should you stay away from? Look for these answers: a scale that does not start at 0, and numbers left out.\n\nDo not build the chart on the board."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Make it honest: what the readers say",
+     "sub": "Four people look at your chart. Each one tells you if they understand it.",
+     "show": [
+      {
+       "beside": "open-readers",
+       "share": 0.5,
+       "with": [
+        [
+         "Clear to me.",
+         "This reader understands your chart."
+        ],
+        [
+         "Something else?",
+         "The reader tells you what confused them. That is what you need to fix."
+        ],
+        [
+         "How do you fix it?",
+         "Click **Change my chart**. Choose again on that tab. Then send it again."
+        ],
+        [
+         "When are you finished?",
+         "When all four readers say **Clear to me.**"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: four readers check your chart: a parent, a stall holder, a neighbour and a ticket holder. Read the four boxes aloud.\n\nASK: a reader says, \"What do the numbers up the side count?\" Which tab would you go back to? The answer is Side label.\n\nTHEN SAY: it is fine if they are confused the first time. You can change your chart as many times as you like.\n\nDO: tell pupils to click Carry on.\n\nLEAVE THIS SLIDE UP while they build."
     }
    ]
   },
@@ -112,17 +464,33 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "More to try",
-     "bullets": [
-      "Spot it fast · Fix the chart · Pie trouble",
-      "Stretch it · Read the scale · Your own chart",
-      "Name the trick · The right headline",
-      "Read the chart · What is missing?",
-      "Choose any, in any order. You can go to the end questions at any time."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Your chart is in! What can you do next?",
+     "sub": "There are ten more activities. Choose any of them, in any order.",
+     "show": [
+      {
+       "beside": "open-more",
+       "share": 0.6,
+       "with": [
+        [
+         "Go to the end questions",
+         "Click this when your teacher tells you, or when you have tried enough.",
+         "end"
+        ],
+        [
+         "Choose an activity",
+         "Read what each one is. Then click its box to open it.",
+         "tile"
+        ],
+        [
+         "Not sure which one?",
+         "Start with **Your own chart**. You type your own numbers, and draw a fair chart of them."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the fastest pupils have finished Make it honest. Leave this slide up while the rest of the class finishes the four parts.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nTHE TEN: Spot it fast: Fair or not fair? Judge charts for 90 seconds. Fix the chart: Three charts that trick people. Put each one right. Pie trouble: A pie chart that adds up to too much. Stretch it: Make one line look steep, then flat. Read the scale: Work out how big the gap really is. Your own chart: Type your own numbers. Draw a fair chart. Name the trick: Six more charts. Say what is wrong with each one. The right headline: Five fair charts. Choose the headline each one backs up. Read the chart: Find numbers on a chart. Type your answers. What is missing?: Four charts. Each one has left something out."
+     "notes": "WHEN: when the first few pupils finish Make it honest. This takes one minute. Leave the slide up until the end questions.\n\nSAY: if your chart is in the newsletter, choose anything from this list. If you are still on one of the four parts, keep going, because you have plenty of time.\n\nALSO SAY: you do not have to do all ten.\n\nTHE TEN:\nSpot it fast: fair or not fair? Judge charts for 90 seconds.\nFix the chart: three charts trick people, and you put each one right.\nPie trouble: a pie chart adds up to too much.\nStretch it: make one line look steep, then flat.\nRead the scale: work out how big the gap really is.\nYour own chart: type your own numbers, and draw a fair chart.\nName the trick: say what is wrong with six more charts.\nThe right headline: choose the headline that each chart backs up.\nRead the chart: find numbers on a chart, and type them.\nWhat is missing?: four charts have each left something out."
     }
    ]
   },
@@ -136,11 +504,11 @@
      "heading": "Before the bell",
      "sub": "See you in a fortnight.",
      "bullets": [
-      "Click Go to the end questions now. It is at the top of every screen.",
+      "Click **Go to the end questions**. It is at the top of the screen.",
       "Answer the five questions. Then say how it went and if you enjoyed it.",
       "Everything you did is saved."
      ],
-     "notes": "WHEN: five minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved.\n\nTHEN: when the end questions are done, ask one pupil where they have seen a chart this week. Ask another what they will check first on the next chart they see."
+     "notes": "WHEN: five minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of something. Your work is saved.\n\nALSO SAY: if you cannot see the button yet, click Stuck? Show me, or put your hand up.\n\nTHEN: when the class has finished, ask one pupil what a scale is. The answer is the row of numbers up the side of a chart. Ask another pupil what they will check first on the next chart they see. A good answer is where the scale starts."
     }
    ]
   }

@@ -60,6 +60,378 @@
    "chunkHash": "780bfff1fead",
    "contentVersion": "2026-12-30g",
    "px": "2049x941"
+  },
+  "open-edge": {
+   "name": "open-edge",
+   "kind": "app",
+   "chunkId": "hour-first",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "edge",
+   "textSnippet": "Quick, she is falling! Drag something in to catch her!",
+   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Pause Quick, she is falling! Drag something in to catch her! Drag something in 0 0 Stuck? Show me Nearly home, Kevin. ZADIE NEVER LOOKS DOWN SO SHE LOOKED DOWN Still falling! Nearly home, Kevin. sofa octopus trampoline umbrella swan snail ostrich harp pineapple moon",
+   "chunkHash": "0f8e630c57a5",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x660",
+   "by": "opening-shots-game",
+   "marks": {
+    "job": [
+     335,
+     50,
+     560,
+     56
+    ],
+    "panel": [
+     1226,
+     196,
+     408,
+     280
+    ],
+    "tray": [
+     14,
+     562,
+     1042,
+     90
+    ],
+    "score": [
+     1058,
+     54,
+     352,
+     52
+    ]
+   }
+  },
+  "open-bridge": {
+   "name": "open-bridge",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "bridge",
+   "textSnippet": "The gap is too wide to step over. Drag something in to make a bridge that reaches both roofs.",
+   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 58 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 58 Pause The gap is too wide to step over. Drag something in to make a bridge that reaches both roofs. make a bridge Stuck? Show me I need a bridge. A long one. THE GAP I need a bridge. A long one. crocodile snail trampoline swan sofa hippo Flip Read it",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x660",
+   "by": "opening-shots-game",
+   "marks": {
+    "job": [
+     340,
+     50,
+     652,
+     58
+    ],
+    "clock": [
+     1016,
+     56,
+     400,
+     44
+    ],
+    "panel": [
+     548,
+     152,
+     544,
+     366
+    ],
+    "croc": [
+     768,
+     350,
+     118,
+     92
+    ],
+    "handle": [
+     846,
+     350,
+     42,
+     40
+    ],
+    "flip": [
+     1392,
+     572,
+     74,
+     76
+    ],
+    "read": [
+     1472,
+     572,
+     154,
+     80
+    ]
+   }
+  },
+  "open-run": {
+   "name": "open-run",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "run",
+   "textSnippet": "The swan is after her! Fill the next panel before she gets there.",
+   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 58 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 58 Pause The swan is after her! Fill the next panel before she gets there. Fill the next panel 1 Stuck? Show me 1 Now I sit on YOU. 2 3 4 Now I sit on YOU. snail pineapple crocodile big Kevin umbrella",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x660",
+   "by": "opening-shots-game",
+   "marks": {
+    "count": [
+     792,
+     54,
+     358,
+     50
+    ],
+    "tray": [
+     14,
+     566,
+     520,
+     88
+    ]
+   }
+  },
+  "open-hide": {
+   "name": "open-hide",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "hide",
+   "textSnippet": "He is coming back, and now she is standing up. Hide all of her!",
+   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 57 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 57 Pause He is coming back, and now she is standing up. Hide all of her! standing up 2 Stuck? Show me THE SWAN You are not even hiding. You are not even hiding. sofa hippo pineapple moon snail umbrella octopus giraffe Bring to front Send to back Flip",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x660",
+   "by": "opening-shots-game",
+   "marks": {
+    "looks": [
+     1096,
+     58,
+     316,
+     56
+    ],
+    "tray": [
+     14,
+     566,
+     832,
+     88
+    ],
+    "buttons": [
+     1220,
+     574,
+     406,
+     72
+    ]
+   }
+  },
+  "open-bubbles": {
+   "name": "open-bubbles",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "questions",
+   "textSnippet": "Type the truth she thinks and the lie she says. Pick a bubble for each.",
+   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 57 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 57 Pause Type the truth she thinks and the lie she says. Pick a bubble for each. thinks says 0 Stuck? Show me \"Brenda\". Funny sort of name. QUESTION ONE ... ... QUESTION TWO QUESTION THREE \"Brenda\". Funny sort of name. ... ... Speech Thought Shout Speech Thought Shout",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x660",
+   "by": "opening-shots-game",
+   "marks": {
+    "caught": [
+     752,
+     56,
+     354,
+     44
+    ],
+    "seconds": [
+     1122,
+     58,
+     292,
+     42
+    ],
+    "truth": [
+     14,
+     574,
+     594,
+     74
+    ],
+    "lie": [
+     614,
+     574,
+     598,
+     74
+    ]
+   }
+  },
+  "open-peek": {
+   "name": "open-peek",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "peek",
+   "textSnippet": "Keep the hippo a secret until panel 3. Show only a tiny bit before then.",
+   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 56 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 56 Pause Keep the hippo a secret until panel 3. Show only a tiny bit before then. secret Stuck? Show me Panel 1 Panel 2 Panel 3 1 2 3 Panel 1 Panel 2 Panel 3 Reader 2 of 3 Read it",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x660",
+   "by": "opening-shots-game",
+   "marks": {
+    "big": [
+     14,
+     216,
+     726,
+     244
+    ],
+    "panels": [
+     748,
+     234,
+     880,
+     200
+    ],
+    "reader": [
+     22,
+     574,
+     460,
+     80
+    ],
+    "seconds": [
+     1080,
+     54,
+     336,
+     46
+    ],
+    "read": [
+     1472,
+     572,
+     154,
+     80
+    ]
+   }
+  },
+  "open-rubber": {
+   "name": "open-rubber",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "rubber",
+   "textSnippet": "Keep things in his way until four o’clock! Big things take longer to rub out.",
+   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 56 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 56 Pause Keep things in his way until four o’clock! Big things take longer to rub out. in his way Stuck? Show me trampoline sofa moon crocodile harp octopus big Kevin hippo Duplicate Bring to front Send to back Delete",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x660",
+   "by": "opening-shots-game",
+   "marks": {
+    "clock": [
+     1196,
+     54,
+     220,
+     48
+    ],
+    "tray": [
+     14,
+     564,
+     830,
+     88
+    ],
+    "duplicate": [
+     1070,
+     574,
+     124,
+     68
+    ],
+    "buttons": [
+     1070,
+     574,
+     560,
+     68
+    ]
+   }
+  },
+  "open-mine": {
+   "name": "open-mine",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "mine",
+   "textSnippet": "Your turn! Make the next adventure. Change panels 2, 3 and 4.",
+   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 56 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 56 Pause Your turn! Make the next adventure. Change panels 2, 3 and 4. Change panels 2, 3 and 4. Stuck? Show me HOME AT LAST Elements Zadie Text Background Undo Flip Bring to front Send to back Duplicate Delete",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x660",
+   "by": "opening-shots-game",
+   "marks": {
+    "tabs": [
+     10,
+     562,
+     238,
+     90
+    ],
+    "choices": [
+     254,
+     562,
+     700,
+     92
+    ],
+    "panel2": [
+     414,
+     196,
+     408,
+     274
+    ],
+    "tools": [
+     1290,
+     562,
+     338,
+     88
+    ]
+   }
+  },
+  "open-letters": {
+   "name": "open-letters",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "mine",
+   "textSnippet": "Readers have sent you letters. Every one is about your page.",
+   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 55 Pause Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 55 Pause Readers have sent you letters. Every one is about your page. your Stuck? Show me Hold on, Kevin! HOME AT LAST Hold on, Kevin! Change it Finished",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x660",
+   "by": "opening-shots-game",
+   "marks": {
+    "letters": [
+     202,
+     538,
+     1228,
+     104
+    ]
+   }
+  },
+  "open-more": {
+   "name": "open-more",
+   "kind": "app",
+   "chunkId": "hour",
+   "selector": "#chunk-host iframe.see-frame",
+   "screen": "x-menu",
+   "textSnippet": "Your job now: Pick what to play next.",
+   "cardText": "Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 55 Pause Go to the end questions Zadie Never Looks Down The edge The gap Run Hide Questions Scream Rubber Your page Page two More to try End questions Minutes of the lesson left: 55 Pause Go to the end questions Your job now: Pick what to play next. Stuck? Show me Your job now: Pick what to play next. Stuck? Show me Your pages are printed! What will you do next? Beat the swan Not played yet Glue the story down before he spoils the ending. Not played yet No words allowed Not played yet Can a stranger tell what is going on? Not played yet The late bus Not played yet The same three readers. They are braver now. Not played yet The big rubber Not played yet No four o’clock this time. How long can you last? Not played yet Kevin’s own comic Not played yet He has been up there for years. What does he think? Not played yet The swan’s own page Not played yet He says it is time for a better star. Not played yet",
+   "chunkHash": "780bfff1fead",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x753",
+   "by": "opening-shots-game",
+   "marks": {
+    "end": [
+     1372,
+     2,
+     240,
+     42
+    ],
+    "swan": [
+     138,
+     214,
+     446,
+     266
+    ],
+    "kevin": [
+     596,
+     488,
+     448,
+     265
+    ]
+   }
   }
  }
 }
