@@ -216,7 +216,8 @@
   function takeRestore() { var r = st.restore; st.restore = null; return r; }
   /* ---------- strip, notes, render ---------- */
   var ORDER = ['donow', 'open', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'front', 'close', 'late'], HEADS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
-  function elapsedMin() { return (Date.now() - st.t0) / 60000; }
+  /* 1 Jan 2027: the warm-up and the teacher's opening slides have used about 10 minutes before this clock starts */
+  function elapsedMin() { return 10 + (Date.now() - st.t0) / 60000; }
   function rushOpen() { return elapsedMin() >= 48; }
   function stripHTML() { var sc = screens[st.i], k = ORDER.indexOf(sc.ch), mins = Math.max(0, Math.ceil(60 - elapsedMin())), rush = rushOpen();
     return '<div class="strip"><span class="lesson">' + esc(S.lesson.title) + '</span><span class="rail">' + ORDER.filter(function (c) { return !FRAMED || c !== 'donow'; }).map(function (c) { var i = ORDER.indexOf(c), past = i < k || st.chDone.indexOf(c) >= 0, here = i === k, canOpen = past && !here && HEADS.indexOf(c) >= 0 && !!st.snaps[c], fin = c === 'close' && rush && !here && sc.ch !== 'late';

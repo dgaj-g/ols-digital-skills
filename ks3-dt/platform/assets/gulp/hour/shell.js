@@ -37,7 +37,8 @@
   function sendSave() { saveT = null; if (!FRAMED) return; var p = pack(); lastPack = JSON.stringify(p).length; post('save', { save: p }); }
   function save() { st.rev = (st.rev || 0) + 1; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} if (FRAMED && !saveT) saveT = setTimeout(sendSave, 1500); }
   function flush() { if (saveT) clearTimeout(saveT); sendSave(); return lastPack; }
-  function elapsedMin() { return (Date.now() - st.t0) * SPEED / 60000; }
+  /* 1 Jan 2027: the warm-up and the teacher's opening slides have used about 10 minutes before this clock starts */
+  function elapsedMin() { return 10 + (Date.now() - st.t0) * SPEED / 60000; }
   function late() { return /late/.test(FLAG) || elapsedMin() > 50; }
   function go(scr) { st.scr = scr; st.shown = 0; }
   /* true while she can work: the lesson's own clocks run only then */

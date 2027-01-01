@@ -26,52 +26,218 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Lesson 4 · The Rescue",
-     "sub": "J3 · Lesson 4 of 17",
-     "notes": "WHERE THE CLASS IS: coming in, logging in, opening the class link. The lesson opens on the Do-Now, a short set of questions from earlier lessons that mark themselves. Take the register while it runs.\n\nSAY: \"Log in, open the class link and do the warm-up questions. When they are done, stop and look up.\"\n\nDO NOT describe what comes after the warm-up. What pupils meet on screen is meant to be a surprise, so say nothing about it beyond these slides."
+     "sub": "A kitten and a puppy are stuck in a storm. Your Python code gets them home.",
+     "notes": "WHEN: pupils are logged in and answering the warm-up questions. When their screen says \"Your brain is warmed up\", they stop there. These opening slides take about seven minutes.\n\nDO: take the register during the warm-up. Then ask everybody to take their hands off the mouse and look at the board.\n\nSAY: today you learn how to give a name to a set of instructions, so that you never have to type them all again. You will use it to rescue two animals from a storm. First I will show you how it works."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "Today you meet functions",
-     "bullets": [
-      "A function is a set of lines with a name. You write it once and use it as often as you like.",
-      "You will write your own functions in Python.",
-      "You are guided the whole way. Every step shows you what to do, and more help appears if a line is not right."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a function?",
+         "It is a few lines of code with a **name**."
+        ],
+        [
+         "How do you use one?",
+         "You type its name. The computer then does **every line** inside it."
+        ],
+        [
+         "Why does it matter?",
+         "You write the lines **once**. After that, one short name does the whole job."
+        ],
+        [
+         "What will you do with it?",
+         "Your functions help two animals get home. You see each one work."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY these as they are written. Do not explain functions now: the lesson teaches them step by step."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: if I say \"get ready for school\", how many jobs is that really? Take a few answers, for example get dressed, have breakfast, brush your teeth, pack your bag.\n\nTHEN SAY: I said one short name and you knew all the jobs inside it. That is what a function is. One name, and a set of jobs inside it."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Headphones on",
-     "bullets": [
-      "Put your headphones on now.",
-      "Sound is part of this lesson.",
-      "No headphones? Every step still works with the sound off."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "One name, many lines",
+     "sub": "A computer can say hello to somebody new.",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "1. Make the function",
+         "**def hello():** The word def is short for define. It means: here is a new function."
+        ],
+        [
+         "2. Put lines inside it",
+         "**print(\"Hi!\")** and **print(\"Come in.\")** They go underneath, pushed in from the edge."
+        ],
+        [
+         "3. Use it",
+         "**hello()** Now the screen shows Hi! and then Come in."
+        ]
+       ]
+      },
+      {
+       "bar": "Making a function does nothing by itself. It waits until you type its **name**."
+      }
      ],
-     "notes": "SAY: \"Headphones on now, please. Sound is part of today. If you have no headphones, every step still works with the sound off.\""
+     "notes": "DO: agree a class function. Tell everybody: \"The function is called cheer. Inside it are two lines. Line one, clap once. Line two, say hooray.\" Then stop and wait.\n\nASK: did anybody clap? No. Why not? I only made the function. I have not used it yet.\n\nDO: now say \"cheer\". Everybody claps once and says hooray. Say it once more, and they do it again.\n\nSAY: now look at the board. Read the three rows aloud. Step 1 and step 2 make the function. Step 3 uses it.\n\nALSO SAY: the brackets and the two dots, called a colon, matter. The screen shows you where they go."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "On your own",
-     "bullets": [
-      "Work on your own screen, on your own.",
-      "Do not talk to anyone about what you see, today or afterwards. Let everyone find it for themselves.",
-      "Stuck? Put your hand up."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: an emergency call",
+     "sub": "It is night, and there is a storm.",
+     "show": [
+      {
+       "beside": "open-pair",
+       "share": 0.56,
+       "with": [
+        [
+         "Billy",
+         "He is the kitten with the blue collar. He is losing his grip on the branch."
+        ],
+        [
+         "Bobby",
+         "He is the puppy with the red collar. He is stuck on the same branch."
+        ],
+        [
+         "You",
+         "A ladder can reach them. It moves only when **you type the code**."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: \"Today you work completely on your own. No talking, and no telling anyone what you see, today or at break. Let everybody find it for themselves. If you are stuck, put your hand up.\""
+     "notes": "SAY: read the top line. Then read the three boxes.\n\nASK: why can the ladder not go up by itself? It is run by a computer, and a computer waits for instructions.\n\nALSO SAY: later you meet an owl called Blink. Blink tells you what to do next, so always read what Blink says.\n\nWATCH OUT FOR: do not say what happens next. The story has surprises in it. If you have seen it before, let everybody else find out for themselves."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Read every screen",
-     "bullets": [
-      "Read everything that appears on your screen before you type.",
-      "Try your best at every step. If a line is not right, the screen tells you what to change.",
-      "Your place is saved at every step."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "1. The branch",
+         "Move the ladder to reach Billy and Bobby."
+        ],
+        [
+         "2. The river",
+         "Get the animals across the water."
+        ],
+        [
+         "3. The lane",
+         "Plan the run home before the storm comes."
+        ],
+        [
+         "4. The door",
+         "Write a function yourself to let them in."
+        ],
+        [
+         "5. The last screens",
+         "Answer 5 questions. Then say how it went."
+        ]
+       ]
+      },
+      {
+       "bar": "The places are in order. The next one opens when you finish the one before it."
+      }
      ],
-     "notes": "SAY: \"Read every word on your screen before you type. Try your best. If a line is not right, the screen tells you what to change. Your place is saved at every step.\""
+     "notes": "SAY: read the steps in order.\n\nSAY: you write a new function in each of the four places. At the start, the screen gives you every line to type. By the door, you write the lines yourself.\n\nASK: where are Billy and Bobby trying to get to? Home, out of the storm.\n\nALSO SAY: your place is saved as you go."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "sub": "This is the first screen where you type.",
+     "show": [
+      {
+       "beside": "open-typing",
+       "share": 0.58,
+       "with": [
+        [
+         "The lines to type",
+         "Type the line that is **lit up**. Copy it exactly.",
+         "lines"
+        ],
+        [
+         "The typing box",
+         "Your words go beside the **>>>**. Then press Enter.",
+         "box"
+        ],
+        [
+         "Time left",
+         "This bar gets shorter. Type as quickly as you can.",
+         "timer"
+        ],
+        [
+         "Pause the story",
+         "It is at the bottom left. It stops the clock too."
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: the orange box round a line shows which one to type now. When you press Enter, the next line lights up.\n\nASK: what do you press after every line? Enter.\n\nASK: what is inside the brackets? A word with speech marks on both sides.\n\nALSO SAY: if you run out of time, do not worry. Keep reading. You have not broken anything, and the story tells you what to do next.\n\nWATCH OUT FOR: do not explain why the time runs out. Pupils find that out in the story."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The first thing you click",
+     "show": [
+      {
+       "beside": "open-call",
+       "share": 0.56,
+       "with": [
+        [
+         "ANSWER THE CALL",
+         "Click this button when you are ready. A short film plays first.",
+         "answer"
+        ],
+        [
+         "Put your headphones on",
+         "No headphones? You can still do it all. The words are on the screen."
+        ],
+        [
+         "Lightning flashes are bright",
+         "Do you dislike flashing lights? Click this button **before** you start."
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: get everybody to put their headphones on now.\n\nSAY: read the three boxes aloud.\n\nSAY: the film has a storm in it, with thunder and flashes of lightning. If flashing lights bother you, click Lightning flashes are bright, and the flashes turn off.\n\nWATCH OUT FOR: if you know that a pupil must avoid flashing lights, go to them now and check that they have clicked that button."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "The screen says your line is wrong.",
+         "Check capital letters, brackets and speech marks."
+        ],
+        [
+         "You do not know what to type.",
+         "Read the box on the right again. Then read what Blink says."
+        ],
+        [
+         "You still cannot fix it.",
+         "Try again. You get **more help** each time a line is wrong."
+        ],
+        [
+         "You need to stop.",
+         "Click **Pause the story**. Click **Carry on** to start again."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nALSO SAY: a mistake cannot break anything. The screen tells you what to change.\n\nSAY: today you work on your own. Please do not tell anybody what happens in the story.\n\nDO: tell the class to click \"Start today's lesson\".\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -81,17 +247,98 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "Start now",
-     "bullets": [
-      "Headphones on.",
-      "On your own, no talking.",
-      "Read everything on your screen.",
-      "Need to leave the room? Press Pause, bottom left."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "2. The river",
+     "sub": "You make a function called **cross**. Then you leave a gap in it.",
+     "show": [
+      {
+       "beside": "open-gap",
+       "share": 0.6,
+       "with": [
+        [
+         "The gap is called who",
+         "It is in the **brackets**. It waits for a name.",
+         "fn"
+        ],
+        [
+         "Fill the gap",
+         "Type a name in the brackets. The name goes in the gap.",
+         "job"
+        ],
+        [
+         "The proper word",
+         "A gap like this is called a **parameter**."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: \"Start now. Headphones on, on your own, and read everything on your screen.\"\n\nTHEN: circulate for the rest of the hour. Chapter 2 and chapter 4 are where pupils most often slow down. A stuck pupil should read the card again: help grows each time a line is wrong."
+     "notes": "WHEN: when the first few pupils are in 2 The river. This takes one minute.\n\nDO: ask everybody to click Pause the story, at the bottom left, and look at the board. Pausing also stops the clock, so nobody loses any time.\n\nSAY: think of a birthday card that says \"Happy birthday, dot dot dot\". It is the same card for everybody. You just write a different name in the gap.\n\nDO: say \"Happy birthday\" and a pupil's name. Then say it again with another name.\n\nSAY: read the three boxes aloud.\n\nASK: what would I type in the brackets to carry Bobby? His name, with speech marks round it.\n\nALSO SAY: if nothing moves after you make the function, that is not a mistake. A function waits until you type its name.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "3. The lane",
+     "sub": "This time you make the **whole plan** first. Then you run it.",
+     "show": [
+      {
+       "beside": "open-lane",
+       "share": 0.6,
+       "with": [
+        [
+         "YOUR PLAN",
+         "It is at the **top left**. It shows your function, called dash."
+        ],
+        [
+         "Use it 5 times",
+         "Type **dash()** and press Enter. Do that 5 times.",
+         "job"
+        ],
+        [
+         "Run the plan",
+         "The animals do not move until you click this button."
+        ],
+        [
+         "Does the plan go wrong?",
+         "Change the lines **inside** the function. Then run it again."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils are in 3 The lane. This takes one minute.\n\nDO: ask everybody to click Pause the story, at the bottom left, and look at the board. Pausing also stops the clock, so nobody loses any time.\n\nDO: use your class function called cheer again. Tell the class: \"I am changing it. Line two is now stand up.\" Then say \"cheer\" twice. Everybody claps and stands, both times.\n\nASK: how many times did I change the function? Once. Was the new line there both times? Yes.\n\nSAY: so if something has to change, you change it in one place. Read the four boxes aloud.\n\nWATCH OUT FOR: do not say what goes wrong in the lane. Pupils meet it themselves.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "4. The door",
+     "sub": "Now you write a function by yourself. It is called **rescue**.",
+     "show": [
+      {
+       "label": 250,
+       "rows": [
+        [
+         "1. Write the def line",
+         "Start with **def**. Then the name, the brackets with a gap in them, and a colon **:**"
+        ],
+        [
+         "2. Write 3 print lines",
+         "They go inside the function. The screen tells you what each one says."
+        ],
+        [
+         "3. Write a loop",
+         "Last lesson you used **for** to go through a list. Do the same here."
+        ],
+        [
+         "4. Click Run my code",
+         "Then watch the door and see if it works."
+        ]
+       ]
+      },
+      {
+       "bar": "Stuck? Try it first. Help comes up under the typing box, a bit at a time."
+      }
+     ],
+     "notes": "WHEN: when the first few pupils are in 4 The door. This takes two minutes.\n\nDO: ask everybody to click Pause the story, at the bottom left, and look at the board. Pausing also stops the clock, so nobody loses any time.\n\nSAY: until now the screen has shown you most of the code. This time it tells you what the function has to do, and you write it.\n\nSAY: read the four steps aloud.\n\nASK: what is the first word when you make a function? def.\n\nASK: what does a loop with the word for do? It does the same job for every name in the list, one after another.\n\nDO: show it with the class. Point to three pupils in turn and say \"Good morning\" with each name. Then say: that was one job, done for every name on my list.\n\nWATCH OUT FOR: this is where most pupils slow down. Walk round and ask a stuck pupil to read you the job aloud.\n\nDO: tell pupils to click Carry on."
     }
    ]
   },
@@ -104,11 +351,13 @@
      "bg": "section",
      "heading": "The last screens",
      "bullets": [
-      "At the end there are 5 questions. They are marked.",
-      "Then comes the How did it go? screen. Everybody does it.",
-      "Ten minutes left and not at the end yet? Press the button at the bottom to go to the 5 questions. You can go back afterwards."
+      "Finished the story? You can try two hard questions and some extra jobs. They give no points.",
+      "Then come Blink's last 5 questions. These are marked. Do them on your own.",
+      "Not at the end yet? Look for **Running out of time?** at the bottom of the screen. Click it to go to the 5 questions.",
+      "Everybody finishes How did it go? before they leave."
      ],
-     "notes": "SAY: \"With about ten minutes to go, if you are not at the end yet, press the button at the bottom that takes you to the 5 questions. You can go back afterwards. Everybody finishes the How did it go? screen.\""
+     "notes": "WHEN: about ten minutes before the end. This takes one minute.\n\nDO: ask everybody to click Pause the story, at the bottom left, and look at the board. Pausing also stops the clock, so nobody loses any time.\n\nSAY: read the four lines aloud.\n\nALSO SAY: the Running out of time button comes up near the end of the lesson. If you use it, your place in the story is saved. You can come back and finish the story afterwards.\n\nALSO SAY: in How did it go?, tell me honestly how today went. Only I can read what you write in the comment box.\n\nWATCH OUT FOR: do not talk the class through the 5 questions. You can see afterwards how they did.\n\nDO: tell pupils to click Carry on.\n\nLEAVE THIS SLIDE UP. Nobody leaves before finishing \"How did it go?\".",
+     "sub": ""
     }
    ]
   },
@@ -127,7 +376,7 @@
       "Your place is saved.",
       "Remember: tell nobody what you saw today."
      ],
-     "notes": "SAY the sign-out line every lesson without exception. On shared C2k machines it is the single habit that matters most. Remind them to keep today a surprise for other classes."
+     "notes": "SAY: there are two jobs before you stand up. Sign out first. If you stay signed in, anything the next person does looks like you did it. Then push your chair in and leave your area tidy.\n\nTHEN SAY: at the start of today you had never written a function. Now you have written your own, and they worked in a storm. Please tell nobody what happened in the story. Other classes have not seen it yet."
     }
    ]
   }

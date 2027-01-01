@@ -565,6 +565,15 @@ const OPENING_PINS = {
     'round': { must: [/Pick one, then lock it in/i, /Nothing is shown until you do/i], says: 'round 1 before anything is picked' },
     'film': { must: [/rack of boxes|Counting starts at 0/i, /Done watching/i], says: 'the first film and its four parts' },
     'film2': { must: [/Taking one out/i, /Done watching/i], says: 'the second film and its three parts' }
+  },
+  'j3-04': {
+    'call': { must: [/ANSWER THE CALL/i, /Lightning flashes are bright/i], says: 'the start screen with the red button' },
+    'pair': { must: [/Pause the story/i], says: 'Billy and Bobby hanging from the branch in the opening film' },
+    'typing': { must: [/RUNG 1 OF 8/i, /Type these 4 lines to push the ladder up 1 rung/i, /You have typed 0 of the 32 lines/i], says: 'the first typing screen at the branch' },
+    'gap': { must: [/THE RIVER/i, /cross\(.Bobby.\)/i, /Now fill the gap/i], says: 'the river, with the gap called who in the function' },
+    'lane': { must: [/THE LANE/i, /Type dash\(\) 5 times/i, /0 of 5 dashes/i], says: 'the lane before any dash is typed' },
+    'door': { must: [/THE DOOR/i, /Write the def line/i], says: 'the door before the function is written' },
+    'loop': { must: [/THE DOOR/i, /Write a loop that calls rescue/i], says: 'the door when the function is finished and the loop is next' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];

@@ -1,5 +1,193 @@
 {
  "lesson": "j3-04",
- "shots": {},
+ "shots": {
+  "open-call": {
+   "name": "open-call",
+   "kind": "app",
+   "chunkId": "rescue",
+   "selector": "body",
+   "screen": "call",
+   "textSnippet": "EMERGENCY CALL Someone needs your help right now. ANSWER THE CALL Best with headphones. It",
+   "cardText": "EMERGENCY CALL Someone needs your help right now. ANSWER THE CALL Best with headphones. It also works with the sound off. Sound is on Lightning flashes are bright 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR FUNCTION >>> | EMERGENCY CALL Someone needs your help right now. ANSWER THE CALL Best with headphones. It also works with the sound off. Sound is on Lightning flashes are bright 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR FUNCTION >>>",
+   "chunkHash": "2167a4284831",
+   "contentVersion": "2027-01-01c",
+   "px": "1480x840",
+   "by": "opening-shots-page",
+   "marks": {
+    "answer": [
+     451,
+     374,
+     578,
+     109
+    ]
+   }
+  },
+  "open-pair": {
+   "name": "open-pair",
+   "kind": "app",
+   "chunkId": "rescue",
+   "selector": "body",
+   "screen": "pair",
+   "textSnippet": "Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR FUNCTION >>> Pause t",
+   "cardText": "Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR FUNCTION >>> Pause the story | Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR FUNCTION >>> Pause the story",
+   "chunkHash": "2167a4284831",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x957",
+   "by": "opening-shots-page"
+  },
+  "open-typing": {
+   "name": "open-typing",
+   "kind": "app",
+   "chunkId": "rescue",
+   "selector": "body",
+   "screen": "typing",
+   "textSnippet": "RUNG 1 OF 8 Type these 4 lines to push the ladder up 1 rung. print(\"unlock\") print(\"push\")",
+   "cardText": "RUNG 1 OF 8 Type these 4 lines to push the ladder up 1 rung. print(\"unlock\") print(\"push\") print(\"lock\") print(\"check\") Press Enter after each line. >>> Time left before the branch breaks You have typed 0 of the 32 lines. Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR FUNCTION >>> Pause the story | RUNG 1 OF 8 Type these 4 lines to push the ladder up 1 rung. print(\"unlock\") print(\"push\") print(\"lock\") print(\"check\") Press Enter after each line. >>> Time left before the branch breaks You have typed 0 of the 32 lines. Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR FUNCTION >>> Pause the story",
+   "chunkHash": "2167a4284831",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x992",
+   "by": "opening-shots-page",
+   "marks": {
+    "lines": [
+     1205,
+     300,
+     372,
+     222
+    ],
+    "box": [
+     1205,
+     550,
+     372,
+     66
+    ],
+    "timer": [
+     1205,
+     696,
+     372,
+     70
+    ]
+   }
+  },
+  "open-gap": {
+   "name": "open-gap",
+   "kind": "app",
+   "chunkId": "rescue",
+   "selector": "body",
+   "screen": "r_call2",
+   "textSnippet": "Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK Now fill the gap with Bob",
+   "cardText": "Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK Now fill the gap with Bobby's name. YOUR FUNCTION def cross(who): print(who) print(\"pull\") print(\"tip\") THE RIVER Type cross(\"Bobby\") to carry Bobby over the river. >>> Pause the story | Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK Now fill the gap with Bobby's name. YOUR FUNCTION def cross(who): print(who) print(\"pull\") print(\"tip\") THE RIVER Type cross(\"Bobby\") to carry Bobby over the river. >>> Pause the story",
+   "chunkHash": "2167a4284831",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x992",
+   "by": "opening-shots-page",
+   "marks": {
+    "fn": [
+     66,
+     68,
+     318,
+     212
+    ],
+    "job": [
+     1170,
+     329,
+     443,
+     333
+    ]
+   }
+  },
+  "open-lane": {
+   "name": "open-lane",
+   "kind": "app",
+   "chunkId": "rescue",
+   "selector": "body",
+   "screen": "l_plan",
+   "textSnippet": "Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR PLAN def dash(): pri",
+   "cardText": "Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR PLAN def dash(): print(\"run\") print(\"run\") THE LANE Type dash() 5 times. Then press Run the plan. The lane has 5 stretches. 0 of 5 dashes are in your plan. >>> Run the plan The lane home The river Home Pause the story | Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR PLAN def dash(): print(\"run\") print(\"run\") THE LANE Type dash() 5 times. Then press Run the plan. The lane has 5 stretches. 0 of 5 dashes are in your plan. >>> Run the plan The lane home The river Home Pause the story",
+   "chunkHash": "2167a4284831",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x992",
+   "by": "opening-shots-page",
+   "marks": {
+    "fn": [
+     81,
+     83,
+     288,
+     151
+    ],
+    "job": [
+     1185,
+     276,
+     413,
+     439
+    ],
+    "run": [
+     1215,
+     636,
+     353,
+     54
+    ]
+   }
+  },
+  "open-door": {
+   "name": "open-door",
+   "kind": "app",
+   "chunkId": "rescue",
+   "selector": "body",
+   "screen": "d_def",
+   "textSnippet": "Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR CODE gang = [\"Billy\"",
+   "cardText": "Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR CODE gang = [\"Billy\", \"Bobby\", \"Spike\"] The list called gang is already written for you. THE DOOR Write the def line. Give the function the name rescue. Give its gap the name who. >>> Pause the story | Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR CODE gang = [\"Billy\", \"Bobby\", \"Spike\"] The list called gang is already written for you. THE DOOR Write the def line. Give the function the name rescue. Give its gap the name who. >>> Pause the story",
+   "chunkHash": "2167a4284831",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x957",
+   "by": "opening-shots-page",
+   "marks": {
+    "fn": [
+     81,
+     83,
+     439,
+     122
+    ],
+    "job": [
+     1185,
+     312,
+     413,
+     334
+    ]
+   }
+  },
+  "open-loop": {
+   "name": "open-loop",
+   "kind": "app",
+   "chunkId": "rescue",
+   "selector": "body",
+   "screen": "d_loop",
+   "textSnippet": "Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR CODE gang = [\"Billy\"",
+   "cardText": "Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR CODE gang = [\"Billy\", \"Bobby\", \"Spike\"] def rescue(who): print(\"open\") print(who) print(\"shut\") THE DOOR Now use your function. Write a loop that calls rescue for every name in gang. Try hard yourself first. If you stay stuck, help appears under the box bit by bit. >>> Run my code Pause the story | Sound is on 1 The branch 2 The river 3 The lane 4 The door BLINK YOUR CODE gang = [\"Billy\", \"Bobby\", \"Spike\"] def rescue(who): print(\"open\") print(who) print(\"shut\") THE DOOR Now use your function. Write a loop that calls rescue for every name in gang. Try hard yourself first. If you stay stuck, help appears under the box bit by bit. >>> Run my code Pause the story",
+   "chunkHash": "2167a4284831",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x957",
+   "by": "opening-shots-page",
+   "marks": {
+    "fn": [
+     81,
+     83,
+     439,
+     214
+    ],
+    "job": [
+     1185,
+     217,
+     413,
+     523
+    ],
+    "run": [
+     1214,
+     658,
+     354,
+     56
+    ]
+   }
+  }
+ },
  "contentVersion": "rescue"
 }

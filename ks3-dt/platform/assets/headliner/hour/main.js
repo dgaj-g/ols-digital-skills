@@ -207,7 +207,8 @@
   function idxOf(id) { return screens.map(function (s) { return s.id; }).indexOf(id); }
   function posterPrice() { var v = wb.sheet('plan').value('C3'); return typeof v === 'number' ? Math.round(v) : 25; }
   /* ---------- strip, notes, render ---------- */
-  function elapsedMin() { return (Date.now() - st.t0) / 60000; }
+  /* 1 Jan 2027: the warm-up and the teacher's opening slides have used about 10 minutes before this clock starts */
+  function elapsedMin() { return 10 + (Date.now() - st.t0) / 60000; }
   function rushOpen() { return elapsedMin() >= 48; }
   function stripHTML() { var sc = screens[st.i], idx = chIndex(sc.ch), mins = Math.max(0, Math.ceil(60 - elapsedMin())), rush = rushOpen();
     return '<div class="strip"><span class="lesson">' + esc(S.lesson.strip) + '</span><span class="rail">' + S.chapters.map(function (c, i) { var past = i < idx || st.chDone.indexOf(c.id) >= 0, here = i === idx, canOpen = past && !here && !!st.snaps[c.id], fin = c.id === 'close' && rush && !here; return '<button class="rc' + (here ? ' here' : past ? ' past' : '') + (fin ? ' open' : '') + '" data-chip="' + c.id + '"' + (canOpen || fin ? '' : ' tabindex="-1" aria-disabled="true"') + '>' + esc(c.label) + (here ? '<em>' + esc(C.youAreHere) + '</em>' : '') + '</button>'; }).join('') + '</span>' + (elapsedMin() >= 40 ? '<span class="meta">' + esc(C.minsLeft.replace('{m}', mins)) + '</span>' : '') + '</div>' + (rush && sc.ch !== 'close' ? '<p class="note">' + esc(C.outOfTime) + '</p>' : '') + (st.lighterSay ? '<p class="note">' + esc(C.lighter) + '</p>' : ''); }

@@ -319,8 +319,8 @@
     if (!H.paused) return;
     H.paused = false;
     if (F && !H.on && c1freeze != null) { F.OPT.freeze = c1freeze; c1freeze = null; }
-    /* her lesson clock does not count the paused minutes */
-    save.t0 += Date.now() - pausedAt; if (H.on) store();
+    /* 1 Jan 2027: the lesson clock keeps going through a pause, because the bell does too. It is only for the button to the last 5 questions */
+    if (H.on) store();
     Snd.unpause(); Au.unpause();
     cls(el.hpaused, 'on', false); cls(body, 'h-paused', false);
     if (H.on && H.input && !PG) el.hinp.focus({ preventScroll: true });
@@ -376,7 +376,8 @@
 
   /* ---------- the last minutes of her lesson (spec section 11) ---------- */
   function lastMinutes() {
-    var mins = (Date.now() - save.t0) / 60000 + OPT.min, s = H.cur;
+    /* 1 Jan 2027: the warm-up and the teacher's opening slides have used about 10 minutes before this clock starts */
+    var mins = 10 + (Date.now() - save.t0) / 60000 + OPT.min, s = H.cur;
     cls(el.hlast, 'on', mins >= 48 && s && s.ch >= 2 && s.ch <= 4 && !PG && !save.data.quizDone);
   }
 
