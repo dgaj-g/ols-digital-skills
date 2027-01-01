@@ -456,6 +456,18 @@ const OPENING_PINS = {
     'guess': { must: [/Read Dad.s flight/i, /What will it do/i], says: 'step 2 of The way home: a flight to read and three guesses' },
     'flight': { must: [/Pick a card/i, /Finish/i], says: 'Free flight with its five cards' },
     'bar': { must: [/Count the walls round this field/i, /Run/i], says: 'the bottom of the screen in The walls' }
+  },
+  'j2-06': {
+    'message': { must: [/Aoife . Lumen festival/i, /main act/i], says: 'the three messages that start the story' },
+    'numbers': { must: [/Tickets: 1,200 at/i, /Ivy Rain.s fee/i], says: 'the list of prices Aoife sends' },
+    'sheet': { must: [/D3/i], says: 'the sheet with the first sum to write' },
+    'copy': { must: [/Fill down/i], says: 'the sheet with the Fill down button' },
+    'if': { must: [/Big night/i, /Quiet night/i], says: 'the worked example of an IF sum' },
+    'call': { must: [/1 of 3/i, /The call/i], says: 'the first question of the phone call' },
+    'pin': { must: [/Look at the Sum bar/i], says: 'the Shop page after the copy goes wrong' },
+    'free': { must: [/lowest whole-pound ticket price/i], says: 'the first free time challenge' },
+    'strip': { must: [/You are here/i], says: 'the strip of parts along the top' },
+    'guess': { must: [/Guess first/i], says: 'a guess before a number is changed' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];
