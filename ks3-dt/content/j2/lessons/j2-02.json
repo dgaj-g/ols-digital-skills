@@ -30,7 +30,7 @@
     "clearance": "J2 · LESSON 2 OF 17",
     "headline": "Same job. Different language.",
     "lines": [
-     "Today you work at a translation bureau: Scratch in, Python out.",
+     "Your job at the translation office: turn Scratch blocks into Python.",
      "Python does the same jobs, but you type it."
     ],
     "cta": "Start the film",
@@ -69,7 +69,7 @@
       "label": "Reading a whole program"
      }
     ],
-    "help": "Click play to start the film. Under the film are four part buttons. Click one to jump to that part. The cards after the film show everything again. You do not need to come back to it. Nothing here is marked.",
+    "help": "Click play to start the film. Under the film are four buttons, one for each part of the film. Click a button to jump to that part. You do not need to remember it all. The next screen shows the blocks again and says what each one does. Nothing here is marked.",
     "job": "Watch the film about blocks and Python.",
     "showMe": [
      "Click play, or click a button under the film.",
@@ -91,7 +91,7 @@
    "config": {
     "kicker": "Badge 1 — the matching desk",
     "title": "Six blocks, six lines of Python",
-    "intro": "Match each block to the Python line doing the same job.",
+    "intro": "Match each block to the line that does the same job.",
     "steps": [
      "Click a block, then a Python line."
     ],
@@ -182,7 +182,7 @@
     "title": "Make a scoreboard, in Python",
     "intro": "Start the score at 0, add a point twice, then print it.",
     "steps": [
-     "Three of the seven lines have mistakes."
+     "Leave out the three lines with mistakes."
     ],
     "beginLabel": "Open the build",
     "targetLead": "The target — make the console print exactly this",
@@ -191,7 +191,7 @@
     "runLabel": "Run my program",
     "howLine": "**How it works:** click or drag a line into **Your program**. Drag it back to take it out. Python runs the top line first.",
     "trayEmpty": "Every line is in your program.",
-    "progEmpty": "Nothing here yet — drag or click a line across.",
+    "progEmpty": "Nothing here yet. Click a line to move it across, or drag it.",
     "lockedNote": "Move at least one line into Your program. Then the Run my program button turns on.",
     "matchedLabel": "MATCHED",
     "notYetLabel": "NOT YET",
@@ -248,7 +248,14 @@
        {
         "t": "print(\"Score: \" + str(score)"
        }
-      ]
+      ],
+      "job": "Build the scoreboard program. It must print Score: 2.",
+      "showMe": [
+       "Click the four lines you need.",
+       "Leave the wrong lines where they are.",
+       "Click Run my program."
+      ],
+      "doneJob": "It works. Click Next build."
      },
      {
       "id": "j2b-stars",
@@ -284,7 +291,14 @@
        {
         "t": "print(\"Stars: \" + str(stars)"
        }
-      ]
+      ],
+      "job": "Build the star counter. It must print Stars: 3.",
+      "showMe": [
+       "Start with the line that sets stars to 0.",
+       "Add one star until you reach the target.",
+       "Put the print line last. Click Run my program."
+      ],
+      "doneJob": "It works. Click Next build."
      },
      {
       "id": "j2b-level",
@@ -318,7 +332,14 @@
        {
         "t": "print(\"Level: \" + level)"
        }
-      ]
+      ],
+      "job": "Build the level card. It must print the two lines in The target.",
+      "showMe": [
+       "Start with the line that sets level to 0.",
+       "Put the print lines in the order The target shows.",
+       "Click Run my program."
+      ],
+      "doneJob": "It works. Click Continue."
      }
     ],
     "help": "Drag the lines you want into Your program, in order. Then click Run my program. The console under your program shows what it printed. If Python stops, the console says why. Some of the lines have mistakes. You can run it as often as you like.",
@@ -342,7 +363,7 @@
     "extrasMode": true,
     "kicker": "Optional — extra jobs",
     "title": "The Bureau's extra jobs",
-    "intro": "These jobs are extra and carry no points. Leaving a job starts it again.",
+    "intro": "These jobs are extra and carry no points. If you leave a job, it starts from the beginning next time.",
     "reviewIntro": "You have finished this lesson — these jobs stay open any time.",
     "finishLabel": "Nearly time up? Click here to finish the rest of the lesson.",
     "backLabel": "Back to the extra jobs",
@@ -353,7 +374,7 @@
     "runLabel": "Run my program",
     "howLine": "**How it works:** click or drag a line into **Your program**. Drag it back to take it out. Python runs the top line first.",
     "trayEmpty": "Every line is in your program.",
-    "progEmpty": "Nothing here yet — drag or click a line across.",
+    "progEmpty": "Nothing here yet. Click a line to move it across, or drag it.",
     "lockedNote": "Move at least one line into Your program. Then the Run my program button turns on.",
     "blankEmptySay": "One of the gaps in your lines is still empty. Python has nothing to put there. Click the gap, type into it, then click Run my program.",
     "matchedLabel": "MATCHED",
@@ -395,7 +416,7 @@
           "key": "start",
           "slot": "____",
           "label": "Type the number that has to go in the box to start with.",
-          "ph": "0",
+          "ph": "?",
           "size": 4,
           "max": 4
          }
@@ -407,14 +428,21 @@
        {
         "t": "print(\"Score: \" + str(score))"
        }
-      ]
+      ],
+      "job": "Work out the missing number so the program prints Score: 10.",
+      "showMe": [
+       "Put the three lines in order.",
+       "Type a number in the gap.",
+       "Click Run my program. Wrong? Try a different number."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs."
      },
      {
       "id": "j2x-two",
       "title": "Two counters",
       "whiff": "Use two variables at once, and print them in the right order.",
       "goalLine": "**Two counters.** This program keeps two variables at the same time. It prints what is in both of them.",
-      "brief": "The stars start at 0 and go up by 1 each time. The score does not go up like that. One line sets score to its number straight away. Read The target below. The stars line prints first. The score line prints second. Put your print lines in that order.",
+      "brief": "This program has two boxes (variables), called stars and score. The stars box starts at 0. Each line that adds to stars adds 1. The score box is different. One line puts its number straight into the box. Read The target below. It shows the stars first and the score second. Put your two print lines in that order.",
       "target": [
        "Stars: 2",
        "Score: 4"
@@ -445,7 +473,14 @@
        {
         "t": "print(\"Stars: \" + str(Stars))"
        }
-      ]
+      ],
+      "job": "Build a program that prints the stars, then the score.",
+      "showMe": [
+       "Set stars to 0, then add the stars.",
+       "Print the stars first and the score second.",
+       "Two lines are wrong. Leave them where they are."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs."
      },
      {
       "id": "j2x-climb",
@@ -479,10 +514,17 @@
        {
         "t": "print(\"Score: \" + score)"
        }
-      ]
+      ],
+      "job": "Get the score up to 6, then print it.",
+      "showMe": [
+       "Start with the line that sets score to 0.",
+       "Choose adding lines that make 6 altogether.",
+       "Put the print line last. Click Run my program."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs."
      }
     ],
-    "help": "Extra jobs carry no points. Click a job, build it, then click Run my program. When your teacher calls time, click \"Nearly time up? Click here to finish the rest of the lesson.\"",
+    "help": "Extra jobs are not worth any points. Click a job. Start with the lines that give each box (variable) its first number. Then add the lines that change a box. The print lines go last. Then click Run my program. When your teacher says time is nearly up, click \"Nearly time up? Click here to finish the rest of the lesson.\"",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
     "job": "Try an extra job if you have time. You do not have to.",
@@ -517,11 +559,11 @@
       "text": "You build a chatbot. It asks a question and uses the answer."
      }
     ],
-    "help": "Two cards to read, then the last two screens. Nothing here is marked. Click Continue at the bottom of each card.",
+    "help": "There are two cards to read here. Click Start to see the first one. Read it, then click the button at the bottom of the card. Do the same with the second card. Nothing here is marked.",
     "job": "Read two cards about what you did today.",
     "showMe": [
      "Click Start, then read the card.",
-     "Click Done to go on."
+     "Click the button at the bottom of each card."
     ]
    }
   },
@@ -578,7 +620,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send."
+    "lockedNote": "Click one button in each row. Then click Send & finish."
    }
   }
  ],

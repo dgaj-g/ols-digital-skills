@@ -154,7 +154,8 @@
         if (e.radio != null && f.id === 'Q2') key = 'job.fix.clean.radio';
         return str(suffix(key), { n: e.radio });
       }
-      return str(solo ? 'job.name.solo' : rd ? 'job.name.reader' : 'job.name.fixer');
+      var nr = st.ch.last && st.ch.last.red ? '.red' : '';   // the whole night: the red on the screen is the next fault, not hers
+      return str(solo ? 'job.name.solo' + nr : rd ? 'job.name.reader' + nr : 'job.name.fixer');
     }
     return '';
   }
@@ -197,7 +198,7 @@
     var means = '';
     if (f && f.runAt != null && (f.step === 'point' || f.step === 'fix') && r) {
       if (r.run && r.run.error && SameLightStrings.S['means.' + r.run.error.type]) means = str('means.' + r.run.error.type);
-      else if (f.kind === 'silent') means = str('means.silent');
+      else if (f.kind === 'silent') means = str(st.ch.id !== 'ch4' ? 'means.silent' : f.id === 'Q1' ? 'means.silent.horn' : 'means.silent.lamp');
       else if (f.kind === 'none') means = str('means.none');
     }
     el.means.textContent = means;
@@ -326,7 +327,7 @@
     var shown = f && (f.step === 'point' || f.step === 'fix') ? f.helpShown : 0;
     if (shown > 0 && shown > L.help.closedAt) {
       var k = ladderKind(f), v = ladderVars(f), h = '';
-      for (var i = 1; i <= shown; i++) h += (i === shown ? '<b class="top">' : '<span class="dim">') + str('help.' + k + '.' + i, v) + (i === shown ? '</b>' : '</span><br>');
+      for (var i = 1; i <= shown; i++) h += (i === shown ? '<b class="top">' : '<span class="dim">') + str(i === 3 && f.step === 'point' ? 'help.point.3' : 'help.' + k + '.' + i, v) + (i === shown ? '</b>' : '</span><br>');
       h += '<div class="row">' + (shown < 3 ? '<button class="ghost" data-act="more">' + str('help.more') + '</button>' : '') + '<button class="ghost" data-act="close">' + str('help.close') + '</button></div>';
       setHtml(el.help, h); el.help.classList.add('show');
     } else el.help.classList.remove('show');
@@ -338,7 +339,13 @@
     } else el.look.classList.remove('show');
     // running out of time
     if (L.late && st.ch) {
-      var want = fixedProgram(st.ch.id).split('\n'), have = st.ch.src.split('\n').map(J.norm), left = want.filter(function (l) { return l.trim() && l.trim()[0] !== '#' && have.indexOf(J.norm(l)) < 0; });
+      var want = fixedProgram(st.ch.id).split('\n'), have = st.ch.src.split('\n').map(J.norm), left = [], extra = 0;
+      // each line with where it goes: its number in HER program, or the new line's place
+      want.forEach(function (l, i) {
+        if (!l.trim() || l.trim()[0] === '#' || have.indexOf(J.norm(l)) >= 0) return;
+        var at = /^\s*return/.test(l) ? 'late.under' : i - extra >= have.length || (/\(\)$/.test(l) && have.length + extra < want.length) ? 'late.end' : 'late.at';
+        left.push(str(at, { n: i + 1 - extra }) + ':\n' + l); if (at !== 'late.at') extra++;
+      });
       setHtml(el.late, '<b class="top">' + str('late.line') + '</b><pre style="margin:8px 0 0;font:14px/20px Menlo,monospace;white-space:pre">' + esc(left.join('\n')) + '</pre><div class="row"><button class="ghost" data-act="closelate">' + str('help.close') + '</button></div>');
       el.late.classList.add('show');
     } else el.late.classList.remove('show');

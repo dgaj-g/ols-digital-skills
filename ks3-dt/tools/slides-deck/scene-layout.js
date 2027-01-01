@@ -12,6 +12,8 @@
  *                                                  [name, words, mark, width share, route]; marks are in shots-manifest.json.
  *                                                  route: 'edge', or [x, x2, y2] in picture pixels: leave the label at x, end at x2, y2.
  *                                                  A line that runs across another labelled thing is a fault: give it a route.
+ *   { beside:'name', with:[[title, words, mark]…], share:0.5 }  a picture on the left, boxes on the right. The mark is
+ *                                                  optional: a box with one is joined to that part of the picture.
  *   { bar:'words' }                                one sentence that matters */
 'use strict';
 const F = require('./scene-fonts.json'), W = 720, H = 405, L = 32, IN = W - 64, END = 397, PAD = 7.2;
@@ -49,6 +51,14 @@ module.exports = function layout(theme, pics, faults) {
     places(b, y, room) { const n = b.places.length, rh = Math.min(66, (room - 5 * (n - 1)) / n), pw = b.wide || 166, lw = b.label || 116, r = [], wx = 48 + pw + lw, ww = W - 36 - wx, z = size(b.places.map(q => [q[2], ww, rh]), 15.5, 13.5), zl = size(b.places.map(q => [q[1], lw, rh, 1]), 15, 12.5);
       b.places.forEach((q, i) => { const t = y + i * (rh + 5), p = pic(q[0]), h = Math.min(rh - 8, pw * p.h / p.w); r.push(box(L, t, IN, rh), ...image(q[0], 38, t + (rh - h) / 2, pw, h).r, words(q[1], 42 + pw, t, lw, rh, zl, { c: A, b: 1, m: 1 }), words(q[2], wx, t, ww, rh, z, { m: 1 })); }); return [r, n * rh + 5 * (n - 1)]; },
     picture(b, y, room) { const q = pic(b.picture), h = Math.min(room, room * (b.share || 1), IN * q.h / q.w), i = image(b.picture, L, y, IN, h); if (i.w < 300) bad('picture ' + b.picture + ' is too small to read'); return [i.r, i.h]; },
+    beside(b, y, room) { const n = b.with.length, g = 12, pw = (IN - g) * (b.share || .5), bw = IN - g - pw, bx = L + pw + g, r = [], q = pic(b.beside), ph = Math.min(room, pw * q.h / q.w), gap = 6, rh = Math.min(b.max || 92, (room - gap * (n - 1)) / n);
+      const z = size(b.with.map(c => [c[1], bw - 4, rh - 21]), b.size || 17, 13.5), zt = size(b.with.map(c => [c[0], bw - 4, 32, 1]), 15, 12.5), hh = n * rh + gap * (n - 1), h = Math.max(ph, hh);
+      const i = image(b.beside, L, y + (h - ph) / 2, pw, ph), after = []; if (i.w < 240) bad('picture ' + b.beside + ' is too small to read'); r.push(...i.r);
+      b.with.forEach((c, k) => { const t = y + (h - hh) / 2 + k * (rh + gap), m = c[2] && q.marks && q.marks[c[2]]; if (c[2] && !m) bad('label "' + c[0] + '" points at nothing (' + c[2] + ')');
+        if (m) { const x0 = i.x + m[0] * i.k, y0 = i.y + m[1] * i.k, w = m[2] * i.k, h0 = m[3] * i.k, path = ['line', bx, t + rh / 2, x0 + w, Math.max(y0 + Math.min(3, h0 / 2), Math.min(y0 + h0 - Math.min(3, h0 / 2), t + rh / 2)), A, 2]; r.push(box(x0, y0, w, h0, { fill: null, stroke: A, sw: 2.5, square: 1 }), path);
+          for (const d of b.with) { const v = d[2] && q.marks[d[2]]; if (v && d !== c && crosses(path, i.x + v[0] * i.k, i.y + v[1] * i.k, v[2] * i.k, v[3] * i.k)) bad('the line for "' + c[0] + '" runs across "' + d[0] + '"'); } }
+        after.push(box(bx, t, bw, rh, m ? { stroke: A, sw: 1.5 } : {}), words(c[0], bx + 2, t, bw - 4, 32, zt, { c: A, b: 1 }), words(c[1], bx + 2, t + 20, bw - 4, rh - 20, z)); });
+      return [r.concat(after), h]; },
     bar(b, y, room) { const z = size([[b.bar, IN - 16, room]], 16, 14), h = Math.min(room, tall(b.bar, z, IN - 16, body) + 6); return [[box(L, y, IN, h), words(b.bar, 40, y, IN - 16, h, z, { m: 1 })], h]; },
     labels(b, y, room) { const g = 10, gap = 13, r = [], after = [], up = b.up || [], down = b.down || [], set = l => { const s = l.reduce((a, q) => a + (q[3] || 1), 0); let x = L; return l.map(q => { const w = (IN - g * (l.length - 1)) * (q[3] || 1) / s, o = { n: q[0], s: q[1], m: q[2], x, w, side: q[4] === 'edge', to: Array.isArray(q[4]) ? q[4] : null }; x += w + g; return o; }); };
       const U = set(up), D = set(down), all = U.concat(D), z = size(all.map(o => [o.s, o.w, b.high || 50]), 14.5, 13), hh = l => l.length ? Math.max(...l.map(o => tall(o.s, z, o.w, body))) + 17 : 0, hu = hh(U), hd = hh(D), ph = room - hu - hd - (hu ? gap : 0) - (hd ? gap : 0);
@@ -73,6 +83,6 @@ module.exports = function layout(theme, pics, faults) {
     if (y - 8 > H - 3) bad('runs off the bottom of the slide'); return p.map(q => q.map(v => typeof v === 'number' ? Math.round(v * 100) / 100 : v));
   };
 };
-module.exports.words = s => { const o = [s.kicker, s.heading, s.sub]; for (const b of s.show || []) { if (b.bar) o.push(b.bar); for (const k of ['rows', 'three', 'up', 'down']) for (const q of b[k] || []) o.push(q[0], q[1]); for (const k of ['cards', 'places']) for (const q of b[k] || []) o.push(q[1], q[2]); } return o.filter(Boolean); };
-module.exports.pictures = s => { const o = []; for (const b of s.show || []) { if (b.picture) o.push(b.picture); if (b.labels) o.push(b.labels); for (const k of ['cards', 'places']) for (const q of b[k] || []) if (q[0]) o.push(q[0]); } return o; };
+module.exports.words = s => { const o = [s.kicker, s.heading, s.sub]; for (const b of s.show || []) { if (b.bar) o.push(b.bar); for (const k of ['rows', 'three', 'up', 'down', 'with']) for (const q of b[k] || []) o.push(q[0], q[1]); for (const k of ['cards', 'places']) for (const q of b[k] || []) o.push(q[1], q[2]); } return o.filter(Boolean); };
+module.exports.pictures = s => { const o = []; for (const b of s.show || []) { if (b.picture) o.push(b.picture); if (b.labels) o.push(b.labels); if (b.beside) o.push(b.beside); for (const k of ['cards', 'places']) for (const q of b[k] || []) if (q[0]) o.push(q[0]); } return o; };
 module.exports.sizes = manifest => { const o = {}; for (const n in (manifest && manifest.shots) || {}) { const r = manifest.shots[n], q = String(r.px || '').split('x').map(Number); if (q[0]) o[n] = { w: q[0], h: q[1], marks: r.marks || {} }; } return o; };

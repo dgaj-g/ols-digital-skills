@@ -49,7 +49,7 @@ async function drag(p, sel) { const b = await p.$eval(sel, e => { const r = e.ge
   gate('door card 1: who she is, the mode line names me', /^This is Bernadette\. She is a computer\.$/.test(goal1.trim()) && kick === 'With your partner · You are Dr Marmalade', goal1.slice(0, 200) + ' · ' + kick);
   await A.click('#doornext'); await sleep(300);
   const together = await A.$eval('#together', e => e.textContent); gate('door card 2 names the partner at another PC', together === 'Dr Custard is your partner, at another PC in this room.', together);
-  const goal = await A.$eval('#goal', e => e.innerText.replace(/\n+/g, ' | ')); gate('door card 2 says what is inside her', /^There are seven parts inside her\. There is also one more thing in there that is not a part\.$/.test(goal.trim()), goal.slice(0, 200));
+  const goal = await A.$eval('#goal', e => e.innerText.replace(/\n+/g, ' | ')); gate('door card 2 says what is inside her', /^There are seven parts inside her\. Take each one out and find its job\.$/.test(goal.trim()), goal.slice(0, 200));
   await A.click('#beginbtn'); await B.click('#doornext'); await B.click('#beginbtn'); await sleep(400); sA = await st(A); sB = await st(B);
   gate('begin: both tables open, door gone', sA.stage === 'op' && sB.stage === 'op' && !sA.door && !sB.door && !sA.appHidden, sA.stage + '/' + sB.stage);
   gate('bar names the exact gesture', sA.bar === 'Click a part to take it out.', sA.bar);
@@ -62,8 +62,8 @@ async function drag(p, sel) { const b = await p.$eval(sel, e => { const r = e.ge
   await A.click('.slot[data-part="cpu"]'); const dtFace = await waitFace(A, 'cpu', 1200);
   gate('A tap takes the part out', (await st(A)).myOut === 'cpu', (await st(A)).myOut);
   gate('A face reacts on the SAME screen within 300 ms', dtFace >= 0 && dtFace <= 300, dtFace + ' ms');
-  sA = await st(A); gate('cards panel opens over the case with the big photo', sA.cards && sA.ncards === 7 && sA.cardh === 'Which job was it doing?' && sA.cardcap === 'You took this part out.', sA.cardh + ' / ' + sA.cardcap + ' / ' + sA.ncards);
-  gate('bar: pick the job', sA.bar === 'Pick the job that part was doing.', sA.bar);
+  sA = await st(A); gate('cards panel opens over the case with the big photo', sA.cards && sA.ncards === 7 && sA.cardh === 'Which job did this part do?' && sA.cardcap === 'You took this part out.', sA.cardh + ' / ' + sA.cardcap + ' / ' + sA.ncards);
+  gate('bar: pick the job', /^Read what \w+ said\. Then click the job this part did\.$/.test(sA.bar), sA.bar);
   const tPull = Date.now(); sB = await st(B); gate('B does not know at 0.3 s (lag honest)', sB.parts.cpu === 'in:', sB.parts.cpu);
   await B.waitForFunction(() => OPUI.S.parts.cpu.status === 'out' && OPUI.S.parts.cpu.by === 'A', null, { timeout: 6000 }); const dtB = Date.now() - tPull + 300;
   gate('B sees the pull 2.0–3.5 s after it', dtB >= 1800 && dtB <= 3500, dtB + ' ms');
@@ -83,7 +83,7 @@ async function drag(p, sel) { const b = await p.$eval(sel, e => { const r = e.ge
   gate('width: right column keeps the same air as the left (14 px both sides)', airA.air >= airA.pad - 1 && airA.left >= airA.pad - 1 && (await over(A)).length === 0, JSON.stringify(airA));
   /* ---------- 4. wrong card stings; second wrong is told; right seals with credit ---------- */
   await A.click('.card[data-key="fan"]'); await sleep(200); sA = await st(A);
-  gate('wrong card: bar stings "Not that one. Click another job card."', sA.sting && sA.bar === 'Not that one. Click another job card.', sA.bar);
+  gate('wrong card: bar stings "Not that one. Click another job card."', sA.sting && /^Not that one\. Read what \w+ says\. Click another job card\.$/.test(sA.bar), sA.bar);
   gate('wrong card greys out, part stays out, nothing sealed', sA.nwrong === 1 && sA.myOut === 'cpu' && sA.sealed === 0, sA.nwrong + '/' + sA.myOut + '/' + sA.sealed); await shot(A, '14_wrong_A');
   await A.click('.card[data-key="gpu"]'); await sleep(200); sA = await st(A);
   gate('second wrong: part goes back sealed as told, cards close', sA.parts.cpu === 'sealed:A:told' && !sA.cards && sA.myOut === null, sA.parts.cpu);
@@ -108,7 +108,7 @@ async function drag(p, sel) { const b = await p.$eval(sel, e => { const r = e.ge
   const W = owner === 'A' ? A : B; await W.click('.card[data-key="gpu"]'); await sleep(200); gate('clash owner seals the graphics card', (await st(W)).parts.gpu === 'sealed:' + owner, (await st(W)).parts.gpu);
   /* ---------- 6. the motherboard refuses; fluff is a joke; the power supply makes her go quiet ---------- */
   await loser.click('.slot[data-part="board"]'); await sleep(200); let sX = await st(loser);
-  gate('board: refusal in the bar, part never lifts', sX.bar === 'That one stays in. Pick the job it does.' && sX.myOut === 'board' && !/\bout\b/.test(await slotCls(loser, 'board')), sX.bar);
+  gate('board: refusal in the bar, part never lifts', /^That one stays in\. Read what \w+ said\. Then click its job\.$/.test(sX.bar) && sX.myOut === 'board' && !/\bout\b/.test(await slotCls(loser, 'board')), sX.bar);
   gate('board: cards ask for its job with "This part stays in."', sX.cards && sX.cardh === 'What is its job?' && sX.cardcap === 'This part stays in.', sX.cardh + ' / ' + sX.cardcap); await shot(loser, '18_board');
   gate('board: face unchanged (nothing came out)', sX.face === 'm-happy', sX.face);
   await loser.click('.card[data-key="board"]'); await sleep(200); sX = await st(loser); gate('board sealed by the loser', /^sealed:/.test(sX.parts.board), sX.parts.board);
@@ -124,7 +124,7 @@ async function drag(p, sel) { const b = await p.$eval(sel, e => { const r = e.ge
   /* ---------- 7. the last part: the partner waits; done; reveal; operate again ---------- */
   await loser.click('.slot[data-part="mem"]'); await sleep(200); await loser.click('.card[data-key="mem"]'); await sleep(2600);
   await W.click('.slot[data-part="drive"]'); await sleep(2600); sX = await st(loser);
-  gate('waiting: when the last part is with the partner, the bar says so', sX.prompt === 'wait' && sX.bar === 'Your partner has the last part. Watch the chart.', sX.bar); await shot(loser, '20_waiting');
+  gate('waiting: when the last part is with the partner, the bar says so', sX.prompt === 'wait' && sX.bar === 'Your partner has the last part. If they take over a minute, it goes back in.', sX.bar); await shot(loser, '20_waiting');
   await W.click('.card[data-key="drive"]'); await sleep(2800); sA = await st(A); sB = await st(B);
   gate('done on both windows', sA.stage === 'done' && sB.stage === 'done' && sA.doneOn && sB.doneOn, sA.stage + '/' + sB.stage);
   gate('done: counts named and sum to seven', /Dr Marmalade found \d of the 7 jobs\. Dr Custard found \d of the 7 jobs\./.test(sA.donep) && (sA.counts.A + sA.counts.B) === 7 && sA.counts.A === sB.counts.A, sA.donep);

@@ -1,6 +1,6 @@
 /* 7b. inside Gulp: pull her back into a bend, let go, and she leaps. Low bend = long leap (anticipation). */
 SC.inside=async function(){var L0=S.film.length;while(1){var r=await leap();if(r!=='again')break;S.film.length=L0;clean();}};
-async function leap(E){if(!E){bg('garden');S.gulp.has(S.left);S.hero.show(1);S.hero.set(Clay.stand(-2));S.gulp.set({x:9,o:.2,l:0,ang:.6,h:0});job('Gulp is back. The film was only a snack.');
+async function leap(E){if(!E){bg('garden');S.gulp.has(S.left);S.hero.show(1);S.hero.set(Clay.stand(-2));S.gulp.set({x:9,o:.2,l:0,ang:.6,h:0});job('Gulp is back. He ate your film, and he is still hungry.');
  await ease(900,function(t){S.gulp.set({x:9-t*8.2,o:.2+t*.8,h:Math.abs(Math.sin(t*12))*.3});});rec();S.hero.show(0);S.gulp.set({o:.05,h:0,x:-1});FX.gulp();rec();talk('gulp','GULP!',1000);await wait(800);}
  bg('tummy');S.gulp.set({x:30});S.hero.show(1);$('film').style.display='none';
  var GA=1.7,G=17,K=5.5,MAX=2.2,TOPY=E?9999:40.5,pads=[],coins=[],bubs=[],cam=0,soup=-2.2,h={x:-4,y:0,vx:0,vy:0,on:null,sq:0},drag=null,kd=[0,0],T=0,got=0,dunk=0,pic=0,hiY=0,save=0,missed=0,done=0,msg='',lev=0,burp={t:14,on:0,did:0},junk=[],

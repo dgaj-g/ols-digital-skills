@@ -46,7 +46,7 @@ const PRE = {
   ex31opt1: "The 'change score by 1' block isn't sitting inside 'on button A pressed' properly"
 };
 /* the download-again instruction, however it is phrased */
-const DOWNLOAD_AGAIN = /download (it|and drag)[^.]*again|again and drag|drag the new file across/i;
+const DOWNLOAD_AGAIN = /download (it|and drag)[^.]*again|again and drag|drag the new file (across|onto MICROBIT)/i;
 /* the 596465f-era rung 2 test (pre guided-build): its dark proof lived on rung 1 */
 const PRE_GB_S2TEST = "Download it again and drag the new file across — your micro:bit keeps running the OLD program until a new file lands on it. Then press A three times. Does the number climb by exactly one per press — 1, 2, 3? Notice you never touched the display code: the forever loop redraws the new total the instant it changes. It also keeps counting up from whatever it showed before. Annoying? Good — a fresh-start button is exactly what Rung 3 builds.";
 
@@ -99,7 +99,7 @@ const PRE_GB_S2TEST = "Download it again and drag the new file across — your m
        and the judge line would take it to 30. The law is the banned noun, which
        stays checked on every line below; the positive line now lives in the help
        panel the pair AND the solo pupil both open, instead of on the card. */
-    check(/micro:bit is the judge/.test(String(lad.help || '')) && !/DEVICE is the judge/.test(lad.intro + ' ' + lad.help),
+    check(/micro:bit is the judge|Look at the micro:bit\. Its display shows if your code works/.test(String(lad.help || '')) && !/DEVICE is the judge/.test(lad.intro + ' ' + lad.help),
       label + ': the ladder help says the micro:bit is the judge, never "the DEVICE"');
     check(!/DEVICE/.test(lad.intro) && !/DEVICE/.test(lad.introSolo),
       label + ': neither intro uses "the DEVICE"');
@@ -109,7 +109,7 @@ const PRE_GB_S2TEST = "Download it again and drag the new file across — your m
     check(/Watch your simulator/i.test(rtxt('s1')), label + ': rung 1 starts at the simulator reading 0');
     check(!/the film button below replays it/.test(rtxt('s1')),
       label + ': rung 1 never claims the film replays the copy-across routine');
-    check(/press Download in MakeCode, then drag the file across/.test(rtxt('s1')),
+    check(/press Download in MakeCode(, then drag the file across|\.\s+In Downloads, drag the new file onto the MICROBIT drive)/i.test(rtxt('s1')),
       label + ': rung 1 spells the copy-across steps out itself');
     check(!/button A|set score/i.test(rtxt('s1')),
       label + ': rung 1 no longer builds the button event — that is rung 2\'s part of the film');
@@ -124,8 +124,9 @@ const PRE_GB_S2TEST = "Download it again and drag the new file across — your m
       label + ': rung 2 carries the break-it proof, on the SIMULATOR');
     check(/only changes when you download again/i.test(rtxt('s2')),
       label + ': and says a micro:bit only changes on a fresh download');
-    check(/^[^.?!]*[.?!]\s*Check you downloaded again/i.test(r('s2').hint),
-      label + ': rung 2\'s hint names the fresh download as the FIRST thing to check');
+    /* since 1 Jan 2027 the hint first says where the typed 1 goes; the download still comes before the swap */
+    check(/^(?:(?!Still stuck)[\s\S])*(Check you downloaded again|Download again after every change)/i.test(r('s2').hint),
+      label + ': rung 2\'s hint names the fresh download before "Still stuck"');
     check(/Part 2/.test(rtxt('s1')) && /Part 3/.test(rtxt('s2')),
       label + ': the rung targets point at their own film parts');
 
@@ -214,7 +215,8 @@ const PRE_GB_S2TEST = "Download it again and drag the new file across — your m
     check(rig.failText.indexOf(rigBtn) !== -1, label + ': the rig failText names the same button');
     check(!/HQ Inspection/.test(rig.help + rig.failText + rig.intro),
       label + ': the old "HQ Inspection" wording is gone from Lesson 3 (it never matched the button)');
-    check(rig.steps[2].title === 'Drag it in', label + ': the third rig step is titled "Drag it in"');
+    check(/^(Drag it in|Save it)$/.test(rig.steps[2].title) && /drag scoreboard\.hex/i.test(rig.steps[2].text),
+      label + ': the third rig step is the dragging one');
     check(!/insurance|kill your build/.test(rig.intro), label + ': the rig intro drops "insurance" and "kill your build"');
 
     // A10 the rally

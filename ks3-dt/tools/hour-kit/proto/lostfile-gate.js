@@ -23,7 +23,7 @@ const LIST = [...files('hour.html'), ...files('hour/game.html')];
     let up = false;
     for (const end = Date.now() + (bare ? 6000 : 25000); !up && Date.now() < end; await zz(150)) {
       const l = p.frames().find(f => /hour\.html/.test(f.url())), g = p.frames().find(f => /game\.html/.test(f.url()));
-      if (l && g && dropped >= times) up = await Promise.all([l.evaluate(() => !!(window.Host && Host.id() === 'start' && getComputedStyle(document.querySelector('.strip')).borderBottomStyle === 'solid')), g.evaluate(() => typeof S === 'object' && S.scene === 'lid' && !!document.getElementById('job').textContent.trim())]).then(v => v[0] && v[1]).catch(() => false);
+      if (l && g && dropped >= times) up = await Promise.all([l.evaluate(() => !!(window.Host && Host.id() === 'start' && getComputedStyle(document.querySelector('.strip')).borderBottomStyle === 'solid')), g.evaluate(() => typeof S === 'object' && (S.scene === 'cast' || S.scene === 'lid') && !!document.getElementById('job').textContent.trim())]).then(v => v[0] && v[1]).catch(() => false);
     }
     await c.close(); s.closeAllConnections(); s.close(); return { up, dropped };
   };

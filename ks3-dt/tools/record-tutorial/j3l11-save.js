@@ -137,7 +137,8 @@ const TRACE = args.includes('--trace');
     must(await chunkNow(page) === 'hour-first', 'it opens on the hour page, before the Do-Now');
     const fr = await frameOf(page); await look(page);
     must(await scrOf(fr) === 'start' && !(await fr.evaluate(() => App.veil())), 'the first screen is inside the box, with no Welcome back box');
-    must(await D.inner(fr).evaluate(() => S.scene) === 'lid', 'the inside of the box is drawn');
+    /* 1 Jan 2027: the story opens with who she is and why she is in the box, before the lid game */
+    must(await D.inner(fr).evaluate(() => S.scene === 'cast' && !!(S.cast && S.cast.box && S.cast.girl)), 'the first picture is the girl in the box, before the lid game');
     must(await play(page) === 'gone', 'she fools the club from inside the box, reads what today is about, and Start ends'); await sleep(1200);
     must(await chunkNow(page) === '_recap', 'then comes the platform\'s Do-Now');
     must(await doNow(page) === 'hour', 'after the Do-Now the hour is one step, in its frame');

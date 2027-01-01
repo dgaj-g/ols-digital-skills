@@ -1,7 +1,7 @@
 {
  "lesson": "j1-02",
  "kind": "brief",
- "contentVersion": "2026-11-30d",
+ "contentVersion": "2027-01-01c",
  "shots": {
   "prep-flash": {
    "name": "prep-flash",
@@ -18,17 +18,17 @@
    },
    "inset": null,
    "says": "the same film frame, for the brief’s prepare section",
-   "contentVersion": "2026-11-30d",
+   "contentVersion": "2027-01-01c",
    "px": "1440x768"
   },
   "glance-donow.png": {
    "name": "glance-donow.png",
    "chunkId": "_recap",
    "synthetic": true,
-   "textSnippet": "Which of these is the STRONGEST password?",
+   "textSnippet": "Not unlocked yet — your teacher controls it",
    "contentAnchor": null,
    "says": "the Do-Now, mid-question",
-   "contentVersion": "2026-11-30d",
+   "contentVersion": "2027-01-01c",
    "chunkHash": null
   },
   "glance-briefing.png": {
@@ -37,44 +37,44 @@
    "textSnippet": "YEAR 8 · LESSON 2 OF 17",
    "contentAnchor": "YEAR 8 · LESSON 2 OF 17",
    "says": "the briefing card pupils read before anything is plugged in",
-   "contentVersion": "2026-11-30d",
-   "chunkHash": "e97c3244e521"
+   "contentVersion": "2027-01-01c",
+   "chunkHash": "5264c80cc707"
   },
   "glance-film.png": {
    "name": "glance-film.png",
    "chunkId": "howto",
-   "textSnippet": "Build along on your own computer. Later, partners send their program to the micro:bit from one computer.",
-   "contentAnchor": "Build along on your own computer. Later, partners send their program to the micro:bit from one computer.",
+   "textSnippet": "Pause the film. Copy each step on your computer. Later, you and your partner share one micro:bit.",
+   "contentAnchor": "Pause the film. Copy each step on your computer. Later, you and your partner share one micro:bit.",
    "says": "the film screen with its four chapter buttons",
-   "contentVersion": "2026-11-30d",
-   "chunkHash": "83458cc8ab34"
+   "contentVersion": "2027-01-01c",
+   "chunkHash": "5328f4ff5da6"
   },
   "glance-rung.png": {
    "name": "glance-rung.png",
    "chunkId": "ladder",
-   "textSnippet": "Flash it: drag the downloaded file onto the MICROBIT drive.",
-   "contentAnchor": "Flash it: drag the downloaded file onto the MICROBIT drive.",
+   "textSnippet": "Your heart from the film stays on button A. Your challenge: make button B show a happy face.",
+   "contentAnchor": "Your heart from the film stays on button A. Your challenge: make button B show a happy face.",
    "says": "a rung card — the challenge at the top, the real test underneath",
-   "contentVersion": "2026-11-30d",
-   "chunkHash": "7ffc5386550b"
+   "contentVersion": "2027-01-01c",
+   "chunkHash": "ea079867b826"
   },
   "brief-rung.png": {
    "name": "brief-rung.png",
    "chunkId": "ladder",
-   "textSnippet": "Flash it: drag the downloaded file onto the MICROBIT drive.",
-   "contentAnchor": "Flash it: drag the downloaded file onto the MICROBIT drive.",
+   "textSnippet": "Your heart from the film stays on button A. Your challenge: make button B show a happy face.",
+   "contentAnchor": "Your heart from the film stays on button A. Your challenge: make button B show a happy face.",
    "says": "a rung card showing the Debug Hint and its 2 XP price",
-   "contentVersion": "2026-11-30d",
-   "chunkHash": "7ffc5386550b"
+   "contentVersion": "2027-01-01c",
+   "chunkHash": "ea079867b826"
   },
   "glance-bank.png": {
    "name": "glance-bank.png",
    "chunkId": "bank",
-   "textSnippet": "The film's program is just an example. Yours is make-it-move.hex.",
-   "contentAnchor": "The film's program is just an example. Yours is make-it-move.hex.",
+   "textSnippet": "The film shows an example. Yours has make-it-move in its name.",
+   "contentAnchor": "The film shows an example. Yours has make-it-move in its name.",
    "says": "Bank Your Build — three steps, then the check",
-   "contentVersion": "2026-11-30d",
-   "chunkHash": "b59a9ee97cca"
+   "contentVersion": "2027-01-01c",
+   "chunkHash": "3537a3655584"
   },
   "glance-puzzle.png": {
    "name": "glance-puzzle.png",
@@ -82,7 +82,7 @@
    "textSnippet": "How to build it: drag a block from Blocks across into Your program — or just click it, if you prefer. Drag the blocks up and down to change the order, and drag one back to Blocks to take it out again.",
    "contentAnchor": "🎯 When you shake the micro:bit, a ghost appears. It stays for one second. Then the screen clears.",
    "says": "the block puzzle, before any block is placed",
-   "contentVersion": "2026-11-30d",
+   "contentVersion": "2027-01-01c",
    "chunkHash": "ab652fa315f7"
   },
   "glance-packup.png": {
@@ -91,17 +91,17 @@
    "textSnippet": "The black button is on the back, between the USB and battery sockets. Photo: SimonWaldherr, CC BY 4.0, with marks added by us.",
    "contentAnchor": "The black button is on the back, between the USB and battery sockets. Photo: SimonWaldherr, CC BY 4.0, with marks added by us.",
    "says": "the hand-back card with the annotated reset-button photograph",
-   "contentVersion": "2026-11-30d",
-   "chunkHash": "375e6aedaf3e"
+   "contentVersion": "2027-01-01c",
+   "chunkHash": "9b2b514cd611"
   },
   "glance-selfeval.png": {
    "name": "glance-selfeval.png",
    "chunkId": "selfeval",
-   "textSnippet": "Answer each sentence and how today felt. Then you can send.",
-   "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
+   "textSnippet": "Click one button in each row. Then click Send & finish.",
+   "contentAnchor": "Click one button in each row. Then click Send & finish.",
    "says": "the final screen — compulsory",
-   "contentVersion": "2026-11-30d",
-   "chunkHash": "f947083bc4f6"
+   "contentVersion": "2027-01-01c",
+   "chunkHash": "68225418da19"
   }
  },
  "reused": {}

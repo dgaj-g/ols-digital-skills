@@ -97,7 +97,7 @@
      }
     ],
     "_chapterTimes": "COMPUTED AT BUILD 17 Sep 2026 from j2-l4/chapters.json (halves parts/j2-l4-a.mp4, 390.86s); qa-cross-lesson §4 holds these to the served file",
-    "help": "Click play to watch. The three buttons under the film jump to each part. If you miss something, the next cards have it in writing.",
+    "help": "Click play to watch. The three buttons under the film jump to each part. If you miss something, click the button for that part and watch it again.",
     "job": "Watch the film about the fork in the road.",
     "showMe": [
      "Click play, or click a button under the film.",
@@ -245,7 +245,7 @@
    "minutes": 5,
    "config": {
     "introKicker": "Training build 2",
-    "intro": "In order:",
+    "intro": "Your room must do these four things, in this order:",
     "steps": [
      "Where the player is.",
      "The question.",
@@ -276,7 +276,7 @@
     "pre": true,
     "goalLine": "Your job now: move all {n} lines into **Your program**, in the right order.",
     "howLine": "**How it works:** click or drag a line into **Your program**. Drag lines up or down to reorder.",
-    "lockedNote": "Move every line into Your program, then this button wakes up.",
+    "lockedNote": "Move every line into Your program. Then you can click this button.",
     "emptyNote": "Nothing here yet. Click or drag a line across.",
     "job": "Put the room’s eight lines in the right order.",
     "showMe": [
@@ -350,7 +350,7 @@
     "intro": "Finish the library room: add the elif road and the else road.",
     "steps": [
      "Leave out the two wrong lines.",
-     "Fill both gaps, then try every word."
+     "Fill both gaps. Test all three roads."
     ],
     "beginLabel": "Open the room",
     "firstTryXp": 8,
@@ -361,7 +361,7 @@
     "progLabel": "Your program",
     "takeBackLabel": "Put this line back",
     "trayEmpty": "Every line has been moved across.",
-    "progEmpty": "Nothing here yet — click or drag a line across from The lines.",
+    "progEmpty": "Your program has no lines in it yet. Click a line in the list called The lines. That line moves into Your program.",
     "blankEmptySay": "One of the gaps is still empty. Type something into it, then click Run my room again.",
     "trayClickEject": false,
     "builds": [
@@ -456,7 +456,7 @@
       ],
       "matchedSay": "All three roads work, and the banana test passed. A word you did not plan for still reached a door.",
       "notYetSay": "It is not working yet. The path check shows where each word went. If a word reached no door, check its if, elif or else line. Then check the door line pushed in under it.",
-      "runCheckedSay": "You chose your second word and wrote its story. This card cannot tell you what to expect, because the words are yours. Click Run my room and read what the room says."
+      "runCheckedSay": "When you have filled both gaps, click Run my room and read what the room says. The words are yours, so this card cannot tell you what to expect."
      }
     ],
     "pathTable": {
@@ -640,7 +640,7 @@
         "probe": "path",
         "word": "stranger",
         "door": true,
-        "label": "Any other word: still a door.",
+        "label": "Any other word's road ends at a door.",
         "nudge": "When the website tried banana, your room had no road for it. The else road catches every word you did not plan for. Check your room has an else line. Check that its road ends with a door line."
        },
        {
@@ -715,7 +715,7 @@
       "from": "l4room",
       "offerKicker": "Here is one more thing to try, if you want it.",
       "offerTitle": "The twist door",
-      "offerLead": "Ask a second question inside one road, with its own if and else. That road forks again. It earns no points, and you can skip it.",
+      "offerLead": "You can add a twist to your room, or click No thanks. A twist is a second question inside one road, with its own if and else, so that road forks again. It earns no points.",
       "offerYes": "Add a twist",
       "offerNo": "No thanks — carry on",
       "offerFree": "You get no points either way.",
@@ -747,10 +747,22 @@
       "finishLabel": "Finish this part and carry on",
       "staged": true,
       "matchedLabel": "IT WORKS",
-      "stopLabel": "Skip the twist and go to the class adventure"
+      "stopLabel": "Skip the twist and go to the class adventure",
+      "job": "Add a second question inside one of your roads.",
+      "showMe": [
+       "Pick one road in your room.",
+       "Then do steps 2 to 5 on the card.",
+       "Click Run my room to test it."
+      ],
+      "offerJob": "Click Add a twist, or click No thanks.",
+      "offerShowMe": [
+       "If you have time left, click Add a twist.",
+       "If time is short, click No thanks — carry on."
+      ],
+      "doneJob": "It works. Click Finish this part and carry on."
      }
     ],
-    "help": "This card has two parts: get ready, then write your room.\n\n1. Watch the film and read the five jobs.\n2. Pick a place anyone here could picture, like the gym.\n3. Type your two words. Your question must say both.\n4. Click Start writing.\n5. Click a line to add it, then change its words in capitals.\n6. Click Run my room and play it. The path check shows which words reached a door.\n7. When all five jobs say done, click Publish my room to the class adventure.",
+    "help": "This card has two parts. First you get ready. Then you write your room.\n\n1. Watch the film and read the five jobs.\n2. Pick a place your class could picture, like the gym.\n3. Think of two words a player can choose from. Type them in the two word boxes. Your question must say both words.\n4. Click Start writing.\n5. Click a line to add it. Then change its words in capitals.\n6. Click Run my room and play it. The path check shows which words reached a door.\n7. When all five jobs say done, click Publish my room to the class adventure.\n\nDo you want to add a twist? Pick one road in your room. Under its story line, add a second question with input( ). Click Show me the shape. Push your lines in as far as the lines in the shape.",
     "jobWord": "Job",
     "chatPrints": true,
     "placeholders": [
@@ -785,7 +797,7 @@
    "config": {
     "kicker": "The class adventure",
     "title": "Play the class adventure",
-    "intro": "Play up to five rooms, one after another.",
+    "intro": "Play up to five rooms.",
     "steps": [
      "Type a word the room offers, then press Send."
     ],
@@ -897,11 +909,11 @@
     ],
     "_houseRoomsNote": "each room's program is its lines joined with newlines; authored as lines[].t so the language gate reads them as code (pupil-visible when played, judged like pyrun lines)",
     "words": {
-     "roomsOpen": "Rooms so far: {n}.",
+     "roomsOpen": "Rooms in the class adventure: {n}.",
      "roomHead": "Room {n}",
-     "roomMine": "Room {n} — this one is yours",
-     "roomHouse": "Room {n} — one of the rooms from the training builds",
-     "roomCount": "Room {i} of {all}",
+     "roomMine": "Room number {n}. This one is yours",
+     "roomHouse": "Room number {n}, from the training builds",
+     "roomCount": "Your adventure: part {i} of {all}",
      "doorSay": "You go through door {d}.",
      "fetchingSay": "Finding the next room…",
      "openingSay": "Opening this room. It can take a few seconds…",
@@ -916,7 +928,12 @@
      "leaveAsk": "You have played {done} of {all} rooms. The badge is for playing every room. Leave now, or keep going?",
      "leaveYes": "Leave now",
      "keepGoing": "Keep going",
-     "andWord": "and"
+     "andWord": "and",
+     "endJob": "Click Play again, or click Finish the adventure to move on.",
+     "endShowMe": [
+      "Click Play again to take a new path.",
+      "Or click Finish the adventure to continue your lesson."
+     ]
     },
     "chatLabels": {
      "title": "The adventure",
@@ -984,7 +1001,7 @@
     "finishLabel": "Is the hour nearly up? Click here to finish the rest of the lesson.",
     "backLabel": "Back to the extra jobs",
     "doneTick": "job done",
-    "howLine": "Move the lines you need into **Your program**. Fill in every gap, then click Run this room.",
+    "howLine": "Move the lines you need into **Your program**. One line is a mistake, so leave it out. Fill in every gap, then click Run this room.",
     "trayLabel": "The lines",
     "progLabel": "Your program",
     "trayEmpty": "Every line has been moved across.",
@@ -998,7 +1015,7 @@
     "takeBackLabel": "Put this line back",
     "allDoneLabel": "All four jobs are done — carry on with the lesson",
     "allDoneSay": "**All four jobs are done.** Nothing here was marked, and nothing was saved. Click the button below to carry on with the lesson.",
-    "help": "Every job here is extra. None carries points, and nothing is saved. Pick one from the list. The button at the bottom carries on with the lesson.",
+    "help": "Every job here is extra. None carries points, and nothing is saved. Pick one from the list. In jobs 1, 2 and 3, one line in the list is a mistake. Leave it out. The button at the bottom carries on with the lesson.",
     "builds": [
      {
       "id": "j2x4-password",
@@ -1047,7 +1064,14 @@
        ]
       },
       "matchedSay": "It runs. Try the password. Then run it again and try the same word with a capital letter. The two equals signs only match the exact word, capital letters included.",
-      "runCheckedSay": "The password is yours, so this card cannot tell you what to expect. Click Run this room and type the password. Then run it again and type something else."
+      "runCheckedSay": "The password is yours, so this card cannot tell you what to expect. Click Run this room and type the password. Then run it again and type something else.",
+      "job": "Build a door that opens only for a password you choose.",
+      "showMe": [
+       "Click the lines you need, in order.",
+       "Make up a password. Type it in the gap.",
+       "Click Run this room."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs."
      },
      {
       "id": "j2x4-fourth",
@@ -1127,7 +1151,14 @@
        ]
       },
       "matchedSay": "Your room has four roads now. Python takes the first one whose word matches.",
-      "runCheckedSay": "The third word is yours, so this card cannot tell you what to expect. Click Run this room and try all three words. Then try a word the question does not offer."
+      "runCheckedSay": "The third word is yours, so this card cannot tell you what to expect. Click Run this room and try all three words. Then try a word the question does not offer.",
+      "job": "Add one more road, so the room has four roads.",
+      "showMe": [
+       "Type your third word in the question and elif gaps.",
+       "Move the right lines across. Write the new road's story.",
+       "Click Run this room."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs."
      },
      {
       "id": "j2x4-name",
@@ -1178,7 +1209,14 @@
       "matchedSay": "It works, and the room used the name the player typed.",
       "notYetSay": "Not yet. Look at what the room printed. If it printed the word name, one line has name inside speech marks. Take the speech marks off name.",
       "runCheckedSay": "You type the name, so this card cannot tell you what to expect. Click Run this room, type a name, then type sit.",
-      "_provenance": "DFM 197 14 Sep 2026: usesReplies true → [0] — a fork room never echoes the CHOICE word, so \"every reply must come back out\" could not be passed; the NAME (reply 0) is what the job is about"
+      "_provenance": "DFM 197 14 Sep 2026: usesReplies true → [0] — a fork room never echoes the CHOICE word, so \"every reply must come back out\" could not be passed; the NAME (reply 0) is what the job is about",
+      "job": "Ask for the player's name, then use it in the story.",
+      "showMe": [
+       "First, click the line that asks for the name.",
+       "Then add the rest in order. Skip the mistake.",
+       "Click Run this room."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs."
      },
      {
       "id": "j2x4-blank",
@@ -1222,7 +1260,14 @@
        "usesSay": "It ran, but something is missing. Your room needs a question with input( ). It needs an if road and an else road. Each road needs a NEXT: door line."
       },
       "matchedSay": "You wrote a whole room from nothing. It is a real program, and you wrote every word of it.",
-      "runCheckedSay": "Every word here is yours, so this card cannot tell you what to expect. Click Run this room and play it."
+      "runCheckedSay": "Every word here is yours, so this card cannot tell you what to expect. Click Run this room and play it.",
+      "job": "Write a whole room: one question, two roads and an else.",
+      "showMe": [
+       "Write a print line that says where the player is.",
+       "Then write an input( ) question, two roads and an else.",
+       "If you need help, click Show me the shape."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs."
      }
     ],
     "chatPrints": true,
@@ -1231,7 +1276,8 @@
      "Click a job in the list to open it.",
      "Build it, then click Run this room.",
      "To try another job, click Back to the extra jobs."
-    ]
+    ],
+    "allDoneJob": "All four jobs are done. Click the button that says carry on."
    }
   },
   {
@@ -1293,7 +1339,7 @@
     "checkLabel": "Check my program",
     "goalLine": "Your job now: move all {n} lines into **Your program**, in the right order.",
     "howLine": "**How it works:** click or drag a line into **Your program**. Drag lines up or down to reorder.",
-    "lockedNote": "Move every line into Your program, then this button wakes up.",
+    "lockedNote": "Move every line into Your program. Then you can click this button.",
     "emptyNote": "Nothing here yet. Click or drag a line across.",
     "job": "Put the fork’s five lines in order. You get one go.",
     "showMe": [
@@ -1332,7 +1378,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send."
+    "lockedNote": "Click one button in each row. Then click Send & finish."
    }
   }
  ],

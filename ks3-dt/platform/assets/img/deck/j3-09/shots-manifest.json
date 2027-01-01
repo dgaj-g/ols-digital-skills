@@ -56,9 +56,9 @@
    "selector": "#chunk-host iframe.see-frame",
    "screen": "hook",
    "textSnippet": "Your job now: Click Stop the clip just before the bar is full.",
-   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions Pause Your job now: Click Stop the clip just before the bar is full. Stuck? Show me CASE 1 OF 3: THE VOICE CLIP Conor plays Maeve's voice to an AI app. They are classmates. The app can copy a voice. HOW LONG DARE YOU LET IT LISTEN? Stop the clip MAEVE'S VOICE MESSAGE 1.6 seconds WHAT THE AI HAS HEARD",
+   "cardText": "The Tribunal Start The voice clip The homework helper The data centre The appeal More to try End questions Pause Your job now: Click Stop the clip just before the bar is full. Stuck? Show me CASE 1 OF 3: THE VOICE CLIP Conor plays Maeve's voice to an AI app. It can copy voices. HOW LONG IS SAFE? Stop the clip MAEVE'S VOICE MESSAGE 1.6 seconds AI HAS HEARD",
    "chunkHash": "cd89283dfbeb",
-   "contentVersion": "2026-12-31d",
+   "contentVersion": "2027-01-01b",
    "px": "1640x566",
    "by": "opening-shots",
    "marks": {

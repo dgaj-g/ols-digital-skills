@@ -115,7 +115,7 @@ async function mountSteps(page, lessonFile, chunkId) {
   check(one.listTag === 'OL' && one.lines.length >= 3,
     'its actions are a numbered list, not prose (' + one.lines.length + ')');
   const oneAll = (one.title + ' ' + one.text + ' ' + one.lines.join(' ')).toLowerCase();
-  check(/an empty program clears it/.test(oneAll),
+  check(/get the empty program/.test(oneAll) && /drag the file onto the microbit drive/.test(oneAll),
     'it tells her plainly what clears it: an empty program, not the button');
   check(/drag/.test(oneAll) && /microbit drive/.test(oneAll),
     'it reuses the flashing skill she has practised all lesson');

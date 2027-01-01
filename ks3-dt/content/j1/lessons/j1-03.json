@@ -21,9 +21,9 @@
    "minutes": 2,
    "config": {
     "clearance": "YEAR 8 · LESSON 3 OF 17",
-    "headline": "Every game keeps score. Today you build the scorekeeper.",
+    "headline": "Today you turn a micro:bit into a scoreboard.",
     "lines": [
-     "A variable is a named box holding a number."
+     "A variable is a named box. Yours holds the score."
     ],
     "images": [
      {
@@ -65,7 +65,7 @@
    },
    "config": {
     "title": "The Scoreboard Ladder",
-    "intro": "You both build each rung. Take turns testing.",
+    "intro": "You both build every rung. Take turns testing.",
     "makecode": {
      "url": "https://makecode.microbit.org/",
      "label": "Open MakeCode"
@@ -80,7 +80,7 @@
      "Click New Project, not last lesson's project.",
      "Name it scoreboard. Press Create. Build every rung in it.",
      "If a blue Welcome box pops up, click its ✕.",
-     "Download replaces the old file. If asked, say yes."
+     "Downloading later? If asked to replace the file, say yes."
     ],
     "rungs": [
      {
@@ -90,20 +90,20 @@
        "label": "Part 2 — Make the variable",
        "src": "assets/video/l3/l3-part2.mp4"
       },
-      "target": "Your challenge: wake the scoreboard.",
+      "target": "Your challenge: make the micro:bit show a score of 0.",
       "img": "assets/img/l3/rung1.png",
       "imgAlt": "The finished blocks for rung 1. A forever block has 'show number score' inside it.",
       "hint": "In Variables, click 'Make a Variable...' and name it score. Use the forever block that is already there. From Basic, drag 'show number 0' into it. Drop the round 'score' block from Variables onto the 0.",
       "stepsLead": "Build what Part 2 showed you:",
       "steps": [
        "Make a variable and call it score.",
-       "Drag 'show number score' into the forever block already there."
+       "Put 'show number' in forever. Put 'score' on its 0."
       ],
       "testSteps": [
        "Watch your simulator. It already reads 0.",
        "Nobody pressed a button. The forever loop shows it.",
-       "Now press Download in MakeCode, then drag the file across.",
-       "Drop it on the MICROBIT drive.",
+       "Plug in the micro:bit. Press Download in MakeCode.",
+       "In Downloads, drag the new file onto the MICROBIT drive.",
        "Won't connect? Keep going on the simulator.",
        "The real display reads 0 too. Your scoreboard is awake."
       ]
@@ -116,16 +116,16 @@
        "src": "assets/video/l3/l3-part3.mp4"
       },
       "target": "Your challenge: make every press of button A count.",
-      "hint": "Is the number on the micro:bit stuck at 1? Check you downloaded again after the swap. Still stuck? Then 'set score to 1' is still there. Swap it for 'change score by 1', which adds one. Don't keep both.",
+      "hint": "The 'set score' block starts at 0. Click the 0 and type 1. Download again after every change. Still stuck at 1? Then 'set score to 1' is still there. Swap it for 'change score by 1', which adds one. Don't keep both.",
       "hintImg": "assets/img/l3/rung2.png",
       "stepsLead": "Build what Part 3 showed you:",
       "steps": [
-       "Put 'set score to 1' inside 'on button A pressed'.",
-       "Press A a few times. It sticks at 1.",
-       "Swap that block for 'change score by 1'."
+       "From Input, drag out 'on button A pressed'.",
+       "Put 'set score to 1' inside. Press A twice.",
+       "It sticks at 1. Use 'change score by 1' instead."
       ],
       "testSteps": [
-       "Press Download and drag the new file across.",
+       "Press Download. Drag the new file onto MICROBIT.",
        "Press A three times. Does it show 1, 2, 3?",
        "In MakeCode, drag 'show number score' out of 'forever'.",
        "The simulator goes dark. The real micro:bit still counts.",
@@ -140,17 +140,17 @@
        "label": "Part 4 — Reset for a fresh game",
        "src": "assets/video/l3/l3-part4.mp4"
       },
-      "target": "Your challenge: give your scoreboard a fresh-start button.",
+      "target": "Your challenge: button B sets the score to 0.",
       "hint": "Reset needs its own event: 'on button B pressed'. Put 'set score to 0' inside it. Don't add another 'show number score'. The forever loop already shows every change. Leave your button A blocks alone.",
       "hintImg": "assets/img/l3/rung3.png",
       "stepsLead": "Build what Part 4 showed you:",
       "steps": [
-       "Add a second event: 'on button B pressed'.",
+       "Add another event, 'on button pressed'. Change A to B.",
        "Put 'set score to 0' inside it."
       ],
       "testLead": "Now test it over several rounds:",
       "testSteps": [
-       "Download and drag the new file across once more.",
+       "Press Download. Drag the new file onto MICROBIT again.",
        "Press B. It shows 0.",
        "Press A three times. It shows 3.",
        "Press B. It is back to 0.",
@@ -166,10 +166,10 @@
      "steps": [
       "Make a second variable called highScore.",
       "Add 'on shake'. From Logic, put an 'if' block inside.",
-      "Set the if to score > highScore. > means bigger than.",
+      "Drag '0 < 0' into it. Make it say score > highScore.",
       "Inside the if, put 'set highScore to score'.",
       "In forever, after 'show number score', add 'pause (ms) 1000'.",
-      "Next: 'show string \"H\"', 'show number highScore', one more pause."
+      "Below it, add 'show string \"H\"', 'show number highScore', 'pause'."
      ],
      "testLead": "The proof:",
      "testSteps": [
@@ -182,8 +182,8 @@
      "doneLabel": "We built it! ⭐",
      "soloDoneLabel": "I built it! ⭐"
     },
-    "introSolo": "Build each rung on your own today.",
-    "help": "1. Watch the rung's film.\n2. Build what it showed in MakeCode.\n3. Do the Prove it steps on the micro:bit, then click It worked!\nThe micro:bit is the judge. Its display shows if your code works.\nToday's project is called scoreboard. Is yours called Untitled? Click Untitled at the bottom of MakeCode, then type scoreboard.\nOn rung 2, the simulator's display goes dark on purpose. The dark display is part of the test.\nStuck? Click Debug Hint (costs 2 XP). It points to the problem. It does not give you the fix.",
+    "introSolo": "This ladder has three jobs. Each job is called a rung. Watch the film for each rung. Then build it on your own.",
+    "help": "1. Watch the rung's film.\n2. Build what it showed in MakeCode.\n3. Do the Prove it steps on the micro:bit. Then click It worked!\nLook at the micro:bit. Its display shows if your code works.\nIs your project called Untitled? Click Untitled at the bottom of MakeCode. Then type scoreboard.\nOn rung 2, the simulator's display goes dark. That is meant to happen. It is part of the test.\nOn the stretch, find '0 < 0' in Logic. Click its < sign to change it to >. H stands for high score. 1000 ms is one second.\nStuck? Click Debug Hint. It costs 2 XP. It names the block you need. Find that block in MakeCode by its colour.",
     "film": {
      "src": "assets/video/l3/l3-tutorial.mp4",
      "chapters": [
@@ -252,7 +252,7 @@
    },
    "config": {
     "title": "Register your rig",
-    "intro": "Your rig is your scoreboard program. Save it to Drive before the Rally.",
+    "intro": "Your rig is your scoreboard program. Save it to your Google Drive. The Rally game comes next.",
     "kinds": [
      "hex"
     ],
@@ -270,13 +270,13 @@
      },
      {
       "icon": "🏁",
-      "title": "Drag it in",
-      "text": "Drag scoreboard.hex into DT Work."
+      "title": "Save it",
+      "text": "Drag scoreboard.hex from Downloads into DT Work."
      }
     ],
     "passText": "Saved and checked. Your scoreboard follows your login to any machine — and you're ready to compete. The Rally is next.",
     "failText": "Check the .hex went into DT Work, not the desktop. Then click Check my Drive again.",
-    "help": "1. Download the .hex file from MakeCode.\n2. In your Drive, open School, then open DT Work.\n3. Drag the file into DT Work.\n4. Click Check my Drive.\nYou did these same steps in Lesson 2.",
+    "help": "1. Download the .hex file from MakeCode.\n2. In your Drive, open School, then open DT Work.\n3. Drag the file into DT Work.\n4. Click Check my Drive.\nNot found? Check the file is inside DT Work.",
     "checkLabel": "Check my Drive",
     "demo": {
      "src": "assets/video/shared/save-to-drive.mp4",
@@ -338,12 +338,12 @@
    "config": {
     "kicker": "WHOLE-CLASS EVENT",
     "title": "The Reaction Rally",
-    "intro": "Take turns: one plays, one referees.",
+    "intro": "One plays. The other referees.",
     "rules": [
      "Player presses B. Referee checks it shows 0.",
      "Referee clicks Start the 5 seconds.",
-     "Player presses A until the timer stops.",
-     "Enter the exact number the micro:bit shows.",
+     "Player presses A fast until the five seconds end.",
+     "Enter the number the micro:bit or simulator shows.",
      "Two goes each. Then you both send your scores."
     ],
     "roundsLabel": [
@@ -353,9 +353,9 @@
     "maxScore": 45,
     "timerSay": "Referee: this is the player's screen. Start when ready.",
     "soloTimerSay": "You referee yourself. Start when ready.",
-    "lockedNote": "Enter both scores and tick the box.",
+    "lockedNote": "Set both your scores. Then tick the box.",
     "confirm": "We played it fair: both numbers match the micro:bit",
-    "soloIntro": "You play and referee today. Be honest.",
+    "soloIntro": "The Rally is a five-second race. How many times can you press A? You have no referee, so check your own score. Be honest.",
     "soloRules": [
      "Press B for 0, then click Start the 5 seconds.",
      "Press A fast until the timer stops.",
@@ -500,6 +500,12 @@
          "4"
         ]
        }
+      ],
+      "job": "Answer five questions about variables.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -557,6 +563,12 @@
          "`show number score`"
         ]
        }
+      ],
+      "job": "Answer five questions about keeping a score.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -614,6 +626,12 @@
          "set lives to 3"
         ]
        }
+      ],
+      "job": "Answer five questions about loops and events.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -671,6 +689,12 @@
          "A test is only allowed one press"
         ]
        }
+      ],
+      "job": "Answer five questions about scoreboards that go wrong.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      }
     ]
@@ -682,7 +706,7 @@
    "title": "Exit Check",
    "minutes": 2,
    "config": {
-    "intro": "They are marked. Your teacher sees your answers, so answer on your own.",
+    "intro": "These questions are marked. Your teacher sees your answers, so answer on your own.",
     "items": [
      {
       "id": "ex3-1",
@@ -793,7 +817,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send.",
+    "lockedNote": "Click one button in each row. Then click Send & finish.",
     "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson."
    }
   }

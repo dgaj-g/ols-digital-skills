@@ -40,7 +40,7 @@
     A.type = function (i, text, tip) { var n = ed.node(i.id), say = 'Type <b>' + text + '</b>' + (tip || ', or your own words.'); if (ed.edit === i.id || ed.edit && ed.edit.id === i.id) { if (norm(n.innerText) !== norm(text)) return { r: rc(n), tip: say, do: { k: 'type', text: text } }; return A.off(); }
       var s = spot(i); if (!s) return A.pick(i) || A.pos('To front', 'Then you can reach it.'); return { r: rc(n), tip: 'Double-click ' + A.nm(i) + '.', do: { k: 'dbl', x: s[0], y: s[1] } }; };
     /* finish typing: click the empty table beside the page */
-    A.off = function () { var s = q('.stage').getBoundingClientRect(), r = { x: s.left + 4, y: s.top + 4, w: 60, h: 30 }; return { r: r, tip: 'Finished typing? Click here.', do: { k: 'click', x: r.x + 14, y: r.y + 14 } }; };
+    A.off = function () { var s = q('.stage').getBoundingClientRect(), r = { x: s.left + 4, y: s.top + 4, w: 60, h: 30 }; return { r: r, tip: 'Finished typing? Click in this empty space.', do: { k: 'click', x: r.x + 14, y: r.y + 14 } }; };
     A.go = function (t) { var b = [].slice.call(host.querySelectorAll('.job .go')).filter(function (x) { return !x.classList.contains('two'); })[0]; if (ed.edit) return A.off(); return b ? press(b, t || (b.textContent.trim() && !b.classList.contains('q') ? 'Ready! Click <b>' + b.textContent + '</b>.' : 'Ready! Click this.')) : { r: rc(q('.job')), tip: 'That is everything. Watch what happens.', do: { k: 'wait' } }; };
     return A; }
   /* ---------- making words readable: try places, sizes and colours the way a designer would, and keep the first that works ---------- */

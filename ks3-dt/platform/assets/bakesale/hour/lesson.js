@@ -276,7 +276,7 @@
       return { chip: 1, job: no ? readOn(S.next).job : T.job, help: no ? R.help : T.help, state: 'd' + a.q.join('') + a.m + lost + '.' + a.n,
         stage: '<div class="bk-defs">' + say(T.rSay) + say(T.iSay) + '</div><div class="bk-desk"><div class="bk-slips' + (no ? '' : ' new') + '" id="bkSlips">' + card(T.sheetLab, c.was, 'bk-has') + card(T.slipLab, c.now, 'bk-new') + '</div><div class="bk-deskr">' +
           (a.m || lost || a.n ? '' : say(T.intro)) + (timed ? fuse(T, a) : '') + stamps + msg(m) + '<div class="bk-tally">' + lab(f(T.leftAt, { n: a.q.length }), 'bk-count') + (a.run > 1 ? lab(f(T.runAt, { n: a.run }), 'bk-run') : '') + '</div>' + boxes + (lost && !no ? say(T.rule, 'bk-rule') : '') + '</div></div>',
-        spot: no ? null : '#bkSlips', spotTag: S.tagChoose,
+        spot: no ? null : '#bkSlips', spotTag: S.tagSame,
         acts: {
           stamp: function (k) {
             a.at = a.q.shift(); a.pick = k; a.n++; a.t = 0; a.back = 0;
@@ -302,7 +302,7 @@
         }).join('') + '</div>';
         if (ok) return { chip: 2, job: R.job, help: R.help, state: 'k', stage: two(tabs, big(B.bigEnd, 'new') + say(B.sayEnd, 'new') + say(B.sayEnd2, 'new') + row(btn('next', S.next, 0, 1))), acts: nextOnly('merge'), auto: autoNext };
         var h = j.col ? hname(j.col) : '', m = j.v === 'one' ? say(B.one, 'new verdict no') + say(B.oneSay, 'new') : j.v === 'again' ? say(f(B.again, { h: h }), 'new verdict no') + say(B.againSay, 'new')
-          : say(f(B.rows, { h: h, t: B.things[j.tab] }), 'new verdict no') + say(f(B.rowsSay, { T: S.tables[j.tab], n: j.n }), 'new');
+          : say(f(B.rows, { h: h, t: B.things[j.tab] }), 'new verdict no') + say(f(B.rowsSay, { T: S.tables[j.tab], n: j.n, t: B.things[j.tab] }), 'new');
         if (a.bad >= 2) m += say(f(B.home, { h: hname(j.wrong[0]), t: S.tables[D.homes[j.wrong[0]]] }), 'new');
         return { chip: 2, job: B.jobFix, help: B.helpFix, state: 'x' + a.bad, stage: two(tabs, msg(m) + row(btn('change', B.change, 0, 1))), acts: { change: function () { a.built = 0; snd('tick'); } }, auto: function () { return ['[data-act="change"]']; } };
       }

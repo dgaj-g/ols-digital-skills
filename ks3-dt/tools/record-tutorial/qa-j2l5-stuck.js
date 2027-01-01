@@ -203,7 +203,7 @@ async function main() {
     await page.waitForFunction(() => { const u = document.querySelector('#panel .under.warn'); return u && u.textContent.trim(); }, null, { timeout: 15000 });
     await sleep(300);
     s = await ringCheck(page, 't2 wrong run', '#panel .under.warn', 'Read this');
-    must(has(s.steps, /Do what it says to fix your lines\./), 't2 wrong run: the card says to change what the line says');
+    must(has(s.steps, /It says what is wrong\./) && s.steps.length >= 2, 't2 wrong run: the card points at the line that says what is wrong, then still says how to do the task');
     await page.screenshot({ path: path.join(SHOTS, 't2-wrong.png') });
     must(!page.errs.length, 't2: no page errors ' + page.errs.join(' | '));
     await page.close();
@@ -357,7 +357,7 @@ async function main() {
     await page.screenshot({ path: path.join(SHOTS, 'w2-open.png') });
     await page.close();
   });
-  for (const [at, fi, word] of [['w3', 1, /walls of the fold on the map/], ['w4', 2, /walls of the field on the map/]]) {
+  for (const [at, fi, word] of [['w3', 1, /walls of the sheepfold on the map/], ['w4', 2, /walls of the field on the map/]]) {
     await run('walls ' + at, async () => {
       const page = await open(b, S1, 'at=' + at);
       must(await advance(page, "!!document.querySelector('#panel .slot textarea:not([readonly])') && document.querySelector('#tourtip').classList.contains('hide')", 40000), at + ': the field task shows');

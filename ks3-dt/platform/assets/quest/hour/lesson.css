@@ -51,6 +51,7 @@ main, body.short main { max-width:1360px; }
 .qq-me { background:var(--mebg); border-color:#9ED3A5; color:#11532A; } .qq-co { background:var(--cobg); border-color:#A9BDEB; color:#1F3A7A; }
 .qq-time { min-width:92px; text-align:center; } .qq-n { background:var(--panel2); }
 .qq-goal { background:#fff; } .qq-prize, .qq-won { background:#FFF0A8; border-color:#E2BC2B; }
+.qq-goal, .qq-prize, .qq-pen { white-space:normal; max-width:100%; box-sizing:border-box; border-radius:16px; line-height:1.25; }
 .qq-plus { background:var(--green); border-color:var(--green); color:#fff; font-size:17px; }
 .qq-streak { background:#FFF0A8; border-color:#E2BC2B; } .qq-sc { background:#fff; }
 .qq-askb { background:var(--sun); border-radius:6px; padding:2px 12px; font-weight:900; font-size:15px; white-space:nowrap; transform:rotate(-1deg); box-shadow:0 2px 0 #C29A12; }
@@ -253,3 +254,4 @@ p.say.qq-order.qq-kz { border-style:dashed; border-color:#d62828; background:#ff
 @keyframes qq-kz { 0% { transform:translateX(0) rotate(0); } 25% { transform:translateX(-3px) rotate(-0.6deg); } 75% { transform:translateX(3px) rotate(0.6deg); } 100% { transform:translateX(0) rotate(0); } }
 .qq-lab.qq-need { background:#d62828; color:#fff; border-color:var(--ink); font-weight:900; }
 .qq-lab.qq-pen { background:#fff; color:#b3261e; border-color:#b3261e; font-weight:900; }
+.qq-lab.qq-rule { white-space:normal; font-size:15px; line-height:1.25; border-radius:12px; padding:5px 10px; background:#FFF0A8; border-color:#E2BC2B; }

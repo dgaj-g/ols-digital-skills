@@ -65,7 +65,7 @@
       { kicker: 'Round 1 of 4 · Against {partner}', title: 'Ward round', lines: ['Six more computers are broken.', 'Each one tells you what is wrong, in its own words.', 'Click the part it needs.'], button: 'See the first computer' },
       { kicker: 'Round 2 of 4 · Against {partner}', title: 'Who is in charge?', lines: ['Bernadette has seven parts.', 'One program tells them all what to do.', 'It is called the operating system.'], button: 'First question' },
       { kicker: 'Round 3 of 4 · Against {partner}', title: "Inside Bernadette's head", lines: ['Watch Bernadette add 4 and 3.', 'Then you answer two questions and put four steps in order.'], button: 'Play the film', again: 'Watch it again', go: 'On to the questions' },
-      { kicker: 'Round 4 of 4 · Against {partner}', title: 'The real names', lines: ['The box of a new PC does not say "the thinking part".', 'The five questions use the real names of the parts.'], button: 'First question' }
+      { kicker: 'Round 4 of 4 · Against {partner}', title: 'The real names', lines: ['You know what each part does. Now match each job to the real name.', 'The letters in brackets are short names, like CPU.'], button: 'First question' }
     ],
     film: ['Bernadette wants to add 4 and 3.', 'Memory holds the instruction: add 4 and 3.', 'The processor reads the instruction from memory.', 'The processor does it. 4 + 3 = 7.', 'The answer, 7, goes back into memory.', 'Then the processor reads the next instruction. Then it reads the one after that.', 'Every computer works like this. It does these steps millions of times every second.'],
     filmBoard: { think: '4 + 3 = ?', mem: 'Memory', cpu: 'Processor', waiting: ['add 7 and 2', 'take 1 from 9', 'add 5 and 5'], current: 'add 4 and 3' },
@@ -131,7 +131,7 @@
       /* the operation (operation.html) */
       fallbackPC: "This PC cannot link to your partner's PC.",
       fallbackGo: 'Go and sit with {name}.',
-      doorInside: 'There are seven parts inside {him}. There is also one more thing in there that is not a part.', /* 'Each part does one job.' moved to help.door */
+      doorInside: 'There are seven parts inside {him}. Take each one out and find its job.', /* 'Each part does one job.' moved to help.door */
       fluffMe: 'That was fluff, not a part. Dust stops the fan from cooling the PC.',
       fluffThem: '{partner} cleaned out the fluff.',
       fluffTile: 'Cleaned',
@@ -142,7 +142,7 @@
       ownUnknown: 'This PC does not say how much memory it has.',
       /* V103 (29 Nov live walk): three read-only cards were a thin extra. She guesses each fact first. */
       ownCoresQ: "How many things can this PC's processor do at once?",
-      ownMemQ: 'How many gigabytes (GB) of memory does this PC have?',
+      ownMemQ: 'Memory is measured in gigabytes (GB). More GB holds more. How many does this PC have?',
       ownScreenQ: "How many dots wide is this PC's screen?",
       ownDots: 'Dots, made bigger',
       ownRight: 'Yes! Good guess.', ownWrong: 'Not this time.',
@@ -235,7 +235,7 @@
       leave: ['Press Leave the contest to go to the extra jobs.', 'Press Stay in the contest to keep playing.'],
       leaving: ['Wait. The extra jobs come next.'],
       /* the operation and the extra jobs */
-      door: ['Click a part to take it out.', 'Read what {me} says next.', 'Click the job that part did.'],
+      door: ['Read what {me} says. Press Next.', 'Press Begin the operation.', 'Then you take out one part at a time.'],
       opAway: ['Go and sit with {name}.', 'Press the button "We are together. Carry on".'],
       hub: ['Click a job to start it.', 'Do the jobs in any order.', 'Press Finish the lesson when your teacher says stop.'],
       find: ['Read the name of the part to find.', 'Click that part in the photo.'],
@@ -262,7 +262,7 @@
     'Windows is the operating system. It runs the whole PC. It starts your programs and lets each one use the parts.': 'Q8 why (contest.js): the source\'s four sentences (25 words) cannot sit beside the answer chips; cold readers r1 (27 Nov 2026), both readers failed it: "boss program" came without its real name, and "shares out the parts" was too vague to picture; cold readers r2 (27 Nov 2026), both readers failed it: "them" was unclear and "shares the PC\'s parts" too abstract (both); "boss program" read as a metaphor (reader a); the line now echoes the answer chip, runs the machine and starts your programs',
     'Press the button "We are together. Carry on".': 'the help names the fallback button by its words, never by colour (26 Nov); cold readers r1 (27 Nov 2026), both readers failed it: the button\'s own full stop split the line into two sentences, so its words now sit in quotes',
     '{partner}\'s PC has sent nothing for 30 seconds. Bernadette answers for {partner} until it does.': 'cold readers r1 (27 Nov 2026), both readers failed it: "the link" is a word she was never given; the line now says whose PC went quiet; cold readers r2 (27 Nov 2026), both readers failed it: "gone quiet" is an idiom, a PC does not talk, and "until that PC is back" left back from where open; 30 seconds is the engine\'s GONE_MS; trimmed from reader b\'s rewrite to fit the 25-word card',
-    'There are seven parts inside {him}. There is also one more thing in there that is not a part.': 'cold readers r1 (27 Nov 2026), both readers failed it: "Inside her are seven parts" turns the sentence round and had to be read twice; cold readers r2 (27 Nov 2026), both readers failed it: "One thing inside her is not a part" read as a riddle, and "inside her" came twice',
+    'There are seven parts inside {him}. Take each one out and find its job.': 'cold readers r1 (27 Nov 2026), both readers failed it: "Inside her are seven parts" turns the sentence round and had to be read twice; cold readers r2 (27 Nov 2026), both readers failed it: "One thing inside her is not a part" read as a riddle, and "inside her" came twice',
     '{p} is your partner, at another PC in this room.': 'cold readers r1 (27 Nov 2026), both readers failed it: "at the same table" read as a real table, but the partner sits at another PC in the room',
     '{p} and {q} are your partners, at other PCs in this room.': 'cold readers r1 (27 Nov 2026), both readers failed it: the team-of-three form of the line above, same fault',
     'Read what {me} says next.': 'cold readers r1 (27 Nov 2026), both readers failed it: "See what goes wrong" did not say where to look; the patient\'s words are the clue',
@@ -293,7 +293,7 @@
     'Go and sit with {name}.':'the operation\'s blocked link runs both surgeons on seat A\'s PC (as V1), so seat B is sent to A by her real name: the live V1 line "Go and sit with {p}." with its second sentence dropped',
     /* V103 (29 Nov 2026 live walk): the own-PC job became a guessing job; these lines had no entry, so STRINGS failed on main */
     "How many things can this PC's processor do at once?": 'V103 (29 Nov 2026 live walk): she guesses each fact before she sees it; the question form of fixes.ownCores',
-    'How many gigabytes (GB) of memory does this PC have?': 'V103 (29 Nov 2026 live walk): she guesses each fact before she sees it; the question form of fixes.ownMem',
+    'Memory is measured in gigabytes (GB). More GB holds more. How many does this PC have?': 'V103 (29 Nov 2026 live walk): she guesses each fact before she sees it; the question form of fixes.ownMem',
     "How many dots wide is this PC's screen?": 'V103 (29 Nov 2026 live walk): she guesses each fact before she sees it; the question form of fixes.ownScreen',
     'Click your guess. Then see the real answer.': 'V103 (29 Nov 2026 live walk): the guess card\'s job line names the click, then what comes after it',
     'Guess three facts about the PC you are sitting at. Then see the real answers.': 'V103 (29 Nov 2026 live walk): the own-PC job is now a guessing job, so its line on the list of jobs says so',

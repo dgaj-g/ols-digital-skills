@@ -425,17 +425,18 @@
     if (st.welcome) return g(SJ.welcome, { steps: SH.next, sel: '[data-act="carry"]', tag: C.tagPress });
     if (st.review) return g(SJ.review, { steps: SH.next, sel: '[data-act="unreview"]', tag: C.tagPress });
     if (id === 'donow') { if (!DN[st.donow.n]) return g(SJ.donowEnd); return st.donow.picked == null ? g(SJ.choose, { steps: SH.choose, sel: '.opts', tag: C.tagChoose }) : g(SJ.picked, { steps: SH.next, sel: '[data-act="dn-next"]', tag: C.tagPress }); }
-    if (id === 'opening') return g(SJ.opening);
+    function gA(job, k) { return g(job, { steps: SH.at[k] || SH.next, sel: nx.sel, tag: nx.tag }); }
+    if (id === 'opening') return gA(SJ.opening, 'opening');
     if (id === 'story') return g(SJ.story, { steps: SH.story, sel: st.filmShown < 3 ? '[data-act="readall"]' : '[data-act="next"]', tag: C.tagPress });
-    if (id === 'facts') return g(SJ.facts);
+    if (id === 'facts') return gA(SJ.facts, 'facts');
     if (id === 'tour') return g(SJ.tour, { steps: SH.tour, sel: '[data-act="tour"]', tag: C.tagPress });
-    if (/-title$/.test(id)) return g(SJ.title);
-    if (/-show$/.test(id)) { var kw = { c2: 'AND', c3: 'BETWEEN', c4: 'OR', c5: 'NOT' }[sc.ch]; return g(kw ? jf('show', { kw: kw }) : SJ.show1); }
+    if (/-title$/.test(id)) return gA(SJ.title, 'title');
+    if (/-show$/.test(id)) { var kw = { c2: 'AND', c3: 'BETWEEN', c4: 'OR', c5: 'NOT' }[sc.ch]; return gA(kw ? jf('show', { kw: kw }) : SJ.show1, 'show'); }
     if (sc.task) return askGuide(id === 'c6-ask1' ? 'c6a' : id === 'c6-ask2' ? 'c6b' : sc.ch, false, sc.rule);
     if (sc.wantStamp) return st.ok ? g(SJ.stampOk, { steps: SH.ok, sel: '[data-act="next"]', tag: C.tagPress }) : stampGuide(SJ.stamp);
     if (sc.right) return st.predicted ? g(SJ.picked) : g(/-compare$/.test(id) ? SJ.compare : SJ.predict, { steps: SH.predict, sel: '.opts', tag: C.tagChoose });
-    if (id === 'c1-stampshow') return g(SJ.stampshow);
-    if (id === 'c6-ring') return g(SJ.ring); if (id === 'c6-printed') return g(SJ.printed); if (id === 'c6-letter') return g(SJ.letter);
+    if (id === 'c1-stampshow') return gA(SJ.stampshow, 'stampshow');
+    if (id === 'c6-ring') return gA(SJ.ring, 'callin'); if (id === 'c6-printed') return g(SJ.printed); if (id === 'c6-letter') return gA(SJ.letter, 'letter');
     if (id === 'front') { var nm = (document.getElementById('fname') || {}).value; return nm && nm.trim() ? g(SJ.front, { steps: SH.front, sel: '[data-act="next"]', tag: C.tagPress }) : g(SJ.front, { steps: SH.front, sel: '#fname', tag: C.tagType }); }
     if (id === 'badges') return g(SJ.badges); if (id === 'recap') return g(SJ.recap);
     if (id === 'exit') { if (!S.close.exit[st.exit.n]) return g(SJ.picked); return st.exit.picked == null ? g(SJ.choose, { steps: SH.choose, sel: '.opts', tag: C.tagChoose }) : g(SJ.picked, { steps: SH.next, sel: '[data-act="x-next"]', tag: C.tagPress }); }

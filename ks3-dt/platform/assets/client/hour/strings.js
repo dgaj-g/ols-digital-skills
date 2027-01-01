@@ -50,8 +50,8 @@
 
     hook: {
       kick: 'Grab three',
-      say: 'The chess club wants an app. You are making it. Glint Studio is your rival. Grab three ideas before Glint does.',
-      goal: "Win: your app helps more members than Glint's", rival: 'Glint grabs three too.',
+      say: "You make the chess club's app. Glint Studio is your rival. Grab three ideas.",
+      goal: "Win: your app helps more members than Glint's", rival: 'Glint grabs three.',
       got: 'Grabbed: {n} of {of}', gerry: 'Gerry, the club chair', gerrySays: '“Nearly half our members have no smartphone.”',
       note: { logo: 'A spinning logo!', hoodie: 'A hoodie shop!', dark: 'Dark mode!', gallery: 'A photo gallery!', chat: 'A chat room!',
         nightApp: 'Which night is it on?', nightTxt: 'Text me the night.', table: 'Where are we in the league?', awayTxt: 'Text me if the away match is off.', awayApp: 'Is the away match on?', subs: 'Have I paid my subs?' },

@@ -1,7 +1,7 @@
 /* one hint for any property: h={e,p,to|hex|w,t} */
 const TG={sign:'#site h1',room:'.room',door:'#site .dr button'},NAMED={sign:'the sign',sky:'the sky',room:'a room',hotel:'the walls',door:'the door'};
 function HW(h){if(SEL!==h.e){const t=`${h.t} Click ${NAMED[h.e]}.`;return h.e==='sky'?HP.sky(t):h.e==='hotel'?HP.edge('#site .body',t):HP.hit(TG[h.e],t)}
- if(h.f)return HP.hit('.fts button:not(.on)',h.t);if(h.w)return HP.type(`#panel .w[data-p="text"] .tx`,h.w,h.t2||`Try <b>${h.w}</b>, or your own words.`);if(h.to!==undefined)return HP.num(h.p,h.to,h.t);
+ if(h.f)return HP.hit('.fts button:not(.on)',h.t);if(h.w)return HP.type(`#panel .w[data-p="text"] .tx`,h.w,h.t2||(h.e!=='door'?`Try <b>${h.w}</b>, or your own words.`:h.w==='Come in'?'Type <b>Come in</b>.':`Type an action. Try <b>${h.w}</b>, or your own.`));if(h.to!==undefined)return HP.num(h.p,h.to,h.t);
  const W=`#panel .w[data-p="${h.p}"] `,a=to(h.hex),b=to(ST[h.e][h.p]),d=Math.abs(a.h-b.h);if(a.s>.12&&b.s>.06&&b.v>.2&&Math.min(d,360-d)>11)return HP.hue(a.h/360,h.t+' Slide along the rainbow.',W);return HP.sv(a.s,1-a.v,h.t,W)}
 const near=(h,a,b)=>a<b?h>=a&&h<b:h>=a||h<b,hue=e=>to(ST[e].background).h,sat=e=>to(ST[e].background).s;
 /* part 8 */

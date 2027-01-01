@@ -216,7 +216,7 @@
     function enabled() { if (Q.tour === '0' || (AT && !H)) return false; if (Q.tour === '1') return true; try { return !localStorage.getItem(KEY); } catch (e) { return true; } }
     function build() {
       steps = []; var o = S.others;
-      U.tour.forEach(function (t) {
+      (S.stage === 'op' && S.my.out ? (S.my.out === 'board' ? U.tourBoard : U.tourCards) : U.tour).forEach(function (t) {
         if (t.pair && !o.length) return;
         var html = t.at === 'team' ? teamHTML() : t.at === 'strip' ? bold(E.fmt(o.length === 1 ? U.tourStrip : U.tourStrip3, { p: L.callsigns[o[0]], q: L.callsigns[o[1]] })) : E.fmt(t.say);
         steps.push({ at: t.at, html: html });
@@ -317,6 +317,8 @@
       /* V101 (fault u): in a short window the page scrolls; it is brought to the whole set of job cards */
       setTimeout(function () { bringIn($('cards')); }, 60);
     }
+    /* 31 Dec 2026 clarity: her words are the clue, and the cards cover her face: the last thing she said about this part is kept beside the cards */
+    if (showCards) { var hd = ''; for (var hi = S.said.length - 1; hi >= 0 && !hd; hi--) { var he = S.said[hi]; if (/^(pulled|pulled2|refuse|no)$/.test(he.tag)) hd = he.text; else if (he.tag === 'quiet') hd = E.fmt(U.quiet); } if (last.heard !== hd) { last.heard = hd; $('cardsay').innerHTML = '<b></b><span></span>'; $('cardsay').firstChild.textContent = hd === E.fmt(U.quiet) ? '' : E.fmt(U.heard) + ' '; $('cardsay').lastChild.textContent = hd; } }
     if (!showCards) cardsFor = null;
     /* bar */
     var barText = H && S.stage === 'done' ? C.job.intro.replace('{btn}', $('nextbtn').textContent) : pr.text;

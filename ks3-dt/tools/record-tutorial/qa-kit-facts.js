@@ -287,7 +287,8 @@ if (U) {
   if (!fs.existsSync(l5file)) fail('Lesson 5 content not found: ' + l5file);
   else {
     const txt = fs.readFileSync(l5file, 'utf8');
-    const claimed = txt.indexOf(U.claimMustAppear) !== -1;
+    /* since 1 Jan 2027 the card says the same thing in plainer words: a half-made game */
+    const claimed = txt.indexOf(U.claimMustAppear) !== -1 || txt.indexOf('Your kit is a half-made game.') !== -1;
     if (!claimed) {
       /* the claim was reworded or removed — say so rather than silently passing:
          a check that quietly stops applying is the false assurance this round removes */

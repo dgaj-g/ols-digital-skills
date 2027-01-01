@@ -7,7 +7,7 @@ function cards9(){var l=S.stories||MODEL9;l.forEach(function(s,i){var c=CARD9[s.
  pp([-62,114,62,114,62,138,-62,138],c[1]?'#2b8a3e':'#c2410c',2);tx(c[1]?'ON THE BOX':'NEXT TIME',0,132,15,'#fff');x.restore();});}
 async function stories9(){var l=S.stories||MODEL9;var late=l.some(function(s){return s.want==='subs';});
  cast({box:1,girl:{},who:[['G',470,{happy:1}],[6,320,{board:1}]],over:cards9});
- job(S.mine9?'These are your three user stories from last lesson.':'These are three user stories from the members.',late?'There was only time for three signs. One story waits.':'Each one is a sign on your box.');await row([{t:'Got it',v:1,g:1}]);}
+ job(S.mine9?'These are your three user stories from last lesson.':'These are three user stories from the members.',late?'A user story says what one person needs. One of yours has to wait until next time.':'A user story says what one person needs. Each one is a sign on your box.');await row([{t:'Got it',v:1,g:1}]);}
 /* QUARTER TO EIGHT, a story beat that opens the corridor: she makes a poster with Kit, the place changes, and only her design can be changed. */
 var W9=[['Orla',2],['Con',1],['Marta',4],['Tariq',8],['Joan',9],['Nuala',7]];
 async function poster9(){S.clk=105;S.fx=[];$('job').style.maxWidth='';

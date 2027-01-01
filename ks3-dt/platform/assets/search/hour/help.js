@@ -58,9 +58,9 @@
     if (ta) {                                                  /* a task */
       if (nxOn) return st('done', H.done, [nx], H.tagPress, { next: nxt });
       if ($('.boxwrap.locked', panel)) return st('watch', H.watch);
-      var und = $('.under.warn', panel);
-      if (und && und.textContent.trim()) return st('warn', H.warn, [und], H.tagRead);
       var at = window.__hour ? window.__hour.at : '', steps = H.task[at === 't7' ? 't6' : at] || H.taskAny;
+      var und = $('.under.warn', panel);
+      if (und && und.textContent.trim()) return st('warn', H.warn.concat(steps.slice(-2)), [und], H.tagRead); /* 31 Dec: after a wrong run, still say how to do the task */
       var cEl = $('.card', panel), want = cEl ? all('.ln', cEl).length : 0;
       var have = ta.value.split('\n').filter(function (l) { return l.trim(); }).length;
       var same = /^h\d/.test(at) && cEl && ta.value.replace(/\s+$/, '') === cardText(cEl);

@@ -11,7 +11,7 @@
     helpStuck: 'Still stuck? Ask the person beside you. Then put your hand up.',
     endBtn: 'Go to the end questions', endDone: 'See your result',
     next: 'Next', start: 'Start', nextJob: 'Read the line under the lock. Then click Next.',
-    words: { minsLeft: 'Minutes of the lesson left: {m}', pause: 'Pause', paused: 'The lesson is paused. The clock has stopped.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you did is still here.' },
+    words: { sayLeft: 'Letters left: {n}', minsLeft: 'Minutes of the lesson left: {m}', pause: 'Pause', paused: 'The lesson is paused. The clock has stopped.', carryOn: 'Carry on', welcome: 'Welcome back. Everything you did is still here.' },
     aria: 'Switch {i}, {s}', on: 'on', off: 'off',
     doorsAria: 'Four doors. {n} of them are open.',
     nums: ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'],
@@ -40,8 +40,8 @@
     },
 
     find: {
-      job: 'Find every pattern these {w} switches can make.',
-      say2: 'This lock opens when you have made every pattern.', say3: 'You said how many patterns three switches make. Now find them all.',
+      job: 'Make every pattern you can with these {w} switches.',
+      say2: 'A pattern is which lamps are on and which are off. Make them all to open the lock.', say3: 'You said how many patterns three switches make. Now find them all.',
       count: 'Patterns found: {n} of {of}',
       help: ['Click a switch. Its lamp goes on or off.', 'Make a pattern that is not in your list.', 'The faint lamps show one you have not made.'],
       done: 'All {of} patterns found. The lock opens.',
@@ -54,12 +54,12 @@
     },
     make: {
       job: 'Make the lamps add up to {n}. Then try the lock.',
-      saySeen: 'This lock opens at one number.', sayBlind: 'This lock does not show the total. Add the lamps up yourself.', sayBare: 'These lamps have no numbers on them.',
+      saySeen: 'This lock opens at one number.', sayBlind: 'This lock does not show the total. Add the lamps up yourself.', sayBare: 'These lamps have no numbers on them.', sayBareShown: 'Now the lamps show their numbers.',
       sayByte: 'Eight lamps this time. This lock does not show the total.', sayShown: 'Now the lock shows the total.',
       ok: 'The lock opens. {sum} make {n}.', no: 'The lock stays shut. Your lamps add up to {t}. It needs {n}.',
       helpSeen: ['Click switches to turn lamps on.', 'Watch the total until it says {n}.', 'Click Try the lock.'],
-      helpBlind: ['Start with the biggest lamp that fits in {n}.', 'Add smaller lamps until you reach {n}.', 'Your lamps add up to {t} now.'],
-      helpBare: ['The lamps are worth 16, 8, 4, 2 and 1.', 'Start with the biggest lamp that fits in {n}.', 'Your lamps add up to {t} now.'],
+      helpBlind: ['Start with the biggest lamp that fits in {n}.', 'Add smaller lamps until you reach {n}.', 'Now you have {t}. At {n}, click Try the lock.'],
+      helpBare: ['The lamps are worth 16, 8, 4, 2 and 1.', 'Start with the biggest lamp that fits in {n}.', 'Now you have {t}. At {n}, click Try the lock.'],
       helpDone: ['Read the line under the lock.', 'Click Next.']
     },
     read: {
@@ -74,7 +74,7 @@
       help: ['Add up the lamps in one group.', 'Find that number in the alphabet below.', 'Type its letter in the box under the lamps.'], helpDone: ['Read the line under the lock.', 'Click Next.']
     },
     spell: {
-      job: 'Make the lamps spell {w}. Then try the lock.', say: 'Now you set the lamps. Each letter has its own five.',
+      job: 'Make the lamps spell {w}. Then try the lock.', say: 'Now you set the lamps. Each letter has its own five lamps.',
       ok: 'The lock opens. Your lamps spell {w}.', no: 'Not yet. The letters with a cross are wrong.', hint: '{c} is number {n}. Make its lamps add up to {n}.',
       help: ['Find the letter\'s number in the alphabet below.', 'Turn on lamps that add up to that number.', 'Do this for every letter. Then try the lock.'], helpDone: ['Read the line under the lock.', 'Click Next.']
     },
@@ -141,7 +141,7 @@
     set: {
       job0: 'Choose a word. Do not let the person beside you see.', say0: 'Your word will show as lamps only.', solo: 'Nobody is beside me',
       help0: ['Click one word.', 'Or click Nobody is beside me.'],
-      job1: 'Ask the person beside you to work out your word.', job1solo: 'Work out the secret word. Then try the lock.', say1: 'Five lamps make one letter. They type the letters in the boxes.', say1solo: 'Five lamps make one letter. A is 1, B is 2.',
+      job1: 'Now let the person beside you work out your word.', job1solo: 'Work out the secret word. Then try the lock.', say1: 'Five lamps make one letter. They type the letters in the boxes.', say1solo: 'Five lamps make one letter. A is 1, B is 2.',
       ok: 'Cracked! The word was {w}.', no: 'Not yet. The letters with a cross are wrong.', tell: 'Show the word', told: 'The word was {w}.', again: 'Set another word', jobDone: 'Set another word or go back to the list.',
       help1: ['Add up the lamps in one group.', 'Find that number in the alphabet below.', 'Type its letter in the box under the lamps.'], helpDone: ['Click Set another word to go again.', 'Or click Back to the list.']
     },
@@ -152,8 +152,8 @@
       job2: 'Read your score. Then go again or go back.', end: 'You opened {n} locks in 60 seconds.', best: 'Your best is {n} locks.', again: 'Go again', help2: ['Click Go again to beat your score.', 'Or click Back to the list.']
     },
     pic: {
-      job: 'Set each row of lamps to the number beside it.', say: 'Each row is one byte. A row locks when it is right.',
-      help: ['Read the number beside a row.', 'Turn on lamps in that row to make it.', 'The numbers along the top show each lamp\'s worth.'],
+      job: 'Click squares to make each row add up to its number.', say: 'Each row is one byte. A right row stays fixed.',
+      help: ['Read the number beside a row.', 'The numbers along the top show each square\'s worth.', 'Click squares until the row adds up to its number.'],
       jobDone: 'Look at your picture. Then try another or go back.', done: 'It is a {name}! Eight bytes made this picture.', names: { heart: 'heart', face: 'face', house: 'house' },
       again: 'Try another picture', helpDone: ['Click Try another picture.', 'Or click Back to the list.']
     },
@@ -162,12 +162,12 @@
       count: 'Colour {i} of 5', target: 'Match this', yours: 'Your colour', red: 'Red', green: 'Green', blue: 'Blue',
       ok: 'Matched!', nextC: 'Next colour', jobOk: 'Read this. Then click Next colour.',
       help: ['Click the switches. Watch your colour change.', 'More red lamps on means more red.', 'Make it the same as the colour on the left.'],
-      jobDone: 'Read this. Then play again or go back.', done: 'Six bits make 64 colours. Your screen uses 24 bits for every dot.', again: 'Play again', helpDone: ['Click Play again.', 'Or click Back to the list.'], helpOk: ['Click Next colour.']
+      jobDone: 'Read this. Then play again or go back.', done: 'Six bits make 64 colours. Your screen is made of tiny dots. Each dot uses 24 bits for its colour.', again: 'Play again', helpDone: ['Click Play again.', 'Or click Back to the list.'], helpOk: ['Click Next colour.']
     },
     big: {
       job: 'Click the row of lamps that makes the bigger number.', count: 'Round {i} of 10',
       right: 'Right. {a} is bigger than {b}.', wrong: 'No. {a} is bigger than {b}.', nextR: 'Next round', seeScore: 'See my score', jobNext: 'Read the line under the lamps. Then click {b}.', helpNext: ['Read the line under the lamps.', 'Click {b}.'],
-      help: ['Find the lamp furthest to the left in each row.', 'A lamp further left is worth more.', 'Click the row you think is bigger.'],
+      help: ['Find the first lamp that is on in each row.', 'The one further left wins.', 'Both the same? Look at the next lit lamp.'],
       jobDone: 'Read your score. Then play again or go back.', end: 'You got {n} of 10 right.', best: 'Your best is {n} of 10.', again: 'Play again', helpDone: ['Click Play again to beat your score.', 'Or click Back to the list.']
     },
     name: {

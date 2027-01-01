@@ -144,14 +144,14 @@ const check = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) 
     return h ? h.textContent.replace(/\s+/g, ' ') : '';
   });
   check(/Not this time|Correct/i.test(fb), 'a tap gets an immediate verdict on screen');
-  check(/checked right on your own computer/i.test(fb), 'and the explanation lands with the verdict, as a warm-up should');
+  check(/you see straight away if you were right, and why/i.test(fb), 'and the explanation lands with the verdict, as a warm-up should');
   /* 24 Dec 2026: the trims moved the warning from the intro to the job line and the help, both on the same screen */
   const examCfg = lesson.chunks.find(c => c.id === 'b4-exam').config;
   const examIntro = [examCfg.intro, examCfg.job, examCfg.help].join(' ');
   /* RE-PINNED 31 Jul 2026: same guarantee, new words. Damien cut "that silence is
      on purpose, and it is not the website being broken" as unclear; the intro now
      tells her what she WILL see instead, which is the stronger warning. */
-  check(/nobody is told right or wrong/i.test(examCfg.job) && /Answer saved/i.test(examIntro),
+  check(/nobody is told right or wrong|you will not be told which are right/i.test(examCfg.job) && /Answer saved/i.test(examIntro),
     'the Exam pre-warns about its own silence on its first screen - before the first unmarked answer, never after');
   check(/sixteen quick questions show what you already know/i.test(examCfg.intro) && /not a test/i.test(examCfg.intro),
     'and it opens by saying what the badge IS, not with a cold count of questions');
