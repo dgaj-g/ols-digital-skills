@@ -587,6 +587,22 @@ const OPENING_PINS = {
     'night': { must: [/You are the Reader. Press RUN/i, /The whole night/i], says: 'the last program before RUN' },
     'extras': { must: [/Each program has one fault/i, /Cliff light/i], says: 'the list of extra programs' },
     'bay': { must: [/You are the Reader. Press RUN/i], says: 'the picture of the bay beside the code' }
+  },
+  'j3-06': {
+    'message': { must: [/went home sick/i, /Stamp PRINT/i], says: 'the message from Dee that gives the job' },
+    'table': { must: [/60 of 60/i, /phone_hours/i], says: 'the table of people on the tour' },
+    'rule': { must: [/18 of 60/i, /Your job now/i], says: 'Dee showing the rule age < 20' },
+    'stamped': { must: [/1 · The question You are here|The question/i, /Your job now/i], says: 'how Dee stamps one headline' },
+    'stamps': { must: [/The question/i, /Your job now/i], says: 'the PRINT and SPIKE buttons' },
+    'desk': { must: [/write a rule, then press Enter/i, /60 of 60/i], says: 'the desk with an empty rule box' },
+    'help': { must: [/cafe_visits|phone_hours/i], says: 'the help open over the desk' },
+    'hints': { must: [/write a rule, then press Enter/i], says: 'the first hint open' },
+    'and': { must: [/3 of 60/i, /watch Dee use AND/i], says: 'Dee showing AND' },
+    'between': { must: [/watch Dee use BETWEEN/i], says: 'Dee showing BETWEEN' },
+    'or': { must: [/watch Dee use OR/i], says: 'Dee showing OR' },
+    'not': { must: [/watch Dee use NOT/i], says: 'Dee showing NOT' },
+    'clock': { must: [/three minutes/i, /Start the clock/i], says: 'the screen before the clock starts' },
+    'late': { must: [/choose an extra job/i], says: 'the late shift menu' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];
