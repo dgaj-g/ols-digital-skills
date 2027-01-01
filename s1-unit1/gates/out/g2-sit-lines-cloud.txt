@@ -1,0 +1,44 @@
+SIT PASS started · s1u1-7542ecacd1-42ae7a08
+SIT PASS fresh record · round 1
+SIT PASS home line · Round 1 · not started
+SIT PASS topic cloud is Cloud computing · cloud
+SIT PASS stage 1 button · Start
+SIT PASS stage 1 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 2 button · Start
+SIT PASS reload shows Carry on · Carry on
+SIT PASS reload lands on question 6 · Stage 2 of 5 · Advantages for an organisation · Question 6 of 8
+SIT PASS stage 2 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 3 button · Start
+SIT PASS stage 3 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 4 button · Start
+SIT PASS stage 4 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS stage 5 button · Start
+SIT PASS stage 5 card · stagecard
+SIT PASS stage card needs a rating
+SIT PASS the warning goes once a rating is picked
+SIT PASS 41 questions answered · 41
+SIT PASS summary total · You scored 36 of 105 marks (34%)
+SIT PASS summary flagged · 5 of 5
+SIT PASS flagged rows name the question · Which of the following best describes cloud computing? | List two advantages to a company of using cloud computing. | Choose the disadvantage of cloud computing that each example shows. | Orla is streaming a game, but her broadband is very slow. Explain the problem this causes. | Match each use of the cloud to the change it has made. (Not all changes will be used.)
+TOTAL 36 of 105
+SIT PASS all marked questions restore · 41 seen
+SIT PASS look back ends with Back to the topic · every button right
+SIT PASS home line done · Round 1 · done · 36 of 105 marks
+SIT PASS repeat mark keeps the first · repeat true · 1 vs 1
+SIT PASS teacher opens round 2 · 2
+SIT PASS round 1 kept · 36 vs 36
+SIT PASS round 2 current
+SIT PASS home line round 2 · Round 2 open · not started
+SIT PASS round 2 new order
+SIT PASS no page errors
+MARKS CC1-01:1,CC1-02:0,CC1-03:0,CC1-N1:0,CC1-N2:2,CC1-N3:2,CC1-N4:1,CC1-N5:0,CC1-N6:1,CC2-01:1,CC2-02:1,CC2-03:0,CC2-N1:0,CC2-N2:1,CC2-N3:1,CC2-N4:0,CC2-N5:0,CC3-01:1,CC3-02:0,CC3-N1:0,CC3-N2:1,CC3-N3:2,CC3-N4:0,CC3-N5:4,CC3-N6:3,CC4-01:2,CC4-02:1,CC4-03:1,CC4-N1:0,CC4-N2:0,CC4-N3:0,CC4-N4:4,CC4-N5:0,CC5-N1:0,CC5-N2:1,CC5-N3:1,CC5-N4:2,CC5-N5:0,CC5-N6:0,CC5-N7:0,CC5-N8:2
+MARKS# 4902f04c · 41 questions · flags 5
+SIT RESULT PASS
