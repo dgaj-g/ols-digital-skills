@@ -26,31 +26,235 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Query Quest",
-     "sub": "You ask a database questions and get back exactly the answers you need.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. The lesson opens with a race against Cormac, a made-up rival. Pupils click tickets by hand for twelve seconds. Then come five warm-up questions from earlier lessons. The screen marks the answers. Take the register while the class works.\n\nSAY: log in, open the class link and follow your screen."
+     "sub": "How to ask a big list a question, and get the answer in one click",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about seven minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today is about asking a computer a question about a very long list. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: asking a database a question",
-     "bullets": [
-      "A database can hold thousands of records.",
-      "Nobody can read them one by one.",
-      "A question you ask a database is called a query."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "label": 330,
+       "rows": [
+        [
+         "What is a database?",
+         "It is a **big list** that a computer can search. A school library has one. It lists every book."
+        ],
+        [
+         "What is a query?",
+         "It is a **question** that you ask the database. The computer shows everything that fits."
+        ],
+        [
+         "What does one look like?",
+         "It is short, and it has no spare words. **Author = Dahl** finds every book by Dahl."
+        ],
+        [
+         "Why learn this?",
+         "Shops, hospitals and games all use queries. Nobody has time to read a list of a million things."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has raced Cormac by hand.\n\nSAY: you have just searched by hand, and one query did it in a click.\n\nTHEN: read the three lines aloud. Do not explain more now, because the games teach the rest."
+     "notes": "SAY: read each question aloud. Ask for a guess before you read the answer.\n\nASK: when did you last search a long list on a website or an app? Look for answers like a shop, a film list or a music app. Each time, the website ran a query for you.\n\nTHEN SAY: the key word today is query. A query is a question that you ask a database."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Race Cormac by hand, then five warm-up questions.",
-      "Four games on the festival field.",
-      "Then choose from twelve more games.",
-      "Last, five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: a music festival called Lumen",
+     "sub": "Your database today is a list of 80 festival tickets.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "Aoife",
+         "She looks after the tickets at the festival. **You are her helper.** She tells you which tickets to find."
+        ],
+        [
+         "Cormac",
+         "He is your **rival**. He wants to find the tickets before you do."
+        ],
+        [
+         "Ivy Rain",
+         "She is the singer tonight. She will light a big lantern with **one ticket holder**."
+        ],
+        [
+         "The mystery",
+         "Who lights the lantern with Ivy Rain? At the end, your queries will help you to find out."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: tonight someone lights the Lumen lantern with Ivy Rain. Your queries find out who. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: read the four rows aloud. You help Aoife. You race against Cormac. Ivy Rain is the singer.\n\nASK: who are you helping, and who are you racing? The answers are Aoife and Cormac.\n\nSAY: a yellow sign on the screen asks \"Who lights the lantern tonight?\". You find out in the last game.\n\nDo not say who it is, even if you have seen the end of the lesson."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "How to read a ticket",
+     "sub": "The tickets on the screen are small, so here are three of them close up.",
+     "show": [
+      {
+       "beside": "open-ticket",
+       "share": 0.56,
+       "with": [
+        [
+         "The day is at the top",
+         "**Fri**, **Sat** or **Sun**. It is the day that the ticket is for."
+        ],
+        [
+         "The age is in the middle",
+         "It is the age of the person. It goes from 10 to 17."
+        ],
+        [
+         "The act is at the bottom",
+         "**IR** is Ivy Rain. **TL** is The Larks. **DJ** is DJ Moss."
+        ],
+        [
+         "A green triangle",
+         "It is a tent. This person is **camping**. No triangle means not camping."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: you will see 80 of these today. Every ticket has the same four facts: day, age, act and camping. An act is somebody who plays music at the festival.\n\nASK: look at the first ticket. Who can read all four facts? The answer is Saturday, 14 years old, DJ Moss, and camping.\n\nASK: look at the blue ticket. What does TL mean? The answer is The Larks.\n\nSAY: a ticket turns blue when Cormac has found it."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "First: find the tickets by hand",
+     "sub": "You race Cormac for 12 seconds. This is how people search with no query.",
+     "show": [
+      {
+       "beside": "open-hook",
+       "share": 0.6,
+       "with": [
+        [
+         "Read which day to find",
+         "The line at the top of your screen tells you."
+        ],
+        [
+         "Click every ticket for that day",
+         "Each one that you click is yours."
+        ],
+        [
+         "You and Cormac",
+         "The numbers show how many each of you has found."
+        ],
+        [
+         "You may not find them all",
+         "That is fine. You are about to see a faster way."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: this is the first thing you will do. Click Start. Then click every ticket for the day it tells you.\n\nASK: is 12 seconds enough to check 80 tickets? Most people say no.\n\nSAY: that is the point of the race. After it, you will see one query do the same job in one click."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "show": [
+      {
+       "beside": "open-screen",
+       "share": 0.6,
+       "with": [
+        [
+         "Pause",
+         "This stops everything, also the clock. Click **Carry on** to go back.",
+         "pause"
+        ],
+        [
+         "Stuck? Show me",
+         "This button tells you how to do the job you are on.",
+         "help"
+        ],
+        [
+         "Your job now",
+         "Read this line first on every screen. It changes, so keep reading it."
+        ],
+        [
+         "The row of names",
+         "These are the parts of the lesson. The **red** one is the part you are on."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: every screen has these four things. Point to each thing first. Then read its box aloud.\n\nASK: what should you read first on every screen? The answer is the line that starts with \"Your job now\".\n\nSAY: some games have a clock. Pause stops that clock too."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 280,
+       "rows": [
+        [
+         "1. Start",
+         "Race Cormac. Then answer five questions."
+        ],
+        [
+         "2. Megaphone",
+         "Aoife shouts an order. You build the query for it."
+        ],
+        [
+         "3. Stay dry",
+         "Change your ticket so the water misses you."
+        ],
+        [
+         "4. Fill the tent",
+         "Choose signs that let people into your tent."
+        ],
+        [
+         "5. Light the lantern",
+         "Find the one ticket that Ivy Rain has picked."
+        ],
+        [
+         "6. More to try",
+         "Choose from twelve more games."
+        ],
+        [
+         "7. End questions",
+         "Answer five questions about what you learned."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read the seven steps aloud. You can win a Shush card in steps 2, 3 and 4. You use the cards in step 5. A Shush card makes Cormac miss a go.\n\nTHEN SAY: you work at your own speed. I will stop you for a few minutes at each part, to show you what is coming."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 330,
+       "rows": [
+        [
+         "You do not know what to do.",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "You made a mistake in a query.",
+         "Click **Undo** to take off the last part. Click **Clear** to start again."
+        ],
+        [
+         "You forget what IR or TL means.",
+         "Look back at a ticket. **IR** is Ivy Rain. **TL** is The Larks."
+        ],
+        [
+         "You lost a game to Cormac.",
+         "Click **Play again**, or go on. You can still finish the lesson."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Click **Pause** at the top right. Click **Carry on** to go back."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,53 +263,276 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Megaphone · AND, OR, NOT, BETWEEN",
-     "bullets": [
-      "AND: a record has to pass both rules.",
-      "OR: a record can pass either rule.",
-      "NOT: every record the rule leaves out.",
-      "BETWEEN: both end numbers and everything in the middle."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · THREE MINUTES",
+     "heading": "Megaphone: build a query for Aoife",
+     "sub": "Aoife shouts an order. Build the query before Cormac finds the tickets.",
+     "show": [
+      {
+       "beside": "open-mega",
+       "share": 0.6,
+       "with": [
+        [
+         "1. Read the order",
+         "It is at the top left. This one says **Every Sunday ticket!**"
+        ],
+        [
+         "2. Build your query here",
+         "Choose a fact, a sign and a value: **Day**, then **=**, then **Sunday**.",
+         "query"
+        ],
+        [
+         "3. Click Run",
+         "The computer checks every ticket. The ones that fit turn yellow."
+        ],
+        [
+         "How do you win?",
+         "Win **3 of the 5** orders. You must be faster than Cormac."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the warm-up questions are finished and pupils are at the first game.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: Aoife shouts an order. Build its query before Cormac finds the tickets by hand. From the third order the megaphone crackles and you lose a word, so work it out. Win three of the five.\n\nTHE EXAMPLE: use a library, not the festival. A library asks for Author = Dahl AND Year > 1980. It gets only the books by Dahl that came out after 1980. Change AND to OR and it gets every book by Dahl, and every book by anyone that came out after 1980.",
-     "shot": "quest-mega"
+     "notes": "WHEN: when the first few pupils finish the warm-up questions. This slide and the next three take about three minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause stops the clock and it stops Cormac, so nobody loses a go.\n\nSAY: this is the first game. Point to the order at the top left. Then point to the query on the right. Read each box aloud.\n\nASK: the order is \"Every Sunday ticket\". Which fact on the ticket do we need? The answer is the day.\n\nSAY: the blue tickets are the ones Cormac has found by hand. You can beat him, because your query checks all 80 at once. If you win, you get a Shush card."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Stay dry · one fact decides",
-     "bullets": [
-      "A query lights the records that pass its rules.",
-      "Change one fact and the record can drop out.",
-      "Which fact would you change to slip past a query?"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Megaphone: did your query work?",
+     "sub": "After you click Run, look at which tickets are yellow.",
+     "show": [
+      {
+       "beside": "open-lit",
+       "share": 0.6,
+       "with": [
+        [
+         "Yes!",
+         "Every ticket that fits is yellow. You win the order."
+        ],
+        [
+         "Too many tickets are yellow",
+         "Your query is **too loose**. Add a part to it."
+        ],
+        [
+         "Too few tickets are yellow",
+         "Your query is **too strict**. It leaves out tickets that you need."
+        ],
+        [
+         "Be careful",
+         "If a query is wrong, Cormac gets 4 more seconds."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Megaphone.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: Cormac aims the water cannon with a query. Change one thing on your ticket so a blue query misses you. A gold query is a prize, so change your ticket until it hits you.",
-     "shot": "quest-dry"
+     "notes": "SAY: this query worked. Day = Sunday gives 23 yellow tickets, and every one of them says Sun.\n\nASK: the order is for Sunday tickets, and somebody runs Day = Friday. Will the yellow tickets be the right ones? The answer is no. Read the order again and fix the query.\n\nTHEN SAY: too many tickets means too loose. Too few means too strict. The screen uses these words, so remember them."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Fill the tent · OR widens",
-     "bullets": [
-      "Every sign you take joins your query with OR.",
-      "OR never gives fewer results.",
-      "Too loose a query gives far too many."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Words that make a query stronger",
+     "sub": "Later orders need more than one fact. Here are four words, with library books.",
+     "show": [
+      {
+       "label": 200,
+       "rows": [
+        [
+         "AND",
+         "**Both** parts must be true. **Author = Dahl AND Year > 1980** finds only the later Dahl books."
+        ],
+        [
+         "OR",
+         "**One** part is enough. **Author = Dahl OR Year > 1980** finds all his books and all later books."
+        ],
+        [
+         "NOT",
+         "It means **everything except**. **NOT Author = Dahl** finds every book by other people."
+        ],
+        [
+         "BETWEEN",
+         "It finds a range, with **both ends in it**. **Year BETWEEN 1980 AND 1985** has 1980 and 1985 in it."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Stay dry.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: the fullest tent wins. If you go over 40 people, your rope snaps. Nobody comes in twice, so think about who is inside already.",
-     "shot": "quest-tent"
+     "notes": "SAY: read each word and its example aloud. The sign > means more than. The sign < means less than.\n\nDO: ask everybody to stand up. Say \"Stay standing if you have a pet AND you like football\". Count who is left. Everybody stands again. Say \"Stay standing if you have a pet OR you like football\". Count again.\n\nASK: which one left more people standing? The answer is OR, because one part is enough.\n\nWATCH OUT FOR: pupils who read AND as \"add more people\". In a query, AND leaves the same number or fewer."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Light the lantern · narrow it down",
-     "bullets": [
-      "A YES and a NO both tell you something.",
-      "A good query rules out about half the tickets.",
-      "Too strict a query lights nobody."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Megaphone: when a word is lost",
+     "sub": "From order 3, the megaphone crackles and you cannot hear one word.",
+     "show": [
+      {
+       "beside": "open-lost",
+       "share": 0.62,
+       "with": [
+        [
+         "KZZT means a lost word",
+         "**The Larks fans older than KZZT!** You do not know the age."
+        ],
+        [
+         "Aoife needs: 15 tickets",
+         "This red label is your clue. The right query lights exactly this many."
+        ],
+        [
+         "Try an age and click Run",
+         "Too many tickets? Try a higher age. Too few? Try a lower age."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils who have finished Fill the tent.\n\nWHEN: put this slide up only if the room needs it.\n\nSAY: Ivy Rain has picked one ticket. Ask a query and she says yes or no. Name the ticket before Cormac does. A Shush card makes him miss a go. You win Shush cards in the first three games.",
-     "shot": "quest-lan"
+     "notes": "SAY: KZZT is not a real word. It is the noise of a broken megaphone. You must work out what the word was.\n\nASK: what tells you if your guess is right? The answer is the red label. It says how many tickets Aoife needs.\n\nDO: tell pupils to click Carry on.\n\nDo not say which age is right."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Stay dry: the blue query is water",
+     "sub": "Cormac aims a water cannon at you. Change your ticket so that it misses.",
+     "show": [
+      {
+       "beside": "open-dry",
+       "share": 0.6,
+       "with": [
+        [
+         "1. Read the blue query",
+         "It is on the left. The water hits every ticket that matches it."
+        ],
+        [
+         "2. Change your ticket",
+         "The dark buttons are your ticket now. Click another one to change it."
+        ],
+        [
+         "3. Click Fire",
+         "If your ticket does **not match**, you stay dry.",
+         "fire"
+        ],
+        [
+         "How do you win?",
+         "Last for all **12 queries**. You have 3 lives."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils finish Megaphone. This slide and the next one take two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause stops the clock and it stops Cormac, so nobody loses a go.\n\nSAY: this game turns the query around. In Megaphone you wrote the query. Now Cormac writes it, and you change the ticket.\n\nASK: look at the picture. The query is Camping = No, and the ticket says No. Will this ticket get wet? The answer is yes, because it matches.\n\nASK: what one thing can you change to stay dry? The answer is to click Yes beside Camping."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Stay dry: the gold query is a prize",
+     "sub": "Blue or gold? Look at that first, before you change your ticket.",
+     "show": [
+      {
+       "beside": "open-gold",
+       "share": 0.62,
+       "with": [
+        [
+         "Gold: you want to match",
+         "Change your ticket so that it **does** match. Then click Fire."
+        ],
+        [
+         "If the query has AND",
+         "Every part must be true to match. One false part means no match."
+        ],
+        [
+         "If the query has OR",
+         "One true part is enough to match. To stay dry, make every part false."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: blue is water, so do not match it. Gold is a prize, so do match it.\n\nASK: the gold query here is Day = Sunday, and the ticket says Saturday. What should you click? The answer is Sunday, and then Fire.\n\nASK: a blue query has AND in it. How many parts do you need to make false? The answer is only one.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Fill the tent: each sign lets people in",
+     "sub": "You and Cormac take turns. The fuller tent wins, but 40 is the most it can hold.",
+     "show": [
+      {
+       "beside": "open-tent",
+       "share": 0.6,
+       "with": [
+        [
+         "Cormac’s tent",
+         "He chooses a sign too. Watch his number.",
+         "his"
+        ],
+        [
+         "Click Stick to stop",
+         "Stop when one more sign could take you **over 40**. Then your rope snaps."
+        ],
+        [
+         "Your signs join with OR",
+         "A person needs to fit only **one** sign. Nobody comes in twice."
+        ],
+        [
+         "How do you win?",
+         "Be first to win **2 rounds**."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils finish Stay dry. This takes two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause stops the clock and it stops Cormac, so nobody loses a go.\n\nSAY: each brown sign is a query. Everybody who fits it comes into your tent. Your tent is on the left. Point to the seven signs, then to Stick.\n\nASK: Day = Sunday fits 23 people. Camping = Yes fits 29. If you choose both, do you get 52 people? The answer is no. Some people are camping on Sunday, and they come in only once.\n\nSAY: before you choose a sign, ask yourself how many of its people are in your tent already.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Light the lantern: find one ticket",
+     "sub": "Ivy Rain has picked one ticket. Name it before Cormac does.",
+     "show": [
+      {
+       "beside": "open-lan",
+       "share": 0.58,
+       "with": [
+        [
+         "Build a query for Ivy",
+         "Click **Ask Ivy**. She answers only **yes** or **no**.",
+         "query"
+        ],
+        [
+         "The tickets go dark",
+         "A dark ticket is ruled out. The ticket you want is still lit."
+        ],
+        [
+         "Play a Shush card",
+         "It is the purple button. Cormac misses a go."
+        ],
+        [
+         "Is one ticket left?",
+         "Click it to name it. A wrong name gives Cormac two goes."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils finish Fill the tent. This slide and the next one take two minutes.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause stops the clock and it stops Cormac, so nobody loses a go.\n\nSAY: this is the last of the four games. Point to the lit tickets. Then point to the dark ones.\n\nASK: in this picture, Ivy answered no and 40 tickets went dark. How many are still lit? The answer is 40.\n\nSAY: you have 30 seconds for each go. Cormac takes his goes too, so use your Shush cards."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Light the lantern: what should you ask?",
+     "sub": "A good question rules out about half of the lit tickets, for yes and for no.",
+     "show": [
+      {
+       "label": 330,
+       "rows": [
+        [
+         "Is the age 12?",
+         "Most tickets are not 12. A **no** rules out only a few tickets. This is a slow question."
+        ],
+        [
+         "Is the age more than 13?",
+         "About half of the tickets fit. **Yes** or **no**, you rule out about half. This is a good question."
+        ],
+        [
+         "After every answer",
+         "Look at the tickets that are still lit. What can split **them** in half?"
+        ]
+       ]
+      },
+      {
+       "bar": "80 tickets, then 40, then 20, then 10. A few good questions can find one ticket."
+      }
+     ],
+     "notes": "DO: play a quick game. Think of a number from 1 to 20. Pupils ask questions, and you say only yes or no.\n\nASK: is it better to ask \"Is it 7?\" or \"Is it more than 10?\" The answer is \"Is it more than 10?\", because it rules out half of the numbers every time.\n\nSAY: do the same with the tickets. Ask about the day, the age, the act or camping.\n\nDO: tell pupils to click Carry on.\n\nDo not say which ticket it is, even if you have seen it."
     }
    ]
   },
@@ -114,18 +541,37 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "More to try",
-     "bullets": [
-      "On the gate · Snap · More or fewer",
-      "Hit the number · Water fight · Bullseye",
-      "Crack his query · Fix it · Spotlight",
-      "Storm · Big top · Lantern rematch",
-      "Choose any, in any order. You can go to the end questions at any time."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "After the lantern: what can you do next?",
+     "sub": "There are twelve more games. Choose any of them, in any order.",
+     "show": [
+      {
+       "beside": "open-more",
+       "share": 0.6,
+       "with": [
+        [
+         "Go to the end questions",
+         "Click this when your teacher tells you, or when you have tried enough.",
+         "end"
+        ],
+        [
+         "Choose a game",
+         "Read what each one is. Then click its box to open it.",
+         "tile"
+        ],
+        [
+         "Win three discs in each",
+         "Finish one go for bronze. The box tells you how to win the next disc."
+        ],
+        [
+         "Not sure which one?",
+         "Start with **On the gate**. **Level 2** games are the hardest."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the fastest pupils have finished Light the lantern. Leave this slide up while the rest of the class finishes.\n\nSAY: choose any game from the list. Each one has three discs to win: bronze, silver and gold.\n\nTHE TWELVE: On the gate: Is this ticket in or out? Snap: Do two queries match? More or fewer: One change. Which way? Hit the number: How many will it light? Water fight: Soak his crew, not yours. Bullseye: Light an exact number. Crack his query: See his tickets. Build his query. Fix it: Mend his broken queries. Spotlight: Light one ticket alone. Storm: Two cannons at once. Big top: A bigger tent to fill. Lantern rematch: No Shush cards this time.",
-     "shot": "quest-more"
+     "notes": "WHEN: when the first few pupils finish Light the lantern. Quick pupils reach this after about 25 minutes. This takes one minute. Leave the slide up until the end questions.\n\nSAY: if you finish the four games, you come to this screen. You choose what to do next.\n\nALSO SAY: you do not have to do all twelve. Beat Cormac to win a silver disc.\n\nTHE TWELVE: On the gate, Snap, More or fewer, Hit the number, Water fight, Bullseye, Crack his query, Fix it, Spotlight, Storm, Big top and Lantern rematch."
     }
    ]
   },
@@ -137,13 +583,13 @@
      "kind": "closer",
      "bg": "closer",
      "heading": "Before the bell",
-     "sub": "See you in a fortnight.",
+     "sub": "",
      "bullets": [
-      "Click Go to the end questions now. It is at the top of the screen.",
+      "Click **Go to the end questions**. It is at the top right of the screen.",
       "Answer the five questions. Then say how it went and if you enjoyed it.",
       "Everything you did is saved."
      ],
-     "notes": "WHEN: six minutes before the bell.\n\nSAY: everyone click Go to the end questions now, even if you are in the middle of something. It is saved. If you have no button yet, play on.\n\nTHEN: once the class has finished the questions, ask one pupil what AND does to the number of results. Ask another what to do when a query lights nothing."
+     "notes": "WHEN: six minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of a game. Your work is saved.\n\nALSO SAY: if you cannot see the button yet, click Stuck? Show me, or put your hand up.\n\nTHEN: when the class has finished, ask one pupil what a query is. Look for: a question that you ask a database. Ask another pupil what to do if a query lights too many tickets. Look for: add a part to it, because it is too loose."
     }
    ]
   }

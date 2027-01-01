@@ -490,6 +490,19 @@ const OPENING_PINS = {
     'bill': { must: [/Type your answer/i, /Pupils Pupil number/i], says: 'the three linked tables' },
     'old': { must: [/Change each cupcake price/i, /The old sheet/i], says: 'the old sheet before any price is changed' },
     'more': { must: [/Choose something to try/i, /A new case/i], says: 'the extra activities' }
+  },
+  'j2-09': {
+    'hook': { must: [/Click every Sunday ticket/i, /Cormac/i], says: 'the first race, finding tickets by hand' },
+    'screen': { must: [/Grab the megaphone/i, /A query asks a database a question/i], says: 'the card that says what today is about' },
+    'mega': { must: [/Build the query for the order/i, /Order 1 of 5/i], says: 'the megaphone order and the query being built' },
+    'lit': { must: [/Order 1 of 5/i, /Won/i], says: 'the tickets that the first query lit' },
+    'lost': { must: [/Order 3 of 5/i, /Aoife needs/i], says: 'an order with one word lost' },
+    'dry': { must: [/Change your ticket so it does not match/i, /Query 1 of 12/i], says: 'the cannon query and the ticket' },
+    'gold': { must: [/Change your ticket so it does match/i, /Query 4 of 12/i], says: 'the gold prize query' },
+    'tent': { must: [/Click a sign to let more people in/i, /Round 1/i], says: 'the two tents and the signs' },
+    'lan': { must: [/Ask Ivy a query/i, /Cormac/i], says: 'the lantern game with tickets ruled out' },
+    'ticket': { must: [/Build the query for the order/i], says: 'three tickets close up' },
+    'more': { must: [/Click any game/i, /On the gate/i], says: 'the extra games' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];

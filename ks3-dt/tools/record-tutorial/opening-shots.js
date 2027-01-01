@@ -19,7 +19,7 @@ const hashOf = id => { const cut = JSON.parse(JSON.stringify(lesson.chunks.find(
 const contentVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'index.json'), 'utf8')).contentVersion;
 (async () => {
   const b = await puppeteer.launch({ headless: 'shell', args: ['--mute-audio'], protocolTimeout: 120000 }), p = await b.newPage();
-  const SIZE = P.size || [1366, 520]; const view = (w, h) => p.setViewport({ width: w, height: h, deviceScaleFactor: 2 }); await view(...SIZE);
+  const SIZE = P.size || [1366, 520]; const view = (w, h, d) => p.setViewport({ width: w, height: h, deviceScaleFactor: d || 2 });   /* size: [w, h, 6] = a close-up, 6 pixels to the point */ await view(...SIZE);
   await p.goto(URL_, { waitUntil: 'domcontentloaded' }); await z(2500);
   await p.evaluate(([cls, email, year, num]) => {
     const db = JSON.parse(localStorage.getItem('ks3dt-dev')), kk = cls + ':' + email, now = Math.floor((Date.now() - 1767225600000) / 60000);
@@ -71,7 +71,7 @@ const contentVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'in
     const g = s.pad === undefined ? (s.part && typeof s.part[0] !== 'number' ? 8 : 0) : s.pad, c = m.part ? [Math.max(0, m.part[0] - g), Math.max(0, m.part[1] - g), 0, 0] : [0, 0, fb.width, Math.min(fb.height, m.low + 10)];
     if (m.part) { c[2] = Math.min(fb.width, m.part[0] + m.part[2] + g) - c[0]; c[3] = Math.min(fb.height, m.part[1] + m.part[3] + g) - c[1]; }
     const file = path.join(DUMP || OUT, 'shot-' + s.name + '.png'); await p.screenshot({ path: file, clip: { x: fb.x + c[0], y: fb.y + c[1], width: c[2], height: c[3] } });
-    const wide = Math.min(Math.round(c[2] * 2), s.wide || 1640); execFileSync('magick', [file, '-resize', wide + 'x', '-colors', '256', '-strip', 'PNG8:' + file]);
+    const wide = Math.min(Math.round(c[2] * (s.size && s.size[2] || 2)), s.wide || 1640); execFileSync('magick', [file, '-resize', wide + 'x', '-colors', '256', '-strip', 'PNG8:' + file]);
     const png = fs.readFileSync(file), W = png.readUInt32BE(16), H = png.readUInt32BE(20), k = W / c[2], marks = {};
     for (const q in m.marks) marks[q] = [m.marks[q][0] - c[0], m.marks[q][1] - c[1], m.marks[q][2], m.marks[q][3]].map(v => Math.round(v * k));
     Object.assign(marks, s.px);   /* px: marks set by eye, in pixels of the finished picture */
