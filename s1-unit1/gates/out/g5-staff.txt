@@ -1,4 +1,4 @@
-G5 staff page · 2027-01-01T04:24:44.953Z
+G5 staff page · 2027-01-01T13:18:44.931Z
 PASS a new class starts with Digital Data locked
 PASS records made (class, pupil stage 1 7/34, card)
 PASS door: passcode box, no tabs; build token on the body, no build footer
@@ -24,7 +24,7 @@ PASS CONTROL pupil home: Software, still locked, has no Open on its tile
 PASS pupil home (v7): the third and fourth tiles are Database applications and Spreadsheet applications, both "Not opened yet" with no Open
 PASS Topics: Software Open pressed -> "1.2 Software Open Lock"; Digital Data unchanged
 PASS pupil home (v13): the Software tile has Open and reads "1 slide set · 5 activities · exam questions" and "Exam questions: Round 1 · not started"; Digital data (v21) reads "1 slide set · 5 activities · exam questions"
-PASS Tracker: a Topic picker lists the six topics (v25); the heading names Digital data
+PASS Tracker: a Topic picker lists the seven topics (v32); the heading names Digital data
 PASS Tracker: picking Software -> "Tracker · <class> · Software · Round 1", the picker still on Software, 4 pupils
 PASS Tracker: picking Digital data again -> its heading is back
 PASS Rounds: "Digital data · Round 1 open" and the two open buttons
