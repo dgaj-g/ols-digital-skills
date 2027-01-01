@@ -28,11 +28,11 @@
    "minutes": 4,
    "config": {
     "clearance": "J2 · LESSON 3 OF 17",
-    "headline": "Today your program asks a question and waits.",
+    "headline": "Today you build a chatbot.",
     "lines": [
-     "A program that talks to you like this is called a chatbot. Today you build one."
+     "This program asks a question, then waits for an answer."
     ],
-    "demoTitle": "A chatbot, running",
+    "demoTitle": "A chatbot",
     "demoStepMs": 1500,
     "demo": [
      {
@@ -711,9 +711,9 @@
    "config": {
     "kicker": "The Chatbot Swap",
     "title": "Your bot goes to someone else",
-    "intro": "Their bot comes to you. Chat with it, then write two sentences.",
+    "intro": "Their bot comes to you. Chat with it. Then write two sentences about it.",
     "steps": [
-     "You do not see their name. You see a made-up one, like **Spanner 7**."
+     "Names are made up."
     ],
     "beginLabel": "Open the workshop door",
     "phaseCount": 4,
@@ -1166,7 +1166,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send."
+    "lockedNote": "Click one button in each row. Then click Send & finish."
    }
   }
  ],

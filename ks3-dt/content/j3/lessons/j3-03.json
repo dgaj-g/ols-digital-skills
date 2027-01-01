@@ -28,10 +28,10 @@
    "minutes": 4,
    "config": {
     "clearance": "J3 · LESSON 3 OF 17",
-    "headline": "In code, one name can hold a whole list of things, such as songs.",
+    "headline": "One name can hold many things, such as songs.",
     "lines": [
      "Python calls it a list.",
-     "Today you build a playlist engine: a program that keeps your songs, changes the list and prints it."
+     "Today you build a playlist engine, a program for your songs."
     ],
     "cta": "Start the film",
     "help": "Read the words as they appear, then click Start the film. A list is one name holding many things, in order. Nothing here is marked.",
@@ -91,9 +91,9 @@
    "config": {
     "kicker": "The Prediction Match",
     "title": "Predict what the code prints",
-    "intro": "You see a short program. Say what it will print. Then it runs, and you see who was right. You play six rounds against somebody in this room.",
+    "intro": "The website picks your rival. Play six rounds.",
     "steps": [
-     "Pick what it will print. Then click Lock in my prediction. A prediction is what you think will happen."
+     "Pick what the program will print. Then click Lock in my prediction."
     ],
     "beginLabel": "Start the Match",
     "finishLabel": "Leave the Match and carry on with the lesson",
@@ -343,7 +343,7 @@
     "mode": "worked",
     "kicker": "Build 1",
     "title": "A playlist engine, already written",
-    "intro": "First you work on three short programs. This one is already written, so you type nothing. Read it, then click Run this program. After these three, you write your own playlist engine.",
+    "intro": "This program is finished, so you type nothing. Read it, then click Run this program. You write your own later.",
     "beginLabel": "Open the program",
     "runLabel": "Run this program",
     "continueLabel": "Continue",
@@ -641,7 +641,7 @@
     "takeBackLabel": "Put this line back",
     "runDiedSay": "Your program stopped before it could be checked. Read the console to see why. Nothing was marked wrong.",
     "notCheckedLabel": "could not be checked",
-    "job": "Fill three gaps so the program prints how many titles.",
+    "job": "Fill three gaps so your program prints how many titles are left.",
     "showMe": [
      "Click Open the program.",
      "Move the lines you need. Leave the two wrong ones.",
@@ -718,7 +718,7 @@
       "mode": "editor",
       "saveAs": "l3playlist",
       "goalLine": "Write a playlist engine for your five songs.",
-      "brief": "random.choice(playlist) picks one song by chance. Python does not load that tool by itself. So line 1 must say import random, which fetches it.",
+      "brief": "random.choice picks a song. Put import random on line 1.",
       "starter": [
        "import random",
        "playlist = [\"\", \"\", \"\", \"\", \"\"]",
@@ -1077,7 +1077,7 @@
     "trayLabel": "The lines",
     "introKicker": "Exit check — part 2",
     "checkLabel": "Check my program",
-    "job": "Put the three loop lines in order. You get one go.",
+    "job": "Put three lines in order so every title prints. You get one go.",
     "showMe": [
      "Click Ready.",
      "Click each line in the order the loop needs.",
@@ -1117,7 +1117,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send."
+    "lockedNote": "Click one button in each row. Then click Send & finish."
    }
   }
  ],

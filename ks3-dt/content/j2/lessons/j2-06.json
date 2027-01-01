@@ -733,7 +733,7 @@
     ],
     "difficulty": true,
     "comment": true,
-    "lockedNote": "Answer each sentence and how today felt. Then you can send.",
+    "lockedNote": "Click one button in each row. Then click Send & finish.",
     "doneTitle": "Everything you made is saved. If there is time, click Free time.",
     "scoreLine": "You got {n} of the {total} questions right.",
     "optionLines": true,

@@ -265,6 +265,15 @@ const OPENING_PINS = {
     'codename': { must: [/shuffle/i, /keep this name/i], says: 'the codename card' },
     'oath': { must: [/patient with myself/i, /hold to sign/i], says: 'the five promises, all on show' }
   },
+  'j1-02': {
+    'rung': { must: [/button B show/i, /debug hint/i], says: 'rung 2, with its challenge, its test and its buttons' },
+    'steps': { must: [/inspection/i], says: 'the steps for saving the program' },
+    'packup': { must: [/extract/i], says: 'the two links that are kept for home' }
+  },
+  'j1-03': {
+    'rung': { must: [/every press of button A/i, /debug hint/i], says: 'rung 2, with its challenge, its test and its buttons' },
+    'rally': { must: [/referee/i, /start the 5 seconds/i], says: 'the clock and the two score boxes' }
+  },
   'j1-05': {
     'contracts': { must: [/catch it/i, /quiz master/i], says: 'the contracts to choose from' },
     'contract': { must: [/studio name/i, /sign the contract/i], says: 'the foot of an opened contract' },

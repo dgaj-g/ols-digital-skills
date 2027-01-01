@@ -56,8 +56,8 @@
      {
       "icon": "🔒",
       "title": "A padlock is normal",
-      "text": "A locked tile is a lesson your class has not reached yet. Your teacher opens each one on the day.",
-      "confirm": "I understand what a locked tile means"
+      "text": "A padlock means your class has not reached that lesson yet. Your teacher opens each one on the day.",
+      "confirm": "I understand what a padlock means"
      },
      {
       "icon": "💾",
@@ -74,7 +74,7 @@
      {
       "icon": "🧰",
       "title": "Open your Kit Locker",
-      "text": "Click your name, top right. This opens your Kit Locker. It holds new looks for your screen. You earn them by finishing lessons. Have a look, then close your Kit Locker.",
+      "text": "Click your name, top right. Your Kit Locker holds new looks, earned by finishing lessons. Have a look, then close it.",
       "confirm": "I opened my Kit Locker and saw what is in it"
      }
     ],
@@ -109,8 +109,8 @@
      "Sign out every time you finish.",
      "Tell your teacher about anything broken, straight away."
     ],
-    "after": "In the picture, each computer has its own space, called a station. Click every station where a rule has been broken. The room is empty, so you cannot check rule 1, about lining up.",
-    "afterSolo": "In the picture, each computer has its own space, called a station. Click every station where a rule has been broken. The room is empty, so you cannot check rule 1, about lining up.",
+    "after": "Click every station where a rule is broken. A station is one computer's space.",
+    "afterSolo": "Click every station where a rule is broken. A station is one computer's space.",
     "howLead": "How the inspection works:",
     "countOne": "You have flagged 1 station.",
     "countMany": "You have flagged {n} stations.",
@@ -122,7 +122,7 @@
     "scoreAll": "You found all {total} of them.",
     "scoreSome": "You found {found} of the {total} things that break a rule. The rest are named below.",
     "begin": "Start the inspection",
-    "help": "Check every station for these things: food or drink, something unplugged, a mess, a screen still signed in, or something broken. Some stations are fine. If you find one of these things, click that station to put a flag on it. Click it again to take the flag off. When you have looked at every station, click File my inspection report. Each station then says what was wrong, or that it was fine. A wrong flag costs you nothing.",
+    "help": "Check every station for these things: food or drink, something unplugged, a mess, a screen still signed in, or something broken. Some stations are fine. If you find one of these things, click that station to put a flag on it. Click it again to take the flag off. The room is empty, so you cannot check rule 1, about lining up. When you have looked at every station, click File my inspection report. Each station then says what was wrong, or that it was fine. A wrong flag costs you nothing.",
     "scenes": [
      {
       "tab": "SCENE 1 OF 4",
@@ -473,7 +473,7 @@
     "claimLabel": "Claim the badge",
     "intro": "Twelve quick questions. It is not a test.",
     "ackText": "Answer saved",
-    "solo": "Do this on your own. Nobody is told right or wrong.",
+    "solo": "Work alone. You are not told right or wrong.",
     "items": [
      {
       "id": "j2s-01",
@@ -987,7 +987,7 @@
      {
       "icon": "🧱",
       "title": "Next: From Blocks to Python",
-      "text": "Python is a way of writing programs by typing words. In the next four lessons, you go from joining Scratch blocks to typing Python. You do not need to know any Python yet.",
+      "text": "In Python, you type your programs instead of joining blocks. You learn it from the start, over four lessons.",
       "confirm": "I know what is coming next"
      }
     ],
@@ -1052,7 +1052,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send."
+    "lockedNote": "Click one button in each row. Then click Send & finish."
    }
   }
  ],

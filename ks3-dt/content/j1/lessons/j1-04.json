@@ -20,9 +20,9 @@
    "minutes": 3,
    "config": {
     "clearance": "YEAR 8 · LESSON 4 OF 17",
-    "headline": "A game called Shark Attack is broken. Today you fix it.",
+    "headline": "The game Shark Attack is broken. Today you fix it.",
     "lines": [
-     "A bug is a mistake in a program. Players found four bugs. You are now in **QA** (Quality Assurance). QA is the team that finds and fixes bugs."
+     "A **bug** is a coding mistake."
     ],
     "images": [
      {
@@ -126,7 +126,7 @@
       "player": "FinnTastic_11",
       "ticket": "My shark won’t swim right. Left, up and down all work. One star.",
       "symptom": "Click the green flag. Press the right arrow. Then try the other three arrows.",
-      "look": "Click the Shark to see its scripts, the stacks of blocks. What do all the working arrow scripts have on top?",
+      "look": "Click the Shark. What is on top of every arrow script that works?",
       "logHint": "The right-arrow script had no… so I…",
       "replay": "Click the flag. Swim a full lap, using all four arrows.",
       "replayConfirm": "Full lap swum — all four arrows work",
@@ -158,7 +158,7 @@
       "player": "ChompChamp07",
       "ticket": "I can hear the bite, but the score stays on 0. I get no points!",
       "symptom": "Click the green flag. Steer the shark onto the fish. Listen for the bite, then check the score.",
-      "look": "Click the Fish. Find the script that runs when the fish is eaten. Which number is wrong?",
+      "look": "Click the Fish. Find what runs when it is eaten. Which number is wrong?",
       "logHint": "The change-score block said… so I…",
       "replay": "Three times: click the flag, eat the fish, check the score is 1.",
       "replayConfirm": "Three restarts, a clean point every time — the scoreboard tells the truth",
@@ -190,7 +190,7 @@
       "player": "SharkSnackSara",
       "ticket": "Only one fish came. I ate it, then the ocean stayed empty. Where are the rest?",
       "symptom": "Click the green flag and eat the first fish. Keep playing while you count to ten. Do new fish arrive?",
-      "look": "Click the Fish. Find the script that makes new fish. Each new fish is a copy, called a clone. How many clones does that script make?",
+      "look": "Click the Fish. Which script makes clones (copies)? How many does it make?",
       "logHint": "The fish-maker script only ran… so I…",
       "replay": "Click the flag and play for twenty seconds. Count five new fish.",
       "replayConfirm": "Fish kept coming the whole time",
@@ -204,7 +204,7 @@
        "Keep the hide block on top — it belongs there.",
        "Drag the blocks inside repeat out to empty space.",
        "Drag the empty repeat onto the block list. It disappears.",
-       "Drop a forever block under the hide block.",
+       "From Control, drop a forever block under the hide block.",
        "Drag the loose blocks into the forever block’s C-shaped gap.",
        "A white shadow line shows where they will land."
       ],
@@ -223,7 +223,7 @@
       "player": "OceanOlivia",
       "ticket": "Every time I start, the screen is white. The sea shows up late!",
       "symptom": "Click the green flag and watch only the first second. Click it two more times. Does the same wrong thing happen every time?",
-      "look": "A backdrop is the background picture. Click the Stage box beside the sprite list. Read its blocks. Which backdrop does the script switch to first?",
+      "look": "Click the Stage, beside the sprites. Which backdrop (background picture) shows first?",
       "logHint": "The script switched to… before… so I…",
       "replay": "Click the flag three times. The ocean must be there instantly.",
       "replayConfirm": "Three starts, three instant oceans",
@@ -291,13 +291,13 @@
       },
       {
        "icon": "🗄️",
-       "title": "Drag it into Drive",
-       "text": "Your saved game file ends in .sb3. In your Drive, open School, then DT Work. Drag the file into DT Work."
+       "title": "Open Drive",
+       "text": "Drag the .sb3 from Downloads into DT Work."
       },
       {
        "icon": "🏁",
        "title": "Run the check",
-       "text": "Click Check my Drive. The website looks for your game file."
+       "text": "The website looks for your game file."
       }
      ],
      "checkLabel": "Check my Drive",
@@ -945,7 +945,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send.",
+    "lockedNote": "Click one button in each row. Then click Send & finish.",
     "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson."
    }
   }

@@ -11254,7 +11254,7 @@
         var picks = fallback.map(function (k) {
           return '<button class="primary-btn std-fallback-pick" data-t="' + esc(k) + '" type="button">' + esc(cfg.templates[k].name) + '</button>';
         }).join(' ');
-        host.appendChild(el('<div class="card"><h2>Pick your kit</h2><p class="intro-lead">Your contract went missing &mdash; choose the template you are building.</p><p>' + picks + '</p></div>'));
+        host.appendChild(el('<div class="card"><h2>Pick your kit</h2><p class="intro-lead">Your contract went missing. Choose the game you are building.</p><p>' + picks + '</p></div>'));
         host.querySelectorAll('.std-fallback-pick').forEach(function (btn) {
           btn.onclick = function () {
             tpl = btn.getAttribute('data-t');

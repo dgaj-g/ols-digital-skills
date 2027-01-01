@@ -22,7 +22,7 @@
     "clearance": "YEAR 8 · LESSON 5 OF 17",
     "headline": "Last lesson you fixed a game. Today you make your own.",
     "lines": [
-     "Today your game makes a decision with **if/else**.",
+     "It makes decisions with **if/else**.",
      "Later, classmates play your game at **Press Night**."
     ],
     "images": [],
@@ -35,7 +35,7 @@
      "Click Start your studio at the bottom."
     ],
     "linesSolo": [
-     "Today your game makes a decision with **if/else**.",
+     "It makes decisions with **if/else**.",
      "You build it and test it. Then you plan **version 2**: how to make your game better."
     ],
     "soloHelp": "This card is only for reading.\n1. Read the words as they appear.\n2. Click Start your studio at the bottom.\nWhat is an if/else block? It asks one question, like: is the apple touching the bowl? Then it runs one set of blocks for yes and another for no. Computing calls this selection.\nWhat will you make? You choose a catching game, a maze escape or a quiz show. You choose by signing a contract. A contract is a signed deal: you agree to make that game. You build it, test it and then plan version 2: what would make it better."
@@ -55,8 +55,8 @@
    "config": {
     "phase": "sign",
     "title": "Three contracts on the desk",
-    "intro": "Read the three contracts. Sign one with your studio name. All three have the same brief (the list of what your game must do) and the same XP.",
-    "introSolo": "Today is a catch-up day. Read the three contracts, then sign one. All three have the same brief (the list of what your game must do) and the same XP.",
+    "intro": "Pick one. Sign it with your studio name. All three share one brief (job list) and the same points (XP).",
+    "introSolo": "Pick one. Sign it with your studio name. All three share one brief (job list) and the same points (XP).",
     "namePlaceholder": "e.g. Golden Otter Games",
     "brief": {
      "title": "One brief for every game",
@@ -226,7 +226,7 @@
     "betaHint": "Out of time? Studios sometimes open a game before it is finished. They call that a beta. Try two tests first. Then a button for it appears here.",
     "qaIntro": "Try each test in Scratch. Click what really happened. A fail shows the fix.",
     "kit": {
-     "intro": "Your kit cannot choose, count or end yet. A yellow note in it, the STUDIO NOTE, shows where your blocks go.",
+     "intro": "Your kit is a half-made game.",
      "confirm": "The kit is open in Scratch, and I found its STUDIO NOTE comment"
     },
     "masterclass": {
@@ -256,7 +256,7 @@
     "templates": {
      "catch": {
       "name": "Catch It",
-      "noteWhere": "In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Apple sprite.",
+      "noteWhere": "Load it in Scratch. Your blocks go at the yellow STUDIO NOTE on the Apple sprite.",
       "file": "assets/games/catch-it-starter.sb3",
       "blueprint": {
        "title": "The Catch It blueprint",
@@ -291,7 +291,7 @@
          "text": "Catch scores, miss costs a life.",
          "how": [
           "Click Control and drag out the if/else block.",
-          "Put it under the 'repeat until' block (the loop that makes the apple fall), still inside the forever.",
+          "Put it under the 'repeat until' block, still inside the forever. The 'repeat until' loop makes the apple fall.",
           "The STUDIO NOTE points at the spot.",
           "Click Sensing. Drag 'touching …?' into the pointed slot.",
           "Pick Bowl from its little menu.",
@@ -340,7 +340,7 @@
          },
          {
           "t": "It kept climbing on its own, without me catching anything.",
-          "fix": "Your change score block is in the 'repeat until' loop that makes the apple fall, not in the if part. It runs every time round the loop. Move it into the if part, the top gap. A point should come only when 'touching Bowl?' is true.",
+          "fix": "Your change score block is in the 'repeat until' loop. That loop makes the apple fall, so the block runs every time round. Move it into the if part, the top gap. A point should come only when 'touching Bowl?' is true.",
           "mech": "Drag change score by 1 into the if part. That is the top gap, under the touching Bowl question."
          },
          {
@@ -445,7 +445,7 @@
      },
      "maze": {
       "name": "Maze Escape",
-      "noteWhere": "In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the Door sprite.",
+      "noteWhere": "Load it in Scratch. Your blocks go at the yellow STUDIO NOTE on the Door sprite.",
       "file": "assets/games/maze-escape-starter.sb3",
       "blueprint": {
        "title": "The Maze Escape blueprint",
@@ -475,7 +475,7 @@
         {
          "icon": "⭐",
          "title": "Count all three stars",
-         "text": "Each star adds 1 when collected.",
+         "text": "Each star collected adds 1.",
          "how": [
           "Click Star1. Its script plays a sound, then hides.",
           "Drop change stars by 1 between those two blocks.",
@@ -501,7 +501,7 @@
         {
          "icon": "🎨",
          "title": "Make it yours",
-         "text": "Change how it looks. Keep the walls solid.",
+         "text": "Change the look. Keep the walls solid.",
          "how": [
           "Change the look of the beetle, the stars and the backdrop.",
           "A haunted house or a space station? Your choice.",
@@ -618,7 +618,7 @@
      },
      "quiz": {
       "name": "Quiz Master",
-      "noteWhere": "In Scratch, click File, then Load from your computer. Choose the kit. The STUDIO NOTE is on the True Tile sprite.",
+      "noteWhere": "Load it in Scratch. Your blocks go at the yellow STUDIO NOTE on the True Tile sprite.",
       "file": "assets/games/quiz-master-starter.sb3",
       "blueprint": {
        "title": "The Quiz Master blueprint",
@@ -740,7 +740,7 @@
          {
           "t": "A wrong answer still scored a point!",
           "fix": "A wrong answer is getting a point. Find the change score block. If it is outside the if/else, every answer scores. If it is in the else part, wrong answers score. Move the change score block into the if part only. Check the True tile and the False tile.",
-          "mech": "Check the True tile and the False tile. Put change score by 1 inside the if part only."
+          "mech": "Put change score by 1 inside the if part only."
          },
          {
           "t": "The quiz got stuck — no reply ever came, or no next question.",
@@ -837,7 +837,7 @@
      "tryAgain": "try again.",
      "noConnection": "No connection. Try again."
     },
-    "qaLockedNote": "Tick step 1 to unlock them.",
+    "qaLockedNote": "Tick blueprint step 1 first.",
     "zoneWhen": {
      "kit": "Start here.",
      "blueprint": "Keep this open while you build.",
@@ -1027,7 +1027,7 @@
    },
    "config": {
     "introTitle": "Press Night",
-    "intro": "Half the class shows their games while the other half plays them. Then you swap. Write 2 reviews. You can write a third if you have time. Each press pass is one review.",
+    "intro": "Half show games, half play, then swap. Each press pass lets you review one game.",
     "quota": 2,
     "stems": {
      "like": "I like…",
@@ -1042,7 +1042,7 @@
      "badExample": "\"it was good\" tells the studio nothing.",
      "goodExample": "\"I like the lives. I wonder: a golden apple?\"",
      "head": "The Reviewer's Code",
-     "banner": "Your teacher reads every signed review."
+     "banner": "Your teacher reads every review."
     },
     "rounds": {
      "note": "Half the class shows first. The other half plays. Your teacher says which half you are in, and when to swap.",
@@ -1091,7 +1091,7 @@
     "job": "Show your game, then play and review other games.",
     "showMe": [
      "Click Onto the floor.",
-     "Your teacher says: show your game, or play other games.",
+     "Your teacher tells you: show first, or play first.",
      "Pick a game you played, then write your review."
     ],
     "soloJob": "Press Night has closed. Click Browse the marquee.",
@@ -1247,8 +1247,8 @@
      },
      {
       "icon": "🏁",
-      "title": "Drag it in",
-      "text": "Find your saved game in Downloads (its name ends .sb3). Drag it into DT Work."
+      "title": "Save it",
+      "text": "Drag the .sb3 from Downloads into DT Work."
      }
     ],
     "help": "1. In Scratch, click File, then Save to your computer. Your game goes into Downloads.\n2. Open your Google Drive. Open School, then DT Work.\n3. Find your saved game in Downloads. Its name ends .sb3. Drag it into DT Work.\n4. Come back here. Click Check my Drive.\nThe website looks inside your Drive to see that your game is there.",
@@ -1685,7 +1685,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send.",
+    "lockedNote": "Click one button in each row. Then click Send & finish.",
     "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson.",
     "partTwo": {
      "firstHead": "Part 1: the questions",

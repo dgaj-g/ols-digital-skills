@@ -28,13 +28,13 @@
    "minutes": 5,
    "config": {
     "clearance": "J3 · LESSON 2 OF 17",
-    "headline": "Tonight your film is shown for the first time, at a theatre called THE HARBOUR LIGHT.",
+    "headline": "Your film is shown tonight. It needs a call sheet.",
     "lines": [
-     "Your team needs a call sheet. It is one page with the theatre's name, the time the doors open and the money made from selling seats.",
-     "Today you write code that puts the call sheet on the screen. The code is in Python, a coding language. In Python this is called printing. You do not need to know any Python yet."
+     "That page gives the theatre, time and money.",
+     "Today you write it in Python code."
     ],
     "cta": "Start the film",
-    "help": "Read the words as they appear, then click Start the film. Nothing here is marked.",
+    "help": "Read the words as they appear, then click Start the film. A call sheet is one page for the team. It says the theatre's name and when the doors open. It also says how much money the seats made. In Python, printing means putting words on the screen. You do not need to know any Python yet. Nothing here is marked.",
     "job": "Read today’s call sheet, then click Start the film.",
     "showMe": [
      "Read the words as they appear.",
@@ -91,10 +91,10 @@
    "config": {
     "kicker": "Badge 1 — the top of the call sheet",
     "title": "Make the console say it",
-    "intro": "The console is the box that shows what your program prints. Make it show exactly what The target shows.",
+    "intro": "The console shows what your program prints.",
     "steps": [
      "Fill Your program, then click Run my program.",
-     "NOT YET? Compare the console with The target."
+     "Make it match The target."
     ],
     "beginLabel": "Open the call sheet",
     "targetLead": "The target — make the console print exactly this",
@@ -231,7 +231,7 @@
     "title": "One name, used twice",
     "intro": "A variable is a named box. The = sign puts a value into it.",
     "steps": [
-     "Without speech marks, the name means the box."
+     "Without speech marks, print shows what is inside."
     ],
     "beginLabel": "Open the call sheet",
     "targetLead": "The target — make the console print exactly this",
@@ -383,7 +383,7 @@
     "help": "Drag only the lines you need, and put them in order. Some lines are wrong, so leave them where they are. Type into each gap. Then click Run my program. The console must print exactly what The target shows. A line with = makes a box with a name on it (a variable). A line with print( ) puts something on the console. A mistake can make Python stop. Then you see the message Python wrote and a plain-English explanation. You can run your program as many times as you like.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
-    "job": "Build two more programs. They keep words and numbers in named boxes (variables).",
+    "job": "Build two programs that match The target. They use named boxes (variables).",
     "showMe": [
      "Click Open the call sheet.",
      "Drag the lines you need into Your program, in order.",
@@ -400,7 +400,7 @@
     "extrasMode": true,
     "kicker": "Optional — the encore sheet",
     "title": "The encore sheet",
-    "intro": "These jobs are extra and give you no points. Stop when your teacher tells you to. If you leave a job before it is finished, you start it from the beginning next time.",
+    "intro": "These jobs are extra. They give no points. Stop when your teacher says. A job you leave starts again.",
     "reviewIntro": "You have finished this lesson — these jobs stay open any time.",
     "finishLabel": "Nearly time up? Click here to finish the rest of the lesson.",
     "backLabel": "Back to the encore sheet",
@@ -610,14 +610,14 @@
       "title": "Today's Python",
       "lines": [
        "print( ) puts words on the console.",
-       "Without speech marks, a name means its box.",
+       "Without speech marks, print shows what a box holds.",
        "name = value puts a value in a box."
       ]
      },
      {
       "icon": "🎵",
       "title": "Next lesson: more than one thing in a box",
-      "text": "You will write a program that keeps a list of songs. One box with a name on it (a variable) can hold the whole list, in order."
+      "text": "One variable can hold a whole list of songs. You write a program that uses it."
      }
     ],
     "help": "Two cards to read, then the last two screens. Nothing here is marked. Click Continue at the bottom of each card.",
@@ -670,7 +670,7 @@
     "statements": [
      "I can print exactly the words I want.",
      "I can reuse a value stored in a variable.",
-     "I can read the console to work out what went wrong."
+     "I can use the console to find what went wrong."
     ],
     "difficulty": true,
     "comment": true,
@@ -681,7 +681,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send."
+    "lockedNote": "Click one button in each row. Then click Send & finish."
    }
   }
  ],

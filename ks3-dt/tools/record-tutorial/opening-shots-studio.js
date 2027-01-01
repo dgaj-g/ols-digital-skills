@@ -75,6 +75,7 @@ const want = SHOTS.filter(s => !ONLY || ONLY.split(',').includes(s.name)), got =
     const ready = []; for (const s of want) if (!got[s.name] && await on(s)) ready.push(s);
     if (ready.length) { await shoot(ready[0]); continue; }
     const st = await page.evaluate(WALK.detectKind), mv = WALK.MOVES[st.kind];
+    if (process.env.SAY) console.log(turn, st.kind, await page.evaluate(() => (App.state.chunks[App.state.chunkIdx] || {}).id));
     try { if (mv) await page.evaluate(mv); else if (WALK.ACTIONS[st.kind]) await WALK.ACTIONS[st.kind](page); } catch (e) { /* the screen changed under the move; look again */ }
     await T.sleep(WALK.SETTLE[st.kind] || 700);
   }

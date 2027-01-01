@@ -19,10 +19,10 @@
    "minutes": 5,
    "config": {
     "clearance": "J3 · LESSON 1 OF 17",
-    "headline": "Imagine your team has made a film. Tonight it is shown for the first time, at a theatre called THE HARBOUR LIGHT.",
+    "headline": "Imagine your film is shown tonight, at a theatre called THE HARBOUR LIGHT.",
     "lines": [
-     "This year you make real things, judge them, and find what suits you.",
-     "First, a quick look around this website."
+     "This year you make films, apps and programs.",
+     "First, explore this website."
     ],
     "cta": "Show me around",
     "help": "Read the words as they appear, then click Show me around. Nothing here is marked.",
@@ -50,7 +50,7 @@
      {
       "icon": "🗺️",
       "title": "Find the Year map button",
-      "text": "It is at the top left. It takes you back to the list of all your lessons. Do not click it now. Just find it.",
+      "text": "It is at the top left. It takes you back to your lessons. Just find it. Do not click.",
       "confirm": "I can see the Year map button at the top left",
       "job": "Find the Year map button. Do not click it.",
       "showMe": [
@@ -62,7 +62,7 @@
      {
       "icon": "🔒",
       "title": "A padlock is normal",
-      "text": "On the Year map, each lesson is a box. A padlock on a box means your class has not reached that lesson yet. Your teacher opens each lesson on the day your class does it.",
+      "text": "Each lesson on the Year map has a box. A padlock means your teacher has not opened it yet.",
       "confirm": "I understand what a locked tile means",
       "job": "Read what a padlock on a lesson means.",
       "showMe": [
@@ -129,7 +129,7 @@
    },
    "config": {
     "startLabel": "Open the first case",
-    "intro": "Read six real cases from a DT room. A case is a short story about something that happens there. The room rules are called the Studio Code. You have not seen the rules yet, so make your best guess. After each answer, you are told the rule.",
+    "intro": "Read six short stories, called cases. Did anybody break a room rule? Make your best guess. You see the rule after each answer.",
     "stretchFrom": 6,
     "stretchXp": 5,
     "stretch": {
@@ -260,9 +260,8 @@
     "sealTitle": "Portfolio Zero saved",
     "sealBody": "Your twelve answers are saved. You read them again in January and at the end of the year.",
     "claimLabel": "Claim the badge",
-    "intro": "Portfolio Zero is a record of what you know on day one. It has twelve quick questions. It is not a test.",
+    "intro": "Portfolio Zero is twelve quick questions, not a test. Do it on your own.",
     "ackText": "Answer saved",
-    "solo": "Do this on your own. Nobody is told right or wrong.",
     "items": [
      {
       "id": "j3p-01",
@@ -413,8 +412,8 @@
    },
    "config": {
     "introTitle": "Your Compass",
-    "intro": "Answer three questions about what you enjoy. Each has two answers. Pick the one more like you.",
-    "note": "Your Compass shows which kind of work you like more: designing how things look, or making things work. It decides nothing.",
+    "intro": "Answer three questions. Pick the answer more like you.",
+    "note": "It shows which work you like more: designing or building. It decides nothing.",
     "begin": "Ask me the three questions",
     "boardTitle": "Which one sounds more like you?",
     "boardLead": "Pick one from each pair. You can change your mind until you click Show my compass.",
@@ -776,7 +775,7 @@
      {
       "icon": "🧭",
       "title": "Two routes, one shared start",
-      "text": "In January you pick your GCSE subjects. You do not have to pick Digital Technology. If you do pick it, you do the same first part as everybody else in that subject. Then you take one of two routes.",
+      "text": "In January you pick GCSE subjects. Digital Technology is one. Everybody starts it together, then takes Multimedia or Programming.",
       "img": "assets/img/j3/route-map.svg",
       "imgAlt": "On the left is a wide block labelled \"The shared core, everybody does this\". An arrow leads from it to two blocks on the right. One block is labelled \"Multimedia, designing and communicating\". The other is labelled \"Programming, building and problem-solving\". Underneath, a line reads \"You choose in January, and you can choose neither\".",
       "imgCap": "The two GCSE routes.",
@@ -831,9 +830,9 @@
     "alreadyFiled": "You have already sent this to your teacher. Nothing you click now changes what you sent.",
     "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson.",
     "statements": [
-     "I know that I pick my GCSE subjects in January, and what the two Digital Technology routes are.",
+     "I know the two GCSE routes in Digital Technology.",
      "I know the room rules, called the Studio Code.",
-     "I can find the Year map and see that my work is saved."
+     "I can find the Year map and my saved work."
     ],
     "difficulty": true,
     "comment": true,
@@ -844,7 +843,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send."
+    "lockedNote": "Click one button in each row. Then click Send & finish."
    }
   }
  ],

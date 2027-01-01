@@ -556,7 +556,7 @@ const DECK_SHOTS = {
       },
       /* the sentence that changes how the class works — "Nothing wrong here is a
          real answer" — has to be IN the picture, not merely on the page */
-      mustShow: /six real cases/i,   /* V93 trimmed the card's first line (26 Nov) */
+      mustShow: /six short stories/i,   /* the card's first line, reworded 1 Jan 2027 */
       says: 'the card that opens the Studio Code and explains the judging job'
     },
     'portfolio-q': {

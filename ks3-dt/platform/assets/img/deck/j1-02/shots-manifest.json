@@ -12,8 +12,8 @@
    ],
    "captions": "Press → doors open · Press → green man · Step → count goes up",
    "says": "the three input photographs from her own hook, with their captions",
-   "contentVersion": "2026-12-31f",
-   "chunkHash": "9021f8df19a1",
+   "contentVersion": "2027-01-01b",
+   "chunkHash": "5264c80cc707",
    "px": "1440x530"
   },
   "reset-button": {
@@ -25,8 +25,8 @@
    ],
    "captions": "The black button is on the back, between the USB and battery sockets. Photo: SimonWaldherr, CC BY 4.0, with marks added by us.",
    "says": "the annotated reset-button photo, credit intact",
-   "contentVersion": "2026-12-31f",
-   "chunkHash": "e3ee920e20e7",
+   "contentVersion": "2027-01-01b",
+   "chunkHash": "6d256209e728",
    "px": "1440x778"
   },
   "flash-film": {
@@ -44,7 +44,7 @@
    },
    "inset": null,
    "says": "the .hex mid-drag onto the MICROBIT drive, from the film itself, with the drive ringed",
-   "contentVersion": "2026-12-31f",
+   "contentVersion": "2027-01-01b",
    "px": "1440x768"
   },
   "film": {
@@ -52,28 +52,28 @@
    "kind": "app",
    "chunkId": "howto",
    "selector": ".chunk-host .card",
-   "textSnippet": "Pause the film and copy each step on your own computer. Later, you and your partner share one micro:bit.",
-   "contentAnchor": "Pause the film and copy each step on your own computer. Later, you and your partner share one micro:bit.",
-   "cardText": "How to use MakeCode (the film) · Pause the film and copy each step on your own computer. Later, you and your partner share one micro:bit. · Find MakeCode · First blocks · Onto the real micro:bit · Test it properly · Done watching",
+   "textSnippet": "Pause the film. Copy each step on your computer. Later, you and your partner share one micro:bit.",
+   "contentAnchor": "Pause the film. Copy each step on your computer. Later, you and your partner share one micro:bit.",
+   "cardText": "How to use MakeCode (the film) · Pause the film. Copy each step on your computer. Later, you and your partner share one micro:bit. · Find MakeCode · First blocks · Onto the real micro:bit · Test it properly · Done watching",
    "says": "the film screen with its four chapter buttons",
-   "contentVersion": "2026-12-31f",
+   "contentVersion": "2027-01-01b",
    "crop": null,
-   "chunkHash": "2cc8789f177c",
-   "px": "1748x1552"
+   "chunkHash": "5328f4ff5da6",
+   "px": "1748x1504"
   },
   "rung2": {
    "name": "rung2",
    "kind": "app",
    "chunkId": "ladder",
    "selector": ".chunk-host .ladder-card",
-   "textSnippet": "Drag the downloaded file onto the MICROBIT drive. This sends your program to the micro:bit. It is called \"flashing\".",
-   "contentAnchor": "Drag the downloaded file onto the MICROBIT drive. This sends your program to the micro:bit. It is called \"flashing\".",
-   "cardText": "RUNG 2 — HAPPY FACE ON BUTTON B · Your heart from the film stays on button A. Your challenge: make button B show a happy face. · 🔥 The real test: · Press Download in MakeCode. · Drag the downloaded file onto the MICROBIT drive. This sends your program to the micro:bit. It is called \"flashing\". · Press the real button B. See the happy face? · No micro:bit working? The simulator counts today. · It worked! ⚡ · Debug Hint (costs 2 XP) · 🎥 Watch the film again",
+   "textSnippet": "Your heart from the film stays on button A. Your challenge: make button B show a happy face.",
+   "contentAnchor": "Your heart from the film stays on button A. Your challenge: make button B show a happy face.",
+   "cardText": "RUNG 2 — HAPPY FACE ON BUTTON B · Your heart from the film stays on button A. Your challenge: make button B show a happy face. · 🔥 The real test: · Plug in the micro:bit. Press Download in MakeCode. · Drag the file onto the MICROBIT drive. This is flashing. · Press the real button B. See the happy face? · No micro:bit working? The simulator counts today. · It worked! ⚡ · Debug Hint (costs 2 XP) · 🎥 Watch the film again",
    "says": "a rung card — the challenge, the test and the Debug Hint",
-   "contentVersion": "2026-12-31f",
+   "contentVersion": "2027-01-01b",
    "crop": null,
-   "chunkHash": "172de69ce874",
-   "px": "1332x1320"
+   "chunkHash": "d05c7d8e1186",
+   "px": "1332x1270"
   },
   "bank": {
    "name": "bank",
@@ -82,11 +82,11 @@
    "selector": ".chunk-host .af-steps",
    "textSnippet": "Press the purple Download button in MakeCode.",
    "contentAnchor": "Press the purple Download button in MakeCode.",
-   "cardText": "💾 · Download · Press the purple Download button in MakeCode. · 🗄️ · Open your Drive · drive.google.com → School → DT Work · 🎯 · Drag it in · Drag the .hex file into DT Work.",
+   "cardText": "💾 · Download · Press the purple Download button in MakeCode. · 🗄️ · Open your Drive · drive.google.com → School → DT Work · 🎯 · Save it · Drag the .hex from Downloads into DT Work.",
    "says": "the three Bank Your Build steps",
-   "contentVersion": "2026-12-31f",
+   "contentVersion": "2027-01-01b",
    "crop": null,
-   "chunkHash": "b59a9ee97cca",
+   "chunkHash": "3537a3655584",
    "px": "1212x524"
   },
   "selfeval": {
@@ -94,19 +94,243 @@
    "kind": "app",
    "chunkId": "selfeval",
    "selector": ".chunk-host .se-card",
-   "textSnippet": "Answer each sentence and how today felt. Then you can send.",
-   "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
-   "cardText": "How did it go? · I can tell an input from an output. · ✓ I can · ≈ Getting there · ✗ Not yet · I can build code that reacts when something happens. · ✓ I can · ≈ Getting there · ✗ Not yet · I can test my code and spot a problem. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
+   "textSnippet": "Click one button in each row. Then click Send & finish.",
+   "contentAnchor": "Click one button in each row. Then click Send & finish.",
+   "cardText": "How did it go? · I can tell an input from an output. · ✓ I can · ≈ Getting there · ✗ Not yet · I can build code that reacts when something happens. · ✓ I can · ≈ Getting there · ✗ Not yet · I can test my code and spot a problem. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Click one button in each row. Then click Send & finish. · Send & finish",
    "says": "the top of the compulsory How did it go? screen: its heading and the first rating row, untouched",
-   "contentVersion": "2026-12-31f",
+   "contentVersion": "2027-01-01b",
    "crop": {
     "to": ".se-row .se-chips",
     "keepFrac": 0.222,
     "from": null,
     "fromFrac": 0
    },
-   "chunkHash": "f947083bc4f6",
+   "chunkHash": "68225418da19",
    "px": "1372x351"
+  },
+  "open-steps": {
+   "name": "open-steps",
+   "kind": "app",
+   "chunkId": "bank",
+   "selector": ".af-steps, .rung-actions",
+   "textSnippet": "Press the purple Download button in MakeCode.",
+   "contentAnchor": "Press the purple Download button in MakeCode.",
+   "cardText": "💾 Download Press the purple Download button in MakeCode. 🗄️ Open your Drive drive.google.com → School → DT Work 🎯 Save it Drag the .hex from Downloads into DT Work. Run the inspection",
+   "chunkHash": "3537a3655584",
+   "contentVersion": "2027-01-01b",
+   "px": "1184x632",
+   "by": "opening-shots",
+   "marks": {}
+  },
+  "open-packup": {
+   "name": "open-packup",
+   "kind": "app",
+   "chunkId": "packup",
+   "selector": ".step-card",
+   "textSnippet": "My micro:bit is empty — A and B do nothing",
+   "contentAnchor": "My micro:bit is empty — A and B do nothing",
+   "cardText": "STEP 1 OF 2 🧹 Clear the micro:bit Leave it empty. Click Get the empty program. Drag the file onto the MICROBIT drive. Press A and B: nothing happens. Get the empty program ↓ My micro:bit is empty — A and B do nothing",
+   "chunkHash": "6d256209e728",
+   "contentVersion": "2027-01-01b",
+   "px": "1344x824",
+   "by": "opening-shots",
+   "marks": {
+    "link": [
+     72,
+     559,
+     424,
+     84
+    ],
+    "tick": [
+     72,
+     651,
+     1200,
+     110
+    ]
+   }
+  },
+  "open-rung": {
+   "name": "open-rung",
+   "kind": "app",
+   "chunkId": "ladder",
+   "selector": ".rung-target, .rung-actions",
+   "textSnippet": "Your heart from the film stays on button A. Your challenge: make button B show a happy face.",
+   "contentAnchor": "Your heart from the film stays on button A. Your challenge: make button B show a happy face.",
+   "cardText": "Your heart from the film stays on button A. Your challenge: make button B show a happy face. It worked! ⚡ Debug Hint (costs 2 XP) 🎥 Watch the film again",
+   "chunkHash": "d05c7d8e1186",
+   "contentVersion": "2027-01-01b",
+   "px": "1184x650",
+   "by": "opening-shots",
+   "marks": {
+    "target": [
+     12,
+     12,
+     1160,
+     112
+    ],
+    "test": [
+     12,
+     148,
+     1160,
+     361
+    ],
+    "worked": [
+     12,
+     533,
+     321,
+     107
+    ],
+    "hint": [
+     353,
+     544,
+     398,
+     84
+    ],
+    "film": [
+     771,
+     544,
+     392,
+     84
+    ]
+   }
+  },
+  "open-microbit": {
+   "name": "open-microbit",
+   "kind": "film-frame",
+   "src": "assets/video/l2/l2-tutorial.mp4",
+   "tSeconds": 264,
+   "filmHash": "8fed14da31af",
+   "crop": [
+    250,
+    190,
+    780,
+    358
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "a real micro:bit with the heart lit, and the photo credit",
+   "contentVersion": "2027-01-01b",
+   "px": "780x358",
+   "by": "opening-shots",
+   "marks": {
+    "a": [
+     285,
+     165,
+     40,
+     48
+    ],
+    "lights": [
+     350,
+     145,
+     95,
+     95
+    ],
+    "b": [
+     472,
+     162,
+     42,
+     48
+    ]
+   }
+  },
+  "open-makecode": {
+   "name": "open-makecode",
+   "kind": "film-frame",
+   "src": "assets/video/l2/l2-tutorial.mp4",
+   "tSeconds": 130,
+   "filmHash": "8fed14da31af",
+   "crop": [
+    0,
+    65,
+    1010,
+    480
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "MakeCode with the heart program built and the heart lit",
+   "contentVersion": "2027-01-01b",
+   "px": "1010x480",
+   "by": "opening-shots",
+   "marks": {
+    "practice": [
+     20,
+     17,
+     408,
+     335
+    ],
+    "list": [
+     440,
+     45,
+     195,
+     430
+    ],
+    "program": [
+     712,
+     335,
+     218,
+     135
+    ]
+   }
+  },
+  "open-dl1": {
+   "name": "open-dl1",
+   "kind": "film-frame",
+   "src": "assets/video/l2/l2-tutorial.mp4",
+   "tSeconds": 200,
+   "filmHash": "8fed14da31af",
+   "crop": [
+    380,
+    255,
+    512,
+    264
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "the Download as File button",
+   "contentVersion": "2027-01-01b",
+   "px": "512x264",
+   "by": "opening-shots",
+   "marks": {}
+  },
+  "open-dl2": {
+   "name": "open-dl2",
+   "kind": "film-frame",
+   "src": "assets/video/l2/l2-tutorial.mp4",
+   "tSeconds": 222,
+   "filmHash": "8fed14da31af",
+   "crop": [
+    790,
+    50,
+    340,
+    200
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "the newest file at the top of the download list",
+   "contentVersion": "2027-01-01b",
+   "px": "340x200",
+   "by": "opening-shots",
+   "marks": {}
+  },
+  "open-dl3": {
+   "name": "open-dl3",
+   "kind": "film-frame",
+   "src": "assets/video/l2/l2-tutorial.mp4",
+   "tSeconds": 244,
+   "filmHash": "8fed14da31af",
+   "crop": [
+    275,
+    362,
+    300,
+    163
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "MICROBIT (D:) in the list of drives",
+   "contentVersion": "2027-01-01b",
+   "px": "300x163",
+   "by": "opening-shots",
+   "marks": {}
   }
  }
 }

@@ -350,7 +350,7 @@
     "intro": "Finish the library room: add the elif road and the else road.",
     "steps": [
      "Leave out the two wrong lines.",
-     "Fill both gaps, then try every word."
+     "Fill both gaps. Test all three roads."
     ],
     "beginLabel": "Open the room",
     "firstTryXp": 8,
@@ -640,7 +640,7 @@
         "probe": "path",
         "word": "stranger",
         "door": true,
-        "label": "Any other word: still a door.",
+        "label": "Any other word's road ends at a door.",
         "nudge": "When the website tried banana, your room had no road for it. The else road catches every word you did not plan for. Check your room has an else line. Check that its road ends with a door line."
        },
        {
@@ -797,7 +797,7 @@
    "config": {
     "kicker": "The class adventure",
     "title": "Play the class adventure",
-    "intro": "Play up to five rooms, one after another.",
+    "intro": "Play up to five rooms.",
     "steps": [
      "Type a word the room offers, then press Send."
     ],
@@ -1378,7 +1378,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send."
+    "lockedNote": "Click one button in each row. Then click Send & finish."
    }
   }
  ],

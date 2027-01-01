@@ -21,8 +21,8 @@
     "clearance": "SIDE QUEST · SELF-PACED",
     "headline": "Files that follow you.",
     "lines": [
-     "Your login comes with two clouds: Google Drive and OneDrive.",
-     "Watch the film, then build the same folders in both."
+     "Your login comes with two clouds (online storage): Google Drive and OneDrive.",
+     "Watch the film, then build folders in both."
     ],
     "video": "assets/video/shared/sq-cloud-explainer.mp4",
     "videoFilm": {
@@ -55,7 +55,7 @@
    "title": "Build your Drive Vault",
    "minutes": 7,
    "config": {
-    "intro": "You can open your Google Drive on any device with your C2k login. Make your Vault in your Drive. Your Vault is a School folder with a DT Work folder inside it.",
+    "intro": "Your Vault is a School folder with a DT Work folder inside. You can open it on any device.",
     "steps": [
      {
       "icon": "🗄️",
@@ -177,7 +177,7 @@
       "text": "Open DT Work. Click + New, Google Docs, then Blank document.",
       "confirm": "My first file is in DT Work",
       "lines": [
-       "Click Untitled document. Type your codename, which is your secret agent name.",
+       "Click Untitled document. Type your codename.",
        "Click the white page. Type a sentence."
       ],
       "clip": {
@@ -794,7 +794,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send.",
+    "lockedNote": "Click one button in each row. Then click Send & finish.",
     "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson."
    }
   }

@@ -30,8 +30,8 @@
     "clearance": "J2 · LESSON 2 OF 17",
     "headline": "Same job. Different language.",
     "lines": [
-     "Today you work at a translation office. Your job is to change Scratch blocks into lines of Python.",
-     "Python is a language for writing programs. It does the same jobs as Scratch, but you type it."
+     "Your job at the translation office: turn Scratch blocks into Python.",
+     "Python does the same jobs, but you type it."
     ],
     "cta": "Start the film",
     "help": "Wait for the card to finish typing, then click the button at the bottom. Your teacher may read it with the class. Nothing here is marked.",
@@ -91,7 +91,7 @@
    "config": {
     "kicker": "Badge 1 — the matching desk",
     "title": "Six blocks, six lines of Python",
-    "intro": "Six Scratch blocks and six Python lines do the same six jobs. Match them up.",
+    "intro": "Match each block to the line that does the same job.",
     "steps": [
      "Click a block, then a Python line."
     ],
@@ -182,7 +182,7 @@
     "title": "Make a scoreboard, in Python",
     "intro": "Start the score at 0, add a point twice, then print it.",
     "steps": [
-     "Three of the seven lines have mistakes."
+     "Leave out the three lines with mistakes."
     ],
     "beginLabel": "Open the build",
     "targetLead": "The target — make the console print exactly this",
@@ -363,7 +363,7 @@
     "extrasMode": true,
     "kicker": "Optional — extra jobs",
     "title": "The Bureau's extra jobs",
-    "intro": "These jobs are extra and carry no points. Leaving a job starts it again.",
+    "intro": "These jobs are extra and carry no points. If you leave a job, it starts from the beginning next time.",
     "reviewIntro": "You have finished this lesson — these jobs stay open any time.",
     "finishLabel": "Nearly time up? Click here to finish the rest of the lesson.",
     "backLabel": "Back to the extra jobs",
@@ -620,7 +620,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send."
+    "lockedNote": "Click one button in each row. Then click Send & finish."
    }
   }
  ],

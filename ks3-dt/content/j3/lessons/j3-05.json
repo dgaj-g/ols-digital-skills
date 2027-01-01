@@ -151,7 +151,7 @@
     ],
     "difficulty": true,
     "comment": true,
-    "lockedNote": "Answer each sentence and how today felt. Then you can send.",
+    "lockedNote": "Click one button in each row. Then click Send & finish.",
     "doneTitle": "Your answers are sent. If there is time, click Fix more programs.",
     "scoreLine": "You got {n} of the {total} questions right.",
     "optionLines": true,

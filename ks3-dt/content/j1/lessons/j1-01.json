@@ -95,7 +95,7 @@
     "xp": 15
    },
    "config": {
-    "intro": "Read three cards on keeping your account safe. Then answer questions on them and the room's rules.",
+    "intro": "Read three cards. Then answer nine questions. Each answer teaches you a rule, and why.",
     "steps": [
      {
       "icon": "🔒",
@@ -106,7 +106,7 @@
      {
       "icon": "🧩",
       "title": "A password nobody can guess",
-      "text": "Make a password from three unusual words. Add a capital, a number and a symbol. Here is an example: Maple!Harbour6sky. Do not use a name, a birthday or qwerty (the top row of letter keys). Those can be guessed in seconds.",
+      "text": "Join three unusual words. Add a capital, a number and a symbol: Maple!Harbour6sky. Never use your name.",
       "confirm": "I can see what makes a password hard to guess"
      },
      {
@@ -209,7 +209,7 @@
       ]
      }
     ],
-    "help": "Read the three cards. Click the button under each card. Then answer the questions and read each reason. Do not write your password in a file on the computer. Still stuck? Read the card again slowly, then put your hand up.",
+    "help": "Read the three cards. Click the button under each card. Then answer the questions and read each reason. A name, a birthday or qwerty (the top row of letter keys) can be guessed in seconds. Do not write your password in a file on the computer. Still stuck? Read the card again slowly, then put your hand up.",
     "job": "Learn to keep your account safe, then answer the questions.",
     "showMe": [
      "Click Start, then read each card.",
@@ -250,7 +250,7 @@
      {
       "target": "help",
       "title": "The Stuck? Show me button",
-      "text": "It sits beside Your job now on every lesson screen. It shows what to do, never the answer."
+      "text": "It sits beside the words Your job now, on every lesson screen. It shows what to do, never the answer."
      }
     ],
     "itemsIntro": "Four questions about what you have just been shown.",
@@ -318,9 +318,9 @@
    },
    "config": {
     "paired": true,
-    "intro": "The Vault is a set of folders. Drag each file into the folder where it belongs.",
+    "intro": "Drag each file into the folder where it belongs.",
     "pairPrompt": "Work with the person beside you. Agree out loud before you drop a file.",
-    "channelPrompt": "A classmate on another computer shares this Vault. Agree in the message box first.",
+    "channelPrompt": "A classmate on another computer shares this Vault. Agree each move by message.",
     "files": [
      {
       "id": "f-homework",
@@ -424,7 +424,7 @@
      {
       "icon": "🗄️",
       "title": "Open your real Drive",
-      "text": "Open a new tab and go to drive.google.com. This is your Google Drive. The work you save there is there on any computer you sign in to.",
+      "text": "Open a new tab and go to drive.google.com. Work saved here opens on any computer you sign in to.",
       "clip": {
        "src": "assets/video/l1/open-a-tab.mp4",
        "label": "Show me how",
@@ -1059,7 +1059,7 @@
      "Click Easy, Just right or Tricky.",
      "Click Send & finish."
     ],
-    "lockedNote": "Answer each sentence and how today felt. Then you can send.",
+    "lockedNote": "Click one button in each row. Then click Send & finish.",
     "offlineSay": "Your answers could not send just now. They are saved on this computer and will send by themselves. You have finished the lesson."
    }
   }

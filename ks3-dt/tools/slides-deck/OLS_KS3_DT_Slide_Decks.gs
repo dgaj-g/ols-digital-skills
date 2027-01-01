@@ -37,7 +37,7 @@
  * their existing names exactly — they are in his run log and in the handover
  * file — and every new year is named for its year.
  *
- * Built 2027-01-01 from contentVersion 2027-01-01a.
+ * Built 2027-01-01 from contentVersion 2027-01-01b.
  */
 
 var PAGES_IMG = "https://dgaj-g.github.io/ols-digital-skills/ks3-dt/platform/assets/img/";
@@ -3701,16 +3701,16 @@ var DECKS = {
        [
         "img",
         "open-press",
-        93.73,
+        93.85,
         146.5,
-        532.55,
+        532.3,
         188.56
        ],
        [
         "box",
-        93.73,
+        93.85,
         146.5,
-        532.55,
+        532.3,
         188.56,
         null,
         "#E8C9D2",
@@ -3719,10 +3719,10 @@ var DECKS = {
        ],
        [
         "box",
-        113.22,
-        200.09,
-        141.3,
-        17.54,
+        116.41,
+        201.08,
+        220.14,
+        15.79,
         null,
         "#FF6E8C",
         2.5,
@@ -3730,19 +3730,19 @@ var DECKS = {
        ],
        [
         "line",
-        183.86,
+        226.47,
         133.5,
-        183.86,
-        200.09,
+        226.47,
+        201.08,
         "#FF6E8C",
         2
        ],
        [
         "box",
-        366.09,
-        182.06,
-        254.34,
-        147.63,
+        366.32,
+        182.13,
+        254.42,
+        147.96,
         null,
         "#FF6E8C",
         2.5,
@@ -3750,10 +3750,10 @@ var DECKS = {
        ],
        [
         "line",
-        493.26,
+        493.53,
         348.06,
-        493.26,
-        329.7,
+        493.53,
+        330.09,
         "#FF6E8C",
         2
        ],

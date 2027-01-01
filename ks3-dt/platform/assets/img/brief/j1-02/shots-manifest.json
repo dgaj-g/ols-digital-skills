@@ -1,7 +1,7 @@
 {
  "lesson": "j1-02",
  "kind": "brief",
- "contentVersion": "2026-12-31f",
+ "contentVersion": "2027-01-01b",
  "shots": {
   "prep-flash": {
    "name": "prep-flash",
@@ -18,7 +18,7 @@
    },
    "inset": null,
    "says": "the same film frame, for the brief’s prepare section",
-   "contentVersion": "2026-12-31f",
+   "contentVersion": "2027-01-01b",
    "px": "1440x768"
   },
   "glance-donow.png": {
@@ -28,7 +28,7 @@
    "textSnippet": "Which of these is the strongest password?",
    "contentAnchor": null,
    "says": "the Do-Now, mid-question",
-   "contentVersion": "2026-12-31f",
+   "contentVersion": "2027-01-01b",
    "chunkHash": null
   },
   "glance-briefing.png": {
@@ -37,44 +37,44 @@
    "textSnippet": "YEAR 8 · LESSON 2 OF 17",
    "contentAnchor": "YEAR 8 · LESSON 2 OF 17",
    "says": "the briefing card pupils read before anything is plugged in",
-   "contentVersion": "2026-12-31f",
-   "chunkHash": "9021f8df19a1"
+   "contentVersion": "2027-01-01b",
+   "chunkHash": "5264c80cc707"
   },
   "glance-film.png": {
    "name": "glance-film.png",
    "chunkId": "howto",
-   "textSnippet": "Pause the film and copy each step on your own computer. Later, you and your partner share one micro:bit.",
-   "contentAnchor": "Pause the film and copy each step on your own computer. Later, you and your partner share one micro:bit.",
+   "textSnippet": "Pause the film. Copy each step on your computer. Later, you and your partner share one micro:bit.",
+   "contentAnchor": "Pause the film. Copy each step on your computer. Later, you and your partner share one micro:bit.",
    "says": "the film screen with its four chapter buttons",
-   "contentVersion": "2026-12-31f",
-   "chunkHash": "2cc8789f177c"
+   "contentVersion": "2027-01-01b",
+   "chunkHash": "5328f4ff5da6"
   },
   "glance-rung.png": {
    "name": "glance-rung.png",
    "chunkId": "ladder",
-   "textSnippet": "Drag the downloaded file onto the MICROBIT drive. This sends your program to the micro:bit. It is called \"flashing\".",
-   "contentAnchor": "Drag the downloaded file onto the MICROBIT drive. This sends your program to the micro:bit. It is called \"flashing\".",
+   "textSnippet": "Your heart from the film stays on button A. Your challenge: make button B show a happy face.",
+   "contentAnchor": "Your heart from the film stays on button A. Your challenge: make button B show a happy face.",
    "says": "a rung card — the challenge at the top, the real test underneath",
-   "contentVersion": "2026-12-31f",
-   "chunkHash": "172de69ce874"
+   "contentVersion": "2027-01-01b",
+   "chunkHash": "d05c7d8e1186"
   },
   "brief-rung.png": {
    "name": "brief-rung.png",
    "chunkId": "ladder",
-   "textSnippet": "Drag the downloaded file onto the MICROBIT drive. This sends your program to the micro:bit. It is called \"flashing\".",
-   "contentAnchor": "Drag the downloaded file onto the MICROBIT drive. This sends your program to the micro:bit. It is called \"flashing\".",
+   "textSnippet": "Your heart from the film stays on button A. Your challenge: make button B show a happy face.",
+   "contentAnchor": "Your heart from the film stays on button A. Your challenge: make button B show a happy face.",
    "says": "a rung card showing the Debug Hint and its 2 XP price",
-   "contentVersion": "2026-12-31f",
-   "chunkHash": "172de69ce874"
+   "contentVersion": "2027-01-01b",
+   "chunkHash": "d05c7d8e1186"
   },
   "glance-bank.png": {
    "name": "glance-bank.png",
    "chunkId": "bank",
-   "textSnippet": "The film's program is just an example. Yours is make-it-move.hex.",
-   "contentAnchor": "The film's program is just an example. Yours is make-it-move.hex.",
+   "textSnippet": "The film shows an example. Yours has make-it-move in its name.",
+   "contentAnchor": "The film shows an example. Yours has make-it-move in its name.",
    "says": "Bank Your Build — three steps, then the check",
-   "contentVersion": "2026-12-31f",
-   "chunkHash": "b59a9ee97cca"
+   "contentVersion": "2027-01-01b",
+   "chunkHash": "3537a3655584"
   },
   "glance-puzzle.png": {
    "name": "glance-puzzle.png",
@@ -82,26 +82,26 @@
    "textSnippet": "How to build it: drag a block from Blocks across into Your program — or just click it, if you prefer. Drag the blocks up and down to change the order, and drag one back to Blocks to take it out again.",
    "contentAnchor": "🎯 When you shake the micro:bit, a ghost appears. It stays for one second. Then the screen clears.",
    "says": "the block puzzle, before any block is placed",
-   "contentVersion": "2026-12-31f",
+   "contentVersion": "2027-01-01b",
    "chunkHash": "ab652fa315f7"
   },
   "glance-packup.png": {
    "name": "glance-packup.png",
    "chunkId": "packup",
-   "textSnippet": "Hold the black button down for 5 seconds. The red light fades. It may blink slowly while the cable is plugged in. That is normal.",
-   "contentAnchor": "Hold the black button down for 5 seconds. The red light fades. It may blink slowly while the cable is plugged in. That is normal.",
+   "textSnippet": "The black button is on the back, between the USB and battery sockets. Photo: SimonWaldherr, CC BY 4.0, with marks added by us.",
+   "contentAnchor": "The black button is on the back, between the USB and battery sockets. Photo: SimonWaldherr, CC BY 4.0, with marks added by us.",
    "says": "the hand-back card with the annotated reset-button photograph",
-   "contentVersion": "2026-12-31f",
-   "chunkHash": "e3ee920e20e7"
+   "contentVersion": "2027-01-01b",
+   "chunkHash": "6d256209e728"
   },
   "glance-selfeval.png": {
    "name": "glance-selfeval.png",
    "chunkId": "selfeval",
-   "textSnippet": "Answer each sentence and how today felt. Then you can send.",
-   "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
+   "textSnippet": "Click one button in each row. Then click Send & finish.",
+   "contentAnchor": "Click one button in each row. Then click Send & finish.",
    "says": "the final screen — compulsory",
-   "contentVersion": "2026-12-31f",
-   "chunkHash": "f947083bc4f6"
+   "contentVersion": "2027-01-01b",
+   "chunkHash": "68225418da19"
   }
  },
  "reused": {}

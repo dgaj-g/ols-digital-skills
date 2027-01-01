@@ -247,7 +247,7 @@
     ],
     "difficulty": true,
     "comment": true,
-    "lockedNote": "Answer each sentence and how today felt. Then you can send.",
+    "lockedNote": "Click one button in each row. Then click Send & finish.",
     "doneTitle": "You have finished the lesson. If there is time, click Free flight for five drawing challenges.",
     "scoreLine": "You got {n} of the {total} questions right.",
     "optionLines": true,
