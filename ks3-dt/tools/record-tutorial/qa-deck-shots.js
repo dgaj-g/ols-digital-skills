@@ -479,6 +479,17 @@ const OPENING_PINS = {
     'readers': { must: [/A stall holder/i, /Clear to me/i], says: 'the four readers' },
     'which': { must: [/TABLE 1 OF 4/i, /Which chart fits this best/i], says: 'the first table with no chart chosen' },
     'more': { must: [/Spot it fast/i, /Go to the end questions/i], says: 'the ten extra activities' }
+  },
+  'j2-08': {
+    'hook': { must: [/order from Sarah/i, /The bake sale sheet/i], says: 'the first sheet with no extra order clicked' },
+    'screen': { must: [/Click your first suspect/i, /Who has the six missing cupcakes/i], says: 'the four suspect cards, nothing chosen' },
+    'faults': { must: [/Click the four typing errors/i, /The bake sale sheet/i], says: 'the three rows before any error is found' },
+    'desk': { must: [/Compare the two cards/i, /Redund/i], says: 'the first order slip, nothing chosen' },
+    'build': { must: [/Click a heading/i, /One typing error lost a/i], says: 'five headings and three empty tables' },
+    'point': { must: [/Click the field that shows/i, /Pupils Pupil name Form/i], says: 'the small Pupils table, nothing clicked' },
+    'bill': { must: [/Type your answer/i, /Pupils Pupil number/i], says: 'the three linked tables' },
+    'old': { must: [/Change each cupcake price/i, /The old sheet/i], says: 'the old sheet before any price is changed' },
+    'more': { must: [/Choose something to try/i, /A new case/i], says: 'the extra activities' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];
