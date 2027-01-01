@@ -17,7 +17,21 @@
    "inset": null,
    "says": "the path check as the film draws it for the corridor room with its else door line missing: three plays, two of them with no door",
    "contentVersion": "2027-01-01b",
-   "px": "1440x560"
+   "px": "1440x560",
+   "marks": {
+    "door": [
+     1244,
+     30,
+     136,
+     490
+    ],
+    "banana": [
+     62,
+     380,
+     1326,
+     136
+    ]
+   }
   },
   "film": {
    "name": "film",
@@ -102,7 +116,33 @@
    "contentVersion": "2027-01-01b",
    "crop": null,
    "chunkHash": "f2adfa12a9ae",
-   "px": "1572x1042"
+   "px": "1572x1042",
+   "marks": {
+    "room": [
+     78,
+     82,
+     552,
+     76
+    ],
+    "story": [
+     110,
+     480,
+     1190,
+     134
+    ],
+    "door": [
+     110,
+     626,
+     1190,
+     100
+    ],
+    "leave": [
+     80,
+     872,
+     748,
+     96
+    ]
+   }
   },
   "end": {
    "name": "end",
@@ -150,6 +190,284 @@
    },
    "chunkHash": "1c1be03cbfdc",
    "px": "1372x1263"
+  },
+  "open-film": {
+   "name": "open-film",
+   "kind": "app",
+   "chunkId": "film-a",
+   "selector": ".card.video-card",
+   "textSnippet": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
+   "contentAnchor": "Watch on your own computer. There is no sound. The buttons underneath jump to each part.",
+   "cardText": "The fork in the road (the film) Watch on your own computer. There is no sound. The buttons underneath jump to each part. A room of a text adventure The fork: if, elif and else Reading a whole room Done watching",
+   "chunkHash": "5fa3dd9ed25a",
+   "contentVersion": "2027-01-01c",
+   "px": "1640x1404",
+   "by": "opening-shots",
+   "marks": {
+    "parts": [
+     69,
+     1151,
+     1503,
+     65
+    ],
+    "done": [
+     69,
+     1242,
+     335,
+     102
+    ]
+   }
+  },
+  "open-canteen": {
+   "name": "open-canteen",
+   "kind": "app",
+   "chunkId": "training-1",
+   "selector": ".pyw-prog, .pyrun-run",
+   "textSnippet": "choice = input(\"Do you follow the trolley, or open the window? Type trolley or window.\")",
+   "contentAnchor": "choice = input(\"Do you follow the trolley, or open the window? Type trolley or window.\")",
+   "cardText": "THE PROGRAM print(\"You are in the canteen. Every chair is stacked on the tables.\") print(\"A lunch trolley rolls past by itself and stops at a door.\") choice = input(\"Do you follow the trolley, or open the window? Type trolley or window.\") if choice \"trolley\": the sign that asks: is what the player typed the same as trolley? print(\"You follow the trolley through the door.\") print(\"NEXT: door A\") else: print(\"You open the window and climb out into the yard.\") print(\"NEXT: door B\") Run my room",
+   "chunkHash": "90eecf002d54",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x1016",
+   "by": "opening-shots",
+   "marks": {
+    "code": [
+     12,
+     57,
+     1400,
+     698
+    ],
+    "gap": [
+     42,
+     308,
+     1340,
+     122
+    ],
+    "shape": [
+     12,
+     778,
+     336,
+     84
+    ],
+    "run": [
+     12,
+     898,
+     321,
+     107
+    ]
+   }
+  },
+  "open-talk": {
+   "name": "open-talk",
+   "kind": "app",
+   "chunkId": "adventure",
+   "selector": ".dossier-demo .pyx",
+   "textSnippet": "Do you follow the trolley, or open the window? Type trolley or window.",
+   "contentAnchor": "Do you follow the trolley, or open the window? Type trolley or window.",
+   "cardText": "THE CANTEEN THE ROOM You are in the canteen. THE ROOM Every chair is stacked on the tables. THE ROOM A lunch trolley rolls past by itself and stops at a door. THE ROOM Do you follow the trolley, or open the window? Type trolley or window. THE PLAYER trolley THE ROOM You follow the trolley through the door. THE ROOM You go through door A.",
+   "chunkHash": "1c1be03cbfdc",
+   "contentVersion": "2027-01-01c",
+   "px": "1204x1192",
+   "by": "opening-shots",
+   "marks": {
+    "room": [
+     42,
+     105,
+     986,
+     126
+    ]
+   }
+  },
+  "open-road": {
+   "name": "open-road",
+   "kind": "app",
+   "chunkId": "training-3",
+   "selector": ".pyrun-cols",
+   "textSnippet": "Your program has no lines in it yet. Click a line in the list called The lines. That line moves into Your program.",
+   "contentAnchor": "Your program has no lines in it yet. Click a line in the list called The lines. That line moves into Your program.",
+   "cardText": "THE LINES print(\"\") what happens on this road — write it yourself elif choice = \"desk\": else: print(\"NEXT: door A\") elif choice == \"\": one of the other two words in the question: desk or door print(\"NEXT: door B\") print(\"You stand still. Somewhere, a chair scrapes.\") print(\"NEXT: door B\") YOUR PROGRAM ALREADY WRITTEN — THESE LINES STAY WHERE THEY ARE print(\"You are in the library. The lights are off, but one lamp is on.\") choice = input(\"Do you go to the lamp, the desk or the door? Type lamp, desk or door.\") if choice == \"lamp\": print(\"The lamp flickers. Under it is a book with your name on it.\") print(\"NEXT: door A\") Your program has no lines in it yet. Click a line in the list called The lines. That line moves into Your program.",
+   "chunkHash": "7dc3c6561e4a",
+   "contentVersion": "2027-01-01c",
+   "px": "1424x1234",
+   "by": "opening-shots",
+   "marks": {
+    "tray": [
+     12,
+     12,
+     752,
+     1211
+    ],
+    "fixed": [
+     818,
+     79,
+     568,
+     775
+    ],
+    "gap": [
+     38,
+     79,
+     700,
+     239
+    ]
+   }
+  },
+  "open-fork": {
+   "name": "open-fork",
+   "kind": "film-frame",
+   "src": "assets/video/j2/j2-l4-a.mp4",
+   "tSeconds": 130,
+   "filmHash": "ee2d5ddf8a49",
+   "crop": [
+    546,
+    24,
+    620,
+    462
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "the word left takes the first road",
+   "contentVersion": "2027-01-01c",
+   "px": "620x462",
+   "by": "opening-shots",
+   "marks": {}
+  },
+  "open-plan": {
+   "name": "open-plan",
+   "kind": "app",
+   "chunkId": "myroom",
+   "selector": ".pye-plan-list, .pye-start",
+   "textSnippet": "It names a place, then asks one question.",
+   "contentAnchor": "It names a place, then asks one question.",
+   "cardText": "It names a place, then asks one question. First word: one road, ending at a door. The second word’s road ends at a door. Any other word's road ends at a door. The two roads tell different stories. Start writing",
+   "chunkHash": "0af451418be2",
+   "contentVersion": "2027-01-01c",
+   "px": "1544x748",
+   "by": "opening-shots",
+   "marks": {
+    "jobs": [
+     4,
+     12,
+     1528,
+     307
+    ],
+    "words": [
+     12,
+     347,
+     1520,
+     247
+    ],
+    "start": [
+     12,
+     630,
+     318,
+     107
+    ]
+   }
+  },
+  "open-extras": {
+   "name": "open-extras",
+   "kind": "app",
+   "chunkId": "extras",
+   "selector": ".card.pyrun-hub",
+   "textSnippet": "Write a whole room yourself, from nothing. There are no ready-made lines this time.",
+   "contentAnchor": "Write a whole room yourself, from nothing. There are no ready-made lines this time.",
+   "cardText": "EXTRA JOBS Four extra jobs. They carry no points, and nothing is saved. Job 1 — the password door A door that opens for one exact word, and stays shut for everything else. Job 2 — four roads A room with four roads: if, elif, another elif, and else. Job 3 — the player's name Ask the player's name first, and use it in the story. Job 4 — a room from nothing Write a whole room yourself, from nothing. There are no ready-made lines this time. Is the hour nearly up? Click here to finish the rest of the lesson.",
+   "chunkHash": "7725a2af86ed",
+   "contentVersion": "2027-01-01c",
+   "px": "1544x1154",
+   "by": "opening-shots",
+   "marks": {
+    "jobs": [
+     72,
+     270,
+     1400,
+     671
+    ],
+    "finish": [
+     72,
+     1007,
+     926,
+     84
+    ]
+   }
+  },
+  "open-code": {
+   "name": "open-code",
+   "kind": "film-frame",
+   "src": "assets/video/j2/j2-l4-a.mp4",
+   "tSeconds": 130,
+   "filmHash": "ee2d5ddf8a49",
+   "crop": [
+    96,
+    4,
+    460,
+    484
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "the same fork written in Python",
+   "contentVersion": "2027-01-01c",
+   "px": "460x484",
+   "by": "opening-shots",
+   "marks": {
+    "ask": [
+     9,
+     4,
+     420,
+     64
+    ],
+    "first": [
+     9,
+     74,
+     440,
+     138
+    ],
+    "second": [
+     9,
+     212,
+     440,
+     138
+    ],
+    "other": [
+     9,
+     350,
+     440,
+     134
+    ]
+   }
+  },
+  "open-bench": {
+   "name": "open-bench",
+   "kind": "app",
+   "chunkId": "myroom",
+   "selector": ".pth-words-pinned, .pye-starter",
+   "textSnippet": "Want the whole shape put in for you? Every word in capitals will still be yours to change.",
+   "contentAnchor": "Want the whole shape put in for you? Every word in capitals will still be yours to change.",
+   "cardText": "Your two words: lamp desk Want the whole shape put in for you? Every word in capitals will still be yours to change. Put the shape in for me",
+   "chunkHash": "0af451418be2",
+   "contentVersion": "2027-01-01c",
+   "px": "1544x1292",
+   "by": "opening-shots",
+   "marks": {
+    "jobs": [
+     12,
+     141,
+     1520,
+     351
+    ],
+    "code": [
+     12,
+     520,
+     1520,
+     592
+    ],
+    "shape": [
+     12,
+     1197,
+     385,
+     84
+    ]
+   }
   }
  }
 }

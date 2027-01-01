@@ -437,6 +437,15 @@ const OPENING_PINS = {
     'gaps': { must: [/That is me finished/i, /Run my bot/i], says: 'training build 3 with the greeting line moved across' },
     'bench': { must: [/What your bot has to do/i, /Write the shape for me/i], says: 'the typing page with the three jobs along the top' },
     'extras': { must: [/The Workshop.s extra jobs/i, /Running out of time/i], says: 'the list of extra jobs and the button that leaves it' }
+  },
+  'j2-04': {
+    'talk': { must: [/You are in the canteen/i, /trolley/i], says: 'the canteen room of the adventure, played by a player' },
+    'film': { must: [/fork in the road/i, /no sound/i], says: 'the film card with its three parts' },
+    'canteen': { must: [/You are in the canteen/i, /Run my room/i], says: 'build 1, the canteen room' },
+    'road': { must: [/The lines/i, /Your program/i], says: 'build 3, the library room before any line is moved' },
+    'plan': { must: [/names a place/i, /First word/i], says: 'the five jobs and the two word boxes' },
+    'extras': { must: [/password door/i, /hour nearly up/i], says: 'the four extra jobs' },
+    'bench': { must: [/Your two words/i, /not yet/i, /Your room/i], says: 'the typing page before anything is typed' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];
