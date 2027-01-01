@@ -17,7 +17,8 @@ const CFG = fs.existsSync(path.join(__dirname, 'opening-shots', LESSON + '.js'))
 function filmFrame(FILM) {
   const src = path.join(__dirname, '../../platform', FILM.src), out = path.join(DIR, 'shot-' + FILM.name + '.png'), [x, y, w, h] = FILM.crop, marks = {};
   for (const k in FILM.marks || {}) { const m = FILM.marks[k]; marks[k] = [m[0] - x, m[1] - y, m[2], m[3]]; }
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(FILM.t), '-i', src, '-frames:v', '1', '-vf', 'crop=' + [w, h, x, y].join(':'), out]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', ...(FILM.t ? ['-ss', String(FILM.t)] : []), '-i', src,   /* t: 0 = a still photograph */
+    '-frames:v', '1', '-vf', 'crop=' + [w, h, x, y].join(':'), out]);
   return { name: FILM.name, kind: 'film-frame', src: FILM.src, tSeconds: FILM.t, filmHash: require('crypto').createHash('md5').update(fs.readFileSync(src)).digest('hex').slice(0, 12), crop: FILM.crop, ring: null, inset: null,
     says: FILM.says || 'a moment from the film', contentVersion: T.CONTENT_VERSION, px: w + 'x' + h, by: 'opening-shots', marks };
 }

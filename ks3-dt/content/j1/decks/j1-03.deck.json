@@ -26,60 +26,180 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Lesson 3 · Scoreboard Engineer",
-     "sub": "Build the invisible scorekeeper — J1 · Lesson 3 of 17",
-     "notes": "WHERE THE CLASS IS: coming in, logging in, opening the class link. The lesson opens on the Do-Now — five questions from Lessons 1 and 2 that mark themselves. Micro:bits and cables are out, flat on the desks, angled away from bright windows (LED digits wash out in direct daylight).\n\nSAY: welcome them in. The kit rule stands from last lesson: nothing is plugged in yet.\n\nWHEN TO MOVE: when the Do-Now hands over to the briefing screen, stop the room — eyes front."
+     "sub": "Build a scoreboard that counts — J1 · Lesson 3 of 17",
+     "notes": "WHEN: pupils are coming in and logging in. They open the class link and do a short warm-up: five questions from Lessons 1 and 2. The micro:bits and cables are on the desks. Turn them away from a sunny window, because the small lights are hard to see in bright light.\n\nSAY: welcome. Do the warm-up questions. Leave the micro:bit flat on the desk for now.\n\nTHEN SAY: when your screen says \"Today you turn a micro:bit into a scoreboard\", stop there and look at the board. These opening slides take about six minutes."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "In this lesson you will…",
-     "size": 15,
-     "bullets": [
-      "Make a VARIABLE — a named box where the computer keeps something it needs to remember.",
-      "Use your variable to build a real, working score counter.",
-      "Test your scoring code over several rounds — because a scoreboard that is right once can still be wrong.",
-      "Use a FOREVER LOOP to keep your score on screen — and say how a loop is different from an event."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What do you make?",
+         "A scoreboard. Each time you press button A, the number on the micro:bit goes up by one."
+        ],
+        [
+         "What is new?",
+         "Last lesson, the micro:bit only showed pictures. Today it has to **remember** a number."
+        ],
+        [
+         "How does it remember?",
+         "It uses a **variable**. That is the big word today, and the next slide shows you one."
+        ],
+        [
+         "What is it for?",
+         "At the end there is a race, called the **Reaction Rally**. Your scoreboard counts your score."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: eyes front, briefing waiting on their monitors.\n\nSAY: read the four lines. Land the third one hardest — today is as much about TESTING as building.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: where have you seen a machine that remembers a score? Good answers are a game on a phone, the scoreboard at a match, or a watch that counts steps.\n\nTHEN SAY: every one of those does the same thing inside. Today you build it yourself."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The invisible box behind every score",
-     "size": 15,
-     "shot": "scores-trio",
-     "bullets": [
-      "A VARIABLE is a named box in the computer's memory. The NAME never changes. The VALUE inside can change any time.",
-      "The arcade's HIGH SCORES table, a GAA scoreboard, the step count on a wrist — behind every one is a box like that, called score, or steps.",
-      "Today you make one with your own hands: a box called score, on your micro:bit."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "A variable is a named box",
+     "sub": "A computer uses it to remember something.",
+     "show": [
+      {
+       "beside": "open-box",
+       "share": 0.52,
+       "with": [
+        [
+         "What is inside",
+         "A number. Here it is **3**. It can change at any time.",
+         "value"
+        ],
+        [
+         "The name",
+         "This box is called **score**. The name never changes.",
+         "name"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: point at each photo as you name it. Then say the box sentence twice, slowly — name stays, value changes. The film's opening animation shows exactly this box in 3D; you are giving them the idea first, on purpose.\n\nWHEN TO MOVE: straight on."
+     "notes": "DO: point to the name on the front of the box. Then point to the number inside it.\n\nSAY: there is no real box inside the micro:bit. The box is a way to picture how a computer remembers.\n\nASK: somebody scores one more point. What changes, the name or the number? The answer is the number. It becomes 4. The box is still called score.\n\nTHEN SAY: if the computer had no box, it would forget the score at once."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Two shapes of code",
-     "shot": "variable-box",
-     "bullets": [
-      "Last lesson was all EVENTS — code that sits and WAITS: when THIS happens, do THAT.",
-      "Today you add the LOOP — code that never stops. The forever block starts by itself and goes round and round.",
-      "Your scoreboard uses BOTH at once: buttons change the number, the loop keeps showing it."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Set or change? They are different",
+     "sub": "Two blocks can alter the number in the box.",
+     "show": [
+      {
+       "label": 190,
+       "rows": [
+        [
+         "**set** score to 1",
+         "Throws away the old number and puts 1 in the box. Press it ten times, and it is still 1."
+        ],
+        [
+         "**change** score by 1",
+         "Keeps the old number and **adds** 1 to it. Press it ten times, and it goes up by 10."
+        ]
+       ]
+      },
+      {
+       "bar": "You will use both today. One is right for counting. The other is right for starting again at 0."
+      }
      ],
-     "notes": "SAY: the picture is from the film — the named box the animation builds. Keep the split simple: buttons CHANGE, the loop SHOWS. Pupils meet the same sentence again on the last screen of the hour.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: read each row aloud.\n\nDO: act it out. Hold up three fingers. Say \"set to 1\", and hold up one finger. Hold up three fingers again. Say \"change by 1\", and hold up four.\n\nASK: your scoreboard shows 7. You want it to show 0 again. Which block do you need, set or change? The answer is set.\n\nALSO SAY: this is the mistake most people make today. If your scoreboard is stuck on 1, you have used set where you need change."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour works",
-     "size": 15,
-     "bullets": [
-      "The Scoreboard Ladder has three rungs, each one an upgrade — and each rung starts with its OWN short film.",
-      "Watch the rung's film, build that step yourself, then PROVE it on the micro:bit. The micro:bit is the judge.",
-      "The question of the hour: is your scoreboard counting, or is it lying? How would you KNOW? Your tests answer that.",
-      "Then you register your scoreboard, and the hour ends in the REACTION RALLY — a whole-class speed test, scored on the scoreboards you built, in secret teams.",
-      "There are three badges today: Scorekeeper, Rig Registered and Rally Contender. Stuck? The Debug Hint costs 2 XP."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your program has two parts",
+     "sub": "This is the finished program in MakeCode.",
+     "show": [
+      {
+       "labels": "open-stacks",
+       "up": [
+        [
+         "When you press A",
+         "Add 1 to the number in the box.",
+         "button"
+        ],
+        [
+         "All the time",
+         "Show the number that is in the box.",
+         "loop"
+        ]
+       ],
+       "down": [
+        [
+         "The practice micro:bit",
+         "You try your program here first.",
+         "sim"
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: plant the counting-or-lying question with weight — it is the hour's spine, and Rung 3's multi-round test answers it. Tease the Rally without the rules (they come at the Rally stop): teams are already mixed and sealed, and nobody learns who is with who until the very end.\n\nWHEN TO MOVE: straight on to the ladder slide."
+     "notes": "DO: point to each group of blocks, then read its label aloud.\n\nSAY: the word on the second group is **forever**. Everything inside it happens again and again, and never stops. That is why the new number always appears.\n\nASK: which part adds to the score? The answer is the one for button A. ASK: which part puts it on the screen? The answer is the forever part.\n\nTHEN SAY: do not copy this now. A film shows you how to build each part."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, in five steps",
+     "sub": "You do them in this order.",
+     "show": [
+      {
+       "label": 215,
+       "rows": [
+        [
+         "1. Watch one film",
+         "It explains what a variable is. It lasts about a minute and a half."
+        ],
+        [
+         "2. Climb three rungs",
+         "A rung is one small job. Each rung has its own film. Watch it, then build it."
+        ],
+        [
+         "3. Save your work",
+         "You put your program into your Google Drive."
+        ],
+        [
+         "4. The Reaction Rally",
+         "A race for the whole class. Everybody gets two goes."
+        ],
+        [
+         "5. Finish",
+         "Three questions, one puzzle, and **How did it go?**"
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: these are the five steps. Read each row aloud.\n\nTHEN SAY: you need a working scoreboard for the race. So the building matters. Take the time to test it.\n\nALSO SAY: you and your partner each build your own program. You share the micro:bit. Take turns to put your program on it."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 270,
+       "rows": [
+        [
+         "You do not know what to do",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "The score stays at 1",
+         "You have used **set**. Swap that block for **change score by 1**."
+        ],
+        [
+         "The screen is empty",
+         "Put **show number score** back inside **forever**."
+        ],
+        [
+         "The real micro:bit has not changed",
+         "It still has the old program. Click Download, and drag the new file onto MICROBIT."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read each row aloud.\n\nTHEN SAY: remember the last one. When you alter your blocks, the practice micro:bit on your screen changes straight away. The real one does not. You must download the program again."
     }
    ]
   },
@@ -91,17 +211,79 @@
     {
      "kind": "bullets",
      "bg": "section",
-     "heading": "The Scoreboard Ladder — build it",
+     "heading": "Start here: one film, then a new project",
      "size": 15,
      "shot": "rung1",
      "bullets": [
-      "Back to your screens: read the briefing, press Start the lesson, and the ladder begins.",
-      "Set up first: make a NEW project called scoreboard. Do NOT open last lesson's project — today starts from empty.",
-      "On each rung, press play on its short film, build exactly what it showed, then run the proof steps on the card.",
-      "Rung 2 makes you BREAK your program on purpose — the dark display is part of the lesson, not a mistake.",
-      "Finish all three rungs and the stretch appears: teach your micro:bit to remember the best score ever."
+      "Go back to your screen and click **Start the lesson**.",
+      "Watch **What is a variable?** It has no sound, so read the words on it.",
+      "Open MakeCode. Click **New Project** and name it **scoreboard**.",
+      "Do not open your project from last lesson. Start a new one.",
+      "Click **Start climbing**. Then stop, and look at the board."
      ],
-     "notes": "[film-led] — the rung films are the teaching and are never replaced by a live demonstration; each card serves ONLY its own section, so nobody can stray into a later step.\n\nWHERE THE CLASS IS: about to press Start the lesson.\n\nSAY: read the five lines, then send them in. While they climb, circulate on ONE question — \"show me the multi-round test\". A pupil who says \"mine is broken, it only says 1\" has just met the difference between set and change: send her to Rung 2's film, not to the answer. A DARK display means the show block came out of the forever loop — ask \"where does the showing happen?\".\n\nWHAT THEY WILL SEE: rung cards like the picture — the rung's own film on top, the steps, the proof, the Debug Hint.\n\nWHEN TO MOVE: nothing to deliver until the Rally — the next screen (Register Your Rig) runs itself. When most pairs have registered, stop the room."
+     "notes": "WHEN: the opening is over, and pupils go back to their screens.\n\nSAY: read the five lines aloud. Then let them start.\n\nDO: walk around. Check that every project is new, and that its name is scoreboard.\n\nNEXT: after about three minutes, when most pupils can see rung 1, stop the class and show the next slide."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "What a rung looks like",
+     "sub": "This is rung 2. Every rung has the same parts.",
+     "show": [
+      {
+       "beside": "open-rung",
+       "share": 0.52,
+       "with": [
+        [
+         "Your challenge",
+         "What your scoreboard must do by the end of this rung.",
+         "target"
+        ],
+        [
+         "Build",
+         "Watch the film first. Then follow these steps in MakeCode."
+        ],
+        [
+         "Prove it",
+         "The yellow box is a test. Do every step of it.",
+         "test"
+        ],
+        [
+         "It worked!",
+         "Click it only after the test. **Debug Hint** helps if it did not work."
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nDO: point to each part, then read its label aloud.\n\nSAY: the film comes before this screen. To see it again, click Watch the film again. Pause it while you copy each step. A Debug Hint costs 2 points, and that is fine if you need it.\n\nASK: when do you click \"It worked\"? The answer is when you have done every step of the test, and it did what it should."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "In rung 2, you break it on purpose",
+     "show": [
+      {
+       "label": 190,
+       "rows": [
+        [
+         "What you do",
+         "Your scoreboard is counting. The test tells you to drag **show number score** out of **forever**."
+        ],
+        [
+         "What you see",
+         "The practice micro:bit goes **dark**. You have not done anything wrong."
+        ],
+        [
+         "Why it happens",
+         "Nothing is telling it to show the number any more. The box still has the score in it."
+        ],
+        [
+         "What you do next",
+         "Put the block back. The number appears again."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read each row aloud.\n\nTHEN SAY: this is how you find out what a block does. You take it away, and see what stops working.\n\nALSO SAY: the real micro:bit does not go dark. It still has the program you gave it before.\n\nDO: now let them build. Leave this slide up. Walk around and ask each pair: \"Show me your score going up.\" If a score is stuck on 1, tell that pupil to watch the rung 2 film again. Fast pupils are offered one more job, a high score keeper."
     }
    ]
   },
@@ -113,14 +295,16 @@
     {
      "kind": "bullets",
      "bg": "section",
-     "heading": "Register Your Rig — before the Rally",
+     "heading": "Save your scoreboard before the race",
      "shot": "rig",
      "bullets": [
-      "Your scoreboard is built — now it gets checked in, like a rally car before the race.",
-      "It is the same routine as last lesson: press Download, open drive.google.com, click into School, then DT Work, and drag scoreboard.hex in.",
-      "Press Check my Drive — the website really looks. When it is registered, you are ready to compete."
+      "Your screen says **Register your rig**. Your rig is your scoreboard program.",
+      "In MakeCode, click **Download**. The file is called **scoreboard**.",
+      "Go to **drive.google.com**. Open **School**, then open **DT Work**.",
+      "Drag the file from your Downloads into DT Work.",
+      "Go back to the lesson and click **Check my Drive**."
      ],
-     "notes": "WHERE THE CLASS IS: this slide is delivered in the SAME front moment as the ladder slide — it is what comes after the climbing, so they hear it once now and meet it again on screen.\n\nSAY: one sentence is enough — \"when the ladder is climbed, register your rig; it is last lesson's Drive routine with a racing name.\"\n\nWHEN TO MOVE: send them to the ladder. The room runs itself until the Rally."
+     "notes": "WHEN: pupils reach this at different times, as they finish the ladder. You do not need to stop the class. Put this slide up when the first few pupils get there, about 35 minutes into the lesson.\n\nSAY, to anybody who asks: it is the same as last lesson. Only the name of the file is different.\n\nDO: look for pupils whose screen says that the file was not found. Nearly always, the file is beside the DT Work folder and not inside it.\n\nNEXT: about 42 minutes into the lesson, stop the class for the race. A pupil who has not saved yet can do it later."
     }
    ]
   },
@@ -131,35 +315,96 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "STOP — The Reaction Rally",
-     "size": 15,
-     "shots": [
-      "rally"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The Reaction Rally",
+     "sub": "It is a race. Your own scoreboard keeps your score.",
+     "show": [
+      {
+       "rows": [
+        [
+         "What do you do?",
+         "Press button A as many times as you can in **five seconds**."
+        ],
+        [
+         "Who plays?",
+         "Everybody. You get two goes. Your partner is the **referee**, who checks that it is fair. Then you swap."
+        ],
+        [
+         "Is it a team game?",
+         "Yes, and the teams are **secret**. The website has put you in one of four teams."
+        ],
+        [
+         "Who wins?",
+         "The team with the best scores. Nobody knows who is in which team until the end."
+        ]
+       ]
+      }
      ],
-     "bullets": [
-      "The speed test your scoreboard was built for: press button A as fast as you can, for five seconds.",
-      "You play in your pair, but every pupil plays for HERSELF: two goes each, your scores under your own name.",
-      "You are secretly on a team: the website has mixed the class into four hidden teams, and nobody learns who is with who until the reveal.",
-      "One of you plays while the other REFEREES. Then you swap. The referee keeps it fair."
-     ],
-     "notes": "WHERE THE CLASS IS: rigs registered, eyes front. THE PROJECTOR IS STILL ON THIS DECK — the switch to the live lobby comes after the next slide.\n\nSAY: read the four lines with relish — this is the payoff of the hour. The fairness line matters: every score goes in under the player's own name, and the referee's eyes are the anti-cheat.\n\nWHEN TO MOVE: straight on to the rules slide."
+     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read each question aloud. Then read its answer.\n\nTHEN SAY: nobody can help their friends, because nobody knows who is on their team. So just do your best.\n\nALSO SAY: if you have no partner, you play both goes yourself and check your own number."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The rules of the Rally",
-     "size": 15,
-     "bullets": [
-      "Before every go: the player presses B for a fresh 0 — the referee checks the display really shows 0.",
-      "The REFEREE presses Start the 5 seconds on the PLAYER'S screen. 3, 2, 1, GO.",
-      "When the timer stops — hands off. Presses after the stop do not count, and the referee is watching.",
-      "Enter EXACTLY the number the micro:bit shows (a two-digit score scrolls past over and over — watch it come round).",
-      "Two goes each, swap jobs, then everyone presses Send in my scores on her OWN screen. Then eyes on the big screen."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "One go, step by step",
+     "show": [
+      {
+       "label": 200,
+       "rows": [
+        [
+         "1. Start at 0",
+         "Player: press **B**. Referee: check that the micro:bit shows 0."
+        ],
+        [
+         "2. Start the clock",
+         "Referee: click **Start the 5 seconds** on the **player’s** screen."
+        ],
+        [
+         "3. Press A",
+         "Player: press A as fast as you can. **Stop** when the time ends."
+        ],
+        [
+         "4. Read the number",
+         "A number like 23 slides across, one digit at a time. Watch it twice."
+        ],
+        [
+         "5. Put it in",
+         "Player: set that number on your own screen. Then have your second go."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: eyes front, about to play.\n\nSAY: walk the five rules once, slowly. Then send them in.\n\nDO, in this order: (1) switch the projector to the teacher tools — Live tab, Rally view: the sealed-teams lobby with its live scores-received counter goes on the big screen. If teams were never assigned, press Auto-assign hidden teams NOW, before any countdown — never after scores land. (2) Walk the room while they play; the referees do the policing, so you are watching for pairs who have not started, not for cheats. (3) When everyone is in — or a straggler has had a fair ninety seconds — stop the room; a pupil who never sends can call her total out to you. Never hold the payoff for a straggler. (4) Say it aloud BEFORE you press it: \"Somebody in this room just carried their team to victory, and nobody knows who is with who.\" THEN press REVEAL THE TEAMS — the bars race on the projector and every pupil's screen flips to her team at the same moment.\n\nWHAT THEY WILL SEE: the Rally console (the picture on the stop slide): the timer, two goes, the referee's tick, Send in my scores — and the send button says on it what wakes it.\n\nWHEN TO MOVE: after the reveal, bring the deck back up — the finish line."
+     "notes": "SAY: read each row aloud, slowly.\n\nDO: show one go at the front with a pupil, if you have time.\n\nASK: whose screen is the clock on? The answer is the player's screen. ASK: do presses after the time ends count? The answer is no."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Where you put your scores",
+     "show": [
+      {
+       "beside": "open-rally",
+       "share": 0.55,
+       "with": [
+        [
+         "The clock",
+         "The referee clicks the button here."
+        ],
+        [
+         "Go 1 and Go 2",
+         "Click **+** and **−** until it matches your micro:bit."
+        ],
+        [
+         "The tick box",
+         "It is lower down. Tick it to say you played fairly."
+        ],
+        [
+         "The last button",
+         "Click **Send in my scores**. Then watch the big screen."
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each part of the picture as you read its row.\n\nSAY: both of you send in your own scores, each on your own screen.\n\nDO, in this order:\n1. Put the teacher tools on the big screen. Open the Live tab, then the Rally view. If there are no teams yet, click Auto-assign hidden teams **before** anybody starts.\n2. Let them play. Walk around, and look for pairs who have not started.\n3. When nearly all the scores are in, stop the class. Give the last few pupils a minute and a half. After that, a pupil can call out their score to you.\n4. SAY: \"Somebody in this room has just won it for their team, and nobody knows who is on it.\"\n5. Click REVEAL THE TEAMS. Each pupil's screen shows their team at the same moment.\n\nNEXT: after the cheering, put these slides back on the board."
     }
    ]
   },
@@ -170,19 +415,29 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "2",
-     "heading": "STOP — The finish line",
-     "shots": [
-      "selfeval"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The end of the lesson",
+     "show": [
+      {
+       "label": 260,
+       "rows": [
+        [
+         "1. Three questions",
+         "These are marked. Do them on your own. Read each one twice."
+        ],
+        [
+         "2. One puzzle",
+         "Build the scoreboard again with four blocks. Put them in **two** groups, just like your program."
+        ],
+        [
+         "3. How did it go?",
+         "Tell your teacher honestly. Everybody does this before they leave."
+        ]
+       ]
+      }
      ],
-     "bullets": [
-      "Three questions — and these ARE marked. Think like a scoreboard engineer.",
-      "Then Build the Scoreboard: put four real blocks into TWO separate stacks — the loop's job and the button's job.",
-      "Then How did it go? — four honest ratings and a private comment. Everyone finishes it before leaving."
-     ],
-     "notes": "WHERE THE CLASS IS: buzzing from the reveal. Settle them with the marked-questions line.\n\nSAY: read the three bullets. The two-stack puzzle is the whole lesson in one screen — the loop shows, the button changes.\n\nWHAT THEY WILL SEE: the three questions, the two labelled boxes, then the final screen (the picture).\n\nWHEN TO MOVE: as the room finishes, the last slide goes up."
+     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read each row aloud.\n\nTHEN SAY: for the puzzle, think about what each part of your program did. One part changed the number. The other part showed it.\n\nALSO SAY: only I can read what you write in the last box."
     }
    ]
   },
@@ -197,11 +452,13 @@
      "heading": "Before you leave",
      "sub": "See you in a fortnight.",
      "bullets": [
-      "Switch your micro:bit off the way Lesson 2 taught you: hold the black button on the back for about 5 seconds, until the red light fades. Then hand it and the cable back.",
-      "Sign out properly — if you stay signed in, the next person at this machine IS you.",
-      "Next lesson you become a bug detective: a games company has shipped a broken game, and four complaints are waiting for you."
+      "Hold down the small black button on the **back** of the micro:bit for about 5 seconds. The red light fades.",
+      "If the cable is still in, the light may blink slowly. That is normal.",
+      "Unplug the cable. Hand back the micro:bit and the cable.",
+      "Sign out. If you do not, the next person here can see your work.",
+      "Next lesson, a game is broken, and you are the detective who finds out why."
      ],
-     "notes": "SAY: both lines are rules — kit back, signed out — so say them as rules and keep this short. Then the tease: Lesson 4 is a Scratch detective story — a games company called OLS GAMES has shipped a broken game called Shark Attack, and they will read real code to find four real bugs."
+     "notes": "WHEN: pupils have finished How did it go? This lesson has no packing up screen, so this slide and your voice are the only place they hear it.\n\nSAY: read each line, and wait for the class to do it before you read the next one.\n\nDO: count the micro:bits and the cables back in.\n\nALSO SAY: in Lesson 4, a company called OLS GAMES has made a game called Shark Attack, and it does not work properly. You read its code and find out why."
     }
    ]
   }

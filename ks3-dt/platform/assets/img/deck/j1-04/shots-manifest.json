@@ -88,6 +88,258 @@
    },
    "chunkHash": "5a97f53a6692",
    "px": "1372x351"
+  },
+  "open-log": {
+   "name": "open-log",
+   "kind": "app",
+   "chunkId": "board",
+   "selector": ".case-log-input, .case-close-btn",
+   "textSnippet": "Three restarts, a clean point every time — the scoreboard tells the truth",
+   "contentAnchor": "Three restarts, a clean point every time — the scoreboard tells the truth",
+   "cardText": "Three restarts, a clean point every time — the scoreboard tells the truth",
+   "chunkHash": "e7b6f380eb65",
+   "contentVersion": "2027-01-01a",
+   "px": "1224x564",
+   "by": "opening-shots",
+   "marks": {
+    "log": [
+     12,
+     12,
+     1200,
+     148
+    ],
+    "tick": [
+     12,
+     395,
+     1200,
+     159
+    ]
+   }
+  },
+  "open-board": {
+   "name": "open-board",
+   "kind": "app",
+   "chunkId": "board",
+   "selector": ".case-board-count, .case-board-grid",
+   "textSnippet": "START HERE · get the broken game",
+   "contentAnchor": "SEALED UNTIL YOU HAVE THE GAME",
+   "cardText": "0 of 4 cases closed 🎥 Detective’s Handbook training film · watch any time 📥 Evidence Intake START HERE · get the broken game CASE 01 · TRAINING The Frozen Shark ★★★★★ 🔧 SEALED UNTIL YOU HAVE THE GAME CASE 02 The Broken Scoreboard ★★★★★ 🔧🔧 SEALED UNTIL YOU HAVE THE GAME CASE 03 The Vanishing Fish ★★★★★ 🔧🔧🔧 SEALED UNTIL YOU HAVE THE GAME CASE 04 The White Void ★★★★★ 🔧🔧🔧🔧 SEALED UNTIL YOU HAVE THE GAME JOB 05 · STRETCH The Jellyfish Job ★★★★★ SEALED UNTIL CASE 01 CLOSES RELEASE DESK Ship the fixed game SEALED UNTIL ALL 4 CLOSE",
+   "chunkHash": "e7b6f380eb65",
+   "contentVersion": "2027-01-01a",
+   "px": "1640x898",
+   "by": "opening-shots",
+   "marks": {
+    "intake": [
+     419,
+     80,
+     389,
+     413
+    ],
+    "film": [
+     8,
+     81,
+     386,
+     410
+    ],
+    "case1": [
+     833,
+     80,
+     388,
+     412
+    ],
+    "release": [
+     1246,
+     518,
+     387,
+     373
+    ]
+   }
+  },
+  "open-intake": {
+   "name": "open-intake",
+   "kind": "app",
+   "chunkId": "board",
+   "selector": ".case-filecard",
+   "textSnippet": "Detectives look at the real game for themselves. Open the broken game on your own screen:",
+   "contentAnchor": "Detectives look at the real game for themselves. Open the broken game on your own screen:",
+   "cardText": "EVIDENCE INTAKE Get the broken game Detectives look at the real game for themselves. Open the broken game on your own screen: ⬇️ Download the broken game Open the Scratch editor ↗ ⬇️ Download the evidence Click Download the broken game. 🧪 Open Scratch Click Open the Scratch editor. No login needed. 📂 Load the game Click File, then ‘Load from your computer’. 🗂️ Keep both tabs open Case board here, game in Scratch. 🗂️ Look around Click each sprite (character) to see its blocks. The broken game is open in Scratch and I can see its code ← Pin it back on the board",
+   "chunkHash": "e7b6f380eb65",
+   "contentVersion": "2027-01-01a",
+   "px": "1344x1618",
+   "by": "opening-shots",
+   "marks": {
+    "tick": [
+     72,
+     1333,
+     1200,
+     110
+    ]
+   }
+  },
+  "open-release": {
+   "name": "open-release",
+   "kind": "app",
+   "chunkId": "board",
+   "selector": ".case-filecard .intro-kicker, .case-rc-btn",
+   "textSnippet": "Full sixty-second run — every fix held",
+   "contentAnchor": "Full sixty-second run — every fix held",
+   "cardText": "RELEASE DESK Full sixty-second run — every fix held",
+   "chunkHash": "e7b6f380eb65",
+   "contentVersion": "2027-01-01a",
+   "px": "1224x906",
+   "by": "opening-shots",
+   "marks": {
+    "list": [
+     52,
+     317,
+     1160,
+     210
+    ],
+    "score": [
+     12,
+     618,
+     280,
+     88
+    ],
+    "tick": [
+     12,
+     786,
+     1200,
+     110
+    ]
+   }
+  },
+  "open-scratch": {
+   "name": "open-scratch",
+   "kind": "film-frame",
+   "src": "assets/video/l4/l4-tutorial.mp4",
+   "tSeconds": 190,
+   "filmHash": "ae59f707adee",
+   "crop": [
+    0,
+    40,
+    1280,
+    620
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "the Scratch editor with the shark game open: blocks, scripts, stage and sprites",
+   "contentVersion": "2027-01-01a",
+   "px": "1280x620",
+   "by": "opening-shots",
+   "marks": {
+    "scripts": [
+     315,
+     55,
+     465,
+     400
+    ],
+    "stage": [
+     790,
+     55,
+     485,
+     360
+    ],
+    "sprites": [
+     790,
+     522,
+     170,
+     82
+    ],
+    "blocks": [
+     65,
+     55,
+     245,
+     400
+    ]
+   }
+  },
+  "open-ticket": {
+   "name": "open-ticket",
+   "kind": "app",
+   "chunkId": "board",
+   "selector": ".case-filecard .intro-kicker, .case-evidence",
+   "textSnippet": "ChompChamp07’s screenshot: the score stuck on 0.",
+   "contentAnchor": "ChompChamp07’s screenshot: the score stuck on 0.",
+   "cardText": "CASE 02 ChompChamp07’s screenshot: the score stuck on 0.",
+   "chunkHash": "e7b6f380eb65",
+   "contentVersion": "2027-01-01a",
+   "px": "1224x1436",
+   "by": "opening-shots",
+   "marks": {
+    "ticket": [
+     12,
+     158,
+     1200,
+     277
+    ],
+    "stars": [
+     46,
+     194,
+     82,
+     38
+    ],
+    "picture": [
+     12,
+     463,
+     1200,
+     962
+    ]
+   }
+  },
+  "open-steps": {
+   "name": "open-steps",
+   "kind": "app",
+   "chunkId": "board",
+   "selector": ".case-filecard .case-step, .case-clue",
+   "textSnippet": "Click the green flag. Steer the shark onto the fish. Listen for the bite, then check the score.",
+   "contentAnchor": "Click the green flag. Steer the shark onto the fish. Listen for the bite, then check the score.",
+   "cardText": "1 · SEE IT HAPPEN Click the green flag. Steer the shark onto the fish. Listen for the bite, then check the score. Need a clue? Open the clue steps",
+   "chunkHash": "e7b6f380eb65",
+   "contentVersion": "2027-01-01a",
+   "px": "1224x536",
+   "by": "opening-shots",
+   "marks": {
+    "clue": [
+     12,
+     442,
+     523,
+     84
+    ],
+    "look": [
+     12,
+     381,
+     1200,
+     44
+    ]
+   }
+  },
+  "open-moth": {
+   "name": "open-moth",
+   "kind": "film-frame",
+   "src": "assets/img/l4/l4-moth.jpg",
+   "tSeconds": 0,
+   "filmHash": "12d508a07c8e",
+   "crop": [
+    0,
+    250,
+    950,
+    500
+   ],
+   "ring": null,
+   "inset": null,
+   "says": "the real 1947 notebook page with the moth taped onto it",
+   "contentVersion": "2027-01-01a",
+   "px": "950x500",
+   "by": "opening-shots",
+   "marks": {
+    "moth": [
+     130,
+     150,
+     290,
+     130
+    ]
+   }
   }
  }
 }

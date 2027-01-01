@@ -274,6 +274,14 @@ const OPENING_PINS = {
     'rung': { must: [/every press of button A/i, /debug hint/i], says: 'rung 2, with its challenge, its test and its buttons' },
     'rally': { must: [/referee/i, /start the 5 seconds/i], says: 'the clock and the two score boxes' }
   },
+  'j1-04': {
+    'board': { must: [/Evidence Intake/i], says: 'the Case Board, before any case is open' },
+    'intake': { must: [/Get the broken game/i], says: 'the card that gives her the broken game' },
+    'ticket': { must: [/The Broken Scoreboard/i], says: 'the top of a case file: the ticket and the picture' },
+    'steps': { must: [/Find the one wrong thing/i], says: 'parts 1 and 2 of a case file' },
+    'log': { must: [/Only tick if you saw it work/i], says: 'the case log and the last tick' },
+    'release': { must: [/Play the whole game for a minute/i], says: 'the whole-game check at the Release Desk' }
+  },
   'j1-05': {
     'contracts': { must: [/catch it/i, /quiz master/i], says: 'the contracts to choose from' },
     'contract': { must: [/studio name/i, /sign the contract/i], says: 'the foot of an opened contract' },

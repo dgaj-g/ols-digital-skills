@@ -27,57 +27,180 @@
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Lesson 2 · Make It Move",
      "sub": "A real computer in your hands, and you make it react — J1 · Lesson 2 of 17",
-     "notes": "WHERE THE CLASS IS: coming in, logging in, opening the class link from Google Classroom. The lesson opens on the Do-Now — five quick questions from Lesson 1 that mark themselves. The micro:bits and cables are already out, flat on the desks.\n\nSAY: welcome them in. One rule before anything else: the micro:bit and its cable stay flat on the desk — nobody plugs anything in until the film shows how.\n\nWHEN TO MOVE: when the Do-Now hands over to today's briefing screen (it types itself out), stop the room — eyes front."
+     "notes": "WHEN: pupils are coming in and logging in. They open the class link, and do a short warm-up of questions from Lesson 1. The micro:bits and their cables are on the desks already.\n\nSAY: welcome. Leave the micro:bit and its cable flat on the desk for now. A film will show you how to plug it in.\n\nTHEN SAY: when your screen says \"Today you and a partner make a tiny computer react\", stop there and look at the board. These opening slides take about six minutes."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "In this lesson you will…",
-     "bullets": [
-      "Learn what an INPUT and an OUTPUT are — and spot them in machines all around you.",
-      "Build a real program on a real micro:bit — a computer small enough to hold — and make it react when you press it.",
-      "Test your program with your own hands — and when it does not do what you wanted, work out why yourself."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a micro:bit?",
+         "A real computer that fits in your hand. It has two buttons and 25 tiny lights. There is one on your desk."
+        ],
+        [
+         "What do you do today?",
+         "You tell it what to do. Press a button, and it shows a picture. Shake it, and it shows a different one."
+        ],
+        [
+         "How do you tell it?",
+         "You build a **program**. A program is a list of instructions that a computer follows."
+        ],
+        [
+         "What do you finish with?",
+         "A program of your own, working on a real micro:bit and saved in your Google Drive."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: eyes front, briefing screen waiting on their monitors.\n\nSAY: read the three lines out. Tell them the third one is the real skill — today they learn what programmers do when a thing does NOT work.\n\nWHEN TO MOVE: straight on."
+     "notes": "DO: hold up a micro:bit while you talk.\n\nSAY: read each question aloud. Then read its answer.\n\nASK: what other things have a small computer inside them? Take two or three answers. Good ones are a washing machine, a car, a watch and a games controller.\n\nTHEN SAY: today you find out how a machine like that knows when to do something."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What today is",
-     "bullets": [
-      "Today you get a micro:bit in your hands: a real computer the size of a biscuit, with two buttons and a grid of 25 tiny lights.",
-      "You and the person beside you share ONE micro:bit — but you BOTH build every program, each on your own computer.",
-      "By the end of the hour it will react to your press and your shake — because you told it how."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "This is a micro:bit",
+     "sub": "This one has a program on it. Somebody has just pressed button A.",
+     "show": [
+      {
+       "labels": "open-microbit",
+       "up": [
+        [
+         "Button A",
+         "Press it, and the program does something.",
+         "a"
+        ],
+        [
+         "25 tiny lights",
+         "They light up to make a picture. Here it is a heart.",
+         "lights"
+        ],
+        [
+         "Button B",
+         "This one can do something different.",
+         "b"
+        ]
+       ],
+       "down": []
+      }
      ],
-     "notes": "SAY: hold a micro:bit up while you talk — the thing itself is the hook. The sharing rule matters: both of them build on their own screens; the device is shared only for the real test.\n\nWHEN TO MOVE: straight on."
+     "notes": "DO: point to each part on the board. Let pupils find the same part on the one on their desk.\n\nSAY: read each label aloud.\n\nTHEN SAY: a new micro:bit does not know what to do when you press button A. Your program tells it."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Three words that run the hour",
-     "size": 15,
-     "shot": "inputs-trio",
-     "bullets": [
-      "INPUT — something happens: you press a button, or you take a step.",
-      "OUTPUT — something reacts: the doors open, the green man lights up, the count goes up.",
-      "EVENT — the rule connecting them: when THIS happens, do THAT.",
-      "Every machine that reacts to you works on that one idea — and these three photos are today's proof."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Three words to know today",
+     "show": [
+      {
+       "picture": "inputs-trio",
+       "share": 0.95
+      },
+      {
+       "three": [
+        [
+         "Input",
+         "What **you** do to a machine. You press a button, or you take a step."
+        ],
+        [
+         "Output",
+         "What the machine does **back**. The doors open, or the count goes up."
+        ],
+        [
+         "Event",
+         "The rule that joins them: **when** this happens, **do** that."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: point at each photo as you name it — the lift button is pure input; the crossing is a press (input) becoming a green man (output); the tracker senses every step. Then say the event sentence slowly: when THIS happens, do THAT. The lesson repeats these three words on their screens — you are giving the answers first, on purpose.\n\nWHEN TO MOVE: straight on."
+     "notes": "DO: point to each photo as you talk about it.\n\nSAY: you press the button in a lift, and the doors open. The press is the input. The doors opening is the output.\n\nASK: what is the input at the crossing? The answer is pressing the button. ASK: what is the output? The answer is the green man.\n\nTHEN SAY: on the micro:bit, pressing button A is an input. The heart lighting up is an output."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour works",
-     "size": 15,
-     "bullets": [
-      "First you watch a short film — and you BUILD ALONG with it on your own screen, in a website called MakeCode.",
-      "Then comes the Signal Relay Ladder: four small challenges, called rungs, that you climb in order.",
-      "Nobody marks the ladder. The micro:bit itself is the judge — either it does what the card says, or it doesn't.",
-      "Stuck on a rung? The Debug Hint button nudges you towards the fix without giving it away — it costs 2 XP.",
-      "Two badges are waiting today: Signal Relay for the ladder, and Vault Keeper for saving your program safely into your Google Drive."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, in five steps",
+     "sub": "You do them in this order.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "1. Watch and copy",
+         "A film shows you how to build your first program. You build it at the same time."
+        ],
+        [
+         "2. Act it out",
+         "You and your partner stand up and pretend to be the machine."
+        ],
+        [
+         "3. Climb the ladder",
+         "You build three more small programs. Each one is called a **rung**."
+        ],
+        [
+         "4. Save your work",
+         "You put your program into your Google Drive."
+        ],
+        [
+         "5. Finish",
+         "You answer two questions, do one puzzle, and clear the micro:bit for the next class."
+        ]
+       ]
+      }
      ],
-     "notes": "SAY: the judge line is the tone of the hour — honest testing, not guessing. The Debug Hint is allowed and priced, not cheating.\n\nWHEN TO MOVE: straight on to the film slide."
+     "notes": "SAY: these are the five steps. Read each row aloud.\n\nTHEN SAY: I will stop the class before steps 2, 3, 4 and 5 and show you what to do. So you do not have to remember it all now.\n\nALSO SAY: nobody marks the ladder. You know that you are right when the micro:bit does what the screen asked for."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "One micro:bit between two people",
+     "show": [
+      {
+       "rows": [
+        [
+         "You **both** build",
+         "Each of you builds every program, on your own computer."
+        ],
+        [
+         "You **share** the micro:bit",
+         "Take turns. One person tries their program on it. Then the other person does."
+        ],
+        [
+         "You both use one **project**",
+         "A project is where your program is kept. Name it **make-it-move**, and use it all lesson."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read each row aloud.\n\nASK: who builds the programs, you or your partner? The answer is both of you, each on your own computer.\n\nTHEN SAY: if you have no partner today, you do the same work and you keep the micro:bit to yourself."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "You do not know what to do",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "Nothing happens when you press A",
+         "Look at your blocks. One block must be **inside** the other."
+        ],
+        [
+         "The film is going too fast",
+         "Pause it. Do that step. Then press play."
+        ],
+        [
+         "The micro:bit is not working",
+         "Check the cable. If it still does not work, use the one on your screen."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: read each row aloud.\n\nTHEN SAY: most programs do not work the first time. That is normal. You look for the mistake, fix it, and try again."
     }
    ]
   },
@@ -87,19 +210,49 @@
    "label": "The film, build along",
    "slides": [
     {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "MakeCode is where you build",
+     "sub": "MakeCode is a website. You make this program in the film.",
+     "show": [
+      {
+       "beside": "open-makecode",
+       "share": 0.64,
+       "with": [
+        [
+         "A practice micro:bit",
+         "Try your program here first. Click its buttons with your mouse.",
+         "practice"
+        ],
+        [
+         "Where the blocks are kept",
+         "Click a word, such as Input. Its blocks slide out.",
+         "list"
+        ],
+        [
+         "Your program",
+         "Drag blocks here and fit them together.",
+         "program"
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each part, then read its label aloud.\n\nSAY: the blocks are instructions. This program says: when button A is pressed, show a heart. You can see the heart on the practice micro:bit.\n\nTHEN SAY: the practice micro:bit is called the **simulator**. You will hear that word in the lesson. It means the pretend one on your screen."
+    },
+    {
      "kind": "bullets",
      "bg": "section",
-     "heading": "The film — build along",
+     "heading": "Watch the film and build along",
      "size": 15,
      "shot": "film",
      "bullets": [
-      "Back to your screens: read the briefing on screen, then press Start the lesson.",
-      "Watch the film on your OWN computer and BUILD ALONG on your own screen — both of you, at the same time.",
-      "The film names the project make-it-move — type the name exactly. You use this one project all lesson.",
-      "When the film reaches the real micro:bit, pick ONE of your two computers for that part — one micro:bit between you.",
-      "When the film finishes, stop and look up."
+      "Go back to your screen and click **Start the lesson**.",
+      "Open MakeCode in a new tab. The film shows you how.",
+      "Watch one step. **Pause** the film. Do that step yourself. Then press play.",
+      "The film has no sound. Read the words on it.",
+      "When the film ends, click **Done watching**. Then stop and look at the board."
      ],
-     "notes": "[film-led — or demonstrate live if you are confident]\n\nWHERE THE CLASS IS: about to press Start the lesson; the film screen is next.\n\nSAY: read the five lines, then send them in. The film is silent and captioned; the chapter buttons under it let anyone re-watch a part — nobody needs to keep up.\n\nLIVE OPTION, only if you are confident: build the same program on the board in step with the film's chapters, pupils building along with you — they still type the project name make-it-move themselves, because the ladder's set-up card refers back to it. The exact path the film takes: makecode.microbit.org → New Project → name it make-it-move → Create → close the \"Welcome! Take a tour\" box → Input drawer → drag \"on button A pressed\" onto the workspace → Basic drawer → drag \"show icon\" INSIDE it → press A on the simulator: the heart lights → purple Download button → the .hex lands in Downloads → plug the micro:bit in by USB → drag the file onto the MICROBIT drive → the yellow light flashes while it copies → press the real button A.\n\nIF THE FILM WON'T LOAD: demonstrate live from that same path — the lesson's own fallback line tells pupils your demonstration covers everything.\n\nWHAT THEY WILL SEE: the film screen with four chapter buttons (the picture on this slide).\n\nWHEN TO MOVE: when the film ends and the ladder screen appears on most monitors, stop the whole room for the Human Circuit."
+     "notes": "WHEN: pupils are about to start the film. Leave this slide up while they work.\n\nSAY: read the five lines aloud. Then let them start.\n\nALSO SAY: one of you plugs in the micro:bit when the film asks for it. Use one computer for that part. Then swap.\n\nDO: walk around. Check that each project is named make-it-move. Check that one block is inside the other. The buttons under the film let a pupil go back to any part.\n\nIF THE FILM DOES NOT PLAY: build it on the board yourself, and let pupils copy. Go to makecode.microbit.org. Click New Project, type make-it-move, and click Create. Close the tour box. Click Input and drag out \"on button A pressed\". Click Basic and put \"show icon\" inside it. Press A on the practice micro:bit, and the heart lights up.\n\nNEXT: when most pupils click Done watching, stop the class and show the next slide."
     }
    ]
   },
@@ -122,35 +275,101 @@
       "Then the sensor mimes a shake, and the actuator waves both hands. Then you swap jobs and run both signals again.",
       "Finish by saying it together: the press is the INPUT, the reaction is the OUTPUT, the rule — when THIS happens, do THAT — is an EVENT."
      ],
-     "notes": "WHERE THE CLASS IS: the film is done; the ladder's first rung — this mime — is on their screens.\n\nSAY: run it as a whole-room moment, from the front, with the slide up. It feels silly for ninety seconds and then the vocabulary sticks all year. Their screens carry the same script — after the mime they tick the confirm on the rung card.\n\nWHAT THEY WILL SEE: the rung 1 card with the same steps and a confirm line to tick.\n\nWHEN TO MOVE: when the room has said the sentence, sit them down and keep eyes front for the next two slides."
+     "notes": "WHEN: pupils have finished the film. Their screen says The Signal Relay Ladder. Stop the class.\n\nDO: ask everybody to stand up, each facing their partner. Anybody without a partner does both parts.\n\nSAY: read one line at a time, and let the class do it before you read the next line.\n\nWHY WE DO THIS: a real machine has one part that notices and another part that reacts. The micro:bit is the same.\n\nTHEN SAY: sit down. Stay looking at the board, because there are three more slides before you build."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "The ladder: rungs 2, 3 and 4",
-     "size": 15,
-     "shot": "rung2",
-     "bullets": [
-      "Every rung lives in the SAME project — make-it-move. You never start a new one.",
-      "Each rung card gives you a challenge and a real test: build it, try it on the simulator (the little micro:bit picture in the corner of MakeCode), then prove it on the real micro:bit.",
-      "Rung done? Press It worked! and the next rung appears. After rung 4, a stretch challenge appears for anyone who wants more.",
-      "Stuck? The Debug Hint nudges you towards the fix without giving it away, and it costs 2 XP. The film is one click away on every rung card."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The ladder has four rungs",
+     "sub": "You have just done rung 1. Now you build the other three.",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "Rung 1, done",
+         "You acted out an input and an output. Click **Start climbing**, then tick the box for it."
+        ],
+        [
+         "Rung 2",
+         "Press button B. The micro:bit shows a happy face."
+        ],
+        [
+         "Rung 3",
+         "Shake the micro:bit. It shows a ghost."
+        ],
+        [
+         "Rung 4",
+         "Shake it again. The ghost stays for one second, and then it goes."
+        ]
+       ]
+      },
+      {
+       "bar": "All of it goes in the same project, **make-it-move**. Keep the blocks you already have."
+      }
      ],
-     "notes": "SAY: point at the picture — a rung card: the challenge at the top, the real test underneath, the Debug Hint button below. The rule of the room while they build is SHOW ME: a rung is done when the micro:bit does it in front of your eyes.\n\nWHEN TO MOVE: straight on — one more slide before they build."
+     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read each row aloud.\n\nTHEN SAY: you do not start again for each rung. You add new blocks beside the old ones. By the end, one program does all of these things.\n\nALSO SAY: if you finish all four, the screen offers you one more. You do not have to do it."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Flashing — getting your program onto the micro:bit",
-     "size": 15,
-     "shot": "flash-film",
-     "bullets": [
-      "Press Download in MakeCode — a file ending in .hex lands in the Downloads folder. That file IS your program.",
-      "Drag it onto the MICROBIT drive. Copying it across like this is called FLASHING.",
-      "The yellow light on the back flashes while it copies. When it stops flashing, test it with your hands.",
-      "If a box asks to replace the old file, say yes: each Download replaces the last one, and that is what you want."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "What a rung looks like",
+     "sub": "This is rung 2. Every rung has the same parts.",
+     "show": [
+      {
+       "beside": "open-rung",
+       "share": 0.56,
+       "with": [
+        [
+         "Your challenge",
+         "This tells you what to build in MakeCode.",
+         "target"
+        ],
+        [
+         "The real test",
+         "The yellow box. Do every step of it.",
+         "test"
+        ],
+        [
+         "It worked!",
+         "Click this when the micro:bit does it."
+        ],
+        [
+         "Debug Hint",
+         "This helps you find what is wrong. It costs 2 points."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: still eyes front, one slide from building.\n\nSAY: this is the one move that goes wrong most — the picture is the film's own frame of it. Downloading is not flashing: the file must be dragged across, and the yellow light is how you know it worked. Remind them: take turns at the micro:bit, swap every rung.\n\nWHAT THEY WILL SEE: rung 2's card, asking for a happy face on button B.\n\nWHEN TO MOVE: send them to the ladder. Circulate with one question — \"show me\". Nudge any pair done before minute 40 onto the stretch. When most pairs have rung 4 proven, stop the room for Bank Your Build."
+     "notes": "DO: point to each part, then read its label aloud.\n\nSAY: build it in MakeCode first. Then do the steps in the yellow box. They are how you test it on the real micro:bit.\n\nASK: when do you click \"It worked\"? The answer is when the real micro:bit has done it, and you have seen it.\n\nALSO SAY: you may use the hint. Two points is not much, and it is better than sitting stuck."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Put your program on the micro:bit",
+     "sub": "In MakeCode, click the purple **Download** button. Then do these three things.",
+     "show": [
+      {
+       "cards": [
+        [
+         "open-dl1",
+         "1. Get the file",
+         "If this box opens, click **Download as File**. Your program is now a file."
+        ],
+        [
+         "open-dl2",
+         "2. Find the file",
+         "Click the download arrow at the top of the browser. Then click the small folder."
+        ],
+        [
+         "open-dl3",
+         "3. Drag it over",
+         "Drag the file onto **MICROBIT**. A light on the back flashes while it copies."
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: this is the part where most people get stuck, so look carefully. Read the three cards in order.\n\nASK: you have clicked Download. Is your program on the micro:bit yet? The answer is no. You must drag the file onto MICROBIT.\n\nTHEN SAY: putting a program onto the micro:bit is called **flashing** it. When your screen says \"flash it\", it means these three steps.\n\nDO: leave this slide up while they build. Walk around and ask each pair to show you their micro:bit working.\n\nNEXT: about 40 minutes into the lesson, when most pairs have done rung 4, stop the class and show the next slide."
     }
    ]
   },
@@ -161,22 +380,25 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "2",
-     "heading": "STOP — Bank Your Build",
-     "size": 15,
-     "shots": [
-      "bank"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Save your program",
+     "sub": "Your screen says **Bank your build**. That means: save your program in your Google Drive.",
+     "show": [
+      {
+       "cards": [
+        [
+         "open-steps",
+         "Three steps to save it",
+         "Do them in this order. Your file has **make-it-move** in its name. When the file is in DT Work, click **Run the inspection**. The website looks in your Drive for it."
+        ]
+       ]
+      },
+      {
+       "bar": "Is the file not found? Check that it is **inside** DT Work. Then click the button again."
+      }
      ],
-     "bullets": [
-      "A build that lives on one computer is a build you can lose.",
-      "Yours goes into your Google Drive — the real Vault you met in Lesson 1.",
-      "Press Download, open drive.google.com, click into School, then DT Work, and drag your .hex file in.",
-      "The website then checks your Drive FOR REAL — the badge appears only when the file is really there.",
-      "Watch the board first, then bank yours."
-     ],
-     "notes": "WHERE THE CLASS IS: rungs proven, eyes front.\n\nDO: bank YOUR build on the projector, start to finish — Download in MakeCode, new tab, drive.google.com, into School → DT Work, drag the .hex in, then press the inspection button on the lesson screen. Thirty seconds, and it is the save-your-work habit for the rest of the year.\n\nSAY: \"The file in my Downloads folder IS my program. Watch where it lands — School, then DT Work. Yours goes to the same place in YOUR Drive.\"\n\nWHAT THEY WILL SEE: the three steps on their screen, a short film of the same moves if they want it, and the check button underneath.\n\nWHEN TO MOVE: when most pairs have the badge, send them on — the finish line runs to the end of the lesson without you."
+     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nDO: save your own program on the board first, slowly. Click Download in MakeCode. Open a new tab and go to drive.google.com. Open School, then open DT Work. Drag the file in. Then go back to the lesson and click Run the inspection.\n\nASK: why do we save it in Drive, and not on this computer? The answer is that you can open your Drive on any computer. This one might be used by somebody else next time.\n\nTHEN SAY: both of you save your own program. There is a short film on your screen if you want to see it again."
     }
    ]
   },
@@ -187,21 +409,33 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "3",
-     "heading": "STOP — The finish line",
-     "size": 15,
-     "shots": [
-      "selfeval"
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The end of the lesson",
+     "show": [
+      {
+       "label": 260,
+       "rows": [
+        [
+         "1. Two questions",
+         "These are marked. Do them on your own. Read each one twice."
+        ],
+        [
+         "2. One puzzle",
+         "Put four blocks in the right order. The sentence tells you what the program must do."
+        ],
+        [
+         "3. Clear the micro:bit",
+         "Put an empty program on it. Then switch it off."
+        ],
+        [
+         "4. How did it go?",
+         "Tell your teacher honestly. Everybody does this before they leave."
+        ]
+       ]
+      }
      ],
-     "bullets": [
-      "Two questions — and unlike everything else today, these ARE marked, so read each one twice before you answer.",
-      "Then Build the Program: put four real blocks into the order the sentence describes.",
-      "Then two last jobs so the micro:bits are ready for the next class — your screen shows both, with pictures.",
-      "Finish with How did it go? — three honest ratings and a private comment. Everyone finishes it before leaving."
-     ],
-     "notes": "WHERE THE CLASS IS: banked, eyes front for one minute.\n\nSAY: read the four lines. The marked questions are about today — both of them reward a pupil who tests carefully rather than guessing. The comment box comes to you and nobody else.\n\nWHAT THEY WILL SEE: the two questions, the block puzzle, the hand-back jobs, then the final screen (the picture).\n\nWHEN TO MOVE: send them in — the next slide stays up while they work."
+     "notes": "DO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read each row aloud.\n\nTHEN SAY: the questions are about what you did today. Think about what happened when you tested your program.\n\nALSO SAY: only I can read what you write in the last box."
     },
     {
      "kind": "bullets",
@@ -210,11 +444,13 @@
      "size": 15,
      "shot": "reset-button",
      "bullets": [
-      "Clear your program off: the card gives you an empty program — flash it across exactly the way you have all lesson. Then press A and B: nothing happens, and that is right.",
-      "Switch it off: hold the small black button on the BACK for about 5 seconds, until the little red light fades. With the cable still plugged in it may then blink slowly — that is normal. Unplug the cable, and hand both back.",
-      "Nothing you made today is lost — your program is saved in MakeCode and banked in your Drive."
+      "Your screen gives you an **empty program**. Put it on the micro:bit in the same way as before.",
+      "Press A and B. **Nothing** happens now. That is right.",
+      "Hold down the small black button on the **back** for 5 seconds. The red light fades.",
+      "Unplug the cable. Hand the micro:bit and the cable back.",
+      "Your own program is safe. It is in your Drive."
      ],
-     "notes": "WHERE THE CLASS IS: working through the finish line at their own pace; this slide stays projected as the reference.\n\nSAY (as they reach it, not as a speech): the picture shows exactly where the reset button hides — on the BACK, between the USB socket and the battery socket.\n\nA calm check as devices come back: press A, press B — silence means cleared.\n\nWHEN TO MOVE: when the trays are filling and most pupils are on How did it go?, put the last slide up."
+     "notes": "WHEN: pupils are working through the end of the lesson. Leave this slide up while they do it.\n\nDO: point to the black button in the photo. It is on the back, between the two sockets.\n\nSAY: the red light may blink slowly while the cable is still in. That is normal.\n\nDO: as each micro:bit comes back, press A and then B. If nothing lights up, it is clear."
     }
    ]
   },
