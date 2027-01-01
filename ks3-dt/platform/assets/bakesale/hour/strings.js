@@ -9,7 +9,7 @@
     chips: ['Start', 'Break the sheet', 'Build the tables', 'Race the sheet', 'Close the case', 'More to try', 'End questions'],
     endBtn: 'Go to the end questions', endDone: 'See your result',
     helpStuck: 'Still stuck? Ask the person beside you. Then put your hand up.',
-    tagChoose: 'Choose one', tagPress: 'Click this', tagType: 'Type here', tagRow: 'Click a row', tagCell: 'Click a cell', tagForm: 'Click a form', tagPrice: 'Click a price', tagTable: 'Click a table', tagHead: 'Click a heading',
+    tagChoose: 'Choose one', tagSame: 'Compare these', tagPress: 'Click this', tagType: 'Type here', tagRow: 'Click a row', tagCell: 'Click a cell', tagForm: 'Click a form', tagPrice: 'Click a price', tagTable: 'Click a table', tagHead: 'Click a heading',
     next: 'Next', start: 'Start', check: 'Check', yes: 'Yes.', right: 'Right.', notThat: 'Not that one.',
     quiz: { right: 'Right.', wrong: 'Not that one. The green one is right.', nextQ: 'Next question', count: 'Question {i} of {of}',
       jobNext: 'See if you were right. Then click {b}.', helpNext: ['See if you were right.', 'Click {b}.'] },

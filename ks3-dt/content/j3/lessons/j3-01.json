@@ -137,7 +137,18 @@
      "title": "Two cases where the rules disagree with each other",
      "text": "You have judged all six cases.\n\nTwo harder cases are left, and they are optional. In each one, two of the rules disagree. You decide what the pupil should do. Both cases have a right answer.\n\nTo try them, click Give them a go. To move on, click Stop here instead. You lose nothing either way.",
      "goLabel": "Give them a go",
-     "skipLabel": "Stop here instead"
+     "skipLabel": "Stop here instead",
+     "job": "Choose: try two harder cases, or click Stop here instead.",
+     "showMe": [
+      "Have time left? Click Give them a go.",
+      "Want to move on? Click Stop here instead."
+     ],
+     "goJob": "Read two harder cases. Decide what the pupil should do.",
+     "goShowMe": [
+      "Read the case twice.",
+      "Click what the pupil should do.",
+      "Read the reason, then click Next."
+     ]
     },
     "items": [
      {
@@ -225,8 +236,8 @@
     "job": "Read six cases. Decide if each one breaks a room rule.",
     "showMe": [
      "Click Open the first case.",
-     "Did anybody do something unsafe, untidy or unfair? If so, click the answer that says what was wrong.",
-     "If nobody did, click an answer that starts with Nothing wrong here. Then read the rule and click Next."
+     "Click what they did wrong, or click Nothing wrong here.",
+     "Read the rule, then click Next."
     ]
    }
   },
@@ -384,7 +395,7 @@
     "job": "Answer twelve questions honestly. Nothing here is marked.",
     "showMe": [
      "Click Start Portfolio Zero.",
-     "Click the answer you think is right. If a question asks how you feel, click the one that is true for you.",
+     "Click the answer that is right, or true for you.",
      "If you do not know, make your best guess."
     ]
    }
@@ -407,7 +418,7 @@
     "begin": "Ask me the three questions",
     "boardTitle": "Which one sounds more like you?",
     "boardLead": "Pick one from each pair. You can change your mind until you click Show my compass.",
-    "lockedNote": "Pick one from all three pairs, and the button below wakes up.",
+    "lockedNote": "Pick one from all three pairs. Then you can click the button below.",
     "settleLabel": "Show my compass",
     "pairs": [
      {

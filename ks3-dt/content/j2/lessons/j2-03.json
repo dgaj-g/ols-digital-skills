@@ -318,7 +318,7 @@
     "trayLabel": "The lines",
     "progLabel": "Your program",
     "trayEmpty": "Every line has been moved across.",
-    "progEmpty": "Nothing here yet — click or drag a line across from The lines.",
+    "progEmpty": "Your program has no lines in it yet. Click a line in the list called The lines. That line moves into Your program.",
     "lockedNote": "You can click Run my bot once there is a line in Your program.",
     "blankEmptySay": "One of the gaps is still empty. Type something into it, then press Run my bot again.",
     "matchedLabel": "IT WORKS",
@@ -437,7 +437,14 @@
        "Leave the **two mistakes** where they are.",
        "Type into every gap.",
        "Press **Run my bot**, then type your answer in the reply space that appears."
-      ]
+      ],
+      "job": "Build a bot that asks your question, then uses the answer.",
+      "showMe": [
+       "Click the right lines in order. Leave the wrong ones.",
+       "Type your question. Type one box name in two gaps.",
+       "Click Run my bot."
+      ],
+      "doneJob": "It works. Click Next build."
      },
      {
       "id": "t3b",
@@ -502,7 +509,14 @@
        "Leave the **two mistakes** where they are.",
        "Type into both gaps.",
        "Press **Run my bot**, then type your answer in the reply space that appears."
-      ]
+      ],
+      "job": "Build a bot that uses your name twice.",
+      "showMe": [
+       "Click the right lines in order. Leave the wrong ones.",
+       "Look at the input( ) line. Type its box name twice.",
+       "Click Run my bot."
+      ],
+      "doneJob": "It works. Click Continue."
      }
     ],
     "waitingSay": "Your bot is waiting for your answer. Type it in The conversation, just below the Run my bot button. Then press Send.",
@@ -883,7 +897,7 @@
     "trayLabel": "The lines",
     "progLabel": "Your program",
     "trayEmpty": "Every line has been moved across.",
-    "progEmpty": "Nothing here yet — click or drag a line across from The lines.",
+    "progEmpty": "Your program has no lines in it yet. Click a line in the list called The lines. That line moves into Your program.",
     "lockedNote": "You can click Run this program once there is a line in Your program.",
     "blankEmptySay": "One of the gaps is still empty. Type something into it, then press Run this program again.",
     "matchedLabel": "IT WORKS",
@@ -999,7 +1013,14 @@
         }
        ],
        "after": "The lines your bot prints show in the console, not on this card. The bot's reply shows your answer exactly as you typed it."
-      }
+      },
+      "job": "Build a bot that asks about the weekend.",
+      "showMe": [
+       "Click in order: hello, question, reply. Leave the wrong line.",
+       "Type your own words in the gaps.",
+       "Click Run this program."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs."
      },
      {
       "id": "j2x3-flair",
@@ -1029,7 +1050,14 @@
        "WELL DONE FOR GETTING THIS FAR",
        "-----------------"
       ],
-      "matchedSay": "Your program printed those three lines exactly as this card said it should."
+      "matchedSay": "Your program printed those three lines exactly as this card said it should.",
+      "job": "Print the message with a line of dashes above and below.",
+      "showMe": [
+       "Click the three lines you need, in order.",
+       "Leave the line with the + in it.",
+       "Click Run this program."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs."
      },
      {
       "id": "j2x3-str",
@@ -1058,7 +1086,14 @@
        "I support Down.",
        "I support Down."
       ],
-      "matchedSay": "Both lines print the same thing. The second one is called an f-string. You will meet it again next year."
+      "matchedSay": "Both lines print the same thing. The second one is called an f-string. You will meet it again next year.",
+      "job": "Print the same sentence twice, in two different ways.",
+      "showMe": [
+       "Click the line team = \"Down\" first.",
+       "Leave out the line with { } but no f.",
+       "Click Run this program."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs."
      }
     ],
     "waitingSay": "Your bot is waiting for your answer. Type it in The conversation, just below the Run this program button. Then press Send.",
@@ -1074,7 +1109,8 @@
      "Click a job in the list to open it.",
      "Build it, then click Run this program.",
      "To try another job, click Back to the extra jobs."
-    ]
+    ],
+    "allDoneJob": "All three jobs are done. Click the button that says carry on."
    }
   },
   {

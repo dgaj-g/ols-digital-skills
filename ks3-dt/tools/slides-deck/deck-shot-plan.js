@@ -556,7 +556,7 @@ const DECK_SHOTS = {
       },
       /* the sentence that changes how the class works — "Nothing wrong here is a
          real answer" — has to be IN the picture, not merely on the page */
-      mustShow: /eight real cases/i,   /* V93 trimmed the card's first line (26 Nov) */
+      mustShow: /six real cases/i,   /* V93 trimmed the card's first line (26 Nov) */
       says: 'the card that opens the Studio Code and explains the judging job'
     },
     'portfolio-q': {
@@ -1221,7 +1221,7 @@ const DECK_SHOTS = {
           c.querySelectorAll('.pyx-row.is-bot').length >= 2 &&
           !!c.querySelector('.pyx-row.is-user');
       },
-      mustShow: /Room \d/,
+      mustShow: /Room (number )?\d/,
       mustNotShow: /simulated|pixel/i,
       says: 'one room of the class adventure playing: the strip naming the room, its story, and the word the player typed'
     },
@@ -1668,12 +1668,12 @@ const BRIEF_SHOTS = {
   /* ═══════════════ J3 LESSON 1's BRIEF (17 Aug 2026) ═════════════════════ */
   'j3-01': {
     '01-briefing.png': {
-      chunk: 'briefing', says: 'the opening card, including what January\'s options actually mean',
+      chunk: 'briefing', says: 'the opening card, with what today is about',
       at: () => {
         const d = document.querySelector('.chunk-host .dossier');
         if (!d) return false;
         const cta = d.querySelector('.dossier-cta');
-        return !!cta && !cta.hidden && /the studio is open/i.test(d.textContent || '');
+        return !!cta && !cta.hidden && /harbour light/i.test(d.textContent || '');
       }
     },
     '02-orientation.png': {

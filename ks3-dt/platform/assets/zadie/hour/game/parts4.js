@@ -106,7 +106,7 @@ async function two(o,g){const SET=[['cross','calm'],['walk','smile'],['sit','exp
  const base=pack(P);if(g&&g.page2)unpack(P,g.page2);let first=1;const clk=$('#clk'),R=rival(P,W,()=>onChange());for(;;){R.go(first);P.forEach(p=>p.words(1));
   const need=(P,left)=>{R.count(left);clk.innerHTML=W.map(w=>`<i class="wish${w.ok(P)?' ok':''}">${w.n}</i>`).join('');clk.classList.add('wishes');if(R.up())return R.up();const w=W.find(w=>!w.ok(P));return w?`“${w.ask}” <small>${w.by}</small>`:first&&left.length?`You have done all three things the letters asked for! Now change panel${left.length>1?'s':''} <b>${left.join(' and ')}</b>.`:!P.some(p=>p.L.some(l=>l.t))?'Now somebody has to <b>say something</b>.':''};
   await desk(P,{key:'page2',base,need,hint:(P,left)=>{const b=R.hint();if(b)return b;const w=W.find(w=>!w.ok(P));if(w){const h=w.hint(P);if(h)return h}const n=first&&left[0],p=n&&P[n-1];
-   if(n)return HP.cur(p,`Click <b>panel ${n}</b> to work on it.`)||HP.tab('Zadie','Open <b>Zadie</b>. It has her faces and how she stands.')||HP.hit('#shelf [data-p=point]','Pick a <b>new way to stand</b>. Any one you like.');
+   if(n)return HP.cur(p,`Click <b>panel ${n}</b> to work on it.`)||HP.tab('Zadie','Click <b>Zadie</b>. Her faces and ways to stand are there.')||HP.hit('#shelf [data-p=point]','Pick a <b>new way to stand</b>. Any one you like.');
    if(!P.some(p=>p.L.some(l=>l.t)))return HP.tab('Text','Open <b>Text</b> to give somebody words.')||HP.type('#wd','Not again, Kevin!','Click in the box and type some words. Anything you like.');
    const m=R.more();if(m)return m;
    return HP.hit('#go','You are ahead of the swan. Click <b>Print it</b>. Or keep making it better!')},ready:()=>R.ready()});first=0;R.stop();clk.classList.remove('wishes');clk.textContent='';
@@ -134,5 +134,5 @@ function rival(P,W,poke){let me=0,him=20,t=0,met=0,fall=0,raids=0,n=0,live=0,lef
  R.go=first=>{live=first;if(first&&!tm)tm=setInterval(()=>{if(!live)return;const b=box().length;if(fall&&!b&&!--fall)raid();if(HELD())return;t++;if(b?him<60&&t%2===0:him<54&&t%3===0){const was=him>=me;him++;show();if(was!==him>=me&&!b)poke()}},1000/SP);show()};
  R.stop=()=>{live=0;box().forEach(e=>e.remove())};
  R.off=()=>{clearInterval(tm);end.textContent='';end.classList.remove('losing')};
- R.end=async()=>{const won=me>him;job(`Comics sold on the bus today: yours <b>${me}</b>, the swan’s <b>${him}</b>.`);await wait(1500);snd(won?'hooray':'honk');job(won?`<b>You beat the swan!</b> He bought ${him-1} of his own comics. Now he wants to be in page three.`:`${him===me?'It is a <b>draw</b>, and he says he won':`The swan wins by <b>${him-me}</b>`}! Add more words and sounds, then print it again.`);return won};
+ R.end=async()=>{const won=me>him;job(`Comics sold on the bus today: yours <b>${me}</b>, the swan’s <b>${him}</b>.`);await wait(1500);snd(won?'hooray':'honk');job(won?`<b>You beat the swan!</b> He bought ${him-1} of his own comics. Now he wants to be on page three.`:`${him===me?'It is a <b>draw</b>, and he says he won':`The swan wins by <b>${him-me}</b>`}! Add more words and sounds, then print it again.`);return won};
  return R}

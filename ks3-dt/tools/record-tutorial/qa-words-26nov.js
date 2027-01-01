@@ -94,8 +94,8 @@ function listCards(ch) {
     if (c.stretch) rung('stretch', c.stretch);
     const u = c.unplugged;
     /* the unplugged card's title is its kicker (not counted); its heading is the engine's own line */
-    if (u) { add('unplugged', ['No screens yet — you two are the circuit'], [L(u.lines)]);
-      if (u.soloLines) add('unplugged solo', ['No screens yet — today you are the whole circuit'], [L(u.soloLines)]); }
+    if (u) { add('unplugged', ['No screens for this part. You two act it out.'], [L(u.lines)]);
+      if (u.soloLines) add('unplugged solo', ['No screens for this part. You act out both jobs.'], [L(u.soloLines)]); }
   }
   if (ch.engine === 'tour') (c.stops || []).forEach((s, k) => add('stop ' + (k + 1), [s.title, s.text || s.body]));
   if (ch.engine === 'casework') {

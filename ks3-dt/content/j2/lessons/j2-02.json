@@ -191,7 +191,7 @@
     "runLabel": "Run my program",
     "howLine": "**How it works:** click or drag a line into **Your program**. Drag it back to take it out. Python runs the top line first.",
     "trayEmpty": "Every line is in your program.",
-    "progEmpty": "Nothing here yet — drag or click a line across.",
+    "progEmpty": "Nothing here yet. Click a line to move it across, or drag it.",
     "lockedNote": "Move at least one line into Your program. Then the Run my program button turns on.",
     "matchedLabel": "MATCHED",
     "notYetLabel": "NOT YET",
@@ -248,7 +248,14 @@
        {
         "t": "print(\"Score: \" + str(score)"
        }
-      ]
+      ],
+      "job": "Build the scoreboard program. It must print Score: 2.",
+      "showMe": [
+       "Click the four lines you need.",
+       "Leave the wrong lines where they are.",
+       "Click Run my program."
+      ],
+      "doneJob": "It works. Click Next build."
      },
      {
       "id": "j2b-stars",
@@ -284,7 +291,14 @@
        {
         "t": "print(\"Stars: \" + str(stars)"
        }
-      ]
+      ],
+      "job": "Build the star counter. It must print Stars: 3.",
+      "showMe": [
+       "Start with the line that sets stars to 0.",
+       "Add one star until you reach the target.",
+       "Put the print line last. Click Run my program."
+      ],
+      "doneJob": "It works. Click Next build."
      },
      {
       "id": "j2b-level",
@@ -318,7 +332,14 @@
        {
         "t": "print(\"Level: \" + level)"
        }
-      ]
+      ],
+      "job": "Build the level card. It must print the two lines in The target.",
+      "showMe": [
+       "Start with the line that sets level to 0.",
+       "Put the print lines in the order The target shows.",
+       "Click Run my program."
+      ],
+      "doneJob": "It works. Click Continue."
      }
     ],
     "help": "Drag the lines you want into Your program, in order. Then click Run my program. The console under your program shows what it printed. If Python stops, the console says why. Some of the lines have mistakes. You can run it as often as you like.",
@@ -353,7 +374,7 @@
     "runLabel": "Run my program",
     "howLine": "**How it works:** click or drag a line into **Your program**. Drag it back to take it out. Python runs the top line first.",
     "trayEmpty": "Every line is in your program.",
-    "progEmpty": "Nothing here yet — drag or click a line across.",
+    "progEmpty": "Nothing here yet. Click a line to move it across, or drag it.",
     "lockedNote": "Move at least one line into Your program. Then the Run my program button turns on.",
     "blankEmptySay": "One of the gaps in your lines is still empty. Python has nothing to put there. Click the gap, type into it, then click Run my program.",
     "matchedLabel": "MATCHED",
@@ -407,7 +428,14 @@
        {
         "t": "print(\"Score: \" + str(score))"
        }
-      ]
+      ],
+      "job": "Work out the missing number so the program prints Score: 10.",
+      "showMe": [
+       "Put the three lines in order.",
+       "Type a number in the gap.",
+       "Click Run my program. Wrong? Try a different number."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs."
      },
      {
       "id": "j2x-two",
@@ -445,7 +473,14 @@
        {
         "t": "print(\"Stars: \" + str(Stars))"
        }
-      ]
+      ],
+      "job": "Build a program that prints the stars, then the score.",
+      "showMe": [
+       "Set stars to 0, then add the stars.",
+       "Print the stars first and the score second.",
+       "Two lines are wrong. Leave them where they are."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs."
      },
      {
       "id": "j2x-climb",
@@ -479,7 +514,14 @@
        {
         "t": "print(\"Score: \" + score)"
        }
-      ]
+      ],
+      "job": "Get the score up to 6, then print it.",
+      "showMe": [
+       "Start with the line that sets score to 0.",
+       "Choose adding lines that make 6 altogether.",
+       "Put the print line last. Click Run my program."
+      ],
+      "doneJob": "It works. Click Back to the extra jobs."
      }
     ],
     "help": "Extra jobs are not worth any points. Click a job. Start with the lines that give each box (variable) its first number. Then add the lines that change a box. The print lines go last. Then click Run my program. When your teacher says time is nearly up, click the \"Nearly time up?\" button.",

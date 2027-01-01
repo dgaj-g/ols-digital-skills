@@ -10,9 +10,9 @@
    "contentAnchor": "Find the green word Saved, top right. Your work saves by itself, on any school computer.",
    "cardText": "STEP 3 OF 5 · 💾 · Watch your work save itself · Find the green word Saved, top right. Your work saves by itself, on any school computer. · I found the green word Saved at the top",
    "says": "an orientation step: what to look for, and the box to tick when it is found",
-   "contentVersion": "2026-12-01f",
+   "contentVersion": "2026-12-31f",
    "crop": null,
-   "chunkHash": "15ae68f90e94",
+   "chunkHash": "3782c84a554a",
    "px": "1372x604"
   },
   "badge": {
@@ -24,9 +24,9 @@
    "contentAnchor": null,
    "cardText": "Badge earned · Studio Pass · +12 XP · Onward",
    "says": "the badge card that appears over the lesson, with its points",
-   "contentVersion": "2026-12-01f",
+   "contentVersion": "2026-12-31f",
    "crop": null,
-   "chunkHash": "15ae68f90e94",
+   "chunkHash": "3782c84a554a",
    "px": "912x776"
   },
   "code-intro": {
@@ -34,14 +34,14 @@
    "kind": "app",
    "chunkId": "code",
    "selector": ".chunk-host .intro-card",
-   "textSnippet": "Read eight real cases from a DT room. Does each follow the room rules, called the Studio Code?",
-   "contentAnchor": "Read eight real cases from a DT room. Does each follow the room rules, called the Studio Code?",
-   "cardText": "THE STUDIO CODE · Quick check · Read eight real cases from a DT room. Does each follow the room rules, called the Studio Code? · Open the first case",
+   "textSnippet": "Read six real cases from a DT room. A case is a short story about something that happens there. The room rules are called the Studio Code. You have not seen the rules yet, so make your best guess. Aft",
+   "contentAnchor": "Read six real cases from a DT room. A case is a short story about something that happens there. The room rules are called the Studio Code. You have not seen the rules yet, so make your best guess. After each answer, you are told the rule.",
+   "cardText": "THE STUDIO CODE · Quick check · Read six real cases from a DT room. A case is a short story about something that happens there. The room rules are called the Studio Code. You have not seen the rules yet, so make your best guess. After each answer, you are told the rule. · Open the first case",
    "says": "the card that opens the Studio Code and explains the judging job",
-   "contentVersion": "2026-12-01f",
+   "contentVersion": "2026-12-31f",
    "crop": null,
-   "chunkHash": "56c3554ce769",
-   "px": "1372x578"
+   "chunkHash": "a27a4db7fdd9",
+   "px": "1372x628"
   },
   "portfolio-q": {
    "name": "portfolio-q",
@@ -50,11 +50,11 @@
    "selector": ".chunk-host .q-card",
    "textSnippet": "A playlist holds four songs. Song 2 is deleted. What is the playlist like afterwards?",
    "contentAnchor": "A playlist holds four songs. Song 2 is deleted. What is the playlist like afterwards?",
-   "cardText": "2 OF 12 · A playlist holds four songs. Song 2 is deleted. What is the playlist like afterwards? · A · Three songs, and songs 3 and 4 each move up one place · B · Three songs, with an empty gap where song 2 used to be · C · Four songs, but song 2 is silent · D · Three songs, shuffled into a brand-new order",
+   "cardText": "2 OF 12 · A playlist holds four songs. Song 2 is deleted. What is the playlist like afterwards? · A · Three songs, shuffled into a brand-new order · B · Three songs, with an empty gap where song 2 used to be · C · Three songs, and songs 3 and 4 each move up one place · D · Four songs, but song 2 is silent",
    "says": "a Portfolio Zero question, unanswered — one question, four choices, no verdict",
-   "contentVersion": "2026-12-01f",
+   "contentVersion": "2026-12-31f",
    "crop": null,
-   "chunkHash": "3041e5e8d1bb",
+   "chunkHash": "93472fb82291",
    "px": "1372x886"
   },
   "compass": {
@@ -64,26 +64,26 @@
    "selector": ".chunk-host .cmp-card",
    "textSnippet": "Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick.",
    "contentAnchor": "Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick.",
-   "cardText": "Which one sounds more like you? · Pick one from each pair. You can change them until you press the button. · Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick. · I would rather design how it looks and reads · I would rather write the code that keeps the score · Something you made is not working properly and nobody knows why. · I would rather work out h",
+   "cardText": "Which one sounds more like you? · Pick one from each pair. You can change your mind until you click Show my compass. · Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick. · I would rather design how it looks and reads · I would rather write the code that keeps the score · Something you made is not working properly and nobody knows why. · I would rather ",
    "says": "the Compass board — three pairs, nothing picked, the settle button still locked",
-   "contentVersion": "2026-12-01f",
+   "contentVersion": "2026-12-31f",
    "crop": null,
-   "chunkHash": "13bde1d3b6ac",
-   "px": "1372x1442"
+   "chunkHash": "3c6a967fba30",
+   "px": "1372x1492"
   },
   "selfeval": {
    "name": "selfeval",
    "kind": "app",
    "chunkId": "selfeval",
    "selector": ".chunk-host .se-card",
-   "textSnippet": "Answer each sentence and how today felt. Then you can send.",
-   "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
-   "cardText": "How did it go? · I know what this year is building towards. · ✓ I can · ≈ Getting there · ✗ Not yet · I know the studio code, and I judged the cases. · ✓ I can · ≈ Getting there · ✗ Not yet · I know how to check my progress on this website. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
+   "textSnippet": "I know that I pick my GCSE subjects in January, and what the two Digital Technology routes are.",
+   "contentAnchor": "I know that I pick my GCSE subjects in January, and what the two Digital Technology routes are.",
+   "cardText": "How did it go? · I know that I pick my GCSE subjects in January, and what the two Digital Technology routes are. · ✓ I can · ≈ Getting there · ✗ Not yet · I know the room rules, called the Studio Code. · ✓ I can · ≈ Getting there · ✗ Not yet · I can find the Year map and see that my work is saved. · ✓ I can · ≈ Getting there · ✗ Not yet · How did today feel? · 🟢 Easy · 🟡 Just right · 🔴 Tricky · 60 characters left · Answer each sentence and how today felt. Then you can send. · Send & finish",
    "says": "the compulsory How did it go? screen, untouched",
-   "contentVersion": "2026-12-01f",
+   "contentVersion": "2026-12-31f",
    "crop": null,
-   "chunkHash": "00dd7ead5591",
-   "px": "1372x1402"
+   "chunkHash": "46da67c08be5",
+   "px": "1372x1450"
   }
  }
 }

@@ -103,7 +103,7 @@
     "runLabel": "Run my program",
     "howLine": "**How it works:** click or drag a line into **Your program**. Python runs the top line first.",
     "trayEmpty": "Every line is in your program.",
-    "progEmpty": "Nothing here yet — drag or click a line across.",
+    "progEmpty": "Nothing here yet. Click a line to move it across, or drag it.",
     "lockedNote": "Move at least one line into Your program. Then the Run my program button turns on.",
     "matchedLabel": "MATCHED",
     "notYetLabel": "NOT YET",
@@ -162,6 +162,12 @@
       "doneShowMe": [
        "Read what the console printed.",
        "Click Next build."
+      ],
+      "job": "Build 1: make the program print the theatre's name.",
+      "showMe": [
+       "Move the line into Your program.",
+       "Type the name exactly as The target shows it.",
+       "Click Run my program."
       ]
      },
      {
@@ -189,6 +195,12 @@
       "doneShowMe": [
        "Read what the console printed.",
        "Click Continue."
+      ],
+      "job": "Build 2: print two lines, exactly as The target shows them.",
+      "showMe": [
+       "Move two lines into Your program, in order.",
+       "Leave the line that does not match.",
+       "Click Run my program."
       ]
      }
     ],
@@ -228,7 +240,7 @@
     "runLabel": "Run my program",
     "howLine": "**How it works:** click or drag a line into **Your program**. Python runs the top line first. Make a box before you use it.",
     "trayEmpty": "Every line is in your program.",
-    "progEmpty": "Nothing here yet — drag or click a line across.",
+    "progEmpty": "Nothing here yet. Click a line to move it across, or drag it.",
     "lockedNote": "Move at least one line into Your program. Then the Run my program button turns on.",
     "matchedLabel": "MATCHED",
     "notYetLabel": "NOT YET",
@@ -299,7 +311,7 @@
       ],
       "job": "Build 3: put the theatre's name in a box (a variable). Use the box twice.",
       "showMe": [
-       "Drag only the lines you need into Your program. Put them in order.",
+       "Drag the lines you need into Your program, in order.",
        "Type in any gap.",
        "Click Run my program."
       ],
@@ -357,7 +369,7 @@
       ],
       "job": "Build 4: make Python work out how much money the seats bring in.",
       "showMe": [
-       "Drag only the lines you need into Your program. Put them in order.",
+       "Drag the lines you need into Your program, in order.",
        "Type in any gap.",
        "Click Run my program."
       ],
@@ -371,10 +383,10 @@
     "help": "Drag only the lines you need, and put them in order. Some lines are wrong, so leave them where they are. Type into each gap. Then click Run my program. The console must print exactly what The target shows. A line with = makes a box with a name on it (a variable). A line with print( ) puts something on the console. A mistake can make Python stop. Then you see the message Python wrote and a plain-English explanation. You can run your program as many times as you like.",
     "trayClickEject": false,
     "takeBackLabel": "Put this line back",
-    "job": "Build two more programs. This time you keep words and numbers in named boxes, called variables.",
+    "job": "Build two more programs. They keep words and numbers in named boxes (variables).",
     "showMe": [
      "Click Open the call sheet.",
-     "Drag only the lines you need into Your program. Put them in order.",
+     "Drag the lines you need into Your program, in order.",
      "Type in any gap, then click Run my program."
     ]
    }
@@ -399,7 +411,7 @@
     "runLabel": "Run my program",
     "howLine": "**How it works:** click or drag a line into **Your program**. Python runs the top line first. Make a box before you use it.",
     "trayEmpty": "Every line is in your program.",
-    "progEmpty": "Nothing here yet — drag or click a line across.",
+    "progEmpty": "Nothing here yet. Click a line to move it across, or drag it.",
     "lockedNote": "Move at least one line into Your program. Then the Run my program button turns on.",
     "blankEmptySay": "One of the gaps in your lines is still empty. Python has nothing to put there. Click the gap, type into it, then click Run my program.",
     "matchedLabel": "MATCHED",
@@ -509,7 +521,7 @@
       ],
       "job": "Print the money before and after the price goes up.",
       "showMe": [
-       "Drag only the lines you need into Your program. Put them in order.",
+       "Drag the lines you need into Your program, in order.",
        "One line is wrong. Leave it where it is.",
        "Click Run my program."
       ],
@@ -556,7 +568,7 @@
       ],
       "job": "Print all three call sheet lines with one program.",
       "showMe": [
-       "Drag only the lines you need into Your program. Put them in order.",
+       "Drag the lines you need into Your program, in order.",
        "Some lines are wrong. Leave them where they are.",
        "Click Run my program."
       ],

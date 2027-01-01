@@ -51,6 +51,7 @@ main, body.short main { max-width:1360px; }
 .qq-me { background:var(--mebg); border-color:#9ED3A5; color:#11532A; } .qq-co { background:var(--cobg); border-color:#A9BDEB; color:#1F3A7A; }
 .qq-time { min-width:92px; text-align:center; } .qq-n { background:var(--panel2); }
 .qq-goal { background:#fff; } .qq-prize, .qq-won { background:#FFF0A8; border-color:#E2BC2B; }
+.qq-goal, .qq-prize, .qq-pen { white-space:normal; max-width:100%; box-sizing:border-box; border-radius:16px; line-height:1.25; }
 .qq-plus { background:var(--green); border-color:var(--green); color:#fff; font-size:17px; }
 .qq-streak { background:#FFF0A8; border-color:#E2BC2B; } .qq-sc { background:#fff; }
 .qq-askb { background:var(--sun); border-radius:6px; padding:2px 12px; font-weight:900; font-size:15px; white-space:nowrap; transform:rotate(-1deg); box-shadow:0 2px 0 #C29A12; }

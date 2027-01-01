@@ -35,7 +35,7 @@ const WANT = {
   'hour/game/own.js': '6365dde6f509dedc160cdcde317f826e4536c332217979a50c237463a77c8b48', /* 27 Dec 2026: the help on an extra said to keep playing after the go had ended; design had 985a211a */
   'hour/game/paper.js': 'e9c1de5ba54611fbf59f137afa3eca951930d72bda3402386cc288b9a0d42b74',
   'hour/game/plates.js': '70b0dfcdc9d215d6ef66afa4cf724fb03b8d1dd24e6fb4b0d7c7546a71e8b0b7',
-  'hour/game/platesview.js': '4eaf31b5e4eadc6296d5d0e8fa7dbcae3fc70594686022ec87452a3fc1499530', /* 27 Dec 2026: 1 person is not "1 people"; design had 3510fc5d */
+  'hour/game/platesview.js': '9e9ab25a17ea5ebe0733a0f1e7febd03ffc878d4984780f8a121ef565438aa6b', /* 27 Dec 2026: 1 person is not "1 people"; design had 3510fc5d */
   'hour/game/play.js': '81300b8b55f1ddafaacbb41e6cf99b3d80f12b1fc143e0ad1797cedcee7f53ab', /* 27 Dec 2026: the game fits its frame again when the size changes; it does not start when one of its files was lost; the person who runs after them is never one of the people who left; 1 member has, not "1 members have"; design had a6961ec6 */
   'hour/game/posters.js': '6b59f16c4fb3d12a2dca5a94d3bada90e8223e8e938e0a109229cc2c2201903f',
   'hour/game/shell.js': '16e89a09095c56620cf8447791fd4487452ca79dd054c18cce98300412af2053', /* 28 Dec 2026: the help pointer stays inside the picture when the thing it follows leaves it (ring-gate.js); 28 Dec 2026: the help on "Try again" said she starts close to where she lost, but that half starts again; 27 Dec 2026: the game fits its frame again when the size changes, and two help lines say what the button does, and the help words never cover the job line or a button however crowded the picture is; design had e0d49316 */

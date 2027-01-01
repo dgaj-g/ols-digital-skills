@@ -650,6 +650,12 @@
          "Nowhere: it stays put"
         ]
        }
+      ],
+      "job": "Read each script, then work out what it does.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -707,6 +713,12 @@
          "There is no bug"
         ]
        }
+      ],
+      "job": "Find the bug in each script.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -764,6 +776,12 @@
          "Change the costume"
         ]
        }
+      ],
+      "job": "Answer five questions about testing code.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -821,6 +839,12 @@
          "A bug"
         ]
        }
+      ],
+      "job": "Pick the right meaning for each bug word.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      }
     ]

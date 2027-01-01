@@ -500,6 +500,12 @@
          "4"
         ]
        }
+      ],
+      "job": "Answer five questions about variables.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -557,6 +563,12 @@
          "`show number score`"
         ]
        }
+      ],
+      "job": "Answer five questions about keeping a score.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -614,6 +626,12 @@
          "set lives to 3"
         ]
        }
+      ],
+      "job": "Answer five questions about loops and events.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -671,6 +689,12 @@
          "A test is only allowed one press"
         ]
        }
+      ],
+      "job": "Answer five questions about scoreboards that go wrong.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      }
     ]

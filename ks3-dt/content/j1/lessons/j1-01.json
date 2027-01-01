@@ -629,7 +629,7 @@
      }
     ],
     "help": "Click the answer you honestly think is right. You are not told if it is right. When you see the words Answer saved, your answer has gone in. Answer on your own. Your answers show what you know today. In June, you and your teacher can see how far you have come.",
-    "job": "Answer sixteen questions on your own. You will not be told if you are right.",
+    "job": "Answer 16 questions on your own. You will not be told which are right.",
     "showMe": [
      "Click Start the questions.",
      "Click the answer you honestly think is right.",
@@ -810,6 +810,12 @@
          "Your teacher can see it"
         ]
        }
+      ],
+      "job": "Answer five questions about safe passwords.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -867,6 +873,12 @@
          "Ctrl + N"
         ]
        }
+      ],
+      "job": "Answer five questions about keyboard shortcuts.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -924,6 +936,12 @@
          "It has a picture in it"
         ]
        }
+      ],
+      "job": "Answer five questions about messages that try to trick you.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -981,6 +999,12 @@
          "A printer"
         ]
        }
+      ],
+      "job": "Answer five questions about the parts of a computer.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      }
     ]

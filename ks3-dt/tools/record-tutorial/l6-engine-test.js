@@ -26,7 +26,7 @@ Bb.begin();
 
 /* 2 · her tap: out at once on her side; on his side only after the lag */
 gate('A taps fan → out, patient reacts at once', A.tap('fan') === 'out' && A.S.my.out === 'fan' && A.S.parts.fan.status === 'out' && last(A).text === B.pulled.fan && last(A).tag === 'pulled');
-gate('prompt is now the card question', A.prompt().kind === 'card' && A.prompt().text === 'Pick the job that part was doing.');
+gate('prompt is now the card question', A.prompt().kind === 'card' && /^Read what \w+ said\. Then click the job this part did\.$/.test(A.prompt().text));
 T.run(1000); gate('B does not know yet (honest lag)', Bb.S.parts.fan.status === 'in');
 T.run(1250); gate('B sees the fan out by A after the lag', Bb.S.parts.fan.status === 'out' && Bb.S.parts.fan.by === 'A');
 gate('B’s face is NOT changed by A’s part (each surgeon sees her own cut)', Bb.S.my.out === null);
@@ -36,7 +36,7 @@ gate('A tapping another part while hers is out is busy', A.tap('mem') === 'busy'
 T.run(4000); gate('second symptom line after 4 s while still out', A.S.said.filter(function (s) { return s.tag === 'pulled2'; }).length === 1 && last(A).text === B.pulled2.fan);
 
 /* 3 · wrong card stings, second wrong is told */
-gate('wrong card → no line + Not that one', A.card('mem') === 'wrong' && last(A).text === B.no.fan && A.prompt().text === 'Not that one. Click another job card.');
+gate('wrong card → no line + Not that one', A.card('mem') === 'wrong' && last(A).text === B.no.fan && /^Not that one\. Read what \w+ says\. Click another job card\.$/.test(A.prompt().text));
 gate('part still out after a wrong card (no force-correct)', A.S.my.out === 'fan' && A.S.parts.fan.status === 'out');
 T.run(3100); gate('after 3 s the bar returns to the card question', A.prompt().kind === 'card');
 gate('second wrong → told, sealed with the told tag', A.card('drive') === 'told' && last(A).text === B.told.fan && A.S.parts.fan.status === 'sealed' && A.S.parts.fan.told === true && A.S.my.out === null);
@@ -54,7 +54,7 @@ gate('V101 (p): once B finds her own job, her strip no longer says Dr Marmalade 
 T.run(2300); gate('A learns B’s line after the lag; both charts agree on 2',A.S.parts.mem.by === 'B' && A.sealedCount() === 2 && Bb.sealedCount() === 2);
 
 /* 5 · the board stays in; its card is asked */
-gate('board tap → refusal line, prompt is the stays-in question', A.tap('board') === 'board' && last(A).text === B.pulled.board && A.prompt().text === 'That one stays in. Pick the job it does.');
+gate('board tap → refusal line, prompt is the stays-in question', A.tap('board') === 'board' && last(A).text === B.pulled.board && /^That one stays in\. Read what \w+ said\. Then click its job\.$/.test(A.prompt().text));
 gate('board right card → back.board, sealed', A.card('board') === 'right' && last(A).text === B.back.board && A.S.parts.board.status === 'sealed');
 
 /* 6 · fluff: joke, gone on both sides, no chart line */

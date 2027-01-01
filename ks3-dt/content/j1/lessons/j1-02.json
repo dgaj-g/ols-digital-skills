@@ -78,7 +78,7 @@
      }
     ],
     "help": "Click play, or click a chapter to jump to it. If your program does not work, click the chapter called Test it properly. Working with a partner? Send the program to the micro:bit from one computer only.",
-    "job": "Watch the film. Copy each step in MakeCode, the website where you build the program.",
+    "job": "Watch the film. Copy each step in MakeCode, the website for building programs.",
     "showMe": [
      "Click play, or click a chapter button.",
      "Build each program on your own screen as you watch.",
@@ -421,6 +421,12 @@
          "The screen clears, then a heart shows"
         ]
        }
+      ],
+      "job": "Answer five questions about inputs and outputs.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -478,6 +484,12 @@
          "clear screen"
         ]
        }
+      ],
+      "job": "Answer five questions about what makes a program start.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -535,6 +547,12 @@
          "So the program runs faster"
         ]
        }
+      ],
+      "job": "Answer five questions about making a program pause.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -592,6 +610,12 @@
          "Clearing the screen"
         ]
        }
+      ],
+      "job": "Answer five questions about inputs and outputs in everyday machines.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      }
     ]

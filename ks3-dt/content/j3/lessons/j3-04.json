@@ -69,6 +69,17 @@
        ],
        "code": "def pull():\n    print(\"pull\")\n\ndef cross(who):\n    print(who)\n    pull()\n    pull()\n\ncross(\"Billy\")"
       }
+     ],
+     "job": "Choose: try 2 hard questions, or skip them and go on.",
+     "showMe": [
+      "Want to try? Click Try the 2 hard questions.",
+      "Want to move on? Click Skip them and go on."
+     ],
+     "goJob": "Answer 2 hard questions about functions.",
+     "goShowMe": [
+      "Read the code one line at a time.",
+      "Click the answer you think is right.",
+      "Read the reason, then click Next."
      ]
     },
     "loading": "The story is loading. It takes a few seconds the first time.",
@@ -161,6 +172,12 @@
         ],
         "code": "def line():\n    print(\"----\")\n\nprint(\"Start\")\nline()\nprint(\"End\")"
        }
+      ],
+      "job": "Read each function, then work out what it prints.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -223,6 +240,12 @@
         ],
         "code": "def pack(item, number):\n    print(number)\n    print(item)\n\npack(\"rope\", 2)"
        }
+      ],
+      "job": "Answer five questions about what goes in a function's brackets.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -284,6 +307,12 @@
         ],
         "code": "def rescue(who):\n    print(who + \" is safe\")\n\nteam = [\"Bobby\", \"Billy\", \"Blink\"]\nfor who in team:\n    rescue(who)"
        }
+      ],
+      "job": "Answer five questions about loops and functions.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -346,6 +375,12 @@
         ],
         "code": "def greet():\n    print(\"Hi\")\n\ngreet"
        }
+      ],
+      "job": "Find the mistake in each program.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      }
     ]

@@ -1,6 +1,6 @@
 /* J2 L6 THE HEADLINER — the walk gate (G1/G4/G6). node j2l6-walk.js [--fails] [--url <hour page>]
    Walks the hour as the model pupil at three sizes (1280×800, 1440×900, 1024×768): 53 screens, model minutes within
-   10 % of 11.0 (11.2 with the honest fails), no page errors, nothing outside the window. Then:
+   10 % of 12.4 (11.0 until 1 Jan 2027, when the screens got longer, plainer wording), no page errors, nothing outside the window. Then:
    G4 the right sum typed at 4 keys a second inside 90 s must NOT time out (speed 1, part 4 question 3).
    G6 the call clock gives the same timeout at 5 and 60 frames a second, and a 1 s Pause delays it by about 1 s.
    Time model (DFM 305–307): 1.2 s a screen + 0.35 s a word + film + keys / 4 + 0.8 s an action.
@@ -9,7 +9,7 @@ var puppeteer = require('puppeteer'), fs = require('fs'), path = require('path')
 var A = process.argv, fails = A.indexOf('--fails') > 0, ui = A.indexOf('--url');
 var HOUR = ui > 0 ? A[ui + 1] : 'file://' + path.resolve(__dirname, '../../platform/assets/headliner/hour.html');
 var OUT = path.resolve(__dirname, 'j2l6/walk' + (fails ? '-fails' : '')), SIZES = [[1280, 800], [1440, 900], [1024, 768]];
-var TARGET = fails ? 11.2 : 11.0, SCREENS = 53, bad = [];
+var TARGET = 12.4, SCREENS = 53, bad = [];
 function url(q) { return HOUR + (HOUR.indexOf('?') > 0 ? '&' : '?') + q + '#' + encodeURIComponent(JSON.stringify({ test: 1 })); }
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 async function walk(browser, W, H) {

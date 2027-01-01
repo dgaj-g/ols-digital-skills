@@ -1384,6 +1384,12 @@
          "The else part, then the if part"
         ]
        }
+      ],
+      "job": "Answer five questions about if and else blocks.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -1441,6 +1447,12 @@
          "lives = 3"
         ]
        }
+      ],
+      "job": "Answer five questions about conditions that are true or false.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -1498,6 +1510,12 @@
          "A new brief"
         ]
        }
+      ],
+      "job": "Answer five questions about design briefs.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -1555,6 +1573,12 @@
          "To change their brief"
         ]
        }
+      ],
+      "job": "Answer five questions about testing a game.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      }
     ]

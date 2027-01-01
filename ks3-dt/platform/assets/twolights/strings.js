@@ -120,7 +120,7 @@
     'job.name.reader.red': 'You are the Reader. The red below is the next fault. Click the card for the one you just fixed.',
     'job.name.solo.red': 'The red below is the next fault. Click the card for the one you just fixed.',
     'job.name.right': 'Yes. You earn one coin.',
-    'job.name.wrong': 'Not that one. The right card is lit. No coin this time.',
+    'job.name.wrong': 'Not that one. Read the lit card to see why. No coin this time.',
     /* ---- the judge ---- */
     'judge.wasright': 'Line {n} was right before. Put it back.',
     'judge.notpart': 'Line {n} is not part of this program. Delete it.',
@@ -229,7 +229,7 @@
     'r.watch': 'Watch a fault being fixed',
     /* ---- the worked examples ---- */
     'w.title': 'Watch a fault being fixed.',
-    'w.run': 'Run.',
+    'w.run': 'First, run the code and see what happens.',
     'w.run.red': 'Run. Read the red. It gives the line number, then Python’s name for the mistake.',
     'w.point': 'Point: line {n}.',
     'w.fix': 'Fix: {text}',

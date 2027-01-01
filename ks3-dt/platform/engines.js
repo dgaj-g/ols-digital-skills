@@ -2957,7 +2957,8 @@
           '<button class="ghost-btn stretch-skip" type="button">' + esc(s.skipLabel || 'Stop here instead') + '</button>' +
           '</div></div>');
         host.appendChild(c);
-        App.armButton(c.querySelector('.stretch-go'), function () { host.innerHTML = ''; runFrom(at); });
+        sayStage(s);  /* 1 Jan: the card and its harder cases each have a job line of their own (content-gated) */
+        App.armButton(c.querySelector('.stretch-go'), function () { host.innerHTML = ''; if (s.goJob) sayJob(s.goJob, s.goShowMe || null); runFrom(at); });
         App.armButton(c.querySelector('.stretch-skip'), function () { finishChunk(ctx); });
       }
     }
@@ -3895,8 +3896,8 @@
         if (!r || !r.ok || !r.items || !r.items.length) { ctx.next(); return; }
         introCard(host, {
           /* catching up on her own, nobody else is logging in (25 Nov live walk): the hub owns that title */
-          kicker: 'Do-Now', title: (ctx.catchup && chunk.config && chunk.config.soloTitle) || 'While everyone logs in…',
-          text: 'A quick brain warm-up from past lessons. Answer, see why, move on. Never graded, never public.'
+          kicker: 'Warm up', title: (ctx.catchup && chunk.config && chunk.config.soloTitle) || 'While everyone logs in…',
+          text: 'Here are five quick questions from past lessons. Click an answer, then read why it is right or wrong. This is not a test.'
         }, 'Warm up', function () {
           itemRunner(host, {
             items: r.items, mode: 'feedback',
@@ -4018,8 +4019,10 @@
           '<button class="ghost-btn stretch-skip" type="button">' + esc(st.skipLabel) + '</button></div></div>');
         host.appendChild(c);
         if (st.help) cfg.help = st.help;
+        sayStage(st);
         App.armButton(c.querySelector('.stretch-go'), function () {
           host.innerHTML = '';
+          if (st.goJob) sayJob(st.goJob, st.goShowMe || null);
           itemRunner(host, {
             items: st.items, mode: 'feedback',
             markFn: function (it, i) { return ctx.markItem(it.id, i); },
@@ -4158,7 +4161,7 @@
            a pupil who pressed it first got silence. Same fault as the Case 01
            stamp (DFM 192f), on the one screen nobody may skip. */
         '<p class="case-locked-note se-locked-note">' + esc(cfg.lockedNote ||
-          'Answer every sentence above — and how it felt — and this button wakes up.') + '</p>' +
+          'Answer every sentence above and say how today felt. Then you can click this button.') + '</p>' +
         '<button class="primary-btn se-submit" type="button" disabled>Send &amp; finish</button>' +
         (cfg.storyChunk && cfg.storyBackLabel && !ctx.review && !storyDone(cfg.storyChunk)
           ? '<button class="ghost-btn se-story-back" type="button">' + esc(cfg.storyBackLabel) + '</button>' : '') + '</div>');
@@ -4627,7 +4630,7 @@
         var upConfirm = (solo && up.soloConfirm) ? up.soloConfirm : (up.confirm || 'We both took a turn');
         var lines = upLines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
         var c = el('<div class="card ladder-card"><span class="intro-kicker">' + esc(up.title || 'Rung 1') + '</span>' +
-          '<h2>&#128268; ' + (solo ? 'No screens yet &mdash; today you are the whole circuit' : 'No screens yet &mdash; you two are the circuit') + '</h2>' +
+          '<h2>&#128268; ' + (solo ? 'No screens for this part. You act out both jobs.' : 'No screens for this part. You two act it out.') + '</h2>' +
           '<ol class="ladder-script">' + lines + '</ol>' +
           '<button class="confirm-step" type="button"><span class="confirm-box"></span><span>' + esc(upConfirm) + '</span></button>' +
           (cfg.film && cfg.film.src ? '<p class="ladder-open">' + filmBtn() + '</p>' : '') +
@@ -4970,7 +4973,7 @@
           '</div>' +
           /* DFM 204, same family: born disabled with nothing saying why. */
           '<p class="case-locked-note parsons-locked-note">' + esc(cfg.lockedNote ||
-            'Click every block from the tray into your program, then this button wakes up.') + '</p>' +
+            'Move every block into Your program. Then you can click this button.') + '</p>' +
           /* THE CHECK BUTTON'S NAME IS THE CONTENT'S (29 Aug 2026, the cold
              reader's find). The help text tells her to press "Check my program"
              and the label was an engine literal, so the name she is sent to
@@ -5451,7 +5454,7 @@
     pickPythonSay: 'Now click the Python line you think does the same job.',
     wrongSay: 'Not a pair. Both go back — look at them again and try another one.',
     rightSay: 'That is a pair. Both are locked in.',
-    lockedNote: 'Move at least one line into your program, then RUN wakes up.',
+    lockedNote: 'Move at least one line into Your program. Then you can click this button.',
     /* S2(b), his second J2 L3 sit. A program holding two real input() lines
        died on a spliced line, and the checklist reported ALL THREE jobs "NOT
        WORKING YET" — including "Your bot asks two questions", which was TRUE.
@@ -5905,6 +5908,8 @@
           '<button class="ghost-btn py-offer-no" type="button">' + esc(b.offerNo || cfg.offerNo || '') + '</button>' +
           '</div></div>');
         host.appendChild(c);
+        /* 1 Jan 2027: the line at the top names the choice in front of her (content-gated) */
+        if (b.offerJob) { bJob = true; sayJob(b.offerJob, b.offerShowMe || null); }
         App.armButton(c.querySelector('.py-offer-yes'), function () { startBuild(true); });
         App.armButton(c.querySelector('.py-offer-no'), function () { done(); });
       }
@@ -8918,7 +8923,9 @@
             '<div class="confirm-actions"><button class="ghost-btn rly-again" type="button">' + esc(W.playAgainLabel || '') + '</button> ' +
             '<button class="primary-btn rly-done" type="button">' + esc(W.finishLabel || '') + '</button></div></div>');
           host.appendChild(endCard);
-          App.armButton(endCard.querySelector('.rly-again'), function () { listRooms().then(play, play); });
+          /* 1 Jan 2027: at the end the line at the top says what to click (content-gated) */
+          if (W.endJob) sayJob(W.endJob, W.endShowMe || null);
+          App.armButton(endCard.querySelector('.rly-again'), function () { if (W.endJob) sayStage(cfg, !!ctx.catchup); listRooms().then(play, play); });
           App.armButton(endCard.querySelector('.rly-done'), function () { finish(earned); });
         }
         step();
@@ -9991,7 +9998,7 @@
            steppers' own tag speaks only about the steppers. Same shape as the
            closing screen and the ordering puzzle, which this rule already fixed. */
         '<p class="case-locked-note rally-locked-note">' + esc(cfg.lockedNote ||
-          'This wakes up when both goes have been played, both scores are in, and you have ticked the box above.') + '</p>' +
+          'Play both goes, put in both scores and tick the box above. Then you can click this button.') + '</p>' +
         '<div class="rung-actions"><button class="primary-btn rally-transmit" type="button" disabled>Send in my scores</button></div>' +
         '<div class="rally-after"></div></div>');
       host.appendChild(c);
@@ -10176,7 +10183,7 @@
           ctx.call('tournament', { lessonId: ctx.lesson.id }).then(function (r) {
             if (!r || !r.ok || !document.body.contains(afterBox)) return;
             var t = afterBox.querySelector('.rally-counter-text');
-            if (t) t.textContent = Number(r.n) === 1 ? '1 rig reporting in…' : Number(r.n || 0) + ' rigs reporting in…';
+            if (t) t.textContent = Number(r.n) === 1 ? '1 pupil has sent in her scores so far.' : Number(r.n || 0) + ' pupils have sent in their scores so far.';
             if (r.revealed) {
               /* V104 (dd): her own score may reach the totals a moment late - wait up to three more polls */
               var myT = (r.teams || []).filter(function (t) { return t.mine; })[0];
@@ -10381,7 +10388,7 @@
           '<button class="case-pin case-tool tilt1" data-view="handbook" type="button"><span class="case-pin-dot"></span>' +
           '<span class="case-tool-icon">&#127909;</span><b>Detective&rsquo;s Handbook</b><span class="case-tool-note">training film &middot; watch any time</span></button>' +
           '<button class="case-pin case-tool tilt3' + (gg ? ' done' : '') + '" data-view="intake" type="button"><span class="case-pin-dot"></span>' +
-          '<span class="case-tool-icon">&#128229;</span><b>Evidence Intake</b><span class="case-tool-note">' + (gg ? 'broken game secured &#10003;' : 'START HERE &middot; get the broken game') + '</span></button>' +
+          '<span class="case-tool-icon">&#128229;</span><b>Evidence Intake</b><span class="case-tool-note">' + (gg ? 'you have the broken game &#10003;' : 'START HERE &middot; get the broken game') + '</span></button>' +
           caseCards + stretchCard +
           '<button class="case-pin case-release tilt0' + (releaseOpen ? '' : ' sealed') + '" data-view="release" type="button"' + (releaseOpen ? '' : ' disabled') + '>' +
           '<span class="case-pin-dot"></span><span class="case-tab">RELEASE DESK</span>' +
@@ -10442,7 +10449,7 @@
           this.classList.add('ticked');
           gg = true;
           saveBoard();
-          App.toast('Evidence secured &mdash; Case 01 is unsealed.');
+          App.toast('You have the broken game. Case 01 is now open.');
           setTimeout(function () { host.innerHTML = ''; boardView(); }, 650);
         };
       }
@@ -10715,7 +10722,7 @@
           this.classList.add('ticked');
           stretchDone = true;
           saveBoard();
-          App.toast('Feature shipped. The players are thrilled (and in danger).');
+          App.toast('Your new feature is in the game. The players are thrilled.');
           // if the build already shipped, the job was the last open file - clock off
           setTimeout(function () {
             host.innerHTML = '';
@@ -10750,7 +10757,7 @@
         function paintShip() {
           if (shipped || shipSkipped) {
             shipBox.innerHTML = '<div class="dc-row ok"><span class="dc-mark">&#10003;</span><span>' +
-              (shipped ? 'Build shipped &mdash; the fixed game is in your Drive.' : 'Signed off without the Drive copy.') + '</span></div>' +
+              (shipped ? 'Finished. The fixed game is in your Drive.' : 'Signed off without the Drive copy.') + '</span></div>' +
               '<button class="primary-btn case-finish-btn" type="button">Wrap up the board</button>';
             var fb = shipBox.querySelector('.case-finish-btn');
             fb.onclick = function () { maybeFinish(); };
@@ -10808,8 +10815,8 @@
               } else {
                 box.innerHTML = '<div class="dc-row miss"><span class="dc-mark">&#10007;</span><span>' +
                   /* V103: the words are content's when it has them (live: "inspect again" beside a Check my Drive button) */
-                  (res.noFolder ? (sh.noFolderText ? esc(sh.noFolderText) : 'HQ could not find your School &gt; DT Work folder in Drive &mdash; build it (+ New &rarr; Folder), then inspect again.')
-                    : (sh.missText ? esc(sh.missText) : 'No freshly-saved .sb3 found in DT Work yet &mdash; check the save and the drag, then inspect again.')) + '</span></div>';
+                  (res.noFolder ? (sh.noFolderText ? esc(sh.noFolderText) : 'We could not find a DT Work folder inside School in your Drive. Make it with + New, then Folder. Then check again.')
+                    : (sh.missText ? esc(sh.missText) : 'Your game is not in the DT Work folder yet. Save it from Scratch, drag the file into DT Work, then check again.')) + '</span></div>';
                 shipWayOut();
               }
             });
@@ -12131,7 +12138,7 @@
           (cfg.boardLead ? '<p class="intro-lead">' + esc(cfg.boardLead) + '</p>' : '') +
           '<div class="cmp-rows">' + rows + '</div>' +
           '<p class="cmp-locked-note">' + esc(cfg.lockedNote ||
-            'Answer all three and the button below wakes up.') + '</p>' +
+            'Answer all three. Then you can click the button below.') + '</p>' +
           '<div class="confirm-actions"><button type="button" class="primary-btn cmp-settle" disabled>' +
             esc(cfg.settleLabel || 'Settle my compass') + '</button></div>' +
           '</div>');

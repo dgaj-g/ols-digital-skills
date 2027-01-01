@@ -1,16 +1,16 @@
 {
  "lesson": "j3-01",
  "kind": "brief",
- "contentVersion": "2026-12-01f",
+ "contentVersion": "2026-12-31f",
  "shots": {
   "01-briefing.png": {
    "name": "01-briefing.png",
    "chunkId": "briefing",
-   "textSnippet": "This year you make real things, judge them, and find what suits you.",
-   "contentAnchor": "This year you make real things, judge them, and find what suits you.",
-   "says": "the opening card, including what January's options actually mean",
-   "contentVersion": "2026-12-01f",
-   "chunkHash": "a43163ead2ee"
+   "textSnippet": "Imagine your team has made a film. Tonight it is shown for the first time, at a theatre called THE HARBOUR LIGHT.",
+   "contentAnchor": "Imagine your team has made a film. Tonight it is shown for the first time, at a theatre called THE HARBOUR LIGHT.",
+   "says": "the opening card, with what today is about",
+   "contentVersion": "2026-12-31f",
+   "chunkHash": "3b53571f60c4"
   },
   "02-orientation.png": {
    "name": "02-orientation.png",
@@ -18,26 +18,26 @@
    "textSnippet": "Find the green word Saved, top right. Your work saves by itself, on any school computer.",
    "contentAnchor": "Find the green word Saved, top right. Your work saves by itself, on any school computer.",
    "says": "an orientation step — what to look for, and the box to tick",
-   "contentVersion": "2026-12-01f",
-   "chunkHash": "15ae68f90e94"
+   "contentVersion": "2026-12-31f",
+   "chunkHash": "3782c84a554a"
   },
   "03-code-intro.png": {
    "name": "03-code-intro.png",
    "chunkId": "code",
-   "textSnippet": "Read eight real cases from a DT room. Does each follow the room rules, called the Studio Code?",
-   "contentAnchor": "Read eight real cases from a DT room. Does each follow the room rules, called the Studio Code?",
+   "textSnippet": "Read six real cases from a DT room. A case is a short story about something that happens there. The room rules are called the Studio Code. You have not seen the rules yet, so make your best guess. Aft",
+   "contentAnchor": "Read six real cases from a DT room. A case is a short story about something that happens there. The room rules are called the Studio Code. You have not seen the rules yet, so make your best guess. After each answer, you are told the rule.",
    "says": "the card that opens the Studio Code and explains the judging job",
-   "contentVersion": "2026-12-01f",
-   "chunkHash": "56c3554ce769"
+   "contentVersion": "2026-12-31f",
+   "chunkHash": "a27a4db7fdd9"
   },
   "04-case.png": {
    "name": "04-case.png",
    "chunkId": "code",
-   "textSnippet": "Against the code. The rule is to sign out every time you finish, and she has finished — she has gone. The next person to sit down is inside her account, and anything done there looks like she did it.",
-   "contentAnchor": "Against the code. The rule is to sign out every time you finish, and she has finished — she has gone. The next person to sit down is inside her account, and anything done there looks like she did it.",
+   "textSnippet": "This breaks a rule. The rule: sign out every time you finish. She left without signing out. The next person to sit down is inside her account. Anything they do there looks like she did it.",
+   "contentAnchor": "A pupil finishes early. She leaves her machine with her work still on the screen. She goes out at the bell and does not come back.",
    "says": "a judged case: the verdict and the reason underneath it",
-   "contentVersion": "2026-12-01f",
-   "chunkHash": "56c3554ce769"
+   "contentVersion": "2026-12-31f",
+   "chunkHash": "a27a4db7fdd9"
   },
   "05-portfolio.png": {
    "name": "05-portfolio.png",
@@ -45,8 +45,8 @@
    "textSnippet": "A program is given these three instructions, in this order: set the total to 10, add 5 to the total, then print the total. What appears on the screen?",
    "contentAnchor": "A program is given these three instructions, in this order: set the total to 10, add 5 to the total, then print the total. What appears on the screen?",
    "says": "a Portfolio Zero question — no verdict on these, by design",
-   "contentVersion": "2026-12-01f",
-   "chunkHash": "3041e5e8d1bb"
+   "contentVersion": "2026-12-31f",
+   "chunkHash": "93472fb82291"
   },
   "06-compass.png": {
    "name": "06-compass.png",
@@ -54,8 +54,8 @@
    "textSnippet": "Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick.",
    "contentAnchor": "Your group is making a quiz game for the school open night. Somebody must design how it looks and reads. Somebody must write the code that keeps the score and picks the winner. You get first pick.",
    "says": "the Compass board — three pairs, nothing picked yet",
-   "contentVersion": "2026-12-01f",
-   "chunkHash": "13bde1d3b6ac"
+   "contentVersion": "2026-12-31f",
+   "chunkHash": "3c6a967fba30"
   },
   "07-exit.png": {
    "name": "07-exit.png",
@@ -63,17 +63,17 @@
    "textSnippet": "Which of these is true about the two GCSE Digital Technology routes? Use what this lesson told you.",
    "contentAnchor": "Which of these is true about the two GCSE Digital Technology routes? Use what this lesson told you.",
    "says": "the marked exit question, before it is answered",
-   "contentVersion": "2026-12-01f",
+   "contentVersion": "2026-12-31f",
    "chunkHash": "12bd3c58489b"
   },
   "08-selfeval.png": {
    "name": "08-selfeval.png",
    "chunkId": "selfeval",
-   "textSnippet": "Answer each sentence and how today felt. Then you can send.",
-   "contentAnchor": "Answer each sentence and how today felt. Then you can send.",
+   "textSnippet": "I know that I pick my GCSE subjects in January, and what the two Digital Technology routes are.",
+   "contentAnchor": "I know that I pick my GCSE subjects in January, and what the two Digital Technology routes are.",
    "says": "the final screen, untouched — compulsory, and the comment box comes to the teacher",
-   "contentVersion": "2026-12-01f",
-   "chunkHash": "00dd7ead5591"
+   "contentVersion": "2026-12-31f",
+   "chunkHash": "46da67c08be5"
   }
  },
  "reused": {}

@@ -776,6 +776,12 @@
          "After ten steps"
         ]
        }
+      ],
+      "job": "Answer five questions about following instructions in order.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -833,6 +839,12 @@
          "Nothing"
         ]
        }
+      ],
+      "job": "Answer five questions about numbers that change.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -890,6 +902,12 @@
          "It makes the internet faster"
         ]
        }
+      ],
+      "job": "Answer five questions about spotting scams.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      },
      {
@@ -947,6 +965,12 @@
          "A timeline"
         ]
        }
+      ],
+      "job": "Answer five questions about spreadsheets.",
+      "showMe": [
+       "Click the answer you think is right.",
+       "Read why it is right or wrong.",
+       "Click Next. On the last question, click Finish."
       ]
      }
     ]
