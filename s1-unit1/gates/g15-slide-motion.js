@@ -44,14 +44,15 @@ function at(fx, click, ms) { let o = fx.length && fx[0].k === 'in' ? 0 : 1, x = 
 function sameTimeline(js, fx) { const have = {}; js.layers.forEach((l) => { have[l.i] = l.fx; }); return fx.every((f, i) => JSON.stringify(have[i] || []) === JSON.stringify(f)) && js.layers.every((l) => l.i < fx.length); }
 function strays(dir, moves) { const want = new Set(); moves.forEach((n) => { want.add(pad(n) + '.json'); JSON.parse(fs.readFileSync(path.join(dir, pad(n) + '.json'), 'utf8')).layers.forEach((l) => want.add(pad(n) + '-' + l.i + '.webp')); });
   const have = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => !/^\./.test(f)) : []; return have.filter((f) => !want.has(f)).map((f) => 'stray ' + f).concat([...want].filter((f) => !have.includes(f)).map((f) => 'missing ' + f)); }
-async function restDiff(dir, n, js, k, file, dx) { // pixels of the picture at rest after k clicks that are not its layers put together; a one-pixel edge is only the picture format, so a difference counts when it is two pixels each way (measured: 48 at most when right, 15,779 when parts are two pixels out)
+async function restDiff(dir, n, js, k, file, dx) { // pixels of the picture at rest after k clicks that are not its layers put together; a difference counts when it is two pixels each way (measured on the 40 Networks slides: 0 on every one when right, 5,227 at least when parts are two pixels out)
   const W = 1280, H = 720, parts = [];
   for (const l of js.layers.slice(1)) { const s = at(l.fx, k + 1, -1); if (!s.o) continue; const b = fs.readFileSync(path.join(dir, 'm', pad(n) + '-' + l.i + '.webp')), m = await sharp(b).metadata();
     let left = Math.round(l.box[0] / 100 * W) + Math.round(s.x * W), top = Math.round(l.box[1] / 100 * H) + Math.round(s.y * H); const cx = Math.max(0, -left), cy = Math.max(0, -top), w = Math.min(m.width - cx, W - left - cx), h = Math.min(m.height - cy, H - top - cy); if (w <= 0 || h <= 0) continue;
     parts.push({ input: await sharp(b).extract({ left: cx, top: cy, width: w, height: h }).png().toBuffer(), left: left + cx, top: top + cy }); }
   if (dx) parts.forEach((p) => { p.left += dx; });
   const a = await sharp(await sharp(path.join(dir, 'm', pad(n) + '-0.webp')).extend({ right: 8, background: '#000' }).composite(parts).png().toBuffer()).extract({ left: 0, top: 0, width: W, height: H }).removeAlpha().raw().toBuffer(), b = await sharp(file).removeAlpha().raw().toBuffer(); if (a.length !== b.length) return 1e9;
-  const f = new Uint8Array(W * H); for (let i = 0; i < f.length; i++) { const q = i * 3; f[i] = Math.max(Math.abs(a[q] - b[q]), Math.abs(a[q + 1] - b[q + 1]), Math.abs(a[q + 2] - b[q + 2])) > 60 ? 1 : 0; }
+  // the picture format blurs COLOUR over two pixels at the edge of gold and red words, and keeps BRIGHTNESS sharp, so brightness is what is compared
+  const lum = (p, q) => 0.299 * p[q] + 0.587 * p[q + 1] + 0.114 * p[q + 2], f = new Uint8Array(W * H); for (let i = 0; i < f.length; i++) f[i] = Math.abs(lum(a, i * 3) - lum(b, i * 3)) > 40 ? 1 : 0;
   let c = 0; for (let i = 0; i < f.length - W - 1; i++) if (f[i] && f[i + 1] && f[i + W] && f[i + W + 1]) c++; return c; }
 
 // ---- the page
@@ -91,7 +92,9 @@ async function walk(pg, d, n, js, k, sz, shot) { const bad = [], end = Math.max(
   const v = await pg.evaluate(LOOK); if (!v.on || v.n !== js.layers.length) return { bad: ['the stage did not start: ' + JSON.stringify(v)], went: false };
   if (v.stage.some((q, i) => Math.abs(q - v.img[i]) > 1)) bad.push('the stage ' + v.stage + ' is not on the picture ' + v.img);
   let went = false, worst = 0;
-  for (const u of [0.02, 0.25, 0.5, 0.75, 1]) { const ms = end * u, got = await freeze(pg, ms); if (shot && u === 0.5) { const e = await pg.$('#slide'); await e.screenshot({ path: path.join(SHOTS, d.id + '-' + pad(n) + '-c' + k + '-' + sz + '.png') }); }
+  // and half way through every move of this click, as a short move can fall between the five moments
+  const mids = js.layers.flatMap((l) => l.fx.filter((e) => e.c === k && e.k === 'move' && e.d).map((e) => (e.t + e.d / 2) / end)), us = [...new Set([0.02, 0.25, 0.5, 0.75, 1, ...mids])].sort((a, b) => a - b);
+  for (const u of us) { const ms = end * u, got = await freeze(pg, ms); if (shot && u === 0.5) { const e = await pg.$('#slide'); await e.screenshot({ path: path.join(SHOTS, d.id + '-' + pad(n) + '-c' + k + '-' + sz + '.png') }); }
     js.layers.forEach((l, i) => { const w = at(l.fx, k, u === 1 ? 1e9 : ms), g = got[i], ex = l.box[0] / 100 + w.x, ey = l.box[1] / 100 + w.y, off = w.o || g.o ? Math.max(Math.abs(g.x - ex), Math.abs(g.y - ey) * 9 / 16) : 0; worst = Math.max(worst, off);
       if (off > 0.004) bad.push('layer ' + l.i + ' at ' + Math.round(ms) + ' ms is ' + (off * 1280).toFixed(1) + ' px out'); if (Math.abs(g.o - w.o) > 0.05) bad.push('layer ' + l.i + ' at ' + Math.round(ms) + ' ms shows ' + g.o.toFixed(2) + ' not ' + w.o.toFixed(2));
       if (u > 0.02 && u < 1 && w.o > 0 && l.fx.some((e) => e.c === k && e.k === 'move' && ms > e.t && ms < e.t + e.d)) went = true; }); }
@@ -107,10 +110,11 @@ async function walk(pg, d, n, js, k, sz, shot) { const bad = [], end = Math.max(
     for (const n of mv) { all++; const js = JSON.parse(fs.readFileSync(path.join(dir, 'm', pad(n) + '.json'), 'utf8')); TL[d.id + n] = js; let w = 0;
       check(d.id + ' ' + n + ': times and paths are the PowerPoint\'s own', !!fx[n] && js.clicks === map[n] && js.clicks === (d.steps || {})[n] && sameTimeline(js, fx[n]));
       for (let k = 0; k <= js.clicks; k++) w = Math.max(w, await restDiff(dir, n, js, k, path.join(dir, pad(n) + (k < js.clicks ? '-' + k : '') + '.webp')));
-      check(d.id + ' ' + n + ': every picture at rest is its layers put together', w < 200, w + ' pixels differ'); log.push('INFO ' + d.id + ' ' + n + ' most pixels different at rest: ' + w);
+      check(d.id + ' ' + n + ': every picture at rest is its layers put together', w < 20, w + ' pixels differ'); log.push('INFO ' + d.id + ' ' + n + ' most pixels different at rest: ' + w);
       if (all === 1) { const c = JSON.parse(JSON.stringify(js)), e = c.layers.find((l) => l.fx.length).fx[0]; e.t += 100; check('CONTROL a time 0.1 s out is caught', !sameTimeline(c, fx[n]));
-        const x = await restDiff(dir, n, js, 0, path.join(dir, pad(n) + '.webp')); check('CONTROL a picture from another click is caught', x >= 200, x); const y = await restDiff(dir, n, js, js.clicks, path.join(dir, pad(n) + '.webp'), 2); check('CONTROL parts two pixels out of place are caught', y >= 200, y); log.push('INFO controls: another click ' + x + ', two pixels out ' + y);
+        const x = await restDiff(dir, n, js, 0, path.join(dir, pad(n) + '.webp')); check('CONTROL a picture from another click is caught', x >= 20, x); const y = await restDiff(dir, n, js, js.clicks, path.join(dir, pad(n) + '.webp'), 2); check('CONTROL parts two pixels out of place are caught', y >= 20, y); log.push('INFO controls: another click ' + x + ', two pixels out ' + y);
         const t = fs.mkdtempSync(path.join(os.tmpdir(), 'g15m-')); fs.readdirSync(path.join(dir, 'm')).forEach((f) => fs.copyFileSync(path.join(dir, 'm', f), path.join(t, f))); fs.writeFileSync(path.join(t, pad(n) + '-99.webp'), 'x'); check('CONTROL a stray layer is caught', strays(t, mv).length === 1); } } }
+  if (!all && process.env.G15_DECK) { console.log('g15: no slide of ' + process.env.G15_DECK + ' moves, so there is nothing to play: ' + (res.fail ? 'RED' : 'GREEN')); process.exit(res.fail ? 1 : 0); }
   check('at least one slide moves, so the page is really tested', all > 0);
   const br = await puppeteer.launch({ headless: 'shell' }), H = await harness(path.join(ROOT, 'server', 'Index.html'), PORT0), moving = decks.filter((d) => (d.moves || []).length);
   try {

@@ -94,9 +94,9 @@ var S1L = {
         "Finding what I need in the notes booklet"
       ] },
     { id: "networks", spec: "1.6", title: "Network technologies",
-      decks: [{ id: "nw", title: "Network technologies", n: 88, steps: { "2": 5, "5": 4, "6": 4, "7": 4, "8": 5, "9": 5, "10": 6, "11": 3, "12": 2, "14": 3, "15": 5, "16": 5, "17": 6, "18": 5, "19": 6, "20": 4, "21": 3, "22": 3, "24": 5, "25": 5, "26": 5, "27": 5, "28": 5, "29": 4, "30": 6, "31": 4, "32": 2, "33": 3, "35": 6, "36": 5, "37": 2, "39": 6, "40": 5, "41": 5, "42": 5, "43": 5, "44": 5, "45": 7, "46": 5, "47": 6, "48": 2, "49": 2, "50": 4, "52": 4, "53": 4, "55": 4, "56": 3, "57": 5, "58": 3, "59": 5, "60": 3, "61": 5, "62": 4, "63": 3, "64": 3, "65": 6, "66": 3, "67": 3, "68": 2, "69": 2, "70": 2, "71": 1, "72": 2, "74": 3, "75": 8, "77": 5, "78": 3, "79": 3, "80": 3, "81": 4, "82": 6, "85": 10, "86": 10 }, moves: [42, 46, 56, 58, 60] },
-        // v29: a shorter set to try out, in the demo classes only (trial). plays = the slides that play by themselves
-        { id: "nwt", title: "Topologies, the shorter set (sample)", n: 9, trial: true, steps: { "1": 4, "2": 6, "3": 7, "4": 6, "5": 10, "6": 7, "7": 11, "8": 9, "9": 12 }, moves: [1, 2, 3, 4, 5, 6, 7, 8, 9], plays: [1, 2, 4, 6] }],
+      decks: [{ id: "nw", title: "Network technologies", n: 44, steps: { "2": 5, "3": 1, "4": 6, "5": 6, "6": 7, "7": 5, "8": 6, "9": 5, "10": 6, "11": 9, "12": 4, "13": 4, "14": 4, "15": 4, "16": 4, "17": 5, "18": 16, "19": 12, "20": 3, "21": 5, "22": 4, "23": 5, "24": 5, "25": 9, "26": 3, "27": 4, "28": 7, "29": 7, "30": 7, "31": 10, "32": 8, "33": 11, "34": 9, "35": 12, "36": 10, "37": 6, "38": 6, "39": 7, "40": 6, "41": 11, "42": 25 }, moves: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42],
+        // plays = the slides that play by themselves (v30)
+        plays: [2, 3, 4, 5, 8, 9, 10, 13, 14, 15, 16, 17, 21, 22, 23, 24, 27, 28, 30, 32, 37, 38, 40] }],
       acts: [
         { id: "nk1", title: "Group Chat", path: "network_technologies_hq/activity1.html", scored: true },
         { id: "nk2", title: "Right Connection", path: "network_technologies_hq/activity2.html", scored: true },
@@ -207,8 +207,7 @@ var S1L = {
     slideJob: "Read each slide. Press Next, or use the arrow keys.",
     slideHelp: ["Press Next or the right arrow key to go on, and Previous or the left arrow key to go back.",
       "Some slides show their answer only when you press Next, so you can try the question first.",
-      "On some slides the picture moves. Press Show it again to watch that part again.",
-      "Some slides play by themselves. Press Pause to stop, Play to carry on, or Play from the start to watch it all again.",
+      "On some slides the picture moves by itself. When it stops, press Next for the next part, or Show it again to watch that part again.",
       "Press All slides to see every slide, then press one to go straight to it. The Home key goes to slide 1 and the End key to the last slide.",
       "Press Full screen to make the slide fill the screen. Press Exit full screen, or the Esc key, to go back.",
       "The app remembers the last slide you saw, so you can stop and carry on later."],
@@ -217,12 +216,6 @@ var S1L = {
     // v26: slides whose parts move
     slideWatch: "Watch the picture. Press Next to jump to the end of this part.",
     slideAgain: "Show it again",
-    // v29: slides that play by themselves
-    slidePlaying: "This slide plays by itself. Press Pause to stop it, or Next for the next part.",
-    slidePaused: "Press Play to carry on, or Next to see one part at a time.",
-    slidePause: "Pause",
-    slidePlay: "Play",
-    slideFromStart: "Play from the start",
     slideMoving: "Show it moving",
     // v20: All slides, a grid of every slide to jump to
     slidesAll: "All slides",
