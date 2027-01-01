@@ -416,6 +416,12 @@ const OPENING_PINS = {
     'hold': { must: [/click a note\. then click what to do with it/i], says: 'Hold on!' },
     'pitch': { must: [/build your story card/i], says: 'The pitch' },
     'week': { must: [/click what to build next/i], says: 'Launch week' }
+  },
+  'j2-01': {
+    'screen': { must: [/padlock/i, /step 2 of 5/i], says: 'the top of a lesson screen, on the padlock step' },
+    'flag': { must: [/station 1/i, /file my inspection report/i], says: 'scene 1 with one station flagged and the report button' },
+    'snapshot': { must: [/coat picture/i, /3 of 12/i], says: 'one of the twelve questions, not answered yet' },
+    'extras': { must: [/robot routes/i, /finish the rest/i], says: 'the list of extra jobs and the button that leaves it' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];

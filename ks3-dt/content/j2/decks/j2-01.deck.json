@@ -27,33 +27,102 @@
      "bg": "title",
      "kicker": "OUR LADY'S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Lesson 1 · Welcome to the Workshop",
-     "sub": "Your first Digital Technology lesson of the year — J2 · Lesson 1 of 17",
-     "notes": "WHERE THE CLASS IS: seated, logged in to the computer, nothing else open. Most of these pupils have never used this website before, and this is their first-ever sign-in to it.\n\nSAY: \"Good morning. Books away, hands off the mice, and look up here — this hour starts with me, not with the computers.\"\n\nWHY: names and eye contact first. The whole of this lesson rests on the class believing that nothing today is a test, and that is easier to establish from the front than to repair later.\n\nWHEN TO MOVE: as soon as the room is settled."
+     "sub": "Your first Digital Technology lesson of the year",
+     "notes": "WHEN: pupils are sitting down and logged in to the computer. Nothing else is open. These opening slides take about seven minutes.\n\nDO: welcome them in. Ask them to take their hands off the mouse and look at the board. Take the register now.\n\nSAY: this is your first Digital Technology lesson of the year. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "objectives",
-     "bg": "section",
-     "heading": "In this lesson you will…",
-     "bullets": [
-      "Find out what your Workshop year is about: you build real things, and you learn how to keep them safe.",
-      "Find your way around this website, and see where your work is saved.",
-      "Learn the six rules of the DT rooms, then inspect a room and spot the places where a rule has been broken.",
-      "Show what you can do already — the Snapshot is not a test and nobody can fail it.",
-      "Finish the big parts of the lesson to earn a reward called a badge, and unlock a new look for your screen."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is this year about?",
+         "You **build** things on a computer. Then you learn how to **protect** them."
+        ],
+        [
+         "What do you do today?",
+         "You get ready. You learn your way around our class website, and you learn the rules of this room."
+        ],
+        [
+         "What is the big job?",
+         "You are a **safety inspector**. You look at four ICT rooms and find what is wrong in them."
+        ],
+        [
+         "What do you finish with?",
+         "Four badges, and a new look for your screen."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: still eyes front, screens ignored.\n\nSAY: \"Five things today.\" Then read the five lines out.\n\nWATCH FOR: the fourth line is the one to land hardest. A class that believes the Snapshot counts will guess badly, and the whole value of it is that it is honest.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: before anybody clicks anything, I will tell you what this lesson is about. Read each question aloud. Then read its answer.\n\nASK: what would a safety inspector look for in a room like this one? Take two or three answers, but do not say who is right.\n\nTHEN SAY: you will find out soon, because that is your job today."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What The Workshop means",
-     "bullets": [
-      "Your Digital Technology year is called The Workshop, because you work the way a real workshop works.",
-      "You BUILD real things: programs that follow your instructions, spreadsheets that work things out for you, and web pages you write yourself.",
-      "Then you learn to PROTECT what you build, and to spot the tricks people use to get at other people's work.",
-      "Seventeen Workshop lessons this year, one every fortnight."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your year is called The Workshop",
+     "sub": "In a workshop, people make things and take care of them. You do the same, on a computer.",
+     "show": [
+      {
+       "three": [
+        [
+         "First you build",
+         "You make programs, spreadsheets and web pages. A **program** is a list of instructions that a computer follows."
+        ],
+        [
+         "Then you protect",
+         "You learn how to keep your work safe. You also learn the tricks that people use to steal it."
+        ],
+        [
+         "One step at a time",
+         "There are seventeen lessons, one every fortnight. You do not need to know any of it yet."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: eyes front.\n\nSAY: \"Two words for the whole year: build, then protect. You make real things, and then you learn how to look after them.\" Then read the four lines out.\n\nWHY: the pupils' own welcome card says the same thing in the same words a few minutes from now, so this is not a preamble — it is the first hearing of a sentence they are about to read for themselves.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: here are two words for the whole year: build and protect. Read the three boxes aloud.\n\nASK: what have you made on a computer before? Take two or three answers. Scratch counts, and so does a slideshow.\n\nTHEN SAY: this year you make things that are more real than that, and you start from the very beginning."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 210,
+       "rows": [
+        [
+         "1. Learn the website",
+         "You find five things on your screen."
+        ],
+        [
+         "2. The safety inspection",
+         "You find the broken rules in four rooms."
+        ],
+        [
+         "3. The Skills Snapshot",
+         "You answer 12 questions. It is not a test."
+        ],
+        [
+         "4. The Workshop Quiz",
+         "You answer 6 questions about today."
+        ],
+        [
+         "5. Extra jobs",
+         "You can pick one if you have time."
+        ],
+        [
+         "6. What you build next",
+         "You read one short card."
+        ],
+        [
+         "7. The last two screens",
+         "You answer one question, then say how it went."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: these are the seven steps. Read each row aloud.\n\nTHEN SAY: I will stop the class before steps 2, 3 and 4, and show you what to do. So you do not have to remember it all now."
     },
     {
      "kind": "bullets",
@@ -68,7 +137,77 @@
       "Sign out every time you finish.",
       "Tell your teacher about anything broken, straight away."
      ],
-     "notes": "WHERE THE CLASS IS: eyes front.\n\nSAY: \"These are our six rules, and they are the same in every DT room in the school.\" Then read all six out.\n\nWHY: deliver them as OUR rules, not the website's. The pupils meet the same six on their own screens later in the hour and then have to spot them being broken, so you are giving them the answers first, on purpose. These are word for word what the pupils will read.\n\nWHEN TO MOVE: straight on."
+     "notes": "SAY: these are our six rules. They are the same in every Digital Technology room in the school. Read all six aloud.\n\nTHEN SAY: remember them, because you need them in a few minutes. In the safety inspection, you look for the places where somebody broke one.\n\nASK: why do we never bring a drink near the computers? The answer is that one spill can break a computer."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "sub": "Every part of every lesson has these things on it.",
+     "show": [
+      {
+       "labels": "open-screen",
+       "up": [
+        [
+         "Year map",
+         "This goes back to all your lessons. Do not click it yet.",
+         "back"
+        ],
+        [
+         "Saved",
+         "The website saves your work. There is no save button.",
+         "saved"
+        ],
+        [
+         "Your name",
+         "Click it to see the new looks for your screen.",
+         "name"
+        ]
+       ],
+       "down": [
+        [
+         "Your job now",
+         "This line tells you what to do. Read it first, every time.",
+         "job"
+        ],
+        [
+         "Stuck? Show me",
+         "Click this if you are not sure what to do. It shows you.",
+         "help"
+        ]
+       ]
+      }
+     ],
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: the most important one is the line that starts with \"Your job now\". If you ever wonder what you are supposed to be doing, read that line.\n\nASK: where do you click if you still do not know what to do? The answer is the green button, \"Stuck? Show me\".\n\nALSO SAY: you will not find a save button anywhere. The website does it for you."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "You do not know what to do",
+         "Read the line that starts with **Your job now**. Then click **Stuck? Show me**."
+        ],
+        [
+         "You see a padlock on a lesson",
+         "That is normal. Each lesson opens on the day that we do it."
+        ],
+        [
+         "The next step has not come",
+         "Look for a small empty box. Tick it when you have done the step."
+        ],
+        [
+         "You still cannot get on",
+         "Put your hand up. Nobody is in trouble for asking."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read each row aloud.\n\nTHEN SAY: nearly every lesson has a padlock on it today. Nothing is broken. We have not reached those lessons yet."
     },
     {
      "kind": "bullets",
@@ -82,7 +221,7 @@
       "When a card pops up to say you have finished that part, stop and look up. That card is your badge.",
       "If you get stuck on the way, click the green Stuck? Show me button, then put your hand up."
      ],
-     "notes": "WHERE THE CLASS IS: about to open the website for the first time.\n\nSAY: \"Google Classroom first, then the Digital Technology Lesson 1 link. Nothing else.\" Wait until the room is on the welcome card before you say another word.\n\nTHEN SAY: \"We are going to read this together.\" The card types itself out, so wait for the last line, then read it aloud while pupils follow on their own screens. It also explains the Google permission screens they clicked through to get in, so nobody is left wondering what those were.\n\nTHEN SAY: \"Work through the five steps on your own. When your badge card pops up, stop and look up.\"\n\nWATCH FOR: if the link is not on Google Classroom, put the QR code from the Classes tab on the board instead. And walk the room — the pupils who need you are the ones who cannot find something on screen.\n\nWHEN TO MOVE: when the first badge cards appear, stop the whole room for the inspection."
+     "notes": "DO: wait until everybody can see the welcome card. It types itself out, so wait for the last line. Then read it aloud while they follow on their own screens.\n\nSAY: open Google Classroom first. Then click the Digital Technology Lesson 1 link.\n\nTHEN SAY: now work on your own. Do the five steps. When a badge card comes up, stop and look up.\n\nWATCH OUT FOR: if the link is not in Google Classroom, put the QR code from the Classes tab on the board.\n\nLEAVE THIS SLIDE UP while they work. Walk around the room."
     }
    ]
   },
@@ -94,21 +233,6 @@
     {
      "kind": "bullets",
      "bg": "section",
-     "heading": "Five things to find",
-     "shot": "workbench",
-     "size": 15,
-     "bullets": [
-      "The Year map button at the top left. It takes you back to the page with all seventeen lessons on it — but do not press it yet.",
-      "The padlocks on your year map. Nearly every tile has one, and that is normal: each lesson opens on the day you do it.",
-      "The small green word Saved at the top right. There is no save button on this website.",
-      "The green “Stuck? Show me” button, at the right end of the “Your job now” bar. It gives you help for the screen you are on.",
-      "Your own name at the top right. It opens your Kit Locker, where the new looks for your screen are kept."
-     ],
-     "notes": "WHERE THE CLASS IS: on the second screen of the lesson, working down five short steps.\n\nSAY: \"Seven minutes on this now saves you a term of putting your hand up. Each step tells you exactly what to look for.\"\n\nTHEN SAY, pointing at the picture: \"The steps come one at a time. You tick the box yourself once you have found the thing, and the next step then appears. There is nothing to hurry.\"\n\nWATCH FOR: the padlock step. A locked tile looks like a fault to a pupil who has never seen this website, and every tile except today's is locked. Say that one out loud yourself rather than leaving it to the screen.\n\nWHEN TO MOVE: straight on to the badge slide while they work."
-    },
-    {
-     "kind": "bullets",
-     "bg": "section",
      "heading": "Badges, points and your Kit Locker",
      "shot": "badge",
      "bullets": [
@@ -117,7 +241,7 @@
       "Points unlock new looks for your screen, and your looks are kept in your Kit Locker.",
       "Once you have unlocked a look it stays yours for the rest of the year."
      ],
-     "notes": "WHERE THE CLASS IS: finishing the five steps. The first badge card is appearing on screens around the room.\n\nSAY: \"That card is a badge. There are four of them in this hour. Nothing is handed out and nothing is printed — a badge is a picture in your own record on this website, and it comes with points.\"\n\nWATCH FOR: a pupil who opens the Kit Locker and asks whether that is all there is. On day one it holds three looks — the one that pupil's screen is wearing and the two this lesson can unlock — and the rest arrive as the year unlocks new levels. That pupil is reading it right: it is the beginning of a collection, not the whole of it.\n\nWHEN TO MOVE: when badge cards have appeared around the room, stop everybody."
+     "notes": "WHEN: when the first badge cards come up.\n\nSAY: that card is a badge. You can earn four of them today. A badge is a picture in your own record on the website, and it comes with points.\n\nWATCH OUT FOR: a pupil who opens the Kit Locker and asks if that is all there is. There are only a few looks in it on the first day. More come as the year goes on."
     }
    ]
   },
@@ -128,31 +252,90 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "1",
-     "heading": "STOP — eyes front · The Safety Inspection",
-     "bullets": [
-      "You are the safety inspector. You get a drawing of an ICT room just after a class has left it.",
-      "Each computer and the space around it is called a station. There are five in the room.",
-      "Click a station you think is breaking a rule and a flag goes on it. Click it again and the flag comes off.",
-      "Nothing is marked until you press File my inspection report, so change your mind as often as you like.",
-      "Talk it over with the pupil beside you — then each of you files your own report."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: the safety inspection",
+     "sub": "A class has just left an ICT room. Did they leave it safe?",
+     "show": [
+      {
+       "label": 210,
+       "rows": [
+        [
+         "What is your job?",
+         "You are the safety inspector. Find every place where somebody broke one of our six rules."
+        ],
+        [
+         "What do you look at?",
+         "A drawing of a room with five computers. You do four rooms, one after the other."
+        ],
+        [
+         "Who do you work with?",
+         "Talk about each room with the pupil beside you. Then send in your own answer."
+        ],
+        [
+         "How do you win?",
+         "Find all the broken rules. Look at every computer before you decide."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: first badge earned, screens ignored, eyes front. This is the longest activity of the hour, so the minute you spend here is the minute that makes it work.\n\nSAY: \"You are the safety inspector now. You will see a drawing of an ICT room just after a class has left it, with five stations along the bench. A station is one computer and the space around it. Click any station you think is breaking one of our six rules and a flag goes on it. Click it again and the flag comes off. Nothing is judged until you file your report, so change your mind as often as you like — and a flag on a station that turns out to be fine costs you nothing.\"\n\nTHEN SAY, and it is the sentence that decides the quality of the work: \"Talk it over with the pupil beside you. You each file your own report, so you do not have to agree.\"\n\nDO NOT SAY: anything about what is wrong in any of the rooms. The rooms are not on this deck for the same reason — every station in them is an answer.\n\nWHEN TO MOVE: straight on to the next slide, then send them in."
+     "notes": "WHEN: when most pupils have their first badge.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read each question aloud. Then read its answer.\n\nTHEN SAY: you do not have to agree with the pupil beside you. You each send in your own answer.\n\nWATCH OUT FOR: do not say what is wrong in any of the rooms. Finding it is the whole job."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What the inspection looks like",
-     "shot": "inspect-intro",
-     "bullets": [
-      "First you get the six rules again, written out, so nobody is guessing.",
-      "Then a button that says Start the inspection.",
-      "Five of the six rules are ones you can SEE in a room. The first one happens outside the door.",
-      "You get four goes at it — your screen calls them Scene 1 of 4 to Scene 4 of 4 — then a harder extra challenge you can choose to do or skip."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "How to do an inspection",
+     "show": [
+      {
+       "beside": "open-flag",
+       "share": 0.56,
+       "with": [
+        [
+         "A station",
+         "This is one computer and the space around it. There are five in a room."
+        ],
+        [
+         "A flag",
+         "Click a station that breaks a rule. A flag goes on it. Click again to take it off.",
+         "flag"
+        ],
+        [
+         "File my inspection report",
+         "Click this when you have looked at all five stations.",
+         "file"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to press into the inspection.\n\nSAY: \"The picture on the right is the screen you land on. Rules first, then Start the inspection.\"\n\nTHEN SAY: \"After the four scenes there is a harder extra challenge. It is genuinely optional — there is a Stop here instead button beside it and nothing is taken off you for pressing it.\"\n\nWHY: pupils only take an optional challenge if they believe it is optional, so say it rather than leaving it on the screen.\n\nWHILE THEY WORK: circulate. One of the four scenes turns on reading what is actually ON a screen rather than whether it is lit — the brief says which and why, and it is the one place not to help too early.\n\nWHEN TO MOVE: when most of the class has filed the fourth report, stop the room for the Snapshot. Pupils still on the extra challenge can finish it."
+     "notes": "DO: point to each thing first. Then read its label aloud.\n\nSAY: this inspector saw a can of cola beside a keyboard, and put a flag on that station.\n\nASK: which of our six rules does the can break? The answer is no food and no drink near the machines.\n\nTHEN SAY: there may be more than one broken rule in a room. Nothing is marked until you click the button at the bottom, so you can change your mind."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Your report tells you why",
+     "sub": "After you send it, the website goes through all five stations, one at a time.",
+     "show": [
+      {
+       "three": [
+        [
+         "You found it",
+         "You put a flag on a station that breaks a rule. Well spotted."
+        ],
+        [
+         "You missed this one",
+         "A rule was broken here, and you did not flag it. Read the reason."
+        ],
+        [
+         "Nothing wrong here",
+         "This station is fine. A flag here by mistake costs you nothing."
+        ]
+       ]
+      },
+      {
+       "bar": "After four rooms you can try **The Hard Inspection**. It is extra. Click **Stop here instead** to skip it."
+      }
+     ],
+     "notes": "SAY: read the three boxes aloud.\n\nTHEN SAY: read the reason for every station, even when you were right. It helps you with the next room.\n\nALSO SAY: the Hard Inspection really is extra. Nobody takes anything from you if you stop.\n\nLEAVE THIS SLIDE UP while they work. They need about twelve minutes."
     }
    ]
   },
@@ -163,31 +346,36 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "2",
-     "heading": "STOP — The Skills Snapshot",
-     "bullets": [
-      "Twelve quick questions about what you can do already.",
-      "It is NOT a test, you cannot fail it, and nobody is marking it.",
-      "Most of it is about things nobody has taught you yet, so not knowing is completely normal.",
-      "You will not be told right or wrong, and that is on purpose.",
-      "At the end of the year you answer some of them again, and you see the difference for yourself."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Next: the Skills Snapshot",
+     "sub": "A snapshot is a quick photo. This one shows what you can do today.",
+     "show": [
+      {
+       "beside": "open-snapshot",
+       "share": 0.52,
+       "with": [
+        [
+         "Twelve questions",
+         "Work on your own, without talking. Click the answer that you think is right.",
+         "answers"
+        ],
+        [
+         "Answer saved",
+         "The screen says only this. It does not tell you if you were right."
+        ],
+        [
+         "You cannot fail it",
+         "Nobody has taught you some of this yet. If you do not know, pick the best one."
+        ],
+        [
+         "You see it again",
+         "You answer some of these at the end of the year, to see how much you have learned."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: inspection reports filed, facing front.\n\nSAY, and set the tone in one go before anybody starts it: \"Quiet and on your own now. Twelve quick questions. It is not a test, you cannot fail it, and I am not marking it. Most of them are about things nobody has taught you yet, so not knowing is completely normal and completely expected. You will not be told right or wrong, and that is deliberate — this is a record of where you are starting from, and it is only worth having if it is honest.\"\n\nWHY: the thing that ruins a starting-point record is a pupil who thinks it counts, so it is worth saying twice.\n\nIF A PUPIL ASKS WHETHER IT GIVES YOU A SCORE: nothing is marked on a pupil's screen and no pupil is ever told right or wrong. On the staff side you get a picture of how the class answered, and that is for your planning. That is the honest answer and it is the one to give.\n\nWHEN TO MOVE: straight on to the next slide, then let them start."
-    },
-    {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What the Snapshot looks like",
-     "shot": "snapshot-q",
-     "bullets": [
-      "One question at a time, with four answers to choose from.",
-      "When you click, the screen says Answer saved and nothing else. That is it working.",
-      "There is no right-or-wrong message on these, so there is nothing to compare with anybody.",
-      "If you do not know one, pick what seems most likely and keep going."
-     ],
-     "notes": "WHERE THE CLASS IS: about to start twelve questions on their own, in silence.\n\nSAY: \"The screen will say Answer saved and nothing else. That is it working, not the website being broken.\"\n\nWHY: somebody always asks, and answering it once to the whole room saves answering it at desk after desk.\n\nWATCH FOR: the picture on the right is what they will see twelve times over — a question and four answers. The words Answer saved appear where the chosen answer was, a moment after a pupil clicks, and that is the whole of the response.\n\nWHILE THEY WORK: this is the quietest part of the hour and the best chance to catch up with anyone whose sign-in was awkward at the start.\n\nWHEN TO MOVE: when the room has finished."
+     "notes": "WHEN: when most pupils have done the four rooms. If a pupil is still on the Hard Inspection, the pupil can finish it first.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nDO: point to the question in the picture. Do not answer it.\n\nSAY: read the four boxes aloud.\n\nTHEN SAY: this is not a test, and I am not giving you a mark for it. It is only useful if it is honest. So please do not look at anybody else's screen.\n\nLEAVE THIS SLIDE UP while they answer. They need about ten minutes."
     }
    ]
   },
@@ -198,28 +386,62 @@
    "stop": true,
    "slides": [
     {
-     "kind": "stop",
-     "bg": "stop",
-     "beacon": "3",
-     "heading": "STOP — The Workshop Quiz",
-     "bullets": [
-      "This quiz is your proof that you know your way around the Workshop.",
-      "Six questions, and every one of them is about this hour.",
-      "Read the reason underneath every answer. It tells you why the answer was right or wrong."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Next: the Workshop Quiz",
+     "show": [
+      {
+       "label": 230,
+       "rows": [
+        [
+         "What is it?",
+         "Six questions about today. They are about the website and our six rules."
+        ],
+        [
+         "What is different?",
+         "This time the website tells you straight away if you were right."
+        ],
+        [
+         "What do you look out for?",
+         "The reason under each answer. Read it every time, because that is how you learn it."
+        ],
+        [
+         "What do you get?",
+         "Your last badge. Your new look is waiting on your year map, after the lesson."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: Snapshot finished, facing front. Tell them this stop is a short one — it is, and saying so keeps the room with you.\n\nSAY: \"The quiz is your proof that you know your way around the Workshop. Six questions, all of them about this hour — nothing from outside it. Read the reason underneath every answer, every single time.\"\n\nWHY: the reason under a marked answer is the teaching, and pupils will click past it if nobody tells them not to. It is the one habit worth establishing in the first hour of the year.\n\nWHEN TO MOVE: straight on."
+     "notes": "WHEN: when everybody has finished the Snapshot.\n\nDO: ask everybody to stop, take their hands off the mouse and look at the board.\n\nSAY: read each question aloud. Then read its answer.\n\nWATCH OUT FOR: a pupil who looks for the new look inside the lesson. It is on the year map, after the lesson ends.\n\nDO: look at the Live tab while they work. If most of the class got a question wrong, explain that one to everybody."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "What the quiz looks like",
-     "shot": "warrant-intro",
-     "bullets": [
-      "A card tells you what the quiz is. Then the six questions start.",
-      "Click an answer and the screen tells you straight away whether you were right, with a short reason underneath.",
-      "After the sixth question a badge lands, and your first new look is waiting on your year map."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "If you have time: extra jobs",
+     "sub": "You have done the main work. These are for fun and practice.",
+     "show": [
+      {
+       "beside": "open-extras",
+       "share": 0.52,
+       "with": [
+        [
+         "Pick one job",
+         "Click the one you like best. You can do them in any order.",
+         "jobs"
+        ],
+        [
+         "They are extra",
+         "You get no points for them, and you do not have to do any."
+        ],
+        [
+         "Finish the rest of the lesson",
+         "Click this when I say it is time. You still have three short screens to do.",
+         "finish"
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: about to start the quiz.\n\nSAY: \"The picture on the right is the card that opens it. Then six questions that behave the way the earlier ones did.\"\n\nTHEN SAY: \"The new look is not inside the lesson. It appears when you get back to your year map at the end.\"\n\nWHY: otherwise the pupils who finish first go hunting for it inside the lesson.\n\nWHILE THEY WORK: the Live tab shows how the class did question by question. Anything most of the room got wrong is worth a sentence to everybody rather than a conversation at every desk.\n\nWHEN TO MOVE: when the badge cards have landed."
+     "notes": "WHEN: when the first few pupils reach Extra jobs.\n\nDO: point to the button at the bottom of the picture.\n\nSAY: if you have time, pick a job. When I call time, click \"Finish the rest of the lesson\", even if you are in the middle of a job.\n\nDO: call time when there are about ten minutes left."
     }
    ]
   },
@@ -237,7 +459,7 @@
       "Next comes From Blocks to Python — four lessons long.",
       "The first of them is Lesson 2, Translation Bureau, and it starts from your very first line of Python."
      ],
-     "notes": "WHERE THE CLASS IS: Quiz done, reading one card on their own.\n\nSAY: \"One card about what you build next, then two screens and we are finished.\"\n\nWHY: nobody should leave the first hour of the year not knowing where it is going. The card names the block and the next lesson, and says plainly that nothing is assumed.\n\nWHEN TO MOVE: as soon as the card is confirmed."
+     "notes": "SAY: there is one card about what you build next. It starts from the very beginning, so you do not need to know any Python yet. Read it and tick the box."
     }
    ]
   },
@@ -257,7 +479,7 @@
       "Then How did it go?, where you say honestly how the hour went.",
       "The comment box goes to your teacher and nobody else. Everyone finishes this screen before leaving."
      ],
-     "notes": "WHERE THE CLASS IS: working through the last two screens on their own.\n\nSAY: \"One question now, on your own, and this one is marked — so think about it. You find out how you did right at the end, after the last screen, so do not sit waiting for an answer.\"\n\nTHEN SAY: \"Then tell me honestly how today went. The comment box comes to me and nobody else.\"\n\nWATCH FOR: the picture on the right is the final screen — three sentences to rate, a how-it-felt choice and a comment box.\n\nNOBODY LEAVES WITHOUT FINISHING How did it go? It is compulsory, and it is how you hear from the pupils who never put a hand up. The staff panel flags any pupil who answers Not yet, so a quiet pupil having a hard time reaches you without having to say so out loud.\n\nWHEN TO MOVE: when both screens are done."
+     "notes": "SAY: there is one last question, and this one is marked. You find out if you were right at the very end, after the last screen.\n\nTHEN SAY: then tell me honestly how today went. Only I can read what you write in the comment box.\n\nWATCH OUT FOR: the staff panel shows you any pupil who picks \"Not yet\". Talk to that pupil quietly next time.\n\nLEAVE THIS SLIDE UP. Nobody leaves before finishing \"How did it go?\"."
     }
    ]
   },
@@ -276,7 +498,7 @@
       "Chair in, area tidy, nothing left beside your machine.",
       "Next time: From Blocks to Python, starting with Lesson 2, Translation Bureau."
      ],
-     "notes": "WHERE THE CLASS IS: finished, packing up.\n\nSAY: \"Two jobs before you stand up. Sign out — if you stay signed in, anything the next person does on this computer looks like you did it. Then chair in, area tidy, nothing left beside your machine.\"\n\nWHY: the class has just spent the biggest part of the hour flagging other people's untidy stations, so this is the moment those two rules land.\n\nWHEN TO MOVE: dismiss when the room is signed out and tidy."
+     "notes": "SAY: there are two jobs before you stand up. Sign out first. If you stay signed in, anything the next person does looks like you did it. Then push your chair in and leave your area tidy.\n\nTHEN SAY: you have just spent part of this hour finding other people's untidy stations. So leave yours the way an inspector would like it."
     }
    ]
   }
