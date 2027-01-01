@@ -446,6 +446,16 @@ const OPENING_PINS = {
     'plan': { must: [/names a place/i, /First word/i], says: 'the five jobs and the two word boxes' },
     'extras': { must: [/password door/i, /hour nearly up/i], says: 'the four extra jobs' },
     'bench': { must: [/Your two words/i, /not yet/i, /Your room/i], says: 'the typing page before anything is typed' }
+  },
+  'j2-05': {
+    'message': { must: [/lamb.s gone/i, /Snow.s coming/i], says: 'the message from Nuala about her lost lamb' },
+    'clock': { must: [/light all 20 prints/i, /The clock starts when you type/i], says: 'step 3 of The tracks, before the clock starts' },
+    'loop': { must: [/Type these 3 lines/i, /range\(20\)/i], says: 'step 5 of The tracks: the first loop' },
+    'field': { must: [/Count the walls round this field/i, /range\(\?\)/i], says: 'step 2 of The walls, with the map of the three fields' },
+    'count': { must: [/Listen to BEEP count/i, /say\(i\)/i], says: 'step 2 of The growing square: BEEP counts the rounds' },
+    'guess': { must: [/Read Dad.s flight/i, /What will it do/i], says: 'step 2 of The way home: a flight to read and three guesses' },
+    'flight': { must: [/Pick a card/i, /Finish/i], says: 'Free flight with its five cards' },
+    'bar': { must: [/Count the walls round this field/i, /Run/i], says: 'the bottom of the screen in The walls' }
   }
 };
 for (const l of Object.keys(OPENING_PINS)) for (const n of Object.keys(OPENING_PINS[l])) (CHROME_PINS[l] = CHROME_PINS[l] || {})['open-' + n] = OPENING_PINS[l][n];
