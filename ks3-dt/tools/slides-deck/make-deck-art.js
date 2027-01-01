@@ -514,12 +514,12 @@ const MOTIFS = {
       const r = rng(o.seed);
       let out = '';
       /* the 5x5 face — the one thing every pupil will be holding */
-      const cell = 62, x0 = 1010, y0 = 190;
+      const cell = o.quiet ? 34 : 62, x0 = o.quiet ? 1250 : 1010, y0 = o.quiet ? 36 : 190;
       for (let row = 0; row < 5; row++) {
         for (let col = 0; col < 5; col++) {
           /* a fixed diagonal reads as a lit pattern rather than a dead grid */
           const lit = (row + col) % 3 === 0;
-          out += ledDot(x0 + col * cell, y0 + row * cell, lit ? 13 : 9,
+          out += ledDot(x0 + col * cell, y0 + row * cell, (lit ? 13 : 9) * (o.quiet ? 0.6 : 1),
             t.accent, (lit ? 0.30 : 0.12).toFixed(2));
         }
       }
@@ -532,11 +532,11 @@ const MOTIFS = {
       }
       return out;
     },
-    lines: (t, op) => {
+    lines: (t, op, o) => {
       /* circuit traces: orthogonal, with the mitred corner a real board has */
       const paths = [
-        'M0,120 H210 L300,210 H520', 'M0,690 H160 L250,600 H470',
-        `M${W},250 H1210 L1120,340 H960`, `M${W},640 H1260 L1170,730 H900`
+        o && o.quiet ? 'M0,120 H210 L270,180 H400' : 'M0,120 H210 L300,210 H520', 'M0,690 H160 L250,600 H470',
+        o && o.quiet ? `M${W},210 H1210 L1180,180 H1040` : `M${W},250 H1210 L1120,340 H960`, `M${W},640 H1260 L1170,730 H900`
       ];
       return paths.map(d => `<path d="${d}" fill="none" stroke="${t.accent}" ` +
         `stroke-width="2" opacity="${op}" stroke-linejoin="miter"/>`).join('') +
@@ -1039,6 +1039,7 @@ const MOTIFS = {
          with a loop at the top, each a different length, the way tools actually
          hang on a board. Kept faint — on a bullets slide a screenshot sits over
          this column, and on every other slide it stays behind the heading. */
+      if (o.quiet) out += '<g transform="translate(0,-36) scale(1,0.85)">';
       for (let i = 0; i < 7; i++) {
         const x = 1046 + i * 52;
         const len = 108 + ((i * 37) % 5) * 26;
@@ -1049,6 +1050,7 @@ const MOTIFS = {
         out += `<rect x="${x - 13}" y="${99 + len - 26}" width="26" height="30" rx="7" ` +
           `fill="${t.accent}" opacity="0.10"/>`;
       }
+      if (o.quiet) out += '</g>';
       /* SAWDUST, so the ground reads as a workshop under a lamp, not as glass. */
       const n = Math.round(o.starCount * 0.8);
       for (let i = 0; i < n; i++) {
@@ -1057,7 +1059,7 @@ const MOTIFS = {
       }
       return out;
     },
-    lines: (t, op) => {
+    lines: (t, op, o) => {
       /* THE LAMP, hung top left as a bench lamp is, throwing down. Its stem
          goes UP out of frame — a vertical, never a rule. */
       const lamp =
@@ -1095,6 +1097,11 @@ const MOTIFS = {
         `<path d="M252,120 Q214,300 268,470 T196,${H + 40}" fill="none" ` +
         `stroke="${t.dim}" stroke-width="5" stroke-linecap="round" ` +
         `opacity="${(op * 0.9).toFixed(3)}"/>`;
+      if (o && o.quiet) {
+        return lamp + `<path d="M252,120 Q60,190 66,360 T150,${H + 40}" fill="none" stroke="${t.dim}" ` +
+          `stroke-width="5" stroke-linecap="round" opacity="${(op * 0.9).toFixed(3)}"/>` +
+          '<g transform="translate(0,162) scale(0.8)">' + bubbles + dots + '</g>';
+      }
       return lamp + flex + bubbles + dots;
     }
   },
@@ -1113,7 +1120,7 @@ const MOTIFS = {
       }
       return out;
     },
-    lines: (t, op) => {
+    lines: (t, op, o) => {
       /* THE SIGNPOST, low left: a post, a plate, and a lamp on top that is LIT —
          the whole lesson is a lamp lighting TRUE. The lamp's glow is a soft
          ellipse, the plate a rounded rectangle, the post a vertical. */
@@ -1136,6 +1143,7 @@ const MOTIFS = {
         `fill="${t.accent}" opacity="${(op * 0.9).toFixed(3)}"/>` +
         `<path d="M${px + 40},${H - 150} L${px - 220},${H - 200} L${px - 360},${H + 40} L${px + 10},${H + 40} Z" ` +
         `fill="${t.dim}" opacity="${(op * 0.35).toFixed(3)}"/>`;
+      if (o && o.quiet) return '<g transform="translate(0,340) scale(0.58)">' + lamp + post + plate + roads + '</g>';
       return lamp + post + plate + roads;
     }
   },
@@ -1150,8 +1158,8 @@ const MOTIFS = {
       /* PRODUCT CARDS leaving the chute, down the right of frame, each a rounded
          rectangle a little lower and a little further right than the last */
       for (let i = 0; i < 6; i++) {
-        const x = 1000 + i * 44, y = 300 + i * 52;
-        out += `<rect x="${x}" y="${y}" width="150" height="46" rx="10" fill="none" ` +
+        const x = o.quiet ? 900 + i * 62 : 1000 + i * 44, y = o.quiet ? 580 + i * 32 : 300 + i * 52;
+        out += `<rect x="${x}" y="${y}" width="${o.quiet ? 90 : 150}" height="${o.quiet ? 26 : 46}" rx="${o.quiet ? 7 : 10}" fill="none" ` +
           `stroke="${t.accent}" stroke-width="5" opacity="0.12"/>`;
       }
       /* grit on the floor */
@@ -1162,7 +1170,7 @@ const MOTIFS = {
       }
       return out;
     },
-    lines: (t, op) => {
+    lines: (t, op, o) => {
       /* THE MACHINE, low left: hopper (a trapezium), body (a rounded box), a
          cog on its face, and the chute leaving to the right on a slant */
       const mx = 210, my = H - 330;
@@ -1192,6 +1200,7 @@ const MOTIFS = {
       const chute =
         `<path d="M${mx + 140},${my + 150} L${mx + 330},${my + 214} L${mx + 330},${my + 250} L${mx + 140},${my + 186} Z" ` +
         `fill="${t.accent2}" opacity="${(op * 0.9).toFixed(3)}"/>`;
+      if (o && o.quiet) return '<g transform="translate(40,340) scale(0.6)">' + body + hopper + cog + lamp + chute + '</g>';
       return body + hopper + cog + lamp + chute;
     }
   },
@@ -1244,8 +1253,8 @@ const MOTIFS = {
       }
       return out;
     },
-    lines: (t, op) => {
-      const lx = 1150, base = 600, top = 360;
+    lines: (t, op, o) => {
+      const lx = o && o.quiet ? 1350 : 1150, base = 600, top = 360;
       const beam = `<path d="M${lx},${top - 18} L${W + 40},${top - 170} L${W + 40},${top + 110} Z" ` +
         `fill="${t.accent}" opacity="${(op * 0.5).toFixed(3)}" filter="url(#soft)"/>` +
         `<path d="M${lx},${top - 18} L120,${top - 120} L120,${top + 60} Z" ` +
@@ -1271,6 +1280,7 @@ const MOTIFS = {
       /* THE FADER BANK down the right of frame — fourteen tracks, each with its
          cap at its own height. A list, drawn. The heights come from the index,
          so a rebuild is byte-identical. */
+      if (o.quiet) out += '<g transform="translate(710,-22) scale(0.5)">';
       for (let i = 0; i < 14; i++) {
         const x = 1004 + i * 32;
         const cap = 160 + ((i * 53) % 11) * 20;
@@ -1279,6 +1289,7 @@ const MOTIFS = {
         out += `<rect x="${x - 12}" y="${cap}" width="24" height="15" rx="4" ` +
           `fill="${i % 4 === 0 ? t.accent2 : t.accent}" opacity="0.16"/>`;
       }
+      if (o.quiet) out += '</g>';
       /* ROOM DUST in the light off the monitors. */
       const n = Math.round(o.starCount * 0.75);
       for (let i = 0; i < n; i++) {
@@ -1287,7 +1298,7 @@ const MOTIFS = {
       }
       return out;
     },
-    lines: (t, op) => {
+    lines: (t, op, o) => {
       /* THE GLOW off the desk itself: low and wide, from BELOW rather than
          above, because a lit desk in a dark room throws light up at whoever is
          standing at it. */
@@ -1325,6 +1336,7 @@ const MOTIFS = {
         `<path d="M${vx + 190},${H - 176} Q560,${H - 262} 812,${H - 150} T${W + 40},${H - 300}" ` +
         `fill="none" stroke="${t.accent}" stroke-width="7" stroke-linecap="round" ` +
         `opacity="${(op * 1.0).toFixed(3)}"/>`;
+      if (o && o.quiet) return glow + signal + '<g transform="translate(0,110) scale(0.87)">' + vu + '</g>';
       return glow + signal + bank + vu;
     }
   },
@@ -1673,17 +1685,32 @@ function base(t, o) {
       </filter>
     </defs>
     <rect width="${W}" height="${H}" fill="url(#lift)"/>
-    ${MOTIFS[t.motif].dust(t, o)}
+    ${o.quiet && t.motif === 'bureau' ? QUIET_DEFS + '<g mask="url(#quiet)">' + MOTIFS.bureau.dust(t, o) + '</g>' : MOTIFS[t.motif].dust(t, o)}
     ${o.plain ? MOTIFS[t.motif].lines(t, o.orbitOpacity, o).replace(/<image [^>]*>/g, '') : MOTIFS[t.motif].lines(t, o.orbitOpacity, o)}`;
 }
+/* The title slide's words sit in one block in the middle of the frame, x 90 to
+   1350 and y 190 to 555. On these decks the drawing used to run straight
+   through them (a dial, a row of dots, a speech bubble behind "The Headliner"),
+   so on the title slide ONLY each motif stands its drawing in the free space
+   above or below the words: look for `o.quiet`. The bureau's two long columns
+   have nowhere else to go, so they fade out behind the words (1 Jan 2027). */
+const QUIET_TITLES = new Set(['j1-02', 'j1-07', 'j1-08',
+  'j2-02', 'j2-03', 'j2-04', 'j2-05', 'j2-06', 'j2-07',
+  'j3-03', 'j3-04', 'j3-05', 'j3-06', 'j3-07', 'j3-08', 'j3-09']);
+const QUIET_DEFS = `<defs>
+      <filter id="quietBlur" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>
+      <mask id="quiet" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">
+        <rect width="${W}" height="${H}" fill="#fff"/>
+        <rect x="120" y="170" width="${W - 240}" height="385" rx="40" fill="#000" opacity="0.94" filter="url(#quietBlur)"/>
+      </mask></defs>`;
 /* `plain` leaves a lesson's rendered people off the slides that carry cards: a
    strip of heads showing between two cards looked like a mistake (1 Jan 2027).
    They still stand on the title and on the last slide. */
 
 const VARIANTS = {
   /* the title slide: brightest, with a horizon glow under the wordmark */
-  title: (t) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-    ${base(t, { seed: 20260814, starCount: 190, orbitOpacity: 0.16 })}
+  title: (t, id) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+    ${base(t, { seed: 20260814, starCount: 190, orbitOpacity: 0.16, quiet: QUIET_TITLES.has(id) })}
     <ellipse cx="${W / 2}" cy="${H * 0.60}" rx="${W * 0.42}" ry="130"
              fill="${t.wash || t.accent}" opacity="0.13" filter="url(#soft)"/>
     <rect x="${W * 0.28}" y="${H * 0.615}" width="${W * 0.44}" height="3" fill="url(#glow)"/>
@@ -1969,7 +1996,7 @@ async function buildTheme(id) {
   fs.mkdirSync(dir, { recursive: true });
   for (const [name, svg] of Object.entries(VARIANTS)) {
     const out = path.join(dir, name + '-bg.png');
-    await sharp(Buffer.from(svg(t))).png({ compressionLevel: 9 }).toFile(out);
+    await sharp(Buffer.from(svg(t, id))).png({ compressionLevel: 9 }).toFile(out);
     console.log('  ' + path.relative(process.cwd(), out) +
       '  (' + (fs.statSync(out).size / 1024).toFixed(0) + ' KB)');
   }
