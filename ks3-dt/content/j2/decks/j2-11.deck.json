@@ -26,31 +26,205 @@
      "bg": "title",
      "kicker": "OUR LADY’S GRAMMAR SCHOOL · DIGITAL TECHNOLOGY",
      "heading": "Web Design 1",
-     "sub": "This hotel is a web page. Change the page, and the guests come in.",
-     "notes": "WHERE THE CLASS IS: the class is coming in, signing in and opening the class link. Gert used to be an Ugly Sister. Now Gert is sorry and has opened a hotel. The hotel is a web page: the sign is the heading, the rooms are boxes and the front door is a button. First, pupils make the sign big enough to read. Then come five warm-up questions from earlier lessons. The screen marks the answers.\n\nSAY: come in, sign in, open the class link and follow your screen."
+     "sub": "Gert has opened a hotel, and the hotel is a web page. Change the page to win her some guests.",
+     "notes": "WHEN: before anybody starts the lesson. These opening slides take about seven minutes.\n\nDO: ask pupils to log in and open the class link. Then ask them to take their hands off the mouse and look at the board. Take the register now if you can.\n\nSAY: today you change a real web page. This one is a hotel, and it belongs to somebody called Gert. We will look at a few slides first, so that you know what you are going to do and why."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Today: change a real web page",
-     "bullets": [
-      "You change the words, colours, corners and gaps.",
-      "Guests come in, or walk away.",
-      "Then you make a page that is all yours."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What today is about",
+     "show": [
+      {
+       "rows": [
+        [
+         "What is a web page?",
+         "It is one page of a website. It is made of words, boxes, buttons and colours."
+        ],
+        [
+         "Who decides how it looks?",
+         "A person does. Somebody chose the size of every word and the colour of every box."
+        ],
+        [
+         "How will you change one?",
+         "You click a part of the page. Then you drag a slider, pick a colour or type new words."
+        ],
+        [
+         "Why does it matter?",
+         "If a page is hard to read or hard to use, people leave it. You want them to **stay**."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once most of the class has made the sign big enough to read.\n\nSAY: every web page you have ever opened is made this way. Somebody chose the size of the words, the colours, the corners and the gaps. Today that is you.\n\nTHEN: read the three lines aloud. Do not explain more now, because the lesson teaches each change when it is needed."
+     "notes": "SAY: read each question aloud. Then read its answer.\n\nASK: think of a website you use a lot. What is one thing you like about how it looks? Take two or three answers. Look for things like big pictures, a colour or words that are easy to read.\n\nTHEN SAY: somebody chose that. Today you are the one who chooses."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "How the hour runs",
-     "bullets": [
-      "Open the hotel. Then answer five warm-up questions.",
-      "Win over the guests. Then make a page for a place you invent.",
-      "Then there are six more games to play.",
-      "Last, five end questions."
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The story: nobody stays at Gert's Hotel",
+     "show": [
+      {
+       "beside": "open-sign",
+       "share": 0.58,
+       "with": [
+        [
+         "Gert",
+         "Cinderella’s ugly sister. She is sorry now, and has opened a hotel."
+        ],
+        [
+         "The problem",
+         "Nobody comes. The letters on the sign are too small to read.",
+         "sign"
+        ],
+        [
+         "The witch next door",
+         "She owns the Gingerbread Inn. If a guest does not like your hotel, they go to hers.",
+         "inn"
+        ],
+        [
+         "You",
+         "You change the hotel until guests want to stay."
+        ]
+       ]
+      }
      ],
-     "notes": "WHEN: once the warm-up questions are under way.\n\nSAY: there is a witch across the road with a gingerbread inn. Any guest you lose goes there. If you are stuck, click Stuck? Show me. It shows you what to do."
+     "notes": "SAY: this is the first screen you will play on. Read the boxes aloud.\n\nDO: point to Gert. She is the one in the big dress, beside the hotel. Then point to the witch in front of the Gingerbread Inn.\n\nASK: who is standing on the left, and what does he want? He is a giant and he needs a bed. He cannot read the sign."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "The hotel is the web page",
+     "sub": "Each part of the hotel is a part that real web pages have.",
+     "show": [
+      {
+       "beside": "open-cat",
+       "share": 0.58,
+       "with": [
+        [
+         "The sign",
+         "This is the **heading**. It tells people what the page is.",
+         "sign"
+        ],
+        [
+         "The rooms",
+         "These are **boxes**. Most web pages put things in boxes.",
+         "rooms"
+        ],
+        [
+         "The front door",
+         "This is a **button**. People click it to do something.",
+         "door"
+        ],
+        [
+         "The sky",
+         "This is the **background**. It is the colour behind everything."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: it looks like a picture, but it is a web page. Read the boxes aloud and point to each part.\n\nASK: think of the website of a shop. What would its heading say? What would be in its boxes? What would one of its buttons say? Look for the name of the shop, the things it sells, and words like \"Buy\" or \"Add to basket\"."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "What your screen looks like",
+     "sub": "This is the first long game. Keep the sign safe from the witch.",
+     "show": [
+      {
+       "beside": "open-witch",
+       "share": 0.6,
+       "with": [
+        [
+         "Your job",
+         "Read the line at the top left first, every time. It tells you what to do now."
+        ],
+        [
+         "Stuck? Show me",
+         "This button tells you how to do the job you are on.",
+         "help"
+        ],
+        [
+         "The white panel",
+         "You change the page here. This slider changes the letter size.",
+         "panel"
+        ],
+        [
+         "How do you win?",
+         "Hit the witch 6 times before she steals 8 letters."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: the screen looks like this for most of the lesson. Read the boxes aloud and point to each part.\n\nDO: read out the job in the picture. If the witch flies over the sign, make it grow, and it hits her. If she sits on the sign, shrink it, and she falls off.\n\nALSO SAY: a big sign is heavy. If you leave it huge for too long, the roof drops some of your letters.\n\nASK: in the white panel it says \"font-size: 30 px\". What do you think px means? It is short for pixels. Pixels are the tiny dots that make up a screen."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "Your lesson, step by step",
+     "show": [
+      {
+       "label": 290,
+       "rows": [
+        [
+         "1. The sign",
+         "Change its size. Then answer five quick questions."
+        ],
+        [
+         "2. The dark",
+         "Change colours to hide the sign and show it."
+        ],
+        [
+         "3. The cat, the bears",
+         "Make round corners. Catch falling bears in a gap."
+        ],
+        [
+         "4. The door, the race",
+         "Type new words. Give guests what they want."
+        ],
+        [
+         "5. Sorry, A page",
+         "Say sorry to Cinderella. Make your own page."
+        ],
+        [
+         "6. Your place",
+         "Invent your own place and win its guests."
+        ],
+        [
+         "7. More to try",
+         "Choose from six games. Then five end questions."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: here is the whole lesson in order. Read each step aloud. You will see the same names along the top of your screen. The dark red one is where you are now. Green writing means you have finished that part.\n\nSAY: step 6 is the big one. You invent a place, such as a cafe, a club or a shop, and you make the page for it. Everything before it teaches you something you can use there.\n\nALSO SAY: there is also a part called Smashed, where a cat wrecks your page and you mend it. Some of you will go straight past the race or Smashed, and that is fine. The lesson does it so that you have plenty of time for your own place."
+    },
+    {
+     "kind": "scene",
+     "kicker": "BEFORE YOU START",
+     "heading": "If you get stuck",
+     "show": [
+      {
+       "label": 300,
+       "rows": [
+        [
+         "You do not know what to do next.",
+         "Read your job again. It is the line near the top of the screen. Then click **Stuck? Show me**."
+        ],
+        [
+         "There is no slider.",
+         "Click a part of the hotel first. The white panel then shows what you can change."
+        ],
+        [
+         "You lose a game.",
+         "That is fine. The screen tells you what went wrong, and you have another go."
+        ],
+        [
+         "Your teacher asks you to stop.",
+         "Click **Pause** at the top right. The clock stops too, so you lose no time."
+        ]
+       ]
+      }
+     ],
+     "notes": "SAY: try these before you put your hand up. Read them aloud.\n\nALSO SAY: the second one catches a lot of people. If the white panel says \"Click a part of the page\", it is waiting for you to click the hotel.\n\nDO: tell the class to start.\n\nLEAVE THIS SLIDE UP while pupils begin."
     }
    ]
   },
@@ -59,75 +233,325 @@
    "chunk": "hour",
    "slides": [
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Can they read it?",
-     "bullets": [
-      "The words need a different colour from the background.",
-      "Dark on light is easy to read. So is light on dark.",
-      "Two colours that are nearly the same are hard to read."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The dark: hide the sign, then scare the witch",
+     "sub": "You need two opposite things here, one after the other.",
+     "show": [
+      {
+       "beside": "open-hide",
+       "share": 0.6,
+       "with": [
+        [
+         "1. Hide it",
+         "Make the letters the **same** colour as the sky. Now she cannot see the sign."
+        ],
+        [
+         "2. Scare her",
+         "Make the letters **stand out**. She sees them, and gets a fright."
+        ],
+        [
+         "How to pick a colour",
+         "Drag the small ring in the white panel. The top is light and the bottom is dark.",
+         "panel"
+        ],
+        [
+         "How do you win?",
+         "Scare her 4 times. If she catches you twice, you try again."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils hide the sign from the witch by making the words match the sky. Then they make the words stand out again.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: do not only pick a different colour. Pick one that is much lighter or much darker than the colour behind it.\n\nTHE EXAMPLE: write one word on the board in a pale pen and one in a black pen. Ask who can read each one from the back of the room.",
-     "shot": "gert-dark"
+     "notes": "WHEN: when the first few pupils reach The dark. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nDO: point to the blue frame above the hotel. The sign is in there, but the letters are the same colour as the sky. Then read the boxes aloud.\n\nDO: hold up two sheets of white paper. On one, write a word in a pale yellow pen. On the other, write a word in a black pen.\n\nASK: which one can you read from the back of the room? The black one, because it is very different from the white behind it.\n\nTHEN SAY: on a real web page you want words that stand out. Do not only choose a different colour. Choose one that is much lighter or much darker than the colour behind it.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Corners and gaps",
-     "bullets": [
-      "border-radius makes corners round. A bigger number is rounder.",
-      "gap is the space between the boxes.",
-      "px is short for pixels, the tiny dots on a screen."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The cat: round corners make the hotel roll",
+     "sub": "The name in the code for corners is **border-radius**.",
+     "show": [
+      {
+       "beside": "open-roll",
+       "share": 0.6,
+       "with": [
+        [
+         "Make it roll",
+         "Drag the slider up. The corners go **round**, and the hotel rolls like a wheel.",
+         "panel"
+        ],
+        [
+         "Make it stop",
+         "Drag the slider down. The corners go **square**, and it stops."
+        ],
+        [
+         "Who do you stop for?",
+         "Stop right beside each guest, so they can get in. Do not roll into the sea."
+        ],
+        [
+         "How do you win?",
+         "Collect the guests before midnight. The clock is at the top."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: the cat will only sleep in round rooms, and bears are falling into the gap between the rooms.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: drag a slider and watch what moves. The name beside the slider is the name a web designer uses.\n\nTHE EXAMPLE: hold two books apart, then close together. The space between them is the gap.",
-     "shot": "gert-gap"
+     "notes": "WHEN: when the first few pupils reach The cat. This slide and the next one take two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: first you make a round room for a cat to sleep in. Then Gert has an idea, and the whole hotel starts to roll. Read the boxes aloud.\n\nASK: which would roll down a hill, a football or a cereal box? The football, because it has no corners.\n\nALSO SAY: the hotel needs a moment to stop. Make it square just before you reach the guest."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Buttons say what to do",
-     "bullets": [
-      "A good button is a short action, such as Come in.",
-      "In the code, the words of a button sit between two tags.",
-      "The visitor sees the words, not the tags."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The bears: make the gap just right",
+     "sub": "The name in the code for the space between boxes is **gap**.",
+     "show": [
+      {
+       "beside": "open-bears",
+       "share": 0.6,
+       "with": [
+        [
+         "A bear falls",
+         "It needs a space to land in. Look at how wide the bear is."
+        ],
+        [
+         "Change the gap",
+         "Drag the slider. Make the gap as wide as the bear.",
+         "panel"
+        ],
+        [
+         "Who do you keep out?",
+         "Goldilocks and the witch fall too. Shut the gap for them!"
+        ],
+        [
+         "How do you win?",
+         "Catch 12 before you make 5 mistakes."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: guests do exactly what the words on the door say, and pupils type new words.\n\nWHEN: put this slide up only if several pupils are unsure in this part.\n\nSAY: start with a doing word. What do you want the guests to do?\n\nTHE EXAMPLE: write <button>Come in</button> on the board. Cover the two tags with your hands. What is left is what a visitor sees.",
-     "shot": "gert-door"
+     "notes": "WHEN: straight after the last slide.\n\nSAY: these three boxes are the rooms of the hotel. A bear can only land between them. Read the boxes aloud.\n\nDO: stand two books on your desk so that they nearly touch. Then move them apart.\n\nASK: would a big bear fit now? What about a small one? That is all gap means: how much space there is between one box and the next.\n\nDO: tell pupils to click Carry on."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "Who is your page for?",
-     "bullets": [
-      "Decide who the page is for.",
-      "Find out what they like.",
-      "Then change the page to suit them."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The door: people do what a button says",
+     "sub": "First you find six actions that work. Then the witch comes to the door.",
+     "show": [
+      {
+       "beside": "open-door",
+       "share": 0.6,
+       "with": [
+        [
+         "Change the words",
+         "Click the red door. Then type new words in the white panel.",
+         "panel"
+        ],
+        [
+         "A guest is coming",
+         "Type **Come in**. The guest walks in."
+        ],
+        [
+         "The witch is coming",
+         "Type an action, like **Dance**. She does it and forgets to come in."
+        ],
+        [
+         "How do you win?",
+         "Let in 5 guests. Each trick works once, so think of plenty of actions."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: pupils are making a page for somebody in the story, or a page of their own.\n\nWHEN: put this slide up when most of the class has started a page.\n\nSAY: a page that suits a giant does not suit a mouse. Read what your guests say, then change one thing at a time and watch what they do.\n\nTHE EXAMPLE: ask what a page for a skate park would look like. Then ask the same about a page for a library.",
-     "shot": "gert-own"
+     "notes": "WHEN: when the first few pupils reach The door. This slide and the next one take two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: the door of the hotel is a button, and everybody does exactly what it says. Read the boxes aloud.\n\nASK: give me an action you could type to keep the witch busy. Take five or six answers, quickly. Look for doing words, such as jump, sing, sleep or spin.\n\nTHEN SAY: that is how a good button works. It starts with a doing word and it is short, so people know what will happen.\n\nDO: write <button>Come in</button> on the board. Cover the part at each end with your hands. SAY: the parts in pointed brackets are called tags. They tell the computer that this is a button. A visitor never sees them."
     },
     {
-     "kind": "bullets",
-     "bg": "section",
-     "heading": "More to try",
-     "bullets": [
-      "Can you copy the page in the magic mirror?",
-      "How many different things can your button make guests do?",
-      "Move your own place to a new town, with new guests."
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "The witch's page: make it worse!",
+     "sub": "You sneak onto the page for the Gingerbread Inn and spoil it.",
+     "show": [
+      {
+       "beside": "open-sneak",
+       "share": 0.6,
+       "with": [
+        [
+         "Spoil something",
+         "Make a **big** change, such as giant letters. A guest leaves her."
+        ],
+        [
+         "Then click Undo",
+         "It is a yellow button. Click it before she turns round."
+        ],
+        [
+         "Think of a new one",
+         "Each change works once. Try size, colour, corners and gaps.",
+         "panel"
+        ],
+        [
+         "How do you win?",
+         "Make 8 guests leave. If she catches you 3 times, you try again."
+        ]
+       ]
+      }
      ],
-     "notes": "WHERE THE CLASS IS: their own places are open. Quick pupils get here after about 40 minutes. Careful pupils have only a few minutes here, and that is fine.\n\nSAY: choose anything from the list. You can go back to the list at any time.\n\nIF SOMEBODY ASKS WHAT TO CHOOSE, SAY: try the magic mirror. You have to look very closely.",
-     "shot": "gert-more"
+     "notes": "WHEN: straight after the last slide.\n\nSAY: this is the only time today that you make a page worse on purpose. Read the boxes aloud.\n\nASK: what would make you leave a website? Take three answers. Look for answers like words too small to read, or colours that hurt your eyes. Those are the kinds of change to try.\n\nALSO SAY: you can also hold Ctrl and press Z to undo. It is quicker than the button.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "The race: some guests talk in code",
+     "sub": "A coach arrives. Later, the guests use the names from the white panel.",
+     "show": [
+      {
+       "beside": "open-code",
+       "share": 0.56,
+       "with": [
+        [
+         "What they say",
+         "Look above the guests. Each one asks for one change."
+        ],
+        [
+         "font-size, border-radius",
+         "Think of the sign, and then the sleepy cat."
+        ],
+        [
+         "gap, background",
+         "Think of the bears, and then the sky."
+        ],
+        [
+         "Not sure?",
+         "Click any part of the hotel. The white panel shows you the names it uses.",
+         "panel"
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach The race. This takes one minute. Some pupils go straight to Sorry, and that is fine.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: first, guests ask in ordinary words, such as \"Round rooms!\". Then they ask in web code, like this. You have seen all of these names today. Read the boxes aloud.\n\nASK: a guest says \"gap: 60px\". Which part of the hotel do you click? The walls, because the gap is between the rooms.\n\nASK: what about \"border-radius\"? That changes corners, as it did for the cat.\n\nALSO SAY: the bar under each guest shows how long they will wait. Help the one with the shortest bar first.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "Your own page: start with five things",
+     "sub": "The witch has no guests now. She wants a page like yours.",
+     "show": [
+      {
+       "beside": "open-page",
+       "share": 0.6,
+       "with": [
+        [
+         "The witch wants",
+         "The list is at the top left. Do all five things. Each one gets a tick."
+        ],
+        [
+         "Then it is up to you",
+         "Click any other part. Then change it in the white panel.",
+         "panel"
+        ],
+        [
+         "Open the doors",
+         "This button appears when all five have a tick. Click it when you like your page."
+        ],
+        [
+         "What happens next?",
+         "Guests come and look. They say why they stay or leave."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach A page. This takes one minute.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: nobody is trying to beat you here. Read the boxes aloud.\n\nASK: when you pick a colour for the sky, what else do you have to think about? You have to think about the words on the sign, because people still need to read them.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Your place: who is it for?",
+     "sub": "Type a name for your place. Then choose the people who will visit.",
+     "show": [
+      {
+       "beside": "open-pick",
+       "share": 0.6,
+       "with": [
+        [
+         "Pick three",
+         "Each card shows a guest and the one thing that guest wants.",
+         "card"
+        ],
+        [
+         "Why do some go grey?",
+         "Some guests want opposite things, such as a bright sky and a dark sky. You cannot please both."
+        ],
+        [
+         "They bring friends",
+         "When your doors open, their friends come too. They like the same things."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils reach Your place. This slide and the next one take two minutes together.\n\nDO: ask everybody to click Pause at the top right and look at the board. Pause also stops the clock, so nobody loses any time.\n\nSAY: this is the biggest job of the lesson. You can make a cafe, a club, a shop, a planet or anything you like. Read the boxes aloud.\n\nASK: think of a page for a skate park and a page for a library. What would be different? Look for answers like the colours, the size of the words or how busy it is. They are different because different people use them."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · TWO MINUTES",
+     "heading": "Your place: keep your three happy",
+     "sub": "Now make the page look like your place.",
+     "show": [
+      {
+       "beside": "open-place",
+       "share": 0.6,
+       "with": [
+        [
+         "Your three want",
+         "The list is at the top left. Keep a tick beside all three guests."
+        ],
+        [
+         "Change three things",
+         "Change at least three things to suit your place. Try the sky, the walls or the letters.",
+         "panel"
+        ],
+        [
+         "Open my doors",
+         "This button appears when all of that is done. Click it to let your guests in."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: straight after the last slide.\n\nSAY: read the boxes aloud. This place is called Moonlight Cafe. Yours will have the name you give it.\n\nASK: what would you change first if your place was a cafe for cats? Take two answers. There is no right answer, as long as you can say why the cats would like it.\n\nALSO SAY: on opening night the witch tries to win your guests, and a surprise coach arrives. Read what the people say. Then change your page to suit them.\n\nDO: tell pupils to click Carry on."
+    },
+    {
+     "kind": "scene",
+     "kicker": "STOP AND LOOK · ONE MINUTE",
+     "heading": "More to try: six extra games",
+     "sub": "Your place is open. Well done!",
+     "show": [
+      {
+       "beside": "open-more",
+       "share": 0.6,
+       "with": [
+        [
+         "Go to the end questions",
+         "Click this when your teacher tells you, or when you have tried enough.",
+         "end"
+        ],
+        [
+         "Choose a game",
+         "Read what each one is. Then click its picture to open it.",
+         "tile"
+        ],
+        [
+         "Not sure which one?",
+         "Start with **The magic mirror**. You have to look very closely."
+        ]
+       ]
+      }
+     ],
+     "notes": "WHEN: when the first few pupils have opened their own place. This takes one minute. Leave the slide up until the end questions.\n\nSAY: if you have finished, choose any game from this page. You can come back and choose another. If you are still working on your own place, keep going, because you have plenty of time.\n\nTHE SIX:\nThe magic mirror: make your page match the one in the mirror.\nRush hour: everybody comes at once, and they ask in web code.\nSmack the witch: she is after your sign again.\nBoo!: hide the sign in the sky, and then scare her.\nEvery trick: the door knows 14 tricks. See how many you can find.\nSomewhere new: open another place with a new look and new guests."
     },
     {
      "kind": "closer",
      "bg": "closer",
      "heading": "Before the bell",
-     "sub": "Click Go to the end questions.",
+     "sub": "",
      "bullets": [
-      "Five questions about what you did today.",
-      "Then say how it went and if you enjoyed it."
+      "Click **Go to the end questions**. It is at the top of the screen.",
+      "Answer the five questions. Then say how it went and if you enjoyed it.",
+      "Your place is saved, just as you left it."
      ],
-     "notes": "WHEN: ten minutes before the bell.\n\nSAY: click Go to the end questions now. It is at the top of your screen. If you do not have the button yet, carry on. It shows 50 minutes after you started.\n\nIF THERE IS TIME: ask two pupils what they called their own place, who it was for and what they changed to suit those guests.\n\nNEXT TIME: the page comes to life. Things on it will move when somebody points at them."
+     "notes": "WHEN: ten minutes before the bell.\n\nSAY: everybody, find the button at the top of the screen that says \"Go to the end questions\". Click it, even if you are in the middle of a game. Your work is saved.\n\nALSO SAY: if you do not have the button yet, carry on. It appears soon.\n\nTHEN: when the class has finished, ask two pupils what they called their place and who it was for. Ask each of them one thing they changed to suit those people.\n\nNEXT TIME: the page comes to life. Things move when somebody points at them."
     }
    ]
   }

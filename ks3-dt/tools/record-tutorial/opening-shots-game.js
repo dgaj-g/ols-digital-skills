@@ -22,7 +22,7 @@ const ROOT = path.join(__dirname, '..', '..'), OUT = path.join(ROOT, 'platform',
 const lesson = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', YEAR, 'lessons', ID + '.json'), 'utf8'));
 const contentVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'index.json'), 'utf8')).contentVersion;
 const hashOf = id => { const c = JSON.parse(JSON.stringify(lesson.chunks.find(c => c.id === id))); for (const k of ['job', 'showMe', 'soloJob', 'soloShowMe', 'felt', 'again']) if (c.config) delete c.config[k]; return crypto.createHash('md5').update(JSON.stringify(c)).digest('hex').slice(0, 12); };
-const want = (P.shots || []).filter(s => !ONLY || ONLY.includes(s.name)), got = {}; if (DUMP) fs.mkdirSync(DUMP, { recursive: true });
+const want = (P.shots || []).filter(s => !ONLY || ONLY.includes(s.name)), got = {}, cutSeen = {}; if (DUMP) fs.mkdirSync(DUMP, { recursive: true });
 (async () => {
   const b = await puppeteer.launch({ headless: 'shell', args: ARGS.concat('--mute-audio'), protocolTimeout: 120000 }), p = await b.newPage(); const DPR = DUMP ? 1 : 2; let SIZE = [1024, 768];
   const view = (w, h) => p.setViewport({ width: w, height: h, deviceScaleFactor: DPR }); await view(...SIZE);
@@ -72,6 +72,7 @@ const want = (P.shots || []).filter(s => !ONLY || ONLY.includes(s.name)), got = 
   async function look(gf, fr, chunkId) {
     const scr = await fr.evaluate(() => st.scr), job = await jobIn(gf), vw = FAM === 'p' ? await gf.evaluate(() => { try { return typeof G.view === 'function' ? G.view() : String(S.scene); } catch (e) { return ''; } }) : ''; const k = scr + '|' + job.replace(/\d+/g, '#') + '|' + vw;
     if (k !== key) { key = k; t0 = Date.now(); reps = 0; shown[k] = (shown[k] || 0) + 1; } const sec = (Date.now() - t0) / 1000;
+    if (DUMP && job && gf && !cutSeen[k]) { const c = await gf.evaluate(() => { const e = document.querySelector('#job'), b = e && e.parentElement; if (!e || !e.offsetWidth) return ''; const r = e.getBoundingClientRect(), q = b.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect(); return b !== document.body && q.height < 120 && (t.top < q.top - 2 || t.bottom > q.bottom + 2) ? Math.round(t.height) + ' high in a bar of ' + Math.round(q.height) : ''; }).catch(() => ''); if (c) { cutSeen[k] = 1; console.log('  JOB LINE CUT OFF (' + c + ')  ' + scr + ' | ' + job); } }
     if (DUMP && job && ((reps === 0 && sec > .35 && shown[k] < 3) || (reps > 0 && reps < 5 && Date.now() - lastDump > 4000 && shown[k] < 2))) {
       reps++; lastDump = Date.now(); n++; await hideHelp(gf); await gf.evaluate(() => { window.__still = 1; }); await z(60);
       const fb = await (await p.$('#chunk-host iframe.see-frame')).boundingBox(), f = DUMP + '/' + String(n).padStart(3, '0') + '-' + scr + (reps > 1 ? '-' + reps : ''); await p.screenshot({ path: f + '.jpg', type: 'jpeg', quality: 70, clip: fb });

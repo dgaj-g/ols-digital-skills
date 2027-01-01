@@ -1,1 +1,20 @@
-module.exports = { title: 'Web Design 1', width: 1366, parts: ['sign', 'dark', 'cat', 'bears', 'button', 'sneak', 'race', 'sorry', 'mine', 'wreck', 'own', 'x-menu'], shots: [] };
+/* Web Design 1, "Gert's Hotel": the pictures on the opening and the stop-and-look slides */
+module.exports = { title: 'Web Design 1', width: 1180, parts: ['sign', 'dark', 'cat', 'bears', 'button', 'sneak', 'race', 'sorry', 'mine', 'wreck', 'own', 'x-menu'], shots: [
+  { name: 'open-sign', at: '^sign\\|Drag the size', after: .3, px: {sign: [518, 332, 176, 58], inn: [930, 410, 324, 308]} },
+  { name: 'open-witch', at: '^sign\\|The witch is back', after: 1.5, px: {help: [1380, 56, 258, 60], panel: [1218, 126, 420, 224]} },
+  { name: 'open-sky', at: '^dark\\|Change the colour', after: .8 },
+  { name: 'open-hide', at: '^dark\\|She cannot see it', after: .1, px: {panel: [1220, 156, 420, 306]} },
+  { name: 'open-cat', at: '^cat\\|The cat only', after: .3, px: {sign: [412, 314, 390, 86], rooms: [404, 488, 452, 126], door: [540, 616, 132, 104]} },
+  { name: 'open-roll', at: '^cat\\|Round corners', after: 2, px: {panel: [1220, 160, 420, 206]} },
+  { name: 'open-bears', at: '^bears\\|Bears are falling', after: 1.2, px: {panel: [1212, 154, 426, 206]} },
+  { name: 'open-words', at: '^button\\|Guests do exactly', after: .5 },
+  { name: 'open-door', at: '^button\\|Type Come in', after: 2, px: {panel: [1214, 164, 420, 146]} },
+  { name: 'open-sneak', at: '^sneak\\|Make a big', after: 1, px: {panel: [1214, 162, 420, 130]} },
+  { name: 'open-race', at: '^race\\|A coach', after: 1 },
+  { name: 'open-code', at: '^race\\|These guests ask', after: 1, px: {panel: [1214, 164, 424, 306]} },
+  { name: 'open-page', at: '^mine\\|Make the page', after: .5, px: {panel: [1214, 166, 420, 128]} },
+  { name: 'open-night', at: '^mine\\|Opening night', after: 3 },
+  { name: 'open-pick', at: '^own\\|Who is it for', after: .5, px: {card: [1156, 212, 328, 168]} },
+  { name: 'open-place', at: '^own\\|Make it look like', after: 2, px: {panel: [1214, 164, 424, 416]} },
+  { name: 'open-more', at: 'x-menu', size: [1366, 768], px: {end: [1372, 2, 264, 44], tile: [1056, 210, 446, 268]} },
+] };

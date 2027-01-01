@@ -318,6 +318,25 @@ const OPENING_PINS = {
     'letters': { must: [/Readers have sent you/i], says: 'the three letters' },
     'more': { must: [/Your pages are printed/i], says: 'the six extra comics' }
   },
+  'j2-11': {
+    'sign': { must: [/Drag the size until the giant/i], says: 'the first screen with the tiny sign' },
+    'witch': { must: [/The witch is back for your letters/i], says: 'the letters game near its start' },
+    'sky': { must: [/Change the colour of the sky/i], says: 'the sky part before any visitor comes' },
+    'hide': { must: [/Hide the sign/i], says: 'the sign hidden in the sky' },
+    'cat': { must: [/The cat only sleeps in round things/i], says: 'the cat part before a corner is changed' },
+    'roll': { must: [/Round corners make the hotel roll/i], says: 'the hotel rolling past a guest' },
+    'bears': { must: [/Bears are falling off a beanstalk/i], says: 'the first bears falling' },
+    'words': { must: [/Guests do exactly what the button says/i], says: 'the door before new words are typed' },
+    'door': { must: [/to trick the witch/i], says: 'the door game near its start' },
+    'sneak': { must: [/Make a big change so a guest leaves her/i], says: 'the page of the Gingerbread Inn before it is changed' },
+    'race': { must: [/A coach full of guests/i], says: 'the first coach in the race' },
+    'code': { must: [/These guests ask in web code/i], says: 'three guests asking in web code' },
+    'page': { must: [/Give the witch the five things/i], says: 'the page for the witch before anything is done' },
+    'night': { must: [/Everybody reacts to your page/i], says: 'opening night at the page for the witch' },
+    'pick': { must: [/Who is it for/i], says: 'the eight guests to choose from' },
+    'place': { must: [/Make it look like your place/i], says: 'the new place at its start' },
+    'more': { must: [/What will you do next/i], says: 'the page with the six extra games' }
+  },
   'j1-07': {
     'off': { must: [/It is dark\. There is one switch/i], says: 'the one switch, off' },
     'on': { must: [/You are locked in/i], says: 'the one switch, on' },
